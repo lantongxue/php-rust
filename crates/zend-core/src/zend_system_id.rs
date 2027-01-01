@@ -266,7 +266,7 @@ static mut context: PHP_MD5_CTX = PHP_MD5_CTX {
     buffer: [0; 64],
     block: [0; 16],
 };
-static mut finalized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static finalized: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 #[no_mangle]
 pub unsafe extern "C" fn zend_add_system_entropy(
     mut module_name: *const ::core::ffi::c_char,
@@ -275,7 +275,7 @@ pub unsafe extern "C" fn zend_add_system_entropy(
     mut size: size_t,
 ) -> zend_result {
     let mut current_block_6: u64;
-    if finalized == 0 as ::core::ffi::c_int {
+    if finalized.get() == 0 as ::core::ffi::c_int {
         current_block_6 = 18088007599891946824;
     } else {
         current_block_6 = 820271813250567934;
@@ -311,7 +311,7 @@ pub unsafe extern "C" fn zend_add_system_entropy(
     return FAILURE;
 }
 pub unsafe fn zend_startup_system_id() {
-    finalized = 0 as ::core::ffi::c_int;
+    finalized.set(0 as ::core::ffi::c_int);
     PHP_MD5InitArgs(&raw mut context, ::core::ptr::null_mut::<HashTable>());
     PHP_MD5Update(
         &raw mut context,
@@ -589,7 +589,7 @@ pub unsafe fn zend_finalize_system_id() {
         &raw mut digest as *mut ::core::ffi::c_uchar,
         ::core::mem::size_of::<[::core::ffi::c_uchar; 16]>() as size_t,
     );
-    finalized = 1 as ::core::ffi::c_int;
+    finalized.set(1 as ::core::ffi::c_int);
 }
 use php_zend_helpers::php_hash_bin2hex;
 

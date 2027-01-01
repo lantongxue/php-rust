@@ -10785,10 +10785,9 @@ pub unsafe fn php_addcslashes(
         wlength,
     );
 }
-static mut php_addslashes_ptr: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> =
-    None;
+static php_addslashes_ptr: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
 pub unsafe fn php_addslashes(mut str: *mut zend_string) -> *mut zend_string {
-    return php_addslashes_ptr.expect("non-null function pointer")(str);
+    return (*php_addslashes_ptr.as_ptr()).expect("non-null function pointer")(str);
 }
 #[inline(always)]
 fn zend_cpu_supports_sse42() -> ::core::ffi::c_int {
@@ -10805,15 +10804,15 @@ pub unsafe fn zm_startup_string_intrin(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     if zend_cpu_supports_sse42() != 0 {
-        php_addslashes_ptr = Some(
+        php_addslashes_ptr.set(Some(
             php_addslashes_sse42,
         )
-           ;
+           );
     } else {
-        php_addslashes_ptr = Some(
+        php_addslashes_ptr.set(Some(
             php_addslashes_default,
         )
-           ;
+           );
     }
     return SUCCESS;
 }

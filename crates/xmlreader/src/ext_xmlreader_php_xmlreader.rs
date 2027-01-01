@@ -931,7 +931,7 @@ static xmlreader_object_handlers: php_zend_helpers::SyncCell<zend_object_handler
     compare: None,
     get_properties_for: None,
 });
-static mut xmlreader_prop_handlers: HashTable = _zend_array {
+static xmlreader_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -954,7 +954,7 @@ static mut xmlreader_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 static xmlreader_open_fn: php_zend_helpers::SyncCell<zend_internal_function> = php_zend_helpers::SyncCell::new(_zend_internal_function {
     type_0: 0,
     arg_flags: [0; 3],
@@ -1077,7 +1077,7 @@ unsafe fn xmlreader_get_property_ptr_ptr(
 ) -> *mut zval {
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut hnd: *mut xmlreader_prop_handler = zend_hash_find_ptr(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         name as *mut zend_string,
     ) as *mut xmlreader_prop_handler;
     if php_zend_type_core::ptr_is_absent(hnd.is_null()) {
@@ -1099,18 +1099,18 @@ unsafe fn xmlreader_get_prop_handler(
 ) -> *mut xmlreader_prop_handler {
     if php_zend_type_core::ptr_is_present(cache_slot.is_null())
         && *cache_slot.offset(0 as ::core::ffi::c_int as isize)
-            == &raw mut xmlreader_prop_handlers as *mut ::core::ffi::c_void
+            == xmlreader_prop_handlers.as_ptr() as *mut ::core::ffi::c_void
     {
         return *cache_slot.offset(1 as ::core::ffi::c_int as isize)
             as *mut xmlreader_prop_handler
     } else {
         let mut hnd: *mut xmlreader_prop_handler = zend_hash_find_ptr(
-            &raw mut xmlreader_prop_handlers,
+            xmlreader_prop_handlers.as_ptr(),
             name as *mut zend_string,
         ) as *mut xmlreader_prop_handler;
         if php_zend_type_core::ptr_is_present(hnd.is_null()) && php_zend_type_core::ptr_is_present(cache_slot.is_null()) {
             let ref mut fresh3 = *cache_slot.offset(0 as ::core::ffi::c_int as isize);
-            *fresh3 = &raw mut xmlreader_prop_handlers as *mut ::core::ffi::c_void;
+            *fresh3 = xmlreader_prop_handlers.as_ptr() as *mut ::core::ffi::c_void;
             let ref mut fresh4 = *cache_slot.offset(1 as ::core::ffi::c_int as isize);
             *fresh4 = hnd as *mut ::core::ffi::c_void;
         }
@@ -1265,7 +1265,7 @@ unsafe fn xmlreader_get_debug_info(
     let mut entry: *mut xmlreader_prop_handler = ::core::ptr::null_mut::<
         xmlreader_prop_handler,
     >();
-    let mut __ht: *const HashTable = &raw mut xmlreader_prop_handlers;
+    let mut __ht: *const HashTable = xmlreader_prop_handlers.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -3108,7 +3108,7 @@ pub unsafe fn zm_startup_xmlreader(
         xmlreader_fixup_temporaries,
     ));
     _zend_hash_init(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         14 as uint32_t,
         None,
         true,
@@ -3124,7 +3124,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"attributeCount\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3141,7 +3141,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"baseURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3158,7 +3158,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"depth\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3175,7 +3175,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"hasAttributes\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3192,7 +3192,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"hasValue\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3209,7 +3209,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"isDefault\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3226,7 +3226,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"isEmptyElement\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3243,7 +3243,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"localName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3260,7 +3260,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3277,7 +3277,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"namespaceURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3294,7 +3294,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"nodeType\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3311,7 +3311,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"prefix\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3328,7 +3328,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"value\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3345,7 +3345,7 @@ pub unsafe fn zm_startup_xmlreader(
         }
     };
     xmlreader_register_prop_handler(
-        &raw mut xmlreader_prop_handlers,
+        xmlreader_prop_handlers.as_ptr(),
         b"xmlLang\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3357,7 +3357,7 @@ pub unsafe fn zm_shutdown_xmlreader(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_hash_destroy(&raw mut xmlreader_prop_handlers);
+    zend_hash_destroy(xmlreader_prop_handlers.as_ptr());
     return SUCCESS;
 }
 pub unsafe fn zm_info_xmlreader(mut zend_module: *mut zend_module_entry) {

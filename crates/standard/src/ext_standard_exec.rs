@@ -667,14 +667,14 @@ pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_in
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
-static mut cmd_max_len: size_t = 0;
+static cmd_max_len: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 pub unsafe fn zm_startup_exec(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    cmd_max_len = sysconf(_SC_ARG_MAX as ::core::ffi::c_int) as size_t;
-    if -(1 as ::core::ffi::c_int) as size_t == cmd_max_len {
-        cmd_max_len = _POSIX_ARG_MAX as size_t;
+    cmd_max_len.set(sysconf(_SC_ARG_MAX as ::core::ffi::c_int) as size_t);
+    if -(1 as ::core::ffi::c_int) as size_t == cmd_max_len.get() {
+        cmd_max_len.set(_POSIX_ARG_MAX as size_t);
     }
     return SUCCESS;
 }
@@ -1117,14 +1117,14 @@ pub unsafe fn php_escape_shell_cmd(
     let mut estimate: uint64_t = (2 as uint64_t)
         .wrapping_mul(l as uint64_t)
         .wrapping_add(1 as uint64_t);
-    if l > cmd_max_len
+    if l > cmd_max_len.get()
         .wrapping_sub(2 as size_t)
         .wrapping_sub(1 as size_t)
     {
         zend_value_error(
             b"Command exceeds the allowed length of %zu bytes\0" as *const u8
                 as *const ::core::ffi::c_char,
-            cmd_max_len,
+            cmd_max_len.get(),
         );
         return zend_empty_string.get() as *mut zend_string;
     }
@@ -1143,11 +1143,11 @@ pub unsafe fn php_escape_shell_cmd(
     );
     *(&raw mut (*cmd).val as *mut ::core::ffi::c_char).offset(y as isize) =
         '\0' as i32 as ::core::ffi::c_char;
-    if y > cmd_max_len.wrapping_add(1 as size_t) {
+    if y > (*cmd_max_len.as_ptr()).wrapping_add(1 as size_t) {
         zend_value_error(
             b"Escaped command exceeds the allowed length of %zu bytes\0" as *const u8
                 as *const ::core::ffi::c_char,
-            cmd_max_len,
+            cmd_max_len.get(),
         );
         zend_string_release_ex(cmd as *mut zend_string, false);
         return zend_empty_string.get() as *mut zend_string;
@@ -1166,14 +1166,14 @@ pub unsafe fn php_escape_shell_arg(
     let mut estimate: uint64_t = (4 as uint64_t)
         .wrapping_mul(l as uint64_t)
         .wrapping_add(3 as uint64_t);
-    if l > cmd_max_len
+    if l > cmd_max_len.get()
         .wrapping_sub(2 as size_t)
         .wrapping_sub(1 as size_t)
     {
         zend_value_error(
             b"Argument exceeds the allowed length of %zu bytes\0" as *const u8
                 as *const ::core::ffi::c_char,
-            cmd_max_len,
+            cmd_max_len.get(),
         );
         return zend_empty_string.get() as *mut zend_string;
     }
@@ -1192,11 +1192,11 @@ pub unsafe fn php_escape_shell_arg(
     );
     *(&raw mut (*cmd).val as *mut ::core::ffi::c_char).offset(y as isize) =
         '\0' as i32 as ::core::ffi::c_char;
-    if y > cmd_max_len.wrapping_add(1 as size_t) {
+    if y > (*cmd_max_len.as_ptr()).wrapping_add(1 as size_t) {
         zend_value_error(
             b"Escaped argument exceeds the allowed length of %zu bytes\0" as *const u8
                 as *const ::core::ffi::c_char,
-            cmd_max_len,
+            cmd_max_len.get(),
         );
         zend_string_release_ex(cmd as *mut zend_string, false);
         return zend_empty_string.get() as *mut zend_string;

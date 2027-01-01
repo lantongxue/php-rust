@@ -696,7 +696,7 @@ pub static php_sig_heix: [::core::ffi::c_char; 4] = [
     'i' as i32 as ::core::ffi::c_char,
     'x' as i32 as ::core::ffi::c_char,
 ];
-static mut php_image_handlers: zend_array = _zend_array {
+static php_image_handlers: php_zend_helpers::SyncCell<zend_array> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -719,7 +719,7 @@ static mut php_image_handlers: zend_array = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 static php_image_handler_next_id: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(IMAGE_FILETYPE_FIXED_COUNT as ::core::ffi::c_int);
 unsafe fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     // Dimension decode lives in the forbid image_core; this adapter
@@ -2162,7 +2162,7 @@ pub unsafe fn php_image_type_to_mime_type(
     }
     if image_type != 0 as ::core::ffi::c_int {
         let mut handler: *const php_image_handler =
-            zend_hash_index_find_ptr(&raw mut php_image_handlers, image_type as zend_ulong)
+            zend_hash_index_find_ptr(php_image_handlers.as_ptr(), image_type as zend_ulong)
                 as *const php_image_handler;
         if php_zend_type_core::ptr_is_present(handler.is_null()) {
             return (*handler).mime_type;
@@ -2359,7 +2359,7 @@ pub unsafe fn zif_image_type_to_extension(
         }
         None => {
             let mut handler: *const php_image_handler =
-                zend_hash_index_find_ptr(&raw mut php_image_handlers, image_type as zend_ulong)
+                zend_hash_index_find_ptr(php_image_handlers.as_ptr(), image_type as zend_ulong)
                     as *const php_image_handler;
             if php_zend_type_core::ptr_is_present(handler.is_null()) {
                 imgext = (*handler).extension;
@@ -2621,7 +2621,7 @@ pub unsafe fn php_getimagetype(
     }
     let mut h: zend_ulong = 0;
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut __ht: *const HashTable = &raw mut php_image_handlers;
+    let mut __ht: *const HashTable = php_image_handlers.as_ptr();
     let mut __h: zend_ulong = 0;
     let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut _idx: uint32_t = 0 as uint32_t;
@@ -2759,7 +2759,7 @@ unsafe fn php_getimagesize_from_stream(
         0 => {}
         _ => {
             let mut handler: *mut php_image_handler =
-                zend_hash_index_find_ptr(&raw mut php_image_handlers, itype as zend_ulong)
+                zend_hash_index_find_ptr(php_image_handlers.as_ptr(), itype as zend_ulong)
                     as *mut php_image_handler;
             if php_zend_type_core::ptr_is_present(handler.is_null()) {
                 result = (*handler).get_info.expect("non-null function pointer")(stream);
@@ -3015,7 +3015,7 @@ pub unsafe fn zm_startup_image(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     _zend_hash_init(
-        &raw mut php_image_handlers,
+        php_image_handlers.as_ptr(),
         4 as uint32_t,
         None,
         true,
@@ -3026,14 +3026,14 @@ pub unsafe fn zm_shutdown_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_hash_destroy(&raw mut php_image_handlers);
+    zend_hash_destroy(php_image_handlers.as_ptr());
     return SUCCESS;
 }
 pub unsafe fn php_image_register_handler(
     mut handler: *const php_image_handler,
 ) -> ::core::ffi::c_int {
     zend_hash_index_add_ptr(
-        &raw mut php_image_handlers,
+        php_image_handlers.as_ptr(),
         php_image_handler_next_id.get() as zend_ulong,
         handler as *mut ::core::ffi::c_void,
     );
@@ -3058,7 +3058,7 @@ pub unsafe fn php_image_register_handler(
 pub unsafe fn php_image_unregister_handler(
     mut image_type: ::core::ffi::c_int,
 ) -> zend_result {
-    return zend_hash_index_del(&raw mut php_image_handlers, image_type as zend_ulong);
+    return zend_hash_index_del(php_image_handlers.as_ptr(), image_type as zend_ulong);
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

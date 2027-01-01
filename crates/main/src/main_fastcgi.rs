@@ -541,10 +541,10 @@ static fcgi_mgmt_vars: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers:
     nNextFreeElement: 0,
     pDestructor: None,
 });
-static mut is_initialized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut is_fastcgi: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static is_initialized: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
+static is_fastcgi: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static in_shutdown: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
-static mut allowed_clients: *mut sa_t = ::core::ptr::null::<sa_t>() as *mut sa_t;
+static allowed_clients: php_zend_helpers::SyncCell<*mut sa_t> = php_zend_helpers::SyncCell::new(::core::ptr::null::<sa_t>() as *mut sa_t);
 static client_sa: php_zend_helpers::SyncCell<sa_t> = php_zend_helpers::SyncCell::new(_sa_t {
     sa: sockaddr {
         sa_family: 0,
@@ -836,7 +836,7 @@ pub unsafe extern "C" fn fcgi_log_default(
     vfprintf(stderr, format, ap.as_va_list());
 }
 pub unsafe fn fcgi_init() -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_zero(is_initialized) {
+    if php_zend_type_core::value_is_zero(is_initialized.get()) {
         let mut sa: sa_t = _sa_t {
             sa: sockaddr {
                 sa_family: 0,
@@ -858,7 +858,7 @@ pub unsafe fn fcgi_init() -> ::core::ffi::c_int {
             (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-        is_initialized = 1 as ::core::ffi::c_int;
+        is_initialized.set(1 as ::core::ffi::c_int);
         *__errno_location() = 0 as ::core::ffi::c_int;
         if getpeername(
             0 as ::core::ffi::c_int,
@@ -869,25 +869,25 @@ pub unsafe fn fcgi_init() -> ::core::ffi::c_int {
         ) != 0 as ::core::ffi::c_int && *__errno_location() == ENOTCONN
         {
             fcgi_setup_signals();
-            is_fastcgi = 1 as ::core::ffi::c_int;
-            return is_fastcgi;
+            is_fastcgi.set(1 as ::core::ffi::c_int);
+            return is_fastcgi.get();
         } else {
-            is_fastcgi = 0 as ::core::ffi::c_int;
-            return is_fastcgi;
+            is_fastcgi.set(0 as ::core::ffi::c_int);
+            return is_fastcgi.get();
         }
     }
-    return is_fastcgi;
+    return is_fastcgi.get();
 }
 pub unsafe fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_zero(is_initialized) { return fcgi_init() } else { return is_fastcgi };
+    if php_zend_type_core::value_is_zero(is_initialized.get()) { return fcgi_init() } else { return is_fastcgi.get() };
 }
 pub unsafe fn fcgi_shutdown() {
-    if php_zend_type_core::value_is_nonzero(is_initialized) {
+    if php_zend_type_core::value_is_nonzero(is_initialized.get()) {
         zend_hash_destroy(fcgi_mgmt_vars.as_ptr());
     }
-    is_fastcgi = 0 as ::core::ffi::c_int;
-    if php_zend_type_core::ptr_is_present(allowed_clients.is_null()) {
-        free(allowed_clients as *mut ::core::ffi::c_void);
+    is_fastcgi.set(0 as ::core::ffi::c_int);
+    if php_zend_type_core::ptr_is_present((*allowed_clients.as_ptr()).is_null()) {
+        free(allowed_clients.get() as *mut ::core::ffi::c_void);
     }
 }
 unsafe fn is_port_number(
@@ -1084,10 +1084,10 @@ pub unsafe fn fcgi_listen(
                 }
                 cur = cur.offset(1);
             }
-            allowed_clients = malloc(
+            allowed_clients.set(malloc(
                 (::core::mem::size_of::<sa_t>() as size_t)
                     .wrapping_mul((n + 2 as ::core::ffi::c_int) as size_t),
-            ) as *mut sa_t;
+            ) as *mut sa_t);
             n = 0 as ::core::ffi::c_int;
             cur = ip;
             while php_zend_type_core::ptr_is_present(cur.is_null()) {
@@ -1099,21 +1099,21 @@ pub unsafe fn fcgi_listen(
                 if inet_pton(
                     AF_INET,
                     cur,
-                    &raw mut (*allowed_clients.offset(n as isize)).sa_inet.sin_addr
+                    &raw mut (*(*allowed_clients.as_ptr()).offset(n as isize)).sa_inet.sin_addr
                         as *mut ::core::ffi::c_void,
                 ) > 0 as ::core::ffi::c_int
                 {
-                    (*allowed_clients.offset(n as isize)).sa.sa_family = AF_INET
+                    (*(*allowed_clients.as_ptr()).offset(n as isize)).sa.sa_family = AF_INET
                         as sa_family_t;
                     n += 1;
                 } else if inet_pton(
                     AF_INET6,
                     cur,
-                    &raw mut (*allowed_clients.offset(n as isize)).sa_inet6.sin6_addr
+                    &raw mut (*(*allowed_clients.as_ptr()).offset(n as isize)).sa_inet6.sin6_addr
                         as *mut ::core::ffi::c_void,
                 ) > 0 as ::core::ffi::c_int
                 {
-                    (*allowed_clients.offset(n as isize)).sa.sa_family = AF_INET6
+                    (*(*allowed_clients.as_ptr()).offset(n as isize)).sa.sa_family = AF_INET6
                         as sa_family_t;
                     n += 1;
                 } else {
@@ -1126,7 +1126,7 @@ pub unsafe fn fcgi_listen(
                 }
                 cur = end;
             }
-            (*allowed_clients.offset(n as isize)).sa.sa_family = 0 as sa_family_t;
+            (*(*allowed_clients.as_ptr()).offset(n as isize)).sa.sa_family = 0 as sa_family_t;
             free(ip as *mut ::core::ffi::c_void);
             if php_zend_type_core::value_is_zero(n) {
                 fcgi_log_extern::fcgi_log(
@@ -1137,10 +1137,10 @@ pub unsafe fn fcgi_listen(
             }
         }
     }
-    if php_zend_type_core::value_is_zero(is_initialized) {
+    if php_zend_type_core::value_is_zero(is_initialized.get()) {
         fcgi_init();
     }
-    is_fastcgi = 1 as ::core::ffi::c_int;
+    is_fastcgi.set(1 as ::core::ffi::c_int);
     fcgi_setup_signals();
     return listen_socket;
 }
@@ -1162,13 +1162,13 @@ pub unsafe fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
             }
             cur = cur.offset(1);
         }
-        if php_zend_type_core::ptr_is_present(allowed_clients.is_null()) {
-            free(allowed_clients as *mut ::core::ffi::c_void);
+        if php_zend_type_core::ptr_is_present((*allowed_clients.as_ptr()).is_null()) {
+            free(allowed_clients.get() as *mut ::core::ffi::c_void);
         }
-        allowed_clients = malloc(
+        allowed_clients.set(malloc(
             (::core::mem::size_of::<sa_t>() as size_t)
                 .wrapping_mul((n + 2 as ::core::ffi::c_int) as size_t),
-        ) as *mut sa_t;
+        ) as *mut sa_t);
         n = 0 as ::core::ffi::c_int;
         cur = ip;
         while php_zend_type_core::ptr_is_present(cur.is_null()) {
@@ -1180,21 +1180,21 @@ pub unsafe fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
             if inet_pton(
                 AF_INET,
                 cur,
-                &raw mut (*allowed_clients.offset(n as isize)).sa_inet.sin_addr
+                &raw mut (*(*allowed_clients.as_ptr()).offset(n as isize)).sa_inet.sin_addr
                     as *mut ::core::ffi::c_void,
             ) > 0 as ::core::ffi::c_int
             {
-                (*allowed_clients.offset(n as isize)).sa.sa_family = AF_INET
+                (*(*allowed_clients.as_ptr()).offset(n as isize)).sa.sa_family = AF_INET
                     as sa_family_t;
                 n += 1;
             } else if inet_pton(
                 AF_INET6,
                 cur,
-                &raw mut (*allowed_clients.offset(n as isize)).sa_inet6.sin6_addr
+                &raw mut (*(*allowed_clients.as_ptr()).offset(n as isize)).sa_inet6.sin6_addr
                     as *mut ::core::ffi::c_void,
             ) > 0 as ::core::ffi::c_int
             {
-                (*allowed_clients.offset(n as isize)).sa.sa_family = AF_INET6
+                (*(*allowed_clients.as_ptr()).offset(n as isize)).sa.sa_family = AF_INET6
                     as sa_family_t;
                 n += 1;
             } else {
@@ -1207,7 +1207,7 @@ pub unsafe fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
             }
             cur = end;
         }
-        (*allowed_clients.offset(n as isize)).sa.sa_family = 0 as sa_family_t;
+        (*(*allowed_clients.as_ptr()).offset(n as isize)).sa.sa_family = 0 as sa_family_t;
         free(ip as *mut ::core::ffi::c_void);
         if php_zend_type_core::value_is_zero(n) {
             fcgi_log_extern::fcgi_log(
@@ -1982,17 +1982,17 @@ unsafe fn fcgi_is_allowed() -> ::core::ffi::c_int {
     if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_UNIX {
         return 1 as ::core::ffi::c_int;
     }
-    if php_zend_type_core::ptr_is_absent(allowed_clients.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*allowed_clients.as_ptr()).is_null()) {
         return 1 as ::core::ffi::c_int;
     }
     if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_INET {
         i = 0 as ::core::ffi::c_int;
-        while (*allowed_clients.offset(i as isize)).sa.sa_family != 0 {
-            if (*allowed_clients.offset(i as isize)).sa.sa_family as ::core::ffi::c_int
+        while (*(*allowed_clients.as_ptr()).offset(i as isize)).sa.sa_family != 0 {
+            if (*(*allowed_clients.as_ptr()).offset(i as isize)).sa.sa_family as ::core::ffi::c_int
                 == AF_INET
                 && memcmp(
                     &raw mut (*client_sa.as_ptr()).sa_inet.sin_addr as *const ::core::ffi::c_void,
-                    &raw mut (*allowed_clients.offset(i as isize)).sa_inet.sin_addr
+                    &raw mut (*(*allowed_clients.as_ptr()).offset(i as isize)).sa_inet.sin_addr
                         as *const ::core::ffi::c_void,
                     4 as size_t,
                 ) == 0
@@ -2004,19 +2004,19 @@ unsafe fn fcgi_is_allowed() -> ::core::ffi::c_int {
     }
     if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_INET6 {
         i = 0 as ::core::ffi::c_int;
-        while (*allowed_clients.offset(i as isize)).sa.sa_family != 0 {
-            if (*allowed_clients.offset(i as isize)).sa.sa_family as ::core::ffi::c_int
+        while (*(*allowed_clients.as_ptr()).offset(i as isize)).sa.sa_family != 0 {
+            if (*(*allowed_clients.as_ptr()).offset(i as isize)).sa.sa_family as ::core::ffi::c_int
                 == AF_INET6
                 && memcmp(
                     &raw mut (*client_sa.as_ptr()).sa_inet6.sin6_addr as *const ::core::ffi::c_void,
-                    &raw mut (*allowed_clients.offset(i as isize)).sa_inet6.sin6_addr
+                    &raw mut (*(*allowed_clients.as_ptr()).offset(i as isize)).sa_inet6.sin6_addr
                         as *const ::core::ffi::c_void,
                     ::core::mem::size_of::<in6_addr>() as size_t,
                 ) == 0
             {
                 return 1 as ::core::ffi::c_int;
             }
-            if (*allowed_clients.offset(i as isize)).sa.sa_family as ::core::ffi::c_int
+            if (*(*allowed_clients.as_ptr()).offset(i as isize)).sa.sa_family as ::core::ffi::c_int
                 == AF_INET
                 && ({
                     let mut __a: *const in6_addr = &raw mut (*client_sa.as_ptr()).sa_inet6.sin6_addr
@@ -2032,7 +2032,7 @@ unsafe fn fcgi_is_allowed() -> ::core::ffi::c_int {
                     (&raw mut (*client_sa.as_ptr()).sa_inet6.sin6_addr as *mut ::core::ffi::c_char)
                         .offset(12 as ::core::ffi::c_int as isize)
                         as *const ::core::ffi::c_void,
-                    &raw mut (*allowed_clients.offset(i as isize)).sa_inet.sin_addr
+                    &raw mut (*(*allowed_clients.as_ptr()).offset(i as isize)).sa_inet.sin_addr
                         as *const ::core::ffi::c_void,
                     4 as size_t,
                 ) == 0

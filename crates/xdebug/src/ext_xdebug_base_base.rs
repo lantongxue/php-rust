@@ -716,7 +716,7 @@ pub static orig_exit_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_he
 pub static xdebug_old_error_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(None);
 pub static xdebug_new_error_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(None);
 pub static old_compile_file: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>> = php_zend_helpers::SyncCell::new(None);
-static mut xdebug_old_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
+static xdebug_old_execute_ex: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
 
 pub unsafe fn xdebug_compile_file(
     mut file_handle: *mut zend_file_handle,
@@ -1841,7 +1841,7 @@ pub unsafe fn xdebug_execute_ex(mut execute_data: *mut zend_execute_data) {
     if run_user_handler {
         xdebug_execute_user_code_begin(execute_data);
     }
-    xdebug_old_execute_ex.expect("non-null function pointer")(execute_data);
+    (*xdebug_old_execute_ex.as_ptr()).expect("non-null function pointer")(execute_data);
     if run_user_handler {
         xdebug_execute_user_code_end(execute_data, (*execute_data).return_value);
     }
@@ -2310,7 +2310,7 @@ pub unsafe fn xdebug_base_minit(
                ,
         ),
     );
-    xdebug_old_execute_ex = zend_execute_ex;
+    xdebug_old_execute_ex.set(zend_execute_ex);
     zend_execute_ex = Some(
         xdebug_execute_ex,
     );

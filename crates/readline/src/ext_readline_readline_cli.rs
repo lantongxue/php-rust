@@ -469,7 +469,7 @@ pub static cli_readline_globals: php_zend_helpers::SyncCell<zend_cli_readline_gl
     prompt: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     prompt_str: ::core::ptr::null::<smart_str>() as *mut smart_str,
 });
-static mut php_last_char: ::core::ffi::c_char = '\0' as i32 as ::core::ffi::c_char;
+static php_last_char: php_zend_helpers::SyncCell<::core::ffi::c_char> = php_zend_helpers::SyncCell::new('\0' as i32 as ::core::ffi::c_char);
 static pager_pipe: php_zend_helpers::SyncCell<*mut FILE> = php_zend_helpers::SyncCell::new(::core::ptr::null::<FILE>() as *mut FILE);
 unsafe fn readline_shell_write(
     mut str: *const ::core::ffi::c_char,
@@ -501,7 +501,7 @@ unsafe fn readline_shell_ub_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: size_t,
 ) -> size_t {
-    php_last_char = *str.offset(str_length.wrapping_sub(1 as size_t) as isize);
+    php_last_char.set(*str.offset(str_length.wrapping_sub(1 as size_t) as isize));
     return -(1 as ::core::ffi::c_int) as size_t;
 }
 pub unsafe extern "C" fn cli_readline_init_globals(mut rg: *mut zend_cli_readline_globals) {
@@ -1321,8 +1321,8 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
             }
             (*executor_globals.as_ptr()).bailout = __orig_bailout;
             pos = 0 as size_t;
-            if php_zend_type_core::ptr_is_absent((*pager_pipe.as_ptr()).is_null()) && php_last_char as ::core::ffi::c_int != '\0' as i32
-                && php_last_char as ::core::ffi::c_int != '\n' as i32
+            if php_zend_type_core::ptr_is_absent((*pager_pipe.as_ptr()).is_null()) && php_last_char.get() as ::core::ffi::c_int != '\0' as i32
+                && php_last_char.get() as ::core::ffi::c_int != '\n' as i32
             {
                 php_write(
                     b"\n\0" as *const u8 as *const ::core::ffi::c_char
@@ -1337,7 +1337,7 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
                 pclose(pager_pipe.get());
                 pager_pipe.set(::core::ptr::null_mut::<FILE>());
             }
-            php_last_char = '\0' as i32 as ::core::ffi::c_char;
+            php_last_char.set('\0' as i32 as ::core::ffi::c_char);
         }
     }
     _efree(history_file as *mut ::core::ffi::c_void);

@@ -725,10 +725,10 @@ static str_rgba: php_zend_helpers::SyncCell<lexbor_str_t> = php_zend_helpers::Sy
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
 });
-static mut str_hash: lexbor_str_t = lexbor_str_t {
+static str_hash: php_zend_helpers::SyncCell<lexbor_str_t> = php_zend_helpers::SyncCell::new(lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -6038,7 +6038,7 @@ unsafe fn lxb_css_value_color_hex_sr(
         as *const lxb_char_t;
     let mut hmt: *mut *const ::core::ffi::c_char = lexbor_str_res_char_to_two_hex_value_lowercase.as_ptr()
         as *mut *const ::core::ffi::c_char;
-    status = cb.expect("non-null function pointer")(str_hash.data, str_hash.length, ctx);
+    status = cb.expect("non-null function pointer")((*str_hash.as_ptr()).data, (*str_hash.as_ptr()).length, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
@@ -6518,11 +6518,11 @@ unsafe fn run_static_initializers() {
         length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
     });
-    str_hash = lexbor_str_t {
+    str_hash.set(lexbor_str_t {
         data: b"#\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
-    };
+    });
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

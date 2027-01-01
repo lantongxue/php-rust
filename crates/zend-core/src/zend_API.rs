@@ -1039,8 +1039,7 @@ pub static module_registry: php_zend_helpers::SyncCell<HashTable> = php_zend_hel
     pDestructor: None,
 });
 
-static mut module_request_startup_handlers: *mut *mut zend_module_entry =
-    ::core::ptr::null::<*mut zend_module_entry>() as *mut *mut zend_module_entry;
+static module_request_startup_handlers: php_zend_helpers::SyncCell<*mut *mut zend_module_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<*mut zend_module_entry>() as *mut *mut zend_module_entry);
 static module_request_shutdown_handlers: php_zend_helpers::SyncCell<*mut *mut zend_module_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<*mut zend_module_entry>() as *mut *mut zend_module_entry);
 static module_post_deactivate_handlers: php_zend_helpers::SyncCell<*mut *mut zend_module_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<*mut zend_module_entry>() as *mut *mut zend_module_entry);
 static modules_dl_loaded: php_zend_helpers::SyncCell<*mut *mut zend_module_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<*mut zend_module_entry>() as *mut *mut zend_module_entry);
@@ -4723,8 +4722,8 @@ pub unsafe fn zend_collect_module_handlers() {
         }
         _p = _p.offset(1);
     }
-    module_request_startup_handlers = realloc(
-        module_request_startup_handlers as *mut ::core::ffi::c_void,
+    module_request_startup_handlers.set(realloc(
+        module_request_startup_handlers.get() as *mut ::core::ffi::c_void,
         (::core::mem::size_of::<*mut zend_module_entry>() as size_t).wrapping_mul(
             (startup_count
                 + 1 as ::core::ffi::c_int
@@ -4733,10 +4732,10 @@ pub unsafe fn zend_collect_module_handlers() {
                 + post_deactivate_count
                 + 1 as ::core::ffi::c_int) as size_t,
         ),
-    ) as *mut *mut zend_module_entry;
-    let ref mut fresh24 = *module_request_startup_handlers.offset(startup_count as isize);
+    ) as *mut *mut zend_module_entry);
+    let ref mut fresh24 = *(*module_request_startup_handlers.as_ptr()).offset(startup_count as isize);
     *fresh24 = ::core::ptr::null_mut::<zend_module_entry>();
-    module_request_shutdown_handlers.set(module_request_startup_handlers
+    module_request_shutdown_handlers.set(module_request_startup_handlers.get()
         .offset(startup_count as isize)
         .offset(1 as ::core::ffi::c_int as isize));
     let ref mut fresh25 = *(*module_request_shutdown_handlers.as_ptr()).offset(shutdown_count as isize);
@@ -4775,7 +4774,7 @@ pub unsafe fn zend_collect_module_handlers() {
             if (*module).request_startup_func.is_some() {
                 let fresh28 = startup_count;
                 startup_count = startup_count + 1;
-                let ref mut fresh29 = *module_request_startup_handlers.offset(fresh28 as isize);
+                let ref mut fresh29 = *(*module_request_startup_handlers.as_ptr()).offset(fresh28 as isize);
                 *fresh29 = module;
             }
             if (*module).request_shutdown_func.is_some() {
@@ -4881,8 +4880,8 @@ pub unsafe fn zend_startup_modules() {
 pub unsafe fn zend_destroy_modules() {
     free(class_cleanup_handlers.get() as *mut ::core::ffi::c_void);
     class_cleanup_handlers.set(::core::ptr::null_mut::<*mut zend_class_entry>());
-    free(module_request_startup_handlers as *mut ::core::ffi::c_void);
-    module_request_startup_handlers = ::core::ptr::null_mut::<*mut zend_module_entry>();
+    free(module_request_startup_handlers.get() as *mut ::core::ffi::c_void);
+    module_request_startup_handlers.set(::core::ptr::null_mut::<*mut zend_module_entry>());
     zend_hash_graceful_reverse_destroy(module_registry.as_ptr());
 }
 #[no_mangle]
@@ -6292,7 +6291,7 @@ pub unsafe fn module_registry_unload(mut module: *const zend_module_entry) {
     }
 }
 pub unsafe fn zend_activate_modules() {
-    let mut p: *mut *mut zend_module_entry = module_request_startup_handlers;
+    let mut p: *mut *mut zend_module_entry = module_request_startup_handlers.get();
     while crate::zend_type_core::ptr_is_present((*p).is_null()) {
         let mut module: *mut zend_module_entry = *p;
         if (*module)

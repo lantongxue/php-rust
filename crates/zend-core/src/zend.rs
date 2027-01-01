@@ -965,8 +965,8 @@ pub const ZEND_INI_STAGE_STARTUP: ::core::ffi::c_int =
 pub const ZEND_INI_STAGE_SHUTDOWN: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const ZEND_MAX_ALLOWED_STACK_SIZE_UNCHECKED: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-static mut global_map_ptr_last: size_t = 0 as size_t;
-static mut startup_done: bool = false_0 != 0;
+static global_map_ptr_last: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0 as size_t);
+static startup_done: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 pub static zend_uv: php_zend_helpers::SyncCell<zend_utility_values> = php_zend_helpers::SyncCell::new(_zend_utility_values { html_errors: false });
 pub static zend_dtrace_enabled: bool = false;
 pub static zend_version_info: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
@@ -2278,7 +2278,7 @@ pub unsafe fn zend_register_standard_ini_entries() {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_post_startup() -> zend_result {
-    startup_done = true_0 != 0;
+    startup_done.set(true_0 != 0);
     if (*zend_post_startup_cb.as_ptr()).is_some() {
         let mut cb: php_zend_layout::OptRustFn0<zend_result> = zend_post_startup_cb.get();
         zend_post_startup_cb.set(None);
@@ -2288,7 +2288,7 @@ pub unsafe extern "C" fn zend_post_startup() -> zend_result {
             return FAILURE;
         }
     }
-    global_map_ptr_last = (*compiler_globals.as_ptr()).map_ptr_last;
+    global_map_ptr_last.set((*compiler_globals.as_ptr()).map_ptr_last);
     zend_call_stack_init();
     gc_init();
     return SUCCESS;
@@ -2296,15 +2296,15 @@ pub unsafe extern "C" fn zend_post_startup() -> zend_result {
 // Round 510 (harness): the two zend_post_startup effects the
 // harness needs without calling zend_post_startup itself (its
 // gc_init / zend_call_stack_init run elsewhere in the harness):
-// startup_done, which makes zend_alloc_ce_cache refuse new slots
+// startup_done.get(), which makes zend_alloc_ce_cache refuse new slots
 // for permanent interned strings after module startup (a slot
 // allocated then would no longer be valid on the next request),
-// and global_map_ptr_last, the fixed map_ptr high-water mark
+// and global_map_ptr_last.get(), the fixed map_ptr high-water mark
 // zend_deactivate's zend_map_ptr_reset restores. The harness
 // calls this once, when its first module-startup region ends.
 pub unsafe fn php_harness_post_startup_map_ptr(base: size_t) {
-    startup_done = true;
-    global_map_ptr_last = base;
+    startup_done.set(true);
+    global_map_ptr_last.set(base);
 }
 // Round 557 (harness): zend_post_startup sets startup_done=true
 // BEFORE dispatching the post-startup cb (Zend/zend.c), i.e.
@@ -2320,7 +2320,7 @@ pub unsafe fn php_harness_post_startup_map_ptr(base: size_t) {
 // (measured segfault). Set it before the cb, like C; the
 // boundary call above still records the final base.
 pub unsafe fn php_harness_set_startup_done() {
-    startup_done = true;
+    startup_done.set(true);
 }
 pub unsafe fn zend_shutdown() {
     zend_vm_dtor();
@@ -2374,11 +2374,11 @@ pub unsafe fn zend_shutdown() {
     }
     zend_map_ptr_static_last.set(0 as size_t);
     zend_map_ptr_static_size.set(0 as size_t);
-    global_map_ptr_last = 0 as size_t;
+    global_map_ptr_last.set(0 as size_t);
     zend_destroy_rsrc_list_dtors();
     zend_unload_modules();
     zend_optimizer_shutdown();
-    startup_done = false_0 != 0;
+    startup_done.set(false_0 != 0);
 }
 pub unsafe fn zend_set_utility_values(mut utility_values: *mut zend_utility_values) {
     zend_uv.set(*utility_values);
@@ -3587,7 +3587,7 @@ pub unsafe fn free_estring(mut str_p: *mut *mut ::core::ffi::c_char) {
 pub static zend_map_ptr_static_size: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 pub static zend_map_ptr_static_last: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 pub unsafe fn zend_map_ptr_reset() {
-    (*compiler_globals.as_ptr()).map_ptr_last = global_map_ptr_last;
+    (*compiler_globals.as_ptr()).map_ptr_last = global_map_ptr_last.get();
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_map_ptr_new() -> *mut ::core::ffi::c_void {
@@ -4116,7 +4116,7 @@ unsafe fn zend_string_equals_ci(
 // zend_alloc_ce_cache() failed to translate ("Unimplemented builtin
 // __c11_atomic_thread_fence"). Faithful rewrite using this module's own
 // helpers (zstr_has_ce_cache, zend_gc_set_refcount, zval_gc_flags,
-// zend_map_ptr_new, the `startup_done` static) and
+// zend_map_ptr_new, the `startup_done.get()` static) and
 // std::sync::atomic::fence(Release) for ZEND_ATOMIC_FENCE_RELEASE().
 // ZEND_MAP_PTR_NEW_OFFSET() is (uint32_t)(uintptr_t)zend_map_ptr_new()
 // (Zend/zend_map_ptr.h).
@@ -4126,7 +4126,7 @@ pub unsafe fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
     {
         return;
     }
-    if zval_gc_flags((*type_name).gc.u.type_info) & (IS_STR_PERMANENT as u32) != 0 && startup_done {
+    if zval_gc_flags((*type_name).gc.u.type_info) & (IS_STR_PERMANENT as u32) != 0 && startup_done.get() {
         return;
     }
     if zend_string_equals_ci(

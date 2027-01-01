@@ -90,10 +90,10 @@ static zend_sigs: [::core::ffi::c_int; 7] = [
     SIGUSR2,
 ];
 pub const SA_FLAGS_MASK: ::core::ffi::c_uint = !(SA_NODEFER as ::core::ffi::c_uint | SA_RESETHAND);
-static mut global_orig_handlers: [zend_signal_entry_t; 65] = [_zend_signal_entry_t {
+static global_orig_handlers: php_zend_helpers::SyncCell<[zend_signal_entry_t; 65]> = php_zend_helpers::SyncCell::new([_zend_signal_entry_t {
     flags: 0,
     handler: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
-}; 65];
+}; 65]);
 static global_sigmask: php_zend_helpers::SyncCell<sigset_t> = php_zend_helpers::SyncCell::new(__sigset_t { __val: [0; 16] });
 unsafe fn zend_signal_handler_defer(
     mut signo: ::core::ffi::c_int,
@@ -418,7 +418,7 @@ pub unsafe fn zend_signal_activate() {
     let mut x: size_t = 0;
     memcpy(
         &raw mut (*zend_signal_globals.as_ptr()).handlers as *mut ::core::ffi::c_void,
-        &raw mut global_orig_handlers as *const ::core::ffi::c_void,
+        global_orig_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[zend_signal_entry_t; 65]>() as size_t,
     );
     if (*zend_signal_globals.as_ptr()).reset {
@@ -543,7 +543,7 @@ pub unsafe fn zend_signal_init() {
         sa_restorer: None,
     };
     memset(
-        &raw mut global_orig_handlers as *mut ::core::ffi::c_void,
+        global_orig_handlers.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<[zend_signal_entry_t; 65]>() as size_t,
     );
@@ -552,15 +552,15 @@ pub unsafe fn zend_signal_init() {
         if sigaction(signo, ::core::ptr::null::<sigaction>(), &raw mut sa)
             == 0 as ::core::ffi::c_int
         {
-            global_orig_handlers[(signo - 1 as ::core::ffi::c_int) as usize].flags = sa.sa_flags;
+            (*global_orig_handlers.as_ptr())[(signo - 1 as ::core::ffi::c_int) as usize].flags = sa.sa_flags;
             if crate::zend_type_core::flags_any_set(sa.sa_flags, SA_SIGINFO) {
-                global_orig_handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler =
+                (*global_orig_handlers.as_ptr())[(signo - 1 as ::core::ffi::c_int) as usize].handler =
                     ::core::mem::transmute::<
                         php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut siginfo_t, *mut ::core::ffi::c_void, ()>,
                         *mut ::core::ffi::c_void,
                     >(sa.__sigaction_handler.sa_sigaction);
             } else {
-                global_orig_handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler =
+                (*global_orig_handlers.as_ptr())[(signo - 1 as ::core::ffi::c_int) as usize].handler =
                     ::core::mem::transmute::<__sighandler_t, *mut ::core::ffi::c_void>(
                         sa.__sigaction_handler.sa_handler,
                     );

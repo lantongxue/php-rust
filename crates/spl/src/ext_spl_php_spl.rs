@@ -616,8 +616,7 @@ use php_zend_helpers::zend_object_release;
 pub const USE_PATH: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const STREAM_OPEN_FOR_INCLUDE: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-static mut spl_autoload_extensions: *mut zend_string =
-    ::core::ptr::null::<zend_string>() as *mut zend_string;
+static spl_autoload_extensions: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>() as *mut zend_string);
 static spl_autoload_functions: php_zend_helpers::SyncCell<*mut HashTable> = php_zend_helpers::SyncCell::new(::core::ptr::null::<HashTable>() as *mut HashTable);
 pub const SPL_DEFAULT_FILE_EXTENSIONS: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b".inc,.php\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -1351,7 +1350,7 @@ pub unsafe fn zif_spl_autoload(
         return;
     }
     if php_zend_type_core::ptr_is_absent(file_exts.is_null()) {
-        file_exts = spl_autoload_extensions;
+        file_exts = spl_autoload_extensions.get();
     }
     if php_zend_type_core::ptr_is_absent(file_exts.is_null()) {
         pos = SPL_DEFAULT_FILE_EXTENSIONS.as_ptr() as *mut ::core::ffi::c_char;
@@ -1417,16 +1416,15 @@ pub unsafe fn zif_spl_autoload_extensions(
         return;
     }
     if php_zend_type_core::ptr_is_present(file_exts.is_null()) {
-        if php_zend_type_core::ptr_is_present(spl_autoload_extensions.is_null()) {
+        if php_zend_type_core::ptr_is_present((*spl_autoload_extensions.as_ptr()).is_null()) {
             zend_string_release_ex(
-                spl_autoload_extensions as *mut zend_string,
+                spl_autoload_extensions.get() as *mut zend_string,
                 false,
             );
         }
-        spl_autoload_extensions =
-            zend_string_copy(file_exts as *mut zend_string) as *mut zend_string;
+        spl_autoload_extensions.set(zend_string_copy(file_exts as *mut zend_string) as *mut zend_string);
     }
-    if php_zend_type_core::ptr_is_absent(spl_autoload_extensions.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*spl_autoload_extensions.as_ptr()).is_null()) {
         let mut __z: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_string_init(
             b".inc,.php\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1438,9 +1436,9 @@ pub unsafe fn zif_spl_autoload_extensions(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     } else {
-        zend_string_addref(spl_autoload_extensions as *mut zend_string);
+        zend_string_addref(spl_autoload_extensions.get() as *mut zend_string);
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = spl_autoload_extensions;
+        let mut __s_0: *mut zend_string = spl_autoload_extensions.get();
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info =
             (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
@@ -3592,7 +3590,7 @@ pub unsafe fn zm_activate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_autoload_extensions = ::core::ptr::null_mut::<zend_string>();
+    spl_autoload_extensions.set(::core::ptr::null_mut::<zend_string>());
     spl_autoload_functions.set(::core::ptr::null_mut::<HashTable>());
     return SUCCESS;
 }
@@ -3600,12 +3598,12 @@ pub unsafe fn zm_deactivate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(spl_autoload_extensions.is_null()) {
+    if php_zend_type_core::ptr_is_present((*spl_autoload_extensions.as_ptr()).is_null()) {
         zend_string_release_ex(
-            spl_autoload_extensions as *mut zend_string,
+            spl_autoload_extensions.get() as *mut zend_string,
             false,
         );
-        spl_autoload_extensions = ::core::ptr::null_mut::<zend_string>();
+        spl_autoload_extensions.set(::core::ptr::null_mut::<zend_string>());
     }
     if php_zend_type_core::ptr_is_present((*spl_autoload_functions.as_ptr()).is_null()) {
         zend_hash_destroy(spl_autoload_functions.get());

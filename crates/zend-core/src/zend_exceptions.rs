@@ -497,7 +497,7 @@ pub static zend_ce_arithmetic_error: php_zend_helpers::SyncCell<*mut zend_class_
 pub static zend_ce_division_by_zero_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_unhandled_match_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_request_parse_body_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut zend_ce_unwind_exit: zend_class_entry = _zend_class_entry {
+static zend_ce_unwind_exit: php_zend_helpers::SyncCell<zend_class_entry> = php_zend_helpers::SyncCell::new(_zend_class_entry {
     type_0: 0,
     name: ::core::ptr::null::<zend_string>() as *mut zend_string,
     c2rust_unnamed: C2RustUnnamed_13 {
@@ -635,7 +635,7 @@ static mut zend_ce_unwind_exit: zend_class_entry = _zend_class_entry {
             line_end: 0,
         },
     },
-};
+});
 static zend_ce_graceful_exit: php_zend_helpers::SyncCell<zend_class_entry> = php_zend_helpers::SyncCell::new(_zend_class_entry {
     type_0: 0,
     name: ::core::ptr::null::<zend_string>() as *mut zend_string,
@@ -2415,17 +2415,17 @@ pub unsafe fn zend_register_default_exception() {
     zend_ce_request_parse_body_exception.set(register_class_RequestParseBodyException(zend_ce_exception.get()));
     zend_init_exception_class_entry(zend_ce_request_parse_body_exception.get());
     memset(
-        &raw mut zend_ce_unwind_exit as *mut ::core::ffi::c_void,
+        zend_ce_unwind_exit.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    zend_ce_unwind_exit.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
+    (*zend_ce_unwind_exit.as_ptr()).name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         crate::zend_type_core::unwind_exit_name().as_ptr() as *const ::core::ffi::c_char,
         strlen(crate::zend_type_core::unwind_exit_name().as_ptr() as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    zend_ce_unwind_exit.default_object_handlers = &raw const std_object_handlers as *const _;
-    zend_ce_unwind_exit.info.internal.builtin_functions =
+    (*zend_ce_unwind_exit.as_ptr()).default_object_handlers = &raw const std_object_handlers as *const _;
+    (*zend_ce_unwind_exit.as_ptr()).info.internal.builtin_functions =
         ::core::ptr::null::<_zend_function_entry>();
     memset(
         zend_ce_graceful_exit.as_ptr() as *mut ::core::ffi::c_void,
@@ -2786,7 +2786,7 @@ pub unsafe fn zend_exception_error(
         false,
         false,
         false,
-        ce_exception == &raw mut zend_ce_unwind_exit,
+        ce_exception == zend_ce_unwind_exit.as_ptr(),
         ce_exception == zend_ce_graceful_exit.as_ptr(),
     ) == crate::zend_type_core::ExceptionErrorKind::Uncaught
     {
@@ -2865,7 +2865,7 @@ pub unsafe fn zend_throw_exception_object(mut exception: *mut zval) {
     zend_throw_exception_internal((*exception).value.obj as *mut zend_object);
 }
 pub unsafe fn zend_create_unwind_exit() -> *mut zend_object {
-    return zend_objects_new(&raw mut zend_ce_unwind_exit);
+    return zend_objects_new(zend_ce_unwind_exit.as_ptr());
 }
 pub unsafe fn zend_create_graceful_exit() -> *mut zend_object {
     return zend_objects_new(zend_ce_graceful_exit.as_ptr());
@@ -2883,7 +2883,7 @@ pub unsafe fn zend_throw_graceful_exit() {
         &raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op;
 }
 pub unsafe fn zend_is_unwind_exit(mut ex: *const zend_object) -> bool {
-    return crate::zend_type_core::is_unwind_exit_ce((*ex).ce == &raw mut zend_ce_unwind_exit);
+    return crate::zend_type_core::is_unwind_exit_ce((*ex).ce == zend_ce_unwind_exit.as_ptr());
 }
 pub unsafe fn zend_is_graceful_exit(mut ex: *const zend_object) -> bool {
     return crate::zend_type_core::is_graceful_exit_ce((*ex).ce == zend_ce_graceful_exit.as_ptr());

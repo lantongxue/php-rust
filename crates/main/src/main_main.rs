@@ -3851,17 +3851,17 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
             modifiable: 0 as uint8_t,
         },
     ]);
-static mut module_initialized: bool = false_0 != 0;
-static mut module_startup: bool = true_0 != 0;
+static module_initialized: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
+static module_startup: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true_0 != 0);
 static module_shutdown: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 pub unsafe fn php_during_module_startup() -> bool {
-    return module_startup;
+    return module_startup.get();
 }
 pub unsafe fn php_during_module_shutdown() -> bool {
     return module_shutdown.get();
 }
 pub unsafe fn php_get_module_initialized() -> bool {
-    return module_initialized;
+    return module_initialized.get();
 }
 
 /// Round 16 (harness): mirror the end of php_module_startup, which the
@@ -3869,36 +3869,36 @@ pub unsafe fn php_get_module_initialized() -> bool {
 /// runtime errors under the active function name instead of
 /// "PHP Startup".
 pub unsafe fn php_harness_module_startup_done() {
-    module_initialized = true;
-    module_startup = false;
+    module_initialized.set(true);
+    module_startup.set(false);
 }
 
 /// Round 557 (harness): the first half of the pair above, split
-/// out — C sets `module_initialized = true` (main/main.c:2426)
+/// out — C sets `module_initialized.set(true` (main/main.c:2426)
 /// BEFORE zend_post_startup runs the OPcache preload cycle, but
-/// `module_startup` stays true until the end of
+/// `module_startup.get()` stays true until the end of
 /// php_module_startup (main.c:2500), so preload errors are
 /// attributed to "PHP Startup" while the php_error_cb fatal tail
-/// already bails out (it is gated on module_initialized). The
+/// already bails out (it is gated on module_initialized.get()). The
 /// harness flips both at once in php_harness_module_startup_done,
-/// after the post-startup cb; without this split a missing
+/// after the post-startup cb); without this split a missing
 /// preload file reached zend_error_noreturn_unchecked's abort
 /// instead of bailing to accel_preload's catch (measured).
 pub unsafe fn php_harness_set_module_initialized() {
-    module_initialized = true;
+    module_initialized.set(true);
 }
 
 /// Round 17 (harness): the re-arm half of the pair above. C applies
 /// `-d` values during module startup (php_init_config), so ini errors
 /// raised while applying them are attributed to "PHP Startup"
-/// (php_during_module_startup reads `module_startup` above). The
+/// (php_during_module_startup reads `module_startup.get()` above). The
 /// harness applies `-d` after request_startup — which already called
 /// the `_done` half — so without this the same errors are attributed
 /// to "Unknown" (e.g. the assert.* deprecation origin). Wrap the `-d`
 /// loop in run_script_inner with begin/done.
 pub unsafe fn php_harness_module_startup_begin() {
-    module_startup = true;
-    module_initialized = false;
+    module_startup.set(true);
+    module_initialized.set(false);
 }
 pub unsafe fn php_log_err_with_severity(
     mut log_message: *const ::core::ffi::c_char,
@@ -4404,7 +4404,7 @@ unsafe fn php_error_cb(
         && ((*executor_globals.as_ptr()).error_reporting & type_0 != 0 || php_zend_type_core::flags_any_set(type_0, E_CORE))
         && (php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).log_errors as ::core::ffi::c_int)
             || php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).display_errors as ::core::ffi::c_int)
-            || !module_initialized)
+            || !module_initialized.get())
     {
         let mut error_type_str: *mut ::core::ffi::c_char =
             ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4447,7 +4447,7 @@ unsafe fn php_error_cb(
             }
         }
         if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).log_errors as ::core::ffi::c_int)
-            || !module_initialized
+            || !module_initialized.get()
                 && (!(*core_globals.as_ptr()).display_startup_errors || php_zend_type_core::value_is_zero((*core_globals.as_ptr()).display_errors))
         {
             let mut log_buffer: *mut ::core::ffi::c_char =
@@ -4471,7 +4471,7 @@ unsafe fn php_error_cb(
             _efree(log_buffer as *mut ::core::ffi::c_void);
         }
         if php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).display_errors as ::core::ffi::c_int)
-            && (php_zend_type_core::value_is_nonzero(module_initialized as ::core::ffi::c_int)
+            && (php_zend_type_core::value_is_nonzero(module_initialized.get() as ::core::ffi::c_int)
                 && !(*core_globals.as_ptr()).during_request_startup
                 || php_zend_type_core::value_is_nonzero((*core_globals.as_ptr()).display_startup_errors as ::core::ffi::c_int))
         {
@@ -4629,7 +4629,7 @@ unsafe fn php_error_cb(
     let mut current_block_97: u64;
     match type_0 {
         E_CORE_ERROR => {
-            if !module_initialized {
+            if !module_initialized.get() {
                 exit(-(2 as ::core::ffi::c_int));
             }
             current_block_97 = 5387986398503969019;
@@ -4648,7 +4648,7 @@ unsafe fn php_error_cb(
             } else {
                 255 as ::core::ffi::c_int
             };
-            if module_initialized {
+            if module_initialized.get() {
                 if php_zend_type_core::value_is_zero((*core_globals.as_ptr()).display_errors)
                     && php_zend_type_core::value_is_zero(sapi_globals.headers_sent)
                     && sapi_globals.sapi_headers.http_response_code == 200 as ::core::ffi::c_int
@@ -5344,10 +5344,10 @@ pub unsafe fn php_module_startup(
     let mut module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     module_shutdown.set(false_0 != 0);
-    module_startup = true_0 != 0;
+    module_startup.set(true_0 != 0);
     sapi_initialize_empty_request();
     sapi_activate();
-    if module_initialized {
+    if module_initialized.get() {
         return SUCCESS;
     }
     sapi_module = *sf;
@@ -5519,7 +5519,7 @@ pub unsafe fn php_module_startup(
     zend_observer_post_startup();
     zend_init_internal_run_time_cache();
     zend_finalize_system_id();
-    module_initialized = true_0 != 0;
+    module_initialized.set(true_0 != 0);
     if zend_post_startup() as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int {
         return FAILURE;
     }
@@ -5618,7 +5618,7 @@ pub unsafe fn php_module_startup(
     (*executor_globals.as_ptr()).bailout = __orig_bailout;
     virtual_cwd_deactivate();
     sapi_deactivate();
-    module_startup = false_0 != 0;
+    module_startup.set(false_0 != 0);
     clear_last_error();
     shutdown_memory_manager(true, false);
     virtual_cwd_activate();
@@ -5634,7 +5634,7 @@ pub unsafe fn php_module_shutdown_wrapper(
 pub unsafe fn php_module_shutdown() {
     let mut module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     module_shutdown.set(true_0 != 0);
-    if !module_initialized {
+    if !module_initialized.get() {
         return;
     }
     zend_interned_strings_switch_storage(false);
@@ -5656,7 +5656,7 @@ pub unsafe fn php_module_shutdown() {
         zend_post_shutdown_cb.set(None);
         cb.expect("non-null function pointer")();
     }
-    module_initialized = false_0 != 0;
+    module_initialized.set(false_0 != 0);
     core_globals_dtor(core_globals.as_ptr());
     gc_globals_dtor();
     zend_observer_shutdown();

@@ -836,7 +836,7 @@ pub static phar_globals: php_zend_helpers::SyncCell<zend_phar_globals> = php_zen
         pDestructor: None,
     },
 });
-static mut phar_save_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> = None;
+static phar_save_resolve_path: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
 unsafe fn phar_set_writeable_bit(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
@@ -7319,7 +7319,7 @@ pub unsafe fn phar_resolve_path(
         ::core::ptr::null_mut::<*mut phar_archive_data>(),
     );
     if php_zend_type_core::ptr_is_absent(ret.is_null()) {
-        ret = phar_save_resolve_path.expect("non-null function pointer")(filename);
+        ret = (*phar_save_resolve_path.as_ptr()).expect("non-null function pointer")(filename);
     }
     return ret;
 }
@@ -8060,7 +8060,7 @@ pub unsafe fn zm_startup_phar(
            ,
     )
        );
-    phar_save_resolve_path = zend_resolve_path.get();
+    phar_save_resolve_path.set(zend_resolve_path.get());
     zend_resolve_path.set(Some(
         phar_resolve_path,
     ));

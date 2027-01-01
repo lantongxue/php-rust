@@ -2244,7 +2244,7 @@ static zip_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = p
     compare: None,
     get_properties_for: None,
 });
-static mut zip_prop_handlers: HashTable = _zend_array {
+static zip_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2267,7 +2267,7 @@ static mut zip_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 unsafe fn php_zip_register_prop_handler(
     mut prop_handler: *mut HashTable,
     mut name: *mut ::core::ffi::c_char,
@@ -2614,7 +2614,7 @@ unsafe fn php_zip_object_new(
         ::core::mem::size_of::<ze_zip_object>() as size_t,
         class_type,
     ) as *mut ze_zip_object;
-    (*intern).prop_handler = &raw mut zip_prop_handlers;
+    (*intern).prop_handler = zip_prop_handlers.as_ptr();
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
     (*intern).last_id = -(1 as ::core::ffi::c_int) as zip_int64_t;
@@ -7202,13 +7202,13 @@ pub unsafe fn zm_startup_zip(
     );
     (*zip_class_entry.get()).default_object_handlers = zip_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut zip_prop_handlers,
+        zip_prop_handlers.as_ptr(),
         0 as uint32_t,
         Some(php_zip_free_prop_handler),
         true,
     );
     php_zip_register_prop_handler(
-        &raw mut zip_prop_handlers,
+        zip_prop_handlers.as_ptr(),
         b"lastId\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
         Some(php_zip_last_id),
@@ -7216,7 +7216,7 @@ pub unsafe fn zm_startup_zip(
         IS_LONG,
     );
     php_zip_register_prop_handler(
-        &raw mut zip_prop_handlers,
+        zip_prop_handlers.as_ptr(),
         b"status\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
         Some(php_zip_status),
@@ -7224,7 +7224,7 @@ pub unsafe fn zm_startup_zip(
         IS_LONG,
     );
     php_zip_register_prop_handler(
-        &raw mut zip_prop_handlers,
+        zip_prop_handlers.as_ptr(),
         b"statusSys\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
         Some(
@@ -7234,7 +7234,7 @@ pub unsafe fn zm_startup_zip(
         IS_LONG,
     );
     php_zip_register_prop_handler(
-        &raw mut zip_prop_handlers,
+        zip_prop_handlers.as_ptr(),
         b"numFiles\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
         Some(
@@ -7245,7 +7245,7 @@ pub unsafe fn zm_startup_zip(
         IS_LONG,
     );
     php_zip_register_prop_handler(
-        &raw mut zip_prop_handlers,
+        zip_prop_handlers.as_ptr(),
         b"filename\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
         None,
@@ -7256,7 +7256,7 @@ pub unsafe fn zm_startup_zip(
         IS_STRING,
     );
     php_zip_register_prop_handler(
-        &raw mut zip_prop_handlers,
+        zip_prop_handlers.as_ptr(),
         b"comment\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
         None,
@@ -7289,7 +7289,7 @@ pub unsafe fn zm_shutdown_zip(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_hash_destroy(&raw mut zip_prop_handlers);
+    zend_hash_destroy(zip_prop_handlers.as_ptr());
     php_unregister_url_stream_wrapper(
         b"zip\0" as *const u8 as *const ::core::ffi::c_char,
     );

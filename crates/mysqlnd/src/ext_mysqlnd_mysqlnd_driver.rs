@@ -992,7 +992,7 @@ use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-static mut mysqlnd_library_initted: bool = FALSE != 0;
+static mysqlnd_library_initted: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(FALSE != 0);
 static mysqlnd_plugin_core: php_zend_helpers::SyncCell<st_mysqlnd_plugin_core> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_plugin_core {
         plugin_header: st_mysqlnd_plugin_header {
@@ -1016,17 +1016,17 @@ static mysqlnd_plugin_core: php_zend_helpers::SyncCell<st_mysqlnd_plugin_core> =
     }
 });
 pub unsafe fn mysqlnd_library_end() {
-    if mysqlnd_library_initted as ::core::ffi::c_int == TRUE {
+    if mysqlnd_library_initted.get() as ::core::ffi::c_int == TRUE {
         mysqlnd_plugin_subsystem_end();
         mysqlnd_stats_end(mysqlnd_global_stats.get(), true);
         mysqlnd_global_stats.set(::core::ptr::null_mut::<MYSQLND_STATS>());
-        mysqlnd_library_initted = php_zend_type_core::value_is_nonzero(FALSE);
+        mysqlnd_library_initted.set(php_zend_type_core::value_is_nonzero(FALSE));
         mysqlnd_reverse_api_end();
     }
 }
 pub unsafe fn mysqlnd_library_init() {
-    if mysqlnd_library_initted as ::core::ffi::c_int == FALSE {
-        mysqlnd_library_initted = php_zend_type_core::value_is_nonzero(TRUE);
+    if mysqlnd_library_initted.get() as ::core::ffi::c_int == FALSE {
+        mysqlnd_library_initted.set(php_zend_type_core::value_is_nonzero(TRUE));
         mysqlnd_plugin_methods_xetters
             .connection
             .set

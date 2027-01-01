@@ -703,7 +703,7 @@ static uri_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_h
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-static mut uri_parsers: zend_array = _zend_array {
+static uri_parsers: php_zend_helpers::SyncCell<zend_array> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -726,7 +726,7 @@ static mut uri_parsers: zend_array = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut HashTable {
     let mut std_properties: *const HashTable = zend_std_get_properties(&raw mut (*object).std);
     let mut result: *mut HashTable = zend_array_dup(std_properties);
@@ -868,13 +868,13 @@ pub unsafe extern "C" fn php_uri_get_parser(
 ) -> *const php_uri_parser {
     if php_zend_type_core::ptr_is_absent(uri_parser_name.is_null()) {
         return zend_hash_str_find_ptr(
-            &raw mut uri_parsers,
+            uri_parsers.as_ptr(),
             PHP_URI_PARSER_PHP_PARSE_URL.as_ptr(),
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *const php_uri_parser;
     }
-    return zend_hash_find_ptr(&raw mut uri_parsers, uri_parser_name as *mut zend_string)
+    return zend_hash_find_ptr(uri_parsers.as_ptr(), uri_parser_name as *mut zend_string)
         as *const php_uri_parser;
 }
 pub unsafe fn php_uri_parse(
@@ -3568,7 +3568,7 @@ pub unsafe fn php_uri_parser_register(
         true_0 != 0,
     ) as *mut zend_string;
     let mut result: zend_result = (if !zend_hash_add_ptr(
-        &raw mut uri_parsers,
+        uri_parsers.as_ptr(),
         key as *mut zend_string,
         uri_parser as *mut ::core::ffi::c_void,
     )
@@ -3629,7 +3629,7 @@ pub unsafe fn zm_startup_uri(
     php_uri_ce_whatwg_url_validation_error.set(register_class_Uri_WhatWg_UrlValidationError());
     php_uri_ce_whatwg_url_validation_error_type.set(register_class_Uri_WhatWg_UrlValidationErrorType());
     _zend_hash_init(
-        &raw mut uri_parsers,
+        uri_parsers.as_ptr(),
         4 as uint32_t,
         None,
         true,
@@ -3669,7 +3669,7 @@ unsafe fn zm_shutdown_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_hash_destroy(&raw mut uri_parsers);
+    zend_hash_destroy(uri_parsers.as_ptr());
     return SUCCESS;
 }
 pub unsafe fn zm_activate_uri(

@@ -1501,7 +1501,7 @@ pub static soap_globals: php_zend_helpers::SyncCell<zend_soap_globals> = php_zen
     ref_map: ::core::ptr::null::<HashTable>() as *mut HashTable,
     decode_depth: 0,
 });
-static mut old_error_handler: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
+static old_error_handler: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(None);
 
 static soap_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
@@ -1991,7 +1991,7 @@ pub unsafe fn zm_shutdown_soap(
             break;
         }
     }
-    zend_error_cb = old_error_handler;
+    zend_error_cb = old_error_handler.get();
     zend_hash_destroy(php_soap_defEnc.as_ptr());
     zend_hash_destroy(php_soap_defEncIndex.as_ptr());
     zend_hash_destroy(php_soap_defEncNs.as_ptr());
@@ -2159,7 +2159,7 @@ pub unsafe fn zm_startup_soap(
         && zend_error_cb.map(|f| f as usize)
             != (*xdebug_new_error_cb.as_ptr()).map(|f| f as usize)
     {
-        old_error_handler = zend_error_cb;
+        old_error_handler.set(zend_error_cb);
     }
     zend_error_cb = Some(
         soap_error_handler
@@ -6375,7 +6375,7 @@ unsafe fn soap_real_error_handler(
         if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
-            old_error_handler
+            old_error_handler.get()
                 .expect(
                     "non-null function pointer",
                 )(error_num, error_filename, error_lineno, message);
@@ -6413,7 +6413,7 @@ unsafe fn soap_real_error_handler(
                 b"WSDL\0" as *const u8 as *const ::core::ffi::c_char,
             ) != 0 as ::core::ffi::c_int
         {
-            old_error_handler
+            old_error_handler.get()
                 .expect(
                     "non-null function pointer",
                 )(error_num, error_filename, error_lineno, message);
@@ -6505,7 +6505,7 @@ unsafe fn soap_real_error_handler(
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
-            old_error_handler
+            old_error_handler.get()
                 .expect(
                     "non-null function pointer",
                 )(error_num, error_filename, error_lineno, message);
@@ -6553,7 +6553,7 @@ pub unsafe fn soap_error_handler(
     if !(*soap_globals.as_ptr()).use_soap_error_handler as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
-        old_error_handler
+        old_error_handler.get()
             .expect(
                 "non-null function pointer",
             )(error_num, error_filename, error_lineno, message);

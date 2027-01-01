@@ -1167,8 +1167,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = 
     ]);
 static date_ce_period: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static date_ce_interval: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut date_ce_timezone: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+static date_ce_timezone: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static date_ce_date: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static date_ce_immutable: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static date_ce_interface: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -1192,7 +1191,7 @@ pub unsafe extern "C" fn php_date_get_interface_ce() -> *mut zend_class_entry {
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_date_get_timezone_ce() -> *mut zend_class_entry {
-    return date_ce_timezone;
+    return date_ce_timezone.get();
 }
 
 
@@ -4829,12 +4828,12 @@ pub unsafe fn date_register_classes() {
         date_object_get_gc
            ,
     );
-    date_ce_timezone = register_class_DateTimeZone();
-    (*date_ce_timezone).c2rust_unnamed_0.create_object = Some(
+    date_ce_timezone.set(register_class_DateTimeZone());
+    (*date_ce_timezone.get()).c2rust_unnamed_0.create_object = Some(
         date_object_new_timezone,
     )
        ;
-    (*date_ce_timezone).default_object_handlers = date_object_handlers_timezone.as_ptr();
+    (*date_ce_timezone.get()).default_object_handlers = date_object_handlers_timezone.as_ptr();
     memcpy(
         date_object_handlers_timezone.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -6067,14 +6066,14 @@ pub unsafe fn zif_date_create(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut timezone_object,
-                                date_ce_timezone,
+                                date_ce_timezone.get(),
                                 true,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(date_ce_timezone.is_null()) {
-                                    _error = &raw mut (*(*date_ce_timezone).name).val
+                                if php_zend_type_core::ptr_is_present((*date_ce_timezone.as_ptr()).is_null()) {
+                                    _error = &raw mut (*(*date_ce_timezone.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if true {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6197,14 +6196,14 @@ pub unsafe fn zif_date_create_immutable(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut timezone_object,
-                                date_ce_timezone,
+                                date_ce_timezone.get(),
                                 true,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(date_ce_timezone.is_null()) {
-                                    _error = &raw mut (*(*date_ce_timezone).name).val
+                                if php_zend_type_core::ptr_is_present((*date_ce_timezone.as_ptr()).is_null()) {
+                                    _error = &raw mut (*(*date_ce_timezone.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if true {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6363,15 +6362,15 @@ pub unsafe fn zif_date_create_from_format(
                                         if !zend_parse_arg_object(
                                             _arg,
                                             &raw mut timezone_object,
-                                            date_ce_timezone,
+                                            date_ce_timezone.get(),
                                             true,
                                         )
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         {
-                                            if php_zend_type_core::ptr_is_present(date_ce_timezone.is_null()) {
-                                                _error = &raw mut (*(*date_ce_timezone).name).val
+                                            if php_zend_type_core::ptr_is_present((*date_ce_timezone.as_ptr()).is_null()) {
+                                                _error = &raw mut (*(*date_ce_timezone.get()).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if true {
                                                     ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6544,15 +6543,15 @@ pub unsafe fn zif_date_create_immutable_from_format(
                                         if !zend_parse_arg_object(
                                             _arg,
                                             &raw mut timezone_object,
-                                            date_ce_timezone,
+                                            date_ce_timezone.get(),
                                             true,
                                         )
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                         {
-                                            if php_zend_type_core::ptr_is_present(date_ce_timezone.is_null()) {
-                                                _error = &raw mut (*(*date_ce_timezone).name).val
+                                            if php_zend_type_core::ptr_is_present((*date_ce_timezone.as_ptr()).is_null()) {
+                                                _error = &raw mut (*(*date_ce_timezone.get()).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if true {
                                                     ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6689,14 +6688,14 @@ pub unsafe fn zim_DateTime___construct(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut timezone_object,
-                                date_ce_timezone,
+                                date_ce_timezone.get(),
                                 true,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(date_ce_timezone.is_null()) {
-                                    _error = &raw mut (*(*date_ce_timezone).name).val
+                                if php_zend_type_core::ptr_is_present((*date_ce_timezone.as_ptr()).is_null()) {
+                                    _error = &raw mut (*(*date_ce_timezone.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if true {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -6814,14 +6813,14 @@ pub unsafe fn zim_DateTimeImmutable___construct(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut timezone_object,
-                                date_ce_timezone,
+                                date_ce_timezone.get(),
                                 true,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(date_ce_timezone.is_null()) {
-                                    _error = &raw mut (*(*date_ce_timezone).name).val
+                                if php_zend_type_core::ptr_is_present((*date_ce_timezone.as_ptr()).is_null()) {
+                                    _error = &raw mut (*(*date_ce_timezone.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if true {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -7550,7 +7549,7 @@ unsafe fn php_date_initialize_from_hash(
                 return false_0 != 0;
             }
             tzobj = php_timezone_obj_from_obj(
-                (*php_date_instantiate(date_ce_timezone, &raw mut tmp_obj))
+                (*php_date_instantiate(date_ce_timezone.get(), &raw mut tmp_obj))
                     .value
                     .obj as *mut zend_object,
             );
@@ -9472,7 +9471,7 @@ pub unsafe fn zif_date_timezone_get(
     }
     if (*(*dateobj).time).is_localtime != 0 {
         let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
-        php_date_instantiate(date_ce_timezone, return_value);
+        php_date_instantiate(date_ce_timezone.get(), return_value);
         tzobj = php_timezone_obj_from_obj((*return_value).value.obj as *mut zend_object);
         set_timezone_from_timelib_time(tzobj, (*dateobj).time);
     } else {
@@ -9524,7 +9523,7 @@ pub unsafe fn zif_date_timezone_set(
         &raw mut object,
         date_ce_date.get(),
         &raw mut timezone_object,
-        date_ce_timezone,
+        date_ce_timezone.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -9591,13 +9590,13 @@ pub unsafe fn zim_DateTimeImmutable_setTimezone(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut timezone_object,
-                    date_ce_timezone,
+                    date_ce_timezone.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(date_ce_timezone.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*date_ce_timezone.as_ptr()).is_null()) {
                         _error =
-                            &raw mut (*(*date_ce_timezone).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*date_ce_timezone.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -10981,7 +10980,7 @@ pub unsafe fn zif_timezone_open(
         return;
     }
     tzobj = php_timezone_obj_from_obj(
-        (*php_date_instantiate(date_ce_timezone, return_value))
+        (*php_date_instantiate(date_ce_timezone.get(), return_value))
             .value
             .obj as *mut zend_object,
     );
@@ -11193,7 +11192,7 @@ pub unsafe fn zim_DateTimeZone___set_state(
         }
         return;
     }
-    php_date_instantiate(date_ce_timezone, return_value);
+    php_date_instantiate(date_ce_timezone.get(), return_value);
     tzobj = php_timezone_obj_from_obj((*return_value).value.obj as *mut zend_object);
     if !php_date_timezone_initialize_from_hash(&raw mut return_value, &raw mut tzobj, myht) {
         zend_throw_error(
@@ -11433,7 +11432,7 @@ pub unsafe fn zif_timezone_name_get(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_timezone,
+        date_ce_timezone.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -11627,7 +11626,7 @@ pub unsafe fn zif_timezone_offset_get(
         }),
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_timezone,
+        date_ce_timezone.get(),
         &raw mut dateobject,
         date_ce_interface.get(),
     ) as ::core::ffi::c_int
@@ -11694,7 +11693,7 @@ pub unsafe fn zif_timezone_transitions_get(
         }),
         b"O|ll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_timezone,
+        date_ce_timezone.get(),
         &raw mut timestamp_begin,
         &raw mut timestamp_end,
     ) as ::core::ffi::c_int
@@ -12281,7 +12280,7 @@ pub unsafe fn zif_timezone_location_get(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_timezone,
+        date_ce_timezone.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {

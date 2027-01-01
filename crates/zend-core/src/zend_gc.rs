@@ -2663,7 +2663,7 @@ unsafe fn gc_create_destructor_fiber() -> *mut zend_fiber {
     }
     fiber = zobj.value.obj as *mut zend_fiber;
     (*fiber).fci.size = ::core::mem::size_of::<zend_fcall_info>() as usize as size_t;
-    (*fiber).fci_cache.function_handler = &raw mut gc_destructor_fiber as *mut zend_function;
+    (*fiber).fci_cache.function_handler = gc_destructor_fiber.as_ptr() as *mut zend_function;
     (*gc_globals.as_ptr()).dtor_fiber = fiber;
     if (zend_fiber_start(fiber as *mut _, ::core::ptr::null_mut::<zval>()) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int)
@@ -3113,7 +3113,7 @@ unsafe fn zif_gc_destructor_fiber(
         }
     }
 }
-static mut gc_destructor_fiber: zend_internal_function = {
+static gc_destructor_fiber: php_zend_helpers::SyncCell<zend_internal_function> = php_zend_helpers::SyncCell::new({
     _zend_internal_function {
         type_0: ZEND_INTERNAL_FUNCTION as uint8_t,
         arg_flags: [0; 3],
@@ -3138,9 +3138,9 @@ static mut gc_destructor_fiber: zend_internal_function = {
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         reserved: [::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void; 6],
     }
-};
+});
 pub unsafe fn gc_init() {
-    gc_destructor_fiber.function_name = zend_string_init_interned.get()
+    (*gc_destructor_fiber.as_ptr()).function_name = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"gc_destructor_fiber\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"gc_destructor_fiber\0" as *const u8 as *const ::core::ffi::c_char),

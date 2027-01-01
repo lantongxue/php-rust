@@ -326,7 +326,7 @@ fn zend_hash_next_free_element(ht: &HashTable) -> zend_long {
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 pub static le_index_ptr: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-static mut list_destructors: HashTable = _zend_array {
+static list_destructors: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -349,7 +349,7 @@ static mut list_destructors: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub unsafe fn zend_list_insert(
     mut ptr: *mut ::core::ffi::c_void,
     mut type_0: ::core::ffi::c_int,
@@ -474,7 +474,7 @@ unsafe fn zend_resource_dtor(mut res: *mut zend_resource) {
     let mut r: zend_resource = *res;
     (*res).type_0 = -(1 as ::core::ffi::c_int);
     (*res).ptr = NULL;
-    ld = zend_hash_index_find_ptr(&raw mut list_destructors, r.type_0 as zend_ulong)
+    ld = zend_hash_index_find_ptr(list_destructors.as_ptr(), r.type_0 as zend_ulong)
         as *mut zend_rsrc_list_dtors_entry;
     if (*ld).list_dtor_ex.is_some() {
         (*ld).list_dtor_ex.expect("non-null function pointer")(&raw mut r);
@@ -710,7 +710,7 @@ pub unsafe fn plist_entry_destructor(mut zv: *mut zval) {
     if (*res).type_0 >= 0 as ::core::ffi::c_int {
         let mut ld: *mut zend_rsrc_list_dtors_entry =
             ::core::ptr::null_mut::<zend_rsrc_list_dtors_entry>();
-        ld = zend_hash_index_find_ptr(&raw mut list_destructors, (*res).type_0 as zend_ulong)
+        ld = zend_hash_index_find_ptr(list_destructors.as_ptr(), (*res).type_0 as zend_ulong)
             as *mut zend_rsrc_list_dtors_entry;
         if (*ld).plist_dtor_ex.is_some() {
             (*ld).plist_dtor_ex.expect("non-null function pointer")(res);
@@ -833,7 +833,7 @@ unsafe fn zend_clean_module_rsrc_dtors_cb(
 }
 pub unsafe fn zend_clean_module_rsrc_dtors(mut module_number: ::core::ffi::c_int) {
     zend_hash_apply_with_argument(
-        &raw mut list_destructors,
+        list_destructors.as_ptr(),
         Some(
             zend_clean_module_rsrc_dtors_cb
                ,
@@ -859,22 +859,22 @@ pub unsafe fn zend_register_list_destructors_ex(
     (*lde).list_dtor_ex = ld;
     (*lde).plist_dtor_ex = pld;
     (*lde).module_number = module_number;
-    (*lde).resource_id = list_destructors.nNextFreeElement as ::core::ffi::c_int;
+    (*lde).resource_id = (*list_destructors.as_ptr()).nNextFreeElement as ::core::ffi::c_int;
     (*lde).type_name = type_name;
     zv.value.ptr = lde as *mut ::core::ffi::c_void;
     zv.u1.type_info = IS_PTR as uint32_t;
-    if zend_hash_next_index_insert(&raw mut list_destructors, &raw mut zv).is_null() {
+    if zend_hash_next_index_insert(list_destructors.as_ptr(), &raw mut zv).is_null() {
         free(lde as *mut ::core::ffi::c_void);
         return FAILURE as ::core::ffi::c_int;
     }
-    return (list_destructors.nNextFreeElement - 1 as zend_long) as ::core::ffi::c_int;
+    return ((*list_destructors.as_ptr()).nNextFreeElement - 1 as zend_long) as ::core::ffi::c_int;
 }
 pub unsafe fn zend_fetch_list_dtor_id(
     mut type_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut lde: *mut zend_rsrc_list_dtors_entry =
         ::core::ptr::null_mut::<zend_rsrc_list_dtors_entry>();
-    let mut __ht: *const HashTable = &raw mut list_destructors;
+    let mut __ht: *const HashTable = list_destructors.as_ptr();
     let mut _idx: zend_ulong = 0 as zend_ulong;
     let mut _z: *mut zval = (*__ht)
         .c2rust_unnamed
@@ -904,22 +904,22 @@ unsafe fn list_destructors_dtor(mut zv: *mut zval) {
 }
 pub unsafe fn zend_init_rsrc_list_dtors() {
     _zend_hash_init(
-        &raw mut list_destructors,
+        list_destructors.as_ptr(),
         64 as uint32_t,
         Some(list_destructors_dtor),
         true,
     );
-    list_destructors.nNextFreeElement = 1 as zend_long;
+    (*list_destructors.as_ptr()).nNextFreeElement = 1 as zend_long;
 }
 pub unsafe fn zend_destroy_rsrc_list_dtors() {
-    zend_hash_destroy(&raw mut list_destructors);
+    zend_hash_destroy(list_destructors.as_ptr());
 }
 pub unsafe fn zend_rsrc_list_get_rsrc_type(
     mut res: *mut zend_resource,
 ) -> *const ::core::ffi::c_char {
     let mut lde: *mut zend_rsrc_list_dtors_entry =
         ::core::ptr::null_mut::<zend_rsrc_list_dtors_entry>();
-    lde = zend_hash_index_find_ptr(&raw mut list_destructors, (*res).type_0 as zend_ulong)
+    lde = zend_hash_index_find_ptr(list_destructors.as_ptr(), (*res).type_0 as zend_ulong)
         as *mut zend_rsrc_list_dtors_entry;
     if crate::zend_type_core::ptr_is_present(lde.is_null()) {
         return (*lde).type_name;

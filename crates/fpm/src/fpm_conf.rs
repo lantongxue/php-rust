@@ -468,9 +468,9 @@ pub static mut fpm_global_config: fpm_global_config_s = fpm_global_config_s {
 static current_wp: php_zend_helpers::SyncCell<*mut fpm_worker_pool_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<fpm_worker_pool_s>()
     as *mut fpm_worker_pool_s);
 static ini_recursion: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
-static mut ini_filename: *mut ::core::ffi::c_char = ::core::ptr::null::<
+static ini_filename: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
->() as *mut ::core::ffi::c_char;
+>() as *mut ::core::ffi::c_char);
 static ini_lineno: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static ini_include: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
@@ -3147,7 +3147,7 @@ unsafe fn fpm_conf_ini_parser_include(
     if *error != 0 {
         return;
     }
-    let mut filename: *const ::core::ffi::c_char = ini_filename;
+    let mut filename: *const ::core::ffi::c_char = ini_filename.get();
     g.gl_offs = 0 as size_t;
     i = php_glob(inc, PHP_GLOB_ERR | PHP_GLOB_MARK, None, &raw mut g) as size_t;
     if php_zend_type_core::value_is_nonzero(i) {
@@ -3257,7 +3257,7 @@ unsafe fn fpm_conf_ini_parser_section(
             ZLOG_ERROR as ::core::ffi::c_int,
             b"[%s:%d] Unable to alloc a new WorkerPool for worker '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
-            ini_filename,
+            ini_filename.get(),
             ini_lineno.get(),
             &raw mut (*(*section).value.str_0).val as *mut ::core::ffi::c_char,
         );
@@ -3274,7 +3274,7 @@ unsafe fn fpm_conf_ini_parser_section(
             ZLOG_ERROR as ::core::ffi::c_int,
             b"[%s:%d] Unable to alloc memory for configuration name for worker '%s'\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            ini_filename,
+            ini_filename.get(),
             ini_lineno.get(),
             &raw mut (*(*section).value.str_0).val as *mut ::core::ffi::c_char,
         );
@@ -3299,7 +3299,7 @@ unsafe fn fpm_conf_ini_parser_entry(
             ZLOG_ERROR as ::core::ffi::c_int,
             b"[%s:%d] value is NULL for a ZEND_INI_PARSER_ENTRY\0" as *const u8
                 as *const ::core::ffi::c_char,
-            ini_filename,
+            ini_filename.get(),
             ini_lineno.get(),
         );
         *error = 1 as ::core::ffi::c_int;
@@ -3319,7 +3319,7 @@ unsafe fn fpm_conf_ini_parser_entry(
                 ZLOG_ERROR as ::core::ffi::c_int,
                 b"[%s:%d] two includes at the same time !\0" as *const u8
                     as *const ::core::ffi::c_char,
-                ini_filename,
+                ini_filename.get(),
                 ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
@@ -3354,7 +3354,7 @@ unsafe fn fpm_conf_ini_parser_entry(
                     ZLOG_ERROR as ::core::ffi::c_int,
                     b"[%s:%d] the parser for entry '%s' is not defined\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    ini_filename,
+                    ini_filename.get(),
                     ini_lineno.get(),
                     (*parser).name,
                 );
@@ -3374,7 +3374,7 @@ unsafe fn fpm_conf_ini_parser_entry(
                     ZLOG_ERROR as ::core::ffi::c_int,
                     b"[%s:%d] unable to parse value for entry '%s': %s\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    ini_filename,
+                    ini_filename.get(),
                     ini_lineno.get(),
                     (*parser).name,
                     ret,
@@ -3391,7 +3391,7 @@ unsafe fn fpm_conf_ini_parser_entry(
         1514 as ::core::ffi::c_int,
         ZLOG_ERROR as ::core::ffi::c_int,
         b"[%s:%d] unknown entry '%s'\0" as *const u8 as *const ::core::ffi::c_char,
-        ini_filename,
+        ini_filename.get(),
         ini_lineno.get(),
         &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
     );
@@ -3426,7 +3426,7 @@ unsafe fn fpm_conf_ini_parser_array(
                 ZLOG_ERROR as ::core::ffi::c_int,
                 b"[%s:%d] Keys provided to field 'access.suppress_path' are ignored\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                ini_filename,
+                ini_filename.get(),
                 ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
@@ -3442,7 +3442,7 @@ unsafe fn fpm_conf_ini_parser_array(
                 ZLOG_ERROR as ::core::ffi::c_int,
                 b"[%s:%d] Values provided to field 'access.suppress_path' must begin with '/'\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                ini_filename,
+                ini_filename.get(),
                 ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
@@ -3457,7 +3457,7 @@ unsafe fn fpm_conf_ini_parser_array(
             ZLOG_ERROR as ::core::ffi::c_int,
             b"[%s:%d] You must provide a key for field '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
-            ini_filename,
+            ini_filename.get(),
             ini_lineno.get(),
             &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
         );
@@ -3471,7 +3471,7 @@ unsafe fn fpm_conf_ini_parser_array(
             ZLOG_ERROR as ::core::ffi::c_int,
             b"[%s:%d] Array are not allowed in the global section\0" as *const u8
                 as *const ::core::ffi::c_char,
-            ini_filename,
+            ini_filename.get(),
             ini_lineno.get(),
         );
         *error = 1 as ::core::ffi::c_int;
@@ -3490,7 +3490,7 @@ unsafe fn fpm_conf_ini_parser_array(
                 1551 as ::core::ffi::c_int,
                 ZLOG_ERROR as ::core::ffi::c_int,
                 b"[%s:%d] empty value\0" as *const u8 as *const ::core::ffi::c_char,
-                ini_filename,
+                ini_filename.get(),
                 ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
@@ -3556,7 +3556,7 @@ unsafe fn fpm_conf_ini_parser_array(
             ZLOG_ERROR as ::core::ffi::c_int,
             b"[%s:%d] unknown directive '%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
-            ini_filename,
+            ini_filename.get(),
             ini_lineno.get(),
             &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
         );
@@ -3570,7 +3570,7 @@ unsafe fn fpm_conf_ini_parser_array(
             ZLOG_ERROR as ::core::ffi::c_int,
             b"[%s:%d] error while parsing '%s[%s]' : %s\0" as *const u8
                 as *const ::core::ffi::c_char,
-            ini_filename,
+            ini_filename.get(),
             ini_lineno.get(),
             &raw mut (*(*name).value.str_0).val as *mut ::core::ffi::c_char,
             &raw mut (*(*key).value.str_0).val as *mut ::core::ffi::c_char,
@@ -3619,7 +3619,7 @@ unsafe fn fpm_conf_ini_parser(
                 ZLOG_ERROR as ::core::ffi::c_int,
                 b"[%s:%d] Unknown INI syntax\0" as *const u8
                     as *const ::core::ffi::c_char,
-                ini_filename,
+                ini_filename.get(),
                 ini_lineno.get(),
             );
             *error = 1 as ::core::ffi::c_int;
@@ -3681,7 +3681,7 @@ unsafe fn fpm_conf_load_ini_file(
     while nb_read > 0 as ::core::ffi::c_int {
         let mut tmp: ::core::ffi::c_int = 0;
         ini_lineno.set(ini_lineno.get() + (1));
-        ini_filename = filename;
+        ini_filename.set(filename);
         n = 0 as ::core::ffi::c_int;
         loop {
             nb_read = read(
@@ -3735,7 +3735,7 @@ unsafe fn fpm_conf_load_ini_file(
             ),
             &raw mut error as *mut ::core::ffi::c_void,
         ) as ::core::ffi::c_int;
-        ini_filename = filename;
+        ini_filename.set(filename);
         if php_zend_type_core::value_is_nonzero(error) || tmp == FAILURE as ::core::ffi::c_int {
             if php_zend_type_core::ptr_is_present(ini_include.get().is_null()) {
                 free(ini_include.get() as *mut ::core::ffi::c_void);

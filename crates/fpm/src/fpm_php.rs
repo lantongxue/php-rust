@@ -362,9 +362,9 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
-static mut limit_extensions: *mut *mut ::core::ffi::c_char = ::core::ptr::null::<
+static limit_extensions: php_zend_helpers::SyncCell<*mut *mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     *mut ::core::ffi::c_char,
->() as *mut *mut ::core::ffi::c_char;
+>() as *mut *mut ::core::ffi::c_char);
 unsafe fn fpm_php_zend_ini_alter_master(
     mut name: *mut ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_int,
@@ -547,8 +547,8 @@ unsafe fn fpm_php_cleanup(
 ) {
     php_module_shutdown();
     sapi_shutdown();
-    if php_zend_type_core::ptr_is_present(limit_extensions.is_null()) {
-        fpm_worker_pool_free_limit_extensions(limit_extensions);
+    if php_zend_type_core::ptr_is_present((*limit_extensions.as_ptr()).is_null()) {
+        fpm_worker_pool_free_limit_extensions(limit_extensions.get());
     }
 }
 pub unsafe fn fpm_php_soft_quit() {
@@ -579,7 +579,7 @@ pub unsafe extern "C" fn fpm_php_init_child(
         return -(1 as ::core::ffi::c_int);
     }
     if php_zend_type_core::ptr_is_present((*wp).limit_extensions.is_null()) {
-        limit_extensions = (*wp).limit_extensions;
+        limit_extensions.set((*wp).limit_extensions);
         (*wp).limit_extensions = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
     php_child_init();
@@ -592,10 +592,10 @@ pub unsafe fn fpm_php_limit_extensions(
         *mut ::core::ffi::c_char,
     >();
     let mut path_len: size_t = 0;
-    if php_zend_type_core::ptr_is_absent(path.is_null()) || php_zend_type_core::ptr_is_absent(limit_extensions.is_null()) {
+    if php_zend_type_core::ptr_is_absent(path.is_null()) || php_zend_type_core::ptr_is_absent((*limit_extensions.as_ptr()).is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    p = limit_extensions;
+    p = limit_extensions.get();
     path_len = strlen(path);
     while php_zend_type_core::ptr_is_present(p.is_null()) && php_zend_type_core::ptr_is_present((*p).is_null()) {
         let mut ext_len: size_t = strlen(*p);

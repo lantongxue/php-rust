@@ -1054,10 +1054,10 @@ static php_php_import_environment_variables: php_zend_helpers::SyncCell<php_zend
 static mut parent: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 static request_body_fd: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static fpm_is_running: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
-static mut php_optarg: *mut ::core::ffi::c_char = ::core::ptr::null::<
+static php_optarg: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
->() as *mut ::core::ffi::c_char;
-static mut php_optind: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+>() as *mut ::core::ffi::c_char);
+static php_optind: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(1 as ::core::ffi::c_int);
 static mut OPTIONS: [opt_struct; 18] = [
     _opt_struct {
         opt_char: 'c' as i32 as ::core::ffi::c_char,
@@ -2549,7 +2549,7 @@ unsafe fn php_cgi_startup(
 ) -> ::core::ffi::c_int {
     php_c2rust_main::main_main::php_register_internal_extensions_func
         .set(Some(php_sapi::internal_extensions::php_register_internal_extensions));
-    return php_module_startup(sapi_module_0, &raw mut cgi_module_entry)
+    return php_module_startup(sapi_module_0, cgi_module_entry.as_ptr())
         as ::core::ffi::c_int;
 }
 static cgi_sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zend_helpers::SyncCell::new({
@@ -5376,7 +5376,7 @@ pub unsafe fn zif_fpm_get_status(
         return;
     }
 }
-static mut cgi_module_entry: zend_module_entry = {
+static cgi_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -5411,7 +5411,7 @@ static mut cgi_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe fn main_0(
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut ::core::ffi::c_char,
@@ -5433,8 +5433,8 @@ unsafe fn main_0(
         buf: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         len: 0,
     };
-    let mut orig_optind: ::core::ffi::c_int = php_optind;
-    let mut orig_optarg: *mut ::core::ffi::c_char = php_optarg;
+    let mut orig_optind: ::core::ffi::c_int = php_optind.get();
+    let mut orig_optarg: *mut ::core::ffi::c_char = php_optarg.get();
     let mut ini_builder: php_ini_builder = php_ini_builder {
         value: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         length: 0,
@@ -5497,8 +5497,8 @@ unsafe fn main_0(
             argc,
             argv as *const *mut ::core::ffi::c_char,
             &raw const OPTIONS as *const opt_struct,
-            &raw mut php_optarg,
-            &raw mut php_optind,
+            php_optarg.as_ptr(),
+            php_optind.as_ptr(),
             0 as ::core::ffi::c_int,
             2 as ::core::ffi::c_int,
         );
@@ -5513,25 +5513,25 @@ unsafe fn main_0(
                         (*cgi_sapi_module.as_ptr()).php_ini_path_override as *mut ::core::ffi::c_void,
                     );
                 }
-                (*cgi_sapi_module.as_ptr()).php_ini_path_override = strdup(php_optarg);
+                (*cgi_sapi_module.as_ptr()).php_ini_path_override = strdup(php_optarg.get());
             }
             110 => {
                 (*cgi_sapi_module.as_ptr()).php_ini_ignore = 1 as ::core::ffi::c_int;
             }
             100 => {
-                php_ini_builder_define(&raw mut ini_builder, php_optarg);
+                php_ini_builder_define(&raw mut ini_builder, php_optarg.get());
                 (*cgi_sapi_module.as_ptr()).ini_entries = php_ini_builder_finish(
                     &raw mut ini_builder,
                 );
             }
             121 => {
-                fpm_config = php_optarg;
+                fpm_config = php_optarg.get();
             }
             112 => {
-                fpm_prefix = php_optarg;
+                fpm_prefix = php_optarg.get();
             }
             103 => {
-                fpm_pid = php_optarg;
+                fpm_pid = php_optarg.get();
             }
             101 => {
                 use_extended_info = 1 as ::core::ffi::c_int;
@@ -5637,7 +5637,7 @@ unsafe fn main_0(
                 php_request_shutdown(::core::ptr::null_mut::<::core::ffi::c_void>());
                 fcgi_shutdown();
                 exit_status = FPM_EXIT_OK;
-            } else if argc != php_optind {
+            } else if argc != php_optind.get() {
                 cgi_sapi_module.get()
                     .startup
                     .expect("non-null function pointer")(cgi_sapi_module.as_ptr());
@@ -5649,8 +5649,8 @@ unsafe fn main_0(
                 fcgi_shutdown();
                 exit_status = FPM_EXIT_USAGE;
             } else {
-                php_optind = orig_optind;
-                php_optarg = orig_optarg;
+                php_optind.set(orig_optind);
+                php_optarg.set(orig_optarg);
                 (*cgi_sapi_module.as_ptr()).additional_functions = ::core::ptr::null::<
                     zend_function_entry,
                 >();

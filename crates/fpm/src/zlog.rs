@@ -55,7 +55,7 @@ static zlog_fd_is_stderr: php_zend_helpers::SyncCell<bool> = php_zend_helpers::S
 static zlog_level: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(ZLOG_NOTICE as ::core::ffi::c_int);
 static zlog_limit: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(ZLOG_DEFAULT_LIMIT);
 static zlog_buffering: php_zend_helpers::SyncCell<zlog_bool> = php_zend_helpers::SyncCell::new(ZLOG_DEFAULT_BUFFERING as zlog_bool);
-static mut launched: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static launched: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static external_logger: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()>> = php_zend_helpers::SyncCell::new(None);
 static level_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 6]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -91,7 +91,7 @@ pub unsafe fn zlog_get_level_name(
     return level_names[log_level as usize];
 }
 pub unsafe fn zlog_set_launched() {
-    launched = 1 as ::core::ffi::c_int;
+    launched.set(1 as ::core::ffi::c_int);
 }
 pub unsafe fn zlog_print_time(
     mut tv: *mut timeval,
@@ -399,7 +399,7 @@ pub unsafe fn vzlog(
             ) as ssize_t;
         });
     }
-    if !zlog_fd_is_stderr.get() && zlog_fd.get() != -(1 as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(launched)
+    if !zlog_fd_is_stderr.get() && zlog_fd.get() != -(1 as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(launched.get())
         && flags & ZLOG_LEVEL_MASK >= ZLOG_NOTICE as ::core::ffi::c_int
     {
         ({
@@ -859,7 +859,7 @@ unsafe fn zlog_stream_init_internal(
         (*stream)
             .set_use_stderr(
                 (fd < 0 as ::core::ffi::c_int
-                    || fd != STDERR_FILENO && fd != STDOUT_FILENO && php_zend_type_core::value_is_zero(launched)
+                    || fd != STDERR_FILENO && fd != STDOUT_FILENO && php_zend_type_core::value_is_zero(launched.get())
                         && flags & ZLOG_LEVEL_MASK >= ZLOG_NOTICE as ::core::ffi::c_int)
                     as ::core::ffi::c_int as ::core::ffi::c_uint as ::core::ffi::c_uint,
             );

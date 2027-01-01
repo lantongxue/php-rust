@@ -1182,9 +1182,9 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 9]>
     ]);
 pub const MIN_ACCEL_FILES: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const MAX_ACCEL_FILES: ::core::ffi::c_int = 1000000 as ::core::ffi::c_int;
-static mut orig_file_exists: zif_handler = None;
-static mut orig_is_file: zif_handler = None;
-static mut orig_is_readable: zif_handler = None;
+static orig_file_exists: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
+static orig_is_file: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
+static orig_is_readable: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
 unsafe fn validate_api_restriction() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.restrict_api.is_null())
         && php_zend_type_core::value_is_nonzero(*accel_globals.accel_directives.restrict_api as ::core::ffi::c_int)
@@ -2836,7 +2836,7 @@ unsafe fn accel_file_exists(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
-        orig_file_exists.expect("non-null function pointer")(execute_data, return_value);
+        (*orig_file_exists.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     };
 }
 unsafe fn accel_is_file(
@@ -2847,7 +2847,7 @@ unsafe fn accel_is_file(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
-        orig_is_file.expect("non-null function pointer")(execute_data, return_value);
+        (*orig_is_file.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     };
 }
 unsafe fn accel_is_readable(
@@ -2858,7 +2858,7 @@ unsafe fn accel_is_readable(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
-        orig_is_readable.expect("non-null function pointer")(execute_data, return_value);
+        (*orig_is_readable.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     };
 }
 unsafe fn zm_startup_zend_accelerator(
@@ -2910,7 +2910,7 @@ pub unsafe fn zend_accel_override_file_functions() {
                 accel_file_exists,
             );
             if (*old_function).internal_function.handler != accel_handler {
-                orig_file_exists = (*old_function).internal_function.handler;
+                orig_file_exists.set((*old_function).internal_function.handler);
                 (*old_function).internal_function.handler = accel_handler;
             }
         }
@@ -2930,7 +2930,7 @@ pub unsafe fn zend_accel_override_file_functions() {
                 accel_is_file,
             );
             if (*old_function).internal_function.handler != accel_handler {
-                orig_is_file = (*old_function).internal_function.handler;
+                orig_is_file.set((*old_function).internal_function.handler);
                 (*old_function).internal_function.handler = accel_handler;
             }
         }
@@ -2950,7 +2950,7 @@ pub unsafe fn zend_accel_override_file_functions() {
                 accel_is_readable,
             );
             if (*old_function).internal_function.handler != accel_handler {
-                orig_is_readable = (*old_function).internal_function.handler;
+                orig_is_readable.set((*old_function).internal_function.handler);
                 (*old_function).internal_function.handler = accel_handler;
             }
         }

@@ -672,7 +672,7 @@ pub const PSFS_FLAG_FLUSH_INC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_NOTIFY_COMPLETED: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const PHP_STREAM_NOTIFY_SEVERITY_INFO: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut url_stream_wrappers_hash: HashTable = _zend_array {
+static url_stream_wrappers_hash: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -695,7 +695,7 @@ static mut url_stream_wrappers_hash: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 static le_stream: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 static le_pstream: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 static le_stream_filter: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
@@ -714,12 +714,12 @@ pub unsafe fn _php_stream_get_url_stream_wrappers_hash() -> *mut HashTable {
     return if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_wrappers.is_null()) {
         (*file_globals.as_ptr()).stream_wrappers
     } else {
-        &raw mut url_stream_wrappers_hash
+        url_stream_wrappers_hash.as_ptr()
     };
 }
 #[no_mangle]
 pub extern "C" fn php_stream_get_url_stream_wrappers_hash_global() -> *mut HashTable {
-    return &raw mut url_stream_wrappers_hash;
+    return url_stream_wrappers_hash.as_ptr();
 }
 unsafe fn forget_persistent_resource_id_numbers(
     mut el: *mut zval,
@@ -3268,7 +3268,7 @@ pub unsafe fn php_init_stream_wrappers(
         module_number,
     ));
     _zend_hash_init(
-        &raw mut url_stream_wrappers_hash,
+        url_stream_wrappers_hash.as_ptr(),
         8 as uint32_t,
         None,
         true,
@@ -3320,7 +3320,7 @@ pub unsafe fn php_init_stream_wrappers(
     }) as zend_result;
 }
 pub unsafe fn php_shutdown_stream_wrappers(mut module_number: ::core::ffi::c_int) {
-    zend_hash_destroy(&raw mut url_stream_wrappers_hash);
+    zend_hash_destroy(url_stream_wrappers_hash.as_ptr());
     zend_hash_destroy(php_get_stream_filters_hash_global());
     zend_hash_destroy(php_stream_xport_get_hash());
 }
@@ -3364,7 +3364,7 @@ pub unsafe fn php_register_url_stream_wrapper(
         true,
     ) as *mut zend_string;
     ret = (if !zend_hash_add_ptr(
-        &raw mut url_stream_wrappers_hash,
+        url_stream_wrappers_hash.as_ptr(),
         str as *mut zend_string,
         wrapper as *mut ::core::ffi::c_void,
     )
@@ -3381,7 +3381,7 @@ pub unsafe fn php_unregister_url_stream_wrapper(
     mut protocol: *const ::core::ffi::c_char,
 ) -> zend_result {
     return zend_hash_str_del(
-        &raw mut url_stream_wrappers_hash,
+        url_stream_wrappers_hash.as_ptr(),
         protocol,
         strlen(protocol),
     );
@@ -3458,13 +3458,13 @@ unsafe fn clone_wrapper_hash() {
     }) as *mut HashTable;
     _zend_hash_init(
         (*file_globals.as_ptr()).stream_wrappers,
-        zend_hash_num_elements(&url_stream_wrappers_hash),
+        zend_hash_num_elements(&*url_stream_wrappers_hash.as_ptr()),
         None,
         false,
     );
     zend_hash_copy(
         (*file_globals.as_ptr()).stream_wrappers,
-        &raw mut url_stream_wrappers_hash,
+        url_stream_wrappers_hash.as_ptr(),
         None,
     );
 }
@@ -3512,7 +3512,7 @@ pub unsafe extern "C" fn php_stream_locate_url_wrapper(
     let mut wrapper_hash: *const HashTable = if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_wrappers.is_null()) {
         (*file_globals.as_ptr()).stream_wrappers
     } else {
-        &raw mut url_stream_wrappers_hash
+        url_stream_wrappers_hash.as_ptr()
     };
     let mut wrapper: *mut php_stream_wrapper = ::core::ptr::null_mut::<php_stream_wrapper>();
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();

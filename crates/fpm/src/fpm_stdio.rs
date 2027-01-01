@@ -86,8 +86,8 @@ pub const FPM_EV_READ: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
 use crate::fpm_signals::fd_set_blocked as fd_set_blocked;
 static fd_stderr_original: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
-static mut fd_stdout: [::core::ffi::c_int; 2] = [0; 2];
-static mut fd_stderr: [::core::ffi::c_int; 2] = [0; 2];
+static fd_stdout: php_zend_helpers::SyncCell<[::core::ffi::c_int; 2]> = php_zend_helpers::SyncCell::new([0; 2]);
+static fd_stderr: php_zend_helpers::SyncCell<[::core::ffi::c_int; 2]> = php_zend_helpers::SyncCell::new([0; 2]);
 pub unsafe fn fpm_stdio_init_main() -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = open(
         b"/dev/null\0" as *const u8 as *const ::core::ffi::c_char,
@@ -467,7 +467,7 @@ pub unsafe extern "C" fn fpm_stdio_prepare_pipes(
     if 0 as ::core::ffi::c_int == (*(*(*child).wp).config).catch_workers_output {
         return 0 as ::core::ffi::c_int;
     }
-    if 0 as ::core::ffi::c_int > pipe(&raw mut fd_stdout as *mut ::core::ffi::c_int) {
+    if 0 as ::core::ffi::c_int > pipe(fd_stdout.as_ptr() as *mut ::core::ffi::c_int) {
         zlog_ex(
             b"fpm_stdio_prepare_pipes\0" as *const u8 as *const ::core::ffi::c_char,
             295 as ::core::ffi::c_int,
@@ -477,7 +477,7 @@ pub unsafe extern "C" fn fpm_stdio_prepare_pipes(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if 0 as ::core::ffi::c_int > pipe(&raw mut fd_stderr as *mut ::core::ffi::c_int) {
+    if 0 as ::core::ffi::c_int > pipe(fd_stderr.as_ptr() as *mut ::core::ffi::c_int) {
         zlog_ex(
             b"fpm_stdio_prepare_pipes\0" as *const u8 as *const ::core::ffi::c_char,
             300 as ::core::ffi::c_int,
@@ -485,18 +485,18 @@ pub unsafe extern "C" fn fpm_stdio_prepare_pipes(
             b"failed to prepare the stderr pipe\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        close(fd_stdout[0 as ::core::ffi::c_int as usize]);
-        close(fd_stdout[1 as ::core::ffi::c_int as usize]);
+        close((*fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize]);
+        close((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize]);
         return -(1 as ::core::ffi::c_int);
     }
     if 0 as ::core::ffi::c_int
         > fd_set_blocked(
-            fd_stdout[0 as ::core::ffi::c_int as usize],
+            (*fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize],
             0 as ::core::ffi::c_int,
         )
         || 0 as ::core::ffi::c_int
             > fd_set_blocked(
-                fd_stderr[0 as ::core::ffi::c_int as usize],
+                (*fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize],
                 0 as ::core::ffi::c_int,
             )
     {
@@ -506,10 +506,10 @@ pub unsafe extern "C" fn fpm_stdio_prepare_pipes(
             ZLOG_ERROR as ::core::ffi::c_int | 0x100 as ::core::ffi::c_int,
             b"failed to unblock pipes\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        close(fd_stdout[0 as ::core::ffi::c_int as usize]);
-        close(fd_stdout[1 as ::core::ffi::c_int as usize]);
-        close(fd_stderr[0 as ::core::ffi::c_int as usize]);
-        close(fd_stderr[1 as ::core::ffi::c_int as usize]);
+        close((*fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize]);
+        close((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize]);
+        close((*fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize]);
+        close((*fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize]);
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
@@ -521,10 +521,10 @@ pub unsafe extern "C" fn fpm_stdio_parent_use_pipes(
     if 0 as ::core::ffi::c_int == (*(*(*child).wp).config).catch_workers_output {
         return 0 as ::core::ffi::c_int;
     }
-    close(fd_stdout[1 as ::core::ffi::c_int as usize]);
-    close(fd_stderr[1 as ::core::ffi::c_int as usize]);
-    (*child).fd_stdout = fd_stdout[0 as ::core::ffi::c_int as usize];
-    (*child).fd_stderr = fd_stderr[0 as ::core::ffi::c_int as usize];
+    close((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize]);
+    close((*fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize]);
+    (*child).fd_stdout = (*fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize];
+    (*child).fd_stderr = (*fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize];
     fpm_event_set(
         &raw mut (*child).ev_stdout,
         (*child).fd_stdout,
@@ -556,21 +556,21 @@ pub unsafe extern "C" fn fpm_stdio_discard_pipes(
     if 0 as ::core::ffi::c_int == (*(*(*child).wp).config).catch_workers_output {
         return 0 as ::core::ffi::c_int;
     }
-    close(fd_stdout[1 as ::core::ffi::c_int as usize]);
-    close(fd_stderr[1 as ::core::ffi::c_int as usize]);
-    close(fd_stdout[0 as ::core::ffi::c_int as usize]);
-    close(fd_stderr[0 as ::core::ffi::c_int as usize]);
+    close((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize]);
+    close((*fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize]);
+    close((*fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize]);
+    close((*fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize]);
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_child_use_pipes(mut child: *mut fpm_child_s) {
     if (*(*(*child).wp).config).catch_workers_output != 0 {
-        dup2(fd_stdout[1 as ::core::ffi::c_int as usize], STDOUT_FILENO);
-        dup2(fd_stderr[1 as ::core::ffi::c_int as usize], STDERR_FILENO);
-        close(fd_stdout[0 as ::core::ffi::c_int as usize]);
-        close(fd_stdout[1 as ::core::ffi::c_int as usize]);
-        close(fd_stderr[0 as ::core::ffi::c_int as usize]);
-        close(fd_stderr[1 as ::core::ffi::c_int as usize]);
+        dup2((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize], STDOUT_FILENO);
+        dup2((*fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize], STDERR_FILENO);
+        close((*fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize]);
+        close((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize]);
+        close((*fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize]);
+        close((*fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize]);
     } else {
         dup2(STDOUT_FILENO, STDERR_FILENO);
     };

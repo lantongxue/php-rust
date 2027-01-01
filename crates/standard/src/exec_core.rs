@@ -2,7 +2,7 @@
 
 //! Safe kernels for ext/standard exec.c escapeshellcmd/arg. The
 //! unsafe adapter in ext_standard_exec.rs owns the zend_string
-//! allocation, the cmd_max_len checks and the libc mblen call
+//! allocation, the cmd_max_len.get() checks and the libc mblen call
 //! (locale multibyte length, passed in as a closure over the
 //! remaining input). Kernels write into a caller-sized buffer
 //! (2*len for cmd, 4*len+2 for arg) and return the output length;
