@@ -325,7 +325,7 @@ fn zend_hash_next_free_element(ht: &HashTable) -> zend_long {
 }
 use php_zend_helpers::zend_hash_index_find_ptr;
 
-pub static mut le_index_ptr: ::core::ffi::c_int = 0;
+pub static le_index_ptr: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static mut list_destructors: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,

@@ -94,7 +94,7 @@ static mut global_orig_handlers: [zend_signal_entry_t; 65] = [_zend_signal_entry
     flags: 0,
     handler: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
 }; 65];
-static mut global_sigmask: sigset_t = __sigset_t { __val: [0; 16] };
+static global_sigmask: php_zend_helpers::SyncCell<sigset_t> = php_zend_helpers::SyncCell::new(__sigset_t { __val: [0; 16] });
 unsafe fn zend_signal_handler_defer(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
@@ -167,7 +167,7 @@ pub unsafe fn zend_signal_handler_unblock() {
         let mut oldmask: sigset_t = __sigset_t { __val: [0; 16] };
         sigprocmask(
             0 as ::core::ffi::c_int,
-            &raw mut global_sigmask,
+            global_sigmask.as_ptr(),
             &raw mut oldmask,
         );
         queue = zend_signal_globals.phead;
@@ -279,7 +279,7 @@ pub unsafe fn zend_sigaction(
             ::core::mem::transmute::<*mut ::core::ffi::c_void, __sighandler_t>(
                 zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].handler,
             );
-        (*oldact).sa_mask = global_sigmask as __sigset_t;
+        (*oldact).sa_mask = global_sigmask.get() as __sigset_t;
     }
     if crate::zend_type_core::ptr_is_present(act.is_null()) {
         zend_signal_globals.handlers[(signo - 1 as ::core::ffi::c_int) as usize].flags =
@@ -328,7 +328,7 @@ pub unsafe fn zend_sigaction(
                    ,
             )
                ;
-            sa.sa_mask = global_sigmask as __sigset_t;
+            sa.sa_mask = global_sigmask.get() as __sigset_t;
         }
         if sigaction(signo, &raw mut sa, ::core::ptr::null_mut::<sigaction>())
             < 0 as ::core::ffi::c_int
@@ -366,7 +366,7 @@ pub unsafe fn zend_signal(
     );
     sa.sa_flags = 0 as ::core::ffi::c_int;
     sa.__sigaction_handler.sa_handler = handler as __sighandler_t;
-    sa.sa_mask = global_sigmask as __sigset_t;
+    sa.sa_mask = global_sigmask.get() as __sigset_t;
     zend_sigaction(signo, &raw mut sa, ::core::ptr::null_mut::<sigaction>());
 }
 unsafe fn zend_signal_register(
@@ -399,7 +399,7 @@ unsafe fn zend_signal_register(
         }
         sa.sa_flags = SA_SIGINFO;
         sa.__sigaction_handler.sa_sigaction = handler;
-        sa.sa_mask = global_sigmask as __sigset_t;
+        sa.sa_mask = global_sigmask.get() as __sigset_t;
         if sigaction(signo, &raw mut sa, ::core::ptr::null_mut::<sigaction>())
             < 0 as ::core::ffi::c_int
         {
@@ -571,20 +571,20 @@ pub unsafe fn zend_signal_init() {
 }
 pub unsafe fn zend_signal_startup() {
     zend_signal_globals_ctor(&raw mut zend_signal_globals);
-    sigfillset(&raw mut global_sigmask);
-    sigdelset(&raw mut global_sigmask, SIGILL);
-    sigdelset(&raw mut global_sigmask, SIGABRT);
-    sigdelset(&raw mut global_sigmask, SIGFPE);
-    sigdelset(&raw mut global_sigmask, SIGKILL);
-    sigdelset(&raw mut global_sigmask, SIGSEGV);
-    sigdelset(&raw mut global_sigmask, SIGCONT);
-    sigdelset(&raw mut global_sigmask, SIGSTOP);
-    sigdelset(&raw mut global_sigmask, SIGTSTP);
-    sigdelset(&raw mut global_sigmask, SIGTTIN);
-    sigdelset(&raw mut global_sigmask, SIGTTOU);
-    sigdelset(&raw mut global_sigmask, SIGBUS);
-    sigdelset(&raw mut global_sigmask, SIGSYS);
-    sigdelset(&raw mut global_sigmask, SIGTRAP);
+    sigfillset(global_sigmask.as_ptr());
+    sigdelset(global_sigmask.as_ptr(), SIGILL);
+    sigdelset(global_sigmask.as_ptr(), SIGABRT);
+    sigdelset(global_sigmask.as_ptr(), SIGFPE);
+    sigdelset(global_sigmask.as_ptr(), SIGKILL);
+    sigdelset(global_sigmask.as_ptr(), SIGSEGV);
+    sigdelset(global_sigmask.as_ptr(), SIGCONT);
+    sigdelset(global_sigmask.as_ptr(), SIGSTOP);
+    sigdelset(global_sigmask.as_ptr(), SIGTSTP);
+    sigdelset(global_sigmask.as_ptr(), SIGTTIN);
+    sigdelset(global_sigmask.as_ptr(), SIGTTOU);
+    sigdelset(global_sigmask.as_ptr(), SIGBUS);
+    sigdelset(global_sigmask.as_ptr(), SIGSYS);
+    sigdelset(global_sigmask.as_ptr(), SIGTRAP);
     zend_signal_init();
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

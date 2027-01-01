@@ -385,7 +385,7 @@ fn dummy_internal_encoding_setter(
 ) -> zend_result {
     return FAILURE;
 }
-static mut multibyte_functions_dummy: zend_multibyte_functions = _zend_multibyte_functions {
+static multibyte_functions_dummy: php_zend_helpers::SyncCell<zend_multibyte_functions> = php_zend_helpers::SyncCell::new(_zend_multibyte_functions {
     provider_name: ::core::ptr::null::<::core::ffi::c_char>(),
     encoding_fetcher: None,
     encoding_name_getter: None,
@@ -395,8 +395,8 @@ static mut multibyte_functions_dummy: zend_multibyte_functions = _zend_multibyte
     encoding_list_parser: None,
     internal_encoding_getter: None,
     internal_encoding_setter: None,
-};
-static mut multibyte_functions: zend_multibyte_functions = {
+});
+static multibyte_functions: php_zend_helpers::SyncCell<zend_multibyte_functions> = php_zend_helpers::SyncCell::new({
     _zend_multibyte_functions {
         provider_name: ::core::ptr::null::<::core::ffi::c_char>(),
         encoding_fetcher: Some(
@@ -431,62 +431,57 @@ static mut multibyte_functions: zend_multibyte_functions = {
                ,
         ),
     }
-};
-pub static mut zend_multibyte_encoding_utf32be: *const zend_encoding =
-    b"UTF-32BE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
-pub static mut zend_multibyte_encoding_utf32le: *const zend_encoding =
-    b"UTF-32LE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
-pub static mut zend_multibyte_encoding_utf16be: *const zend_encoding =
-    b"UTF-16BE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
-pub static mut zend_multibyte_encoding_utf16le: *const zend_encoding =
-    b"UTF-32LE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
-pub static mut zend_multibyte_encoding_utf8: *const zend_encoding =
-    b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
+});
+pub static zend_multibyte_encoding_utf32be: php_zend_helpers::SyncCell<*const zend_encoding> = php_zend_helpers::SyncCell::new(b"UTF-32BE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding);
+pub static zend_multibyte_encoding_utf32le: php_zend_helpers::SyncCell<*const zend_encoding> = php_zend_helpers::SyncCell::new(b"UTF-32LE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding);
+pub static zend_multibyte_encoding_utf16be: php_zend_helpers::SyncCell<*const zend_encoding> = php_zend_helpers::SyncCell::new(b"UTF-16BE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding);
+pub static zend_multibyte_encoding_utf16le: php_zend_helpers::SyncCell<*const zend_encoding> = php_zend_helpers::SyncCell::new(b"UTF-32LE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding);
+pub static zend_multibyte_encoding_utf8: php_zend_helpers::SyncCell<*const zend_encoding> = php_zend_helpers::SyncCell::new(b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding);
 pub unsafe fn zend_multibyte_set_functions(
     mut functions: *const zend_multibyte_functions,
 ) -> zend_result {
-    zend_multibyte_encoding_utf32be = (*functions)
+    zend_multibyte_encoding_utf32be.set((*functions)
         .encoding_fetcher
         .expect("non-null function pointer")(
         b"UTF-32BE\0" as *const u8 as *const ::core::ffi::c_char,
-    );
-    if crate::zend_type_core::ptr_is_absent(zend_multibyte_encoding_utf32be.is_null()) {
+    ));
+    if crate::zend_type_core::ptr_is_absent((*zend_multibyte_encoding_utf32be.as_ptr()).is_null()) {
         return FAILURE;
     }
-    zend_multibyte_encoding_utf32le = (*functions)
+    zend_multibyte_encoding_utf32le.set((*functions)
         .encoding_fetcher
         .expect("non-null function pointer")(
         b"UTF-32LE\0" as *const u8 as *const ::core::ffi::c_char,
-    );
-    if crate::zend_type_core::ptr_is_absent(zend_multibyte_encoding_utf32le.is_null()) {
+    ));
+    if crate::zend_type_core::ptr_is_absent((*zend_multibyte_encoding_utf32le.as_ptr()).is_null()) {
         return FAILURE;
     }
-    zend_multibyte_encoding_utf16be = (*functions)
+    zend_multibyte_encoding_utf16be.set((*functions)
         .encoding_fetcher
         .expect("non-null function pointer")(
         b"UTF-16BE\0" as *const u8 as *const ::core::ffi::c_char,
-    );
-    if crate::zend_type_core::ptr_is_absent(zend_multibyte_encoding_utf16be.is_null()) {
+    ));
+    if crate::zend_type_core::ptr_is_absent((*zend_multibyte_encoding_utf16be.as_ptr()).is_null()) {
         return FAILURE;
     }
-    zend_multibyte_encoding_utf16le = (*functions)
+    zend_multibyte_encoding_utf16le.set((*functions)
         .encoding_fetcher
         .expect("non-null function pointer")(
         b"UTF-16LE\0" as *const u8 as *const ::core::ffi::c_char,
-    );
-    if crate::zend_type_core::ptr_is_absent(zend_multibyte_encoding_utf16le.is_null()) {
+    ));
+    if crate::zend_type_core::ptr_is_absent((*zend_multibyte_encoding_utf16le.as_ptr()).is_null()) {
         return FAILURE;
     }
-    zend_multibyte_encoding_utf8 = (*functions)
+    zend_multibyte_encoding_utf8.set((*functions)
         .encoding_fetcher
         .expect("non-null function pointer")(
         b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
-    );
-    if crate::zend_type_core::ptr_is_absent(zend_multibyte_encoding_utf8.is_null()) {
+    ));
+    if crate::zend_type_core::ptr_is_absent((*zend_multibyte_encoding_utf8.as_ptr()).is_null()) {
         return FAILURE;
     }
-    multibyte_functions_dummy = multibyte_functions;
-    multibyte_functions = *functions;
+    multibyte_functions_dummy.set(multibyte_functions.get());
+    multibyte_functions.set(*functions);
     let mut value: *const ::core::ffi::c_char = zend_ini_string(
         b"zend.script_encoding\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
@@ -496,11 +491,11 @@ pub unsafe fn zend_multibyte_set_functions(
     return SUCCESS;
 }
 pub unsafe fn zend_multibyte_restore_functions() {
-    multibyte_functions = multibyte_functions_dummy;
+    multibyte_functions.set(multibyte_functions_dummy.get());
 }
 pub unsafe fn zend_multibyte_get_functions() -> *const zend_multibyte_functions {
-    return if crate::zend_type_core::ptr_is_present(multibyte_functions.provider_name.is_null()) {
-        &raw mut multibyte_functions
+    return if crate::zend_type_core::ptr_is_present((*multibyte_functions.as_ptr()).provider_name.is_null()) {
+        multibyte_functions.as_ptr()
     } else {
         ::core::ptr::null_mut::<zend_multibyte_functions>()
     };
@@ -508,21 +503,21 @@ pub unsafe fn zend_multibyte_get_functions() -> *const zend_multibyte_functions 
 pub unsafe fn zend_multibyte_fetch_encoding(
     mut name: *const ::core::ffi::c_char,
 ) -> *const zend_encoding {
-    return multibyte_functions
+    return multibyte_functions.get()
         .encoding_fetcher
         .expect("non-null function pointer")(name);
 }
 pub unsafe fn zend_multibyte_get_encoding_name(
     mut encoding: *const zend_encoding,
 ) -> *const ::core::ffi::c_char {
-    return multibyte_functions
+    return multibyte_functions.get()
         .encoding_name_getter
         .expect("non-null function pointer")(encoding);
 }
 pub unsafe fn zend_multibyte_check_lexer_compatibility(
     mut encoding: *const zend_encoding,
 ) -> ::core::ffi::c_int {
-    return multibyte_functions
+    return multibyte_functions.get()
         .lexer_compatibility_checker
         .expect("non-null function pointer")(encoding) as ::core::ffi::c_int;
 }
@@ -532,7 +527,7 @@ pub unsafe fn zend_multibyte_encoding_detector(
     mut list: *mut *const zend_encoding,
     mut list_size: size_t,
 ) -> *const zend_encoding {
-    return multibyte_functions
+    return multibyte_functions.get()
         .encoding_detector
         .expect("non-null function pointer")(string, length, list, list_size);
 }
@@ -544,7 +539,7 @@ pub unsafe fn zend_multibyte_encoding_converter(
     mut encoding_to: *const zend_encoding,
     mut encoding_from: *const zend_encoding,
 ) -> size_t {
-    return multibyte_functions
+    return multibyte_functions.get()
         .encoding_converter
         .expect("non-null function pointer")(
         to,
@@ -562,7 +557,7 @@ pub unsafe fn zend_multibyte_parse_encoding_list(
     mut return_size: *mut size_t,
     mut persistent: bool,
 ) -> zend_result {
-    return multibyte_functions
+    return multibyte_functions.get()
         .encoding_list_parser
         .expect("non-null function pointer")(
         encoding_list,
@@ -573,7 +568,7 @@ pub unsafe fn zend_multibyte_parse_encoding_list(
     );
 }
 pub unsafe fn zend_multibyte_get_internal_encoding() -> *const zend_encoding {
-    return multibyte_functions
+    return multibyte_functions.get()
         .internal_encoding_getter
         .expect("non-null function pointer")();
 }
@@ -595,7 +590,7 @@ pub unsafe fn zend_multibyte_set_script_encoding(
 pub unsafe fn zend_multibyte_set_internal_encoding(
     mut encoding: *const zend_encoding,
 ) -> zend_result {
-    return multibyte_functions
+    return multibyte_functions.get()
         .internal_encoding_setter
         .expect("non-null function pointer")(encoding);
 }

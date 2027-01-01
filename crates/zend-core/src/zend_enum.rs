@@ -1286,7 +1286,7 @@ unsafe fn register_class_BackedEnum(
 }
 pub static zend_ce_unit_enum: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_backed_enum: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut zend_enum_object_handlers: zend_object_handlers = _zend_object_handlers {
+pub static zend_enum_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1313,7 +1313,7 @@ pub static mut zend_enum_object_handlers: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn zend_enum_new(
     mut result: *mut zval,
     mut ce: *mut zend_class_entry,
@@ -1585,12 +1585,12 @@ pub unsafe fn zend_register_enum_ce() {
     )
        ;
     memcpy(
-        &raw mut zend_enum_object_handlers as *mut ::core::ffi::c_void,
+        zend_enum_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_enum_object_handlers.clone_obj = None;
-    zend_enum_object_handlers.compare = Some(
+    (*zend_enum_object_handlers.as_ptr()).clone_obj = None;
+    (*zend_enum_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -1641,7 +1641,7 @@ pub unsafe fn zend_enum_add_interfaces(mut ce: *mut zend_class_entry) {
             false,
         ) as *mut zend_string;
     }
-    (*ce).default_object_handlers = &raw mut zend_enum_object_handlers;
+    (*ce).default_object_handlers = zend_enum_object_handlers.as_ptr();
 }
 pub unsafe fn zend_enum_build_backed_enum_table(
     mut ce: *mut zend_class_entry,
@@ -2754,7 +2754,7 @@ pub unsafe fn zend_register_internal_enum(
         );
         zend_class_implements(ce, 1 as ::core::ffi::c_int, zend_ce_backed_enum.get());
     }
-    (*ce).default_object_handlers = &raw mut zend_enum_object_handlers;
+    (*ce).default_object_handlers = zend_enum_object_handlers.as_ptr();
     return ce;
 }
 unsafe fn create_enum_case_ast(

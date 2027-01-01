@@ -375,8 +375,8 @@ pub static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int = 0;
 #[no_mangle]
 pub static mut zend_observer_fcall_internal_function_extension: ::core::ffi::c_int = 0;
 pub static zend_observer_errors_observed: php_zend_helpers::SyncStatic<bool> = php_zend_helpers::SyncStatic(false);
-pub static mut zend_observer_function_declared_observed: bool = false;
-pub static mut zend_observer_class_linked_observed: bool = false;
+pub static zend_observer_function_declared_observed: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
+pub static zend_observer_class_linked_observed: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 pub unsafe fn zend_observer_fcall_register(mut init: zend_observer_fcall_init) {
     zend_llist_add_element(
         zend_observers_fcall_list.as_ptr(),
@@ -961,7 +961,7 @@ pub unsafe fn zend_observer_fcall_end_all() {
 pub unsafe fn zend_observer_function_declared_register(
     mut cb: zend_observer_function_declared_cb,
 ) {
-    zend_observer_function_declared_observed = true_0 != 0;
+    zend_observer_function_declared_observed.set(true_0 != 0);
     zend_llist_add_element(
         zend_observer_function_declared_callbacks.as_ptr(),
         &raw mut cb as *const ::core::ffi::c_void,
@@ -986,7 +986,7 @@ pub unsafe fn _zend_observer_function_declared_notify(
 pub unsafe fn zend_observer_class_linked_register(
     mut cb: zend_observer_class_linked_cb,
 ) {
-    zend_observer_class_linked_observed = true_0 != 0;
+    zend_observer_class_linked_observed.set(true_0 != 0);
     zend_llist_add_element(
         zend_observer_class_linked_callbacks.as_ptr(),
         &raw mut cb as *const ::core::ffi::c_void,

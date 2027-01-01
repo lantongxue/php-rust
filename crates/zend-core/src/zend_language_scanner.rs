@@ -780,7 +780,7 @@ unsafe fn encoding_filter_script_to_intermediate(
         to_length,
         from,
         from_length,
-        zend_multibyte_encoding_utf8,
+        zend_multibyte_encoding_utf8.get(),
         language_scanner_globals.script_encoding,
     );
 }
@@ -796,7 +796,7 @@ unsafe fn encoding_filter_intermediate_to_script(
         from,
         from_length,
         language_scanner_globals.script_encoding,
-        zend_multibyte_encoding_utf8,
+        zend_multibyte_encoding_utf8.get(),
     );
 }
 unsafe fn encoding_filter_intermediate_to_internal(
@@ -812,7 +812,7 @@ unsafe fn encoding_filter_intermediate_to_internal(
         from,
         from_length,
         internal_encoding,
-        zend_multibyte_encoding_utf8,
+        zend_multibyte_encoding_utf8.get(),
     );
 }
 unsafe fn _yy_push_state(mut new_state: ::core::ffi::c_int) {
@@ -1071,15 +1071,15 @@ unsafe fn zend_multibyte_detect_utf_encoding(
     }
     if wchar_size == 2 as ::core::ffi::c_int {
         return if crate::zend_type_core::value_is_nonzero(le) {
-            zend_multibyte_encoding_utf16le
+            zend_multibyte_encoding_utf16le.get()
         } else {
-            zend_multibyte_encoding_utf16be
+            zend_multibyte_encoding_utf16be.get()
         };
     } else {
         return if crate::zend_type_core::value_is_nonzero(le) {
-            zend_multibyte_encoding_utf32le
+            zend_multibyte_encoding_utf32le.get()
         } else {
-            zend_multibyte_encoding_utf32be
+            zend_multibyte_encoding_utf32be.get()
         };
     };
 }
@@ -1099,7 +1099,7 @@ unsafe fn zend_multibyte_detect_unicode() -> *const zend_encoding {
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) == 0
     {
-        script_encoding = zend_multibyte_encoding_utf32be;
+        script_encoding = zend_multibyte_encoding_utf32be.get();
         bom_size = (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int;
     } else if memcmp(
@@ -1108,7 +1108,7 @@ unsafe fn zend_multibyte_detect_unicode() -> *const zend_encoding {
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) == 0
     {
-        script_encoding = zend_multibyte_encoding_utf32le;
+        script_encoding = zend_multibyte_encoding_utf32le.get();
         bom_size = (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int;
     } else if memcmp(
@@ -1117,7 +1117,7 @@ unsafe fn zend_multibyte_detect_unicode() -> *const zend_encoding {
         (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t).wrapping_sub(1 as size_t),
     ) == 0
     {
-        script_encoding = zend_multibyte_encoding_utf16be;
+        script_encoding = zend_multibyte_encoding_utf16be.get();
         bom_size = (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int;
     } else if memcmp(
@@ -1126,7 +1126,7 @@ unsafe fn zend_multibyte_detect_unicode() -> *const zend_encoding {
         (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t).wrapping_sub(1 as size_t),
     ) == 0
     {
-        script_encoding = zend_multibyte_encoding_utf16le;
+        script_encoding = zend_multibyte_encoding_utf16le.get();
         bom_size = (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int;
     } else if memcmp(
@@ -1135,7 +1135,7 @@ unsafe fn zend_multibyte_detect_unicode() -> *const zend_encoding {
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t).wrapping_sub(1 as size_t),
     ) == 0
     {
-        script_encoding = zend_multibyte_encoding_utf8;
+        script_encoding = zend_multibyte_encoding_utf8.get();
         bom_size = (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int;
     }

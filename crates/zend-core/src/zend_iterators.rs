@@ -177,7 +177,7 @@ use php_zend_helpers::zend_gc_delref;
 use php_zend_helpers::sys::{memset, strlen};
 use php_zend_helpers::core_api2::zend_objects_store_del;
 
-static mut zend_iterator_class_entry: zend_class_entry = _zend_class_entry {
+static zend_iterator_class_entry: php_zend_helpers::SyncCell<zend_class_entry> = php_zend_helpers::SyncCell::new(_zend_class_entry {
     type_0: 0,
     name: ::core::ptr::null::<zend_string>() as *mut zend_string,
     c2rust_unnamed: C2RustUnnamed_13 {
@@ -315,7 +315,7 @@ static mut zend_iterator_class_entry: zend_class_entry = _zend_class_entry {
             line_end: 0,
         },
     },
-};
+});
 static iterator_object_handlers: php_zend_helpers::SyncStatic<zend_object_handlers> = php_zend_helpers::SyncStatic({
     _zend_object_handlers {
         offset: 0 as ::core::ffi::c_int,
@@ -351,19 +351,19 @@ static iterator_object_handlers: php_zend_helpers::SyncStatic<zend_object_handle
 });
 pub unsafe fn zend_register_iterator_wrapper() {
     memset(
-        &raw mut zend_iterator_class_entry as *mut ::core::ffi::c_void,
+        zend_iterator_class_entry.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    zend_iterator_class_entry.name = zend_string_init_interned.expect("non-null function pointer")(
+    (*zend_iterator_class_entry.as_ptr()).name = zend_string_init_interned.expect("non-null function pointer")(
         b"__iterator_wrapper\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"__iterator_wrapper\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    zend_iterator_class_entry.default_object_handlers = &raw const std_object_handlers as *const _;
-    zend_iterator_class_entry.info.internal.builtin_functions =
+    (*zend_iterator_class_entry.as_ptr()).default_object_handlers = &raw const std_object_handlers as *const _;
+    (*zend_iterator_class_entry.as_ptr()).info.internal.builtin_functions =
         ::core::ptr::null::<_zend_function_entry>();
-    zend_iterator_class_entry.default_object_handlers = &raw const iterator_object_handlers as *const _;
+    (*zend_iterator_class_entry.as_ptr()).default_object_handlers = &raw const iterator_object_handlers as *const _;
 }
 unsafe fn iter_wrapper_free(mut object: *mut zend_object) {
     let mut iter: *mut zend_object_iterator = object as *mut zend_object_iterator;
@@ -389,7 +389,7 @@ unsafe fn iter_wrapper_get_gc(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_iterator_init(mut iter: *mut zend_object_iterator) {
-    zend_object_std_init(&raw mut (*iter).std, &raw mut zend_iterator_class_entry);
+    zend_object_std_init(&raw mut (*iter).std, zend_iterator_class_entry.as_ptr());
 }
 pub unsafe fn zend_iterator_dtor(mut iter: *mut zend_object_iterator) {
     if zend_gc_delref(&mut (*iter).std.gc) > 0 as uint32_t {
