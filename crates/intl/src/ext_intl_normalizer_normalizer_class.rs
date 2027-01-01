@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_string_init_interned;
 use crate::ext_intl_normalizer_normalizer_normalize::zif_normalizer_get_raw_decomposition;
 use crate::ext_intl_normalizer_normalizer_normalize::zif_normalizer_is_normalized;
 use crate::ext_intl_normalizer_normalizer_normalize::zif_normalizer_normalize;
@@ -25,9 +26,8 @@ pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_
 
 extern "C" {
     // ext_intl_normalizer_normalizer_normalize.rs
-    // zend_string_init_interned is a function-pointer variable
+    // zend_string_init_interned.get() is a function-pointer variable
     // in Zend (zend_string.h), not a function.
-    static mut zend_string_init_interned: php_zend_layout::OptRustFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
@@ -170,11 +170,11 @@ pub static Normalizer_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> 
 unsafe fn register_class_normalizer() -> *mut zend_class_entry {
     // INIT_CLASS_ENTRY(ce, "Normalizer", class_Normalizer_methods)
     let mut ce: zend_class_entry = ::core::mem::zeroed();
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Normalizer\0".as_ptr() as *const ::core::ffi::c_char,
         10,
         true,
-    );
+    ) as *mut _;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.builtin_functions = &raw const CLASS_NORMALIZER_METHODS as *const zend_function_entry;
     let class_entry =
@@ -199,11 +199,11 @@ unsafe fn register_class_normalizer() -> *mut zend_class_entry {
             u1: IS_LONG,
             u2: 0,
         };
-        let const_name = zend_string_init_interned.expect("non-null function pointer")(
+        let const_name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             name.as_ptr() as *const ::core::ffi::c_char,
             name.len() - 1,
             true,
-        );
+        ) as *mut _;
         zend_declare_typed_class_constant(
             class_entry,
             const_name,

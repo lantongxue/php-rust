@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_string_init_interned;
 use crate::ext_intl_locale_locale_methods::zif_locale_accept_from_http;
 use crate::ext_intl_locale_locale_methods::zif_locale_add_likely_subtags;
 use crate::ext_intl_locale_locale_methods::zif_locale_canonicalize;
@@ -39,7 +40,6 @@ pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler,
 pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 
 extern "C" {
-    static mut zend_string_init_interned: php_zend_layout::OptRustFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
@@ -381,24 +381,24 @@ pub static Locale_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = ph
 
 unsafe fn register_class_locale() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = ::core::mem::zeroed();
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Locale\0".as_ptr() as *const ::core::ffi::c_char,
         6,
         true,
-    );
+    ) as *mut _;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.builtin_functions = &raw const CLASS_LOCALE_METHODS as *const zend_function_entry;
     let class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, ::core::ptr::null_mut(), 0);
 
     // Typed class constants (locale_arginfo.h order).
-    let interned = zend_string_init_interned.expect("non-null function pointer");
+    let interned = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer");
     let declare = |name: &[u8], mut value: zval, type_mask: u32| {
         let const_name = interned(
             name.as_ptr() as *const ::core::ffi::c_char,
             name.len() - 1,
             true,
-        );
+        ) as *mut _;
         zend_declare_typed_class_constant(
             class_entry,
             const_name,
@@ -445,7 +445,7 @@ unsafe fn register_class_locale() -> *mut zend_class_entry {
         declare(
             name,
             zval {
-                value: zend_value { str_0: s },
+                value: zend_value { str_0: s as *mut _ },
                 // interned string: IS_INTERNED_STRING_EX = IS_STRING
                 u1: IS_STRING,
                 u2: 0,

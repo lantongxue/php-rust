@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_known_strings;
 // Round 521 stage 4: shared plumbing for NumberFormatter +
 // MessageFormatter + IntlListFormatter hand translations
 // (upstream formatter/*.c and listformatter/*.c are C binding
@@ -216,20 +217,19 @@ pub unsafe fn add_deprecated_since_83(class_const: *mut ::core::ffi::c_void) {
             offset: u32,
             lineno: u32,
         ) -> *mut zend_attribute;
-        static mut zend_known_strings: *mut *mut zend_string;
     }
     let attributes = (class_const as *mut u8).add(24) as *mut *mut ::core::ffi::c_void;
     let attr = zend_add_attribute(
         attributes,
-        *zend_known_strings.offset(78), // ZEND_STR_DEPRECATED_CAPITALIZED
+        (*(*zend_known_strings.as_ptr()).offset(78) as *mut _), // ZEND_STR_DEPRECATED_CAPITALIZED
         1,
         1, // ZEND_ATTRIBUTE_PERSISTENT
         0,
         0,
     );
-    (*attr).args[0].value.value.str_0 = *zend_known_strings.offset(85); // ZEND_STR_8_DOT_3
+    (*attr).args[0].value.value.str_0 = (*(*zend_known_strings.as_ptr()).offset(85) as *mut _); // ZEND_STR_8_DOT_3
     (*attr).args[0].value.u1 = IS_STRING;
-    (*attr).args[0].name = *zend_known_strings.offset(79); // ZEND_STR_SINCE
+    (*attr).args[0].name = (*(*zend_known_strings.as_ptr()).offset(79) as *mut _); // ZEND_STR_SINCE
 }
 
 /// intl_error_reset(NULL) + INTL_METHOD_INIT_VARS prologue is

@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_known_strings;
 // Round 518 stage 1: hand translation (ext/intl C++ has no c2rust
 // path; user decision: translate C/C++ to Rust, bind ICU via its
 // C API, never compile/link ext/intl C++ as-is).
@@ -54,7 +55,6 @@ extern "C" {
         len: usize,
         persistent: bool,
     ) -> *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
 }
 const CONST_PERSISTENT: ::core::ffi::c_int = 1 << 0;
 const CONST_DEPRECATED: ::core::ffi::c_int = 1 << 2;
@@ -225,18 +225,18 @@ pub unsafe fn intl_register_common_symbols(module_number: ::core::ffi::c_int) {
     // ZEND_ATTRIBUTE_PERSISTENT (1) for non-user constants.
     let attr = zend_add_attribute(
         &raw mut (*const_seperators).attributes,
-        *zend_known_strings.offset(78), // ZEND_STR_DEPRECATED_CAPITALIZED
+        (*(*zend_known_strings.as_ptr()).offset(78) as *mut _), // ZEND_STR_DEPRECATED_CAPITALIZED
         2,
         1, // ZEND_ATTRIBUTE_PERSISTENT
         0,
         0,
     );
-    (*attr).args[0].value.value.str_0 = *zend_known_strings.offset(85); // ZEND_STR_8_DOT_3
+    (*attr).args[0].value.value.str_0 = (*(*zend_known_strings.as_ptr()).offset(85) as *mut _); // ZEND_STR_8_DOT_3
     (*attr).args[0].value.u1 = IS_INTERNED_STRING_EX;
-    (*attr).args[0].name = *zend_known_strings.offset(79); // ZEND_STR_SINCE
+    (*attr).args[0].name = (*(*zend_known_strings.as_ptr()).offset(79) as *mut _); // ZEND_STR_SINCE
     let msg = b"use U_MULTIPLE_DECIMAL_SEPARATORS instead\0";
     (*(&raw mut (*attr).args as *mut zend_attribute_arg).add(1)).value.value.str_0 =
         zend_string_init(msg.as_ptr() as *const ::core::ffi::c_char, msg.len() - 1, true);
     (*(&raw mut (*attr).args as *mut zend_attribute_arg).add(1)).value.u1 = IS_INTERNED_STRING_EX;
-    (*(&raw mut (*attr).args as *mut zend_attribute_arg).add(1)).name = *zend_known_strings.offset(27); // ZEND_STR_MESSAGE
+    (*(&raw mut (*attr).args as *mut zend_attribute_arg).add(1)).name = (*(*zend_known_strings.as_ptr()).offset(27) as *mut _); // ZEND_STR_MESSAGE
 }
