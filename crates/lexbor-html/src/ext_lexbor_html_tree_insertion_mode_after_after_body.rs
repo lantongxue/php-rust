@@ -410,10 +410,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe fn lxb_html_tree_insertion_mode_after_after_body(
+pub fn lxb_html_tree_insertion_mode_after_after_body(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut current_block_19: u64;
     match (*token).tag_id {
         4 => {
@@ -465,4 +466,5 @@ pub unsafe fn lxb_html_tree_insertion_mode_after_after_body(
         }
     }
     return true_0 != 0;
+    }
 }

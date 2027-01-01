@@ -372,11 +372,12 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tokenizer_error_add(
+pub extern "C" fn lxb_html_tokenizer_error_add(
     mut parse_errors: *mut lexbor_array_obj_t,
     mut pos: *const lxb_char_t,
     mut id: lxb_html_tokenizer_error_id_t,
 ) -> *mut lxb_html_tokenizer_error_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(parse_errors.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_tokenizer_error_t>();
     }
@@ -388,6 +389,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_error_add(
     (*entry).id = id;
     (*entry).pos = pos;
     return entry;
+    }
 }
 
 fn run_static_initializers() {

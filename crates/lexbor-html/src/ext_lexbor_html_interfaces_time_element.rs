@@ -142,9 +142,11 @@ pub fn lxb_html_time_element_interface_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_time_element_interface_destroy(
+pub extern "C" fn lxb_html_time_element_interface_destroy(
     mut time_element: *mut lxb_html_time_element_t,
 ) -> *mut lxb_html_time_element_t {
+    unsafe {
     lxb_dom_node_interface_destroy(time_element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_time_element_t>();
+    }
 }

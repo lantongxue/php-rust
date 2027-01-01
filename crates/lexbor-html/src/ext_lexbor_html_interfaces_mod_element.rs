@@ -142,9 +142,11 @@ pub fn lxb_html_mod_element_interface_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_mod_element_interface_destroy(
+pub extern "C" fn lxb_html_mod_element_interface_destroy(
     mut mod_element: *mut lxb_html_mod_element_t,
 ) -> *mut lxb_html_mod_element_t {
+    unsafe {
     lxb_dom_node_interface_destroy(mod_element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_mod_element_t>();
+    }
 }

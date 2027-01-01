@@ -396,16 +396,19 @@ pub fn lxb_html_select_element_interface_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_select_element_interface_destroy(
+pub extern "C" fn lxb_html_select_element_interface_destroy(
     mut select_element: *mut lxb_html_select_element_t,
 ) -> *mut lxb_html_select_element_t {
+    unsafe {
     lxb_dom_node_interface_destroy(select_element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_select_element_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_select_get_enabled_selectedcontent(
+pub extern "C" fn lxb_html_select_get_enabled_selectedcontent(
     mut el: *mut lxb_html_select_element_t,
 ) -> *mut lxb_html_selectedcontent_element_t {
+    unsafe {
     let mut multiple: *mut lxb_dom_attr_t = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     let mut selectedcontent: *mut lxb_dom_node_t = ::core::ptr::null_mut::<
         lxb_dom_node_t,
@@ -432,6 +435,7 @@ pub unsafe extern "C" fn lxb_html_select_get_enabled_selectedcontent(
         return ::core::ptr::null_mut::<lxb_html_selectedcontent_element_t>();
     }
     return selectedcontent as *mut lxb_html_selectedcontent_element_t;
+    }
 }
 fn lxb_html_select_find_selectedcontent_cb(
     mut node: *mut lxb_dom_node_t,

@@ -79284,11 +79284,12 @@ static lxb_html_tokenizer_res_entities_sbst: php_zend_helpers::SyncStatic<[lexbo
     ]
 });
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tokenizer_state_data_before(
+pub extern "C" fn lxb_html_tokenizer_state_data_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if (*tkz).is_eof as ::core::ffi::c_int == false_0 {
         (*tkz).pos = (*tkz).start;
         (*(*tkz).token).begin = data;
@@ -79300,6 +79301,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_state_data_before(
            ,
     );
     return data;
+    }
 }
 extern "C" fn lxb_html_tokenizer_state_data(
     mut tkz: *mut lxb_html_tokenizer_t,
@@ -79444,11 +79446,12 @@ extern "C" fn lxb_html_tokenizer_state_data(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tokenizer_state_plaintext_before(
+pub fn lxb_html_tokenizer_state_plaintext_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if (*tkz).is_eof as ::core::ffi::c_int == false_0 {
         (*tkz).pos = (*tkz).start;
         (*(*tkz).token).begin = data;
@@ -79461,6 +79464,7 @@ pub unsafe fn lxb_html_tokenizer_state_plaintext_before(
            ,
     );
     return data;
+    }
 }
 extern "C" fn lxb_html_tokenizer_state_plaintext(
     mut tkz: *mut lxb_html_tokenizer_t,

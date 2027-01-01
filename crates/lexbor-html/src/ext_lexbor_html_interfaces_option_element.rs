@@ -430,16 +430,19 @@ pub fn lxb_html_option_element_interface_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_option_element_interface_destroy(
+pub extern "C" fn lxb_html_option_element_interface_destroy(
     mut option_element: *mut lxb_html_option_element_t,
 ) -> *mut lxb_html_option_element_t {
+    unsafe {
     lxb_dom_node_interface_destroy(option_element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_option_element_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_option_maybe_clone_to_selectedcontent(
+pub extern "C" fn lxb_html_option_maybe_clone_to_selectedcontent(
     mut option: *mut lxb_html_option_element_t,
 ) -> lxb_dom_exception_code_t {
+    unsafe {
     let mut is: bool = false;
     let mut select: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut select_el: *mut lxb_html_select_element_t = ::core::ptr::null_mut::<
@@ -470,6 +473,7 @@ pub unsafe extern "C" fn lxb_html_option_maybe_clone_to_selectedcontent(
         return LXB_DOM_EXCEPTION_OK;
     }
     return lxb_html_selectedcontent_clone_option(sel_content, option);
+    }
 }
 pub fn lxb_html_option_element_selectedness(
     mut option: *mut lxb_html_option_element_t,

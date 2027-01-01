@@ -3116,11 +3116,12 @@ pub static lxb_html_tag_res_fixname_svg: php_zend_helpers::SyncCell<[lxb_html_ta
     },
 ]);
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tag_is_category(
+pub extern "C" fn lxb_html_tag_is_category(
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
     mut cat: lxb_html_tag_category_t,
 ) -> bool {
+    unsafe {
     if tag_id < LXB_TAG__LAST_ENTRY as ::core::ffi::c_int as lxb_tag_id_t
         && ns < LXB_NS__LAST_ENTRY as ::core::ffi::c_int as lxb_ns_id_t
     {
@@ -3128,14 +3129,17 @@ pub unsafe extern "C" fn lxb_html_tag_is_category(
     }
     return LXB_HTML_TAG_CATEGORY_ORDINARY as ::core::ffi::c_int
         as lxb_html_tag_category_t & cat != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tag_fixname_svg(
+pub extern "C" fn lxb_html_tag_fixname_svg(
     mut tag_id: lxb_tag_id_t,
 ) -> *const lxb_html_tag_fixname_t {
+    unsafe {
     if tag_id >= LXB_TAG__LAST_ENTRY as ::core::ffi::c_int as lxb_tag_id_t {
         return ::core::ptr::null::<lxb_html_tag_fixname_t>();
     }
     return (lxb_html_tag_res_fixname_svg.as_ptr() as *mut lxb_html_tag_fixname_t)
         .offset(tag_id as isize) as *mut lxb_html_tag_fixname_t;
+    }
 }

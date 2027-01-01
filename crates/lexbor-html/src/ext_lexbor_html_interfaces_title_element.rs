@@ -166,9 +166,10 @@ pub fn lxb_html_title_element_interface_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_title_element_interface_destroy(
+pub extern "C" fn lxb_html_title_element_interface_destroy(
     mut title: *mut lxb_html_title_element_t,
 ) -> *mut lxb_html_title_element_t {
+    unsafe {
     let mut text: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     let mut doc: *mut lxb_dom_document_t = (*(title as *mut lxb_dom_node_t))
         .owner_document;
@@ -179,6 +180,7 @@ pub unsafe extern "C" fn lxb_html_title_element_interface_destroy(
         lxb_dom_document_destroy_struct(doc, text as *mut ::core::ffi::c_void);
     }
     return ::core::ptr::null_mut::<lxb_html_title_element_t>();
+    }
 }
 pub fn lxb_html_title_element_text(
     mut title: *mut lxb_html_title_element_t,

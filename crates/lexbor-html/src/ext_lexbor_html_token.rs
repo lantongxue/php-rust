@@ -181,10 +181,11 @@ pub fn lxb_html_token_create(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_token_attr_append(
+pub extern "C" fn lxb_html_token_attr_append(
     mut token: *mut lxb_html_token_t,
     mut dobj: *mut lexbor_dobject_t,
 ) -> *mut lxb_html_token_attr_t {
+    unsafe {
     let mut attr: *mut lxb_html_token_attr_t = lxb_html_token_attr_create(dobj);
     if php_zend_type_core::ptr_is_absent(attr.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_token_attr_t>();
@@ -198,6 +199,7 @@ pub unsafe extern "C" fn lxb_html_token_attr_append(
     (*attr).prev = (*token).attr_last;
     (*token).attr_last = attr;
     return attr;
+    }
 }
 pub fn lxb_html_token_attr_remove(
     mut token: *mut lxb_html_token_t,
@@ -229,11 +231,12 @@ pub fn lxb_html_token_attr_delete(
     lxb_html_token_attr_destroy(attr, dobj);
     }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_token_make_text(
+pub extern "C" fn lxb_html_token_make_text(
     mut token: *mut lxb_html_token_t,
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut len: size_t = (*token).text_end.offset_from((*token).text_start)
         as ::core::ffi::c_long as size_t;
     lexbor_str_init(str, mraw, len);
@@ -248,13 +251,15 @@ pub unsafe extern "C" fn lxb_html_token_make_text(
     *(*str).data.wrapping_offset(len as isize) = 0 as lxb_char_t;
     (*str).length = len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_token_make_text_drop_null(
+pub extern "C" fn lxb_html_token_make_text_drop_null(
     mut token: *mut lxb_html_token_t,
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut c: lxb_char_t = 0;
     let mut data: *const lxb_char_t = (*token).text_start;
@@ -279,13 +284,15 @@ pub unsafe extern "C" fn lxb_html_token_make_text_drop_null(
     *(*str).data.wrapping_offset(len as isize) = 0 as lxb_char_t;
     (*str).length = len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_token_make_text_replace_null(
+pub extern "C" fn lxb_html_token_make_text_replace_null(
     mut token: *mut lxb_html_token_t,
     mut str: *mut lexbor_str_t,
     mut mraw: *mut lexbor_mraw_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut c: lxb_char_t = 0;
     let mut data: *const lxb_char_t = (*token).text_start;
@@ -319,11 +326,13 @@ pub unsafe extern "C" fn lxb_html_token_make_text_replace_null(
     *(*str).data.wrapping_offset(len as isize) = 0 as lxb_char_t;
     (*str).length = len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_token_data_skip_ws_begin(
+pub extern "C" fn lxb_html_token_data_skip_ws_begin(
     mut token: *mut lxb_html_token_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut data: *const lxb_char_t = (*token).text_start;
     let mut end: *const lxb_char_t = (*token).text_end;
     while data < end {
@@ -347,11 +356,13 @@ pub unsafe extern "C" fn lxb_html_token_data_skip_ws_begin(
         .wrapping_offset(data.offset_from((*token).text_start) as ::core::ffi::c_long as isize);
     (*token).text_start = data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_token_data_skip_one_newline_begin(
+pub extern "C" fn lxb_html_token_data_skip_one_newline_begin(
     mut token: *mut lxb_html_token_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut data: *const lxb_char_t = (*token).text_start;
     let mut end: *const lxb_char_t = (*token).text_end;
     if data < end {
@@ -361,12 +372,14 @@ pub unsafe extern "C" fn lxb_html_token_data_skip_one_newline_begin(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_token_data_split_ws_begin(
+pub extern "C" fn lxb_html_token_data_split_ws_begin(
     mut token: *mut lxb_html_token_t,
     mut ws_token: *mut lxb_html_token_t,
 ) -> lxb_status_t {
+    unsafe {
     *ws_token = *token;
     let mut status: lxb_status_t = lxb_html_token_data_skip_ws_begin(token);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -386,12 +399,14 @@ pub unsafe extern "C" fn lxb_html_token_data_split_ws_begin(
     (*ws_token).end = (*token).begin;
     (*ws_token).text_end = (*token).text_start;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_token_doctype_parse(
+pub extern "C" fn lxb_html_token_doctype_parse(
     mut token: *mut lxb_html_token_t,
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut attr: *mut lxb_html_token_attr_t = ::core::ptr::null_mut::<
         lxb_html_token_attr_t,
@@ -482,6 +497,7 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 

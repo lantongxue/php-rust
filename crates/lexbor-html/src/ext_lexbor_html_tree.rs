@@ -1262,17 +1262,20 @@ fn lxb_html_tree_template_insertion_current(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_create() -> *mut lxb_html_tree_t {
+pub extern "C" fn lxb_html_tree_create() -> *mut lxb_html_tree_t {
+    unsafe {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_html_tree_t>() as size_t,
     ) as *mut lxb_html_tree_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_init(
+pub extern "C" fn lxb_html_tree_init(
     mut tree: *mut lxb_html_tree_t,
     mut tkz: *mut lxb_html_tokenizer_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(tree.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
@@ -1335,12 +1338,14 @@ pub unsafe extern "C" fn lxb_html_tree_init(
                ,
         ), &mut *(tree as *mut ::core::ffi::c_void));
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_unref(
+pub extern "C" fn lxb_html_tree_unref(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_html_tree_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(tree.is_null()) || php_zend_type_core::value_is_zero((*tree).ref_count) {
         return ::core::ptr::null_mut::<lxb_html_tree_t>();
     }
@@ -1349,9 +1354,11 @@ pub unsafe extern "C" fn lxb_html_tree_unref(
         lxb_html_tree_destroy(tree);
     }
     return ::core::ptr::null_mut::<lxb_html_tree_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_clean(mut tree: *mut lxb_html_tree_t) {
+pub extern "C" fn lxb_html_tree_clean(mut tree: *mut lxb_html_tree_t) {
+    unsafe {
     lexbor_array_clean((*tree).open_elements);
     lexbor_array_clean((*tree).active_formatting);
     lexbor_array_obj_clean((*tree).template_insertion_modes);
@@ -1368,11 +1375,13 @@ pub unsafe extern "C" fn lxb_html_tree_clean(mut tree: *mut lxb_html_tree_t) {
     );
     (*tree).before_append_attr = None;
     (*tree).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_destroy(
+pub extern "C" fn lxb_html_tree_destroy(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_html_tree_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(tree.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_tree_t>();
     }
@@ -1392,6 +1401,7 @@ pub unsafe extern "C" fn lxb_html_tree_destroy(
     (*tree).parse_errors = lexbor_array_obj_destroy((*tree).parse_errors, true_0 != 0);
     (*tree).tkz_ref = lxb_html_tokenizer_unref((*tree).tkz_ref);
     return lexbor_free(tree as *mut ::core::ffi::c_void) as *mut lxb_html_tree_t;
+    }
 }
 fn lxb_html_tree_token_callback(
     mut tkz: *mut lxb_html_tokenizer_t,
@@ -1409,35 +1419,42 @@ fn lxb_html_tree_token_callback(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_stop_parsing(
+pub extern "C" fn lxb_html_tree_stop_parsing(
     mut tree: *mut lxb_html_tree_t,
 ) -> lxb_status_t {
+    unsafe {
     (*(*tree).document).ready_state = LXB_HTML_DOCUMENT_READY_STATE_COMPLETE;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_process_abort(
+pub fn lxb_html_tree_process_abort(
     mut tree: *mut lxb_html_tree_t,
 ) -> bool {
+    unsafe {
     if (*tree).status == LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         (*tree).status = LXB_STATUS_ABORTED as ::core::ffi::c_int as lxb_status_t;
     }
     (*(*tree).open_elements).length = 0 as size_t;
     (*(*tree).document).ready_state = LXB_HTML_DOCUMENT_READY_STATE_COMPLETE;
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_parse_error(
+pub fn lxb_html_tree_parse_error(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
     mut id: lxb_html_tree_error_id_t,
 ) {
+    unsafe {
     lxb_html_tree_error_add((*tree).parse_errors, token, id);
+    }
 }
-pub unsafe fn lxb_html_tree_construction_dispatcher(
+pub fn lxb_html_tree_construction_dispatcher(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
+    unsafe {
     let mut adjusted: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     adjusted = lxb_html_tree_adjusted_current_node(tree);
     if php_zend_type_core::ptr_is_absent(adjusted.is_null())
@@ -1476,6 +1493,7 @@ pub unsafe fn lxb_html_tree_construction_dispatcher(
         return (*tree).mode.expect("non-null function pointer")(tree, token);
     }
     return lxb_html_tree_insertion_mode_foreign_content(tree, token);
+    }
 }
 fn lxb_html_tree_insertion_mode(
     mut tree: *mut lxb_html_tree_t,
@@ -1489,11 +1507,12 @@ fn lxb_html_tree_insertion_mode(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_appropriate_place_inserting_node(
+pub extern "C" fn lxb_html_tree_appropriate_place_inserting_node(
     mut tree: *mut lxb_html_tree_t,
     mut override_target: *mut lxb_dom_node_t,
     mut ipos: *mut lxb_html_tree_insertion_position_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut target: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut adjusted_location: *mut lxb_dom_node_t = ::core::ptr::null_mut::<
         lxb_dom_node_t,
@@ -1565,14 +1584,16 @@ pub unsafe extern "C" fn lxb_html_tree_appropriate_place_inserting_node(
         adjusted_location = df as *mut lxb_dom_node_t;
     }
     return adjusted_location;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_insert_foreign_element(
+pub fn lxb_html_tree_insert_foreign_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
     mut ns: lxb_ns_id_t,
     mut only_add_stack: bool,
 ) -> *mut lxb_html_element_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut pos: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut element: *mut lxb_html_element_t = ::core::ptr::null_mut::<
@@ -1600,13 +1621,15 @@ pub unsafe fn lxb_html_tree_insert_foreign_element(
             as *mut lxb_html_element_t;
     }
     return element;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_create_element_for_token(
+pub extern "C" fn lxb_html_tree_create_element_for_token(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
     mut ns: lxb_ns_id_t,
 ) -> *mut lxb_html_element_t {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = lxb_html_tree_create_node(
         tree,
         (*token).tag_id,
@@ -1633,14 +1656,16 @@ pub unsafe extern "C" fn lxb_html_tree_create_element_for_token(
             as *mut lxb_html_element_t;
     }
     return node as *mut lxb_html_element_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_append_attributes(
+pub extern "C" fn lxb_html_tree_append_attributes(
     mut tree: *mut lxb_html_tree_t,
     mut element: *mut lxb_dom_element_t,
     mut token: *mut lxb_html_token_t,
     mut ns: lxb_ns_id_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut attr: *mut lxb_dom_attr_t = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     let mut doc: *mut lxb_html_document_t = ::core::ptr::null_mut::<
@@ -1683,6 +1708,7 @@ pub unsafe extern "C" fn lxb_html_tree_append_attributes(
         }
     }
     return LXB_HTML_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lxb_html_tree_append_attributes_from_element(
     mut tree: *mut lxb_html_tree_t,
@@ -1883,11 +1909,12 @@ pub fn lxb_html_tree_adjust_foreign_attributes(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insert_character(
+pub extern "C" fn lxb_html_tree_insert_character(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
     mut ret_node: *mut *mut lxb_dom_node_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut size: size_t = 0;
     let mut status: lxb_status_t = 0;
     let mut str: lexbor_str_t = lexbor_str_t {
@@ -1916,13 +1943,15 @@ pub unsafe extern "C" fn lxb_html_tree_insert_character(
         return status;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insert_character_for_data(
+pub extern "C" fn lxb_html_tree_insert_character_for_data(
     mut tree: *mut lxb_html_tree_t,
     mut str: *mut lexbor_str_t,
     mut ret_node: *mut *mut lxb_dom_node_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut text: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut data: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut pos: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
@@ -2009,13 +2038,15 @@ pub unsafe extern "C" fn lxb_html_tree_insert_character_for_data(
     }
     lexbor_str_destroy(str, (*(*tree).document).dom_document.text, false_0 != 0);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insert_comment(
+pub extern "C" fn lxb_html_tree_insert_comment(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
     mut pos: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_comment_t {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut comment: *mut lxb_dom_comment_t = ::core::ptr::null_mut::<
         lxb_dom_comment_t,
@@ -2046,12 +2077,14 @@ pub unsafe extern "C" fn lxb_html_tree_insert_comment(
     }
     lxb_html_tree_insert_node(pos, node, ipos);
     return comment;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_create_document_type_from_token(
+pub extern "C" fn lxb_html_tree_create_document_type_from_token(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_dom_document_type_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut doctype_node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<
         lxb_dom_node_t,
@@ -2073,19 +2106,23 @@ pub unsafe extern "C" fn lxb_html_tree_create_document_type_from_token(
         return lxb_dom_document_type_interface_destroy(doc_type);
     }
     return doc_type;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_node_delete_deep(
+pub extern "C" fn lxb_html_tree_node_delete_deep(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) {
+    unsafe {
     lxb_dom_node_remove(node);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_generic_rawtext_parsing(
+pub extern "C" fn lxb_html_tree_generic_rawtext_parsing(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
+    unsafe {
     let mut element: *mut lxb_html_element_t = ::core::ptr::null_mut::<
         lxb_html_element_t,
     >();
@@ -2107,12 +2144,14 @@ pub unsafe extern "C" fn lxb_html_tree_generic_rawtext_parsing(
            ,
     );
     return element;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_generic_rcdata_parsing(
+pub extern "C" fn lxb_html_tree_generic_rcdata_parsing(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
+    unsafe {
     let mut element: *mut lxb_html_element_t = ::core::ptr::null_mut::<
         lxb_html_element_t,
     >();
@@ -2134,13 +2173,15 @@ pub unsafe extern "C" fn lxb_html_tree_generic_rcdata_parsing(
            ,
     );
     return element;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_generate_implied_end_tags(
+pub extern "C" fn lxb_html_tree_generate_implied_end_tags(
     mut tree: *mut lxb_html_tree_t,
     mut ex_tag: lxb_tag_id_t,
     mut ex_ns: lxb_ns_id_t,
 ) {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     while lexbor_array_length((*tree).open_elements) != 0 as size_t {
         node = lxb_html_tree_current_node(tree);
@@ -2154,13 +2195,15 @@ pub unsafe extern "C" fn lxb_html_tree_generate_implied_end_tags(
             _ => return,
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_generate_all_implied_end_tags_thoroughly(
+pub extern "C" fn lxb_html_tree_generate_all_implied_end_tags_thoroughly(
     mut tree: *mut lxb_html_tree_t,
     mut ex_tag: lxb_tag_id_t,
     mut ex_ns: lxb_ns_id_t,
 ) {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     while lexbor_array_length((*tree).open_elements) != 0 as size_t {
         node = lxb_html_tree_current_node(tree);
@@ -2175,11 +2218,13 @@ pub unsafe extern "C" fn lxb_html_tree_generate_all_implied_end_tags_thoroughly(
             _ => return,
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
+pub extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
     mut tree: *mut lxb_html_tree_t,
 ) {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut last: bool = false_0 != 0;
@@ -2299,14 +2344,16 @@ pub unsafe extern "C" fn lxb_html_tree_reset_insertion_mode_appropriately(
             }
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_element_in_scope(
+pub extern "C" fn lxb_html_tree_element_in_scope(
     mut tree: *mut lxb_html_tree_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
     mut ct: lxb_html_tag_category_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
@@ -2325,13 +2372,15 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope(
         }
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_element_in_scope_by_node(
+pub extern "C" fn lxb_html_tree_element_in_scope_by_node(
     mut tree: *mut lxb_html_tree_t,
     mut by_node: *mut lxb_dom_node_t,
     mut ct: lxb_html_tag_category_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
@@ -2350,11 +2399,13 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_by_node(
         }
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_element_in_scope_h123456(
+pub extern "C" fn lxb_html_tree_element_in_scope_h123456(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
@@ -2378,11 +2429,13 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_h123456(
         }
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_element_in_scope_tbody_thead_tfoot(
+pub extern "C" fn lxb_html_tree_element_in_scope_tbody_thead_tfoot(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
@@ -2407,11 +2460,13 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_tbody_thead_tfoot(
         }
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_element_in_scope_td_th(
+pub extern "C" fn lxb_html_tree_element_in_scope_td_th(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
@@ -2436,11 +2491,13 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_td_th(
         }
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_element_in_scope_option_optgroup(
+pub extern "C" fn lxb_html_tree_element_in_scope_option_optgroup(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut idx: size_t = (*(*tree).open_elements).length;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
@@ -2464,11 +2521,13 @@ pub unsafe extern "C" fn lxb_html_tree_element_in_scope_option_optgroup(
         }
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_check_scope_element(
+pub extern "C" fn lxb_html_tree_check_scope_element(
     mut tree: *mut lxb_html_tree_t,
 ) -> bool {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut i: size_t = 0 as size_t;
     while i < (*(*tree).open_elements).length {
@@ -2481,12 +2540,14 @@ pub unsafe extern "C" fn lxb_html_tree_check_scope_element(
         i = i.wrapping_add(1);
     }
     return false_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_close_p_element(
+pub extern "C" fn lxb_html_tree_close_p_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) {
+    unsafe {
     lxb_html_tree_generate_implied_end_tags(
         tree,
         LXB_TAG_P as ::core::ffi::c_int as lxb_tag_id_t,
@@ -2504,13 +2565,15 @@ pub unsafe extern "C" fn lxb_html_tree_close_p_element(
         LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t,
         true_0 != 0,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_adoption_agency_algorithm(
+pub extern "C" fn lxb_html_tree_adoption_agency_algorithm(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
     mut status: *mut lxb_status_t,
 ) -> bool {
+    unsafe {
     let mut is: bool = false;
     let mut outer_loop: ::core::ffi::c_short = 0;
     let mut element: *mut lxb_html_element_t = ::core::ptr::null_mut::<
@@ -2762,11 +2825,13 @@ pub unsafe extern "C" fn lxb_html_tree_adoption_agency_algorithm(
         }
     }
     return false_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_html_integration_point(
+pub extern "C" fn lxb_html_tree_html_integration_point(
     mut node: *mut lxb_dom_node_t,
 ) -> bool {
+    unsafe {
     if (*node).ns == LXB_NS_MATH as ::core::ffi::c_int as uintptr_t
         && (*node).local_name
             == LXB_TAG_ANNOTATION_XML as ::core::ffi::c_int as uintptr_t
@@ -2810,30 +2875,35 @@ pub unsafe extern "C" fn lxb_html_tree_html_integration_point(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_adjust_attributes_mathml(
+pub fn lxb_html_tree_adjust_attributes_mathml(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     status = lxb_html_tree_adjust_mathml_attributes(tree, attr, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
     return lxb_html_tree_adjust_foreign_attributes(tree, attr, ctx);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_adjust_attributes_svg(
+pub fn lxb_html_tree_adjust_attributes_svg(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     status = lxb_html_tree_adjust_svg_attributes(tree, attr, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         return status;
     }
     return lxb_html_tree_adjust_foreign_attributes(tree, attr, ctx);
+    }
 }

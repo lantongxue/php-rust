@@ -263,9 +263,10 @@ pub extern "C" fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_elem
     return lxb_html_tree_active_formatting_marker_static.as_ptr();
 }
 #[no_mangle]
-pub unsafe fn lxb_html_tree_active_formatting_up_to_last_marker(
+pub fn lxb_html_tree_active_formatting_up_to_last_marker(
     mut tree: *mut lxb_html_tree_t,
 ) {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).active_formatting).list;
     while (*(*tree).active_formatting).length != 0 as size_t {
         (*(*tree).active_formatting).length = (*(*tree).active_formatting)
@@ -278,12 +279,14 @@ pub unsafe fn lxb_html_tree_active_formatting_up_to_last_marker(
             break;
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_active_formatting_remove_by_node(
+pub extern "C" fn lxb_html_tree_active_formatting_remove_by_node(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) {
+    unsafe {
     let mut delta: size_t = 0;
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).active_formatting).list;
     let mut idx: size_t = (*(*tree).active_formatting).length;
@@ -308,14 +311,16 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_remove_by_node(
             .wrapping_sub(1);
         break;
     }
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_active_formatting_find_by_node_reverse(
+pub extern "C" fn lxb_html_tree_active_formatting_find_by_node_reverse(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
     mut return_pos: *mut size_t,
 ) -> bool {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).active_formatting).list;
     let mut len: size_t = (*(*tree).active_formatting).length;
     while php_zend_type_core::value_is_nonzero(len) {
@@ -331,11 +336,13 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_find_by_node_reverse(
         *return_pos = 0 as size_t;
     }
     return false_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_active_formatting_reconstruct_elements(
+pub extern "C" fn lxb_html_tree_active_formatting_reconstruct_elements(
     mut tree: *mut lxb_html_tree_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*(*tree).active_formatting).length == 0 as size_t {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
@@ -401,13 +408,15 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_reconstruct_elements(
         af_idx = af_idx.wrapping_add(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_active_formatting_between_last_marker(
+pub extern "C" fn lxb_html_tree_active_formatting_between_last_marker(
     mut tree: *mut lxb_html_tree_t,
     mut tag_idx: lxb_tag_id_t,
     mut return_idx: *mut size_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut list: *mut *mut lxb_dom_node_t = (*(*tree).active_formatting).list
         as *mut *mut lxb_dom_node_t;
     let mut idx: size_t = (*(*tree).active_formatting).length;
@@ -429,12 +438,14 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_between_last_marker(
         }
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_active_formatting_push_with_check_dupl(
+pub extern "C" fn lxb_html_tree_active_formatting_push_with_check_dupl(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
 ) {
+    unsafe {
     let mut list: *mut *mut lxb_dom_node_t = (*(*tree).active_formatting).list
         as *mut *mut lxb_dom_node_t;
     let mut idx: size_t = (*(*tree).active_formatting).length;
@@ -466,4 +477,5 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_push_with_check_dupl(
         lxb_html_tree_active_formatting_remove(tree, earliest_idx);
     }
     lxb_html_tree_active_formatting_push(tree, node);
+    }
 }

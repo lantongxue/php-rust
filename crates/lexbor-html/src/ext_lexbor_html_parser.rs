@@ -585,16 +585,19 @@ fn lxb_html_tree_template_insertion_push(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parser_create() -> *mut lxb_html_parser_t {
+pub extern "C" fn lxb_html_parser_create() -> *mut lxb_html_parser_t {
+    unsafe {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_html_parser_t>() as size_t,
     ) as *mut lxb_html_parser_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parser_init(
+pub extern "C" fn lxb_html_parser_init(
     mut parser: *mut lxb_html_parser_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
@@ -617,32 +620,38 @@ pub unsafe extern "C" fn lxb_html_parser_init(
     (*parser).state = LXB_HTML_PARSER_STATE_BEGIN;
     (*parser).ref_count = 1 as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parser_clean(mut parser: *mut lxb_html_parser_t) {
+pub extern "C" fn lxb_html_parser_clean(mut parser: *mut lxb_html_parser_t) {
+    unsafe {
     (*parser).original_tree = ::core::ptr::null_mut::<lxb_html_tree_t>();
     (*parser).form = ::core::ptr::null_mut::<lxb_dom_node_t>();
     (*parser).root = ::core::ptr::null_mut::<lxb_dom_node_t>();
     (*parser).state = LXB_HTML_PARSER_STATE_BEGIN;
     lxb_html_tokenizer_clean((*parser).tkz);
     lxb_html_tree_clean((*parser).tree);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parser_destroy(
+pub extern "C" fn lxb_html_parser_destroy(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_parser_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(parser.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_parser_t>();
     }
     (*parser).tkz = lxb_html_tokenizer_unref((*parser).tkz);
     (*parser).tree = lxb_html_tree_unref((*parser).tree);
     return lexbor_free(parser as *mut ::core::ffi::c_void) as *mut lxb_html_parser_t;
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parser_unref(
+pub extern "C" fn lxb_html_parser_unref(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_html_parser_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(parser.is_null()) || php_zend_type_core::value_is_zero((*parser).ref_count) {
         return ::core::ptr::null_mut::<lxb_html_parser_t>();
     }
@@ -651,17 +660,19 @@ pub unsafe extern "C" fn lxb_html_parser_unref(
         lxb_html_parser_destroy(parser);
     }
     return ::core::ptr::null_mut::<lxb_html_parser_t>();
+    }
 }
 
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_begin(
+pub extern "C" fn lxb_html_parse_fragment_chunk_begin(
     mut parser: *mut lxb_html_parser_t,
     mut document: *mut lxb_html_document_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     let mut new_doc: *mut lxb_html_document_t = ::core::ptr::null_mut::<
@@ -794,13 +805,15 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_begin(
         lxb_html_parse_fragment_chunk_destroy(parser);
     }
     return (*parser).status;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_process(
+pub extern "C" fn lxb_html_parse_fragment_chunk_process(
     mut parser: *mut lxb_html_parser_t,
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*parser).state as ::core::ffi::c_uint
         != LXB_HTML_PARSER_STATE_FRAGMENT_PROCESS as ::core::ffi::c_int
             as ::core::ffi::c_uint
@@ -817,11 +830,13 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_process(
         lxb_html_parse_fragment_chunk_destroy(parser);
     }
     return (*parser).status;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_end(
+pub extern "C" fn lxb_html_parse_fragment_chunk_end(
     mut parser: *mut lxb_html_parser_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     if (*parser).state as ::core::ffi::c_uint
         != LXB_HTML_PARSER_STATE_FRAGMENT_PROCESS as ::core::ffi::c_int
             as ::core::ffi::c_uint
@@ -841,6 +856,7 @@ pub unsafe extern "C" fn lxb_html_parse_fragment_chunk_end(
     lxb_html_tokenizer_tree_set(&mut *((*parser).tkz), (*parser).original_tree);
     (*parser).state = LXB_HTML_PARSER_STATE_END;
     return (*parser).root;
+    }
 }
 fn lxb_html_parse_fragment_chunk_destroy(
     mut parser: *mut lxb_html_parser_t,
@@ -873,10 +889,11 @@ fn lxb_html_parse_fragment_chunk_destroy(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parse_chunk_prepare(
+pub extern "C" fn lxb_html_parse_chunk_prepare(
     mut parser: *mut lxb_html_parser_t,
     mut document: *mut lxb_html_document_t,
 ) -> lxb_status_t {
+    unsafe {
     (*parser).state = LXB_HTML_PARSER_STATE_PROCESS;
     (*parser).original_tree = lxb_html_tokenizer_tree(&*((*parser).tkz));
     lxb_html_tokenizer_tree_set(&mut *((*parser).tkz), (*parser).tree);
@@ -888,14 +905,16 @@ pub unsafe extern "C" fn lxb_html_parse_chunk_prepare(
         (*parser).state = LXB_HTML_PARSER_STATE_ERROR;
     }
     return (*parser).status;
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parse_chunk_process(
+pub extern "C" fn lxb_html_parse_chunk_process(
     mut parser: *mut lxb_html_parser_t,
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*parser).state as ::core::ffi::c_uint
         != LXB_HTML_PARSER_STATE_PROCESS as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -906,11 +925,13 @@ pub unsafe extern "C" fn lxb_html_parse_chunk_process(
         (*parser).state = LXB_HTML_PARSER_STATE_ERROR;
     }
     return (*parser).status;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_parse_chunk_end(
+pub extern "C" fn lxb_html_parse_chunk_end(
     mut parser: *mut lxb_html_parser_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*parser).state as ::core::ffi::c_uint
         != LXB_HTML_PARSER_STATE_PROCESS as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -920,6 +941,7 @@ pub unsafe extern "C" fn lxb_html_parse_chunk_end(
     lxb_html_tokenizer_tree_set(&mut *((*parser).tkz), (*parser).original_tree);
     (*parser).state = LXB_HTML_PARSER_STATE_END;
     return (*parser).status;
+    }
 }
 
 
