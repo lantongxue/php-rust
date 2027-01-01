@@ -712,7 +712,7 @@ pub static mut orig_set_time_limit_func: zif_handler = None;
 pub static mut orig_pcntl_exec_func: zif_handler = None;
 pub static mut orig_pcntl_fork_func: zif_handler = None;
 pub static mut orig_exit_func: zif_handler = None;
-pub static mut xdebug_old_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
+pub static xdebug_old_error_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(None);
 pub static mut xdebug_new_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 pub static mut old_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
 static mut xdebug_old_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
@@ -2297,7 +2297,7 @@ pub unsafe fn xdebug_base_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    xdebug_old_error_cb = zend_error_cb;
+    xdebug_old_error_cb.set(zend_error_cb);
     xdebug_new_error_cb = Some(
         xdebug_error_cb
            ,
@@ -2527,14 +2527,14 @@ unsafe fn xdebug_error_cb(
             message,
         );
     } else {
-        xdebug_old_error_cb
+        xdebug_old_error_cb.get()
             .expect(
                 "non-null function pointer",
             )(orig_type, error_filename, error_lineno as uint32_t, message);
     };
 }
 pub unsafe fn xdebug_base_use_original_error_cb() {
-    zend_error_cb = xdebug_old_error_cb;
+    zend_error_cb = xdebug_old_error_cb.get();
 }
 pub unsafe fn xdebug_base_use_xdebug_error_cb() {
     zend_error_cb = xdebug_new_error_cb;

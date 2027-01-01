@@ -3986,9 +3986,9 @@ fn handle_request(mut stream: TcpStream, ctx: &Ctx, peer: &str, req: Request) {
         // C's server SAPI never sets argc/argv, so the script runs
         // with an empty argv: no $argv/$argc and no $_SERVER['argv']
         // / $_SERVER['argc'] (the old code passed [script_path],
-        // which also made CLI_PHP_SELF the filesystem path — now it
+        // which also made CLI_PHP_SELF.get() the filesystem path — now it
         // comes from `filename` instead, the same value, so
-        // CLI_SCRIPT_FILENAME for getlastmod() is unchanged).
+        // CLI_SCRIPT_FILENAME.get() for getlastmod() is unchanged).
         // Round 56: C's php_cli_server_request_startup calls
         // php_handle_auth_data on the Authorization header (if any)
         // before php_request_startup (php_cli_server.c:2255); the

@@ -1022,11 +1022,9 @@ use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-pub static mut mysqlnd_not_bound_as_blob: *const ::core::ffi::c_char =
-    b"Can't send long data for non-string/non-binary data types\0" as *const u8
-        as *const ::core::ffi::c_char;
-pub static mut mysqlnd_stmt_not_prepared: *const ::core::ffi::c_char =
-    b"Statement not prepared\0" as *const u8 as *const ::core::ffi::c_char;
+pub static mysqlnd_not_bound_as_blob: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(b"Can't send long data for non-string/non-binary data types\0" as *const u8
+        as *const ::core::ffi::c_char);
+pub static mysqlnd_stmt_not_prepared: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(b"Statement not prepared\0" as *const u8 as *const ::core::ffi::c_char);
 unsafe fn mysqlnd_stmt_send_cursor_fetch_command(
     mut stmt: *const MYSQLND_STMT_DATA,
     mut max_rows: ::core::ffi::c_uint,
@@ -1136,7 +1134,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_store_result_pub(
                 (*stmt).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -1191,7 +1189,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_store_result_pub(
                 (*conn).error_info,
                 2008 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_memory,
+                mysqlnd_out_of_memory.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -1284,7 +1282,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_get_result_pub(s: *mut MYSQLND_STMT) -> *mut MYSQ
                 (*stmt).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -1337,7 +1335,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_get_result_pub(s: *mut MYSQLND_STMT) -> *mut MYSQ
                 (*conn).error_info,
                 2008 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_memory,
+                mysqlnd_out_of_memory.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -1357,7 +1355,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_get_result_pub(s: *mut MYSQLND_STMT) -> *mut MYSQ
                     (*conn).error_info,
                     2008 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_out_of_memory,
+                    mysqlnd_out_of_memory.get(),
                 );
             } else {
                 (*(*(*conn).error_info).m)
@@ -1881,7 +1879,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_prepare_pub(
                                         (*conn).error_info,
                                         2008 as ::core::ffi::c_uint,
                                         b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                        mysqlnd_out_of_memory,
+                                        mysqlnd_out_of_memory.get(),
                                     );
                                 } else {
                                     (*(*(*conn).error_info).m)
@@ -2203,7 +2201,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_send_execute_pub(
                 (*stmt).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -2369,7 +2367,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_use_result_pub(
                 (*conn).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -2443,7 +2441,7 @@ pub unsafe fn mysqlnd_fetch_stmt_row_cursor(
                 (*conn).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -2593,7 +2591,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_fetch_pub(
                 (*stmt).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -2883,7 +2881,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_send_long_data_pub(
                 (*stmt).error_info,
                 2030 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_stmt_not_prepared,
+                mysqlnd_stmt_not_prepared.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -2901,7 +2899,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_send_long_data_pub(
                 (*stmt).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -2939,7 +2937,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_send_long_data_pub(
                 (*stmt).error_info,
                 2035 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_not_bound_as_blob,
+                mysqlnd_not_bound_as_blob.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -3022,7 +3020,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_send_long_data_pub(
                     (*stmt).error_info,
                     2008 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_out_of_memory,
+                    mysqlnd_out_of_memory.get(),
                 );
             } else {
                 (*(*(*stmt).error_info).m)
@@ -3036,7 +3034,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_send_long_data_pub(
                     (*conn).error_info,
                     2008 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_out_of_memory,
+                    mysqlnd_out_of_memory.get(),
                 );
             } else {
                 (*(*(*conn).error_info).m)
@@ -3087,7 +3085,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_bind_parameters_pub(
                 (*stmt).error_info,
                 2030 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_stmt_not_prepared,
+                mysqlnd_stmt_not_prepared.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -3214,7 +3212,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_bind_one_parameter_pub(
                 (*stmt).error_info,
                 2030 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_stmt_not_prepared,
+                mysqlnd_stmt_not_prepared.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -3317,7 +3315,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_refresh_bind_param_pub(
                 (*stmt).error_info,
                 2030 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_stmt_not_prepared,
+                mysqlnd_stmt_not_prepared.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -3371,7 +3369,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_bind_result_pub(
                 (*stmt).error_info,
                 2030 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_stmt_not_prepared,
+                mysqlnd_stmt_not_prepared.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -3462,7 +3460,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_bind_one_result_pub(
                 (*stmt).error_info,
                 2030 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_stmt_not_prepared,
+                mysqlnd_stmt_not_prepared.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -3729,7 +3727,7 @@ unsafe fn mysqlnd_mysqlnd_stmt_result_metadata_pub(
             (*conn).error_info,
             2008 as ::core::ffi::c_uint,
             b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-            mysqlnd_out_of_memory,
+            mysqlnd_out_of_memory.get(),
         );
     } else {
         (*(*(*conn).error_info).m)

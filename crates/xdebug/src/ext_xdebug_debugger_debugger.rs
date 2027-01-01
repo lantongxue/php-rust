@@ -644,7 +644,7 @@ pub const XDEBUG_HIT_DISABLED: ::core::ffi::c_int = 0;
 pub const XDEBUG_HIT_GREATER_EQUAL: ::core::ffi::c_int = 1;
 pub const XDEBUG_HIT_EQUAL: ::core::ffi::c_int = 2;
 pub const XDEBUG_HIT_MOD: ::core::ffi::c_int = 3;
-static mut xdebug_orig_ub_write: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t> = None;
+static xdebug_orig_ub_write: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t>> = php_zend_helpers::SyncCell::new(None);
 pub unsafe fn xdebug_init_debugger_globals(
     mut xg: *mut xdebug_debugger_globals_t,
 ) {
@@ -671,7 +671,7 @@ pub unsafe fn xdebug_init_debugger_globals(
                ,
         )
     {
-        xdebug_orig_ub_write = sapi_module.ub_write;
+        xdebug_orig_ub_write.set(sapi_module.ub_write);
         sapi_module.ub_write = Some(
             xdebug_ub_write
                ,
@@ -1861,11 +1861,11 @@ unsafe fn xdebug_ub_write(
             return 0 as size_t;
         }
     }
-    return xdebug_orig_ub_write.expect("non-null function pointer")(string, length);
+    return xdebug_orig_ub_write.get().expect("non-null function pointer")(string, length);
 }
 unsafe fn xdebug_hook_output_handlers() {
-    if xdebug_orig_ub_write.is_none() {
-        xdebug_orig_ub_write = sapi_module.ub_write;
+    if xdebug_orig_ub_write.get().is_none() {
+        xdebug_orig_ub_write.set(sapi_module.ub_write);
         sapi_module.ub_write = Some(
             xdebug_ub_write
                ,
@@ -1873,8 +1873,8 @@ unsafe fn xdebug_hook_output_handlers() {
     }
 }
 unsafe fn xdebug_unhook_output_handlers() {
-    sapi_module.ub_write = xdebug_orig_ub_write;
-    xdebug_orig_ub_write = None;
+    sapi_module.ub_write = xdebug_orig_ub_write.get();
+    xdebug_orig_ub_write.set(None);
 }
 pub unsafe fn xdebug_debugger_zend_startup() {
     xdebug_hook_output_handlers();

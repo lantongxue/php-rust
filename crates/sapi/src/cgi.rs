@@ -191,7 +191,7 @@ pub static CGI_INI_ENTRIES: php_zend_helpers::SyncStatic<[crate::zend_ini::zend_
 /// which is also the harness output router's gate.
 pub static mut FCGI_REQUEST: *mut crate::main_fastcgi::fcgi_request =
     std::ptr::null_mut();
-pub static mut FCGI_PARENT: bool = true;
+pub static FCGI_PARENT: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true);
 
 pub unsafe fn set_fcgi_request(
     req: *mut crate::main_fastcgi::fcgi_request,
@@ -199,7 +199,7 @@ pub unsafe fn set_fcgi_request(
     FCGI_REQUEST = req;
 }
 pub unsafe fn set_fcgi_parent(parent: bool) {
-    FCGI_PARENT = parent;
+    FCGI_PARENT.set(parent);
 }
 /// fcgi_is_fastcgi() (main/fastcgi.c): a listening socket on
 /// stdin, or fcgi_listen() has run. The driver calls this at
@@ -250,7 +250,7 @@ pub unsafe fn sapi_fcgi_flush(
 ) {
     let request =
         server_context as *mut crate::main_fastcgi::fcgi_request;
-    if !FCGI_PARENT && crate::zend_type_core::ptr_is_present(request.is_null()) {
+    if !FCGI_PARENT.get() && crate::zend_type_core::ptr_is_present(request.is_null()) {
         crate::zend_alloc_shim::sapi_send_headers();
         if crate::main_fastcgi::fcgi_flush(request, 0) == 0 {
             crate::main_main::php_handle_aborted_connection();
@@ -1069,7 +1069,7 @@ pub unsafe fn sapi_cgi_deactivate() -> c_int {
     let sg = &raw mut sapi_globals;
     if (*sg).sapi_started {
         if is_fastcgi() {
-            if !FCGI_PARENT
+            if !FCGI_PARENT.get()
                 && crate::main_fastcgi::fcgi_finish_request(
                     (*sg).server_context
                         as *mut crate::main_fastcgi::fcgi_request,

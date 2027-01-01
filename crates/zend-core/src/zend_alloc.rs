@@ -741,7 +741,7 @@ use php_zend_helpers::zend_gc_addref;
 
 use php_zend_helpers::zend_gc_delref;
 
-static mut _real_page_size: size_t = ZEND_MM_PAGE_SIZE as size_t;
+static _real_page_size: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(ZEND_MM_PAGE_SIZE as size_t);
 pub const ZEND_MM_FD: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const ZEND_MM_MIN_USEABLE_BIN_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const ZEND_MM_BITSET_LEN: usize = (::core::mem::size_of::<zend_mm_bitset>() as usize)
@@ -761,8 +761,8 @@ pub const ZEND_MM_NRUN_OFFSET_OFFSET: ::core::ffi::c_int = 16 as ::core::ffi::c_
 pub const ZEND_MM_BINS: ::core::ffi::c_int = 30 as ::core::ffi::c_int;
 pub const ZEND_MM_LIMIT_MAX: size_t = -(1 as ::core::ffi::c_long) as size_t
     >> 1 as ::core::ffi::c_int;
-static mut zend_mm_use_huge_pages: bool = false_0 != 0;
-static mut zend_mm_max_allocs_reached: bool = false_0 != 0;
+static zend_mm_use_huge_pages: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
+static zend_mm_max_allocs_reached: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 static bin_data_size: php_zend_helpers::SyncStatic<[uint32_t; 30]> = php_zend_helpers::SyncStatic([
     8 as ::core::ffi::c_int as uint32_t,
     16 as ::core::ffi::c_int as uint32_t,
@@ -1045,7 +1045,7 @@ unsafe fn zend_mm_mmap(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
-    if crate::zend_type_core::value_is_nonzero(zend_mm_use_huge_pages as ::core::ffi::c_int) && size == ZEND_MM_CHUNK_SIZE {
+    if crate::zend_type_core::value_is_nonzero(zend_mm_use_huge_pages.get() as ::core::ffi::c_int) && size == ZEND_MM_CHUNK_SIZE {
         let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
         let mut mflags: ::core::ffi::c_int = MAP_PRIVATE | MAP_ANON;
         mflags |= MAP_HUGETLB;
@@ -1295,14 +1295,14 @@ unsafe fn zend_mm_chunk_alloc_int(
     if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
         return NULL_0
     } else if ptr as size_t & alignment.wrapping_sub(1 as size_t) == 0 as size_t {
-        if zend_mm_use_huge_pages {
+        if zend_mm_use_huge_pages.get() {
             zend_mm_hugepage(ptr, size);
         }
         return ptr;
     } else {
         let mut offset: size_t = 0;
         zend_mm_munmap(ptr, size);
-        ptr = zend_mm_mmap(size.wrapping_add(alignment).wrapping_sub(_real_page_size));
+        ptr = zend_mm_mmap(size.wrapping_add(alignment).wrapping_sub(_real_page_size.get()));
         if crate::zend_type_core::ptr_is_absent(ptr.is_null()) {
             return NULL_0;
         }
@@ -1314,14 +1314,14 @@ unsafe fn zend_mm_chunk_alloc_int(
                 as *mut ::core::ffi::c_void;
             alignment = alignment.wrapping_sub(offset);
         }
-        if alignment > _real_page_size {
+        if alignment > _real_page_size.get() {
             zend_mm_munmap(
                 (ptr as *mut ::core::ffi::c_char).offset(size as isize)
                     as *mut ::core::ffi::c_void,
-                alignment.wrapping_sub(_real_page_size),
+                alignment.wrapping_sub(_real_page_size.get()),
             );
         }
-        if zend_mm_use_huge_pages {
+        if zend_mm_use_huge_pages.get() {
             zend_mm_hugepage(ptr, size);
         }
         return ptr;
@@ -2096,8 +2096,8 @@ unsafe fn zend_mm_realloc_huge(
     let mut new_size: size_t = 0;
     old_size = zend_mm_get_huge_block_size(heap, ptr);
     if size > ZEND_MM_MAX_LARGE_SIZE {
-        new_size = size.wrapping_add(_real_page_size.wrapping_sub(1 as size_t))
-            & !_real_page_size.wrapping_sub(1 as size_t);
+        new_size = size.wrapping_add(_real_page_size.get().wrapping_sub(1 as size_t))
+            & !_real_page_size.get().wrapping_sub(1 as size_t);
         if new_size == old_size {
             zend_mm_change_huge_block_size(heap, ptr, new_size);
             return ptr;
@@ -2422,7 +2422,7 @@ unsafe fn zend_mm_alloc_huge(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    let mut alignment: size_t = _real_page_size;
+    let mut alignment: size_t = _real_page_size.get();
     let mut new_size: size_t = size.wrapping_add(alignment.wrapping_sub(1 as size_t))
         & !alignment.wrapping_sub(1 as size_t);
     let mut ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
@@ -4873,10 +4873,10 @@ pub unsafe fn zend_memory_reset_peak_usage() {
 }
 pub unsafe fn zend_mm_set_max_allocs(mut max_allocs: uint64_t) {
     (*alloc_globals.mm_heap).max_allocs = max_allocs;
-    zend_mm_max_allocs_reached = false_0 != 0;
+    zend_mm_max_allocs_reached.set(false_0 != 0);
 }
 pub unsafe fn zend_mm_max_allocs_hit() -> bool {
-    return zend_mm_max_allocs_reached;
+    return zend_mm_max_allocs_reached.get();
 }
 pub unsafe fn shutdown_memory_manager(
     mut silent: bool,
@@ -4991,7 +4991,7 @@ unsafe fn tracked_max_allocs_error(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
 ) -> zend_result {
-    zend_mm_max_allocs_reached = true_0 != 0;
+    zend_mm_max_allocs_reached.set(true_0 != 0);
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
     {
@@ -5493,7 +5493,7 @@ unsafe fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
         b"USE_ZEND_ALLOC_HUGE_PAGES\0" as *const u8 as *const ::core::ffi::c_char,
     );
     if crate::zend_type_core::ptr_is_present(tmp.is_null()) && atoll(tmp) != 0 {
-        zend_mm_use_huge_pages = true_0 != 0;
+        zend_mm_use_huge_pages.set(true_0 != 0);
     }
     (*alloc_globals_0).mm_heap = zend_mm_init();
     tmp = getenv(b"ZEND_MM_DEBUG\0" as *const u8 as *const ::core::ffi::c_char);
@@ -5502,7 +5502,7 @@ unsafe fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
     }
 }
 pub unsafe fn start_memory_manager() {
-    _real_page_size = sysconf(_SC_PAGESIZE as ::core::ffi::c_int) as size_t;
+    _real_page_size.set(sysconf(_SC_PAGESIZE as ::core::ffi::c_int) as size_t);
     alloc_globals_ctor(&raw mut alloc_globals);
 }
 #[no_mangle]

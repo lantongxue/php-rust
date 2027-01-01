@@ -961,9 +961,9 @@ enum FcgiSetup {
 // the saved signal actions fastcgi_cleanup / the children
 // restore.
 static mut FCGI_CHILDREN: c_int = 0;
-static mut FCGI_PARENT_FLAG: bool = true;
-static mut FCGI_EXIT_SIGNAL: bool = false;
-static mut FCGI_PARENT_WAITING: bool = false;
+static FCGI_PARENT_FLAG: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true);
+static FCGI_EXIT_SIGNAL: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
+static FCGI_PARENT_WAITING: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 static mut FCGI_PGROUP: libc::pid_t = 0;
 static mut FCGI_OLD_TERM: Option<libc::sigaction> = None;
 static mut FCGI_OLD_INT: Option<libc::sigaction> = None;
@@ -977,8 +977,8 @@ unsafe fn fastcgi_cleanup(_signal: c_int) {
         libc::sigaction(libc::SIGTERM, &old, std::ptr::null_mut());
     }
     libc::kill(-FCGI_PGROUP, libc::SIGTERM);
-    if FCGI_PARENT_FLAG && FCGI_PARENT_WAITING {
-        FCGI_EXIT_SIGNAL = true;
+    if FCGI_PARENT_FLAG.get() && FCGI_PARENT_WAITING.get() {
+        FCGI_EXIT_SIGNAL.set(true);
     } else {
         libc::_exit(0);
     }
@@ -1050,7 +1050,7 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
 
     if children == 0 {
         unsafe {
-            FCGI_PARENT_FLAG = false;
+            FCGI_PARENT_FLAG.set(false);
             php_c2rust::cgi::set_fcgi_parent(false);
             php_c2rust::zend_signal::zend_signal_init();
         }
@@ -1089,7 +1089,7 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
             return FcgiSetup::ParentExit(0);
         }
         let mut running: c_int = 0;
-        while FCGI_PARENT_FLAG {
+        while FCGI_PARENT_FLAG.get() {
             loop {
                 let pid = libc::fork();
                 match pid {
@@ -1097,7 +1097,7 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
                         // One of the children: serve, do not
                         // fork again, restore the signal
                         // handlers the parent replaced.
-                        FCGI_PARENT_FLAG = false;
+                        FCGI_PARENT_FLAG.set(false);
                         php_c2rust::cgi::set_fcgi_parent(false);
                         php_c2rust::main_main::php_child_init();
                         if let Some(old) = FCGI_OLD_TERM {
@@ -1135,22 +1135,22 @@ fn fcgi_setup(fcgi_fd: c_int) -> FcgiSetup {
                         running += 1;
                     }
                 }
-                if !(FCGI_PARENT_FLAG && running < children) {
+                if !(FCGI_PARENT_FLAG.get() && running < children) {
                     break;
                 }
             }
-            if FCGI_PARENT_FLAG {
-                FCGI_PARENT_WAITING = true;
+            if FCGI_PARENT_FLAG.get() {
+                FCGI_PARENT_WAITING.set(true);
                 loop {
                     let mut status: c_int = 0;
                     if libc::wait(&mut status) >= 0 {
                         running -= 1;
                         break;
-                    } else if FCGI_EXIT_SIGNAL {
+                    } else if FCGI_EXIT_SIGNAL.get() {
                         break;
                     }
                 }
-                if FCGI_EXIT_SIGNAL {
+                if FCGI_EXIT_SIGNAL.get() {
                     return FcgiSetup::ParentExit(0);
                 }
             }

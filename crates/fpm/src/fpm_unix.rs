@@ -112,7 +112,7 @@ pub const RLIM_INFINITY: __rlim_t = -(1 as ::core::ffi::c_int) as __rlim_t;
 pub const PR_SET_DUMPABLE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const FPM_EXIT_OK: ::core::ffi::c_int = EX_OK;
 pub const FPM_EXIT_SOFTWARE: ::core::ffi::c_int = EX_SOFTWARE;
-pub static mut fpm_pagesize: size_t = 0;
+pub static fpm_pagesize: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 #[inline]
 unsafe fn fpm_unix_is_id(mut name: *const ::core::ffi::c_char) -> bool {
     return strlen(name)
@@ -763,7 +763,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
             return -(1 as ::core::ffi::c_int);
         }
     }
-    fpm_pagesize = getpagesize() as size_t;
+    fpm_pagesize.set(getpagesize() as size_t);
     if php_zend_type_core::value_is_nonzero(fpm_global_config.daemonize) {
         let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
         let mut rfds: fd_set = fd_set { fds_bits: [0; 16] };

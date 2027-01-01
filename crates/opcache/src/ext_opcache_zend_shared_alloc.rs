@@ -219,7 +219,7 @@ pub const SEM_FILENAME_PREFIX: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b".ZendSem.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut g_shared_alloc_handler: *const zend_shared_memory_handlers =
     ::core::ptr::null::<zend_shared_memory_handlers>();
-static mut g_shared_model: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
+static g_shared_model: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>());
 pub static mut smm_shared_globals: *mut zend_smm_shared_globals =
     ::core::ptr::null::<zend_smm_shared_globals>() as *mut zend_smm_shared_globals;
 pub static mut lock_file: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
@@ -350,7 +350,7 @@ unsafe fn zend_shared_alloc_try(
 ) -> ::core::ffi::c_int {
     let mut res: ::core::ffi::c_int = 0;
     g_shared_alloc_handler = (*he).handler;
-    g_shared_model = (*he).name;
+    g_shared_model.set((*he).name);
     (*smm_shared_globals).shared_segments = ::core::ptr::null_mut::<*mut zend_shared_segment>();
     (*smm_shared_globals).shared_segments_count = 0 as ::core::ffi::c_int;
     res = (*g_shared_alloc_handler)
@@ -957,7 +957,7 @@ pub unsafe fn zend_shared_alloc_restore_state() {
     (*smm_shared_globals).wasted_shared_memory = 0 as size_t;
 }
 pub unsafe fn zend_accel_get_shared_model() -> *const ::core::ffi::c_char {
-    return g_shared_model;
+    return g_shared_model.get();
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {

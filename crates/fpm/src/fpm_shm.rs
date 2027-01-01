@@ -23,7 +23,7 @@ pub const MAP_FAILED: *mut ::core::ffi::c_void = -(1 as ::core::ffi::c_int)
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-static mut fpm_shm_size: size_t = 0 as size_t;
+static fpm_shm_size: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0 as size_t);
 pub unsafe fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut mem: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
@@ -59,7 +59,7 @@ pub unsafe fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
         );
         return NULL;
     }
-    fpm_shm_size = fpm_shm_size.wrapping_add(size);
+    fpm_shm_size.set(fpm_shm_size.get().wrapping_add(size));
     return mem;
 }
 pub unsafe fn fpm_shm_free(
@@ -84,13 +84,13 @@ pub unsafe fn fpm_shm_free(
         );
         return 0 as ::core::ffi::c_int;
     }
-    if fpm_shm_size > size {
-        fpm_shm_size = fpm_shm_size.wrapping_sub(size);
+    if fpm_shm_size.get() > size {
+        fpm_shm_size.set(fpm_shm_size.get().wrapping_sub(size));
     } else {
-        fpm_shm_size = 0 as size_t;
+        fpm_shm_size.set(0 as size_t);
     }
     return 1 as ::core::ffi::c_int;
 }
 pub unsafe fn fpm_shm_get_size_allocated() -> size_t {
-    return fpm_shm_size;
+    return fpm_shm_size.get();
 }

@@ -51,12 +51,12 @@ pub const ZLOG_DEFAULT_LIMIT: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 pub const ZLOG_DEFAULT_BUFFERING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MAX_BUF_LENGTH: ::core::ffi::c_int = 2048 as ::core::ffi::c_int;
 static mut zlog_fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-static mut zlog_fd_is_stderr: bool = false_0 != 0;
+static zlog_fd_is_stderr: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 static mut zlog_level: ::core::ffi::c_int = ZLOG_NOTICE as ::core::ffi::c_int;
 static mut zlog_limit: ::core::ffi::c_int = ZLOG_DEFAULT_LIMIT;
-static mut zlog_buffering: zlog_bool = ZLOG_DEFAULT_BUFFERING as zlog_bool;
+static zlog_buffering: php_zend_helpers::SyncCell<zlog_bool> = php_zend_helpers::SyncCell::new(ZLOG_DEFAULT_BUFFERING as zlog_bool);
 static mut launched: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut external_logger: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()> = None;
+static external_logger: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()>> = php_zend_helpers::SyncCell::new(None);
 static level_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 6]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"DEBUG\0" as *const u8 as *const ::core::ffi::c_char,
@@ -76,7 +76,7 @@ pub static syslog_priorities: [::core::ffi::c_int; 6] = [
 pub unsafe fn zlog_set_external_logger(
     mut logger: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()>,
 ) {
-    external_logger = logger;
+    external_logger.set(logger);
 }
 pub unsafe fn zlog_get_level_name(
     mut log_level: ::core::ffi::c_int,
@@ -145,7 +145,7 @@ pub unsafe fn zlog_set_fd(
 ) -> ::core::ffi::c_int {
     let mut old_fd: ::core::ffi::c_int = zlog_fd;
     zlog_fd = new_fd;
-    zlog_fd_is_stderr = php_zend_type_core::value_is_nonzero(is_stderr);
+    zlog_fd_is_stderr.set(php_zend_type_core::value_is_nonzero(is_stderr));
     return old_fd;
 }
 pub unsafe fn zlog_set_level(
@@ -170,8 +170,8 @@ pub unsafe fn zlog_set_limit(
 pub unsafe fn zlog_set_buffering(
     mut buffering: zlog_bool,
 ) -> ::core::ffi::c_int {
-    let mut old_value: ::core::ffi::c_int = zlog_buffering as ::core::ffi::c_int;
-    zlog_buffering = buffering;
+    let mut old_value: ::core::ffi::c_int = zlog_buffering.get() as ::core::ffi::c_int;
+    zlog_buffering.set(buffering);
     return old_value;
 }
 #[inline]
@@ -210,7 +210,7 @@ unsafe fn zlog_external(
     if len >= buf_size {
         len = zlog_truncate_buf(buf, buf_size, 0 as size_t);
     }
-    external_logger
+    external_logger.get()
         .expect("non-null function pointer")(flags & ZLOG_LEVEL_MASK, buf, len);
 }
 unsafe fn zlog_buf_prefix(
@@ -308,7 +308,7 @@ pub unsafe fn vzlog(
     let mut len: size_t = 0 as size_t;
     let mut truncated: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut saved_errno: ::core::ffi::c_int = 0;
-    if external_logger.is_some() {
+    if external_logger.get().is_some() {
         zlog_external(
             flags,
             &raw mut buf as *mut ::core::ffi::c_char,
@@ -399,7 +399,7 @@ pub unsafe fn vzlog(
             ) as ssize_t;
         });
     }
-    if !zlog_fd_is_stderr && zlog_fd != -(1 as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(launched)
+    if !zlog_fd_is_stderr.get() && zlog_fd != -(1 as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(launched)
         && flags & ZLOG_LEVEL_MASK >= ZLOG_NOTICE as ::core::ffi::c_int
     {
         ({
@@ -731,7 +731,7 @@ unsafe fn zlog_stream_buf_flush(mut stream: *mut zlog_stream) -> ssize_t {
         (*stream).len = (*stream).len.wrapping_sub(1);
     }
     if (*stream).use_external_logger() != 0 {
-        external_logger
+        external_logger.get()
             .expect(
                 "non-null function pointer",
             )(
@@ -847,12 +847,12 @@ unsafe fn zlog_stream_init_internal(
     } else {
         (*stream)
             .set_use_external_logger(
-                external_logger.is_some() as ::core::ffi::c_int as ::core::ffi::c_uint
+                external_logger.get().is_some() as ::core::ffi::c_int as ::core::ffi::c_uint
                     as ::core::ffi::c_uint,
             );
         (*stream)
             .set_use_buffer(
-                (zlog_buffering as ::core::ffi::c_int != 0 || external_logger.is_some()
+                (zlog_buffering.get() as ::core::ffi::c_int != 0 || external_logger.get().is_some()
                     || php_zend_type_core::value_is_nonzero((*stream).use_syslog() as ::core::ffi::c_int))
                     as ::core::ffi::c_int as ::core::ffi::c_uint as ::core::ffi::c_uint,
             );

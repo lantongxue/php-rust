@@ -5920,36 +5920,36 @@ pub unsafe extern "C" fn zend_register_functions(
                 let mut flf_info: *const zend_frameless_function_info =
                     (*reg_function).frameless_function_infos;
                 while crate::zend_type_core::ptr_is_present((*flf_info).handler.is_null()) {
-                    if zend_flf_count == zend_flf_capacity {
-                        if crate::zend_type_core::value_is_zero(zend_flf_capacity) {
-                            zend_flf_capacity = 8 as size_t;
+                    if zend_flf_count.get() == zend_flf_capacity.get() {
+                        if crate::zend_type_core::value_is_zero(zend_flf_capacity.get()) {
+                            zend_flf_capacity.set(8 as size_t);
                         } else {
-                            zend_flf_capacity = zend_flf_capacity.wrapping_mul(2 as size_t);
+                            zend_flf_capacity.set(zend_flf_capacity.get().wrapping_mul(2 as size_t));
                         }
                         zend_flf_handlers = realloc(
                             zend_flf_handlers as *mut ::core::ffi::c_void,
-                            zend_flf_capacity.wrapping_add(1 as size_t).wrapping_mul(
+                            zend_flf_capacity.get().wrapping_add(1 as size_t).wrapping_mul(
                                 ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
                             ),
                         )
                             as *mut *mut ::core::ffi::c_void;
                         zend_flf_functions = realloc(
                             zend_flf_functions as *mut ::core::ffi::c_void,
-                            zend_flf_capacity.wrapping_add(1 as size_t).wrapping_mul(
+                            zend_flf_capacity.get().wrapping_add(1 as size_t).wrapping_mul(
                                 ::core::mem::size_of::<*mut zend_function>() as size_t,
                             ),
                         ) as *mut *mut zend_function;
                     }
-                    let ref mut fresh11 = *zend_flf_handlers.offset(zend_flf_count as isize);
+                    let ref mut fresh11 = *zend_flf_handlers.offset(zend_flf_count.get() as isize);
                     *fresh11 = (*flf_info).handler;
-                    let ref mut fresh12 = *zend_flf_functions.offset(zend_flf_count as isize);
+                    let ref mut fresh12 = *zend_flf_functions.offset(zend_flf_count.get() as isize);
                     *fresh12 = reg_function as *mut zend_function;
-                    zend_flf_count = zend_flf_count.wrapping_add(1);
+                    zend_flf_count.set(zend_flf_count.get().wrapping_add(1));
                     flf_info = flf_info.offset(1);
                 }
-                let ref mut fresh13 = *zend_flf_handlers.offset(zend_flf_count as isize);
+                let ref mut fresh13 = *zend_flf_handlers.offset(zend_flf_count.get() as isize);
                 *fresh13 = NULL;
-                let ref mut fresh14 = *zend_flf_functions.offset(zend_flf_count as isize);
+                let ref mut fresh14 = *zend_flf_functions.offset(zend_flf_count.get() as isize);
                 *fresh14 = ::core::ptr::null_mut::<zend_function>();
             }
             let mut num_args: uint32_t = (*reg_function).num_args;

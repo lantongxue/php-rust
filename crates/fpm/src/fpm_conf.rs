@@ -472,9 +472,9 @@ static mut ini_filename: *mut ::core::ffi::c_char = ::core::ptr::null::<
     ::core::ffi::c_char,
 >() as *mut ::core::ffi::c_char;
 static mut ini_lineno: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut ini_include: *mut ::core::ffi::c_char = ::core::ptr::null::<
+static ini_include: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
->() as *mut ::core::ffi::c_char;
+>() as *mut ::core::ffi::c_char);
 static ini_fpm_global_options: php_zend_helpers::SyncStatic<[ini_value_parser_s; 17]> = php_zend_helpers::SyncStatic([
     ini_value_parser_s {
         name: b"pid\0" as *const u8 as *const ::core::ffi::c_char
@@ -3311,7 +3311,7 @@ unsafe fn fpm_conf_ini_parser_entry(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) {
-        if php_zend_type_core::ptr_is_present(ini_include.is_null()) {
+        if php_zend_type_core::ptr_is_present(ini_include.get().is_null()) {
             zlog_ex(
                 b"fpm_conf_ini_parser_entry\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -3325,9 +3325,9 @@ unsafe fn fpm_conf_ini_parser_entry(
             *error = 1 as ::core::ffi::c_int;
             return;
         }
-        ini_include = strdup(
+        ini_include.set(strdup(
             &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char,
-        );
+        ));
         return;
     }
     if php_zend_type_core::ptr_is_absent(current_wp.is_null()) {
@@ -3737,18 +3737,18 @@ unsafe fn fpm_conf_load_ini_file(
         ) as ::core::ffi::c_int;
         ini_filename = filename;
         if php_zend_type_core::value_is_nonzero(error) || tmp == FAILURE as ::core::ffi::c_int {
-            if php_zend_type_core::ptr_is_present(ini_include.is_null()) {
-                free(ini_include as *mut ::core::ffi::c_void);
-                ini_include = ::core::ptr::null_mut::<::core::ffi::c_char>();
+            if php_zend_type_core::ptr_is_present(ini_include.get().is_null()) {
+                free(ini_include.get() as *mut ::core::ffi::c_void);
+                ini_include.set(::core::ptr::null_mut::<::core::ffi::c_char>());
             }
             ini_recursion -= 1;
             close(fd);
             free(buf as *mut ::core::ffi::c_void);
             return -(1 as ::core::ffi::c_int);
         }
-        if php_zend_type_core::ptr_is_present(ini_include.is_null()) {
-            let mut tmp_0: *mut ::core::ffi::c_char = ini_include;
-            ini_include = ::core::ptr::null_mut::<::core::ffi::c_char>();
+        if php_zend_type_core::ptr_is_present(ini_include.get().is_null()) {
+            let mut tmp_0: *mut ::core::ffi::c_char = ini_include.get();
+            ini_include.set(::core::ptr::null_mut::<::core::ffi::c_char>());
             fpm_evaluate_full_path(
                 &raw mut tmp_0,
                 ::core::ptr::null_mut::<fpm_worker_pool_s>(),

@@ -619,7 +619,7 @@ pub const XFUNC_INCLUDES: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const XDEBUG_BUILT_IN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_LAST_EXCEPTION_TRACE_SLOTS: ::core::ffi::c_int = 8
     as ::core::ffi::c_int;
-static mut text_formats: [*const ::core::ffi::c_char; 22] = [
+static text_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 22]> = php_zend_helpers::SyncCell::new([
     b"\n\0" as *const u8 as *const ::core::ffi::c_char,
     b"%s: %s in %s on line %d\n\0" as *const u8 as *const ::core::ffi::c_char,
     b"\nCall Stack:\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -645,7 +645,7 @@ static mut text_formats: [*const ::core::ffi::c_char; 22] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"\t\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 static mut ansi_formats: [*const ::core::ffi::c_char; 22] = [
     b"\n\0" as *const u8 as *const ::core::ffi::c_char,
     b"\x1B[1m\x1B[31m%s\x1B[0m: %s\x1B[22m in \x1B[31m%s\x1B[0m on line \x1B[32m%d\x1B[0m\x1B[22m\n\0"
@@ -675,7 +675,7 @@ static mut ansi_formats: [*const ::core::ffi::c_char; 22] = [
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"\t\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-static mut html_formats: [*const ::core::ffi::c_char; 22] = [
+static html_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 22]> = php_zend_helpers::SyncCell::new([
     b"<br />\n<font size='1'><table class='xdebug-error xe-%s%s' dir='ltr' border='1' cellspacing='0' cellpadding='1'>\n\0"
         as *const u8 as *const ::core::ffi::c_char,
     b"<tr><th align='left' bgcolor='#f57900' colspan=\"5\"><span style='background-color: #cc0000; color: #fce94f; font-size: x-large;'>( ! )</span> %s: %s in %s on line <i>%d</i></th></tr>\n\0"
@@ -696,7 +696,7 @@ static mut html_formats: [*const ::core::ffi::c_char; 22] = [
         as *const u8 as *const ::core::ffi::c_char,
     b" )</td><td title='%s' bgcolor='#eeeeec'><a style='color: black' href='%s'>%s<b>:</b>%d</a></td></tr>\n\0"
         as *const u8 as *const ::core::ffi::c_char,
-    b"<tr><th align='left' bgcolor='#f57900' colspan=\"5\"><span style='background-color: #cc0000; color: #fce94f; font-size: x-large;'>( ! )</span> %s: %s in <a style='color: black' href='%s'>%s</a> on line <i>%d</i></th></tr>\n\0"
+    b"<tr><th align='left' bgcolor='#f57900' colspan=\"5\"><span style='background-color: #cc0000); color: #fce94f; font-size: x-large;'>( ! )</span> %s: %s in <a style='color: black' href='%s'>%s</a> on line <i>%d</i></th></tr>\n\0"
         as *const u8 as *const ::core::ffi::c_char,
     b"<tr><th align='left' bgcolor='#f57900' colspan=\"5\"><span style='background-color: #cc0000; color: #fce94f; font-size: x-large;'>( ! )</span> SCREAM: Error suppression ignored for</th></tr>\n\0"
         as *const u8 as *const ::core::ffi::c_char,
@@ -715,19 +715,19 @@ static mut html_formats: [*const ::core::ffi::c_char; 22] = [
     b"<tr><td bgcolor='#eeeeec' align='center'>%d</td><td bgcolor='#eeeeec' align='center'>%.4F</td><td bgcolor='#eeeeec' align='right'>%ld</td><td bgcolor='#eeeeec'>%s()</td><td title='%s' bgcolor='#eeeeec'>%s<b>:</b>%d</td></tr>\n\0"
         as *const u8 as *const ::core::ffi::c_char,
     b"\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 unsafe fn select_formats(
     mut html: ::core::ffi::c_int,
 ) -> *mut *const ::core::ffi::c_char {
     if html != 0 {
-        return &raw mut html_formats as *mut *const ::core::ffi::c_char
+        return html_formats.as_ptr() as *mut *const ::core::ffi::c_char
     } else if xdebug_globals.settings.develop.cli_color == 1 as zend_long
         && xdebug_is_output_tty() != 0
         || xdebug_globals.settings.develop.cli_color == 2 as zend_long
     {
         return &raw mut ansi_formats as *mut *const ::core::ffi::c_char
     } else {
-        return &raw mut text_formats as *mut *const ::core::ffi::c_char
+        return text_formats.as_ptr() as *mut *const ::core::ffi::c_char
     };
 }
 pub unsafe fn xdebug_log_stack(
@@ -1599,32 +1599,32 @@ unsafe fn last_exception_get_slot(mut obj: *mut zend_object) -> *mut zval {
 }
 pub const XDEBUG_VAR_FORMAT_INITIALISED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_VAR_FORMAT_UNINITIALISED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-static mut text_var_formats: [*const ::core::ffi::c_char; 2] = [
+static text_var_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncCell::new([
     b"  $%s = %s\n\0" as *const u8 as *const ::core::ffi::c_char,
     b"  $%s = *uninitialized*\n\0" as *const u8 as *const ::core::ffi::c_char,
-];
-static mut ansi_var_formats: [*const ::core::ffi::c_char; 2] = [
+]);
+static ansi_var_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncCell::new([
     b"  $%s = %s\n\0" as *const u8 as *const ::core::ffi::c_char,
     b"  $%s = *uninitialized*\n\0" as *const u8 as *const ::core::ffi::c_char,
-];
-static mut html_var_formats: [*const ::core::ffi::c_char; 2] = [
+]);
+static html_var_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncCell::new([
     b"<tr><td colspan='2' align='right' bgcolor='#eeeeec' valign='top'><pre>$%s&nbsp;=</pre></td><td colspan='3' bgcolor='#eeeeec'>%s</td></tr>\n\0"
         as *const u8 as *const ::core::ffi::c_char,
     b"<tr><td colspan='2' align='right' bgcolor='#eeeeec' valign='top'><pre>$%s&nbsp;=</pre></td><td colspan='3' bgcolor='#eeeeec' valign='top'><i>Undefined</i></td></tr>\n\0"
         as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 unsafe fn get_var_format_string(
     mut html: ::core::ffi::c_int,
 ) -> *mut *const ::core::ffi::c_char {
     if html != 0 {
-        return &raw mut html_var_formats as *mut *const ::core::ffi::c_char
+        return html_var_formats.as_ptr() as *mut *const ::core::ffi::c_char
     } else if xdebug_globals.settings.develop.cli_color == 1 as zend_long
         && xdebug_is_output_tty() != 0
         || xdebug_globals.settings.develop.cli_color == 2 as zend_long
     {
-        return &raw mut ansi_var_formats as *mut *const ::core::ffi::c_char
+        return ansi_var_formats.as_ptr() as *mut *const ::core::ffi::c_char
     } else {
-        return &raw mut text_var_formats as *mut *const ::core::ffi::c_char
+        return text_var_formats.as_ptr() as *mut *const ::core::ffi::c_char
     };
 }
 unsafe fn xdebug_dump_used_var_with_contents(

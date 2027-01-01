@@ -1086,13 +1086,10 @@ use php_zend_helpers::DBG_ERR_FMT;
 use php_zend_helpers::DBG_ENTER;
 
 pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
-pub static mut mysqlnd_server_gone: *const ::core::ffi::c_char =
-    b"MySQL server has gone away\0" as *const u8 as *const ::core::ffi::c_char;
-pub static mut mysqlnd_out_of_sync: *const ::core::ffi::c_char =
-    b"Commands out of sync; you can't run this command now\0" as *const u8
-        as *const ::core::ffi::c_char;
-pub static mut mysqlnd_out_of_memory: *const ::core::ffi::c_char =
-    b"Out of memory\0" as *const u8 as *const ::core::ffi::c_char;
+pub static mysqlnd_server_gone: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(b"MySQL server has gone away\0" as *const u8 as *const ::core::ffi::c_char);
+pub static mysqlnd_out_of_sync: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(b"Commands out of sync); you can't run this command now\0" as *const u8
+        as *const ::core::ffi::c_char);
+pub static mysqlnd_out_of_memory: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(b"Out of memory\0" as *const u8 as *const ::core::ffi::c_char);
 pub static mut mysqlnd_global_stats: *mut MYSQLND_STATS =
     ::core::ptr::null::<MYSQLND_STATS>() as *mut MYSQLND_STATS;
 pub unsafe fn mysqlnd_mysqlnd_upsert_status_reset_pub(
@@ -2010,7 +2007,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_connect_pub(
                             (*conn).error_info,
                             2008 as ::core::ffi::c_uint,
                             b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                            mysqlnd_out_of_memory,
+                            mysqlnd_out_of_memory.get(),
                         );
                     } else {
                         (*(*(*conn).error_info).m)
@@ -2055,7 +2052,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_connect_pub(
                                 (*conn).error_info,
                                 2008 as ::core::ffi::c_uint,
                                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                mysqlnd_out_of_memory,
+                                mysqlnd_out_of_memory.get(),
                             );
                         } else {
                             (*(*(*conn).error_info).m)
@@ -2094,7 +2091,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_connect_pub(
                                     (*conn).error_info,
                                     2008 as ::core::ffi::c_uint,
                                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                    mysqlnd_out_of_memory,
+                                    mysqlnd_out_of_memory.get(),
                                 );
                             } else {
                                 (*(*(*conn).error_info).m)
@@ -3431,7 +3428,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_use_result_pub(
                 (*conn).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -3503,7 +3500,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_store_result_pub(
                 (*conn).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -3801,7 +3798,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_tx_commit_or_rollback_pub(
                 (*conn).error_info,
                 2008 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_memory,
+                mysqlnd_out_of_memory.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -3905,7 +3902,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_tx_begin_pub(
                 (*conn).error_info,
                 2008 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_memory,
+                mysqlnd_out_of_memory.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -3981,7 +3978,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_tx_savepoint_pub(
                 (*conn).error_info,
                 2008 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_memory,
+                mysqlnd_out_of_memory.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -4034,7 +4031,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_tx_savepoint_release_pub(
                 (*conn).error_info,
                 2008 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_memory,
+                mysqlnd_out_of_memory.get(),
             );
         } else {
             (*(*(*conn).error_info).m)

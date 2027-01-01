@@ -1053,7 +1053,7 @@ unsafe fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                 (*new_fields.offset(i as isize)).num_key =
                     (*orig_fields.offset(i as isize)).num_key;
                 if !(*orig_fields.offset(i as isize)).org_name.is_null()
-                    && (*orig_fields.offset(i as isize)).org_name != mysqlnd_empty_string
+                    && (*orig_fields.offset(i as isize)).org_name != mysqlnd_empty_string.get()
                 {
                     let ref mut fresh7 = (*new_fields.offset(i as isize)).org_name;
                     *fresh7 = (*new_fields.offset(i as isize)).root.offset(
@@ -1064,7 +1064,7 @@ unsafe fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                     );
                 }
                 if !(*orig_fields.offset(i as isize)).table.is_null()
-                    && (*orig_fields.offset(i as isize)).table != mysqlnd_empty_string
+                    && (*orig_fields.offset(i as isize)).table != mysqlnd_empty_string.get()
                 {
                     let ref mut fresh8 = (*new_fields.offset(i as isize)).table;
                     *fresh8 = (*new_fields.offset(i as isize)).root.offset(
@@ -1075,7 +1075,7 @@ unsafe fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                     );
                 }
                 if !(*orig_fields.offset(i as isize)).org_table.is_null()
-                    && (*orig_fields.offset(i as isize)).org_table != mysqlnd_empty_string
+                    && (*orig_fields.offset(i as isize)).org_table != mysqlnd_empty_string.get()
                 {
                     let ref mut fresh9 = (*new_fields.offset(i as isize)).org_table;
                     *fresh9 = (*new_fields.offset(i as isize)).root.offset(
@@ -1086,7 +1086,7 @@ unsafe fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                     );
                 }
                 if !(*orig_fields.offset(i as isize)).db.is_null()
-                    && (*orig_fields.offset(i as isize)).db != mysqlnd_empty_string
+                    && (*orig_fields.offset(i as isize)).db != mysqlnd_empty_string.get()
                 {
                     let ref mut fresh10 = (*new_fields.offset(i as isize)).db;
                     *fresh10 = (*new_fields.offset(i as isize)).root.offset(
@@ -1097,7 +1097,7 @@ unsafe fn mysqlnd_mysqlnd_res_meta_clone_metadata_pub(
                     );
                 }
                 if !(*orig_fields.offset(i as isize)).catalog.is_null()
-                    && (*orig_fields.offset(i as isize)).catalog != mysqlnd_empty_string
+                    && (*orig_fields.offset(i as isize)).catalog != mysqlnd_empty_string.get()
                 {
                     let ref mut fresh11 = (*new_fields.offset(i as isize)).catalog;
                     *fresh11 = (*new_fields.offset(i as isize)).root.offset(

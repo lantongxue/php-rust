@@ -204,7 +204,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
             stderr,
             b"(%s,\0" as *const u8 as *const ::core::ffi::c_char,
             if ((*m).in_type as size_t) < file_nnames {
-                *(&raw mut file_names as *mut *const ::core::ffi::c_char)
+                *(file_names.as_ptr() as *mut *const ::core::ffi::c_char)
                     .offset((*m).in_type as isize)
             } else {
                 b"*bad in_type*\0" as *const u8 as *const ::core::ffi::c_char
@@ -237,7 +237,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if ((*m).type_0 as size_t) < file_nnames {
-            *(&raw mut file_names as *mut *const ::core::ffi::c_char)
+            *(file_names.as_ptr() as *mut *const ::core::ffi::c_char)
                 .offset((*m).type_0 as isize)
         } else {
             b"*bad type\0" as *const u8 as *const ::core::ffi::c_char

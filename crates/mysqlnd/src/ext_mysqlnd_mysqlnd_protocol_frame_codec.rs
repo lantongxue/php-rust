@@ -1316,7 +1316,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_send_pub(
                 error_info,
                 2006 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_server_gone,
+                mysqlnd_server_gone.get(),
             );
         } else {
             (*(*error_info).m).reset.expect("non-null function pointer")(error_info);

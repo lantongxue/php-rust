@@ -61,15 +61,15 @@ pub type C2RustUnnamed_10 = ::core::ffi::c_uint;
 pub const PTHREAD_PROCESS_SHARED: C2RustUnnamed_10 = 1;
 
 pub type apc_lock_t = pthread_rwlock_t;
-static mut apc_lock_ready: zend_bool = false;
+static apc_lock_ready: php_zend_helpers::SyncCell<zend_bool> = php_zend_helpers::SyncCell::new(false);
 static mut apc_lock_attr: pthread_rwlockattr_t = pthread_rwlockattr_t {
     __size: [0; 8],
 };
 pub unsafe fn apc_lock_init() -> zend_bool {
-    if apc_lock_ready {
+    if apc_lock_ready.get() {
         return true;
     }
-    apc_lock_ready = true;
+    apc_lock_ready.set(true);
     if pthread_rwlockattr_init(&raw mut apc_lock_attr) != SUCCESS as ::core::ffi::c_int {
         return false;
     }
@@ -83,10 +83,10 @@ pub unsafe fn apc_lock_init() -> zend_bool {
     return true;
 }
 pub unsafe fn apc_lock_cleanup() {
-    if !apc_lock_ready {
+    if !apc_lock_ready.get() {
         return;
     }
-    apc_lock_ready = false;
+    apc_lock_ready.set(false);
     pthread_rwlockattr_destroy(&raw mut apc_lock_attr);
 }
 pub unsafe fn apc_lock_create(mut lock: *mut apc_lock_t) -> zend_bool {

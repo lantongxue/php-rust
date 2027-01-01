@@ -631,7 +631,7 @@ unsafe fn apc_iterator_item_ctor(
         as *mut zend_string;
     if APC_ITER_TYPE as zend_long & (*iterator).format != 0 {
         let mut __z_0: *mut zval = &raw mut zv;
-        let mut __s: *mut zend_string = apc_str_user;
+        let mut __s: *mut zend_string = apc_str_user.get();
         (*__z_0).value.str_0 = __s as *mut zend_string;
         if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -639,7 +639,7 @@ unsafe fn apc_iterator_item_ctor(
             zend_gc_addref(&mut (*__s).gc);
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         }
-        zend_hash_add_new(ht, apc_str_type as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_type.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_KEY as zend_long & (*iterator).format != 0 {
         let mut __z_1: *mut zval = &raw mut zv;
@@ -651,7 +651,7 @@ unsafe fn apc_iterator_item_ctor(
             zend_gc_addref(&mut (*__s_0).gc);
             (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         }
-        zend_hash_add_new(ht, apc_str_key as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_key.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_VALUE as zend_long & (*iterator).format != 0 {
         zv.u1.type_info = IS_UNDEF as uint32_t;
@@ -660,55 +660,55 @@ unsafe fn apc_iterator_item_ctor(
             entry,
             &raw mut zv,
         );
-        zend_hash_add_new(ht, apc_str_value as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_value.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_NUM_HITS as zend_long & (*iterator).format != 0 {
         let mut __z_2: *mut zval = &raw mut zv;
         (*__z_2).value.lval = (*entry).nhits;
         (*__z_2).u1.type_info = IS_LONG as uint32_t;
-        zend_hash_add_new(ht, apc_str_num_hits as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_num_hits.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_MTIME as zend_long & (*iterator).format != 0 {
         let mut __z_3: *mut zval = &raw mut zv;
         (*__z_3).value.lval = (*entry).mtime as zend_long;
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
-        zend_hash_add_new(ht, apc_str_mtime as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_mtime.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_CTIME as zend_long & (*iterator).format != 0 {
         let mut __z_4: *mut zval = &raw mut zv;
         (*__z_4).value.lval = (*entry).ctime as zend_long;
         (*__z_4).u1.type_info = IS_LONG as uint32_t;
-        zend_hash_add_new(ht, apc_str_creation_time as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_creation_time.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_DTIME as zend_long & (*iterator).format != 0 {
         let mut __z_5: *mut zval = &raw mut zv;
         (*__z_5).value.lval = (*entry).dtime as zend_long;
         (*__z_5).u1.type_info = IS_LONG as uint32_t;
-        zend_hash_add_new(ht, apc_str_deletion_time as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_deletion_time.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_ATIME as zend_long & (*iterator).format != 0 {
         let mut __z_6: *mut zval = &raw mut zv;
         (*__z_6).value.lval = (*entry).atime as zend_long;
         (*__z_6).u1.type_info = IS_LONG as uint32_t;
-        zend_hash_add_new(ht, apc_str_access_time as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_access_time.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_REFCOUNT as zend_long & (*iterator).format != 0 {
         let mut __z_7: *mut zval = &raw mut zv;
         (*__z_7).value.lval = (*entry).ref_count - 1 as zend_long;
         (*__z_7).u1.type_info = IS_LONG as uint32_t;
-        zend_hash_add_new(ht, apc_str_ref_count as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_ref_count.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_MEM_SIZE as zend_long & (*iterator).format != 0 {
         let mut __z_8: *mut zval = &raw mut zv;
         (*__z_8).value.lval = (*entry).mem_size;
         (*__z_8).u1.type_info = IS_LONG as uint32_t;
-        zend_hash_add_new(ht, apc_str_mem_size as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_mem_size.get() as *mut zend_string, &raw mut zv);
     }
     if APC_ITER_TTL as zend_long & (*iterator).format != 0 {
         let mut __z_9: *mut zval = &raw mut zv;
         (*__z_9).value.lval = (*entry).ttl;
         (*__z_9).u1.type_info = IS_LONG as uint32_t;
-        zend_hash_add_new(ht, apc_str_ttl as *mut zend_string, &raw mut zv);
+        zend_hash_add_new(ht, apc_str_ttl.get() as *mut zend_string, &raw mut zv);
     }
     return item;
 }

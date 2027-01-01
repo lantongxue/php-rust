@@ -162,9 +162,9 @@ static fpm_state_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char
     b"finishing\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
 static mut saved_argc: ::core::ffi::c_int = 0;
-static mut saved_argv: *mut *mut ::core::ffi::c_char = ::core::ptr::null::<
+static saved_argv: php_zend_helpers::SyncCell<*mut *mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     *mut ::core::ffi::c_char,
->() as *mut *mut ::core::ffi::c_char;
+>() as *mut *mut ::core::ffi::c_char);
 unsafe fn fpm_pctl_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
@@ -173,10 +173,10 @@ unsafe fn fpm_pctl_cleanup(
     if which != FPM_CLEANUP_PARENT_EXEC as ::core::ffi::c_int {
         i = 0 as ::core::ffi::c_int;
         while i < saved_argc {
-            free(*saved_argv.offset(i as isize) as *mut ::core::ffi::c_void);
+            free(*saved_argv.get().offset(i as isize) as *mut ::core::ffi::c_void);
             i += 1;
         }
-        free(saved_argv as *mut ::core::ffi::c_void);
+        free(saved_argv.get() as *mut ::core::ffi::c_void);
     }
 }
 static mut pctl_event: fpm_event_s = fpm_event_s {
@@ -252,15 +252,15 @@ unsafe fn fpm_pctl_exec() {
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"reloading: execvp(\"%s\", {\"%s\"%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s%s})\0"
             as *const u8 as *const ::core::ffi::c_char,
-        *saved_argv.offset(0 as ::core::ffi::c_int as isize),
-        *saved_argv.offset(0 as ::core::ffi::c_int as isize),
+        *saved_argv.get().offset(0 as ::core::ffi::c_int as isize),
+        *saved_argv.get().offset(0 as ::core::ffi::c_int as isize),
         if saved_argc > 1 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 1 as ::core::ffi::c_int {
-            *saved_argv.offset(1 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(1 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -276,7 +276,7 @@ unsafe fn fpm_pctl_exec() {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 2 as ::core::ffi::c_int {
-            *saved_argv.offset(2 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(2 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -292,7 +292,7 @@ unsafe fn fpm_pctl_exec() {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 3 as ::core::ffi::c_int {
-            *saved_argv.offset(3 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(3 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -308,7 +308,7 @@ unsafe fn fpm_pctl_exec() {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 4 as ::core::ffi::c_int {
-            *saved_argv.offset(4 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(4 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -324,7 +324,7 @@ unsafe fn fpm_pctl_exec() {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 5 as ::core::ffi::c_int {
-            *saved_argv.offset(5 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(5 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -340,7 +340,7 @@ unsafe fn fpm_pctl_exec() {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 6 as ::core::ffi::c_int {
-            *saved_argv.offset(6 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(6 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -356,7 +356,7 @@ unsafe fn fpm_pctl_exec() {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 7 as ::core::ffi::c_int {
-            *saved_argv.offset(7 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(7 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -372,7 +372,7 @@ unsafe fn fpm_pctl_exec() {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 8 as ::core::ffi::c_int {
-            *saved_argv.offset(8 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(8 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -388,7 +388,7 @@ unsafe fn fpm_pctl_exec() {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 9 as ::core::ffi::c_int {
-            *saved_argv.offset(9 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(9 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -404,7 +404,7 @@ unsafe fn fpm_pctl_exec() {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
         if saved_argc > 10 as ::core::ffi::c_int {
-            *saved_argv.offset(10 as ::core::ffi::c_int as isize)
+            *saved_argv.get().offset(10 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -418,8 +418,8 @@ unsafe fn fpm_pctl_exec() {
     fpm_cleanups_run(FPM_CLEANUP_PARENT_EXEC as ::core::ffi::c_int);
     fpm_stdio_restore_original_stderr(1 as ::core::ffi::c_int);
     execvp(
-        *saved_argv.offset(0 as ::core::ffi::c_int as isize),
-        saved_argv as *const *mut ::core::ffi::c_char,
+        *saved_argv.get().offset(0 as ::core::ffi::c_int as isize),
+        saved_argv.get() as *const *mut ::core::ffi::c_char,
     );
     zlog_ex(
         b"fpm_pctl_exec\0" as *const u8 as *const ::core::ffi::c_char,
@@ -637,23 +637,23 @@ pub unsafe fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
 pub unsafe fn fpm_pctl_init_main() -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;
     saved_argc = fpm_globals.argc;
-    saved_argv = malloc(
+    saved_argv.set(malloc(
         (::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
             .wrapping_mul((saved_argc + 1 as ::core::ffi::c_int) as size_t),
-    ) as *mut *mut ::core::ffi::c_char;
-    if php_zend_type_core::ptr_is_absent(saved_argv.is_null()) {
+    ) as *mut *mut ::core::ffi::c_char);
+    if php_zend_type_core::ptr_is_absent(saved_argv.get().is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     i = 0 as ::core::ffi::c_int;
     while i < saved_argc {
-        let ref mut fresh0 = *saved_argv.offset(i as isize);
+        let ref mut fresh0 = *saved_argv.get().offset(i as isize);
         *fresh0 = strdup(*fpm_globals.argv.offset(i as isize));
-        if (*saved_argv.offset(i as isize)).is_null() {
+        if (*saved_argv.get().offset(i as isize)).is_null() {
             return -(1 as ::core::ffi::c_int);
         }
         i += 1;
     }
-    let ref mut fresh1 = *saved_argv.offset(i as isize);
+    let ref mut fresh1 = *saved_argv.get().offset(i as isize);
     *fresh1 = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if 0 as ::core::ffi::c_int
         > fpm_cleanup_add(

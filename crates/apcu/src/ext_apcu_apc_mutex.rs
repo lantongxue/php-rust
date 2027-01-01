@@ -82,15 +82,15 @@ pub type C2RustUnnamed_10 = ::core::ffi::c_uint;
 pub const PTHREAD_PROCESS_SHARED: C2RustUnnamed_10 = 1;
 
 pub type apc_mutex_t = pthread_mutex_t;
-static mut apc_mutex_ready: zend_bool = false;
+static apc_mutex_ready: php_zend_helpers::SyncCell<zend_bool> = php_zend_helpers::SyncCell::new(false);
 static mut apc_mutex_attr: pthread_mutexattr_t = pthread_mutexattr_t {
     __size: [0; 4],
 };
 pub unsafe fn apc_mutex_init() -> zend_bool {
-    if apc_mutex_ready {
+    if apc_mutex_ready.get() {
         return true;
     }
-    apc_mutex_ready = true;
+    apc_mutex_ready.set(true);
     if pthread_mutexattr_init(&raw mut apc_mutex_attr) != SUCCESS as ::core::ffi::c_int {
         return false;
     }
@@ -104,10 +104,10 @@ pub unsafe fn apc_mutex_init() -> zend_bool {
     return true;
 }
 pub unsafe fn apc_mutex_cleanup() {
-    if !apc_mutex_ready {
+    if !apc_mutex_ready.get() {
         return;
     }
-    apc_mutex_ready = false;
+    apc_mutex_ready.set(false);
     pthread_mutexattr_destroy(&raw mut apc_mutex_attr);
 }
 #[no_mangle]

@@ -1464,7 +1464,7 @@ pub unsafe fn mysqlnd_query_read_result_set_header(
                             (*conn).error_info,
                             2008 as ::core::ffi::c_uint,
                             b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                            mysqlnd_out_of_memory,
+                            mysqlnd_out_of_memory.get(),
                         );
                     } else {
                         (*(*(*conn).error_info).m)
@@ -1685,7 +1685,7 @@ unsafe fn mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub(
                 (*conn).error_info,
                 2014 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_sync,
+                mysqlnd_out_of_sync.get(),
             );
         } else {
             (*(*(*conn).error_info).m)
@@ -2079,7 +2079,7 @@ pub unsafe fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
                             (*conn).error_info,
                             2008 as ::core::ffi::c_uint,
                             b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                            mysqlnd_out_of_memory,
+                            mysqlnd_out_of_memory.get(),
                         );
                     } else {
                         (*(*(*conn).error_info).m)
@@ -2182,7 +2182,7 @@ pub unsafe fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
                                 (*conn).error_info,
                                 2008 as ::core::ffi::c_uint,
                                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                mysqlnd_out_of_memory,
+                                mysqlnd_out_of_memory.get(),
                             );
                         } else {
                             (*(*(*conn).error_info).m)
@@ -2337,7 +2337,7 @@ unsafe fn mysqlnd_mysqlnd_res_store_result_pub(
                     (*conn).error_info,
                     2008 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_out_of_memory,
+                    mysqlnd_out_of_memory.get(),
                 );
             } else {
                 (*(*(*conn).error_info).m)

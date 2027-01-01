@@ -1103,8 +1103,7 @@ use php_zend_helpers::DBG_ERR_FMT;
 use php_zend_helpers::DBG_ENTER;
 
 static unknown_sqlstate: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"HY000\0" as *const u8 as *const ::core::ffi::c_char);
-pub static mut mysqlnd_empty_string: *const ::core::ffi::c_char =
-    b"\0" as *const u8 as *const ::core::ffi::c_char;
+pub static mysqlnd_empty_string: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(b"\0" as *const u8 as *const ::core::ffi::c_char);
 pub static mysqlnd_read_header_name: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"mysqlnd_read_header\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 
 pub const ERROR_MARKER: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
@@ -1686,7 +1685,7 @@ unsafe fn mysqlnd_read_packet_header_and_body(
                     error_info,
                     2006 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_server_gone,
+                    mysqlnd_server_gone.get(),
                 );
             } else {
                 (*(*error_info).m).reset.expect("non-null function pointer")(error_info);
@@ -1743,7 +1742,7 @@ unsafe fn mysqlnd_read_packet_header_and_body(
                 error_info,
                 2006 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_server_gone,
+                mysqlnd_server_gone.get(),
             );
         } else {
             (*(*error_info).m).reset.expect("non-null function pointer")(error_info);
@@ -3948,7 +3947,7 @@ unsafe fn php_mysqlnd_rset_field_read(
                     .wrapping_add(len_0.wrapping_add(1 as zend_ulong) as ::core::ffi::c_ulong)
                     as size_t as size_t;
             } else {
-                (*meta).catalog = mysqlnd_empty_string;
+                (*meta).catalog = mysqlnd_empty_string.get();
                 (*meta).catalog_length = 0 as ::core::ffi::c_uint;
             }
             let mut len_1: zend_ulong = php_mysqlnd_net_field_length(
@@ -3972,7 +3971,7 @@ unsafe fn php_mysqlnd_rset_field_read(
                         .wrapping_add(len_1.wrapping_add(1 as zend_ulong) as ::core::ffi::c_ulong)
                         as size_t as size_t;
                 } else {
-                    (*meta).db = mysqlnd_empty_string;
+                    (*meta).db = mysqlnd_empty_string.get();
                     (*meta).db_length = 0 as ::core::ffi::c_uint;
                 }
                 let mut len_2: zend_ulong = php_mysqlnd_net_field_length(
@@ -3996,7 +3995,7 @@ unsafe fn php_mysqlnd_rset_field_read(
                             len_2.wrapping_add(1 as zend_ulong) as ::core::ffi::c_ulong,
                         ) as size_t as size_t;
                     } else {
-                        (*meta).table = mysqlnd_empty_string;
+                        (*meta).table = mysqlnd_empty_string.get();
                         (*meta).table_length = 0 as ::core::ffi::c_uint;
                     }
                     let mut len_3: zend_ulong = php_mysqlnd_net_field_length(
@@ -4023,7 +4022,7 @@ unsafe fn php_mysqlnd_rset_field_read(
                                     len_3.wrapping_add(1 as zend_ulong) as ::core::ffi::c_ulong,
                                 ) as size_t as size_t;
                         } else {
-                            (*meta).org_table = mysqlnd_empty_string;
+                            (*meta).org_table = mysqlnd_empty_string.get();
                             (*meta).org_table_length = 0 as ::core::ffi::c_uint;
                         }
                         let mut len_4: zend_ulong = php_mysqlnd_net_field_length(
@@ -4052,7 +4051,7 @@ unsafe fn php_mysqlnd_rset_field_read(
                                         len_4.wrapping_add(1 as zend_ulong) as ::core::ffi::c_ulong,
                                     ) as size_t as size_t;
                             } else {
-                                (*meta).name = mysqlnd_empty_string;
+                                (*meta).name = mysqlnd_empty_string.get();
                                 (*meta).name_length = 0 as ::core::ffi::c_uint;
                             }
                             let mut len_5: zend_ulong = php_mysqlnd_net_field_length(
@@ -4081,7 +4080,7 @@ unsafe fn php_mysqlnd_rset_field_read(
                                             len_5.wrapping_add(1 as zend_ulong) as ::core::ffi::c_ulong,
                                         ) as size_t as size_t;
                                 } else {
-                                    (*meta).org_name = mysqlnd_empty_string;
+                                    (*meta).org_name = mysqlnd_empty_string.get();
                                     (*meta).org_name_length = 0 as ::core::ffi::c_uint;
                                 }
                                 if (12 as ::core::ffi::c_int != *p as ::core::ffi::c_int)
@@ -4370,7 +4369,7 @@ unsafe fn php_mysqlnd_read_row_ex(
             error_info,
             CR_SERVER_GONE_ERROR as ::core::ffi::c_uint,
             UNKNOWN_SQLSTATE.as_ptr(),
-            mysqlnd_server_gone,
+            mysqlnd_server_gone.get(),
         );
     } else {
         let mut buf: *mut zend_uchar = ::core::ptr::null_mut::<zend_uchar>();
@@ -4401,7 +4400,7 @@ unsafe fn php_mysqlnd_read_row_ex(
                     error_info,
                     CR_SERVER_GONE_ERROR as ::core::ffi::c_uint,
                     UNKNOWN_SQLSTATE.as_ptr(),
-                    mysqlnd_server_gone,
+                    mysqlnd_server_gone.get(),
                 );
                 _efree(buf as *mut ::core::ffi::c_void);
                 return FAIL;
@@ -4444,7 +4443,7 @@ unsafe fn php_mysqlnd_read_row_ex(
                 error_info,
                 CR_SERVER_GONE_ERROR as ::core::ffi::c_uint,
                 UNKNOWN_SQLSTATE.as_ptr(),
-                mysqlnd_server_gone,
+                mysqlnd_server_gone.get(),
             );
         }
     }
@@ -6541,7 +6540,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_send_command_pub(
                     error_info,
                     2006 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_server_gone,
+                    mysqlnd_server_gone.get(),
                 );
             } else {
                 (*(*error_info).m).reset.expect("non-null function pointer")(error_info);
@@ -6557,7 +6556,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_send_command_pub(
                     error_info,
                     2014 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_out_of_sync,
+                    mysqlnd_out_of_sync.get(),
                 );
             } else {
                 (*(*error_info).m).reset.expect("non-null function pointer")(error_info);

@@ -9810,21 +9810,21 @@ unsafe fn apc_cache_link_info(
     }) as uint32_t;
     zend_hash_add_new(
         link.value.arr as *mut HashTable,
-        apc_str_info as *mut zend_string,
+        apc_str_info.get() as *mut zend_string,
         &raw mut zv,
     );
-    array_add_long(&raw mut link, apc_str_ttl, (*p).ttl);
+    array_add_long(&raw mut link, apc_str_ttl.get(), (*p).ttl);
     array_add_double(
         &raw mut link,
-        apc_str_num_hits,
+        apc_str_num_hits.get(),
         (*p).nhits as ::core::ffi::c_double,
     );
-    array_add_long(&raw mut link, apc_str_mtime, (*p).mtime as zend_long);
-    array_add_long(&raw mut link, apc_str_creation_time, (*p).ctime as zend_long);
-    array_add_long(&raw mut link, apc_str_deletion_time, (*p).dtime as zend_long);
-    array_add_long(&raw mut link, apc_str_access_time, (*p).atime as zend_long);
-    array_add_long(&raw mut link, apc_str_ref_count, (*p).ref_count);
-    array_add_long(&raw mut link, apc_str_mem_size, (*p).mem_size);
+    array_add_long(&raw mut link, apc_str_mtime.get(), (*p).mtime as zend_long);
+    array_add_long(&raw mut link, apc_str_creation_time.get(), (*p).ctime as zend_long);
+    array_add_long(&raw mut link, apc_str_deletion_time.get(), (*p).dtime as zend_long);
+    array_add_long(&raw mut link, apc_str_access_time.get(), (*p).atime as zend_long);
+    array_add_long(&raw mut link, apc_str_ref_count.get(), (*p).ref_count);
+    array_add_long(&raw mut link, apc_str_mem_size.get(), (*p).mem_size);
     return link;
 }
 pub unsafe fn apc_cache_info(
@@ -9884,10 +9884,10 @@ pub unsafe fn apc_cache_info(
             b"num_slots\0" as *const u8 as *const ::core::ffi::c_char,
             (*cache).nslots as zend_long,
         );
-        array_add_long(info, apc_str_ttl, (*cache).ttl);
+        array_add_long(info, apc_str_ttl.get(), (*cache).ttl);
         array_add_double(
             info,
-            apc_str_num_hits,
+            apc_str_num_hits.get(),
             (*(*cache).header).nhits as ::core::ffi::c_double,
         );
         add_assoc_double(
@@ -9927,7 +9927,7 @@ pub unsafe fn apc_cache_info(
         );
         array_add_double(
             info,
-            apc_str_mem_size,
+            apc_str_mem_size.get(),
             (*(*cache).header).mem_size as ::core::ffi::c_double,
         );
         add_assoc_stringl(
@@ -10074,21 +10074,21 @@ pub unsafe fn apc_cache_stat(
                 let mut __z: *mut zval = stat_0;
                 (*__z).value.arr = __arr as *mut zend_array;
                 (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-                array_add_long(stat_0, apc_str_hits, (*entry).nhits);
-                array_add_long(stat_0, apc_str_access_time, (*entry).atime as zend_long);
-                array_add_long(stat_0, apc_str_mtime, (*entry).mtime as zend_long);
+                array_add_long(stat_0, apc_str_hits.get(), (*entry).nhits);
+                array_add_long(stat_0, apc_str_access_time.get(), (*entry).atime as zend_long);
+                array_add_long(stat_0, apc_str_mtime.get(), (*entry).mtime as zend_long);
                 array_add_long(
                     stat_0,
-                    apc_str_creation_time,
+                    apc_str_creation_time.get(),
                     (*entry).ctime as zend_long,
                 );
                 array_add_long(
                     stat_0,
-                    apc_str_deletion_time,
+                    apc_str_deletion_time.get(),
                     (*entry).dtime as zend_long,
                 );
-                array_add_long(stat_0, apc_str_ttl, (*entry).ttl);
-                array_add_long(stat_0, apc_str_refs, (*entry).ref_count);
+                array_add_long(stat_0, apc_str_ttl.get(), (*entry).ttl);
+                array_add_long(stat_0, apc_str_refs.get(), (*entry).ref_count);
                 break;
             } else {
                 entry_offset = (*entry).next;

@@ -1206,9 +1206,9 @@ pub static mut phpdbg_globals: zend_phpdbg_globals = _zend_phpdbg_globals {
     lines: 0,
 };
 pub static mut phpdbg_startup_run: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut phpdbg_booted: bool = false;
-static mut phpdbg_fully_started: bool = false;
-static mut use_mm_wrappers: bool = true;
+static phpdbg_booted: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
+static phpdbg_fully_started: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
+static use_mm_wrappers: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true);
 unsafe fn php_phpdbg_destroy_bp_file(mut brake: *mut zval) {
     zend_hash_destroy((*brake).value.arr as *mut HashTable);
     _efree((*brake).value.arr as *mut ::core::ffi::c_void);
@@ -2504,7 +2504,7 @@ unsafe fn php_sapi_phpdbg_module_startup(
     {
         return FAILURE as ::core::ffi::c_int;
     }
-    phpdbg_booted = true;
+    phpdbg_booted.set(true);
     return SUCCESS as ::core::ffi::c_int;
 }
 fn php_sapi_phpdbg_read_cookies() -> *mut ::core::ffi::c_char {
@@ -2530,7 +2530,7 @@ unsafe fn php_sapi_phpdbg_log_message(
     mut message: *const ::core::ffi::c_char,
     mut syslog_type_int: ::core::ffi::c_int,
 ) {
-    if phpdbg_booted {
+    if phpdbg_booted.get() {
         if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_EVAL) {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
@@ -2565,7 +2565,7 @@ unsafe fn php_sapi_phpdbg_log_message(
                 zend_get_executed_lineno(),
             );
             zend_string_release(file as *mut zend_string);
-            if !phpdbg_fully_started {
+            if !phpdbg_fully_started.get() {
                 return;
             }
             loop {
@@ -3713,14 +3713,14 @@ unsafe fn main_0(
                     &raw mut _free,
                     &raw mut _realloc,
                 );
-                use_mm_wrappers = _malloc.is_none() && _realloc.is_none()
-                    && _free.is_none();
+                use_mm_wrappers.set(_malloc.is_none() && _realloc.is_none()
+                    && _free.is_none());
                 phpdbg_globals.original_free_function = php_zend_helpers::transmute_const(_free);
                 _free = Some(
                     phpdbg_watch_efree
                        ,
                 );
-                if use_mm_wrappers {
+                if use_mm_wrappers.get() {
                     zend_mm_set_custom_handlers(
                         mm_heap,
                         Some(
@@ -4293,7 +4293,7 @@ unsafe fn main_0(
                                 } else {
                                     core_globals.during_request_startup = 0
                                         as ::core::ffi::c_int != 0;
-                                    phpdbg_fully_started = true;
+                                    phpdbg_fully_started.set(true);
                                     loop {
                                         let mut __orig_bailout_6: *mut sigjmp_buf = executor_globals
                                             .bailout;

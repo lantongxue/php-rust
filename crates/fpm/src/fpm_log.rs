@@ -315,9 +315,9 @@ pub const F_SETFD: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const FD_CLOEXEC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const S_IRUSR: ::core::ffi::c_int = __S_IREAD;
 pub const S_IWUSR: ::core::ffi::c_int = __S_IWRITE;
-static mut fpm_log_format: *mut ::core::ffi::c_char = ::core::ptr::null::<
+static fpm_log_format: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
->() as *mut ::core::ffi::c_char;
+>() as *mut ::core::ffi::c_char);
 static mut fpm_log_fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut fpm_access_suppress_paths: *mut key_value_s = ::core::ptr::null::<
     key_value_s,
@@ -415,7 +415,7 @@ pub unsafe extern "C" fn fpm_log_init_child(
         && *(*(*wp).config).access_log as ::core::ffi::c_int != 0
     {
         if !(*(*wp).config).access_format.is_null() {
-            fpm_log_format = strdup((*(*wp).config).access_format);
+            fpm_log_format.set(strdup((*(*wp).config).access_format));
         }
     }
     let mut kv: *mut key_value_s = (*(*wp).config).access_suppress_paths;
@@ -506,12 +506,12 @@ pub unsafe extern "C" fn fpm_log_write(
     let mut now_epoch: time_t = 0;
     let mut tms_total: clock_t = 0;
     if php_zend_type_core::ptr_is_absent(log_format.is_null())
-        && (php_zend_type_core::ptr_is_absent(fpm_log_format.is_null()) || fpm_log_fd == -(1 as ::core::ffi::c_int))
+        && (php_zend_type_core::ptr_is_absent(fpm_log_format.get().is_null()) || fpm_log_fd == -(1 as ::core::ffi::c_int))
     {
         return -(1 as ::core::ffi::c_int);
     }
     if php_zend_type_core::ptr_is_absent(log_format.is_null()) {
-        log_format = fpm_log_format;
+        log_format = fpm_log_format.get();
         test = false_0 != 0;
     } else {
         test = true_0 != 0;

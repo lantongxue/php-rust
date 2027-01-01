@@ -3852,12 +3852,12 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
     ]);
 static mut module_initialized: bool = false_0 != 0;
 static mut module_startup: bool = true_0 != 0;
-static mut module_shutdown: bool = false_0 != 0;
+static module_shutdown: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 pub unsafe fn php_during_module_startup() -> bool {
     return module_startup;
 }
 pub unsafe fn php_during_module_shutdown() -> bool {
-    return module_shutdown;
+    return module_shutdown.get();
 }
 pub unsafe fn php_get_module_initialized() -> bool {
     return module_initialized;
@@ -5342,7 +5342,7 @@ pub unsafe fn php_module_startup(
     let mut retval: zend_result = SUCCESS;
     let mut module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    module_shutdown = false_0 != 0;
+    module_shutdown.set(false_0 != 0);
     module_startup = true_0 != 0;
     sapi_initialize_empty_request();
     sapi_activate();
@@ -5632,7 +5632,7 @@ pub unsafe fn php_module_shutdown_wrapper(
 }
 pub unsafe fn php_module_shutdown() {
     let mut module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    module_shutdown = true_0 != 0;
+    module_shutdown.set(true_0 != 0);
     if !module_initialized {
         return;
     }

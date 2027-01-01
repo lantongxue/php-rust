@@ -448,7 +448,7 @@ pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const DEFAULT_DIR_SEPARATOR: ::core::ffi::c_int = ':' as i32;
 pub const ZEND_INI_SCANNER_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut is_special_section: bool = false_0 != 0;
+static is_special_section: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 static mut active_ini_hash: *mut HashTable = ::core::ptr::null::<HashTable>() as *mut HashTable;
 pub static mut configuration_hash: HashTable = _zend_array {
     gc: _zend_refcounted_h {
@@ -474,8 +474,8 @@ pub static mut configuration_hash: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-static mut has_per_dir_config: bool = false_0 != 0;
-static mut has_per_host_config: bool = false_0 != 0;
+static has_per_dir_config: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
+static has_per_host_config: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 pub static mut php_ini_opened_path: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
 static mut extension_lists: php_extension_lists = php_extension_lists {
@@ -678,7 +678,7 @@ unsafe fn php_ini_parser_cb(
     match callback_type {
         ZEND_INI_PARSER_ENTRY => {
             if php_zend_type_core::ptr_is_present(arg2.is_null()) {
-                if !is_special_section
+                if !is_special_section.get()
                     && ((*(*arg1).value.str_0).len
                         == (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
                             .wrapping_sub(1 as usize)
@@ -698,7 +698,7 @@ unsafe fn php_ini_parser_cb(
                         &raw mut extension_lists.functions,
                         &raw mut extension_name as *const ::core::ffi::c_void,
                     );
-                } else if !is_special_section
+                } else if !is_special_section.get()
                     && ((*(*arg1).value.str_0).len
                         == (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
                             .wrapping_sub(1 as usize)
@@ -791,8 +791,8 @@ unsafe fn php_ini_parser_cb(
                     .len
                     .wrapping_sub(::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                     .wrapping_add(1 as size_t);
-                is_special_section = true_0 != 0;
-                has_per_dir_config = true_0 != 0;
+                is_special_section.set(true_0 != 0);
+                has_per_dir_config.set(true_0 != 0);
             } else if zend_string_starts_with_cstr_ci(
                 (*arg1).value.str_0,
                 b"HOST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -806,11 +806,11 @@ unsafe fn php_ini_parser_cb(
                     .len
                     .wrapping_sub(::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                     .wrapping_add(1 as size_t);
-                is_special_section = true_0 != 0;
-                has_per_host_config = true_0 != 0;
+                is_special_section.set(true_0 != 0);
+                has_per_host_config.set(true_0 != 0);
                 zend_str_tolower(key, key_len);
             } else {
-                is_special_section = false_0 != 0;
+                is_special_section.set(false_0 != 0);
             }
             if php_zend_type_core::ptr_is_present(key.is_null()) && php_zend_type_core::value_is_positive(key_len) {
                 while php_zend_type_core::value_is_positive(key_len)
@@ -1260,7 +1260,7 @@ pub unsafe fn php_init_config() {
         };
         zend_stream_init_fp((&raw mut fh) as *mut _, fp, filename);
         active_ini_hash = ::core::ptr::null_mut::<HashTable>();
-        is_special_section = false_0 != 0;
+        is_special_section.set(false_0 != 0);
         zend_parse_ini_file(
             &raw mut fh,
             true_0 != 0,
@@ -1403,7 +1403,7 @@ pub unsafe fn php_init_config() {
                         free(*namelist.offset(i as isize) as *mut ::core::ffi::c_void);
                     } else {
                         active_ini_hash = ::core::ptr::null_mut::<HashTable>();
-                        is_special_section = false_0 != 0;
+                        is_special_section.set(false_0 != 0);
                         if *debpath.offset(lenpath.wrapping_sub(1 as size_t) as isize)
                             as ::core::ffi::c_int
                             == '/' as i32
@@ -1543,7 +1543,7 @@ pub unsafe fn php_init_config() {
     }
     if php_zend_type_core::ptr_is_present(sapi_module.ini_entries.is_null()) {
         active_ini_hash = ::core::ptr::null_mut::<HashTable>();
-        is_special_section = false_0 != 0;
+        is_special_section.set(false_0 != 0);
         zend_parse_ini_string(
             sapi_module.ini_entries,
             true_0 != 0,
@@ -1647,7 +1647,7 @@ pub unsafe fn php_parse_user_ini_file(
             );
             if php_zend_type_core::ptr_is_present(fh.handle.fp.is_null()) {
                 active_ini_hash = ::core::ptr::null_mut::<HashTable>();
-                is_special_section = false_0 != 0;
+                is_special_section.set(false_0 != 0);
                 ret = zend_parse_ini_file(
                     &raw mut fh,
                     true_0 != 0,
@@ -1704,7 +1704,7 @@ pub unsafe fn php_ini_activate_config(
     }
 }
 pub unsafe fn php_ini_has_per_dir_config() -> bool {
-    return has_per_dir_config;
+    return has_per_dir_config.get();
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_ini_activate_per_dir_config(
@@ -1716,7 +1716,7 @@ pub unsafe extern "C" fn php_ini_activate_per_dir_config(
     if path_len > MAXPATHLEN as size_t {
         return;
     }
-    if php_zend_type_core::value_is_nonzero(has_per_dir_config as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(path.is_null()) && php_zend_type_core::value_is_nonzero(path_len) {
+    if php_zend_type_core::value_is_nonzero(has_per_dir_config.get() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(path.is_null()) && php_zend_type_core::value_is_nonzero(path_len) {
         ptr = path.offset(1 as ::core::ffi::c_int as isize);
         loop {
             ptr = strchr(ptr, '/' as i32);
@@ -1735,14 +1735,14 @@ pub unsafe extern "C" fn php_ini_activate_per_dir_config(
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_ini_has_per_host_config() -> bool {
-    return has_per_host_config;
+    return has_per_host_config.get();
 }
 pub unsafe fn php_ini_activate_per_host_config(
     mut host: *const ::core::ffi::c_char,
     mut host_len: size_t,
 ) {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
-    if php_zend_type_core::value_is_nonzero(has_per_host_config as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(host.is_null()) && php_zend_type_core::value_is_nonzero(host_len) {
+    if php_zend_type_core::value_is_nonzero(has_per_host_config.get() as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(host.is_null()) && php_zend_type_core::value_is_nonzero(host_len) {
         tmp = zend_hash_str_find(&raw mut configuration_hash, host, host_len) as *mut zval;
         if php_zend_type_core::ptr_is_present(tmp.is_null()) {
             php_ini_activate_config((*tmp).value.arr, PHP_INI_SYSTEM, PHP_INI_STAGE_ACTIVATE);

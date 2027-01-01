@@ -318,9 +318,9 @@ static mut _readline_array: zval = _zval_struct {
     u1: C2RustUnnamed_0 { type_info: 0 },
     u2: C2RustUnnamed { next: 0 },
 };
-static mut php_readline_custom_readline_name: *mut ::core::ffi::c_char = ::core::ptr::null::<
+static php_readline_custom_readline_name: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
->() as *mut ::core::ffi::c_char;
+>() as *mut ::core::ffi::c_char);
 #[no_mangle]
 pub static mut readline_module_entry: zend_module_entry = {
     _zend_module_entry {
@@ -852,10 +852,10 @@ pub unsafe fn zif_readline_info(
                 &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char,
             );
             rl_readline_name = copy;
-            if php_zend_type_core::ptr_is_present(php_readline_custom_readline_name.is_null()) {
-                free(php_readline_custom_readline_name as *mut ::core::ffi::c_void);
+            if php_zend_type_core::ptr_is_present(php_readline_custom_readline_name.get().is_null()) {
+                free(php_readline_custom_readline_name.get() as *mut ::core::ffi::c_void);
             }
-            php_readline_custom_readline_name = copy;
+            php_readline_custom_readline_name.set(copy);
         }
     } else if (*what).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as usize)

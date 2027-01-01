@@ -580,9 +580,9 @@ pub const ALLOC_INCR: size_t = 200 as ::core::ffi::c_int as size_t;
 pub const MAP_TYPE_MALLOC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 static mut file_formats: [::core::ffi::c_int; 60] = [0; 60];
 static file_nformats: size_t = FILE_NAMES_SIZE as size_t;
-pub static mut file_names: [*const ::core::ffi::c_char; 60] = [::core::ptr::null::<
+pub static file_names: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 60]> = php_zend_helpers::SyncCell::new([::core::ptr::null::<
     ::core::ffi::c_char,
->(); 60];
+>(); 60]);
 pub static file_nnames: size_t = FILE_NAMES_SIZE as size_t;
 static magicsize: size_t = ::core::mem::size_of::<magic>() as size_t;
 static usg_hdr: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"cont\toffset\ttype\topcode\tmask\tvalue\tdesc\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -1175,7 +1175,7 @@ unsafe fn init_file_tables() {
     done += 1;
     p = &raw const type_tbl.0 as *const type_tbl_s;
     while php_zend_type_core::value_is_nonzero((*p).len) {
-        file_names[(*p).type_0 as usize] = &raw const (*p).name
+        file_names.get()[(*p).type_0 as usize] = &raw const (*p).name
             as *const ::core::ffi::c_char;
         file_formats[(*p).type_0 as usize] = (*p).format;
         p = p.offset(1);
@@ -4678,7 +4678,7 @@ unsafe fn check_format(
             b"No format string for `%s' with description `%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*m).desc as *mut ::core::ffi::c_char,
-            file_names[(*m).type_0 as usize],
+            file_names.get()[(*m).type_0 as usize],
         );
         return -(1 as ::core::ffi::c_int);
     }
@@ -4691,7 +4691,7 @@ unsafe fn check_format(
             b"Printf format is %s for type `%s' in description `%s'\0" as *const u8
                 as *const ::core::ffi::c_char,
             estr,
-            file_names[(*m).type_0 as usize],
+            file_names.get()[(*m).type_0 as usize],
             &raw mut (*m).desc as *mut ::core::ffi::c_char,
         );
         return -(1 as ::core::ffi::c_int);
@@ -4702,7 +4702,7 @@ unsafe fn check_format(
                 ms,
                 b"Too many format strings (should have at most one) for `%s' with description `%s'\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                file_names[(*m).type_0 as usize],
+                file_names.get()[(*m).type_0 as usize],
                 &raw mut (*m).desc as *mut ::core::ffi::c_char,
             );
             return -(1 as ::core::ffi::c_int);

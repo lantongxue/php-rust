@@ -385,7 +385,7 @@ unsafe fn php_base64_decode_impl(
         0
     }
 }
-pub static mut php_base64_encode_ptr: php_zend_layout::OptRustFn3<*const ::core::ffi::c_uchar, size_t, zend_long, *mut zend_string> = None;
+pub static php_base64_encode_ptr: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<*const ::core::ffi::c_uchar, size_t, zend_long, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
 pub static mut php_base64_decode_ex_ptr: php_zend_layout::OptRustFn3<*const ::core::ffi::c_uchar, size_t, bool, *mut zend_string> = None;
 // The AVX512 (+VBMI) encode/decode entry points could not be
 // translated (c2rust: "Unsupported vector default initializer"),
@@ -429,7 +429,7 @@ pub unsafe extern "C" fn php_base64_encode_ex(
     mut length: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
-    return php_base64_encode_ptr.expect("non-null function pointer")(str, length, flags);
+    return php_base64_encode_ptr.get().expect("non-null function pointer")(str, length, flags);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_base64_decode_ex(
@@ -447,7 +447,7 @@ pub fn zm_startup_base64_intrin(
     _module_number: ::core::ffi::c_int,
 ) -> zend_result {
     // The same scalar implementations used when x86 SIMD is unavailable.
-    php_base64_encode_ptr = Some(php_base64_encode_default);
+    php_base64_encode_ptr.set(Some(php_base64_encode_default));
     php_base64_decode_ex_ptr = Some(php_base64_decode_ex_default);
     SUCCESS
 }
@@ -490,11 +490,11 @@ pub unsafe fn zm_startup_base64_intrin(
                             }
                             match current_block_14 {
                                 14523784380283086299 => {
-                                    php_base64_encode_ptr = Some(
+                                    php_base64_encode_ptr.set(Some(
                                         php_base64_encode_default
                                            ,
                                     )
-                                       ;
+                                       );
                                     php_base64_decode_ex_ptr = Some(
                                         php_base64_decode_ex_default
                                            ,
@@ -502,11 +502,11 @@ pub unsafe fn zm_startup_base64_intrin(
                                        ;
                                 }
                                 _ => {
-                                    php_base64_encode_ptr = Some(
+                                    php_base64_encode_ptr.set(Some(
                                         php_base64_encode_ssse3
                                            ,
                                     )
-                                       ;
+                                       );
                                     php_base64_decode_ex_ptr = Some(
                                         php_base64_decode_ex_ssse3
                                            ,
@@ -516,11 +516,11 @@ pub unsafe fn zm_startup_base64_intrin(
                             }
                         }
                         _ => {
-                            php_base64_encode_ptr = Some(
+                            php_base64_encode_ptr.set(Some(
                                 php_base64_encode_avx2
                                    ,
                             )
-                               ;
+                               );
                             php_base64_decode_ex_ptr = Some(
                                 php_base64_decode_ex_avx2
                                    ,
@@ -530,11 +530,11 @@ pub unsafe fn zm_startup_base64_intrin(
                     }
                 }
                 _ => {
-                    php_base64_encode_ptr = Some(
+                    php_base64_encode_ptr.set(Some(
                         php_base64_encode_avx512
                            ,
                     )
-                       ;
+                       );
                     php_base64_decode_ex_ptr = Some(
                         php_base64_decode_ex_avx512
                            ,
@@ -544,11 +544,11 @@ pub unsafe fn zm_startup_base64_intrin(
             }
         }
         _ => {
-            php_base64_encode_ptr = Some(
+            php_base64_encode_ptr.set(Some(
                 php_base64_encode_avx512_vbmi
                    ,
             )
-               ;
+               );
             php_base64_decode_ex_ptr = Some(
                 php_base64_decode_ex_avx512_vbmi
                    ,

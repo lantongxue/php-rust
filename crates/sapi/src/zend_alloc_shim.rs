@@ -1059,9 +1059,8 @@ pub unsafe fn sapi_cli_log_message(
 /// The script path for sapi_cli_register_variables, set by the harness
 /// (run_script_inner / the CLI binary) before php_hash_environment
 /// runs. Leaked CStrings, like the argv threading below.
-pub static mut CLI_PHP_SELF: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
-pub static mut CLI_SCRIPT_FILENAME: *mut ::core::ffi::c_char =
-    ::core::ptr::null_mut();
+pub static CLI_PHP_SELF: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
+pub static CLI_SCRIPT_FILENAME: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
 // Helper: run the input filter for one name/value pair and, if it
 // passes, register the variable. The default filter never rewrites
@@ -1202,25 +1201,25 @@ pub unsafe fn sapi_cli_register_variables(
     register_one(
         input_filter,
         b"PHP_SELF\0" as *const u8 as *const ::core::ffi::c_char,
-        CLI_PHP_SELF,
+        CLI_PHP_SELF.get(),
         track_vars_array,
     );
     register_one(
         input_filter,
         b"SCRIPT_NAME\0" as *const u8 as *const ::core::ffi::c_char,
-        CLI_PHP_SELF,
+        CLI_PHP_SELF.get(),
         track_vars_array,
     );
     register_one(
         input_filter,
         b"SCRIPT_FILENAME\0" as *const u8 as *const ::core::ffi::c_char,
-        CLI_SCRIPT_FILENAME,
+        CLI_SCRIPT_FILENAME.get(),
         track_vars_array,
     );
     register_one(
         input_filter,
         b"PATH_TRANSLATED\0" as *const u8 as *const ::core::ffi::c_char,
-        CLI_SCRIPT_FILENAME,
+        CLI_SCRIPT_FILENAME.get(),
         track_vars_array,
     );
     register_one(
@@ -1833,7 +1832,7 @@ pub unsafe fn zif_apache_response_headers(
 // return its address, or NULL if there is no path or the stat
 // fails. The harness never sets get_stat and never sets
 // path_translated (scripts are compiled from a string, there is
-// no script file), so the path falls back to CLI_SCRIPT_FILENAME
+// no script file), so the path falls back to CLI_SCRIPT_FILENAME.get()
 // (round 19) — the script path the harness sets for every request.
 // If SAPI.c is ever translated, gen-shim.py removes this
 // automatically.
@@ -1854,7 +1853,7 @@ pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_funct
         return get_stat() as *mut crate::ext_standard_basic_functions::stat;
     }
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
-    // Round 19: fall back to CLI_SCRIPT_FILENAME (set by the harness in
+    // Round 19: fall back to CLI_SCRIPT_FILENAME.get() (set by the harness in
     // run_script_inner for every request) when path_translated is NULL —
     // the harness compiles the main script from a string and never sets
     // path_translated, so without this getlastmod()/getmyinode() are
@@ -1863,7 +1862,7 @@ pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_funct
     // returns NULL, exactly like C.
     let mut path = (*sg).request_info.path_translated;
     if crate::zend_type_core::ptr_is_absent(path.is_null()) {
-        path = CLI_SCRIPT_FILENAME;
+        path = CLI_SCRIPT_FILENAME.get();
     }
     if crate::zend_type_core::ptr_is_absent(path.is_null()) {
         return ::core::ptr::null_mut();

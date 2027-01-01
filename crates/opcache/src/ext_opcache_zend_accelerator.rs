@@ -1287,18 +1287,16 @@ pub static mut accel_globals: zend_accel_globals = _zend_accel_globals {
 pub static mut accel_shared_globals: *mut zend_accel_shared_globals =
     ::core::ptr::null::<zend_accel_shared_globals>() as *mut zend_accel_shared_globals;
 pub static mut accel_startup_ok: bool = false_0 != 0;
-static mut zps_failure_reason: *const ::core::ffi::c_char =
-    ::core::ptr::null::<::core::ffi::c_char>();
-pub static mut zps_api_failure_reason: *const ::core::ffi::c_char =
-    ::core::ptr::null::<::core::ffi::c_char>();
+static zps_failure_reason: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>());
+pub static zps_api_failure_reason: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>());
 pub static mut file_cache_only: bool = false_0 != 0;
 static mut accelerator_orig_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
 static accelerator_orig_inheritance_cache_get: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
 static accelerator_orig_inheritance_cache_add: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
 static mut accelerator_orig_zend_stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result> = None;
-static mut accelerator_orig_zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> = None;
+static accelerator_orig_zend_resolve_path: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
 static mut orig_chdir: zif_handler = None;
-static mut orig_include_path_on_modify: php_zend_layout::OptRustFn6<*mut zend_ini_entry, *mut zend_string, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int> = None;
+static orig_include_path_on_modify: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn6<*mut zend_ini_entry, *mut zend_string, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int>> = php_zend_helpers::SyncCell::new(None);
 static mut orig_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
 pub const ZCG_KEY_LEN: ::core::ffi::c_int = MAXPATHLEN * 8 as ::core::ffi::c_int;
 unsafe fn bzero_aligned(mut mem: *mut ::core::ffi::c_void, mut size: size_t) {
@@ -1387,7 +1385,7 @@ unsafe fn accel_include_path_on_modify(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    let mut ret: ::core::ffi::c_int = orig_include_path_on_modify
+    let mut ret: ::core::ffi::c_int = orig_include_path_on_modify.get()
         .expect("non-null function pointer")(
         entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage
     );
@@ -2643,7 +2641,7 @@ unsafe fn do_validate_timestamps(
             return FAILURE as ::core::ffi::c_int;
         }
     } else {
-        full_path_ptr = accelerator_orig_zend_resolve_path.expect("non-null function pointer")(
+        full_path_ptr = accelerator_orig_zend_resolve_path.get().expect("non-null function pointer")(
             (*file_handle).filename as *mut zend_string,
         );
         if php_zend_type_core::ptr_is_present(full_path_ptr.is_null())
@@ -3052,7 +3050,7 @@ pub unsafe fn zend_accel_invalidate(
     {
         return FAILURE;
     }
-    realpath = accelerator_orig_zend_resolve_path.expect("non-null function pointer")(filename);
+    realpath = accelerator_orig_zend_resolve_path.get().expect("non-null function pointer")(filename);
     if php_zend_type_core::ptr_is_absent(realpath.is_null()) {
         realpath = zend_string_copy(filename as *mut zend_string) as *mut zend_string;
         file_found = false_0 != 0;
@@ -4731,13 +4729,13 @@ pub unsafe fn persistent_zend_resolve_path(
                     accel_globals.cache_opline = ::core::ptr::null::<zend_op>();
                     accel_globals.cache_persistent_script =
                         ::core::ptr::null_mut::<zend_persistent_script>();
-                    return accelerator_orig_zend_resolve_path.expect("non-null function pointer")(
+                    return accelerator_orig_zend_resolve_path.get().expect("non-null function pointer")(
                         filename,
                     );
                 }
             }
             resolved_path =
-                accelerator_orig_zend_resolve_path.expect("non-null function pointer")(filename);
+                accelerator_orig_zend_resolve_path.get().expect("non-null function pointer")(filename);
             if php_zend_type_core::ptr_is_present(resolved_path.is_null()) {
                 let mut bucket_0: *mut zend_accel_hash_entry = zend_accel_hash_find_entry(
                     &raw mut (*accel_shared_globals).hash,
@@ -4785,7 +4783,7 @@ pub unsafe fn persistent_zend_resolve_path(
     }
     accel_globals.cache_opline = ::core::ptr::null::<zend_op>();
     accel_globals.cache_persistent_script = ::core::ptr::null_mut::<zend_persistent_script>();
-    return accelerator_orig_zend_resolve_path.expect("non-null function pointer")(filename);
+    return accelerator_orig_zend_resolve_path.get().expect("non-null function pointer")(filename);
 }
 unsafe fn zend_reset_cache_vars() {
     (*smm_shared_globals).memory_exhausted = false_0 != 0;
@@ -5045,12 +5043,12 @@ unsafe fn zps_startup_failure(
     mut cb: php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_extension, ::core::ffi::c_int>,
 ) {
     accel_startup_ok = false_0 != 0;
-    zps_failure_reason = reason;
-    zps_api_failure_reason = if php_zend_type_core::ptr_is_present(api_reason.is_null()) {
+    zps_failure_reason.set(reason);
+    zps_api_failure_reason.set(if php_zend_type_core::ptr_is_present(api_reason.is_null()) {
         api_reason
     } else {
         reason
-    };
+    });
     zend_llist_del_element(
         &raw mut zend_extensions,
         NULL_0,
@@ -5761,7 +5759,7 @@ unsafe fn accel_post_startup() -> zend_result {
            ,
     )
        ;
-    accelerator_orig_zend_resolve_path = zend_resolve_path;
+    accelerator_orig_zend_resolve_path.set(zend_resolve_path);
     zend_resolve_path = Some(
         persistent_zend_resolve_path,
     );
@@ -5784,7 +5782,7 @@ unsafe fn accel_post_startup() -> zend_result {
     ) as *mut zend_ini_entry;
     if php_zend_type_core::ptr_is_present(ini_entry.is_null()) {
         accel_globals.include_path = (*ini_entry).value;
-        orig_include_path_on_modify = (*ini_entry).on_modify;
+        orig_include_path_on_modify.set((*ini_entry).on_modify);
         (*ini_entry).on_modify = Some(
             accel_include_path_on_modify
                ,
@@ -5870,7 +5868,7 @@ pub unsafe fn accel_shutdown() {
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zend_ini_entry;
     if php_zend_type_core::ptr_is_present(ini_entry.is_null()) {
-        (*ini_entry).on_modify = orig_include_path_on_modify;
+        (*ini_entry).on_modify = orig_include_path_on_modify.get();
     }
     accel_startup_ok = false_0 != 0;
 }
@@ -6495,7 +6493,7 @@ unsafe fn preload_try_resolve_constants(mut ce: *mut zend_class_entry) -> bool {
     }
     return ok as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(was_changed as ::core::ffi::c_int);
 }
-static mut orig_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
+static orig_error_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(None);
 unsafe fn preload_error_cb(
     mut type_0: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
@@ -6886,7 +6884,7 @@ unsafe fn preload_link() {
                                             (*ce).c2rust_unnamed.parent_name as *mut zend_string,
                                         );
                                     }
-                                    orig_error_cb = zend_error_cb;
+                                    orig_error_cb.set(zend_error_cb);
                                     zend_error_cb = Some(
                                         preload_error_cb
                                            ,
@@ -6919,7 +6917,7 @@ unsafe fn preload_link() {
                                         php_zend_type_core::ptr_is_absent(ce.is_null());
                                         (*ce).ce_flags &= !temporary_flags;
                                         changed = true_0 != 0;
-                                        zend_error_cb = orig_error_cb;
+                                        zend_error_cb = orig_error_cb.get();
                                         zend_emit_recorded_errors();
                                     } else {
                                         executor_globals.bailout = __orig_bailout;
@@ -6941,7 +6939,7 @@ unsafe fn preload_link() {
                                             &raw mut compiler_globals.arena,
                                             checkpoint,
                                         );
-                                        zend_error_cb = orig_error_cb;
+                                        zend_error_cb = orig_error_cb.get();
                                         executor_globals.record_errors = false_0 != 0;
                                         zend_hash_update_ptr(
                                             &raw mut errors,

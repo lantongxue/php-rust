@@ -92,8 +92,8 @@ use crate::zend_API::module_destructor;
 use crate::zend_API::zend_unload_modules;
 use crate::zend_alloc::zend_mm_oom_info_dtor;
 use crate::zend_alloc::start_memory_manager;
-pub static mut zend_flf_capacity: size_t = 0; // pure-Rust line round 174: moved from zend_alloc_shim_generated
-pub static mut zend_flf_count: size_t = 0;
+pub static zend_flf_capacity: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0); // pure-Rust line round 174: moved from zend_alloc_shim_generated
+pub static zend_flf_count: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 #[no_mangle]
 pub static mut zend_flf_functions: *mut *mut zend_function = ::core::ptr::null_mut();
 #[no_mangle]
@@ -2334,8 +2334,8 @@ pub unsafe fn zend_shutdown() {
     virtual_cwd_shutdown();
     zend_hash_destroy(compiler_globals.function_table);
     zend_hash_graceful_reverse_destroy(compiler_globals.class_table);
-    zend_flf_capacity = 0 as size_t;
-    zend_flf_count = 0 as size_t;
+    zend_flf_capacity.set(0 as size_t);
+    zend_flf_count.set(0 as size_t);
     free(zend_flf_functions as *mut ::core::ffi::c_void);
     free(zend_flf_handlers as *mut ::core::ffi::c_void);
     zend_flf_functions = ::core::ptr::null_mut::<*mut zend_function>();

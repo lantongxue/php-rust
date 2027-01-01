@@ -2207,7 +2207,7 @@ unsafe fn mysqlnd_stmt_execute_prepare_param_types(
                         (*stmt).error_info,
                         2008 as ::core::ffi::c_uint,
                         b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                        mysqlnd_out_of_memory,
+                        mysqlnd_out_of_memory.get(),
                     );
                 } else {
                     (*(*(*stmt).error_info).m)
@@ -2352,7 +2352,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                 (*stmt).error_info,
                                 2008 as ::core::ffi::c_uint,
                                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                mysqlnd_out_of_memory,
+                                mysqlnd_out_of_memory.get(),
                             );
                         } else {
                             (*(*(*stmt).error_info).m)
@@ -2397,7 +2397,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                 2008 as ::core::ffi::c_uint,
                                                 b"HY000\0" as *const u8
                                                     as *const ::core::ffi::c_char,
-                                                mysqlnd_out_of_memory,
+                                                mysqlnd_out_of_memory.get(),
                                             );
                                         } else {
                                             (*(*(*stmt).error_info).m)
@@ -2488,7 +2488,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                         2008 as ::core::ffi::c_uint,
                                                         b"HY000\0" as *const u8
                                                             as *const ::core::ffi::c_char,
-                                                        mysqlnd_out_of_memory,
+                                                        mysqlnd_out_of_memory.get(),
                                                     );
                                                 } else {
                                                     (*(*(*stmt).error_info).m)
@@ -2542,7 +2542,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                 2008 as ::core::ffi::c_uint,
                                                 b"HY000\0" as *const u8
                                                     as *const ::core::ffi::c_char,
-                                                mysqlnd_out_of_memory,
+                                                mysqlnd_out_of_memory.get(),
                                             );
                                         } else {
                                             (*(*(*stmt).error_info).m)
@@ -2633,7 +2633,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                         2008 as ::core::ffi::c_uint,
                                                         b"HY000\0" as *const u8
                                                             as *const ::core::ffi::c_char,
-                                                        mysqlnd_out_of_memory,
+                                                        mysqlnd_out_of_memory.get(),
                                                     );
                                                 } else {
                                                     (*(*(*stmt).error_info).m)
@@ -2687,7 +2687,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                 2008 as ::core::ffi::c_uint,
                                                 b"HY000\0" as *const u8
                                                     as *const ::core::ffi::c_char,
-                                                mysqlnd_out_of_memory,
+                                                mysqlnd_out_of_memory.get(),
                                             );
                                         } else {
                                             (*(*(*stmt).error_info).m)
@@ -2778,7 +2778,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                         2008 as ::core::ffi::c_uint,
                                                         b"HY000\0" as *const u8
                                                             as *const ::core::ffi::c_char,
-                                                        mysqlnd_out_of_memory,
+                                                        mysqlnd_out_of_memory.get(),
                                                     );
                                                 } else {
                                                     (*(*(*stmt).error_info).m)
@@ -2832,7 +2832,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                 2008 as ::core::ffi::c_uint,
                                                 b"HY000\0" as *const u8
                                                     as *const ::core::ffi::c_char,
-                                                mysqlnd_out_of_memory,
+                                                mysqlnd_out_of_memory.get(),
                                             );
                                         } else {
                                             (*(*(*stmt).error_info).m)
@@ -2923,7 +2923,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                         2008 as ::core::ffi::c_uint,
                                                         b"HY000\0" as *const u8
                                                             as *const ::core::ffi::c_char,
-                                                        mysqlnd_out_of_memory,
+                                                        mysqlnd_out_of_memory.get(),
                                                     );
                                                 } else {
                                                     (*(*(*stmt).error_info).m)
@@ -2977,7 +2977,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                 2008 as ::core::ffi::c_uint,
                                                 b"HY000\0" as *const u8
                                                     as *const ::core::ffi::c_char,
-                                                mysqlnd_out_of_memory,
+                                                mysqlnd_out_of_memory.get(),
                                             );
                                         } else {
                                             (*(*(*stmt).error_info).m)
@@ -3068,7 +3068,7 @@ unsafe fn mysqlnd_stmt_execute_calculate_param_values_size(
                                                         2008 as ::core::ffi::c_uint,
                                                         b"HY000\0" as *const u8
                                                             as *const ::core::ffi::c_char,
-                                                        mysqlnd_out_of_memory,
+                                                        mysqlnd_out_of_memory.get(),
                                                     );
                                                 } else {
                                                     (*(*(*stmt).error_info).m)
@@ -3302,7 +3302,7 @@ unsafe fn mysqlnd_stmt_execute_store_params(
                 (*stmt).error_info,
                 2008 as ::core::ffi::c_uint,
                 b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                mysqlnd_out_of_memory,
+                mysqlnd_out_of_memory.get(),
             );
         } else {
             (*(*(*stmt).error_info).m)
@@ -3343,7 +3343,7 @@ unsafe fn mysqlnd_stmt_execute_store_params(
                             (*stmt).error_info,
                             2008 as ::core::ffi::c_uint,
                             b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                            mysqlnd_out_of_memory,
+                            mysqlnd_out_of_memory.get(),
                         );
                     } else {
                         (*(*(*stmt).error_info).m)
@@ -3387,7 +3387,7 @@ unsafe fn mysqlnd_stmt_execute_store_params(
                                     (*stmt).error_info,
                                     2008 as ::core::ffi::c_uint,
                                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                                    mysqlnd_out_of_memory,
+                                    mysqlnd_out_of_memory.get(),
                                 );
                             } else {
                                 (*(*(*stmt).error_info).m)

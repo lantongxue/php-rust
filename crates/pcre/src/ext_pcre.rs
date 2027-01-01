@@ -922,7 +922,7 @@ static mut mctx: *mut pcre2_match_context_8 =
     ::core::ptr::null::<pcre2_match_context_8>() as *mut pcre2_match_context_8;
 static mut mdata: *mut pcre2_match_data_8 =
     ::core::ptr::null::<pcre2_match_data_8>() as *mut pcre2_match_data_8;
-static mut mdata_used: bool = false;
+static mdata_used: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 static mut pcre2_init_ok: uint8_t = 0 as uint8_t;
 static mut char_tables: HashTable = _zend_array {
     gc: _zend_refcounted_h {
@@ -1501,7 +1501,7 @@ pub unsafe fn zm_activate_pcre(
             return FAILURE;
         }
     }
-    mdata_used = false;
+    mdata_used.set(false);
     pcre_globals.error_code = PHP_PCRE_NO_ERROR;
     pcre_globals.gctx_zmm = php_pcre2_general_context_create(
         Some(
@@ -2124,7 +2124,7 @@ pub unsafe extern "C" fn php_pcre_create_match_data(
     mut capture_count: uint32_t,
     mut re: *mut pcre2_code_8,
 ) -> *mut pcre2_match_data_8 {
-    if !mdata_used {
+    if !mdata_used.get() {
         let mut rc: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         if php_zend_type_core::value_is_zero(capture_count) {
             rc = php_pcre2_pattern_info(
@@ -2136,7 +2136,7 @@ pub unsafe extern "C" fn php_pcre_create_match_data(
         if rc >= 0 as ::core::ffi::c_int
             && capture_count.wrapping_add(1 as uint32_t) <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t
         {
-            mdata_used = true;
+            mdata_used.set(true);
             return mdata;
         }
     }
@@ -2147,7 +2147,7 @@ pub unsafe extern "C" fn php_pcre_free_match_data(mut match_data: *mut pcre2_mat
     if (match_data != mdata) {
         php_pcre2_match_data_free(match_data);
     } else {
-        mdata_used = false;
+        mdata_used.set(false);
     };
 }
 unsafe fn init_unmatched_null_pair(mut pair: *mut zval) {
@@ -2908,9 +2908,9 @@ pub unsafe extern "C" fn php_pcre_match_impl(
     }
     matched = 0 as ::core::ffi::c_int;
     pcre_globals.error_code = PHP_PCRE_NO_ERROR;
-    old_mdata_used = mdata_used;
+    old_mdata_used = mdata_used.get();
     if !old_mdata_used && num_subpats <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t {
-        mdata_used = true_0 != 0;
+        mdata_used.set(true_0 != 0);
         match_data = mdata;
     } else {
         match_data = php_pcre2_match_data_create_from_pattern((*pce).re, pcre_globals.gctx_zmm);
@@ -3364,7 +3364,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
             if match_data != mdata {
                 php_pcre2_match_data_free(match_data);
             }
-            mdata_used = old_mdata_used;
+            mdata_used.set(old_mdata_used);
             if php_zend_type_core::ptr_is_present(match_sets.is_null()) {
                 if php_zend_type_core::ptr_is_present(subpat_names.is_null()) {
                     i = 0 as size_t;
@@ -3768,9 +3768,9 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
     last_end_offset = 0 as size_t;
     result_len = 0 as size_t;
     pcre_globals.error_code = PHP_PCRE_NO_ERROR;
-    old_mdata_used = mdata_used;
+    old_mdata_used = mdata_used.get();
     if !old_mdata_used && num_subpats <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t {
-        mdata_used = true_0 != 0;
+        mdata_used.set(true_0 != 0);
         match_data = mdata;
     } else {
         match_data = php_pcre2_match_data_create_from_pattern((*pce).re, pcre_globals.gctx_zmm);
@@ -4118,7 +4118,7 @@ pub unsafe extern "C" fn php_pcre_replace_impl(
     if match_data != mdata {
         php_pcre2_match_data_free(match_data);
     }
-    mdata_used = old_mdata_used;
+    mdata_used.set(old_mdata_used);
     return result;
 }
 unsafe fn php_pcre_replace_func_impl(
@@ -4162,15 +4162,15 @@ unsafe fn php_pcre_replace_func_impl(
     last_end_offset = 0 as size_t;
     result_len = 0 as size_t;
     pcre_globals.error_code = PHP_PCRE_NO_ERROR;
-    old_mdata_used = mdata_used;
+    old_mdata_used = mdata_used.get();
     if !old_mdata_used && num_subpats <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t {
-        mdata_used = true;
+        mdata_used.set(true);
         match_data = mdata;
     } else {
         match_data = php_pcre2_match_data_create_from_pattern((*pce).re, pcre_globals.gctx_zmm);
         if php_zend_type_core::ptr_is_absent(match_data.is_null()) {
             pcre_globals.error_code = PHP_PCRE_INTERNAL_ERROR;
-            mdata_used = old_mdata_used;
+            mdata_used.set(old_mdata_used);
             return ::core::ptr::null_mut::<zend_string>();
         }
     }
@@ -4447,7 +4447,7 @@ unsafe fn php_pcre_replace_func_impl(
     if match_data != mdata {
         php_pcre2_match_data_free(match_data);
     }
-    mdata_used = old_mdata_used;
+    mdata_used.set(old_mdata_used);
     return result;
 }
 #[inline(always)]
@@ -6413,9 +6413,9 @@ pub unsafe extern "C" fn php_pcre_split_impl(
     }
     match current_block {
         6057473163062296781 => {
-            old_mdata_used = mdata_used;
+            old_mdata_used = mdata_used.get();
             if !old_mdata_used && num_subpats <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t {
-                mdata_used = true_0 != 0;
+                mdata_used.set(true_0 != 0);
                 match_data = mdata;
             } else {
                 match_data =
@@ -6659,7 +6659,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
             if match_data != mdata {
                 php_pcre2_match_data_free(match_data);
             }
-            mdata_used = old_mdata_used;
+            mdata_used.set(old_mdata_used);
             if pcre_globals.error_code as ::core::ffi::c_uint
                 != PHP_PCRE_NO_ERROR as ::core::ffi::c_int as ::core::ffi::c_uint
             {
@@ -7036,9 +7036,9 @@ pub unsafe fn php_pcre_grep_impl(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     let mut return_value_ht: *mut HashTable = (*return_value).value.arr as *mut HashTable;
     pcre_globals.error_code = PHP_PCRE_NO_ERROR;
-    old_mdata_used = mdata_used;
+    old_mdata_used = mdata_used.get();
     if !old_mdata_used && num_subpats <= PHP_PCRE_PREALLOC_MDATA_SIZE as uint32_t {
-        mdata_used = true_0 != 0;
+        mdata_used.set(true_0 != 0);
         match_data = mdata;
     } else {
         match_data = php_pcre2_match_data_create_from_pattern((*pce).re, pcre_globals.gctx_zmm);
@@ -7166,7 +7166,7 @@ pub unsafe fn php_pcre_grep_impl(
     if match_data != mdata {
         php_pcre2_match_data_free(match_data);
     }
-    mdata_used = old_mdata_used;
+    mdata_used.set(old_mdata_used);
 }
 pub unsafe fn zif_preg_last_error(
     mut execute_data: *mut zend_execute_data,

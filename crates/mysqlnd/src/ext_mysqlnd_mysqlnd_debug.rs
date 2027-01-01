@@ -449,8 +449,7 @@ pub const MYSQLND_DEBUG_PROFILE_CALLS: ::core::ffi::c_int = 512 as ::core::ffi::
 pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
 pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static mysqlnd_debug_default_trace_file: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"/tmp/mysqlnd.trace\0" as *const u8 as *const ::core::ffi::c_char);
-static mut mysqlnd_debug_empty_string: *const ::core::ffi::c_char =
-    b"\0" as *const u8 as *const ::core::ffi::c_char;
+static mysqlnd_debug_empty_string: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(b"\0" as *const u8 as *const ::core::ffi::c_char);
 unsafe fn mysqlnd_mysqlnd_debug_open_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut reopen: bool,
@@ -844,7 +843,7 @@ unsafe fn mysqlnd_mysqlnd_debug_func_enter_pub(
             if *p == func_name {
                 zend_stack_push(
                     &raw mut (*self_0).call_stack,
-                    &raw const mysqlnd_debug_empty_string as *const ::core::ffi::c_void,
+                    (mysqlnd_debug_empty_string.as_ptr() as *const _) as *const ::core::ffi::c_void,
                 );
                 if php_zend_type_core::flags_any_set((*self_0).flags, MYSQLND_DEBUG_PROFILE_CALLS as ::core::ffi::c_uint) {
                     let mut some_time: uint64_t = 0 as uint64_t;

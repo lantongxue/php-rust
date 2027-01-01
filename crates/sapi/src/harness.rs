@@ -11321,8 +11321,8 @@ unsafe fn run_script_inner(
     // (cli_mode=false) keep capturing.
     // Round 17: thread the CLI argv into the request (sapi/cli/php.c
     // do_cli): SG(request_info).argc/argv = [php_self, args...] with
-    // argv[0] the script path as given, and CLI_PHP_SELF /
-    // CLI_SCRIPT_FILENAME for sapi_cli_register_variables. The
+    // argv[0] the script path as given, and CLI_PHP_SELF.get() /
+    // CLI_SCRIPT_FILENAME.get() for sapi_cli_register_variables. The
     // CStrings are leaked (per request, a few KB at most — the
     // harness already leaks per call elsewhere). Must be set before
     // php_hash_environment below, which registers $argv/$argc and
@@ -11364,11 +11364,11 @@ unsafe fn run_script_inner(
     };
     shim::sapi_globals.request_info.argc = argc;
     shim::sapi_globals.request_info.argv = argv_ptr;
-    crate::zend_alloc_shim::CLI_PHP_SELF = tracked_cstring(
+    crate::zend_alloc_shim::CLI_PHP_SELF.set(tracked_cstring(
         &ARGV_CSTRINGS,
         CString::new(script_path).unwrap(),
-    );
-    // Round 33: CLI_SCRIPT_FILENAME is the script FILE (C's
+    ));
+    // Round 33: CLI_SCRIPT_FILENAME.get() is the script FILE (C's
     // script_filename, set only when a file was opened via
     // cli_seek_file_begin; "filenames are empty for stdin",
     // sapi_cli_register_variables) — NOT php_self. The harness
@@ -11408,10 +11408,10 @@ unsafe fn run_script_inner(
     } else {
         filename
     };
-    crate::zend_alloc_shim::CLI_SCRIPT_FILENAME = tracked_cstring(
+    crate::zend_alloc_shim::CLI_SCRIPT_FILENAME.set(tracked_cstring(
         &ARGV_CSTRINGS,
         CString::new(script_filename).unwrap(),
-    );
+    ));
     // Round 505: C's do_cli sets SG(request_info).path_translated =
     // translated_path ? translated_path : php_self (php_cli.c:925),
     // where translated_path is VCWD_REALPATH(script_file) (:901-904).

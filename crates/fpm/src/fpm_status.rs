@@ -360,15 +360,15 @@ use php_zend_helpers::zend_string_free;
 
 use php_zend_helpers::zend_string_release_ex;
 
-static mut fpm_status_uri: *mut ::core::ffi::c_char = ::core::ptr::null::<
+static fpm_status_uri: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
->() as *mut ::core::ffi::c_char;
-static mut fpm_status_ping_uri: *mut ::core::ffi::c_char = ::core::ptr::null::<
+>() as *mut ::core::ffi::c_char);
+static fpm_status_ping_uri: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
->() as *mut ::core::ffi::c_char;
-static mut fpm_status_ping_response: *mut ::core::ffi::c_char = ::core::ptr::null::<
+>() as *mut ::core::ffi::c_char);
+static fpm_status_ping_response: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
->() as *mut ::core::ffi::c_char;
+>() as *mut ::core::ffi::c_char);
 #[no_mangle]
 pub unsafe extern "C" fn fpm_status_init_child(
     mut wp: *mut fpm_worker_pool_s,
@@ -384,7 +384,7 @@ pub unsafe extern "C" fn fpm_status_init_child(
         return -(1 as ::core::ffi::c_int);
     }
     if !(*(*wp).config).pm_status_path.is_null() {
-        fpm_status_uri = strdup((*(*wp).config).pm_status_path);
+        fpm_status_uri.set(strdup((*(*wp).config).pm_status_path));
     }
     if !(*(*wp).config).ping_path.is_null() {
         if (*(*wp).config).ping_response.is_null() {
@@ -399,8 +399,8 @@ pub unsafe extern "C" fn fpm_status_init_child(
             );
             return -(1 as ::core::ffi::c_int);
         }
-        fpm_status_ping_uri = strdup((*(*wp).config).ping_path);
-        fpm_status_ping_response = strdup((*(*wp).config).ping_response);
+        fpm_status_ping_uri.set(strdup((*(*wp).config).ping_path));
+        fpm_status_ping_response.set(strdup((*(*wp).config).ping_response));
     }
     return 0 as ::core::ffi::c_int;
 }
@@ -781,8 +781,8 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.request_uri.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    if php_zend_type_core::ptr_is_present(fpm_status_ping_uri.is_null()) && php_zend_type_core::ptr_is_present(fpm_status_ping_response.is_null())
-        && strcmp(fpm_status_ping_uri, sapi_globals.request_info.request_uri) == 0
+    if php_zend_type_core::ptr_is_present(fpm_status_ping_uri.get().is_null()) && php_zend_type_core::ptr_is_present(fpm_status_ping_response.get().is_null())
+        && strcmp(fpm_status_ping_uri.get(), sapi_globals.request_info.request_uri) == 0
     {
         fpm_request_executing();
         sapi_add_header_ex(
@@ -812,12 +812,12 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
         if sapi_globals.request_info.headers_only {
             return 1 as ::core::ffi::c_int;
         }
-        let mut __str: *const ::core::ffi::c_char = fpm_status_ping_response;
+        let mut __str: *const ::core::ffi::c_char = fpm_status_ping_response.get();
         php_output_write(__str, strlen(__str));
         return 1 as ::core::ffi::c_int;
     }
-    if php_zend_type_core::ptr_is_present(fpm_status_uri.is_null())
-        && strcmp(fpm_status_uri, sapi_globals.request_info.request_uri) == 0
+    if php_zend_type_core::ptr_is_present(fpm_status_uri.get().is_null())
+        && strcmp(fpm_status_uri.get(), sapi_globals.request_info.request_uri) == 0
     {
         let mut _GET_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         fpm_request_executing();

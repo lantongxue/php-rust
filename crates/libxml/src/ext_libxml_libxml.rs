@@ -1911,8 +1911,8 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_function_attribute;
 
-static mut php_libxml_initialized: bool = false_0 != 0;
-static mut php_libxml_per_request_initialization: bool = true_0 != 0;
+static php_libxml_initialized: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
+static php_libxml_per_request_initialization: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true_0 != 0);
 static mut php_libxml_default_entity_loader: xmlExternalEntityLoader = None;
 static mut php_libxml_exports: HashTable = _zend_array {
     gc: _zend_refcounted_h {
@@ -3316,7 +3316,7 @@ pub unsafe extern "C" fn php_libxml_error_handler(
     php_libxml_error_handler_va(PHP_LIBXML_ERROR, ctx, msg, args_0);
 }
 pub unsafe fn php_libxml_initialize() {
-    if !php_libxml_initialized {
+    if !php_libxml_initialized.get() {
         xmlInitParser();
         php_libxml_default_entity_loader = xmlGetExternalEntityLoader();
         xmlSetExternalEntityLoader(
@@ -3331,15 +3331,15 @@ pub unsafe fn php_libxml_initialize() {
             None,
             true,
         );
-        php_libxml_initialized = true_0 != 0;
+        php_libxml_initialized.set(true_0 != 0);
     }
 }
 pub unsafe fn php_libxml_shutdown() {
-    if php_libxml_initialized {
+    if php_libxml_initialized.get() {
         xmlRelaxNGCleanupTypes();
         zend_hash_destroy(&raw mut php_libxml_exports);
         xmlSetExternalEntityLoader(php_libxml_default_entity_loader);
-        php_libxml_initialized = false_0 != 0;
+        php_libxml_initialized.set(false_0 != 0);
     }
 }
 pub unsafe fn php_libxml_switch_context(
@@ -3382,14 +3382,14 @@ pub unsafe fn zm_startup_libxml(
         sapi_name = &raw const supported_sapis as *const *const ::core::ffi::c_char;
         while php_zend_type_core::ptr_is_present((*sapi_name).is_null()) {
             if strcmp(sapi_module.name, *sapi_name) == 0 as ::core::ffi::c_int {
-                php_libxml_per_request_initialization = false_0 != 0;
+                php_libxml_per_request_initialization.set(false_0 != 0);
                 break;
             } else {
                 sapi_name = sapi_name.offset(1);
             }
         }
     }
-    if !php_libxml_per_request_initialization {
+    if !php_libxml_per_request_initialization.get() {
         xmlSetGenericErrorFunc(
             NULL_1,
             Some(
@@ -3417,7 +3417,7 @@ pub unsafe fn zm_activate_libxml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_libxml_per_request_initialization {
+    if php_libxml_per_request_initialization.get() {
         xmlSetGenericErrorFunc(
             NULL_1,
             Some(
@@ -3454,7 +3454,7 @@ pub unsafe fn zm_shutdown_libxml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if !php_libxml_per_request_initialization {
+    if !php_libxml_per_request_initialization.get() {
         xmlSetGenericErrorFunc(NULL_1, None);
         xmlParserInputBufferCreateFilenameDefault(None);
         xmlOutputBufferCreateFilenameDefault(None);
@@ -3463,7 +3463,7 @@ pub unsafe fn zm_shutdown_libxml(
     return php_libxml_unregister_image_svg_handler();
 }
 pub unsafe fn php_libxml_post_deactivate() -> zend_result {
-    if php_libxml_per_request_initialization {
+    if php_libxml_per_request_initialization.get() {
         xmlSetGenericErrorFunc(NULL_1, None);
         xmlParserInputBufferCreateFilenameDefault(None);
         xmlOutputBufferCreateFilenameDefault(None);

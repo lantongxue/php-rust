@@ -3045,11 +3045,11 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
         );
     }
     if file_cache_only {
-        if !accel_startup_ok || php_zend_type_core::ptr_is_present(zps_api_failure_reason.is_null()) {
+        if !accel_startup_ok || php_zend_type_core::ptr_is_present(zps_api_failure_reason.get().is_null()) {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"Startup Failed\0" as *const u8 as *const ::core::ffi::c_char,
-                zps_api_failure_reason,
+                zps_api_failure_reason.get(),
             );
         } else {
             php_info_print_table_row(
@@ -3059,11 +3059,11 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
             );
         }
     } else if accel_globals.enabled {
-        if !accel_startup_ok || php_zend_type_core::ptr_is_present(zps_api_failure_reason.is_null()) {
+        if !accel_startup_ok || php_zend_type_core::ptr_is_present(zps_api_failure_reason.get().is_null()) {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"Startup Failed\0" as *const u8 as *const ::core::ffi::c_char,
-                zps_api_failure_reason,
+                zps_api_failure_reason.get(),
             );
         } else {
             let mut buf: [::core::ffi::c_char; 32] = [0; 32];

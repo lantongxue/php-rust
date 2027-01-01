@@ -516,38 +516,38 @@ pub static mut apc_sma: apc_sma_t = _apc_sma_t {
     max_alloc_size: 0,
     shmaddr: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
 };
-pub static mut apc_str_key: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_mem_size: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_info: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_mtime: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_num_hits: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_ref_count: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_refs: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_ttl: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_type: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_value: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_user: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_creation_time: *mut zend_string = ::core::ptr::null::<
+pub static apc_str_key: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_mem_size: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_info: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_mtime: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_num_hits: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_ref_count: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_refs: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_ttl: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_type: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_value: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_user: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_creation_time: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_string,
->() as *mut zend_string;
-pub static mut apc_str_access_time: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
-pub static mut apc_str_deletion_time: *mut zend_string = ::core::ptr::null::<
+>() as *mut zend_string);
+pub static apc_str_access_time: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
+pub static apc_str_deletion_time: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_string,
->() as *mut zend_string;
-pub static mut apc_str_hits: *mut zend_string = ::core::ptr::null::<zend_string>()
-    as *mut zend_string;
+>() as *mut zend_string);
+pub static apc_str_hits: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
+    as *mut zend_string);
 pub unsafe fn php_apc_init_globals(mut apcu_globals_0: *mut zend_apcu_globals) {
     (*apcu_globals_0).initialized = false;
     (*apcu_globals_0).slam_defense = false;
@@ -1013,7 +1013,7 @@ pub unsafe fn zm_startup_apcu(
     let apcu_first_minit =
         !APCU_MINIT_ONCE.swap(true, ::core::sync::atomic::Ordering::SeqCst);
     if apcu_first_minit {
-    apc_str_access_time = zend_new_interned_string
+    apc_str_access_time.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1023,8 +1023,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_creation_time = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_creation_time.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1034,8 +1034,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_deletion_time = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_deletion_time.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1045,8 +1045,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_hits = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_hits.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1056,8 +1056,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_info = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_info.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1067,8 +1067,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_key = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_key.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1078,8 +1078,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_mem_size = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_mem_size.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1089,8 +1089,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_mtime = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_mtime.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1100,8 +1100,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_num_hits = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_num_hits.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1111,8 +1111,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_ref_count = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_ref_count.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1122,8 +1122,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_refs = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_refs.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1133,8 +1133,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_ttl = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_ttl.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1144,8 +1144,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_type = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_type.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1155,8 +1155,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_user = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_user.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1166,8 +1166,8 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
-    apc_str_value = zend_new_interned_string
+    ) as *mut zend_string);
+    apc_str_value.set(zend_new_interned_string
         .expect(
             "non-null function pointer",
         )(
@@ -1177,7 +1177,7 @@ pub unsafe fn zm_startup_apcu(
                 .wrapping_sub(1 as size_t),
             true,
         ),
-    ) as *mut zend_string;
+    ) as *mut zend_string);
     apc_lock_init();
     apc_mutex_init();
     if !apcu_globals.enable_cli
@@ -1280,21 +1280,21 @@ unsafe fn zm_shutdown_apcu(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_string_release(apc_str_access_time as *mut zend_string);
-    zend_string_release(apc_str_creation_time as *mut zend_string);
-    zend_string_release(apc_str_deletion_time as *mut zend_string);
-    zend_string_release(apc_str_hits as *mut zend_string);
-    zend_string_release(apc_str_info as *mut zend_string);
-    zend_string_release(apc_str_key as *mut zend_string);
-    zend_string_release(apc_str_mem_size as *mut zend_string);
-    zend_string_release(apc_str_mtime as *mut zend_string);
-    zend_string_release(apc_str_num_hits as *mut zend_string);
-    zend_string_release(apc_str_ref_count as *mut zend_string);
-    zend_string_release(apc_str_refs as *mut zend_string);
-    zend_string_release(apc_str_ttl as *mut zend_string);
-    zend_string_release(apc_str_type as *mut zend_string);
-    zend_string_release(apc_str_user as *mut zend_string);
-    zend_string_release(apc_str_value as *mut zend_string);
+    zend_string_release(apc_str_access_time.get() as *mut zend_string);
+    zend_string_release(apc_str_creation_time.get() as *mut zend_string);
+    zend_string_release(apc_str_deletion_time.get() as *mut zend_string);
+    zend_string_release(apc_str_hits.get() as *mut zend_string);
+    zend_string_release(apc_str_info.get() as *mut zend_string);
+    zend_string_release(apc_str_key.get() as *mut zend_string);
+    zend_string_release(apc_str_mem_size.get() as *mut zend_string);
+    zend_string_release(apc_str_mtime.get() as *mut zend_string);
+    zend_string_release(apc_str_num_hits.get() as *mut zend_string);
+    zend_string_release(apc_str_ref_count.get() as *mut zend_string);
+    zend_string_release(apc_str_refs.get() as *mut zend_string);
+    zend_string_release(apc_str_ttl.get() as *mut zend_string);
+    zend_string_release(apc_str_type.get() as *mut zend_string);
+    zend_string_release(apc_str_user.get() as *mut zend_string);
+    zend_string_release(apc_str_value.get() as *mut zend_string);
     apc_lock_cleanup();
     apc_mutex_cleanup();
     if apcu_globals.enabled {

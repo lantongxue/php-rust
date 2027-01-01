@@ -1231,7 +1231,7 @@ pub unsafe fn mysqlnd_auth_handshake(
                     (*conn).error_info,
                     2006 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_server_gone,
+                    mysqlnd_server_gone.get(),
                 );
             } else {
                 (*(*(*conn).error_info).m)
@@ -1594,7 +1594,7 @@ pub unsafe fn mysqlnd_auth_change_user(
                     (*conn).error_info,
                     2006 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_server_gone,
+                    mysqlnd_server_gone.get(),
                 );
             } else {
                 (*(*(*conn).error_info).m)
@@ -1688,7 +1688,7 @@ pub unsafe fn mysqlnd_auth_change_user(
                     (*conn).error_info,
                     2006 as ::core::ffi::c_uint,
                     b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
-                    mysqlnd_server_gone,
+                    mysqlnd_server_gone.get(),
                 );
             } else {
                 (*(*(*conn).error_info).m)

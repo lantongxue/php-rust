@@ -16,7 +16,7 @@
 //! non-ZTS, non-tailcall VM kind, as built): IR_REG_SP/FP,
 //! ZREG_FP/IP and preserved-regset defines, IR_LONG family,
 //! ir_refs + ir_refs_add, trace_prologue_size /
-//! allowed_opt_flags / default_mflags / delayed_call_chain
+//! allowed_opt_flags / default_mflags / delayed_call_chain.get()
 //! globals, jit_EG/jit_CG/jit_CALL/jit_EX/jit_RX macro
 //! shapes (as offset constants + helpers for later
 //! chunks), the JIT_STUBS id enum (31 stubs; the
@@ -25,7 +25,7 @@
 //! stub bodies, so nothing here is a fake stub),
 //! zend_jit_ctx / zend_jit_reg_var /
 //! zend_jit_registers_buf types, exit-point spacing
-//! constants, zend_jit_stub_handlers array,
+//! constants, zend_jit_stub_handlers.get() array,
 //! zend_jit_prefer_const_addr_load, zend_reg_name,
 //! jit_CONST_ADDR / jit_CONST_FUNC_PROTO / jit_CONST_FUNC /
 //! jit_CONST_OPCODE_HANDLER_FUNC / jit_ADD_OFFSET /
@@ -994,10 +994,10 @@ pub unsafe fn ir_refs_add(mut refs: *mut ir_refs, ref_: ir_ref) {
     (*refs).count += 1;
 }
 
-pub static mut zend_jit_trace_prologue_size: usize = usize::MAX; // (size_t)-1
+pub static zend_jit_trace_prologue_size: php_zend_helpers::SyncCell<usize> = php_zend_helpers::SyncCell::new(usize::MAX); // (size_t)-1
 pub static mut allowed_opt_flags: u32 = 0;
 pub static mut default_mflags: u32 = 0;
-pub static mut delayed_call_chain: bool = false;
+pub static delayed_call_chain: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 
 // Non-ZTS jit_EG/jit_CG (zend_jit_ir.c:225-231):
 // ir_CONST_ADDR(&EG(_field)) / (&CG(_field)); the field
@@ -1137,10 +1137,9 @@ unsafe impl Sync for zend_jit_stub {}
 // JIT_STUBS(JIT_STUB_FORWARD) + zend_jit_stubs[]
 // (zend_jit_ir.c:375-383) deferred with the stub bodies.
 
-/// zend_jit_stub_handlers (zend_jit_ir.c:385, non-Windows
+/// zend_jit_stub_handlers.get() (zend_jit_ir.c:385, non-Windows
 /// non-aarch64: fixed array of jit_last_stub entries).
-pub static mut zend_jit_stub_handlers: [*mut c_void; jit_stub_id::jit_last_stub as usize] =
-    [::core::ptr::null_mut(); jit_stub_id::jit_last_stub as usize];
+pub static zend_jit_stub_handlers: php_zend_helpers::SyncCell<[*mut c_void; jit_stub_id::jit_last_stub as usize]> = php_zend_helpers::SyncCell::new([::core::ptr::null_mut(); jit_stub_id::jit_last_stub as usize]);
 
 // The aarch64 veneer block (zend_jit_ir.c:387-484:
 // zend_jit_get_veneer/set_veneer/commit_veneers/
@@ -1277,7 +1276,7 @@ pub unsafe fn jit_stub_addr(jit: *mut zend_jit_ctx, id: jit_stub_id) -> ir_ref {
     if php_zend_type_core::value_is_zero(ref_) {
         ref_ = ir_unique_const_addr(
             &raw mut (*jit).ctx,
-            zend_jit_stub_handlers[id as usize] as usize,
+            zend_jit_stub_handlers.get()[id as usize] as usize,
         );
         (*jit).stub_addr[id as usize] = ref_;
     }
@@ -1293,7 +1292,7 @@ pub unsafe fn jit_stub_func_addr(
     if php_zend_type_core::value_is_zero(ref_) {
         ref_ = ir_unique_const_addr(
             &raw mut (*jit).ctx,
-            zend_jit_stub_handlers[id as usize] as usize,
+            zend_jit_stub_handlers.get()[id as usize] as usize,
         );
         let insn = (*jit).ctx.ir_base.add(ref_ as usize);
         (*insn).op = IR_FUNC_ADDR;
@@ -1312,33 +1311,33 @@ pub unsafe fn jit_snapshot(jit: *mut zend_jit_ctx, addr: ir_ref) {
         let op_array = &raw const (*(*jit_globals.current_frame).func).op_array;
         let stack_size = ((*op_array).last_var as u32) + (*op_array).t;
 
-        if ptr == zend_jit_stub_handlers[jit_stub_id::jit_stub_exception_handler as usize]
+        if ptr == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_exception_handler as usize]
             || ptr
-                == zend_jit_stub_handlers
+                == zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_exception_handler_undef as usize]
             || ptr
-                == zend_jit_stub_handlers
+                == zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_exception_handler_free_op1_op2 as usize]
             || ptr
-                == zend_jit_stub_handlers
+                == zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_exception_handler_free_op2 as usize]
             || ptr
-                == zend_jit_stub_handlers[jit_stub_id::jit_stub_interrupt_handler as usize]
+                == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_interrupt_handler as usize]
             || ptr
-                == zend_jit_stub_handlers
+                == zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_leave_function_handler as usize]
-            || ptr == zend_jit_stub_handlers[jit_stub_id::jit_stub_negative_shift as usize]
-            || ptr == zend_jit_stub_handlers[jit_stub_id::jit_stub_mod_by_zero as usize]
-            || ptr == zend_jit_stub_handlers[jit_stub_id::jit_stub_invalid_this as usize]
+            || ptr == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_negative_shift as usize]
+            || ptr == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_mod_by_zero as usize]
+            || ptr == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_invalid_this as usize]
             || ptr
-                == zend_jit_stub_handlers[jit_stub_id::jit_stub_undefined_function as usize]
+                == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_undefined_function as usize]
             || ptr
-                == zend_jit_stub_handlers
+                == zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_throw_cannot_pass_by_ref as usize]
-            || ptr == zend_jit_stub_handlers[jit_stub_id::jit_stub_icall_throw as usize]
-            || ptr == zend_jit_stub_handlers[jit_stub_id::jit_stub_leave_throw as usize]
-            || ptr == zend_jit_stub_handlers[jit_stub_id::jit_stub_trace_halt as usize]
-            || ptr == zend_jit_stub_handlers[jit_stub_id::jit_stub_trace_escape as usize]
+            || ptr == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_icall_throw as usize]
+            || ptr == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_leave_throw as usize]
+            || ptr == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_trace_halt as usize]
+            || ptr == zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_trace_escape as usize]
         {
             /* This is a GUARD that trigger exit through a stub code (without deoptimization) */
             return;
@@ -1763,7 +1762,7 @@ pub unsafe fn zend_jit_trace_allocate_exit_group(n: u32) -> *const c_void {
     let entry = ir_emit_exitgroup(
         n,
         ZEND_JIT_EXIT_POINTS_PER_GROUP,
-        zend_jit_stub_handlers[jit_stub_id::jit_stub_trace_exit as usize],
+        zend_jit_stub_handlers.get()[jit_stub_id::jit_stub_trace_exit as usize],
         &raw mut code_buffer,
         &raw mut size,
     );
@@ -2035,7 +2034,7 @@ pub unsafe fn zend_jit_save_call_chain(
     let ex_call = jit_ex(jit, EX_CALL_OFFSET);
     _ir_store(jctx(jit), ex_call, rx);
     (*jit).delayed_call_level = 0;
-    delayed_call_chain = false;
+    delayed_call_chain.set(false);
     1
 }
 
@@ -4502,7 +4501,7 @@ pub unsafe fn zend_jit_init_ctx(jit: *mut zend_jit_ctx, mut flags: u32) {
     (*jit).track_last_valid_opline = false;
     (*jit).reuse_ip = false;
     (*jit).delayed_call_level = 0;
-    delayed_call_chain = false;
+    delayed_call_chain.set(false);
     (*jit).b = -1;
     // non-ZTS: no tls field
     (*jit).fp = IR_UNUSED;
@@ -4678,7 +4677,7 @@ pub unsafe fn zend_jit_setup_stubs() {
 
         if zend_jit_stubs[i as usize].stub.unwrap()(&raw mut jit) == 0 {
             zend_jit_free_ctx(&raw mut jit);
-            zend_jit_stub_handlers[i as usize] = core::ptr::null_mut();
+            zend_jit_stub_handlers.get()[i as usize] = core::ptr::null_mut();
             i += 1;
             continue;
         }
@@ -4697,7 +4696,7 @@ pub unsafe fn zend_jit_setup_stubs() {
             );
         }
 
-        zend_jit_stub_handlers[i as usize] = entry;
+        zend_jit_stub_handlers.get()[i as usize] = entry;
 
         if jit_globals.debug
             & (ZEND_JIT_DEBUG_ASM
@@ -4774,7 +4773,7 @@ pub unsafe fn zend_jit_calc_trace_prologue_size() {
         );
     }
 
-    zend_jit_trace_prologue_size = size;
+    zend_jit_trace_prologue_size.set(size);
 }
 
 // ---- zend_jit_ir.c:3290-4676 (chunk 4: hybrid sp_adj,
@@ -4874,7 +4873,7 @@ unsafe fn merge_with(jit: *mut zend_jit_ctx, src2: ir_ref) {
 
 // !defined(ZEND_WIN32) && !defined(IR_TARGET_AARCH64)
 // block (zend_jit_ir.c:3291-3342).
-pub static mut zend_jit_hybrid_vm_sp_adj: usize = 0;
+pub static zend_jit_hybrid_vm_sp_adj: php_zend_helpers::SyncCell<usize> = php_zend_helpers::SyncCell::new(0);
 
 #[repr(C)]
 pub struct zend_jit_unwind_arg {
@@ -4902,7 +4901,7 @@ pub unsafe fn zend_jit_touch_vm_stack_data(_vm_stack_data: *mut c_void) {
         &raw mut arg as *mut c_void,
     );
     if arg.cnt == 3 {
-        zend_jit_hybrid_vm_sp_adj = arg.cfa[2] - arg.cfa[1];
+        zend_jit_hybrid_vm_sp_adj.set(arg.cfa[2] - arg.cfa[1]);
     }
 }
 
@@ -4941,7 +4940,7 @@ pub unsafe fn zend_jit_setup(reattached: bool) {
     }
     // ZTS block not compiled (non-ZTS build).
     if ZEND_VM_KIND == ZEND_VM_KIND_HYBRID {
-        zend_jit_set_sp_adj_vm(); // set zend_jit_hybrid_vm_sp_adj
+        zend_jit_set_sp_adj_vm(); // set zend_jit_hybrid_vm_sp_adj.get()
     }
     if jit_globals.debug & (ZEND_JIT_DEBUG_ASM | ZEND_JIT_DEBUG_ASM_STUBS) != 0 {
         zend_jit_setup_disasm();
@@ -14453,7 +14452,7 @@ pub unsafe fn zend_jit_trace_op_len(mut opline: *const zend_op) -> c_int {
 // zend_jit_needs_call_chain is called unconditionally
 // at the end of all three (init_fcall and
 // init_method_call emit their full IR first, then
-// abort there; the delayed_call_chain /
+// abort there; the delayed_call_chain.get() /
 // delayed_call_level else-branch and the trace-END
 // set_ip tail are unreachable), zend_get_known_class
 // is called near the top of
@@ -14490,7 +14489,7 @@ pub unsafe fn zend_jit_trace_op_len(mut opline: *const zend_op) -> c_int {
 // rid*8, the module's existing shape), jit_globals.
 // trigger, (*jit).delayed_call_level, (*jit).ctx.
 // fixed_call_stack_size, (*jit).trace exit_info
-// poly_func/poly_this ref_ fields, delayed_call_chain
+// poly_func/poly_this ref_ fields, delayed_call_chain.get()
 // global, zend_op fields opcode/op1/op2/result/
 // op1_type/op2_type/extended_value, MAY_BE_*/IS_*
 // constants. RT_CONSTANT(opline, node) is inlined
@@ -14521,7 +14520,7 @@ pub unsafe fn zend_jit_trace_op_len(mut opline: *const zend_op) -> c_int {
 //   - The static-method trace block's poly_func /
 //     poly_this assignments are commented out
 //     upstream; kept as a comment, not emitted.
-//   - delayed_call_chain / delayed_call_level are
+//   - delayed_call_chain.get() / delayed_call_level are
 //     assigned in opposite orders in init_fcall /
 //     init_static_method_call vs init_method_call
 //     upstream; preserved verbatim per function.
@@ -14881,7 +14880,7 @@ pub unsafe fn zend_jit_init_fcall(
     } else {
         debug_assert!(php_zend_type_core::value_is_positive(call_level));
         (*jit).delayed_call_level = call_level as u32;
-        delayed_call_chain = true;
+        delayed_call_chain.set(true);
     }
 
     if php_zend_type_core::ptr_is_present(trace.is_null())
@@ -15323,7 +15322,7 @@ pub unsafe fn zend_jit_init_method_call(
         }
     } else {
         debug_assert!(php_zend_type_core::value_is_positive(call_level));
-        delayed_call_chain = true;
+        delayed_call_chain.set(true);
         (*jit).delayed_call_level = call_level as u32;
     }
 
@@ -15650,7 +15649,7 @@ pub unsafe fn zend_jit_init_static_method_call(
     } else {
         debug_assert!(php_zend_type_core::value_is_positive(call_level));
         (*jit).delayed_call_level = call_level as u32;
-        delayed_call_chain = true;
+        delayed_call_chain.set(true);
     }
 
     if php_zend_type_core::ptr_is_present(trace.is_null())
@@ -15836,7 +15835,7 @@ pub unsafe fn zend_jit_init_static_method_call(
 // the trace chunk lands),
 // zend_jit_trace_get_exit_addr,
 // zend_jit_undefined_op_helper (existing loud abort
-// stub; address only), func_type, delayed_call_chain
+// stub; address only), func_type, delayed_call_chain.get()
 // (bool static), jit_globals trigger/current_frame
 // (call/func fields), (*jit).delayed_call_level,
 // zend_op fields opcode/op1/op2/result/op1_type,
@@ -15895,7 +15894,7 @@ pub unsafe fn zend_jit_init_static_method_call(
 //     falls into the runtime check and guards to
 //     the VM exit instead of the cold throw stub;
 //     preserved.
-//   - delayed_call_chain is set to 1 (true) in
+//   - delayed_call_chain.get() is set to 1 (true) in
 //     zend_jit_init_closure_call's else branch
 //     together with jit->delayed_call_level, under
 //     ZEND_ASSERT(php_zend_type_core::value_is_positive(call_level)); verbatim.
@@ -16139,7 +16138,7 @@ pub unsafe fn zend_jit_init_closure_call(
         }
     } else {
         debug_assert!(php_zend_type_core::value_is_positive(call_level));
-        delayed_call_chain = true;
+        delayed_call_chain.set(true);
         (*jit).delayed_call_level = call_level as u32;
     }
 
@@ -18211,7 +18210,7 @@ pub unsafe fn zend_jit_do_fcall(
         let a = jit_ex(jit, EX_CALL_OFFSET);
         _ir_store(jctx(jit), a, val);
     }
-    delayed_call_chain = false;
+    delayed_call_chain.set(false);
     (*jit).delayed_call_level = 0;
 
     // JIT: call->prev_execute_data = execute_data;
@@ -32370,8 +32369,8 @@ pub unsafe fn zend_jit_switch(
 // trace_stop, zend_jit_trace_stop enum
 // (STOP_RETURN / STOP_INTERPRETER), jit_globals
 // (JIT_G(debug) / JIT_G(current_frame)),
-// zend_jit_hybrid_vm_sp_adj, zend_jit_halt_op,
-// zend_jit_trace_prologue_size, zend_func_info_rid
+// zend_jit_hybrid_vm_sp_adj.get(), zend_jit_halt_op,
+// zend_jit_trace_prologue_size.get(), zend_func_info_rid
 // (existing extern), compiler_globals /
 // executor_globals (existing externs, via
 // CG_ARENA_OFFSET / jit_eg), _emalloc (existing
@@ -32725,7 +32724,7 @@ pub unsafe fn zend_jit_finish(jit: *mut zend_jit_ctx) -> zend_vm_opcode_handler_
                         && ZEND_VM_KIND == ZEND_VM_KIND_HYBRID
                     {
                         // !ZEND_WIN32 && !IR_TARGET_AARCH64
-                        sp_offset = zend_jit_hybrid_vm_sp_adj;
+                        sp_offset = zend_jit_hybrid_vm_sp_adj.get();
                     } else {
                         sp_offset = size_of::<*const c_void>();
                     }
@@ -33681,8 +33680,8 @@ pub unsafe fn zend_jit_trace_link_to_root(
     let link_addr: *const c_void;
 
     /* Skip prologue. */
-    debug_assert!(zend_jit_trace_prologue_size != usize::MAX);
-    link_addr = ((*t).code_start as *const u8).add(zend_jit_trace_prologue_size) as *const c_void;
+    debug_assert!(zend_jit_trace_prologue_size.get() != usize::MAX);
+    link_addr = ((*t).code_start as *const u8).add(zend_jit_trace_prologue_size.get()) as *const c_void;
 
     if php_zend_type_core::ptr_is_present(timeout_exit_addr.is_null()) {
         zend_jit_check_timeout(jit, core::ptr::null(), timeout_exit_addr);
@@ -35488,7 +35487,7 @@ pub unsafe fn jit_frameless_icall3(
 //
 // Existing module items relied on (private ones marked
 // *): zend_jit_traces, zend_jit_exit_groups,
-// delayed_call_chain, jit_globals* (extern),
+// delayed_call_chain.get(), jit_globals* (extern),
 // zend_accel_error_noreturn* (extern), _erealloc*
 // (extern), ACCEL_LOG_FATAL, zend_jit_exit_num* /
 // set_zend_jit_exit_num*, zend_func_info_of*
@@ -35738,7 +35737,7 @@ pub unsafe fn zend_jit_trace_get_exit_point(
     let mut stack_size: u32;
     let mut stack: *mut zend_jit_trace_stack = ::core::ptr::null_mut();
 
-    if delayed_call_chain {
+    if delayed_call_chain.get() {
         debug_assert!(php_zend_type_core::ptr_is_present(to_opline.is_null())); /* CALL and IP share the same register */
         flags |= ZEND_JIT_EXIT_RESTORE_CALL;
     }
@@ -55647,7 +55646,7 @@ pub unsafe fn zend_jit_trace(
                             }
                         } else {
                             timeout_exit_addr =
-                                zend_jit_stub_handlers
+                                zend_jit_stub_handlers.get()
                                     [jit_stub_id::jit_stub_interrupt_handler
                                         as usize]
                                     as *const c_void;
@@ -55834,7 +55833,7 @@ pub unsafe fn zend_jit_trace(
                             }
                         } else {
                             timeout_exit_addr =
-                                zend_jit_stub_handlers
+                                zend_jit_stub_handlers.get()
                                     [jit_stub_id::jit_stub_interrupt_handler
                                         as usize]
                                     as *const c_void;
@@ -56252,7 +56251,7 @@ pub unsafe fn zend_jit_trace(
 // zend_jit_trace_return, zend_jit_finish,
 // zend_jit_free_ctx, zend_jit_trace (4123),
 // zend_jit_trace_op_len, zend_jit_traces,
-// zend_jit_stub_handlers + jit_stub_id::
+// zend_jit_stub_handlers.get() + jit_stub_id::
 // jit_stub_trace_escape, jit_globals* (extern;
 // trigger/debug/max_root_traces/
 // max_exit_counters/blacklist_root_trace/
@@ -56541,7 +56540,7 @@ pub unsafe fn zend_jit_trace_exit_to_vm(
             *mut c_void,
             zend_vm_opcode_handler_t,
         >(
-            zend_jit_stub_handlers
+            zend_jit_stub_handlers.get()
                 [jit_stub_id::jit_stub_trace_escape as usize],
         );
     }
@@ -60693,7 +60692,7 @@ pub unsafe fn zend_jit_trace_restart() {
 // integrator dedupes if a sibling part landed the
 // same definition):
 //   globals: zend_jit_interrupt_op (zend_jit.c:85,
-//     const zend_op*, NULL), dasm_size (:90,
+//     const zend_op*, NULL), dasm_size.get() (:90,
 //     size_t, 0; dasm_buf/dasm_end/dasm_ptr already
 //     in the module), jit_bisect_pos (:92,
 //     zend_long, 0) and four of the seven handler
@@ -61015,7 +61014,7 @@ pub static mut zend_jit_interrupt_op: *const zend_op =
     ::core::ptr::null();
 // zend_jit.c:90. dasm_buf/dasm_end/dasm_ptr (:86-88)
 // already live in the module.
-pub static mut dasm_size: usize = 0;
+pub static dasm_size: php_zend_helpers::SyncCell<usize> = php_zend_helpers::SyncCell::new(0);
 // zend_jit.c:92.
 pub static mut jit_bisect_pos: zend_long = 0;
 // zend_jit.c:94-97, static there; assigned by
@@ -67359,7 +67358,7 @@ pub unsafe fn zend_jit_setup_hot_counters(
 //     compiled, exactly as in the C build (noted at
 //     each site, not silently dropped).
 //   - init_handlers takes the HYBRID branch (the 7
-//     handler statics get zend_jit_stub_handlers
+//     handler statics get zend_jit_stub_handlers.get()
 //     entries); the #else branch assigning
 //     zend_runtime_jit + the 6 vm_helpers helpers is
 //     kept in C shape under the measured-constant
@@ -67551,7 +67550,7 @@ pub unsafe fn zend_jit_setup_hot_counters(
 // stubs in the module until the sibling part lands
 // the real bodies), zend_jit_setup_hot_trace_
 // counters, zend_jit_trace_init_caches /
-// zend_jit_trace_free_caches, zend_jit_stub_handlers
+// zend_jit_trace_free_caches, zend_jit_stub_handlers.get()
 // + jit_stub_id::jit_stub_hybrid_* (7 ids),
 // zend_runtime_jit (jit_deferred_abort! definition,
 // referenced only from the dead non-HYBRID arm),
@@ -68275,7 +68274,7 @@ pub unsafe fn zend_jit_unprotect() {
         == 0
     {
         let opts = PROT_READ | PROT_WRITE;
-        if mprotect(dasm_buf, dasm_size, opts) != 0 {
+        if mprotect(dasm_buf, dasm_size.get(), opts) != 0 {
             // fprintf(stderr, "mprotect() failed
             //   [%d] %s\n", errno, strerror(errno)).
             // C leaves the evaluation order of the
@@ -68304,7 +68303,7 @@ pub unsafe fn zend_jit_protect() {
         & (ZEND_JIT_DEBUG_GDB | ZEND_JIT_DEBUG_PERF_DUMP)
         == 0
     {
-        if mprotect(dasm_buf, dasm_size, PROT_READ | PROT_EXEC)
+        if mprotect(dasm_buf, dasm_size.get(), PROT_READ | PROT_EXEC)
             != 0
         {
             let err = *__errno_location();
@@ -68321,7 +68320,7 @@ pub unsafe fn zend_jit_protect() {
 // zend_jit.c:3680-3699 (static upstream).
 // ZEND_VM_KIND == ZEND_VM_KIND_HYBRID in this build
 // (probed, the module's existing constants), so the
-// handler statics take the zend_jit_stub_handlers
+// handler statics take the zend_jit_stub_handlers.get()
 // entries; the #else arm (zend_runtime_jit + the 6
 // vm_helpers helpers) is kept in C shape under the
 // measured-constant test and is dead here.
@@ -68332,7 +68331,7 @@ pub unsafe fn zend_jit_init_handlers() {
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
-                zend_jit_stub_handlers
+                zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_runtime_jit
                         as usize],
             );
@@ -68341,7 +68340,7 @@ pub unsafe fn zend_jit_init_handlers() {
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
-                zend_jit_stub_handlers
+                zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_profile_jit
                         as usize],
             );
@@ -68350,7 +68349,7 @@ pub unsafe fn zend_jit_init_handlers() {
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
-                zend_jit_stub_handlers
+                zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_func_hot_counter
                         as usize],
             );
@@ -68359,7 +68358,7 @@ pub unsafe fn zend_jit_init_handlers() {
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
-                zend_jit_stub_handlers
+                zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_loop_hot_counter
                         as usize],
             );
@@ -68368,7 +68367,7 @@ pub unsafe fn zend_jit_init_handlers() {
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
-                zend_jit_stub_handlers
+                zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_func_trace_counter
                         as usize],
             );
@@ -68377,7 +68376,7 @@ pub unsafe fn zend_jit_init_handlers() {
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
-                zend_jit_stub_handlers
+                zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_ret_trace_counter
                         as usize],
             );
@@ -68386,7 +68385,7 @@ pub unsafe fn zend_jit_init_handlers() {
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
-                zend_jit_stub_handlers
+                zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_loop_trace_counter
                         as usize],
             );
@@ -68794,7 +68793,7 @@ pub unsafe fn zend_jit_debug_config(
 // Sibling-part dependencies (this round, parts
 // A/B; integrator: these names must exist in the
 // module exactly once after assembly):
-//   part A: dasm_size (zend_jit.c:90, static
+//   part A: dasm_size.get() (zend_jit.c:90, static
 //     size_t there; read/written here as
 //     `dasm_size: usize`), zend_jit_interrupt_op
 //     (zend_jit.c:81, `*const zend_op`, assigned
@@ -69078,7 +69077,7 @@ pub unsafe fn zend_jit_startup(
     // compiled, as in C.
 
     dasm_buf = buf;
-    dasm_size = size;
+    dasm_size.set(size);
     // dasm_ptr = dasm_end = (void*)(((char*)dasm_buf)
     //   + size - sizeof(*dasm_ptr) * 2): the last two
     // pointer slots of the buffer hold the current
@@ -69098,7 +69097,7 @@ pub unsafe fn zend_jit_startup(
     {
         if mprotect(
             dasm_buf,
-            dasm_size,
+            dasm_size.get(),
             PROT_READ | PROT_WRITE | PROT_EXEC,
         ) != 0
         {
@@ -69114,7 +69113,7 @@ pub unsafe fn zend_jit_startup(
     } else {
         if mprotect(
             dasm_buf,
-            dasm_size,
+            dasm_size.get(),
             PROT_READ | PROT_EXEC,
         ) != 0
         {
@@ -69133,7 +69132,7 @@ pub unsafe fn zend_jit_startup(
         *dasm_ptr = dasm_buf;
         // _WIN32 / IR_TARGET_AARCH64 stub-handler
         // reservation not compiled on x86_64, as
-        // in C (zend_jit_stub_handlers stays the
+        // in C (zend_jit_stub_handlers.get() stays the
         // module's own array here).
         // *dasm_ptr = (void*)ZEND_MM_ALIGNED_SIZE_EX(
         //   ((size_t)(*dasm_ptr)), 16)
@@ -69143,7 +69142,7 @@ pub unsafe fn zend_jit_startup(
         zend_jit_protect();
     } else {
         // _WIN32 / IR_TARGET_AARCH64 arm
-        // (zend_jit_stub_handlers = dasm_buf;
+        // (zend_jit_stub_handlers.set(dasm_buf);
         // zend_jit_init_handlers()) not compiled on
         // x86_64, as in C: the reattached path
         // neither resets *dasm_ptr nor re-runs
@@ -69228,7 +69227,7 @@ pub unsafe fn zend_jit_shutdown() {
     dasm_ptr = ::core::ptr::null_mut();
     dasm_buf = ::core::ptr::null_mut();
     dasm_end = ::core::ptr::null_mut();
-    dasm_size = 0;
+    dasm_size.set(0);
 }
 
 // zend_jit.c:4005-4013 (static upstream).
