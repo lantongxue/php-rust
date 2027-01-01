@@ -866,7 +866,7 @@ pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        mysqlnd_globals.net_cmd_buffer_size,
+        (*mysqlnd_globals.as_ptr()).net_cmd_buffer_size,
     );
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -877,7 +877,7 @@ pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        mysqlnd_globals.net_read_buffer_size,
+        (*mysqlnd_globals.as_ptr()).net_read_buffer_size,
     );
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -888,7 +888,7 @@ pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        mysqlnd_globals.net_read_timeout,
+        (*mysqlnd_globals.as_ptr()).net_read_timeout,
     );
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -898,7 +898,7 @@ pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Collecting statistics\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) {
             b"Yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -907,7 +907,7 @@ pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Collecting memory statistics\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_memory_statistics as ::core::ffi::c_int) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_memory_statistics as ::core::ffi::c_int) {
             b"Yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -916,8 +916,8 @@ pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Tracing\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present(mysqlnd_globals.debug.is_null()) {
-            mysqlnd_globals.debug as *const ::core::ffi::c_char
+        if php_zend_type_core::ptr_is_present((*mysqlnd_globals.as_ptr()).debug.is_null()) {
+            (*mysqlnd_globals.as_ptr()).debug as *const ::core::ffi::c_char
         } else {
             b"n/a\0" as *const u8 as *const ::core::ffi::c_char
         },
@@ -959,7 +959,7 @@ pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
 }
 #[no_mangle]
-pub static mut mysqlnd_globals: zend_mysqlnd_globals = _zend_mysqlnd_globals {
+pub static mysqlnd_globals: php_zend_helpers::SyncCell<zend_mysqlnd_globals> = php_zend_helpers::SyncCell::new(_zend_mysqlnd_globals {
     debug: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     trace_alloc_settings: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     dbg: ::core::ptr::null::<MYSQLND_DEBUG>() as *mut MYSQLND_DEBUG,
@@ -973,7 +973,7 @@ pub static mut mysqlnd_globals: zend_mysqlnd_globals = _zend_mysqlnd_globals {
         as *mut ::core::ffi::c_char,
     collect_statistics: false,
     collect_memory_statistics: false,
-};
+});
 pub unsafe fn zm_globals_ctor_mysqlnd(mut mysqlnd_globals_0: *mut zend_mysqlnd_globals) {
     (*mysqlnd_globals_0).collect_statistics = php_zend_type_core::value_is_nonzero(TRUE);
     (*mysqlnd_globals_0).collect_memory_statistics = php_zend_type_core::value_is_nonzero(FALSE);
@@ -1001,7 +1001,7 @@ unsafe fn OnUpdateNetCmdBufferSize(
     if long_value < MYSQLND_NET_CMD_BUFFER_MIN_SIZE as zend_long {
         return FAILURE as ::core::ffi::c_int;
     }
-    mysqlnd_globals.net_cmd_buffer_size = long_value;
+    (*mysqlnd_globals.as_ptr()).net_cmd_buffer_size = long_value;
     return SUCCESS as ::core::ffi::c_int;
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> = php_zend_helpers::SyncStatic([
@@ -1012,7 +1012,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1035,7 +1035,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: 81 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1055,7 +1055,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -1072,7 +1072,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -1089,7 +1089,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"4096\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1109,7 +1109,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"32768\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1129,7 +1129,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"86400\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1149,7 +1149,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1169,7 +1169,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"16000\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1189,7 +1189,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut mysqlnd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: mysqlnd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -1222,7 +1222,7 @@ pub unsafe fn zm_startup_mysqlnd(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_mysqlnd(&raw mut mysqlnd_globals);
+        zm_globals_ctor_mysqlnd(mysqlnd_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -1277,7 +1277,7 @@ pub static mysqlnd_module_entry: php_zend_helpers::SyncCell<zend_module_entry> =
         info_func: Some(zm_info_mysqlnd),
         version: b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char,
         globals_size: ::core::mem::size_of::<zend_mysqlnd_globals>() as size_t,
-        globals_ptr: &raw const mysqlnd_globals as *mut zend_mysqlnd_globals
+        globals_ptr: (mysqlnd_globals.as_ptr() as *const _) as *mut zend_mysqlnd_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_mysqlnd_globals, ()>,

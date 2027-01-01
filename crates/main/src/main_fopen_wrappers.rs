@@ -871,7 +871,7 @@ pub unsafe fn php_fopen_primary_script(
         ) as *mut zend_string;
     }
     if php_zend_type_core::ptr_is_present(filename.is_null()) {
-        resolved_path = zend_resolve_path.expect("non-null function pointer")(filename);
+        resolved_path = (*zend_resolve_path.as_ptr()).expect("non-null function pointer")(filename);
     }
     if php_zend_type_core::ptr_is_absent(resolved_path.is_null()) {
         if php_zend_type_core::ptr_is_present(filename.is_null()) {

@@ -393,16 +393,16 @@ unsafe fn zend_mm_mem_alloc(
     if (size
         <= ((2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
             * 1024 as ::core::ffi::c_int) as size_t)
-            .wrapping_mul(2 as size_t) && !phpdbg_globals.sigsafe_mem.allocated)
+            .wrapping_mul(2 as size_t) && !(*phpdbg_globals.as_ptr()).sigsafe_mem.allocated)
     {
-        phpdbg_globals.sigsafe_mem.allocated = true;
-        return (phpdbg_globals.sigsafe_mem.mem as size_t
+        (*phpdbg_globals.as_ptr()).sigsafe_mem.allocated = true;
+        return ((*phpdbg_globals.as_ptr()).sigsafe_mem.mem as size_t
             & !alignment.wrapping_sub(1 as size_t))
             .wrapping_add(alignment) as *mut ::core::ffi::c_void;
     }
     ({
         let mut __x: ssize_t = write(
-            phpdbg_globals.io[2 as ::core::ffi::c_int as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[2 as ::core::ffi::c_int as usize].fd,
             b"Tried to allocate more than (((size_t) (2 * 1024 * 1024)) * 2) bytes from stack memory in signal handler ... bailing out of signal handler\n\0"
                 as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
             (::core::mem::size_of::<[::core::ffi::c_char; 140]>() as size_t)
@@ -417,7 +417,7 @@ unsafe fn zend_mm_mem_alloc(
     }
     ({
         let mut __x: ssize_t = write(
-            phpdbg_globals.io[2 as ::core::ffi::c_int as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[2 as ::core::ffi::c_int as usize].fd,
             b"Bailed out without a bailout address in signal handler!\n\0" as *const u8
                 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
             (::core::mem::size_of::<[::core::ffi::c_char; 57]>() as size_t)
@@ -432,7 +432,7 @@ fn zend_mm_mem_free(
     mut size: size_t,
 ) {}
 pub unsafe fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_char) {
-    let mut mem: *mut phpdbg_signal_safe_mem = &raw mut phpdbg_globals.sigsafe_mem;
+    let mut mem: *mut phpdbg_signal_safe_mem = &raw mut (*phpdbg_globals.as_ptr()).sigsafe_mem;
     let phpdbg_handlers: zend_mm_handlers = _zend_mm_handlers {
         chunk_alloc: Some(
             zend_mm_mem_alloc
@@ -451,11 +451,11 @@ pub unsafe fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_char) {
     (*mem).old_heap = zend_mm_set_heap((*mem).heap);
 }
 pub unsafe fn phpdbg_original_heap_sigsafe_mem() -> *mut zend_mm_heap {
-    return phpdbg_globals.sigsafe_mem.old_heap;
+    return (*phpdbg_globals.as_ptr()).sigsafe_mem.old_heap;
 }
 pub unsafe fn phpdbg_clear_sigsafe_mem() {
     zend_mm_set_heap(phpdbg_original_heap_sigsafe_mem());
-    phpdbg_globals.sigsafe_mem.mem = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*phpdbg_globals.as_ptr()).sigsafe_mem.mem = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

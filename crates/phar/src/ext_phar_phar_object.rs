@@ -1,3 +1,5 @@
+use php_zend_core::zend_interfaces::zend_ce_traversable;
+use crate::ext_phar_phar::phar_globals;
 use php_c2rust_standard::ext_standard_basic_functions::basic_globals;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
@@ -187,8 +189,6 @@ extern "C" {
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    static mut phar_globals: zend_phar_globals;
-    static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_arrayaccess: *mut zend_class_entry;
 }
 pub type size_t = usize;
@@ -822,7 +822,7 @@ pub(crate) unsafe fn phar_get_fp_type(
     if (*entry).is_persistent() == 0 {
         return (*entry).fp_type;
     }
-    return (*(*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize))
+    return (*(*(*phar_globals.as_ptr()).cached_fp.offset((*(*entry).phar).phar_pos as isize))
         .manifest
         .offset((*entry).manifest_pos as isize))
         .fp_type;
@@ -974,10 +974,10 @@ unsafe fn phar_mung_server_vars(
             &raw mut temp,
         );
     }
-    if php_zend_type_core::value_is_zero(phar_globals.phar_SERVER_mung_list) {
+    if php_zend_type_core::value_is_zero((*phar_globals.as_ptr()).phar_SERVER_mung_list) {
         return;
     }
-    if php_zend_type_core::flags_any_set(phar_globals.phar_SERVER_mung_list, PHAR_MUNG_REQUEST_URI) {
+    if php_zend_type_core::flags_any_set((*phar_globals.as_ptr()).phar_SERVER_mung_list, PHAR_MUNG_REQUEST_URI) {
         stuff = zend_hash_str_find(
             _SERVER,
             b"REQUEST_URI\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1022,7 +1022,7 @@ unsafe fn phar_mung_server_vars(
             }
         }
     }
-    if php_zend_type_core::flags_any_set(phar_globals.phar_SERVER_mung_list, PHAR_MUNG_PHP_SELF) {
+    if php_zend_type_core::flags_any_set((*phar_globals.as_ptr()).phar_SERVER_mung_list, PHAR_MUNG_PHP_SELF) {
         stuff = zend_hash_str_find(
             _SERVER,
             b"PHP_SELF\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1067,7 +1067,7 @@ unsafe fn phar_mung_server_vars(
             }
         }
     }
-    if php_zend_type_core::flags_any_set(phar_globals.phar_SERVER_mung_list, PHAR_MUNG_SCRIPT_NAME) {
+    if php_zend_type_core::flags_any_set((*phar_globals.as_ptr()).phar_SERVER_mung_list, PHAR_MUNG_SCRIPT_NAME) {
         stuff = zend_hash_str_find(
             _SERVER,
             b"SCRIPT_NAME\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1101,7 +1101,7 @@ unsafe fn phar_mung_server_vars(
             );
         }
     }
-    if php_zend_type_core::flags_any_set(phar_globals.phar_SERVER_mung_list, PHAR_MUNG_SCRIPT_FILENAME) {
+    if php_zend_type_core::flags_any_set((*phar_globals.as_ptr()).phar_SERVER_mung_list, PHAR_MUNG_SCRIPT_FILENAME) {
         stuff = zend_hash_str_find(
             _SERVER,
             b"SCRIPT_FILENAME\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1338,8 +1338,8 @@ unsafe fn phar_file_action(
                 );
             }
             zend_stream_init_filename((&raw mut file_handle) as *mut _, name);
-            phar_globals.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
-            phar_globals.cwd_len = 0 as uint32_t;
+            (*phar_globals.as_ptr()).cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
+            (*phar_globals.as_ptr()).cwd_len = 0 as uint32_t;
             dummy.u1.type_info = IS_NULL as uint32_t;
             if !zend_hash_str_add(
                     &raw mut (*executor_globals.as_ptr()).included_files,
@@ -1355,28 +1355,28 @@ unsafe fn phar_file_action(
                     entry_len,
                 ) as *const ::core::ffi::c_char;
                 if php_zend_type_core::ptr_is_present(cwd.is_null()) {
-                    phar_globals.cwd_init = true;
+                    (*phar_globals.as_ptr()).cwd_init = true;
                     if entry == cwd as *mut ::core::ffi::c_char {
-                        phar_globals.cwd_len = 0 as uint32_t;
-                        phar_globals.cwd = ::core::ptr::null_mut::<
+                        (*phar_globals.as_ptr()).cwd_len = 0 as uint32_t;
+                        (*phar_globals.as_ptr()).cwd = ::core::ptr::null_mut::<
                             ::core::ffi::c_char,
                         >();
                     } else if *entry.offset(0 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int == '/' as i32
                     {
-                        phar_globals.cwd_len = cwd
+                        (*phar_globals.as_ptr()).cwd_len = cwd
                             .offset_from(entry.offset(1 as ::core::ffi::c_int as isize))
                             as ::core::ffi::c_long as uint32_t;
-                        phar_globals.cwd = _estrndup(
+                        (*phar_globals.as_ptr()).cwd = _estrndup(
                             entry.offset(1 as ::core::ffi::c_int as isize),
-                            phar_globals.cwd_len as size_t,
+                            (*phar_globals.as_ptr()).cwd_len as size_t,
                         );
                     } else {
-                        phar_globals.cwd_len = cwd.offset_from(entry)
+                        (*phar_globals.as_ptr()).cwd_len = cwd.offset_from(entry)
                             as ::core::ffi::c_long as uint32_t;
-                        phar_globals.cwd = _estrndup(
+                        (*phar_globals.as_ptr()).cwd = _estrndup(
                             entry,
-                            phar_globals.cwd_len as size_t,
+                            (*phar_globals.as_ptr()).cwd_len as size_t,
                         );
                     }
                 }
@@ -1411,28 +1411,28 @@ unsafe fn phar_file_action(
                 ) == 0 as ::core::ffi::c_int
                 {
                     zend_execute(new_op_array, &raw mut result);
-                    if php_zend_type_core::ptr_is_present(phar_globals.cwd.is_null()) {
-                        _efree(phar_globals.cwd as *mut ::core::ffi::c_void);
-                        phar_globals.cwd = ::core::ptr::null_mut::<
+                    if php_zend_type_core::ptr_is_present((*phar_globals.as_ptr()).cwd.is_null()) {
+                        _efree((*phar_globals.as_ptr()).cwd as *mut ::core::ffi::c_void);
+                        (*phar_globals.as_ptr()).cwd = ::core::ptr::null_mut::<
                             ::core::ffi::c_char,
                         >();
-                        phar_globals.cwd_len = 0 as uint32_t;
+                        (*phar_globals.as_ptr()).cwd_len = 0 as uint32_t;
                     }
-                    phar_globals.cwd_init = false;
+                    (*phar_globals.as_ptr()).cwd_init = false;
                     _efree(name as *mut ::core::ffi::c_void);
                     destroy_op_array(new_op_array);
                     _efree(new_op_array as *mut ::core::ffi::c_void);
                     zval_ptr_dtor(&raw mut result);
                 } else {
                     (*executor_globals.as_ptr()).bailout = __orig_bailout;
-                    if php_zend_type_core::ptr_is_present(phar_globals.cwd.is_null()) {
-                        _efree(phar_globals.cwd as *mut ::core::ffi::c_void);
-                        phar_globals.cwd = ::core::ptr::null_mut::<
+                    if php_zend_type_core::ptr_is_present((*phar_globals.as_ptr()).cwd.is_null()) {
+                        _efree((*phar_globals.as_ptr()).cwd as *mut ::core::ffi::c_void);
+                        (*phar_globals.as_ptr()).cwd = ::core::ptr::null_mut::<
                             ::core::ffi::c_char,
                         >();
-                        phar_globals.cwd_len = 0 as uint32_t;
+                        (*phar_globals.as_ptr()).cwd_len = 0 as uint32_t;
                     }
-                    phar_globals.cwd_init = false;
+                    (*phar_globals.as_ptr()).cwd_init = false;
                     _efree(name as *mut ::core::ffi::c_void);
                 }
                 (*executor_globals.as_ptr()).bailout = __orig_bailout;
@@ -1561,11 +1561,11 @@ unsafe fn phar_postprocess_ru_web(
     let mut u_len: size_t = 0 as size_t;
     let mut pphar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     pphar = zend_hash_str_find_ptr(
-        &raw mut phar_globals.phar_fname_map,
+        &raw mut (*phar_globals.as_ptr()).phar_fname_map,
         fname,
         fname_len,
     ) as *mut phar_archive_data;
-    if php_zend_type_core::ptr_is_absent(pphar.is_null()) && phar_globals.manifest_cached as ::core::ffi::c_int != 0 {
+    if php_zend_type_core::ptr_is_absent(pphar.is_null()) && (*phar_globals.as_ptr()).manifest_cached as ::core::ffi::c_int != 0 {
         pphar = zend_hash_str_find_ptr(cached_phars.as_ptr(), fname, fname_len)
             as *mut phar_archive_data;
     }
@@ -1774,10 +1774,10 @@ pub unsafe fn zim_Phar_mount(
         } else {
             current_block = 6129884537606858816;
         }
-    } else if php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
+    } else if php_zend_type_core::flags_are_clear((*phar_globals.as_ptr()).phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
         && {
             pphar = zend_hash_str_find_ptr(
-                &raw mut phar_globals.phar_fname_map,
+                &raw mut (*phar_globals.as_ptr()).phar_fname_map,
                 fname,
                 fname_len,
             ) as *mut phar_archive_data;
@@ -1785,7 +1785,7 @@ pub unsafe fn zim_Phar_mount(
         }
     {
         current_block = 8530471584333274978;
-    } else if phar_globals.manifest_cached as ::core::ffi::c_int != 0
+    } else if (*phar_globals.as_ptr()).manifest_cached as ::core::ffi::c_int != 0
         && {
             pphar = zend_hash_str_find_ptr(cached_phars.as_ptr(), fname, fname_len)
                 as *mut phar_archive_data;
@@ -1823,12 +1823,12 @@ pub unsafe fn zim_Phar_mount(
     match current_block {
         6129884537606858816 => {
             pphar = zend_hash_str_find_ptr(
-                &raw mut phar_globals.phar_fname_map,
+                &raw mut (*phar_globals.as_ptr()).phar_fname_map,
                 arch,
                 arch_len,
             ) as *mut phar_archive_data;
             if php_zend_type_core::ptr_is_absent(pphar.is_null()) {
-                if phar_globals.manifest_cached as ::core::ffi::c_int != 0
+                if (*phar_globals.as_ptr()).manifest_cached as ::core::ffi::c_int != 0
                     && {
                         pphar = zend_hash_str_find_ptr(
                             cached_phars.as_ptr(),
@@ -2803,7 +2803,7 @@ pub unsafe fn zim_Phar_webPhar(
             }
             if php_zend_type_core::ptr_is_absent(mime_type.is_null()) {
                 code = phar_file_type(
-                    &raw mut phar_globals.mime_types,
+                    &raw mut (*phar_globals.as_ptr()).mime_types,
                     entry,
                     &raw mut mime_type,
                 );
@@ -2888,28 +2888,28 @@ pub unsafe fn zim_Phar_mungServer(
                 (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) {
-                phar_globals.phar_SERVER_mung_list |= PHAR_MUNG_PHP_SELF;
+                (*phar_globals.as_ptr()).phar_SERVER_mung_list |= PHAR_MUNG_PHP_SELF;
             } else if zend_string_equals_cstr(
                 (*data).value.str_0,
                 b"REQUEST_URI\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) {
-                phar_globals.phar_SERVER_mung_list |= PHAR_MUNG_REQUEST_URI;
+                (*phar_globals.as_ptr()).phar_SERVER_mung_list |= PHAR_MUNG_REQUEST_URI;
             } else if zend_string_equals_cstr(
                 (*data).value.str_0,
                 b"SCRIPT_NAME\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) {
-                phar_globals.phar_SERVER_mung_list |= PHAR_MUNG_SCRIPT_NAME;
+                (*phar_globals.as_ptr()).phar_SERVER_mung_list |= PHAR_MUNG_SCRIPT_NAME;
             } else if zend_string_equals_cstr(
                 (*data).value.str_0,
                 b"SCRIPT_FILENAME\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                     .wrapping_sub(1 as size_t),
             ) {
-                phar_globals.phar_SERVER_mung_list |= PHAR_MUNG_SCRIPT_FILENAME;
+                (*phar_globals.as_ptr()).phar_SERVER_mung_list |= PHAR_MUNG_SCRIPT_FILENAME;
             }
         }
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
@@ -3111,7 +3111,7 @@ pub unsafe fn zim_Phar_canCompress(
     phar_request_initialize();
     match method {
         4096 => {
-            if phar_globals.has_zlib {
+            if (*phar_globals.as_ptr()).has_zlib {
                 (*return_value).u1.type_info = IS_TRUE as uint32_t;
                 return;
             } else {
@@ -3120,7 +3120,7 @@ pub unsafe fn zim_Phar_canCompress(
             }
         }
         8192 => {
-            if phar_globals.has_bz2 {
+            if (*phar_globals.as_ptr()).has_bz2 {
                 (*return_value).u1.type_info = IS_TRUE as uint32_t;
                 return;
             } else {
@@ -3129,8 +3129,8 @@ pub unsafe fn zim_Phar_canCompress(
             }
         }
         _ => {
-            if phar_globals.has_zlib as ::core::ffi::c_int != 0
-                || phar_globals.has_bz2 as ::core::ffi::c_int != 0
+            if (*phar_globals.as_ptr()).has_zlib as ::core::ffi::c_int != 0
+                || (*phar_globals.as_ptr()).has_bz2 as ::core::ffi::c_int != 0
             {
                 (*return_value).u1.type_info = IS_TRUE as uint32_t;
                 return;
@@ -3156,7 +3156,7 @@ pub unsafe fn zim_Phar_canWrite(
     {
         return;
     }
-    (*return_value).u1.type_info = (if !phar_globals.readonly {
+    (*return_value).u1.type_info = (if !(*phar_globals.as_ptr()).readonly {
         IS_TRUE
     } else {
         IS_FALSE
@@ -3446,7 +3446,7 @@ pub unsafe fn zim_Phar___construct(
         (*(*phar_obj).archive).set_is_data(is_data as uint32_t as uint32_t);
     } else if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         zend_hash_str_add_ptr(
-            &raw mut phar_globals.phar_persist_map,
+            &raw mut (*phar_globals.as_ptr()).phar_persist_map,
             (*phar_obj).archive as *const ::core::ffi::c_char,
             ::core::mem::size_of::<*mut phar_archive_data>() as size_t,
             phar_obj as *mut ::core::ffi::c_void,
@@ -3546,14 +3546,14 @@ pub unsafe fn zim_Phar_getSupportedCompression(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     phar_request_initialize();
-    if phar_globals.has_zlib {
+    if (*phar_globals.as_ptr()).has_zlib {
         add_next_index_stringl(
             return_value,
             b"GZ\0" as *const u8 as *const ::core::ffi::c_char,
             2 as size_t,
         );
     }
-    if phar_globals.has_bz2 {
+    if (*phar_globals.as_ptr()).has_bz2 {
         add_next_index_stringl(
             return_value,
             b"BZIP2\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3691,9 +3691,9 @@ pub unsafe fn zim_Phar_unlinkArchive(
         return;
     }
     fname = _estrndup((*phar).fname, (*phar).fname_len as size_t);
-    phar_globals.last_phar = ::core::ptr::null_mut::<phar_archive_data>();
-    phar_globals.last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    phar_globals.last_phar_name = phar_globals.last_alias;
+    (*phar_globals.as_ptr()).last_phar = ::core::ptr::null_mut::<phar_archive_data>();
+    (*phar_globals.as_ptr()).last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*phar_globals.as_ptr()).last_phar_name = (*phar_globals.as_ptr()).last_alias;
     phar_archive_delref(phar);
     unlink(fname);
     _efree(fname as *mut ::core::ffi::c_void);
@@ -3723,7 +3723,7 @@ pub unsafe fn zim_Phar___destruct(
         && (*(*phar_obj).archive).is_persistent() as ::core::ffi::c_int != 0
     {
         zend_hash_str_del(
-            &raw mut phar_globals.phar_persist_map,
+            &raw mut (*phar_globals.as_ptr()).phar_persist_map,
             (*phar_obj).archive as *const ::core::ffi::c_char,
             ::core::mem::size_of::<*mut phar_archive_data>() as size_t,
         );
@@ -4391,7 +4391,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -4618,7 +4618,7 @@ pub unsafe fn zim_Phar_buildFromIterator(
         (*execute_data).This.u2.num_args,
         b"O|S!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut obj,
-        zend_ce_traversable,
+        zend_ce_traversable.get(),
         &raw mut base,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -4638,7 +4638,7 @@ pub unsafe fn zim_Phar_buildFromIterator(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -5122,7 +5122,7 @@ unsafe fn phar_rename_archive(
         .offset(-(1 as ::core::ffi::c_int as isize));
     _efree(basepath as *mut ::core::ffi::c_void);
     _efree(newname as *mut ::core::ffi::c_void);
-    if phar_globals.manifest_cached as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).manifest_cached as ::core::ffi::c_int != 0
         && {
             pphar = zend_hash_str_find_ptr(
                 cached_phars.as_ptr(),
@@ -5141,7 +5141,7 @@ unsafe fn phar_rename_archive(
         );
     } else {
         pphar = zend_hash_str_find_ptr(
-            &raw mut phar_globals.phar_fname_map,
+            &raw mut (*phar_globals.as_ptr()).phar_fname_map,
             newpath,
             (*phar).fname_len as size_t,
         ) as *mut phar_archive_data;
@@ -5249,7 +5249,7 @@ unsafe fn phar_rename_archive(
                                     (*phar).alias_len = strlen(newpath) as uint32_t;
                                     (*phar).set_is_temporary_alias(1 as uint32_t as uint32_t);
                                     zend_hash_str_update_ptr(
-                                        &raw mut phar_globals.phar_alias_map,
+                                        &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                                         newpath,
                                         (*phar).fname_len as size_t,
                                         phar as *mut ::core::ffi::c_void,
@@ -5293,7 +5293,7 @@ unsafe fn phar_rename_archive(
                         _ => {
                             if (php_zend_type_core::ptr_is_absent(pphar.is_null()) || phar == pphar)
                                 && zend_hash_str_update_ptr(
-                                        &raw mut phar_globals.phar_fname_map,
+                                        &raw mut (*phar_globals.as_ptr()).phar_fname_map,
                                         newpath,
                                         (*phar).fname_len as size_t,
                                         phar as *mut ::core::ffi::c_void,
@@ -5316,7 +5316,7 @@ unsafe fn phar_rename_archive(
                                 );
                                 if php_zend_type_core::ptr_is_present(error.is_null()) {
                                     zend_hash_str_del(
-                                        &raw mut phar_globals.phar_fname_map,
+                                        &raw mut (*phar_globals.as_ptr()).phar_fname_map,
                                         newpath,
                                         (*phar).fname_len as size_t,
                                     );
@@ -5427,9 +5427,9 @@ unsafe fn phar_convert_to_other(
         c2rust_padding: [0; 4],
     };
     let mut ret: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    phar_globals.last_phar = ::core::ptr::null_mut::<phar_archive_data>();
-    phar_globals.last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    phar_globals.last_phar_name = phar_globals.last_alias;
+    (*phar_globals.as_ptr()).last_phar = ::core::ptr::null_mut::<phar_archive_data>();
+    (*phar_globals.as_ptr()).last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*phar_globals.as_ptr()).last_phar_name = (*phar_globals.as_ptr()).last_alias;
     let mut tmp_fp: *mut php_stream = _php_stream_fopen_tmpfile(0 as ::core::ffi::c_int);
     if php_zend_type_core::ptr_is_absent(tmp_fp.is_null()) {
         zend_throw_exception_ex(
@@ -5618,7 +5618,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
         );
         return;
     }
-    if phar_globals.readonly {
+    if (*phar_globals.as_ptr()).readonly {
         zend_throw_exception_ex(
             spl_ce_UnexpectedValueException,
             0 as zend_long,
@@ -5672,7 +5672,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
                     );
                     return;
                 }
-                if !phar_globals.has_zlib {
+                if !(*phar_globals.as_ptr()).has_zlib {
                     zend_throw_exception_ex(
                         spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
@@ -5693,7 +5693,7 @@ pub unsafe fn zim_Phar_convertToExecutable(
                     );
                     return;
                 }
-                if !phar_globals.has_bz2 {
+                if !(*phar_globals.as_ptr()).has_bz2 {
                     zend_throw_exception_ex(
                         spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
@@ -5836,7 +5836,7 @@ pub unsafe fn zim_Phar_convertToData(
                     );
                     return;
                 }
-                if !phar_globals.has_zlib {
+                if !(*phar_globals.as_ptr()).has_zlib {
                     zend_throw_exception_ex(
                         spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
@@ -5857,7 +5857,7 @@ pub unsafe fn zim_Phar_convertToData(
                     );
                     return;
                 }
-                if !phar_globals.has_bz2 {
+                if !(*phar_globals.as_ptr()).has_bz2 {
                     zend_throw_exception_ex(
                         spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
@@ -6050,7 +6050,7 @@ pub unsafe fn zim_Phar_delete(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -6230,7 +6230,7 @@ pub unsafe fn zim_Phar_setAlias(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -6241,9 +6241,9 @@ pub unsafe fn zim_Phar_setAlias(
         );
         return;
     }
-    phar_globals.last_phar = ::core::ptr::null_mut::<phar_archive_data>();
-    phar_globals.last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    phar_globals.last_phar_name = phar_globals.last_alias;
+    (*phar_globals.as_ptr()).last_phar = ::core::ptr::null_mut::<phar_archive_data>();
+    (*phar_globals.as_ptr()).last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*phar_globals.as_ptr()).last_phar_name = (*phar_globals.as_ptr()).last_alias;
     if (*(*phar_obj).archive).is_data() != 0 {
         if (*(*phar_obj).archive).is_tar() != 0 {
             zend_throw_exception_ex(
@@ -6271,7 +6271,7 @@ pub unsafe fn zim_Phar_setAlias(
         return;
     }
     fd_ptr = zend_hash_find_ptr(
-        &raw mut phar_globals.phar_alias_map,
+        &raw mut (*phar_globals.as_ptr()).phar_alias_map,
         new_alias as *mut zend_string,
     ) as *mut phar_archive_data;
     if php_zend_type_core::ptr_is_present(fd_ptr.is_null()) {
@@ -6331,7 +6331,7 @@ pub unsafe fn zim_Phar_setAlias(
     if (*(*phar_obj).archive).alias_len != 0
         && {
             fd_ptr = zend_hash_str_find_ptr(
-                &raw mut phar_globals.phar_alias_map,
+                &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                 (*(*phar_obj).archive).alias,
                 (*(*phar_obj).archive).alias_len as size_t,
             ) as *mut phar_archive_data;
@@ -6339,7 +6339,7 @@ pub unsafe fn zim_Phar_setAlias(
         }
     {
         zend_hash_str_del(
-            &raw mut phar_globals.phar_alias_map,
+            &raw mut (*phar_globals.as_ptr()).phar_alias_map,
             (*(*phar_obj).archive).alias,
             (*(*phar_obj).archive).alias_len as size_t,
         );
@@ -6385,7 +6385,7 @@ pub unsafe fn zim_Phar_setAlias(
         );
         if php_zend_type_core::value_is_nonzero(readd) {
             zend_hash_str_add_ptr(
-                &raw mut phar_globals.phar_alias_map,
+                &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                 oldalias,
                 oldalias_len,
                 (*phar_obj).archive as *mut ::core::ffi::c_void,
@@ -6395,7 +6395,7 @@ pub unsafe fn zim_Phar_setAlias(
         return;
     }
     zend_hash_add_ptr(
-        &raw mut phar_globals.phar_alias_map,
+        &raw mut (*phar_globals.as_ptr()).phar_alias_map,
         new_alias as *mut zend_string,
         (*phar_obj).archive as *mut ::core::ffi::c_void,
     );
@@ -6544,7 +6544,7 @@ pub unsafe fn zim_Phar_stopBuffering(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -6592,7 +6592,7 @@ pub unsafe fn zim_Phar_setStub(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -6824,7 +6824,7 @@ pub unsafe fn zim_Phar_setDefaultStub(
         );
         return;
     }
-    if phar_globals.readonly {
+    if (*phar_globals.as_ptr()).readonly {
         zend_throw_exception_ex(
             spl_ce_UnexpectedValueException,
             0 as zend_long,
@@ -6911,7 +6911,7 @@ pub unsafe fn zim_Phar_setSignatureAlgorithm(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -6940,10 +6940,10 @@ pub unsafe fn zim_Phar_setSignatureAlgorithm(
             }
             (*(*phar_obj).archive).sig_flags = algo as uint32_t;
             (*(*phar_obj).archive).set_is_modified(1 as uint32_t as uint32_t);
-            if php_zend_type_core::ptr_is_present(phar_globals.openssl_privatekey.is_null()) {
-                zend_string_release(phar_globals.openssl_privatekey as *mut zend_string);
+            if php_zend_type_core::ptr_is_present((*phar_globals.as_ptr()).openssl_privatekey.is_null()) {
+                zend_string_release((*phar_globals.as_ptr()).openssl_privatekey as *mut zend_string);
             }
-            phar_globals.openssl_privatekey = (if php_zend_type_core::ptr_is_present(key.is_null()) {
+            (*phar_globals.as_ptr()).openssl_privatekey = (if php_zend_type_core::ptr_is_present(key.is_null()) {
                 zend_string_copy(key as *mut zend_string)
             } else {
                 ::core::ptr::null_mut::<zend_string>()
@@ -7169,12 +7169,12 @@ unsafe fn phar_test_compression(
     if (*entry).is_deleted() != 0 {
         return ZEND_HASH_APPLY_KEEP;
     }
-    if !phar_globals.has_bz2 {
+    if !(*phar_globals.as_ptr()).has_bz2 {
         if (*entry).flags & 0x2000 as uint32_t != 0 {
             *(argument as *mut ::core::ffi::c_int) = 0 as ::core::ffi::c_int;
         }
     }
-    if !phar_globals.has_zlib {
+    if !(*phar_globals.as_ptr()).has_zlib {
         if (*entry).flags & 0x1000 as uint32_t != 0 {
             *(argument as *mut ::core::ffi::c_int) = 0 as ::core::ffi::c_int;
         }
@@ -7262,7 +7262,7 @@ pub unsafe fn zim_Phar_compress(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -7287,7 +7287,7 @@ pub unsafe fn zim_Phar_compress(
             flags = PHAR_FILE_COMPRESSED_NONE as uint32_t;
         }
         4096 => {
-            if !phar_globals.has_zlib {
+            if !(*phar_globals.as_ptr()).has_zlib {
                 zend_throw_exception_ex(
                     spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
@@ -7299,7 +7299,7 @@ pub unsafe fn zim_Phar_compress(
             flags = PHAR_FILE_COMPRESSED_GZ as uint32_t;
         }
         8192 => {
-            if !phar_globals.has_bz2 {
+            if !(*phar_globals.as_ptr()).has_bz2 {
                 zend_throw_exception_ex(
                     spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
@@ -7367,7 +7367,7 @@ pub unsafe fn zim_Phar_decompress(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -7443,7 +7443,7 @@ pub unsafe fn zim_Phar_compressFiles(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -7456,7 +7456,7 @@ pub unsafe fn zim_Phar_compressFiles(
     }
     match method {
         4096 => {
-            if !phar_globals.has_zlib {
+            if !(*phar_globals.as_ptr()).has_zlib {
                 zend_throw_exception_ex(
                     spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
@@ -7468,7 +7468,7 @@ pub unsafe fn zim_Phar_compressFiles(
             flags = 0x1000 as uint32_t;
         }
         8192 => {
-            if !phar_globals.has_bz2 {
+            if !(*phar_globals.as_ptr()).has_bz2 {
                 zend_throw_exception_ex(
                     spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
@@ -7589,7 +7589,7 @@ pub unsafe fn zim_Phar_decompressFiles(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -7738,7 +7738,7 @@ pub unsafe fn zim_Phar_copy(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -8367,7 +8367,7 @@ pub unsafe fn zim_Phar_offsetSet(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -8450,7 +8450,7 @@ pub unsafe fn zim_Phar_offsetUnset(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -9064,7 +9064,7 @@ pub unsafe fn zim_Phar_setMetadata(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -9140,7 +9140,7 @@ pub unsafe fn zim_Phar_delMetadata(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*phar_obj).archive).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -10555,7 +10555,7 @@ pub unsafe fn zim_PharFileInfo_chmod(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -10788,7 +10788,7 @@ pub unsafe fn zim_PharFileInfo_setMetadata(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -10880,7 +10880,7 @@ pub unsafe fn zim_PharFileInfo_delMetadata(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -11105,7 +11105,7 @@ pub unsafe fn zim_PharFileInfo_compress(
         );
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -11150,7 +11150,7 @@ pub unsafe fn zim_PharFileInfo_compress(
                 return;
             }
             if (*(*entry_obj).entry).flags & 0x2000 as uint32_t != 0 as uint32_t {
-                if !phar_globals.has_bz2 {
+                if !(*phar_globals.as_ptr()).has_bz2 {
                     zend_throw_exception_ex(
                         spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
@@ -11180,7 +11180,7 @@ pub unsafe fn zim_PharFileInfo_compress(
                     return;
                 }
             }
-            if !phar_globals.has_zlib {
+            if !(*phar_globals.as_ptr()).has_zlib {
                 zend_throw_exception_ex(
                     spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
@@ -11199,7 +11199,7 @@ pub unsafe fn zim_PharFileInfo_compress(
                 return;
             }
             if (*(*entry_obj).entry).flags & 0x1000 as uint32_t != 0 as uint32_t {
-                if !phar_globals.has_zlib {
+                if !(*phar_globals.as_ptr()).has_zlib {
                     zend_throw_exception_ex(
                         spl_ce_BadMethodCallException.get(),
                         0 as zend_long,
@@ -11229,7 +11229,7 @@ pub unsafe fn zim_PharFileInfo_compress(
                     return;
                 }
             }
-            if !phar_globals.has_bz2 {
+            if !(*phar_globals.as_ptr()).has_bz2 {
                 zend_throw_exception_ex(
                     spl_ce_BadMethodCallException.get(),
                     0 as zend_long,
@@ -11316,7 +11316,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (*(*(*entry_obj).entry).phar).is_data() == 0
     {
         zend_throw_exception_ex(
@@ -11336,7 +11336,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
         return;
     }
     if (*(*entry_obj).entry).flags & 0x1000 as uint32_t != 0 as uint32_t
-        && !phar_globals.has_zlib
+        && !(*phar_globals.as_ptr()).has_zlib
     {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException.get(),
@@ -11347,7 +11347,7 @@ pub unsafe fn zim_PharFileInfo_decompress(
         return;
     }
     if (*(*entry_obj).entry).flags & 0x2000 as uint32_t != 0 as uint32_t
-        && !phar_globals.has_bz2
+        && !(*phar_globals.as_ptr()).has_bz2
     {
         zend_throw_exception_ex(
             spl_ce_BadMethodCallException.get(),

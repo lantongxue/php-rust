@@ -960,7 +960,7 @@ pub unsafe fn phpdbg_stack_verify(
             }
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"The command \"%s\" expected no arguments\0" as *const u8
                     as *const ::core::ffi::c_char,
                 phpdbg_command_name(command, &raw mut buffer as *mut ::core::ffi::c_char),
@@ -998,7 +998,7 @@ pub unsafe fn phpdbg_stack_verify(
                         if !optional {
                             phpdbg_print(
                                 P_ERROR as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"The command \"%s\" expected %s and got nothing at parameter %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 phpdbg_command_name(
@@ -1015,7 +1015,7 @@ pub unsafe fn phpdbg_stack_verify(
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"The command \"%s\" expected %s and got %s at parameter %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             phpdbg_command_name(
@@ -1034,7 +1034,7 @@ pub unsafe fn phpdbg_stack_verify(
                         if !optional {
                             phpdbg_print(
                                 P_ERROR as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"The command \"%s\" expected %s and got nothing at parameter %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 phpdbg_command_name(
@@ -1051,7 +1051,7 @@ pub unsafe fn phpdbg_stack_verify(
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"The command \"%s\" expected %s and got %s at parameter %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             phpdbg_command_name(
@@ -1070,7 +1070,7 @@ pub unsafe fn phpdbg_stack_verify(
                         if !optional {
                             phpdbg_print(
                                 P_ERROR as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"The command \"%s\" expected %s and got nothing at parameter %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 phpdbg_command_name(
@@ -1087,7 +1087,7 @@ pub unsafe fn phpdbg_stack_verify(
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"The command \"%s\" expected %s and got %s at parameter %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             phpdbg_command_name(
@@ -1106,7 +1106,7 @@ pub unsafe fn phpdbg_stack_verify(
                         if !optional {
                             phpdbg_print(
                                 P_ERROR as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"The command \"%s\" expected %s and got nothing at parameter %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 phpdbg_command_name(
@@ -1123,7 +1123,7 @@ pub unsafe fn phpdbg_stack_verify(
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"The command \"%s\" expected %s and got %s at parameter %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             phpdbg_command_name(
@@ -1142,7 +1142,7 @@ pub unsafe fn phpdbg_stack_verify(
                         if !optional {
                             phpdbg_print(
                                 P_ERROR as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"The command \"%s\" expected %s and got nothing at parameter %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 phpdbg_command_name(
@@ -1159,7 +1159,7 @@ pub unsafe fn phpdbg_stack_verify(
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"The command \"%s\" expected %s and got %s at parameter %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             phpdbg_command_name(
@@ -1178,7 +1178,7 @@ pub unsafe fn phpdbg_stack_verify(
                         if !optional {
                             phpdbg_print(
                                 P_ERROR as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"The command \"%s\" expected %s and got nothing at parameter %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 phpdbg_command_name(
@@ -1195,7 +1195,7 @@ pub unsafe fn phpdbg_stack_verify(
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"The command \"%s\" expected %s and got %s at parameter %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             phpdbg_command_name(
@@ -1214,7 +1214,7 @@ pub unsafe fn phpdbg_stack_verify(
                         if !optional {
                             phpdbg_print(
                                 P_ERROR as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"The command \"%s\" expected %s and got nothing at parameter %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 phpdbg_command_name(
@@ -1231,7 +1231,7 @@ pub unsafe fn phpdbg_stack_verify(
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"The command \"%s\" expected %s and got %s at parameter %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             phpdbg_command_name(
@@ -1250,7 +1250,7 @@ pub unsafe fn phpdbg_stack_verify(
                         if !optional {
                             phpdbg_print(
                                 P_ERROR as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"The command \"%s\" expected %s and got nothing at parameter %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 phpdbg_command_name(
@@ -1267,7 +1267,7 @@ pub unsafe fn phpdbg_stack_verify(
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"The command \"%s\" expected %s and got %s at parameter %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             phpdbg_command_name(
@@ -1286,7 +1286,7 @@ pub unsafe fn phpdbg_stack_verify(
                         if !optional {
                             phpdbg_print(
                                 P_ERROR as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"The command \"%s\" expected %s and got nothing at parameter %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 phpdbg_command_name(
@@ -1303,7 +1303,7 @@ pub unsafe fn phpdbg_stack_verify(
                     {
                         phpdbg_print(
                             P_ERROR as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"The command \"%s\" expected %s and got %s at parameter %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             phpdbg_command_name(
@@ -1329,7 +1329,7 @@ pub unsafe fn phpdbg_stack_verify(
         if received < least {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"The command \"%s\" expected at least %lu arguments (%s) and received %lu\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 phpdbg_command_name(
@@ -1395,7 +1395,7 @@ pub unsafe fn phpdbg_stack_resolve(
             if php_zend_type_core::ptr_is_present(parent.is_null()) {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"The command \"%s %s\" could not be found\0" as *const u8
                         as *const ::core::ffi::c_char,
                     (*parent).name,
@@ -1404,7 +1404,7 @@ pub unsafe fn phpdbg_stack_resolve(
             } else {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"The command \"%s\" could not be found\0" as *const u8
                         as *const ::core::ffi::c_char,
                     (*name).str_0,
@@ -1983,7 +1983,7 @@ pub unsafe fn phpdbg_stack_resolve(
             }
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"The command \"%s\" is ambiguous, matching %lu commands (%s)\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 (*name).str_0,
@@ -2019,7 +2019,7 @@ unsafe fn phpdbg_internal_stack_execute(
             if !allow_async_unsafe {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"run command is disallowed during hard interrupt\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -2032,7 +2032,7 @@ unsafe fn phpdbg_internal_stack_execute(
             if !allow_async_unsafe {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"sh command is disallowed during hard interrupt\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -2054,7 +2054,7 @@ unsafe fn phpdbg_internal_stack_execute(
                 {
                     phpdbg_print(
                         P_ERROR as ::core::ffi::c_int,
-                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                         b"%s command is disallowed during hard interrupt\0" as *const u8
                             as *const ::core::ffi::c_char,
                         (*handler).name,
@@ -2074,7 +2074,7 @@ unsafe fn phpdbg_internal_stack_execute(
         _ => {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"The first parameter makes no sense !\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -2093,7 +2093,7 @@ pub unsafe extern "C" fn phpdbg_stack_execute(
     {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"The passed argument was not a stack !\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -2102,7 +2102,7 @@ pub unsafe extern "C" fn phpdbg_stack_execute(
     if php_zend_type_core::value_is_zero((*stack).len) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"The stack contains nothing !\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return FAILURE as ::core::ffi::c_int;
@@ -2130,14 +2130,14 @@ pub unsafe fn phpdbg_read_input(
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if phpdbg_globals.flags as ::core::ffi::c_ulonglong
+    if (*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         & (PHPDBG_IS_STOPPING | PHPDBG_IS_RUNNING) != PHPDBG_IS_STOPPING
     {
         if php_zend_type_core::ptr_is_absent(buffered.is_null()) {
             let mut buf: [::core::ffi::c_char; 500] = [0; 500];
             phpdbg_print(
                 P_WRITE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 phpdbg_get_prompt(),
             );
@@ -2168,15 +2168,15 @@ pub unsafe fn phpdbg_read_input(
         buffer = trimmed;
     }
     if php_zend_type_core::ptr_is_present(buffer.is_null()) && strlen(buffer) != 0 {
-        if php_zend_type_core::ptr_is_present(phpdbg_globals.buffer.is_null()) {
-            free(phpdbg_globals.buffer as *mut ::core::ffi::c_void);
+        if php_zend_type_core::ptr_is_present((*phpdbg_globals.as_ptr()).buffer.is_null()) {
+            free((*phpdbg_globals.as_ptr()).buffer as *mut ::core::ffi::c_void);
         }
-        phpdbg_globals.buffer = strdup(buffer);
-    } else if php_zend_type_core::ptr_is_present(phpdbg_globals.buffer.is_null()) {
+        (*phpdbg_globals.as_ptr()).buffer = strdup(buffer);
+    } else if php_zend_type_core::ptr_is_present((*phpdbg_globals.as_ptr()).buffer.is_null()) {
         if php_zend_type_core::ptr_is_present(buffer.is_null()) {
             _efree(buffer as *mut ::core::ffi::c_void);
         }
-        buffer = _estrdup(phpdbg_globals.buffer);
+        buffer = _estrdup((*phpdbg_globals.as_ptr()).buffer);
     }
     return buffer;
 }
@@ -2189,12 +2189,12 @@ pub unsafe fn phpdbg_ask_user_permission(
 ) -> ::core::ffi::c_int {
     let mut buf: [::core::ffi::c_char; 500] = [0; 500];
     phpdbg_out_internal(
-        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
         question,
     );
     phpdbg_out_internal(
-        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b" (type y or n): \0" as *const u8 as *const ::core::ffi::c_char,
     );
     loop {
@@ -2214,7 +2214,7 @@ pub unsafe fn phpdbg_ask_user_permission(
             return FAILURE as ::core::ffi::c_int;
         }
         phpdbg_out_internal(
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Please enter either y (yes) or n (no): \0" as *const u8
                 as *const ::core::ffi::c_char,
         );

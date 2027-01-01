@@ -3853,7 +3853,7 @@ pub unsafe fn _php_stream_open_wrapper_ex(
     }
     if php_zend_type_core::flags_any_set(options, USE_PATH) {
         if php_zend_type_core::ptr_is_present(path_str.is_null()) {
-            resolved_path = zend_resolve_path.expect("non-null function pointer")(path_str);
+            resolved_path = (*zend_resolve_path.as_ptr()).expect("non-null function pointer")(path_str);
         } else {
             resolved_path = php_resolve_path(path, strlen(path), core_globals.include_path);
         }

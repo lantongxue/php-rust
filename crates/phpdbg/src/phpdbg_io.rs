@@ -333,17 +333,17 @@ pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub unsafe fn phpdbg_consume_stdin_line(
     mut buf: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    let mut bytes: ::core::ffi::c_int = phpdbg_globals.input_buflen;
+    let mut bytes: ::core::ffi::c_int = (*phpdbg_globals.as_ptr()).input_buflen;
     let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if php_zend_type_core::value_is_nonzero(phpdbg_globals.input_buflen) {
+    if php_zend_type_core::value_is_nonzero((*phpdbg_globals.as_ptr()).input_buflen) {
         memcpy(
             buf as *mut ::core::ffi::c_void,
-            &raw mut phpdbg_globals.input_buffer as *mut ::core::ffi::c_char
+            &raw mut (*phpdbg_globals.as_ptr()).input_buffer as *mut ::core::ffi::c_char
                 as *const ::core::ffi::c_void,
             bytes as size_t,
         );
     }
-    phpdbg_globals.last_was_newline = true;
+    (*phpdbg_globals.as_ptr()).last_was_newline = true;
     loop {
         let mut i: ::core::ffi::c_int = 0;
         if !(bytes <= 0 as ::core::ffi::c_int) {
@@ -363,17 +363,17 @@ pub unsafe fn phpdbg_consume_stdin_line(
                     len -= 1;
                     i -= 1;
                 } else if *buf.offset(i as isize) as ::core::ffi::c_int == '\n' as i32 {
-                    phpdbg_globals.input_buflen = len + bytes - 1 as ::core::ffi::c_int
+                    (*phpdbg_globals.as_ptr()).input_buflen = len + bytes - 1 as ::core::ffi::c_int
                         - i;
-                    if php_zend_type_core::value_is_nonzero(phpdbg_globals.input_buflen) {
+                    if php_zend_type_core::value_is_nonzero((*phpdbg_globals.as_ptr()).input_buflen) {
                         memcpy(
-                            &raw mut phpdbg_globals.input_buffer
+                            &raw mut (*phpdbg_globals.as_ptr()).input_buffer
                                 as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
                             buf
                                 .offset(i as isize)
                                 .offset(1 as ::core::ffi::c_int as isize)
                                 as *const ::core::ffi::c_void,
-                            phpdbg_globals.input_buflen as size_t,
+                            (*phpdbg_globals.as_ptr()).input_buflen as size_t,
                         );
                     }
                     if i != PHPDBG_MAX_CMD - 1 as ::core::ffi::c_int {
@@ -387,7 +387,7 @@ pub unsafe fn phpdbg_consume_stdin_line(
             len += bytes;
         }
         bytes = phpdbg_mixed_read(
-            phpdbg_globals.io[PHPDBG_STDIN as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDIN as usize].fd,
             buf.offset(len as isize),
             PHPDBG_MAX_CMD - len,
             -(1 as ::core::ffi::c_int),
@@ -397,7 +397,7 @@ pub unsafe fn phpdbg_consume_stdin_line(
         }
     }
     if bytes <= 0 as ::core::ffi::c_int {
-        phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+        (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
             | PHPDBG_IS_QUITTING) as uint64_t;
         _zend_bailout(
             b"/home/hatch/workspace/php-src/sapi/phpdbg/phpdbg_io.c\0" as *const u8
@@ -443,7 +443,7 @@ unsafe fn phpdbg_output_pager(
         }
         count += 1;
         p = p.offset(1);
-        if !((count as zend_ulong).wrapping_rem(phpdbg_globals.lines) == 0 as zend_ulong)
+        if !((count as zend_ulong).wrapping_rem((*phpdbg_globals.as_ptr()).lines) == 0 as zend_ulong)
         {
             continue;
         }
@@ -489,7 +489,7 @@ unsafe fn phpdbg_output_pager(
         });
     }
     if php_zend_type_core::value_is_nonzero(bytes)
-        && (count as zend_ulong).wrapping_rem(phpdbg_globals.lines) != 0 as zend_ulong
+        && (count as zend_ulong).wrapping_rem((*phpdbg_globals.as_ptr()).lines) != 0 as zend_ulong
     {
         bytes = (bytes as ssize_t
             + write(
@@ -509,9 +509,9 @@ pub unsafe fn phpdbg_mixed_write(
     mut ptr: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_PAGINATION)
-        && phpdbg_globals.io[PHPDBG_STDOUT as usize].fd == fd
-        && php_zend_type_core::value_is_positive(phpdbg_globals.lines)
+    if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_PAGINATION)
+        && (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd == fd
+        && php_zend_type_core::value_is_positive((*phpdbg_globals.as_ptr()).lines)
     {
         return phpdbg_output_pager(fd, ptr, len);
     }

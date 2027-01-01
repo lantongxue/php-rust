@@ -415,7 +415,7 @@ unsafe fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
         dtor_time: 0,
         free_time: 0,
     };
-    if !xdebug_globals.globals.gc_stats.active {
+    if !(*xdebug_globals.as_ptr()).globals.gc_stats.active {
         return (*xdebug_old_gc_collect_cycles.as_ptr()).expect("non-null function pointer")();
     }
     execute_data = (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
@@ -485,10 +485,10 @@ unsafe fn xdebug_gc_stats_init(
     if !requested_filename.is_null() && strlen(requested_filename) != 0 {
         filename_to_use = strdup(requested_filename);
     } else {
-        if strlen(xdebug_globals.settings.gc_stats.output_name) == 0
+        if strlen((*xdebug_globals.as_ptr()).settings.gc_stats.output_name) == 0
             || xdebug_format_output_filename(
                 &raw mut generated_filename,
-                xdebug_globals.settings.gc_stats.output_name,
+                (*xdebug_globals.as_ptr()).settings.gc_stats.output_name,
                 &raw mut (*script_name).val as *mut ::core::ffi::c_char,
             ) <= 0 as ::core::ffi::c_int
         {
@@ -511,13 +511,13 @@ unsafe fn xdebug_gc_stats_init(
             );
         }
     }
-    xdebug_globals.globals.gc_stats.file = xdebug_fopen(
+    (*xdebug_globals.as_ptr()).globals.gc_stats.file = xdebug_fopen(
         filename_to_use,
         b"w\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
-        &raw mut xdebug_globals.globals.gc_stats.filename,
+        &raw mut (*xdebug_globals.as_ptr()).globals.gc_stats.filename,
     );
-    if xdebug_globals.globals.gc_stats.file.is_null() {
+    if (*xdebug_globals.as_ptr()).globals.gc_stats.file.is_null() {
         xdebug_log_diagnose_permissions(XLOG_CHAN_GCSTATS, output_dir, filename_to_use);
         free(filename_to_use as *mut ::core::ffi::c_void);
         if !generated_filename.is_null() {
@@ -527,38 +527,38 @@ unsafe fn xdebug_gc_stats_init(
     }
     free(filename_to_use as *mut ::core::ffi::c_void);
     fprintf(
-        xdebug_globals.globals.gc_stats.file,
+        (*xdebug_globals.as_ptr()).globals.gc_stats.file,
         b"Garbage Collection Report\n\0" as *const u8 as *const ::core::ffi::c_char,
     );
     fprintf(
-        xdebug_globals.globals.gc_stats.file,
+        (*xdebug_globals.as_ptr()).globals.gc_stats.file,
         b"version: 1\ncreator: xdebug %s (PHP %s)\n\n\0" as *const u8
             as *const ::core::ffi::c_char,
         XDEBUG_VERSION.as_ptr(),
         PHP_VERSION.as_ptr(),
     );
     fprintf(
-        xdebug_globals.globals.gc_stats.file,
+        (*xdebug_globals.as_ptr()).globals.gc_stats.file,
         b"Collected | Efficiency%% | Duration | Memory Before | Memory After | Reduction%% | Function\n\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     fprintf(
-        xdebug_globals.globals.gc_stats.file,
+        (*xdebug_globals.as_ptr()).globals.gc_stats.file,
         b"----------+-------------+----------+---------------+--------------+------------+---------\n\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
-    fflush(xdebug_globals.globals.gc_stats.file);
+    fflush((*xdebug_globals.as_ptr()).globals.gc_stats.file);
     if !generated_filename.is_null() {
         free(generated_filename as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe fn xdebug_gc_stats_stop() {
-    xdebug_globals.globals.gc_stats.active = false;
-    if !xdebug_globals.globals.gc_stats.file.is_null() {
+    (*xdebug_globals.as_ptr()).globals.gc_stats.active = false;
+    if !(*xdebug_globals.as_ptr()).globals.gc_stats.file.is_null() {
         if !gc_enabled() {
             fprintf(
-                xdebug_globals.globals.gc_stats.file,
+                (*xdebug_globals.as_ptr()).globals.gc_stats.file,
                 b"Garbage Collection Disabled End\n\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -570,8 +570,8 @@ unsafe fn xdebug_gc_stats_stop() {
                     as *const u8 as *const ::core::ffi::c_char,
             );
         }
-        fclose(xdebug_globals.globals.gc_stats.file);
-        xdebug_globals.globals.gc_stats.file = ::core::ptr::null_mut::<FILE>();
+        fclose((*xdebug_globals.as_ptr()).globals.gc_stats.file);
+        (*xdebug_globals.as_ptr()).globals.gc_stats.file = ::core::ptr::null_mut::<FILE>();
     }
 }
 unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
@@ -584,12 +584,12 @@ unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
     } else {
         reduction = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
     }
-    if xdebug_globals.globals.gc_stats.file.is_null() {
+    if (*xdebug_globals.as_ptr()).globals.gc_stats.file.is_null() {
         return;
     }
     if (*run).function_name.is_null() {
         fprintf(
-            xdebug_globals.globals.gc_stats.file,
+            (*xdebug_globals.as_ptr()).globals.gc_stats.file,
             b"%9ld | %9.2f %% | %5.2f ms | %13ld | %12ld | %8.2f %% | -\n\0" as *const u8
                 as *const ::core::ffi::c_char,
             (*run).collected,
@@ -602,7 +602,7 @@ unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
         );
     } else if (*run).class_name.is_null() && !(*run).function_name.is_null() {
         fprintf(
-            xdebug_globals.globals.gc_stats.file,
+            (*xdebug_globals.as_ptr()).globals.gc_stats.file,
             b"%9ld | %9.2f %% | %5.2f ms | %13ld | %12ld | %8.2f %% | %s\n\0"
                 as *const u8 as *const ::core::ffi::c_char,
             (*run).collected,
@@ -616,7 +616,7 @@ unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
         );
     } else if !(*run).class_name.is_null() && !(*run).function_name.is_null() {
         fprintf(
-            xdebug_globals.globals.gc_stats.file,
+            (*xdebug_globals.as_ptr()).globals.gc_stats.file,
             b"%9ld | %9.2f %% | %5.2f ms | %13ld | %12ld | %8.2f %% | %s::%s\n\0"
                 as *const u8 as *const ::core::ffi::c_char,
             (*run).collected,
@@ -630,14 +630,14 @@ unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
             &raw mut (*(*run).function_name).val as *mut ::core::ffi::c_char,
         );
     }
-    fflush(xdebug_globals.globals.gc_stats.file);
+    fflush((*xdebug_globals.as_ptr()).globals.gc_stats.file);
 }
 pub unsafe fn zif_xdebug_get_gcstats_filename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !xdebug_globals.globals.gc_stats.filename.is_null() {
-        let mut _s: *const ::core::ffi::c_char = xdebug_globals
+    if !(*xdebug_globals.as_ptr()).globals.gc_stats.filename.is_null() {
+        let mut _s: *const ::core::ffi::c_char = xdebug_globals.get()
             .globals
             .gc_stats
             .filename;
@@ -666,7 +666,7 @@ pub unsafe fn zif_xdebug_start_gcstats(
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
-    if xdebug_globals.globals.gc_stats.active {
+    if (*xdebug_globals.as_ptr()).globals.gc_stats.active {
         zend_error(
             E_NOTICE,
             b"Garbage Collection statistics are already being collected.\0" as *const u8
@@ -688,8 +688,8 @@ pub unsafe fn zif_xdebug_start_gcstats(
     if !fse.is_null()
         && xdebug_gc_stats_init(fname, (*fse).filename) == SUCCESS as ::core::ffi::c_int
     {
-        xdebug_globals.globals.gc_stats.active = true;
-        let mut _s: *const ::core::ffi::c_char = xdebug_globals
+        (*xdebug_globals.as_ptr()).globals.gc_stats.active = true;
+        let mut _s: *const ::core::ffi::c_char = xdebug_globals.get()
             .globals
             .gc_stats
             .filename;
@@ -708,14 +708,14 @@ pub unsafe fn zif_xdebug_start_gcstats(
         b"Garbage Collection statistics could not be started\0" as *const u8
             as *const ::core::ffi::c_char,
     );
-    xdebug_globals.globals.gc_stats.active = false;
+    (*xdebug_globals.as_ptr()).globals.gc_stats.active = false;
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
 pub unsafe fn zif_xdebug_stop_gcstats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !xdebug_globals.globals.gc_stats.active {
+    if !(*xdebug_globals.as_ptr()).globals.gc_stats.active {
         zend_error(
             E_NOTICE,
             b"Garbage Collection statistics was not started\0" as *const u8
@@ -725,7 +725,7 @@ pub unsafe fn zif_xdebug_stop_gcstats(
         return;
     }
     xdebug_gc_stats_stop();
-    let mut _s: *const ::core::ffi::c_char = xdebug_globals.globals.gc_stats.filename;
+    let mut _s: *const ::core::ffi::c_char = (*xdebug_globals.as_ptr()).globals.gc_stats.filename;
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_string_init(
         _s,
@@ -796,7 +796,7 @@ pub unsafe fn xdebug_gcstats_init_if_requested(
     if xdebug_lib_start_with_request(XDEBUG_MODE_GCSTATS) == 0 {
         return;
     }
-    if xdebug_globals.globals.gc_stats.active {
+    if (*xdebug_globals.as_ptr()).globals.gc_stats.active {
         return;
     }
     if xdebug_gc_stats_init(
@@ -804,7 +804,7 @@ pub unsafe fn xdebug_gcstats_init_if_requested(
         (*op_array).filename,
     ) == SUCCESS as ::core::ffi::c_int
     {
-        xdebug_globals.globals.gc_stats.active = true;
+        (*xdebug_globals.as_ptr()).globals.gc_stats.active = true;
     }
 }
 pub unsafe fn xdebug_init_gc_stats_globals(
@@ -824,14 +824,14 @@ pub unsafe fn xdebug_gcstats_mshutdown() {
     gc_collect_cycles = xdebug_old_gc_collect_cycles.get();
 }
 pub unsafe fn xdebug_gcstats_rinit() {
-    xdebug_init_gc_stats_globals(&raw mut xdebug_globals.globals.gc_stats);
+    xdebug_init_gc_stats_globals(&raw mut (*xdebug_globals.as_ptr()).globals.gc_stats);
 }
 pub unsafe fn xdebug_gcstats_rshutdown() {
-    if xdebug_globals.globals.gc_stats.active {
+    if (*xdebug_globals.as_ptr()).globals.gc_stats.active {
         xdebug_gc_stats_stop();
     }
-    if !xdebug_globals.globals.gc_stats.filename.is_null() {
-        free(xdebug_globals.globals.gc_stats.filename as *mut ::core::ffi::c_void);
+    if !(*xdebug_globals.as_ptr()).globals.gc_stats.filename.is_null() {
+        free((*xdebug_globals.as_ptr()).globals.gc_stats.filename as *mut ::core::ffi::c_void);
     }
 }
 pub const NANOS_IN_MILLISEC: ::core::ffi::c_int = 1000000 as ::core::ffi::c_int;

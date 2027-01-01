@@ -626,7 +626,7 @@ unsafe fn dump_hash(
                 html,
                 str,
             );
-        } else if xdebug_globals.settings.develop.dump_undefined {
+        } else if (*xdebug_globals.as_ptr()).settings.develop.dump_undefined {
             dump_hash_elem(
                 ::core::ptr::null_mut::<zval>(),
                 name,
@@ -651,7 +651,7 @@ pub unsafe fn xdebug_get_printable_superglobals(
         is_static: true_0 != 0,
     };
     dump_hash(
-        &raw mut xdebug_globals.globals.develop.server,
+        &raw mut (*xdebug_globals.as_ptr()).globals.develop.server,
         b"_SERVER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
@@ -659,7 +659,7 @@ pub unsafe fn xdebug_get_printable_superglobals(
         &raw mut str,
     );
     dump_hash(
-        &raw mut xdebug_globals.globals.develop.get,
+        &raw mut (*xdebug_globals.as_ptr()).globals.develop.get,
         b"_GET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
@@ -667,7 +667,7 @@ pub unsafe fn xdebug_get_printable_superglobals(
         &raw mut str,
     );
     dump_hash(
-        &raw mut xdebug_globals.globals.develop.post,
+        &raw mut (*xdebug_globals.as_ptr()).globals.develop.post,
         b"_POST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
@@ -675,7 +675,7 @@ pub unsafe fn xdebug_get_printable_superglobals(
         &raw mut str,
     );
     dump_hash(
-        &raw mut xdebug_globals.globals.develop.cookie,
+        &raw mut (*xdebug_globals.as_ptr()).globals.develop.cookie,
         b"_COOKIE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
@@ -683,7 +683,7 @@ pub unsafe fn xdebug_get_printable_superglobals(
         &raw mut str,
     );
     dump_hash(
-        &raw mut xdebug_globals.globals.develop.files,
+        &raw mut (*xdebug_globals.as_ptr()).globals.develop.files,
         b"_FILES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
@@ -691,7 +691,7 @@ pub unsafe fn xdebug_get_printable_superglobals(
         &raw mut str,
     );
     dump_hash(
-        &raw mut xdebug_globals.globals.develop.env,
+        &raw mut (*xdebug_globals.as_ptr()).globals.develop.env,
         b"_ENV\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
@@ -699,7 +699,7 @@ pub unsafe fn xdebug_get_printable_superglobals(
         &raw mut str,
     );
     dump_hash(
-        &raw mut xdebug_globals.globals.develop.session,
+        &raw mut (*xdebug_globals.as_ptr()).globals.develop.session,
         b"_SESSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
@@ -707,7 +707,7 @@ pub unsafe fn xdebug_get_printable_superglobals(
         &raw mut str,
     );
     dump_hash(
-        &raw mut xdebug_globals.globals.develop.request,
+        &raw mut (*xdebug_globals.as_ptr()).globals.develop.request,
         b"_REQUEST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,

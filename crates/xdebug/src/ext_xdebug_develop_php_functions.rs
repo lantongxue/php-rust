@@ -424,9 +424,9 @@ pub unsafe fn zif_xdebug_var_dump(
             );
             php_output_write((*val).d, (*val).l);
             xdebug_str_free(val);
-        } else if xdebug_globals.settings.develop.cli_color == 1 as zend_long
+        } else if (*xdebug_globals.as_ptr()).settings.develop.cli_color == 1 as zend_long
             && xdebug_is_output_tty() != 0
-            || xdebug_globals.settings.develop.cli_color == 2 as zend_long
+            || (*xdebug_globals.as_ptr()).settings.develop.cli_color == 2 as zend_long
         {
             val = xdebug_get_zval_value_text_ansi(
                 args.offset(i as isize) as *mut zval,
@@ -519,9 +519,9 @@ pub unsafe fn zif_xdebug_debug_zval(
                         ::core::ptr::null_mut::<xdebug_var_export_options>(),
                     );
                     php_output_write((*val).d, (*val).l);
-                } else if xdebug_globals.settings.develop.cli_color == 1 as zend_long
+                } else if (*xdebug_globals.as_ptr()).settings.develop.cli_color == 1 as zend_long
                     && xdebug_is_output_tty() != 0
-                    || xdebug_globals.settings.develop.cli_color == 2 as zend_long
+                    || (*xdebug_globals.as_ptr()).settings.develop.cli_color == 2 as zend_long
                 {
                     val = xdebug_get_zval_value_text_ansi(
                         &raw mut debugzval,
@@ -668,7 +668,7 @@ pub unsafe fn zif_xdebug_start_error_collection(
         );
         return;
     }
-    if xdebug_globals.globals.library.do_collect_errors as ::core::ffi::c_int
+    if (*xdebug_globals.as_ptr()).globals.library.do_collect_errors as ::core::ffi::c_int
         == 1 as ::core::ffi::c_int
     {
         zend_error(
@@ -677,7 +677,7 @@ pub unsafe fn zif_xdebug_start_error_collection(
                 as *const ::core::ffi::c_char,
         );
     }
-    xdebug_globals.globals.library.do_collect_errors = true;
+    (*xdebug_globals.as_ptr()).globals.library.do_collect_errors = true;
 }
 pub unsafe fn zif_xdebug_stop_error_collection(
     mut execute_data: *mut zend_execute_data,
@@ -698,7 +698,7 @@ pub unsafe fn zif_xdebug_stop_error_collection(
         );
         return;
     }
-    if xdebug_globals.globals.library.do_collect_errors as ::core::ffi::c_int
+    if (*xdebug_globals.as_ptr()).globals.library.do_collect_errors as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
     {
         zend_error(
@@ -707,7 +707,7 @@ pub unsafe fn zif_xdebug_stop_error_collection(
                 as *const ::core::ffi::c_char,
         );
     }
-    xdebug_globals.globals.library.do_collect_errors = false;
+    (*xdebug_globals.as_ptr()).globals.library.do_collect_errors = false;
 }
 pub unsafe fn zif_xdebug_memory_usage(
     mut execute_data: *mut zend_execute_data,
@@ -749,7 +749,7 @@ pub unsafe fn zif_xdebug_time_index(
     }
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = xdebug_get_nanotime()
-        .wrapping_sub(xdebug_globals.globals.base.start_nanotime)
+        .wrapping_sub((*xdebug_globals.as_ptr()).globals.base.start_nanotime)
         as ::core::ffi::c_double
         / 1000000000 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
@@ -1045,7 +1045,7 @@ pub unsafe fn zif_xdebug_get_collected_errors(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    le = (*xdebug_globals.globals.develop.collected_errors).head;
+    le = (*(*xdebug_globals.as_ptr()).globals.develop.collected_errors).head;
     while !le.is_null() {
         string = (*le).ptr as *mut ::core::ffi::c_char;
         add_next_index_string(return_value, string);
@@ -1054,8 +1054,8 @@ pub unsafe fn zif_xdebug_get_collected_errors(
     if !clear {
         return;
     }
-    xdebug_llist_destroy(xdebug_globals.globals.develop.collected_errors, NULL);
-    xdebug_globals.globals.develop.collected_errors = xdebug_llist_alloc(
+    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.develop.collected_errors, NULL);
+    (*xdebug_globals.as_ptr()).globals.develop.collected_errors = xdebug_llist_alloc(
         Some(
             xdebug_llist_string_dtor
                ,

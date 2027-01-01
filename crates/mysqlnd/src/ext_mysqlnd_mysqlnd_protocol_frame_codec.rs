@@ -1253,7 +1253,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_send_pub(
         (*(*pfc).data).packet_no as ::core::ffi::c_int,
     );
     let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-    if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
         let mut v1: uint64_t =
             count.wrapping_add(packets_sent.wrapping_mul(4 as size_t)) as uint64_t;
         let mut v2: uint64_t = packets_sent.wrapping_mul(4 as size_t) as uint64_t;
@@ -1275,7 +1275,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_send_pub(
         }
     }
     let mut _p_s_0: *mut MYSQLND_STATS = conn_stats;
-    if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s_0.is_null()) {
+    if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s_0.is_null()) {
         let mut v1_0: uint64_t =
             count.wrapping_add(packets_sent.wrapping_mul(4 as size_t)) as uint64_t;
         let mut v2_0: uint64_t = packets_sent.wrapping_mul(4 as size_t) as uint64_t;
@@ -1745,7 +1745,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_init_pub(
 ) {
     let mut buf_size: ::core::ffi::c_uint = 0;
     DBG_ENTER(b"mysqlnd_pfc::init\0" as *const u8 as *const ::core::ffi::c_char);
-    buf_size = mysqlnd_globals.net_cmd_buffer_size as ::core::ffi::c_uint;
+    buf_size = (*mysqlnd_globals.as_ptr()).net_cmd_buffer_size as ::core::ffi::c_uint;
     (*(*pfc).data)
         .m
         .set_client_option

@@ -685,7 +685,7 @@ unsafe fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
     let mut ide_key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    ide_key = xdebug_globals.settings.debugger.ide_key_setting;
+    ide_key = (*xdebug_globals.as_ptr()).settings.debugger.ide_key_setting;
     if !ide_key.is_null() && *ide_key as ::core::ffi::c_int != 0 {
         return ide_key;
     }
@@ -697,7 +697,7 @@ unsafe fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
 }
 
 pub unsafe fn xdebug_debugger_bailout_if_no_exec_requested() -> ::core::ffi::c_int {
-    if xdebug_globals.globals.debugger.no_exec == 1 as ::core::ffi::c_uint {
+    if (*xdebug_globals.as_ptr()).globals.debugger.no_exec == 1 as ::core::ffi::c_uint {
         php_printf(b"DEBUG SESSION ENDED\0" as *const u8 as *const ::core::ffi::c_char);
         return 1 as ::core::ffi::c_int;
     }
@@ -706,8 +706,8 @@ pub unsafe fn xdebug_debugger_bailout_if_no_exec_requested() -> ::core::ffi::c_i
 pub unsafe fn xdebug_debugger_set_program_name(
     mut filename: *mut zend_string,
 ) {
-    if xdebug_globals.globals.debugger.context.program_name.is_null() {
-        xdebug_globals.globals.debugger.context.program_name = zend_string_copy(
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.program_name.is_null() {
+        (*xdebug_globals.as_ptr()).globals.debugger.context.program_name = zend_string_copy(
             filename as *mut zend_string,
         ) as *mut zend_string;
     }
@@ -755,14 +755,14 @@ pub unsafe fn xdebug_do_eval(
         as ::core::ffi::c_int;
     let mut original_exception: *mut zend_object = (*executor_globals.as_ptr()).exception;
     let mut original_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
-    xdebug_globals.globals.base.error_reporting_override = executor_globals.get()
+    (*xdebug_globals.as_ptr()).globals.base.error_reporting_override = executor_globals.get()
         .error_reporting as zend_long;
-    xdebug_globals.globals.base.error_reporting_overridden = 1 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.base.error_reporting_overridden = 1 as ::core::ffi::c_int
         != 0;
     (*executor_globals.as_ptr()).error_reporting = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.inhibit_notifications = 1
+    (*xdebug_globals.as_ptr()).globals.debugger.context.inhibit_notifications = 1
         as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.breakpoints_allowed = 0 as ::core::ffi::c_int != 0;
+    (*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed = 0 as ::core::ffi::c_int != 0;
     (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
     (*executor_globals.as_ptr()).bailout = ::core::ptr::null_mut::<sigjmp_buf>();
     let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
@@ -829,16 +829,16 @@ pub unsafe fn xdebug_do_eval(
             0 as ::core::ffi::c_int,
         );
     }
-    (*executor_globals.as_ptr()).error_reporting = xdebug_globals
+    (*executor_globals.as_ptr()).error_reporting = xdebug_globals.get()
         .globals
         .base
         .error_reporting_override as ::core::ffi::c_int;
-    xdebug_globals.globals.base.error_reporting_overridden = 0 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.base.error_reporting_overridden = 0 as ::core::ffi::c_int
         != 0;
-    xdebug_globals.globals.debugger.breakpoints_allowed = 1 as ::core::ffi::c_int != 0;
-    xdebug_globals.globals.debugger.suppress_return_value_step = 0 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed = 1 as ::core::ffi::c_int != 0;
+    (*xdebug_globals.as_ptr()).globals.debugger.suppress_return_value_step = 0 as ::core::ffi::c_int
         != 0;
-    xdebug_globals.globals.debugger.context.inhibit_notifications = 0
+    (*xdebug_globals.as_ptr()).globals.debugger.context.inhibit_notifications = 0
         as ::core::ffi::c_int;
     (*executor_globals.as_ptr()).current_execute_data = original_execute_data
         as *mut _zend_execute_data;
@@ -871,7 +871,7 @@ pub unsafe fn xdebug_debugger_check_evaled_code_zstr(
         ) == 0 as ::core::ffi::c_int
     {
         if xdebug_hash_extended_find(
-            xdebug_globals.globals.debugger.context.eval_id_lookup,
+            (*xdebug_globals.as_ptr()).globals.debugger.context.eval_id_lookup,
             &raw mut (*filename_in).val as *mut ::core::ffi::c_char,
             (*filename_in).len as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -913,7 +913,7 @@ pub unsafe fn xdebug_debugger_check_evaled_code_xdebug_str(
         ) == 0 as ::core::ffi::c_int
     {
         if xdebug_hash_extended_find(
-            xdebug_globals.globals.debugger.context.eval_id_lookup,
+            (*xdebug_globals.as_ptr()).globals.debugger.context.eval_id_lookup,
             (*filename_in).d,
             (*filename_in).l as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -933,15 +933,15 @@ pub unsafe fn xdebug_debugger_check_evaled_code_xdebug_str(
 pub unsafe fn next_condition_met(
     mut fse: *mut function_stack_entry,
 ) -> ::core::ffi::c_int {
-    if !xdebug_globals.globals.debugger.context.next_stack.is_null() {
-        if xdebug_globals.globals.debugger.context.next_stack
-            == xdebug_globals.globals.base.stack
-            && xdebug_globals.globals.debugger.context.next_level
+    if !(*xdebug_globals.as_ptr()).globals.debugger.context.next_stack.is_null() {
+        if (*xdebug_globals.as_ptr()).globals.debugger.context.next_stack
+            == (*xdebug_globals.as_ptr()).globals.base.stack
+            && (*xdebug_globals.as_ptr()).globals.debugger.context.next_level
                 >= (*fse).level() as ::core::ffi::c_int
         {
             return 1 as ::core::ffi::c_int;
         }
-    } else if xdebug_globals.globals.debugger.context.next_level
+    } else if (*xdebug_globals.as_ptr()).globals.debugger.context.next_level
         >= (*fse).level() as ::core::ffi::c_int
     {
         return 1 as ::core::ffi::c_int
@@ -954,20 +954,20 @@ pub unsafe fn finish_condition_met(
 ) -> ::core::ffi::c_int {
     if break_at_return_scope == 0
         && ((*fse).level() as ::core::ffi::c_int)
-            < xdebug_globals.globals.debugger.context.finish_level
+            < (*xdebug_globals.as_ptr()).globals.debugger.context.finish_level
     {
         return 1 as ::core::ffi::c_int;
     }
     if break_at_return_scope != 0
         && (*fse).level() as ::core::ffi::c_int
-            <= xdebug_globals.globals.debugger.context.finish_level
+            <= (*xdebug_globals.as_ptr()).globals.debugger.context.finish_level
     {
         return 1 as ::core::ffi::c_int;
     }
     if (*fse).level() as ::core::ffi::c_int
-        == xdebug_globals.globals.debugger.context.finish_level
+        == (*xdebug_globals.as_ptr()).globals.debugger.context.finish_level
         && (*fse).function_nr
-            > xdebug_globals.globals.debugger.context.finish_func_nr
+            > (*xdebug_globals.as_ptr()).globals.debugger.context.finish_func_nr
                 as ::core::ffi::c_uint
     {
         return 1 as ::core::ffi::c_int;
@@ -1084,19 +1084,19 @@ pub unsafe fn xdebug_debugger_statement_call(
     let mut mapped_path: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut mapped_lineno: size_t = 0;
     let mut must_free_mapped_path: bool = false_0 != 0;
-    if xdebug_globals.globals.debugger.context.do_connect_to_client != 0 {
-        xdebug_globals.globals.debugger.context.do_connect_to_client = 0
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.do_connect_to_client != 0 {
+        (*xdebug_globals.as_ptr()).globals.debugger.context.do_connect_to_client = 0
             as ::core::ffi::c_int;
         xdebug_debug_init_if_requested_on_connect_to_client();
         xdebug_debug_init_if_requested_on_xdebug_break();
     }
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         return;
     }
-    if xdebug_globals.globals.base.stack.is_null()
+    if (*xdebug_globals.as_ptr()).globals.base.stack.is_null()
         || xdebug_vector_element_get(
-                xdebug_globals.globals.base.stack,
-                (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+                (*xdebug_globals.as_ptr()).globals.base.stack,
+                (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
             )
             .is_null()
     {
@@ -1113,8 +1113,8 @@ pub unsafe fn xdebug_debugger_statement_call(
         return;
     }
     fse = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
-        (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+        (*xdebug_globals.as_ptr()).globals.base.stack,
+        (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     if (*fse).user_defined() as ::core::ffi::c_int != 0
         && php_zend_type_core::flags_any_set((*fse).function.type_0, XFUNC_INCLUDES)
@@ -1153,25 +1153,25 @@ pub unsafe fn xdebug_debugger_statement_call(
     {
         return;
     }
-    xdebug_globals.globals.debugger.suppress_return_value_step = 0 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.debugger.suppress_return_value_step = 0 as ::core::ffi::c_int
         != 0;
-    if xdebug_globals.globals.debugger.context.do_break != 0 {
-        let mut brk_info: *mut xdebug_brk_info = xdebug_globals
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.do_break != 0 {
+        let mut brk_info: *mut xdebug_brk_info = xdebug_globals.get()
             .globals
             .debugger
             .context
             .pending_breakpoint;
-        xdebug_globals.globals.debugger.context.do_break = 0 as ::core::ffi::c_int;
-        xdebug_globals.globals.debugger.context.pending_breakpoint = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.debugger.context.do_break = 0 as ::core::ffi::c_int;
+        (*xdebug_globals.as_ptr()).globals.debugger.context.pending_breakpoint = ::core::ptr::null_mut::<
             xdebug_brk_info,
         >();
-        if (*xdebug_globals.globals.debugger.context.handler)
+        if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
             .remote_breakpoint
             .expect(
                 "non-null function pointer",
             )(
-            &raw mut xdebug_globals.globals.debugger.context,
-            xdebug_globals.globals.base.stack,
+            &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
+            (*xdebug_globals.as_ptr()).globals.base.stack,
             mapped_path,
             mapped_lineno as ::core::ffi::c_long,
             XDEBUG_BREAK,
@@ -1184,17 +1184,17 @@ pub unsafe fn xdebug_debugger_statement_call(
         {
             xdebug_mark_debug_connection_not_active();
         }
-    } else if xdebug_globals.globals.debugger.context.do_finish != 0
+    } else if (*xdebug_globals.as_ptr()).globals.debugger.context.do_finish != 0
         && finish_condition_met(fse, 0 as ::core::ffi::c_int) != 0
     {
-        xdebug_globals.globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
-        if (*xdebug_globals.globals.debugger.context.handler)
+        (*xdebug_globals.as_ptr()).globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
+        if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
             .remote_breakpoint
             .expect(
                 "non-null function pointer",
             )(
-            &raw mut xdebug_globals.globals.debugger.context,
-            xdebug_globals.globals.base.stack,
+            &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
+            (*xdebug_globals.as_ptr()).globals.base.stack,
             mapped_path,
             mapped_lineno as ::core::ffi::c_long,
             XDEBUG_STEP,
@@ -1207,17 +1207,17 @@ pub unsafe fn xdebug_debugger_statement_call(
         {
             xdebug_mark_debug_connection_not_active();
         }
-    } else if xdebug_globals.globals.debugger.context.do_next != 0
+    } else if (*xdebug_globals.as_ptr()).globals.debugger.context.do_next != 0
         && next_condition_met(fse) != 0
     {
-        xdebug_globals.globals.debugger.context.do_next = 0 as ::core::ffi::c_int;
-        if (*xdebug_globals.globals.debugger.context.handler)
+        (*xdebug_globals.as_ptr()).globals.debugger.context.do_next = 0 as ::core::ffi::c_int;
+        if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
             .remote_breakpoint
             .expect(
                 "non-null function pointer",
             )(
-            &raw mut xdebug_globals.globals.debugger.context,
-            xdebug_globals.globals.base.stack,
+            &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
+            (*xdebug_globals.as_ptr()).globals.base.stack,
             mapped_path,
             mapped_lineno as ::core::ffi::c_long,
             XDEBUG_STEP,
@@ -1230,15 +1230,15 @@ pub unsafe fn xdebug_debugger_statement_call(
         {
             xdebug_mark_debug_connection_not_active();
         }
-    } else if xdebug_globals.globals.debugger.context.do_step != 0 {
-        xdebug_globals.globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
-        if (*xdebug_globals.globals.debugger.context.handler)
+    } else if (*xdebug_globals.as_ptr()).globals.debugger.context.do_step != 0 {
+        (*xdebug_globals.as_ptr()).globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
+        if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
             .remote_breakpoint
             .expect(
                 "non-null function pointer",
             )(
-            &raw mut xdebug_globals.globals.debugger.context,
-            xdebug_globals.globals.base.stack,
+            &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
+            (*xdebug_globals.as_ptr()).globals.base.stack,
             mapped_path,
             mapped_lineno as ::core::ffi::c_long,
             XDEBUG_STEP,
@@ -1252,7 +1252,7 @@ pub unsafe fn xdebug_debugger_statement_call(
             xdebug_mark_debug_connection_not_active();
         }
     } else if (*fse).has_line_breakpoints as ::core::ffi::c_int != 0
-        && !xdebug_globals.globals.debugger.context.line_breakpoints.is_null()
+        && !(*xdebug_globals.as_ptr()).globals.debugger.context.line_breakpoints.is_null()
     {
         let mut break_ok: ::core::ffi::c_int = 0;
         let mut res: ::core::ffi::c_int = 0;
@@ -1261,15 +1261,15 @@ pub unsafe fn xdebug_debugger_statement_call(
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        le = (*xdebug_globals.globals.debugger.context.line_breakpoints).head;
+        le = (*(*xdebug_globals.as_ptr()).globals.debugger.context.line_breakpoints).head;
         while !le.is_null() {
             extra_brk_info = (*le).ptr as *mut xdebug_brk_info;
-            if (*xdebug_globals.globals.debugger.context.handler)
+            if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
                 .break_on_line
                 .expect(
                     "non-null function pointer",
                 )(
-                &raw mut xdebug_globals.globals.debugger.context,
+                &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
                 extra_brk_info,
                 filename,
                 lineno,
@@ -1290,13 +1290,13 @@ pub unsafe fn xdebug_debugger_statement_call(
                     }
                 }
                 if break_ok != 0 && xdebug_handle_hit_value(&mut *(extra_brk_info)) != 0 {
-                    if !((*xdebug_globals.globals.debugger.context.handler)
+                    if !((*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
                         .remote_breakpoint
                         .expect(
                             "non-null function pointer",
                         )(
-                        &raw mut xdebug_globals.globals.debugger.context,
-                        xdebug_globals.globals.base.stack,
+                        &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
+                        (*xdebug_globals.as_ptr()).globals.base.stack,
                         mapped_path,
                         mapped_lineno as ::core::ffi::c_long,
                         XDEBUG_BREAK,
@@ -1337,8 +1337,8 @@ pub unsafe fn xdebug_debugger_throw_exception_hook(
     let mut mapped_lineno: size_t = 0;
     let mut must_free_mapped_path: bool = false_0 != 0;
     xdebug_debug_init_if_requested_on_error();
-    if !xdebug_globals.globals.debugger.remote_connection_enabled
-        || !xdebug_globals.globals.debugger.breakpoints_allowed
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
+        || !(*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed
     {
         return;
     }
@@ -1353,10 +1353,10 @@ pub unsafe fn xdebug_debugger_throw_exception_hook(
         return;
     }
     let mut exception_breakpoint_found: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.suppress_return_value_step = 1 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.debugger.suppress_return_value_step = 1 as ::core::ffi::c_int
         != 0;
     if xdebug_hash_extended_find(
-        xdebug_globals.globals.debugger.context.exception_breakpoints,
+        (*xdebug_globals.as_ptr()).globals.debugger.context.exception_breakpoints,
         b"*\0" as *const u8 as *const ::core::ffi::c_char,
         1 as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -1369,7 +1369,7 @@ pub unsafe fn xdebug_debugger_throw_exception_hook(
         let mut ce_ptr: *mut zend_class_entry = exception_ce;
         loop {
             if xdebug_hash_extended_find(
-                xdebug_globals.globals.debugger.context.exception_breakpoints,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.exception_breakpoints,
                 &raw mut (*(*ce_ptr).name).val as *mut ::core::ffi::c_char,
                 (*(*ce_ptr).name).len as ::core::ffi::c_uint,
                 0 as ::core::ffi::c_ulong,
@@ -1386,13 +1386,13 @@ pub unsafe fn xdebug_debugger_throw_exception_hook(
         }
     }
     if exception_breakpoint_found != 0 && xdebug_handle_hit_value(&mut *(extra_brk_info)) != 0 {
-        if (*xdebug_globals.globals.debugger.context.handler)
+        if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
             .remote_breakpoint
             .expect(
                 "non-null function pointer",
             )(
-            &raw mut xdebug_globals.globals.debugger.context,
-            xdebug_globals.globals.base.stack,
+            &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
+            (*xdebug_globals.as_ptr()).globals.base.stack,
             mapped_path,
             mapped_lineno as ::core::ffi::c_long,
             XDEBUG_BREAK,
@@ -1437,8 +1437,8 @@ pub unsafe fn xdebug_debugger_error_cb(
     let mut mapped_lineno: size_t = 0;
     let mut must_free_mapped_path: bool = false_0 != 0;
     xdebug_debug_init_if_requested_on_error();
-    if !xdebug_globals.globals.debugger.remote_connection_enabled
-        || !xdebug_globals.globals.debugger.breakpoints_allowed
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
+        || !(*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed
     {
         return;
     }
@@ -1452,15 +1452,15 @@ pub unsafe fn xdebug_debugger_error_cb(
     {
         return;
     }
-    if xdebug_globals.globals.debugger.context.send_notifications != 0
-        && xdebug_globals.globals.debugger.context.inhibit_notifications == 0
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.send_notifications != 0
+        && (*xdebug_globals.as_ptr()).globals.debugger.context.inhibit_notifications == 0
     {
-        if (*xdebug_globals.globals.debugger.context.handler)
+        if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
             .remote_notification
             .expect(
                 "non-null function pointer",
             )(
-            &raw mut xdebug_globals.globals.debugger.context,
+            &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
             mapped_path,
             mapped_lineno as ::core::ffi::c_long,
             type_0,
@@ -1472,7 +1472,7 @@ pub unsafe fn xdebug_debugger_error_cb(
         }
     }
     if xdebug_hash_extended_find(
-        xdebug_globals.globals.debugger.context.exception_breakpoints,
+        (*xdebug_globals.as_ptr()).globals.debugger.context.exception_breakpoints,
         error_type_str,
         strlen(error_type_str) as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -1480,7 +1480,7 @@ pub unsafe fn xdebug_debugger_error_cb(
             as *mut *mut ::core::ffi::c_void,
     ) != 0
         || xdebug_hash_extended_find(
-            xdebug_globals.globals.debugger.context.exception_breakpoints,
+            (*xdebug_globals.as_ptr()).globals.debugger.context.exception_breakpoints,
             b"*\0" as *const u8 as *const ::core::ffi::c_char,
             1 as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -1493,13 +1493,13 @@ pub unsafe fn xdebug_debugger_error_cb(
                 b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
                 type_0,
             );
-            if (*xdebug_globals.globals.debugger.context.handler)
+            if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
                 .remote_breakpoint
                 .expect(
                     "non-null function pointer",
                 )(
-                &raw mut xdebug_globals.globals.debugger.context,
-                xdebug_globals.globals.base.stack,
+                &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
+                (*xdebug_globals.as_ptr()).globals.base.stack,
                 mapped_path,
                 mapped_lineno as ::core::ffi::c_long,
                 XDEBUG_BREAK,
@@ -1535,8 +1535,8 @@ unsafe fn handle_function_breakpoints(
     let mut mapped_path: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut mapped_lineno: size_t = 0;
     let mut must_free_mapped_path: bool = false_0 != 0;
-    if xdebug_globals.globals.debugger.context.function_breakpoints.is_null()
-        || (*xdebug_globals.globals.debugger.context.function_breakpoints).size
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.function_breakpoints.is_null()
+        || (*(*xdebug_globals.as_ptr()).globals.debugger.context.function_breakpoints).size
             == 0 as size_t
     {
         return true_0 != 0;
@@ -1596,7 +1596,7 @@ unsafe fn handle_function_breakpoints(
     match current_block {
         3512920355445576850 => {
             if xdebug_hash_extended_find(
-                xdebug_globals.globals.debugger.context.function_breakpoints,
+                (*xdebug_globals.as_ptr()).globals.debugger.context.function_breakpoints,
                 tmp_name,
                 tmp_len.wrapping_sub(1 as size_t) as ::core::ffi::c_uint,
                 0 as ::core::ffi::c_ulong,
@@ -1612,13 +1612,13 @@ unsafe fn handle_function_breakpoints(
                         if (*fse).user_defined() as ::core::ffi::c_int == XDEBUG_BUILT_IN
                             || php_zend_type_core::flags_any_set(breakpoint_type, XDEBUG_BREAKPOINT_TYPE_RETURN)
                         {
-                            if (*xdebug_globals.globals.debugger.context.handler)
+                            if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
                                 .remote_breakpoint
                                 .expect(
                                     "non-null function pointer",
                                 )(
-                                &raw mut xdebug_globals.globals.debugger.context,
-                                xdebug_globals.globals.base.stack,
+                                &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
+                                (*xdebug_globals.as_ptr()).globals.base.stack,
                                 mapped_path,
                                 mapped_lineno as ::core::ffi::c_long,
                                 XDEBUG_BREAK,
@@ -1636,9 +1636,9 @@ unsafe fn handle_function_breakpoints(
                                 return false_0 != 0;
                             }
                         } else {
-                            xdebug_globals.globals.debugger.context.do_break = 1
+                            (*xdebug_globals.as_ptr()).globals.debugger.context.do_break = 1
                                 as ::core::ffi::c_int;
-                            xdebug_globals.globals.debugger.context.pending_breakpoint = extra_brk_info;
+                            (*xdebug_globals.as_ptr()).globals.debugger.context.pending_breakpoint = extra_brk_info;
                         }
                     }
                 }
@@ -1682,8 +1682,8 @@ unsafe fn mark_fse_as_having_line_breakpoints(
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
-    if xdebug_globals.globals.debugger.context.line_breakpoints.is_null()
-        || (*xdebug_globals.globals.debugger.context.line_breakpoints).size
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.line_breakpoints.is_null()
+        || (*(*xdebug_globals.as_ptr()).globals.debugger.context.line_breakpoints).size
             == 0 as size_t
     {
         return;
@@ -1692,7 +1692,7 @@ unsafe fn mark_fse_as_having_line_breakpoints(
         return;
     }
     let mut current_block_12: u64;
-    le = (*xdebug_globals.globals.debugger.context.line_breakpoints).head;
+    le = (*(*xdebug_globals.as_ptr()).globals.debugger.context.line_breakpoints).head;
     while !le.is_null() {
         let mut extra_brk_info: *mut xdebug_brk_info = (*le).ptr as *mut xdebug_brk_info;
         let mut executed_filename: *mut zend_string = zend_get_executed_filename_ex();
@@ -1757,9 +1757,9 @@ unsafe fn handle_breakpoints(
     if !handle_function_breakpoints(fse, breakpoint_type, return_value) {
         return false_0 != 0;
     }
-    if xdebug_globals.globals.debugger.context.breakpoint_include_return_value == 0
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_include_return_value == 0
         || php_zend_type_core::flags_are_clear(breakpoint_type, XDEBUG_BREAKPOINT_TYPE_RETURN)
-        || xdebug_globals.globals.debugger.suppress_return_value_step
+        || (*xdebug_globals.as_ptr()).globals.debugger.suppress_return_value_step
             as ::core::ffi::c_int != 0 || return_value.is_null()
     {
         return true_0 != 0;
@@ -1789,26 +1789,26 @@ unsafe fn handle_breakpoints(
     {
         return true_0 != 0;
     }
-    if xdebug_globals.globals.debugger.context.do_step != 0 {
-        xdebug_globals.globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
+    if (*xdebug_globals.as_ptr()).globals.debugger.context.do_step != 0 {
+        (*xdebug_globals.as_ptr()).globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
         current_block = 4808432441040389987;
-    } else if xdebug_globals.globals.debugger.context.do_finish != 0
+    } else if (*xdebug_globals.as_ptr()).globals.debugger.context.do_finish != 0
         && finish_condition_met(fse, 1 as ::core::ffi::c_int) != 0
     {
-        xdebug_globals.globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
+        (*xdebug_globals.as_ptr()).globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
         current_block = 4808432441040389987;
     } else {
         current_block = 16268048010110381573;
     }
     match current_block {
         4808432441040389987 => {
-            if (*xdebug_globals.globals.debugger.context.handler)
+            if (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
                 .remote_breakpoint
                 .expect(
                     "non-null function pointer",
                 )(
-                &raw mut xdebug_globals.globals.debugger.context,
-                xdebug_globals.globals.base.stack,
+                &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
+                (*xdebug_globals.as_ptr()).globals.base.stack,
                 mapped_path,
                 mapped_lineno as ::core::ffi::c_long,
                 XDEBUG_BREAK,
@@ -1838,8 +1838,8 @@ pub unsafe extern "C" fn xdebug_debugger_handle_breakpoints(
     mut breakpoint_type: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {
-    if xdebug_globals.globals.debugger.remote_connection_enabled
-        && xdebug_globals.globals.debugger.breakpoints_allowed as ::core::ffi::c_int != 0
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
+        && (*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed as ::core::ffi::c_int != 0
     {
         if !handle_breakpoints(fse, breakpoint_type, return_value) {
             xdebug_mark_debug_connection_not_active();
@@ -1850,9 +1850,9 @@ unsafe fn xdebug_ub_write(
     mut string: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> size_t {
-    if xdebug_globals.globals.debugger.remote_connection_enabled {
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         if -(1 as ::core::ffi::c_int)
-            == (*xdebug_globals.globals.debugger.context.handler)
+            == (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
                 .remote_stream_output
                 .expect(
                     "non-null function pointer",
@@ -1883,7 +1883,7 @@ pub unsafe fn xdebug_debugger_zend_shutdown() {
     xdebug_unhook_output_handlers();
 }
 pub unsafe fn xdebug_debugger_minit() {
-    xdebug_globals.globals.debugger.breakpoint_count = 0 as ::core::ffi::c_uint;
+    (*xdebug_globals.as_ptr()).globals.debugger.breakpoint_count = 0 as ::core::ffi::c_uint;
 }
 pub unsafe fn xdebug_debugger_minfo() {
     php_info_print_table_start();
@@ -1895,7 +1895,7 @@ pub unsafe fn xdebug_debugger_minfo() {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"IDE Key\0" as *const u8 as *const ::core::ffi::c_char,
-        xdebug_globals.globals.debugger.ide_key,
+        (*xdebug_globals.as_ptr()).globals.debugger.ide_key,
     );
     php_info_print_table_end();
 }
@@ -1904,17 +1904,17 @@ pub unsafe fn xdebug_debugger_rinit() {
         ::core::ffi::c_char,
     >();
     xdebug_disable_opcache_optimizer();
-    xdebug_globals.globals.debugger.ide_key = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.ide_key = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
     idekey = xdebug_debugger_get_ide_key();
     if !idekey.is_null() && *idekey as ::core::ffi::c_int != 0 {
-        if !xdebug_globals.globals.debugger.ide_key.is_null() {
-            free(xdebug_globals.globals.debugger.ide_key as *mut ::core::ffi::c_void);
+        if !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null() {
+            free((*xdebug_globals.as_ptr()).globals.debugger.ide_key as *mut ::core::ffi::c_void);
         }
-        xdebug_globals.globals.debugger.ide_key = strdup(idekey);
+        (*xdebug_globals.as_ptr()).globals.debugger.ide_key = strdup(idekey);
     }
-    xdebug_globals.globals.debugger.no_exec = 0 as ::core::ffi::c_uint;
+    (*xdebug_globals.as_ptr()).globals.debugger.no_exec = 0 as ::core::ffi::c_uint;
     xdebug_lib_set_active_symbol_table(::core::ptr::null_mut::<HashTable>());
     let mut stop_no_exec: *mut zend_string = zend_string_init(
         b"XDEBUG_SESSION_STOP_NO_EXEC\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1948,15 +1948,15 @@ pub unsafe fn xdebug_debugger_rinit() {
             1 as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
-        xdebug_globals.globals.debugger.no_exec = 1 as ::core::ffi::c_uint;
+        (*xdebug_globals.as_ptr()).globals.debugger.no_exec = 1 as ::core::ffi::c_uint;
     }
     zend_string_release(stop_no_exec as *mut zend_string);
     xdebug_mark_debug_connection_not_active();
-    xdebug_globals.globals.debugger.breakpoints_allowed = 1 as ::core::ffi::c_int != 0;
-    xdebug_globals.globals.debugger.suppress_return_value_step = 0 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed = 1 as ::core::ffi::c_int != 0;
+    (*xdebug_globals.as_ptr()).globals.debugger.suppress_return_value_step = 0 as ::core::ffi::c_int
         != 0;
-    xdebug_globals.globals.debugger.detached = 0 as ::core::ffi::c_int != 0;
-    xdebug_globals.globals.debugger.breakable_lines_map = xdebug_hash_alloc(
+    (*xdebug_globals.as_ptr()).globals.debugger.detached = 0 as ::core::ffi::c_int != 0;
+    (*xdebug_globals.as_ptr()).globals.debugger.breakable_lines_map = xdebug_hash_alloc(
         2048 as ::core::ffi::c_int,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut xdebug_lines_list, ()>,
@@ -1968,80 +1968,80 @@ pub unsafe fn xdebug_debugger_rinit() {
             ),
         ),
     );
-    xdebug_globals.globals.debugger.function_count = 0 as size_t;
-    xdebug_globals.globals.debugger.class_count = 0 as size_t;
-    xdebug_globals.globals.debugger.context.program_name = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.function_count = 0 as size_t;
+    (*xdebug_globals.as_ptr()).globals.debugger.class_count = 0 as size_t;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.program_name = ::core::ptr::null_mut::<
         zend_string,
     >();
-    xdebug_globals.globals.debugger.context.list.last_filename = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.context.list.last_filename = ::core::ptr::null_mut::<
         zend_string,
     >();
-    xdebug_globals.globals.debugger.context.list.last_line = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_break = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.pending_breakpoint = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.context.list.last_line = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_break = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.pending_breakpoint = ::core::ptr::null_mut::<
         xdebug_brk_info,
     >();
-    xdebug_globals.globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_next = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.do_connect_to_client = 0
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_step = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_next = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_finish = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_connect_to_client = 0
         as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.connected_hostname = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    xdebug_globals.globals.debugger.context.connected_port = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.detached_message = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_port = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.detached_message = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
 }
 pub unsafe fn xdebug_debugger_post_deactivate() {
-    if xdebug_globals.globals.debugger.remote_connection_enabled {
-        (*xdebug_globals.globals.debugger.context.handler)
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
+        (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
             .remote_deinit
             .expect(
                 "non-null function pointer",
-            )(&raw mut xdebug_globals.globals.debugger.context);
-        xdebug_close_socket(xdebug_globals.globals.debugger.context.socket);
+            )(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context);
+        xdebug_close_socket((*xdebug_globals.as_ptr()).globals.debugger.context.socket);
     }
-    if !xdebug_globals.globals.debugger.context.program_name.is_null() {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.context.program_name.is_null() {
         zend_string_release(
-            xdebug_globals.globals.debugger.context.program_name as *mut zend_string,
+            (*xdebug_globals.as_ptr()).globals.debugger.context.program_name as *mut zend_string,
         );
     }
-    if !xdebug_globals.globals.debugger.ide_key.is_null() {
-        free(xdebug_globals.globals.debugger.ide_key as *mut ::core::ffi::c_void);
-        xdebug_globals.globals.debugger.ide_key = ::core::ptr::null_mut::<
+    if !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null() {
+        free((*xdebug_globals.as_ptr()).globals.debugger.ide_key as *mut ::core::ffi::c_void);
+        (*xdebug_globals.as_ptr()).globals.debugger.ide_key = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
-    if !xdebug_globals.globals.debugger.context.list.last_filename.is_null() {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.context.list.last_filename.is_null() {
         zend_string_release(
-            xdebug_globals.globals.debugger.context.list.last_filename
+            (*xdebug_globals.as_ptr()).globals.debugger.context.list.last_filename
                 as *mut zend_string,
         );
-        xdebug_globals.globals.debugger.context.list.last_filename = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.debugger.context.list.last_filename = ::core::ptr::null_mut::<
             zend_string,
         >();
     }
-    xdebug_hash_destroy(xdebug_globals.globals.debugger.breakable_lines_map);
-    xdebug_globals.globals.debugger.breakable_lines_map = ::core::ptr::null_mut::<
+    xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.debugger.breakable_lines_map);
+    (*xdebug_globals.as_ptr()).globals.debugger.breakable_lines_map = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    if !xdebug_globals.globals.debugger.context.connected_hostname.is_null() {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname.is_null() {
         free(
-            xdebug_globals.globals.debugger.context.connected_hostname
+            (*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname
                 as *mut ::core::ffi::c_void,
         );
-        xdebug_globals.globals.debugger.context.connected_hostname = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
-    if !xdebug_globals.globals.debugger.context.detached_message.is_null() {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.context.detached_message.is_null() {
         free(
-            xdebug_globals.globals.debugger.context.detached_message
+            (*xdebug_globals.as_ptr()).globals.debugger.context.detached_message
                 as *mut ::core::ffi::c_void,
         );
-        xdebug_globals.globals.debugger.context.detached_message = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.debugger.context.detached_message = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
@@ -2091,7 +2091,7 @@ unsafe fn get_file_function_line_list(
         xdebug_lines_list,
     >();
     if xdebug_hash_extended_find(
-        xdebug_globals.globals.debugger.breakable_lines_map,
+        (*xdebug_globals.as_ptr()).globals.debugger.breakable_lines_map,
         &raw mut (*filename).val as *mut ::core::ffi::c_char,
         (*filename).len as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -2108,7 +2108,7 @@ unsafe fn get_file_function_line_list(
         *mut xdebug_function_lines_map_item,
     >();
     xdebug_hash_add_or_update(
-        xdebug_globals.globals.debugger.breakable_lines_map,
+        (*xdebug_globals.as_ptr()).globals.debugger.breakable_lines_map,
         &raw mut (*filename).val as *mut ::core::ffi::c_char,
         (*filename).len as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -2290,7 +2290,7 @@ pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
     {
         return;
     }
-    if xdebug_globals.globals.debugger.breakable_lines_map.is_null() {
+    if (*xdebug_globals.as_ptr()).globals.debugger.breakable_lines_map.is_null() {
         return;
     }
     file_function_lines_list = get_file_function_line_list((*op_array).filename);
@@ -2312,7 +2312,7 @@ pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
         if !((zval_get_type(_z) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             function_op_array = (*_z).value.ptr as *mut zend_op_array;
-            if _idx as size_t == xdebug_globals.globals.debugger.function_count {
+            if _idx as size_t == (*xdebug_globals.as_ptr()).globals.debugger.function_count {
                 break;
             }
             if (*function_op_array).type_0 as ::core::ffi::c_int
@@ -2326,7 +2326,7 @@ pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
         }
         _idx = _idx.wrapping_sub(1);
     }
-    xdebug_globals.globals.debugger.function_count = (*(*compiler_globals.as_ptr()).function_table)
+    (*xdebug_globals.as_ptr()).globals.debugger.function_count = (*(*compiler_globals.as_ptr()).function_table)
         .nNumUsed as size_t;
     let mut __ht_0: *const HashTable = (*compiler_globals.as_ptr()).class_table;
     let mut _idx_0: uint32_t = (*__ht_0).nNumUsed;
@@ -2348,7 +2348,7 @@ pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
         if !((zval_get_type(_z_0) as ::core::ffi::c_int == 0 as ::core::ffi::c_int))
         {
             class_entry = (*_z_0).value.ptr as *mut zend_class_entry;
-            if _idx_0 as size_t == xdebug_globals.globals.debugger.class_count {
+            if _idx_0 as size_t == (*xdebug_globals.as_ptr()).globals.debugger.class_count {
                 break;
             }
             if !((*class_entry).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS) {
@@ -2361,17 +2361,17 @@ pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
         }
         _idx_0 = _idx_0.wrapping_sub(1);
     }
-    xdebug_globals.globals.debugger.class_count = (*(*compiler_globals.as_ptr()).class_table)
+    (*xdebug_globals.as_ptr()).globals.debugger.class_count = (*(*compiler_globals.as_ptr()).class_table)
         .nNumUsed as size_t;
     add_function_to_lines_list(file_function_lines_list, op_array);
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         return;
     }
-    (*xdebug_globals.globals.debugger.context.handler)
+    (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
         .resolve_breakpoints
         .expect(
             "non-null function pointer",
-        )(&raw mut xdebug_globals.globals.debugger.context, (*op_array).filename);
+        )(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context, (*op_array).filename);
 }
 unsafe fn resolve_breakpoints_for_eval(
     mut eval_id: ::core::ffi::c_int,
@@ -2392,16 +2392,16 @@ unsafe fn resolve_breakpoints_for_eval(
     lines_list = get_file_function_line_list(eval_string);
     add_function_to_lines_list(lines_list, opa);
     resolve_breakpoints_for_function(lines_list, opa);
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         zend_string_release(eval_string as *mut zend_string);
         free(eval_filename as *mut ::core::ffi::c_void);
         return;
     }
-    (*xdebug_globals.globals.debugger.context.handler)
+    (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
         .resolve_breakpoints
         .expect(
             "non-null function pointer",
-        )(&raw mut xdebug_globals.globals.debugger.context, eval_string);
+        )(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context, eval_string);
     zend_string_release(eval_string as *mut zend_string);
     free(eval_filename as *mut ::core::ffi::c_void);
 }
@@ -2409,10 +2409,10 @@ unsafe fn resolve_breakpoints_for_eval(
 pub unsafe extern "C" fn xdebug_debugger_register_eval(
     mut fse: *mut function_stack_entry,
 ) {
-    if xdebug_globals.globals.debugger.remote_connection_enabled
-        && (*xdebug_globals.globals.debugger.context.handler).register_eval_id.is_some()
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
+        && (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler).register_eval_id.is_some()
     {
-        let mut eval_id: ::core::ffi::c_int = (*xdebug_globals
+        let mut eval_id: ::core::ffi::c_int = (*xdebug_globals.get()
             .globals
             .debugger
             .context
@@ -2420,17 +2420,17 @@ pub unsafe extern "C" fn xdebug_debugger_register_eval(
             .register_eval_id
             .expect(
                 "non-null function pointer",
-            )(&raw mut xdebug_globals.globals.debugger.context, fse);
+            )(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context, fse);
         resolve_breakpoints_for_eval(eval_id, (*fse).op_array);
     }
 }
 pub unsafe fn xdebug_debugger_restart_if_pid_changed() {
     let mut pid: zend_ulong = 0;
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         return;
     }
     pid = xdebug_get_pid();
-    if xdebug_globals.globals.debugger.remote_connection_pid != pid {
+    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid != pid {
         xdebug_restart_debugger();
     }
 }
@@ -2449,12 +2449,12 @@ pub unsafe fn zif_xdebug_break(
         return;
     }
     xdebug_debug_init_if_requested_on_xdebug_break();
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    xdebug_globals.globals.debugger.context.do_break = 1 as ::core::ffi::c_int;
-    xdebug_globals.globals.debugger.context.pending_breakpoint = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_break = 1 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.debugger.context.pending_breakpoint = ::core::ptr::null_mut::<
         xdebug_brk_info,
     >();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -2473,7 +2473,7 @@ pub unsafe fn zif_xdebug_connect_to_client(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    xdebug_globals.globals.debugger.context.do_connect_to_client = 1
+    (*xdebug_globals.as_ptr()).globals.debugger.context.do_connect_to_client = 1
         as ::core::ffi::c_int;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
@@ -2481,7 +2481,7 @@ pub unsafe fn zif_xdebug_is_debugger_active(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    (*return_value).u1.type_info = (if xdebug_globals
+    (*return_value).u1.type_info = (if xdebug_globals.get()
         .globals
         .debugger
         .remote_connection_enabled
@@ -2509,7 +2509,7 @@ pub unsafe fn zif_xdebug_notify(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -2522,12 +2522,12 @@ pub unsafe fn zif_xdebug_notify(
         return;
     }
     fse = xdebug_get_stack_frame(0 as ::core::ffi::c_int);
-    (*xdebug_globals.globals.debugger.context.handler)
+    (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
         .user_notification
         .expect(
             "non-null function pointer",
         )(
-        &raw mut xdebug_globals.globals.debugger.context,
+        &raw mut (*xdebug_globals.as_ptr()).globals.debugger.context,
         (*fse).filename,
         (*fse).lineno as ::core::ffi::c_long,
         data,

@@ -879,12 +879,12 @@ pub unsafe fn phar_parse_tarfile(
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) != 0 as ::core::ffi::c_int) as ::core::ffi::c_int as uint32_t;
-    myphar = (if phar_globals.persist as ::core::ffi::c_int != 0 {
+    myphar = (if (*phar_globals.as_ptr()).persist as ::core::ffi::c_int != 0 {
         __zend_calloc(1 as size_t, ::core::mem::size_of::<phar_archive_data>() as size_t)
     } else {
         _ecalloc(1 as size_t, ::core::mem::size_of::<phar_archive_data>() as size_t)
     }) as *mut phar_archive_data;
-    (*myphar).set_is_persistent(phar_globals.persist as uint32_t as uint32_t);
+    (*myphar).set_is_persistent((*phar_globals.as_ptr()).persist as uint32_t as uint32_t);
     _zend_hash_init(
         &raw mut (*myphar).manifest,
         (2 as size_t).wrapping_add(totalsize >> 12 as ::core::ffi::c_int) as uint32_t,
@@ -1573,7 +1573,7 @@ pub unsafe fn phar_parse_tarfile(
     } else {
         (*myphar).set_is_data(1 as uint32_t as uint32_t);
     }
-    if (*myphar).is_data() == 0 && phar_globals.require_hash as ::core::ffi::c_int != 0
+    if (*myphar).is_data() == 0 && (*phar_globals.as_ptr()).require_hash as ::core::ffi::c_int != 0
         && php_zend_type_core::ptr_is_absent((*myphar).signature.is_null())
     {
         _php_stream_free(fp, PHP_STREAM_FREE_CLOSE);
@@ -1621,7 +1621,7 @@ pub unsafe fn phar_parse_tarfile(
     }
     phar_request_initialize();
     actual = zend_hash_str_add_ptr(
-        &raw mut phar_globals.phar_fname_map,
+        &raw mut (*phar_globals.as_ptr()).phar_fname_map,
         (*myphar).fname,
         fname_len,
         myphar as *mut ::core::ffi::c_void,
@@ -1647,7 +1647,7 @@ pub unsafe fn phar_parse_tarfile(
         >();
         (*myphar).set_is_temporary_alias(0 as uint32_t as uint32_t);
         fd_ptr = zend_hash_str_find_ptr(
-            &raw mut phar_globals.phar_alias_map,
+            &raw mut (*phar_globals.as_ptr()).phar_alias_map,
             actual_alias,
             (*myphar).alias_len as size_t,
         ) as *mut phar_archive_data;
@@ -1666,7 +1666,7 @@ pub unsafe fn phar_parse_tarfile(
                     );
                 }
                 zend_hash_str_del(
-                    &raw mut phar_globals.phar_fname_map,
+                    &raw mut (*phar_globals.as_ptr()).phar_fname_map,
                     (*myphar).fname,
                     fname_len,
                 );
@@ -1674,7 +1674,7 @@ pub unsafe fn phar_parse_tarfile(
             }
         }
         zend_hash_str_add_ptr(
-            &raw mut phar_globals.phar_alias_map,
+            &raw mut (*phar_globals.as_ptr()).phar_alias_map,
             actual_alias,
             (*myphar).alias_len as size_t,
             myphar as *mut ::core::ffi::c_void,
@@ -1685,7 +1685,7 @@ pub unsafe fn phar_parse_tarfile(
         >();
         if php_zend_type_core::value_is_nonzero(alias_len) {
             fd_ptr_0 = zend_hash_str_find_ptr(
-                &raw mut phar_globals.phar_alias_map,
+                &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                 alias,
                 alias_len,
             ) as *mut phar_archive_data;
@@ -1703,7 +1703,7 @@ pub unsafe fn phar_parse_tarfile(
                         );
                     }
                     zend_hash_str_del(
-                        &raw mut phar_globals.phar_fname_map,
+                        &raw mut (*phar_globals.as_ptr()).phar_fname_map,
                         (*myphar).fname,
                         fname_len,
                     );
@@ -1711,7 +1711,7 @@ pub unsafe fn phar_parse_tarfile(
                 }
             }
             zend_hash_str_add_ptr(
-                &raw mut phar_globals.phar_alias_map,
+                &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                 alias,
                 alias_len,
                 myphar as *mut ::core::ffi::c_void,

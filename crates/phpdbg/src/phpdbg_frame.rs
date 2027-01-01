@@ -677,44 +677,44 @@ pub unsafe fn phpdbg_print_cur_frame_info() {
     _efree(file as *mut ::core::ffi::c_void);
 }
 pub unsafe fn phpdbg_restore_frame() {
-    if phpdbg_globals.frame.num == 0 as ::core::ffi::c_int {
+    if (*phpdbg_globals.as_ptr()).frame.num == 0 as ::core::ffi::c_int {
         return;
     }
-    if php_zend_type_core::ptr_is_present(phpdbg_globals.frame.generator.is_null()) {
-        if !(*(*phpdbg_globals.frame.generator).execute_data).call.is_null() {
-            (*phpdbg_globals.frame.generator).frozen_call_stack = zend_generator_freeze_call_stack(
-                (*phpdbg_globals.frame.generator).execute_data,
+    if php_zend_type_core::ptr_is_present((*phpdbg_globals.as_ptr()).frame.generator.is_null()) {
+        if !(*(*(*phpdbg_globals.as_ptr()).frame.generator).execute_data).call.is_null() {
+            (*(*phpdbg_globals.as_ptr()).frame.generator).frozen_call_stack = zend_generator_freeze_call_stack(
+                (*(*phpdbg_globals.as_ptr()).frame.generator).execute_data,
             );
         }
-        phpdbg_globals.frame.generator = ::core::ptr::null_mut::<zend_generator>();
+        (*phpdbg_globals.as_ptr()).frame.generator = ::core::ptr::null_mut::<zend_generator>();
     }
-    phpdbg_globals.frame.num = 0 as ::core::ffi::c_int;
-    (*executor_globals.as_ptr()).current_execute_data = phpdbg_globals.frame.execute_data
+    (*phpdbg_globals.as_ptr()).frame.num = 0 as ::core::ffi::c_int;
+    (*executor_globals.as_ptr()).current_execute_data = (*phpdbg_globals.as_ptr()).frame.execute_data
         as *mut _zend_execute_data;
 }
 pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
-    let mut execute_data: *mut zend_execute_data = if php_zend_type_core::value_is_nonzero(phpdbg_globals.frame.num) {
-        phpdbg_globals.frame.execute_data
+    let mut execute_data: *mut zend_execute_data = if php_zend_type_core::value_is_nonzero((*phpdbg_globals.as_ptr()).frame.num) {
+        (*phpdbg_globals.as_ptr()).frame.execute_data
     } else {
         (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data
     };
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if phpdbg_globals.frame.num == frame {
+    if (*phpdbg_globals.as_ptr()).frame.num == frame {
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Already in frame #%d\0" as *const u8 as *const ::core::ffi::c_char,
             frame,
         );
         return;
     }
-    let mut __orig_bailout: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*phpdbg_globals.as_ptr()).sigsegv_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    phpdbg_globals.sigsegv_bailout = &raw mut __bailout;
+    (*phpdbg_globals.as_ptr()).sigsegv_bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -732,20 +732,20 @@ pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
             }
         }
     } else {
-        phpdbg_globals.sigsegv_bailout = __orig_bailout;
+        (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Couldn't switch frames, invalid data source\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
         return;
     }
-    phpdbg_globals.sigsegv_bailout = __orig_bailout;
+    (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
     if php_zend_type_core::ptr_is_absent(execute_data.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"No frame #%d\0" as *const u8 as *const ::core::ffi::c_char,
             frame,
         );
@@ -753,18 +753,18 @@ pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
     }
     phpdbg_restore_frame();
     if frame > 0 as ::core::ffi::c_int {
-        phpdbg_globals.frame.num = frame;
-        phpdbg_globals.frame.execute_data = (*executor_globals.as_ptr()).current_execute_data
+        (*phpdbg_globals.as_ptr()).frame.num = frame;
+        (*phpdbg_globals.as_ptr()).frame.execute_data = (*executor_globals.as_ptr()).current_execute_data
             as *mut zend_execute_data;
         (*executor_globals.as_ptr()).current_execute_data = execute_data as *mut _zend_execute_data;
     }
-    let mut __orig_bailout_0: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;
+    let mut __orig_bailout_0: *mut sigjmp_buf = (*phpdbg_globals.as_ptr()).sigsegv_bailout;
     let mut __bailout_0: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    phpdbg_globals.sigsegv_bailout = &raw mut __bailout_0;
+    (*phpdbg_globals.as_ptr()).sigsegv_bailout = &raw mut __bailout_0;
     if __sigsetjmp(&raw mut __bailout_0 as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -773,7 +773,7 @@ pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
         );
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Switched to frame #%d: %.*s\0" as *const u8 as *const ::core::ffi::c_char,
             frame,
             (*s).len as ::core::ffi::c_int,
@@ -781,15 +781,15 @@ pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
         );
         zend_string_release(s as *mut zend_string);
     } else {
-        phpdbg_globals.sigsegv_bailout = __orig_bailout_0;
+        (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout_0;
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Switched to frame #%d\0" as *const u8 as *const ::core::ffi::c_char,
             frame,
         );
     }
-    phpdbg_globals.sigsegv_bailout = __orig_bailout_0;
+    (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout_0;
     phpdbg_print_cur_frame_info();
 }
 unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
@@ -828,7 +828,7 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
             *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
         ) as *mut zval;
         phpdbg_out_internal(
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"%s%s%s(\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*class).value.str_0).val as *mut ::core::ffi::c_char,
             &raw mut (*(*type_0).value.str_0).val as *mut ::core::ffi::c_char,
@@ -836,7 +836,7 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         );
     } else {
         phpdbg_out_internal(
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"%s(\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*funcname).value.str_0).val as *mut ::core::ffi::c_char,
         );
@@ -851,13 +851,13 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         let mut is_variadic: bool = false;
         let mut j: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut m: ::core::ffi::c_int = 0;
-        let mut __orig_bailout: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*phpdbg_globals.as_ptr()).sigsegv_bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        phpdbg_globals.sigsegv_bailout = &raw mut __bailout;
+        (*phpdbg_globals.as_ptr()).sigsegv_bailout = &raw mut __bailout;
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
@@ -873,7 +873,7 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
                 arginfo = (*func).common.arg_info;
             }
         }
-        phpdbg_globals.sigsegv_bailout = __orig_bailout;
+        (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
         m = (if php_zend_type_core::ptr_is_present(func.is_null()) { (*func).common.num_args } else { 0 as uint32_t })
             as ::core::ffi::c_int;
         let mut __ht: *const HashTable = (*args).value.arr;
@@ -894,7 +894,7 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
                 argstmp = _z;
                 if php_zend_type_core::value_is_nonzero(j) {
                     phpdbg_out_internal(
-                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                         b", \0" as *const u8 as *const ::core::ffi::c_char,
                     );
                 }
@@ -923,7 +923,7 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
                         } != 0;
                     }
                     phpdbg_out_internal(
-                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                         b"%s=%s\0" as *const u8 as *const ::core::ffi::c_char,
                         if php_zend_type_core::ptr_is_present(arg_name.is_null()) {
                             arg_name as *const ::core::ffi::c_char
@@ -953,13 +953,13 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         }
         if is_variadic {
             phpdbg_out_internal(
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"]\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
     }
     phpdbg_out_internal(
-        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b")\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
@@ -1002,7 +1002,7 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
     if limit < 0 as ::core::ffi::c_int {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Invalid backtrace size %d\0" as *const u8 as *const ::core::ffi::c_char,
             limit,
         );
@@ -1010,13 +1010,13 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
         *output_globals_ptr = original_output_globals;
         return;
     }
-    let mut __orig_bailout: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*phpdbg_globals.as_ptr()).sigsegv_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    phpdbg_globals.sigsegv_bailout = &raw mut __bailout;
+    (*phpdbg_globals.as_ptr()).sigsegv_bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -1027,16 +1027,16 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
             limit,
         );
     } else {
-        phpdbg_globals.sigsegv_bailout = __orig_bailout;
+        (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Couldn't fetch backtrace, invalid data source\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
         return;
     }
-    phpdbg_globals.sigsegv_bailout = __orig_bailout;
+    (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
     line = zend_get_executed_lineno() as zend_long;
     file = zend_get_executed_filename_ex();
     let mut function_name: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1058,13 +1058,13 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
             tmp = _z;
             if php_zend_type_core::ptr_is_present(file.is_null()) {
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"frame #%d: \0" as *const u8 as *const ::core::ffi::c_char,
                     i,
                 );
                 phpdbg_dump_prototype(tmp);
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b" at %s:%ld\n\0" as *const u8 as *const ::core::ffi::c_char,
                     &raw mut (*file).val as *mut ::core::ffi::c_char,
                     line,
@@ -1072,12 +1072,12 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
                 i += 1;
             } else {
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b" => \0" as *const u8 as *const ::core::ffi::c_char,
                 );
                 phpdbg_dump_prototype(tmp);
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b" (internal function)\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -1105,14 +1105,14 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
     if php_zend_type_core::ptr_is_absent(file.is_null()) {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b" => %s (internal function)\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*function_name).value.str_0).val as *mut ::core::ffi::c_char,
         );
     } else {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"frame #%d: {main} at %s:%ld\0" as *const u8 as *const ::core::ffi::c_char,
             i,
             &raw mut (*file).val as *mut ::core::ffi::c_char,
@@ -1129,8 +1129,8 @@ pub unsafe fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
         return;
     }
     phpdbg_restore_frame();
-    phpdbg_globals.frame.num = -(1 as ::core::ffi::c_int);
-    phpdbg_globals.frame.generator = gen;
+    (*phpdbg_globals.as_ptr()).frame.num = -(1 as ::core::ffi::c_int);
+    (*phpdbg_globals.as_ptr()).frame.generator = gen;
     (*executor_globals.as_ptr()).current_execute_data = (*gen).execute_data
         as *mut _zend_execute_data;
     if php_zend_type_core::ptr_is_present((*gen).frozen_call_stack.is_null()) {
@@ -1144,7 +1144,7 @@ pub unsafe fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
     );
     phpdbg_print(
         P_NOTICE as ::core::ffi::c_int,
-        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b"Switched to generator with handle #%d: %.*s\0" as *const u8
             as *const ::core::ffi::c_char,
         (*gen).std.handle,

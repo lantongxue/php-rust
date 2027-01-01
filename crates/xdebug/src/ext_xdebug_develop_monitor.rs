@@ -397,8 +397,8 @@ pub unsafe fn xdebug_function_monitor_record(
     >();
     record = xdebug_monitored_function_init(func_name, filename, lineno);
     xdebug_llist_insert_next(
-        xdebug_globals.globals.develop.monitored_functions_found,
-        (*xdebug_globals.globals.develop.monitored_functions_found).tail,
+        (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found,
+        (*(*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found).tail,
         record as *const ::core::ffi::c_void,
     );
 }
@@ -409,13 +409,13 @@ pub unsafe extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_ent
     >();
     let mut func_name_len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut dummy: *mut ::core::ffi::c_void = NULL;
-    if !xdebug_globals.globals.develop.do_monitor_functions {
+    if !(*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions {
         return;
     }
     func_name = xdebug_show_fname((*fse).function, XDEBUG_SHOW_FNAME_DEFAULT);
     func_name_len = strlen(func_name) as ::core::ffi::c_int;
     if xdebug_hash_extended_find(
-        xdebug_globals.globals.develop.functions_to_monitor,
+        (*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor,
         func_name,
         func_name_len as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -453,7 +453,7 @@ pub unsafe fn zif_xdebug_start_function_monitor(
     {
         return;
     }
-    if xdebug_globals.globals.develop.do_monitor_functions as ::core::ffi::c_int
+    if (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions as ::core::ffi::c_int
         == 1 as ::core::ffi::c_int
     {
         zend_error(
@@ -462,10 +462,10 @@ pub unsafe fn zif_xdebug_start_function_monitor(
                 as *const ::core::ffi::c_char,
         );
     }
-    if !xdebug_globals.globals.develop.functions_to_monitor.is_null() {
-        xdebug_hash_destroy(xdebug_globals.globals.develop.functions_to_monitor);
+    if !(*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor.is_null() {
+        xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor);
     }
-    xdebug_globals.globals.develop.functions_to_monitor = xdebug_hash_alloc(
+    (*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor = xdebug_hash_alloc(
         zend_hash_num_elements(&*(functions_to_monitor)).wrapping_add(1 as uint32_t)
             as ::core::ffi::c_int,
         ::core::mem::transmute::<
@@ -479,11 +479,11 @@ pub unsafe fn zif_xdebug_start_function_monitor(
         ),
     );
     init_function_monitor_hash(
-        xdebug_globals.globals.develop.functions_to_monitor,
+        (*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor,
         functions_to_monitor,
     );
     xdebug_disable_opcache_optimizer();
-    xdebug_globals.globals.develop.do_monitor_functions = true;
+    (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions = true;
 }
 pub unsafe fn zif_xdebug_stop_function_monitor(
     mut execute_data: *mut zend_execute_data,
@@ -503,7 +503,7 @@ pub unsafe fn zif_xdebug_stop_function_monitor(
         );
         return;
     }
-    if xdebug_globals.globals.develop.do_monitor_functions as ::core::ffi::c_int
+    if (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
     {
         zend_error(
@@ -512,7 +512,7 @@ pub unsafe fn zif_xdebug_stop_function_monitor(
                 as *const ::core::ffi::c_char,
         );
     }
-    xdebug_globals.globals.develop.do_monitor_functions = false;
+    (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions = false;
 }
 pub unsafe fn zif_xdebug_get_monitored_functions(
     mut execute_data: *mut zend_execute_data,
@@ -571,7 +571,7 @@ pub unsafe fn zif_xdebug_get_monitored_functions(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.arr = __arr_0 as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
-    le = (*xdebug_globals.globals.develop.monitored_functions_found).head;
+    le = (*(*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found).head;
     while !le.is_null() {
         let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
         mfe = (*le).ptr as *mut xdebug_monitored_function_entry;
@@ -614,10 +614,10 @@ pub unsafe fn zif_xdebug_get_monitored_functions(
     }
     if clear {
         xdebug_llist_destroy(
-            xdebug_globals.globals.develop.monitored_functions_found,
+            (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found,
             NULL,
         );
-        xdebug_globals.globals.develop.monitored_functions_found = xdebug_llist_alloc(
+        (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found = xdebug_llist_alloc(
             Some(
                 xdebug_monitored_function_dtor
                    ,

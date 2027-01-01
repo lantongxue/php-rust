@@ -468,7 +468,7 @@ pub const EXTRA_SIZE: usize = (::core::mem::size_of::<size_t>() as usize)
     & ZEND_MM_ALIGNMENT_MASK;
 unsafe fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_emalloc_name as *const ::core::ffi::c_char);
     ret = if false {
         if (if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
@@ -884,7 +884,7 @@ unsafe fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     if collect_memory_statistics {
         *(ret as *mut size_t) = size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = STAT_MEM_EMALLOC_COUNT;
@@ -918,7 +918,7 @@ unsafe fn _mysqlnd_pemalloc(
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pemalloc_name as *const ::core::ffi::c_char);
     ret = if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int) {
@@ -1356,7 +1356,7 @@ unsafe fn _mysqlnd_pemalloc(
         }) as mysqlnd_collected_stats;
         *(ret as *mut size_t) = size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = s1 as enum_mysqlnd_collected_stats;
@@ -1390,7 +1390,7 @@ unsafe fn _mysqlnd_ecalloc(
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_ecalloc_name as *const ::core::ffi::c_char);
     TRACE_ALLOC_INF_FMT(
         b"before: %zu\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1421,7 +1421,7 @@ unsafe fn _mysqlnd_ecalloc(
     if collect_memory_statistics {
         *(ret as *mut size_t) = size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = STAT_MEM_ECALLOC_COUNT;
@@ -1456,7 +1456,7 @@ unsafe fn _mysqlnd_pecalloc(
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pecalloc_name as *const ::core::ffi::c_char);
     ret = if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_calloc(
@@ -1505,7 +1505,7 @@ unsafe fn _mysqlnd_pecalloc(
         }) as mysqlnd_collected_stats;
         *(ret as *mut size_t) = size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = s1 as enum_mysqlnd_collected_stats;
@@ -1539,7 +1539,7 @@ unsafe fn _mysqlnd_erealloc(
     mut new_size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     let mut old_size: size_t = if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(ptr.is_null())
     {
@@ -1585,7 +1585,7 @@ unsafe fn _mysqlnd_erealloc(
     if collect_memory_statistics {
         *(ret as *mut size_t) = new_size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = new_size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = STAT_MEM_EREALLOC_COUNT;
@@ -1620,7 +1620,7 @@ unsafe fn _mysqlnd_perealloc(
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     let mut old_size: size_t = if php_zend_type_core::value_is_nonzero(collect_memory_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(ptr.is_null())
     {
@@ -1704,7 +1704,7 @@ unsafe fn _mysqlnd_perealloc(
         }) as mysqlnd_collected_stats;
         *(ret as *mut size_t) = new_size;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = new_size as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = s1 as enum_mysqlnd_collected_stats;
@@ -1735,7 +1735,7 @@ unsafe fn _mysqlnd_perealloc(
 }
 unsafe fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
     let mut free_amount: size_t = 0 as size_t;
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_efree_name as *const ::core::ffi::c_char);
     TRACE_ALLOC_INF_FMT(b"ptr=%p\0" as *const u8 as *const ::core::ffi::c_char, ptr);
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
@@ -1766,7 +1766,7 @@ unsafe fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
     }
     if collect_memory_statistics {
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = free_amount as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = STAT_MEM_EFREE_COUNT;
@@ -1786,7 +1786,7 @@ unsafe fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
 }
 unsafe fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut persistent: bool) {
     let mut free_amount: size_t = 0 as size_t;
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pefree_name as *const ::core::ffi::c_char);
     TRACE_ALLOC_INF_FMT(
         b"ptr=%p persistent=%u\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1837,7 +1837,7 @@ unsafe fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut persistent: boo
     }
     if collect_memory_statistics {
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t = free_amount as uint64_t;
             let mut _s1: enum_mysqlnd_collected_stats = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
@@ -1871,7 +1871,7 @@ unsafe fn _mysqlnd_pememdup(
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_char {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pememdup_name as *const ::core::ffi::c_char);
     TRACE_ALLOC_INF_FMT(b"ptr=%p\0" as *const u8 as *const ::core::ffi::c_char, ptr);
     ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
@@ -2310,7 +2310,7 @@ unsafe fn _mysqlnd_pememdup(
             STAT_MEM_EDUP_COUNT as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
@@ -2336,7 +2336,7 @@ unsafe fn _mysqlnd_pestrndup(
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_char {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pestrndup_name as *const ::core::ffi::c_char);
     TRACE_ALLOC_INF_FMT(b"ptr=%p\0" as *const u8 as *const ::core::ffi::c_char, ptr);
     ret = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
@@ -2784,7 +2784,7 @@ unsafe fn _mysqlnd_pestrndup(
             STAT_MEM_ESTRNDUP_COUNT as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {
@@ -2814,7 +2814,7 @@ unsafe fn _mysqlnd_pestrdup(
         a: 0 as size_t,
     };
     let mut p: *const ::core::ffi::c_char = ptr;
-    let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
+    let mut collect_memory_statistics: bool = (*mysqlnd_globals.as_ptr()).collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pestrdup_name as *const ::core::ffi::c_char);
     TRACE_ALLOC_INF_FMT(b"ptr=%p\0" as *const u8 as *const ::core::ffi::c_char, ptr);
     loop {
@@ -3259,7 +3259,7 @@ unsafe fn _mysqlnd_pestrdup(
             STAT_MEM_ESTRDUP_COUNT as ::core::ffi::c_int
         }) as enum_mysqlnd_collected_stats;
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
-        if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
             && _s as size_t != (*_p_s).count
         {

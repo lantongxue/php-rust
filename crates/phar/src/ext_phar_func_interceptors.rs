@@ -435,9 +435,9 @@ pub unsafe fn zif_phar_opendir(
     >();
     let mut filename_len: size_t = 0;
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
-    if phar_globals.intercepted {
-        if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
-            && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
+    if (*phar_globals.as_ptr()).intercepted {
+        if !(php_zend_type_core::flags_are_clear((*phar_globals.as_ptr()).phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
+            && zend_hash_num_elements(&(*phar_globals.as_ptr()).phar_fname_map) == 0
             && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if zend_parse_parameters(
@@ -561,7 +561,7 @@ pub unsafe fn zif_phar_opendir(
             }
         }
     }
-    phar_globals
+    phar_globals.get()
         .orig_opendir
         .expect("non-null function pointer")(execute_data, return_value);
 }
@@ -699,9 +699,9 @@ pub unsafe fn zif_phar_file_get_contents(
     let mut maxlen: zend_long = 0;
     let mut maxlen_is_null: bool = true;
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
-    if phar_globals.intercepted {
-        if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
-            && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
+    if (*phar_globals.as_ptr()).intercepted {
+        if !(php_zend_type_core::flags_are_clear((*phar_globals.as_ptr()).phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
+            && zend_hash_num_elements(&(*phar_globals.as_ptr()).phar_fname_map) == 0
             && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
@@ -833,7 +833,7 @@ pub unsafe fn zif_phar_file_get_contents(
             }
         }
     }
-    phar_globals
+    phar_globals.get()
         .orig_file_get_contents
         .expect("non-null function pointer")(execute_data, return_value);
 }
@@ -844,9 +844,9 @@ pub unsafe fn zif_phar_readfile(
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut use_include_path: bool = false;
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
-    if phar_globals.intercepted {
-        if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
-            && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
+    if (*phar_globals.as_ptr()).intercepted {
+        if !(php_zend_type_core::flags_are_clear((*phar_globals.as_ptr()).phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
+            && zend_hash_num_elements(&(*phar_globals.as_ptr()).phar_fname_map) == 0
             && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
@@ -918,7 +918,7 @@ pub unsafe fn zif_phar_readfile(
             }
         }
     }
-    phar_globals
+    phar_globals.get()
         .orig_readfile
         .expect("non-null function pointer")(execute_data, return_value);
 }
@@ -933,9 +933,9 @@ pub unsafe fn zif_phar_fopen(
     let mut mode_len: size_t = 0;
     let mut use_include_path: bool = false;
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
-    if phar_globals.intercepted {
-        if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
-            && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
+    if (*phar_globals.as_ptr()).intercepted {
+        if !(php_zend_type_core::flags_are_clear((*phar_globals.as_ptr()).phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
+            && zend_hash_num_elements(&(*phar_globals.as_ptr()).phar_fname_map) == 0
             && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
@@ -1011,7 +1011,7 @@ pub unsafe fn zif_phar_fopen(
             }
         }
     }
-    phar_globals
+    phar_globals.get()
         .orig_fopen
         .expect("non-null function pointer")(execute_data, return_value);
 }
@@ -1577,25 +1577,25 @@ unsafe fn phar_file_stat(
                 strlen(b"phar://\0" as *const u8 as *const ::core::ffi::c_char),
             ))
         {
-            if php_zend_type_core::ptr_is_present(phar_globals.last_phar.is_null())
+            if php_zend_type_core::ptr_is_present((*phar_globals.as_ptr()).last_phar.is_null())
                 && (*fname).len.wrapping_sub(7 as size_t)
-                    >= phar_globals.last_phar_name_len as size_t
+                    >= (*phar_globals.as_ptr()).last_phar_name_len as size_t
                 && memcmp(
                     (&raw mut (*fname).val as *mut ::core::ffi::c_char)
                         .offset(7 as ::core::ffi::c_int as isize)
                         as *const ::core::ffi::c_void,
-                    phar_globals.last_phar_name as *const ::core::ffi::c_void,
-                    phar_globals.last_phar_name_len as size_t,
+                    (*phar_globals.as_ptr()).last_phar_name as *const ::core::ffi::c_void,
+                    (*phar_globals.as_ptr()).last_phar_name_len as size_t,
                 ) == 0
             {
                 arch = _estrndup(
-                    phar_globals.last_phar_name,
-                    phar_globals.last_phar_name_len as size_t,
+                    (*phar_globals.as_ptr()).last_phar_name,
+                    (*phar_globals.as_ptr()).last_phar_name_len as size_t,
                 );
-                arch_len = phar_globals.last_phar_name_len as size_t;
+                arch_len = (*phar_globals.as_ptr()).last_phar_name_len as size_t;
                 entry = _estrndup(filename, filename_length);
                 entry_len = filename_length;
-                phar = phar_globals.last_phar;
+                phar = (*phar_globals.as_ptr()).last_phar;
                 current_block = 12156186478519801659;
             } else if SUCCESS as ::core::ffi::c_int
                 == phar_split_fname(
@@ -1693,13 +1693,13 @@ unsafe fn phar_file_stat(
                     match current_block {
                         594988248650217894 => {
                             _efree(entry as *mut ::core::ffi::c_void);
-                            save = phar_globals.cwd;
-                            save_len = phar_globals.cwd_len as size_t;
+                            save = (*phar_globals.as_ptr()).cwd;
+                            save_len = (*phar_globals.as_ptr()).cwd_len as size_t;
                             entry = _estrndup(filename, filename_length);
                             entry_len = filename_length;
-                            phar_globals.cwd = b"/\0" as *const u8
+                            (*phar_globals.as_ptr()).cwd = b"/\0" as *const u8
                                 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-                            phar_globals.cwd_len = 0 as uint32_t;
+                            (*phar_globals.as_ptr()).cwd_len = 0 as uint32_t;
                             entry = phar_fix_filepath(
                                 entry,
                                 &raw mut entry_len,
@@ -1711,8 +1711,8 @@ unsafe fn phar_file_stat(
                                 entry_len.wrapping_sub(1 as size_t),
                             ) as *mut phar_entry_info;
                             if php_zend_type_core::ptr_is_present(data.is_null()) {
-                                phar_globals.cwd = save;
-                                phar_globals.cwd_len = save_len as uint32_t;
+                                (*phar_globals.as_ptr()).cwd = save;
+                                (*phar_globals.as_ptr()).cwd_len = save_len as uint32_t;
                                 _efree(entry as *mut ::core::ffi::c_void);
                                 if type_0 == FS_EXISTS || type_0 == FS_IS_W
                                     || type_0 == FS_IS_R || type_0 == FS_IS_X
@@ -1730,8 +1730,8 @@ unsafe fn phar_file_stat(
                                     entry.offset(1 as ::core::ffi::c_int as isize),
                                     entry_len.wrapping_sub(1 as size_t),
                                 ) {
-                                    phar_globals.cwd = save;
-                                    phar_globals.cwd_len = save_len as uint32_t;
+                                    (*phar_globals.as_ptr()).cwd = save;
+                                    (*phar_globals.as_ptr()).cwd_len = save_len as uint32_t;
                                     _efree(entry as *mut ::core::ffi::c_void);
                                     _efree(arch as *mut ::core::ffi::c_void);
                                     if type_0 == FS_EXISTS || type_0 == FS_IS_W
@@ -1749,8 +1749,8 @@ unsafe fn phar_file_stat(
                                     sb.st_atim.tv_sec = (*phar).max_timestamp as __time_t;
                                     sb.st_ctim.tv_sec = (*phar).max_timestamp as __time_t;
                                 } else {
-                                    phar_globals.cwd = save;
-                                    phar_globals.cwd_len = save_len as uint32_t;
+                                    (*phar_globals.as_ptr()).cwd = save;
+                                    (*phar_globals.as_ptr()).cwd_len = save_len as uint32_t;
                                     _efree(entry as *mut ::core::ffi::c_void);
                                     _efree(arch as *mut ::core::ffi::c_void);
                                     if !(type_0 == FS_EXISTS || type_0 == FS_IS_W
@@ -1835,8 +1835,8 @@ pub unsafe fn zif_phar_fileperms(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_fileperms
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -1857,7 +1857,7 @@ pub unsafe fn zif_phar_fileperms(
             filename,
             filename_len,
             0 as ::core::ffi::c_int,
-            phar_globals.orig_fileperms,
+            (*phar_globals.as_ptr()).orig_fileperms,
             execute_data,
             return_value,
         );
@@ -1867,8 +1867,8 @@ pub unsafe fn zif_phar_fileinode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_fileinode
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -1889,7 +1889,7 @@ pub unsafe fn zif_phar_fileinode(
             filename,
             filename_len,
             1 as ::core::ffi::c_int,
-            phar_globals.orig_fileinode,
+            (*phar_globals.as_ptr()).orig_fileinode,
             execute_data,
             return_value,
         );
@@ -1899,8 +1899,8 @@ pub unsafe fn zif_phar_filesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_filesize
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -1921,7 +1921,7 @@ pub unsafe fn zif_phar_filesize(
             filename,
             filename_len,
             2 as ::core::ffi::c_int,
-            phar_globals.orig_filesize,
+            (*phar_globals.as_ptr()).orig_filesize,
             execute_data,
             return_value,
         );
@@ -1931,8 +1931,8 @@ pub unsafe fn zif_phar_fileowner(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_fileowner
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -1953,7 +1953,7 @@ pub unsafe fn zif_phar_fileowner(
             filename,
             filename_len,
             3 as ::core::ffi::c_int,
-            phar_globals.orig_fileowner,
+            (*phar_globals.as_ptr()).orig_fileowner,
             execute_data,
             return_value,
         );
@@ -1963,8 +1963,8 @@ pub unsafe fn zif_phar_filegroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_filegroup
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -1985,7 +1985,7 @@ pub unsafe fn zif_phar_filegroup(
             filename,
             filename_len,
             4 as ::core::ffi::c_int,
-            phar_globals.orig_filegroup,
+            (*phar_globals.as_ptr()).orig_filegroup,
             execute_data,
             return_value,
         );
@@ -1995,8 +1995,8 @@ pub unsafe fn zif_phar_fileatime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_fileatime
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2017,7 +2017,7 @@ pub unsafe fn zif_phar_fileatime(
             filename,
             filename_len,
             5 as ::core::ffi::c_int,
-            phar_globals.orig_fileatime,
+            (*phar_globals.as_ptr()).orig_fileatime,
             execute_data,
             return_value,
         );
@@ -2027,8 +2027,8 @@ pub unsafe fn zif_phar_filemtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_filemtime
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2049,7 +2049,7 @@ pub unsafe fn zif_phar_filemtime(
             filename,
             filename_len,
             6 as ::core::ffi::c_int,
-            phar_globals.orig_filemtime,
+            (*phar_globals.as_ptr()).orig_filemtime,
             execute_data,
             return_value,
         );
@@ -2059,8 +2059,8 @@ pub unsafe fn zif_phar_filectime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_filectime
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2081,7 +2081,7 @@ pub unsafe fn zif_phar_filectime(
             filename,
             filename_len,
             7 as ::core::ffi::c_int,
-            phar_globals.orig_filectime,
+            (*phar_globals.as_ptr()).orig_filectime,
             execute_data,
             return_value,
         );
@@ -2091,8 +2091,8 @@ pub unsafe fn zif_phar_filetype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_filetype
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2113,7 +2113,7 @@ pub unsafe fn zif_phar_filetype(
             filename,
             filename_len,
             8 as ::core::ffi::c_int,
-            phar_globals.orig_filetype,
+            (*phar_globals.as_ptr()).orig_filetype,
             execute_data,
             return_value,
         );
@@ -2123,8 +2123,8 @@ pub unsafe fn zif_phar_is_writable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_is_writable
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2145,7 +2145,7 @@ pub unsafe fn zif_phar_is_writable(
             filename,
             filename_len,
             9 as ::core::ffi::c_int,
-            phar_globals.orig_is_writable,
+            (*phar_globals.as_ptr()).orig_is_writable,
             execute_data,
             return_value,
         );
@@ -2155,8 +2155,8 @@ pub unsafe fn zif_phar_is_readable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_is_readable
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2177,7 +2177,7 @@ pub unsafe fn zif_phar_is_readable(
             filename,
             filename_len,
             10 as ::core::ffi::c_int,
-            phar_globals.orig_is_readable,
+            (*phar_globals.as_ptr()).orig_is_readable,
             execute_data,
             return_value,
         );
@@ -2187,8 +2187,8 @@ pub unsafe fn zif_phar_is_executable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_is_executable
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2209,7 +2209,7 @@ pub unsafe fn zif_phar_is_executable(
             filename,
             filename_len,
             11 as ::core::ffi::c_int,
-            phar_globals.orig_is_executable,
+            (*phar_globals.as_ptr()).orig_is_executable,
             execute_data,
             return_value,
         );
@@ -2219,8 +2219,8 @@ pub unsafe fn zif_phar_file_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_file_exists
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2241,7 +2241,7 @@ pub unsafe fn zif_phar_file_exists(
             filename,
             filename_len,
             15 as ::core::ffi::c_int,
-            phar_globals.orig_file_exists,
+            (*phar_globals.as_ptr()).orig_file_exists,
             execute_data,
             return_value,
         );
@@ -2251,8 +2251,8 @@ pub unsafe fn zif_phar_is_dir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_is_dir
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2273,7 +2273,7 @@ pub unsafe fn zif_phar_is_dir(
             filename,
             filename_len,
             13 as ::core::ffi::c_int,
-            phar_globals.orig_is_dir,
+            (*phar_globals.as_ptr()).orig_is_dir,
             execute_data,
             return_value,
         );
@@ -2287,9 +2287,9 @@ pub unsafe fn zif_phar_is_file(
         ::core::ffi::c_char,
     >();
     let mut filename_len: size_t = 0;
-    if phar_globals.intercepted {
-        if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
-            && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
+    if (*phar_globals.as_ptr()).intercepted {
+        if !(php_zend_type_core::flags_are_clear((*phar_globals.as_ptr()).phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
+            && zend_hash_num_elements(&(*phar_globals.as_ptr()).phar_fname_map) == 0
             && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
@@ -2414,7 +2414,7 @@ pub unsafe fn zif_phar_is_file(
             }
         }
     }
-    phar_globals
+    phar_globals.get()
         .orig_is_file
         .expect("non-null function pointer")(execute_data, return_value);
 }
@@ -2426,9 +2426,9 @@ pub unsafe fn zif_phar_is_link(
         ::core::ffi::c_char,
     >();
     let mut filename_len: size_t = 0;
-    if phar_globals.intercepted {
-        if !(php_zend_type_core::flags_are_clear(phar_globals.phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
-            && zend_hash_num_elements(&phar_globals.phar_fname_map) == 0
+    if (*phar_globals.as_ptr()).intercepted {
+        if !(php_zend_type_core::flags_are_clear((*phar_globals.as_ptr()).phar_fname_map.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)
+            && zend_hash_num_elements(&(*phar_globals.as_ptr()).phar_fname_map) == 0
             && !(php_zend_type_core::flags_are_clear((*cached_phars.as_ptr()).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t)))
         {
             if !(zend_parse_parameters_ex(
@@ -2552,7 +2552,7 @@ pub unsafe fn zif_phar_is_link(
             }
         }
     }
-    phar_globals
+    phar_globals.get()
         .orig_is_link
         .expect("non-null function pointer")(execute_data, return_value);
 }
@@ -2560,8 +2560,8 @@ pub unsafe fn zif_phar_lstat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_lstat
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2582,7 +2582,7 @@ pub unsafe fn zif_phar_lstat(
             filename,
             filename_len,
             16 as ::core::ffi::c_int,
-            phar_globals.orig_lstat,
+            (*phar_globals.as_ptr()).orig_lstat,
             execute_data,
             return_value,
         );
@@ -2592,8 +2592,8 @@ pub unsafe fn zif_phar_stat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !phar_globals.intercepted {
-        phar_globals
+    if !(*phar_globals.as_ptr()).intercepted {
+        phar_globals.get()
             .orig_stat
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
@@ -2614,25 +2614,25 @@ pub unsafe fn zif_phar_stat(
             filename,
             filename_len,
             17 as ::core::ffi::c_int,
-            phar_globals.orig_stat,
+            (*phar_globals.as_ptr()).orig_stat,
             execute_data,
             return_value,
         );
     };
 }
 pub unsafe fn phar_intercept_functions() {
-    if !phar_globals.request_init {
-        phar_globals.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        phar_globals.cwd_len = 0 as uint32_t;
+    if !(*phar_globals.as_ptr()).request_init {
+        (*phar_globals.as_ptr()).cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
+        (*phar_globals.as_ptr()).cwd_len = 0 as uint32_t;
     }
-    phar_globals.intercepted = true;
+    (*phar_globals.as_ptr()).intercepted = true;
 }
 pub unsafe fn phar_release_functions() {
-    phar_globals.intercepted = false;
+    (*phar_globals.as_ptr()).intercepted = false;
 }
 pub unsafe fn phar_intercept_functions_init() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    phar_globals.orig_fopen = None;
+    (*phar_globals.as_ptr()).orig_fopen = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"fopen\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2640,13 +2640,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_fopen = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_fopen = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fopen
                ,
         );
     }
-    phar_globals.orig_file_get_contents = None;
+    (*phar_globals.as_ptr()).orig_file_get_contents = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"file_get_contents\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2654,13 +2654,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_file_get_contents = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_file_get_contents = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_file_get_contents
                ,
         );
     }
-    phar_globals.orig_is_file = None;
+    (*phar_globals.as_ptr()).orig_is_file = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"is_file\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2668,13 +2668,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_is_file = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_is_file = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_file
                ,
         );
     }
-    phar_globals.orig_is_link = None;
+    (*phar_globals.as_ptr()).orig_is_link = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"is_link\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2682,13 +2682,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_is_link = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_is_link = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_link
                ,
         );
     }
-    phar_globals.orig_is_dir = None;
+    (*phar_globals.as_ptr()).orig_is_dir = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"is_dir\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2696,13 +2696,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_is_dir = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_is_dir = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_dir
                ,
         );
     }
-    phar_globals.orig_opendir = None;
+    (*phar_globals.as_ptr()).orig_opendir = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"opendir\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2710,13 +2710,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_opendir = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_opendir = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_opendir
                ,
         );
     }
-    phar_globals.orig_file_exists = None;
+    (*phar_globals.as_ptr()).orig_file_exists = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"file_exists\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2724,13 +2724,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_file_exists = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_file_exists = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_file_exists
                ,
         );
     }
-    phar_globals.orig_fileperms = None;
+    (*phar_globals.as_ptr()).orig_fileperms = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"fileperms\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2738,13 +2738,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_fileperms = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_fileperms = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileperms
                ,
         );
     }
-    phar_globals.orig_fileinode = None;
+    (*phar_globals.as_ptr()).orig_fileinode = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"fileinode\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2752,13 +2752,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_fileinode = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_fileinode = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileinode
                ,
         );
     }
-    phar_globals.orig_filesize = None;
+    (*phar_globals.as_ptr()).orig_filesize = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"filesize\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2766,13 +2766,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_filesize = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_filesize = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filesize
                ,
         );
     }
-    phar_globals.orig_fileowner = None;
+    (*phar_globals.as_ptr()).orig_fileowner = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"fileowner\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2780,13 +2780,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_fileowner = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_fileowner = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileowner
                ,
         );
     }
-    phar_globals.orig_filegroup = None;
+    (*phar_globals.as_ptr()).orig_filegroup = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"filegroup\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2794,13 +2794,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_filegroup = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_filegroup = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filegroup
                ,
         );
     }
-    phar_globals.orig_fileatime = None;
+    (*phar_globals.as_ptr()).orig_fileatime = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"fileatime\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2808,13 +2808,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_fileatime = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_fileatime = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_fileatime
                ,
         );
     }
-    phar_globals.orig_filemtime = None;
+    (*phar_globals.as_ptr()).orig_filemtime = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"filemtime\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2822,13 +2822,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_filemtime = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_filemtime = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filemtime
                ,
         );
     }
-    phar_globals.orig_filectime = None;
+    (*phar_globals.as_ptr()).orig_filectime = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"filectime\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2836,13 +2836,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_filectime = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_filectime = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filectime
                ,
         );
     }
-    phar_globals.orig_filetype = None;
+    (*phar_globals.as_ptr()).orig_filetype = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"filetype\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2850,13 +2850,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_filetype = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_filetype = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_filetype
                ,
         );
     }
-    phar_globals.orig_is_writable = None;
+    (*phar_globals.as_ptr()).orig_is_writable = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"is_writable\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2864,13 +2864,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_is_writable = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_is_writable = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_writable
                ,
         );
     }
-    phar_globals.orig_is_readable = None;
+    (*phar_globals.as_ptr()).orig_is_readable = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"is_readable\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2878,13 +2878,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_is_readable = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_is_readable = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_readable
                ,
         );
     }
-    phar_globals.orig_is_executable = None;
+    (*phar_globals.as_ptr()).orig_is_executable = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"is_executable\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2892,13 +2892,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_is_executable = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_is_executable = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_is_executable
                ,
         );
     }
-    phar_globals.orig_lstat = None;
+    (*phar_globals.as_ptr()).orig_lstat = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"lstat\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2906,13 +2906,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_lstat = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_lstat = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_lstat
                ,
         );
     }
-    phar_globals.orig_stat = None;
+    (*phar_globals.as_ptr()).orig_stat = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"stat\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2920,13 +2920,13 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_stat = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_stat = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_stat
                ,
         );
     }
-    phar_globals.orig_readfile = None;
+    (*phar_globals.as_ptr()).orig_readfile = None;
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"readfile\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2934,17 +2934,17 @@ pub unsafe fn phar_intercept_functions_init() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        phar_globals.orig_readfile = (*orig).internal_function.handler;
+        (*phar_globals.as_ptr()).orig_readfile = (*orig).internal_function.handler;
         (*orig).internal_function.handler = Some(
             zif_phar_readfile
                ,
         );
     }
-    phar_globals.intercepted = false;
+    (*phar_globals.as_ptr()).intercepted = false;
 }
 pub unsafe fn phar_intercept_functions_shutdown() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if phar_globals.orig_fopen.is_some()
+    if (*phar_globals.as_ptr()).orig_fopen.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -2955,10 +2955,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_fopen;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_fopen;
     }
-    phar_globals.orig_fopen = None;
-    if phar_globals.orig_file_get_contents.is_some()
+    (*phar_globals.as_ptr()).orig_fopen = None;
+    if (*phar_globals.as_ptr()).orig_file_get_contents.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -2969,10 +2969,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_file_get_contents;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_file_get_contents;
     }
-    phar_globals.orig_file_get_contents = None;
-    if phar_globals.orig_is_file.is_some()
+    (*phar_globals.as_ptr()).orig_file_get_contents = None;
+    if (*phar_globals.as_ptr()).orig_is_file.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -2983,10 +2983,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_is_file;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_is_file;
     }
-    phar_globals.orig_is_file = None;
-    if phar_globals.orig_is_link.is_some()
+    (*phar_globals.as_ptr()).orig_is_file = None;
+    if (*phar_globals.as_ptr()).orig_is_link.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -2997,10 +2997,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_is_link;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_is_link;
     }
-    phar_globals.orig_is_link = None;
-    if phar_globals.orig_is_dir.is_some()
+    (*phar_globals.as_ptr()).orig_is_link = None;
+    if (*phar_globals.as_ptr()).orig_is_dir.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3011,10 +3011,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_is_dir;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_is_dir;
     }
-    phar_globals.orig_is_dir = None;
-    if phar_globals.orig_opendir.is_some()
+    (*phar_globals.as_ptr()).orig_is_dir = None;
+    if (*phar_globals.as_ptr()).orig_opendir.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3025,10 +3025,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_opendir;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_opendir;
     }
-    phar_globals.orig_opendir = None;
-    if phar_globals.orig_file_exists.is_some()
+    (*phar_globals.as_ptr()).orig_opendir = None;
+    if (*phar_globals.as_ptr()).orig_file_exists.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3039,10 +3039,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_file_exists;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_file_exists;
     }
-    phar_globals.orig_file_exists = None;
-    if phar_globals.orig_fileperms.is_some()
+    (*phar_globals.as_ptr()).orig_file_exists = None;
+    if (*phar_globals.as_ptr()).orig_fileperms.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3053,10 +3053,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_fileperms;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_fileperms;
     }
-    phar_globals.orig_fileperms = None;
-    if phar_globals.orig_fileinode.is_some()
+    (*phar_globals.as_ptr()).orig_fileperms = None;
+    if (*phar_globals.as_ptr()).orig_fileinode.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3067,10 +3067,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_fileinode;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_fileinode;
     }
-    phar_globals.orig_fileinode = None;
-    if phar_globals.orig_filesize.is_some()
+    (*phar_globals.as_ptr()).orig_fileinode = None;
+    if (*phar_globals.as_ptr()).orig_filesize.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3081,10 +3081,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_filesize;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_filesize;
     }
-    phar_globals.orig_filesize = None;
-    if phar_globals.orig_fileowner.is_some()
+    (*phar_globals.as_ptr()).orig_filesize = None;
+    if (*phar_globals.as_ptr()).orig_fileowner.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3095,10 +3095,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_fileowner;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_fileowner;
     }
-    phar_globals.orig_fileowner = None;
-    if phar_globals.orig_filegroup.is_some()
+    (*phar_globals.as_ptr()).orig_fileowner = None;
+    if (*phar_globals.as_ptr()).orig_filegroup.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3109,10 +3109,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_filegroup;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_filegroup;
     }
-    phar_globals.orig_filegroup = None;
-    if phar_globals.orig_fileatime.is_some()
+    (*phar_globals.as_ptr()).orig_filegroup = None;
+    if (*phar_globals.as_ptr()).orig_fileatime.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3123,10 +3123,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_fileatime;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_fileatime;
     }
-    phar_globals.orig_fileatime = None;
-    if phar_globals.orig_filemtime.is_some()
+    (*phar_globals.as_ptr()).orig_fileatime = None;
+    if (*phar_globals.as_ptr()).orig_filemtime.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3137,10 +3137,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_filemtime;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_filemtime;
     }
-    phar_globals.orig_filemtime = None;
-    if phar_globals.orig_filectime.is_some()
+    (*phar_globals.as_ptr()).orig_filemtime = None;
+    if (*phar_globals.as_ptr()).orig_filectime.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3151,10 +3151,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_filectime;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_filectime;
     }
-    phar_globals.orig_filectime = None;
-    if phar_globals.orig_filetype.is_some()
+    (*phar_globals.as_ptr()).orig_filectime = None;
+    if (*phar_globals.as_ptr()).orig_filetype.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3165,10 +3165,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_filetype;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_filetype;
     }
-    phar_globals.orig_filetype = None;
-    if phar_globals.orig_is_writable.is_some()
+    (*phar_globals.as_ptr()).orig_filetype = None;
+    if (*phar_globals.as_ptr()).orig_is_writable.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3179,10 +3179,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_is_writable;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_is_writable;
     }
-    phar_globals.orig_is_writable = None;
-    if phar_globals.orig_is_readable.is_some()
+    (*phar_globals.as_ptr()).orig_is_writable = None;
+    if (*phar_globals.as_ptr()).orig_is_readable.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3193,10 +3193,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_is_readable;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_is_readable;
     }
-    phar_globals.orig_is_readable = None;
-    if phar_globals.orig_is_executable.is_some()
+    (*phar_globals.as_ptr()).orig_is_readable = None;
+    if (*phar_globals.as_ptr()).orig_is_executable.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3207,10 +3207,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_is_executable;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_is_executable;
     }
-    phar_globals.orig_is_executable = None;
-    if phar_globals.orig_lstat.is_some()
+    (*phar_globals.as_ptr()).orig_is_executable = None;
+    if (*phar_globals.as_ptr()).orig_lstat.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3221,10 +3221,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_lstat;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_lstat;
     }
-    phar_globals.orig_lstat = None;
-    if phar_globals.orig_stat.is_some()
+    (*phar_globals.as_ptr()).orig_lstat = None;
+    if (*phar_globals.as_ptr()).orig_stat.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3235,10 +3235,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_stat;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_stat;
     }
-    phar_globals.orig_stat = None;
-    if phar_globals.orig_readfile.is_some()
+    (*phar_globals.as_ptr()).orig_stat = None;
+    if (*phar_globals.as_ptr()).orig_readfile.is_some()
         && {
             orig = zend_hash_str_find_ptr(
                 (*compiler_globals.as_ptr()).function_table,
@@ -3249,10 +3249,10 @@ pub unsafe fn phar_intercept_functions_shutdown() {
             php_zend_type_core::ptr_is_present(orig.is_null())
         }
     {
-        (*orig).internal_function.handler = phar_globals.orig_readfile;
+        (*orig).internal_function.handler = (*phar_globals.as_ptr()).orig_readfile;
     }
-    phar_globals.orig_readfile = None;
-    phar_globals.intercepted = false;
+    (*phar_globals.as_ptr()).orig_readfile = None;
+    (*phar_globals.as_ptr()).intercepted = false;
 }
 static phar_orig_functions: php_zend_helpers::SyncCell<_phar_orig_functions> = php_zend_helpers::SyncCell::new(_phar_orig_functions {
     orig_fopen: None,
@@ -3279,52 +3279,52 @@ static phar_orig_functions: php_zend_helpers::SyncCell<_phar_orig_functions> = p
     orig_stat: None,
 });
 pub unsafe fn phar_save_orig_functions() {
-    (*phar_orig_functions.as_ptr()).orig_fopen = phar_globals.orig_fopen;
-    (*phar_orig_functions.as_ptr()).orig_file_get_contents = phar_globals.orig_file_get_contents;
-    (*phar_orig_functions.as_ptr()).orig_is_file = phar_globals.orig_is_file;
-    (*phar_orig_functions.as_ptr()).orig_is_link = phar_globals.orig_is_link;
-    (*phar_orig_functions.as_ptr()).orig_is_dir = phar_globals.orig_is_dir;
-    (*phar_orig_functions.as_ptr()).orig_opendir = phar_globals.orig_opendir;
-    (*phar_orig_functions.as_ptr()).orig_file_exists = phar_globals.orig_file_exists;
-    (*phar_orig_functions.as_ptr()).orig_fileperms = phar_globals.orig_fileperms;
-    (*phar_orig_functions.as_ptr()).orig_fileinode = phar_globals.orig_fileinode;
-    (*phar_orig_functions.as_ptr()).orig_filesize = phar_globals.orig_filesize;
-    (*phar_orig_functions.as_ptr()).orig_fileowner = phar_globals.orig_fileowner;
-    (*phar_orig_functions.as_ptr()).orig_filegroup = phar_globals.orig_filegroup;
-    (*phar_orig_functions.as_ptr()).orig_fileatime = phar_globals.orig_fileatime;
-    (*phar_orig_functions.as_ptr()).orig_filemtime = phar_globals.orig_filemtime;
-    (*phar_orig_functions.as_ptr()).orig_filectime = phar_globals.orig_filectime;
-    (*phar_orig_functions.as_ptr()).orig_filetype = phar_globals.orig_filetype;
-    (*phar_orig_functions.as_ptr()).orig_is_writable = phar_globals.orig_is_writable;
-    (*phar_orig_functions.as_ptr()).orig_is_readable = phar_globals.orig_is_readable;
-    (*phar_orig_functions.as_ptr()).orig_is_executable = phar_globals.orig_is_executable;
-    (*phar_orig_functions.as_ptr()).orig_lstat = phar_globals.orig_lstat;
-    (*phar_orig_functions.as_ptr()).orig_readfile = phar_globals.orig_readfile;
-    (*phar_orig_functions.as_ptr()).orig_stat = phar_globals.orig_stat;
+    (*phar_orig_functions.as_ptr()).orig_fopen = (*phar_globals.as_ptr()).orig_fopen;
+    (*phar_orig_functions.as_ptr()).orig_file_get_contents = (*phar_globals.as_ptr()).orig_file_get_contents;
+    (*phar_orig_functions.as_ptr()).orig_is_file = (*phar_globals.as_ptr()).orig_is_file;
+    (*phar_orig_functions.as_ptr()).orig_is_link = (*phar_globals.as_ptr()).orig_is_link;
+    (*phar_orig_functions.as_ptr()).orig_is_dir = (*phar_globals.as_ptr()).orig_is_dir;
+    (*phar_orig_functions.as_ptr()).orig_opendir = (*phar_globals.as_ptr()).orig_opendir;
+    (*phar_orig_functions.as_ptr()).orig_file_exists = (*phar_globals.as_ptr()).orig_file_exists;
+    (*phar_orig_functions.as_ptr()).orig_fileperms = (*phar_globals.as_ptr()).orig_fileperms;
+    (*phar_orig_functions.as_ptr()).orig_fileinode = (*phar_globals.as_ptr()).orig_fileinode;
+    (*phar_orig_functions.as_ptr()).orig_filesize = (*phar_globals.as_ptr()).orig_filesize;
+    (*phar_orig_functions.as_ptr()).orig_fileowner = (*phar_globals.as_ptr()).orig_fileowner;
+    (*phar_orig_functions.as_ptr()).orig_filegroup = (*phar_globals.as_ptr()).orig_filegroup;
+    (*phar_orig_functions.as_ptr()).orig_fileatime = (*phar_globals.as_ptr()).orig_fileatime;
+    (*phar_orig_functions.as_ptr()).orig_filemtime = (*phar_globals.as_ptr()).orig_filemtime;
+    (*phar_orig_functions.as_ptr()).orig_filectime = (*phar_globals.as_ptr()).orig_filectime;
+    (*phar_orig_functions.as_ptr()).orig_filetype = (*phar_globals.as_ptr()).orig_filetype;
+    (*phar_orig_functions.as_ptr()).orig_is_writable = (*phar_globals.as_ptr()).orig_is_writable;
+    (*phar_orig_functions.as_ptr()).orig_is_readable = (*phar_globals.as_ptr()).orig_is_readable;
+    (*phar_orig_functions.as_ptr()).orig_is_executable = (*phar_globals.as_ptr()).orig_is_executable;
+    (*phar_orig_functions.as_ptr()).orig_lstat = (*phar_globals.as_ptr()).orig_lstat;
+    (*phar_orig_functions.as_ptr()).orig_readfile = (*phar_globals.as_ptr()).orig_readfile;
+    (*phar_orig_functions.as_ptr()).orig_stat = (*phar_globals.as_ptr()).orig_stat;
 }
 pub unsafe fn phar_restore_orig_functions() {
-    phar_globals.orig_fopen = (*phar_orig_functions.as_ptr()).orig_fopen;
-    phar_globals.orig_file_get_contents = (*phar_orig_functions.as_ptr()).orig_file_get_contents;
-    phar_globals.orig_is_file = (*phar_orig_functions.as_ptr()).orig_is_file;
-    phar_globals.orig_is_link = (*phar_orig_functions.as_ptr()).orig_is_link;
-    phar_globals.orig_is_dir = (*phar_orig_functions.as_ptr()).orig_is_dir;
-    phar_globals.orig_opendir = (*phar_orig_functions.as_ptr()).orig_opendir;
-    phar_globals.orig_file_exists = (*phar_orig_functions.as_ptr()).orig_file_exists;
-    phar_globals.orig_fileperms = (*phar_orig_functions.as_ptr()).orig_fileperms;
-    phar_globals.orig_fileinode = (*phar_orig_functions.as_ptr()).orig_fileinode;
-    phar_globals.orig_filesize = (*phar_orig_functions.as_ptr()).orig_filesize;
-    phar_globals.orig_fileowner = (*phar_orig_functions.as_ptr()).orig_fileowner;
-    phar_globals.orig_filegroup = (*phar_orig_functions.as_ptr()).orig_filegroup;
-    phar_globals.orig_fileatime = (*phar_orig_functions.as_ptr()).orig_fileatime;
-    phar_globals.orig_filemtime = (*phar_orig_functions.as_ptr()).orig_filemtime;
-    phar_globals.orig_filectime = (*phar_orig_functions.as_ptr()).orig_filectime;
-    phar_globals.orig_filetype = (*phar_orig_functions.as_ptr()).orig_filetype;
-    phar_globals.orig_is_writable = (*phar_orig_functions.as_ptr()).orig_is_writable;
-    phar_globals.orig_is_readable = (*phar_orig_functions.as_ptr()).orig_is_readable;
-    phar_globals.orig_is_executable = (*phar_orig_functions.as_ptr()).orig_is_executable;
-    phar_globals.orig_lstat = (*phar_orig_functions.as_ptr()).orig_lstat;
-    phar_globals.orig_readfile = (*phar_orig_functions.as_ptr()).orig_readfile;
-    phar_globals.orig_stat = (*phar_orig_functions.as_ptr()).orig_stat;
+    (*phar_globals.as_ptr()).orig_fopen = (*phar_orig_functions.as_ptr()).orig_fopen;
+    (*phar_globals.as_ptr()).orig_file_get_contents = (*phar_orig_functions.as_ptr()).orig_file_get_contents;
+    (*phar_globals.as_ptr()).orig_is_file = (*phar_orig_functions.as_ptr()).orig_is_file;
+    (*phar_globals.as_ptr()).orig_is_link = (*phar_orig_functions.as_ptr()).orig_is_link;
+    (*phar_globals.as_ptr()).orig_is_dir = (*phar_orig_functions.as_ptr()).orig_is_dir;
+    (*phar_globals.as_ptr()).orig_opendir = (*phar_orig_functions.as_ptr()).orig_opendir;
+    (*phar_globals.as_ptr()).orig_file_exists = (*phar_orig_functions.as_ptr()).orig_file_exists;
+    (*phar_globals.as_ptr()).orig_fileperms = (*phar_orig_functions.as_ptr()).orig_fileperms;
+    (*phar_globals.as_ptr()).orig_fileinode = (*phar_orig_functions.as_ptr()).orig_fileinode;
+    (*phar_globals.as_ptr()).orig_filesize = (*phar_orig_functions.as_ptr()).orig_filesize;
+    (*phar_globals.as_ptr()).orig_fileowner = (*phar_orig_functions.as_ptr()).orig_fileowner;
+    (*phar_globals.as_ptr()).orig_filegroup = (*phar_orig_functions.as_ptr()).orig_filegroup;
+    (*phar_globals.as_ptr()).orig_fileatime = (*phar_orig_functions.as_ptr()).orig_fileatime;
+    (*phar_globals.as_ptr()).orig_filemtime = (*phar_orig_functions.as_ptr()).orig_filemtime;
+    (*phar_globals.as_ptr()).orig_filectime = (*phar_orig_functions.as_ptr()).orig_filectime;
+    (*phar_globals.as_ptr()).orig_filetype = (*phar_orig_functions.as_ptr()).orig_filetype;
+    (*phar_globals.as_ptr()).orig_is_writable = (*phar_orig_functions.as_ptr()).orig_is_writable;
+    (*phar_globals.as_ptr()).orig_is_readable = (*phar_orig_functions.as_ptr()).orig_is_readable;
+    (*phar_globals.as_ptr()).orig_is_executable = (*phar_orig_functions.as_ptr()).orig_is_executable;
+    (*phar_globals.as_ptr()).orig_lstat = (*phar_orig_functions.as_ptr()).orig_lstat;
+    (*phar_globals.as_ptr()).orig_readfile = (*phar_orig_functions.as_ptr()).orig_readfile;
+    (*phar_globals.as_ptr()).orig_stat = (*phar_orig_functions.as_ptr()).orig_stat;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

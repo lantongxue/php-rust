@@ -486,16 +486,16 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
     let mut prompt_escape: *const ::core::ffi::c_char = phpdbg_get_prompt();
     let mut prompt_escape_len: size_t = strlen(prompt_escape);
     let mut prompt_len: size_t = strlen(
-        phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize],
+        (*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize],
     );
-    let mut bold_on_escape: *const ::core::ffi::c_char = if phpdbg_globals.flags
+    let mut bold_on_escape: *const ::core::ffi::c_char = if (*phpdbg_globals.as_ptr()).flags
         as ::core::ffi::c_ulonglong & PHPDBG_IS_COLOURED != 0
     {
         b"\x1B[1m\0" as *const u8 as *const ::core::ffi::c_char
     } else {
         b"\0" as *const u8 as *const ::core::ffi::c_char
     };
-    let mut bold_off_escape: *const ::core::ffi::c_char = if phpdbg_globals.flags
+    let mut bold_off_escape: *const ::core::ffi::c_char = if (*phpdbg_globals.as_ptr()).flags
         as ::core::ffi::c_ulonglong & PHPDBG_IS_COLOURED != 0
     {
         b"\x1B[0m\0" as *const u8 as *const ::core::ffi::c_char
@@ -691,14 +691,14 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
     if q.offset_from(new) as ::core::ffi::c_long > size as ::core::ffi::c_long {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Output overrun of %u bytes\0" as *const u8 as *const ::core::ffi::c_char,
             (q.offset_from(new) as ::core::ffi::c_long - size as ::core::ffi::c_long)
                 as uint32_t,
         );
     }
     phpdbg_out_internal(
-        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b"%s\n\0" as *const u8 as *const ::core::ffi::c_char,
         new,
     );
@@ -842,7 +842,7 @@ pub unsafe fn phpdbg_do_help(
             } else {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Internal help error, non-unique alias \"%c\"\0" as *const u8
                         as *const ::core::ffi::c_char,
                     *(*param).str_0.wrapping_offset(0 as ::core::ffi::c_int as isize)
@@ -867,7 +867,7 @@ pub unsafe fn phpdbg_do_help(
             } else {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"No help topic found for %s\0" as *const u8
                         as *const ::core::ffi::c_char,
                     (*param).str_0,
@@ -885,7 +885,7 @@ pub unsafe fn phpdbg_do_help_aliases(
     let mut len: ::core::ffi::c_int = 0;
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
-        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b"Below are the aliased, short versions of all supported commands\0" as *const u8
             as *const ::core::ffi::c_char,
     );
@@ -896,7 +896,7 @@ pub unsafe fn phpdbg_do_help_aliases(
         {
             phpdbg_print(
                 P_WRITELN as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b" %c     %-20s  %s\0" as *const u8 as *const ::core::ffi::c_char,
                 (*c).alias as ::core::ffi::c_int,
                 (*c).name,
@@ -910,7 +910,7 @@ pub unsafe fn phpdbg_do_help_aliases(
                     if php_zend_type_core::value_is_nonzero((*c_sub).alias) {
                         phpdbg_print(
                             P_WRITELN as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b" %c %c   %s %-*s  %s\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*c).alias as ::core::ffi::c_int,
@@ -935,7 +935,7 @@ pub unsafe fn phpdbg_do_help_aliases(
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
-        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b" %c     %-20s  %s\n\0" as *const u8 as *const ::core::ffi::c_char,
         (*c).alias as ::core::ffi::c_int,
         (*c).name,
@@ -948,7 +948,7 @@ pub unsafe fn phpdbg_do_help_aliases(
         if php_zend_type_core::value_is_nonzero((*c_sub).alias) {
             phpdbg_print(
                 P_WRITELN as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b" %c %c   %s %-*s  %s\0" as *const u8 as *const ::core::ffi::c_char,
                 (*c).alias as ::core::ffi::c_int,
                 (*c_sub).alias as ::core::ffi::c_int,

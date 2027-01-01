@@ -593,23 +593,23 @@ pub unsafe extern "C" fn xdebug_filter_run_internal(
 pub unsafe extern "C" fn xdebug_filter_run(mut fse: *mut function_stack_entry) {
     (*fse).filtered_stack = 0 as ::core::ffi::c_uchar;
     (*fse).filtered_tracing = 0 as ::core::ffi::c_uchar;
-    if xdebug_globals.globals.base.filter_type_stack != XDEBUG_FILTER_NONE as zend_long {
+    if (*xdebug_globals.as_ptr()).globals.base.filter_type_stack != XDEBUG_FILTER_NONE as zend_long {
         xdebug_filter_run_internal(
             fse,
             XDEBUG_FILTER_STACK,
             &raw mut (*fse).filtered_stack,
-            xdebug_globals.globals.base.filter_type_stack as ::core::ffi::c_int,
-            xdebug_globals.globals.base.filters_stack,
+            (*xdebug_globals.as_ptr()).globals.base.filter_type_stack as ::core::ffi::c_int,
+            (*xdebug_globals.as_ptr()).globals.base.filters_stack,
         );
     }
-    if xdebug_globals.globals.base.filter_type_tracing != XDEBUG_FILTER_NONE as zend_long
+    if (*xdebug_globals.as_ptr()).globals.base.filter_type_tracing != XDEBUG_FILTER_NONE as zend_long
     {
         xdebug_filter_run_internal(
             fse,
             XDEBUG_FILTER_TRACING,
             &raw mut (*fse).filtered_tracing,
-            xdebug_globals.globals.base.filter_type_tracing as ::core::ffi::c_int,
-            xdebug_globals.globals.base.filters_tracing,
+            (*xdebug_globals.as_ptr()).globals.base.filter_type_tracing as ::core::ffi::c_int,
+            (*xdebug_globals.as_ptr()).globals.base.filters_tracing,
         );
     }
 }
@@ -653,8 +653,8 @@ pub unsafe fn zif_xdebug_set_filter(
                 );
                 return;
             }
-            filter_list = &raw mut xdebug_globals.globals.base.filters_code_coverage;
-            xdebug_globals.globals.base.filter_type_code_coverage = XDEBUG_FILTER_NONE
+            filter_list = &raw mut (*xdebug_globals.as_ptr()).globals.base.filters_code_coverage;
+            (*xdebug_globals.as_ptr()).globals.base.filter_type_code_coverage = XDEBUG_FILTER_NONE
                 as zend_long;
             if filter_type == XDEBUG_NAMESPACE_INCLUDE as zend_long
                 || filter_type == XDEBUG_NAMESPACE_EXCLUDE as zend_long
@@ -685,8 +685,8 @@ pub unsafe fn zif_xdebug_set_filter(
                 );
                 return;
             }
-            filter_list = &raw mut xdebug_globals.globals.base.filters_stack;
-            xdebug_globals.globals.base.filter_type_stack = XDEBUG_FILTER_NONE
+            filter_list = &raw mut (*xdebug_globals.as_ptr()).globals.base.filters_stack;
+            (*xdebug_globals.as_ptr()).globals.base.filter_type_stack = XDEBUG_FILTER_NONE
                 as zend_long;
         }
         768 => {
@@ -707,8 +707,8 @@ pub unsafe fn zif_xdebug_set_filter(
                 );
                 return;
             }
-            filter_list = &raw mut xdebug_globals.globals.base.filters_tracing;
-            xdebug_globals.globals.base.filter_type_tracing = XDEBUG_FILTER_NONE
+            filter_list = &raw mut (*xdebug_globals.as_ptr()).globals.base.filters_tracing;
+            (*xdebug_globals.as_ptr()).globals.base.filter_type_tracing = XDEBUG_FILTER_NONE
                 as zend_long;
         }
         _ => {
@@ -728,13 +728,13 @@ pub unsafe fn zif_xdebug_set_filter(
     {
         match filter_group {
             256 => {
-                xdebug_globals.globals.base.filter_type_code_coverage = filter_type;
+                (*xdebug_globals.as_ptr()).globals.base.filter_type_code_coverage = filter_type;
             }
             512 => {
-                xdebug_globals.globals.base.filter_type_stack = filter_type;
+                (*xdebug_globals.as_ptr()).globals.base.filter_type_stack = filter_type;
             }
             768 => {
-                xdebug_globals.globals.base.filter_type_tracing = filter_type;
+                (*xdebug_globals.as_ptr()).globals.base.filter_type_tracing = filter_type;
             }
             _ => {}
         }

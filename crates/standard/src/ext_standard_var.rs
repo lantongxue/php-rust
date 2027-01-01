@@ -813,7 +813,7 @@ unsafe fn php_object_property_dump(
             php_output_write(&raw mut (*key).val as *mut ::core::ffi::c_char, (*key).len);
             php_printf(crate::var_core::dump_quote_literal().as_ptr() as *const ::core::ffi::c_char);
         }
-        zend_write.expect("non-null function pointer")(
+        (*zend_write.as_ptr()).expect("non-null function pointer")(
             crate::var_core::dump_arrow_literal().as_ptr() as *const ::core::ffi::c_char,
             strlen(crate::var_core::dump_arrow_literal().as_ptr() as *const ::core::ffi::c_char),
         );
@@ -1357,7 +1357,7 @@ unsafe fn zval_object_property_dump(
                 );
             }
         }
-        zend_write.expect("non-null function pointer")(
+        (*zend_write.as_ptr()).expect("non-null function pointer")(
             crate::var_core::debug_arrow_literal().as_ptr() as *const ::core::ffi::c_char,
             crate::var_core::debug_arrow_literal().len() - 1,
         );

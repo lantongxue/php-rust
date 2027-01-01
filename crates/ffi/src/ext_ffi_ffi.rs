@@ -15659,7 +15659,7 @@ unsafe fn zend_ffi_enable_displayer_cb(
     if ffi_globals.restriction as ::core::ffi::c_uint
         == ZEND_FFI_PRELOAD as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        zend_write
+        zend_write.get()
             .expect(
                 "non-null function pointer",
             )(
@@ -15669,7 +15669,7 @@ unsafe fn zend_ffi_enable_displayer_cb(
     } else if ffi_globals.restriction as ::core::ffi::c_uint
         == ZEND_FFI_ENABLED as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        zend_write
+        zend_write.get()
             .expect(
                 "non-null function pointer",
             )(
@@ -15677,7 +15677,7 @@ unsafe fn zend_ffi_enable_displayer_cb(
             strlen(b"On\0" as *const u8 as *const ::core::ffi::c_char),
         );
     } else {
-        zend_write
+        zend_write.get()
             .expect(
                 "non-null function pointer",
             )(

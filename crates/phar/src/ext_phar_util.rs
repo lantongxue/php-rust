@@ -562,7 +562,7 @@ pub(crate) unsafe fn phar_get_entrypfp(
     if (*entry).is_persistent() == 0 {
         return (*(*entry).phar).fp;
     }
-    return (*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize)).fp;
+    return (*(*phar_globals.as_ptr()).cached_fp.offset((*(*entry).phar).phar_pos as isize)).fp;
 }
 use php_zend_helpers::phar_get_pharfp;
 
@@ -674,7 +674,7 @@ unsafe fn phar_get_entrypufp(
     if (*entry).is_persistent() == 0 {
         return (*(*entry).phar).ufp;
     }
-    return (*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize)).ufp;
+    return (*(*phar_globals.as_ptr()).cached_fp.offset((*(*entry).phar).phar_pos as isize)).ufp;
 }
 pub unsafe fn phar_get_efp(
     mut entry: *mut phar_entry_info,
@@ -720,24 +720,24 @@ unsafe fn phar_get_fp_offset(
     if (*entry).is_persistent() == 0 {
         return (*entry).offset as zend_off_t;
     }
-    if (*(*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize))
+    if (*(*(*phar_globals.as_ptr()).cached_fp.offset((*(*entry).phar).phar_pos as isize))
         .manifest
         .offset((*entry).manifest_pos as isize))
         .fp_type as ::core::ffi::c_uint
         == PHAR_FP as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        if (*(*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize))
+        if (*(*(*phar_globals.as_ptr()).cached_fp.offset((*(*entry).phar).phar_pos as isize))
             .manifest
             .offset((*entry).manifest_pos as isize))
             .offset == 0
         {
-            (*(*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize))
+            (*(*(*phar_globals.as_ptr()).cached_fp.offset((*(*entry).phar).phar_pos as isize))
                 .manifest
                 .offset((*entry).manifest_pos as isize))
                 .offset = (*entry).offset;
         }
     }
-    return (*(*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize))
+    return (*(*(*phar_globals.as_ptr()).cached_fp.offset((*(*entry).phar).phar_pos as isize))
         .manifest
         .offset((*entry).manifest_pos as isize))
         .offset as zend_off_t;
@@ -968,7 +968,7 @@ pub unsafe fn phar_find_in_include_path(
     } else {
         pphar = &raw mut phar;
     }
-    if !zend_is_executing() || php_zend_type_core::ptr_is_absent(phar_globals.cwd.is_null()) {
+    if !zend_is_executing() || php_zend_type_core::ptr_is_absent((*phar_globals.as_ptr()).cwd.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     let mut fname: *mut zend_string = zend_get_executed_filename_ex();
@@ -983,23 +983,23 @@ pub unsafe fn phar_find_in_include_path(
     let mut length_phar_protocol: size_t = strlen(
         b"phar://\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if php_zend_type_core::ptr_is_present(phar_globals.last_phar.is_null())
+    if php_zend_type_core::ptr_is_present((*phar_globals.as_ptr()).last_phar.is_null())
         && is_file_a_phar_wrapper as ::core::ffi::c_int != 0
         && (*fname).len.wrapping_sub(length_phar_protocol)
-            >= phar_globals.last_phar_name_len as size_t
+            >= (*phar_globals.as_ptr()).last_phar_name_len as size_t
         && memcmp(
             (&raw mut (*fname).val as *mut ::core::ffi::c_char)
                 .offset(length_phar_protocol as isize) as *const ::core::ffi::c_void,
-            phar_globals.last_phar_name as *const ::core::ffi::c_void,
-            phar_globals.last_phar_name_len as size_t,
+            (*phar_globals.as_ptr()).last_phar_name as *const ::core::ffi::c_void,
+            (*phar_globals.as_ptr()).last_phar_name_len as size_t,
         ) == 0
     {
         arch = _estrndup(
-            phar_globals.last_phar_name,
-            phar_globals.last_phar_name_len as size_t,
+            (*phar_globals.as_ptr()).last_phar_name,
+            (*phar_globals.as_ptr()).last_phar_name_len as size_t,
         );
-        arch_len = phar_globals.last_phar_name_len as size_t;
-        phar = phar_globals.last_phar;
+        arch_len = (*phar_globals.as_ptr()).last_phar_name_len as size_t;
+        phar = (*phar_globals.as_ptr()).last_phar;
         current_block = 877975556082354477;
     } else {
         if !is_file_a_phar_wrapper
@@ -1091,7 +1091,7 @@ pub unsafe fn phar_find_in_include_path(
             .wrapping_add(strlen(core_globals.include_path)),
         b"phar://%s/%s%c%s\0" as *const u8 as *const ::core::ffi::c_char,
         arch,
-        phar_globals.cwd,
+        (*phar_globals.as_ptr()).cwd,
         DEFAULT_DIR_SEPARATOR,
         core_globals.include_path,
     );
@@ -1124,11 +1124,11 @@ pub unsafe fn phar_find_in_include_path(
             return ret;
         }
         *pphar = zend_hash_str_find_ptr(
-            &raw mut phar_globals.phar_fname_map,
+            &raw mut (*phar_globals.as_ptr()).phar_fname_map,
             arch,
             arch_len,
         ) as *mut phar_archive_data;
-        if php_zend_type_core::ptr_is_absent((*pphar).is_null()) && phar_globals.manifest_cached as ::core::ffi::c_int != 0
+        if php_zend_type_core::ptr_is_absent((*pphar).is_null()) && (*phar_globals.as_ptr()).manifest_cached as ::core::ffi::c_int != 0
         {
             *pphar = zend_hash_str_find_ptr(cached_phars.as_ptr(), arch, arch_len)
                 as *mut phar_archive_data;
@@ -1309,7 +1309,7 @@ pub unsafe fn phar_get_entry_data(
         return FAILURE;
     }
     if for_write as ::core::ffi::c_int != 0
-        && phar_globals.readonly as ::core::ffi::c_int != 0 && (*phar).is_data() == 0
+        && (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0 && (*phar).is_data() == 0
     {
         if php_zend_type_core::ptr_is_present(error.is_null()) {
             zend_spprintf(
@@ -1342,7 +1342,7 @@ pub unsafe fn phar_get_entry_data(
                 path,
                 path_len,
                 allow_dir,
-                if for_create as ::core::ffi::c_int != 0 && !phar_globals.readonly
+                if for_create as ::core::ffi::c_int != 0 && !(*phar_globals.as_ptr()).readonly
                     && (*phar).is_data() == 0
                 {
                     ::core::ptr::null_mut::<*mut ::core::ffi::c_char>()
@@ -1353,7 +1353,7 @@ pub unsafe fn phar_get_entry_data(
             );
             if php_zend_type_core::ptr_is_absent(entry.is_null()) {
                 if for_create as ::core::ffi::c_int != 0
-                    && (!phar_globals.readonly
+                    && (!(*phar_globals.as_ptr()).readonly
                         || (*phar).is_data() as ::core::ffi::c_int != 0)
                 {
                     return SUCCESS;
@@ -1365,7 +1365,7 @@ pub unsafe fn phar_get_entry_data(
                 phar,
                 path,
                 path_len,
-                if for_create as ::core::ffi::c_int != 0 && !phar_globals.readonly
+                if for_create as ::core::ffi::c_int != 0 && !(*phar_globals.as_ptr()).readonly
                     && (*phar).is_data() == 0
                 {
                     ::core::ptr::null_mut::<*mut ::core::ffi::c_char>()
@@ -1376,7 +1376,7 @@ pub unsafe fn phar_get_entry_data(
             );
             if php_zend_type_core::ptr_is_absent(entry.is_null()) {
                 if for_create as ::core::ffi::c_int != 0
-                    && (!phar_globals.readonly
+                    && (!(*phar_globals.as_ptr()).readonly
                         || (*phar).is_data() as ::core::ffi::c_int != 0)
                 {
                     return SUCCESS;
@@ -2058,7 +2058,7 @@ unsafe fn phar_set_pharfp(
         (*phar).fp = fp;
         return;
     }
-    let ref mut fresh0 = (*phar_globals.cached_fp.offset((*phar).phar_pos as isize)).fp;
+    let ref mut fresh0 = (*(*phar_globals.as_ptr()).cached_fp.offset((*phar).phar_pos as isize)).fp;
     *fresh0 = fp;
 }
 pub unsafe fn phar_open_archive_fp(
@@ -2164,7 +2164,7 @@ unsafe fn phar_set_entrypufp(
         (*(*entry).phar).ufp = fp;
         return;
     }
-    let ref mut fresh1 = (*phar_globals
+    let ref mut fresh1 = (*phar_globals.get()
         .cached_fp
         .offset((*(*entry).phar).phar_pos as isize))
         .ufp;
@@ -2183,7 +2183,7 @@ unsafe fn phar_set_fp_type(
         (*entry).offset = offset as zend_long;
         return;
     }
-    data = (*phar_globals.cached_fp.offset((*(*entry).phar).phar_pos as isize))
+    data = (*(*phar_globals.as_ptr()).cached_fp.offset((*(*entry).phar).phar_pos as isize))
         .manifest
         .offset((*entry).manifest_pos as isize) as *mut phar_entry_fp_info;
     (*data).fp_type = type_0;
@@ -2426,16 +2426,16 @@ pub unsafe fn phar_free_alias(
         return FAILURE;
     }
     if zend_hash_str_del(
-        &raw mut phar_globals.phar_fname_map,
+        &raw mut (*phar_globals.as_ptr()).phar_fname_map,
         (*phar).fname,
         (*phar).fname_len as size_t,
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return FAILURE;
     }
-    phar_globals.last_phar = ::core::ptr::null_mut::<phar_archive_data>();
-    phar_globals.last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    phar_globals.last_phar_name = phar_globals.last_alias;
+    (*phar_globals.as_ptr()).last_phar = ::core::ptr::null_mut::<phar_archive_data>();
+    (*phar_globals.as_ptr()).last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*phar_globals.as_ptr()).last_phar_name = (*phar_globals.as_ptr()).last_alias;
     return SUCCESS;
 }
 pub unsafe fn phar_get_archive(
@@ -2463,20 +2463,20 @@ pub unsafe fn phar_get_archive(
         *error = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     *archive = ::core::ptr::null_mut::<phar_archive_data>();
-    if php_zend_type_core::ptr_is_present(phar_globals.last_phar.is_null())
-        && fname_len == phar_globals.last_phar_name_len as size_t
+    if php_zend_type_core::ptr_is_present((*phar_globals.as_ptr()).last_phar.is_null())
+        && fname_len == (*phar_globals.as_ptr()).last_phar_name_len as size_t
         && memcmp(
             fname as *const ::core::ffi::c_void,
-            phar_globals.last_phar_name as *const ::core::ffi::c_void,
+            (*phar_globals.as_ptr()).last_phar_name as *const ::core::ffi::c_void,
             fname_len,
         ) == 0
     {
-        *archive = phar_globals.last_phar;
+        *archive = (*phar_globals.as_ptr()).last_phar;
         if php_zend_type_core::ptr_is_present(alias.is_null()) && php_zend_type_core::value_is_nonzero(alias_len) {
-            if (*phar_globals.last_phar).is_temporary_alias() == 0
-                && (alias_len != (*phar_globals.last_phar).alias_len as size_t
+            if (*(*phar_globals.as_ptr()).last_phar).is_temporary_alias() == 0
+                && (alias_len != (*(*phar_globals.as_ptr()).last_phar).alias_len as size_t
                     || memcmp(
-                        (*phar_globals.last_phar).alias as *const ::core::ffi::c_void,
+                        (*(*phar_globals.as_ptr()).last_phar).alias as *const ::core::ffi::c_void,
                         alias as *const ::core::ffi::c_void,
                         alias_len,
                     ) != 0)
@@ -2488,60 +2488,60 @@ pub unsafe fn phar_get_archive(
                         b"alias \"%s\" is already used for archive \"%s\" cannot be overloaded with \"%s\"\0"
                             as *const u8 as *const ::core::ffi::c_char,
                         alias,
-                        (*phar_globals.last_phar).fname,
+                        (*(*phar_globals.as_ptr()).last_phar).fname,
                         fname,
                     );
                 }
                 *archive = ::core::ptr::null_mut::<phar_archive_data>();
                 return FAILURE;
             }
-            if php_zend_type_core::value_is_nonzero((*phar_globals.last_phar).alias_len)
+            if php_zend_type_core::value_is_nonzero((*(*phar_globals.as_ptr()).last_phar).alias_len)
                 && {
                     fd_ptr = zend_hash_str_find_ptr(
-                        &raw mut phar_globals.phar_alias_map,
-                        (*phar_globals.last_phar).alias,
-                        (*phar_globals.last_phar).alias_len as size_t,
+                        &raw mut (*phar_globals.as_ptr()).phar_alias_map,
+                        (*(*phar_globals.as_ptr()).last_phar).alias,
+                        (*(*phar_globals.as_ptr()).last_phar).alias_len as size_t,
                     ) as *mut phar_archive_data;
                     php_zend_type_core::ptr_is_present(fd_ptr.is_null())
                 }
             {
                 zend_hash_str_del(
-                    &raw mut phar_globals.phar_alias_map,
-                    (*phar_globals.last_phar).alias,
-                    (*phar_globals.last_phar).alias_len as size_t,
+                    &raw mut (*phar_globals.as_ptr()).phar_alias_map,
+                    (*(*phar_globals.as_ptr()).last_phar).alias,
+                    (*(*phar_globals.as_ptr()).last_phar).alias_len as size_t,
                 );
             }
             zend_hash_str_add_ptr(
-                &raw mut phar_globals.phar_alias_map,
+                &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                 alias,
                 alias_len,
                 *archive as *mut ::core::ffi::c_void,
             );
-            phar_globals.last_alias = alias;
-            phar_globals.last_alias_len = alias_len as uint32_t;
+            (*phar_globals.as_ptr()).last_alias = alias;
+            (*phar_globals.as_ptr()).last_alias_len = alias_len as uint32_t;
         }
         return SUCCESS;
     }
-    if php_zend_type_core::ptr_is_present(alias.is_null()) && php_zend_type_core::value_is_nonzero(alias_len) && php_zend_type_core::ptr_is_present(phar_globals.last_phar.is_null())
-        && alias_len == phar_globals.last_alias_len as size_t
+    if php_zend_type_core::ptr_is_present(alias.is_null()) && php_zend_type_core::value_is_nonzero(alias_len) && php_zend_type_core::ptr_is_present((*phar_globals.as_ptr()).last_phar.is_null())
+        && alias_len == (*phar_globals.as_ptr()).last_alias_len as size_t
         && memcmp(
             alias as *const ::core::ffi::c_void,
-            phar_globals.last_alias as *const ::core::ffi::c_void,
+            (*phar_globals.as_ptr()).last_alias as *const ::core::ffi::c_void,
             alias_len,
         ) == 0
     {
-        fd = phar_globals.last_phar;
+        fd = (*phar_globals.as_ptr()).last_phar;
         fd_ptr = fd;
     } else {
         if php_zend_type_core::ptr_is_present(alias.is_null()) && php_zend_type_core::value_is_nonzero(alias_len) {
             fd_ptr = zend_hash_str_find_ptr(
-                &raw mut phar_globals.phar_alias_map,
+                &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                 alias,
                 alias_len,
             ) as *mut phar_archive_data;
             if php_zend_type_core::ptr_is_present(fd_ptr.is_null()) {
                 current_block = 9476521898188432260;
-            } else if phar_globals.manifest_cached as ::core::ffi::c_int != 0
+            } else if (*phar_globals.as_ptr()).manifest_cached as ::core::ffi::c_int != 0
                 && {
                     fd_ptr = zend_hash_str_find_ptr(
                         cached_alias.as_ptr(),
@@ -2567,7 +2567,7 @@ pub unsafe fn phar_get_archive(
                 if php_zend_type_core::ptr_is_present(fname.is_null()) && php_zend_type_core::value_is_nonzero(fname_len) {
                     's_485: {
                         fd_ptr = zend_hash_str_find_ptr(
-                            &raw mut phar_globals.phar_fname_map,
+                            &raw mut (*phar_globals.as_ptr()).phar_fname_map,
                             fname,
                             fname_len,
                         ) as *mut phar_archive_data;
@@ -2599,7 +2599,7 @@ pub unsafe fn phar_get_archive(
                                 if php_zend_type_core::value_is_nonzero((*fd).alias_len)
                                     && {
                                         fd_ptr = zend_hash_str_find_ptr(
-                                            &raw mut phar_globals.phar_alias_map,
+                                            &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                                             (*fd).alias,
                                             (*fd).alias_len as size_t,
                                         ) as *mut phar_archive_data;
@@ -2607,26 +2607,26 @@ pub unsafe fn phar_get_archive(
                                     }
                                 {
                                     zend_hash_str_del(
-                                        &raw mut phar_globals.phar_alias_map,
+                                        &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                                         (*fd).alias,
                                         (*fd).alias_len as size_t,
                                     );
                                 }
                                 zend_hash_str_add_ptr(
-                                    &raw mut phar_globals.phar_alias_map,
+                                    &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                                     alias,
                                     alias_len,
                                     fd as *mut ::core::ffi::c_void,
                                 );
                             }
-                            phar_globals.last_phar = fd;
-                            phar_globals.last_phar_name = (*fd).fname;
-                            phar_globals.last_phar_name_len = (*fd).fname_len;
-                            phar_globals.last_alias = (*fd).alias;
-                            phar_globals.last_alias_len = (*fd).alias_len;
+                            (*phar_globals.as_ptr()).last_phar = fd;
+                            (*phar_globals.as_ptr()).last_phar_name = (*fd).fname;
+                            (*phar_globals.as_ptr()).last_phar_name_len = (*fd).fname_len;
+                            (*phar_globals.as_ptr()).last_alias = (*fd).alias;
+                            (*phar_globals.as_ptr()).last_alias_len = (*fd).alias_len;
                             return SUCCESS;
                         }
-                        if phar_globals.manifest_cached as ::core::ffi::c_int != 0
+                        if (*phar_globals.as_ptr()).manifest_cached as ::core::ffi::c_int != 0
                             && {
                                 fd_ptr = zend_hash_str_find_ptr(
                                     cached_phars.as_ptr(),
@@ -2662,29 +2662,29 @@ pub unsafe fn phar_get_archive(
                                     return FAILURE;
                                 }
                             }
-                            phar_globals.last_phar = fd;
-                            phar_globals.last_phar_name = (*fd).fname;
-                            phar_globals.last_phar_name_len = (*fd).fname_len;
-                            phar_globals.last_alias = (*fd).alias;
-                            phar_globals.last_alias_len = (*fd).alias_len;
+                            (*phar_globals.as_ptr()).last_phar = fd;
+                            (*phar_globals.as_ptr()).last_phar_name = (*fd).fname;
+                            (*phar_globals.as_ptr()).last_phar_name_len = (*fd).fname_len;
+                            (*phar_globals.as_ptr()).last_alias = (*fd).alias;
+                            (*phar_globals.as_ptr()).last_alias_len = (*fd).alias_len;
                             return SUCCESS;
                         }
                         fd_ptr = zend_hash_str_find_ptr(
-                            &raw mut phar_globals.phar_alias_map,
+                            &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                             save,
                             save_len,
                         ) as *mut phar_archive_data;
                         if php_zend_type_core::ptr_is_present(fd_ptr.is_null()) {
                             *archive = fd_ptr;
                             fd = *archive;
-                            phar_globals.last_phar = fd;
-                            phar_globals.last_phar_name = (*fd).fname;
-                            phar_globals.last_phar_name_len = (*fd).fname_len;
-                            phar_globals.last_alias = (*fd).alias;
-                            phar_globals.last_alias_len = (*fd).alias_len;
+                            (*phar_globals.as_ptr()).last_phar = fd;
+                            (*phar_globals.as_ptr()).last_phar_name = (*fd).fname;
+                            (*phar_globals.as_ptr()).last_phar_name_len = (*fd).fname_len;
+                            (*phar_globals.as_ptr()).last_alias = (*fd).alias;
+                            (*phar_globals.as_ptr()).last_alias_len = (*fd).alias_len;
                             return SUCCESS;
                         }
-                        if phar_globals.manifest_cached as ::core::ffi::c_int != 0
+                        if (*phar_globals.as_ptr()).manifest_cached as ::core::ffi::c_int != 0
                             && {
                                 fd_ptr = zend_hash_str_find_ptr(
                                     cached_alias.as_ptr(),
@@ -2696,11 +2696,11 @@ pub unsafe fn phar_get_archive(
                         {
                             *archive = fd_ptr;
                             fd = *archive;
-                            phar_globals.last_phar = fd;
-                            phar_globals.last_phar_name = (*fd).fname;
-                            phar_globals.last_phar_name_len = (*fd).fname_len;
-                            phar_globals.last_alias = (*fd).alias;
-                            phar_globals.last_alias_len = (*fd).alias_len;
+                            (*phar_globals.as_ptr()).last_phar = fd;
+                            (*phar_globals.as_ptr()).last_phar_name = (*fd).fname;
+                            (*phar_globals.as_ptr()).last_phar_name_len = (*fd).fname_len;
+                            (*phar_globals.as_ptr()).last_alias = (*fd).alias;
+                            (*phar_globals.as_ptr()).last_alias_len = (*fd).alias_len;
                             return SUCCESS;
                         }
                         my_realpath = expand_filepath(fname, my_realpath);
@@ -2711,12 +2711,12 @@ pub unsafe fn phar_get_archive(
                             return FAILURE
                         }
                         fd_ptr = zend_hash_str_find_ptr(
-                            &raw mut phar_globals.phar_fname_map,
+                            &raw mut (*phar_globals.as_ptr()).phar_fname_map,
                             fname,
                             fname_len,
                         ) as *mut phar_archive_data;
                         if php_zend_type_core::ptr_is_absent(fd_ptr.is_null()) {
-                            if !(phar_globals.manifest_cached as ::core::ffi::c_int != 0
+                            if !((*phar_globals.as_ptr()).manifest_cached as ::core::ffi::c_int != 0
                                 && {
                                     fd_ptr = zend_hash_str_find_ptr(
                                         cached_phars.as_ptr(),
@@ -2734,18 +2734,18 @@ pub unsafe fn phar_get_archive(
                         fd = fd_ptr;
                         if php_zend_type_core::ptr_is_present(alias.is_null()) && php_zend_type_core::value_is_nonzero(alias_len) {
                             zend_hash_str_add_ptr(
-                                &raw mut phar_globals.phar_alias_map,
+                                &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                                 alias,
                                 alias_len,
                                 fd as *mut ::core::ffi::c_void,
                             );
                         }
                         _efree(my_realpath as *mut ::core::ffi::c_void);
-                        phar_globals.last_phar = fd;
-                        phar_globals.last_phar_name = (*fd).fname;
-                        phar_globals.last_phar_name_len = (*fd).fname_len;
-                        phar_globals.last_alias = (*fd).alias;
-                        phar_globals.last_alias_len = (*fd).alias_len;
+                        (*phar_globals.as_ptr()).last_phar = fd;
+                        (*phar_globals.as_ptr()).last_phar_name = (*fd).fname;
+                        (*phar_globals.as_ptr()).last_phar_name_len = (*fd).fname_len;
+                        (*phar_globals.as_ptr()).last_alias = (*fd).alias;
+                        (*phar_globals.as_ptr()).last_alias_len = (*fd).alias_len;
                         return SUCCESS;
                     }
                 }
@@ -2780,11 +2780,11 @@ pub unsafe fn phar_get_archive(
     }
     *archive = fd_ptr;
     fd = fd_ptr;
-    phar_globals.last_phar = fd;
-    phar_globals.last_phar_name = (*fd).fname;
-    phar_globals.last_phar_name_len = (*fd).fname_len;
-    phar_globals.last_alias = alias;
-    phar_globals.last_alias_len = alias_len as uint32_t;
+    (*phar_globals.as_ptr()).last_phar = fd;
+    (*phar_globals.as_ptr()).last_phar_name = (*fd).fname;
+    (*phar_globals.as_ptr()).last_phar_name_len = (*fd).fname_len;
+    (*phar_globals.as_ptr()).last_alias = alias;
+    (*phar_globals.as_ptr()).last_alias_len = alias_len as uint32_t;
     return SUCCESS;
 }
 pub unsafe fn phar_compress_filter(
@@ -3162,7 +3162,7 @@ unsafe fn phar_hex_str(
 ) -> ::core::ffi::c_int {
     let mut pos: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut len: size_t = 0 as size_t;
-    *signature = (if phar_globals.persist as ::core::ffi::c_int != 0 {
+    *signature = (if (*phar_globals.as_ptr()).persist as ::core::ffi::c_int != 0 {
         _safe_malloc(digest_len, 2 as size_t, 1 as size_t)
     } else {
         _safe_emalloc(digest_len, 2 as size_t, 1 as size_t)
@@ -3827,11 +3827,11 @@ pub unsafe fn phar_create_signature(
             } else {
                 mdtype = EVP_sha1();
             }
-            in_0 = if php_zend_type_core::ptr_is_present(phar_globals.openssl_privatekey.is_null()) {
+            in_0 = if php_zend_type_core::ptr_is_present((*phar_globals.as_ptr()).openssl_privatekey.is_null()) {
                 BIO_new_mem_buf(
-                    &raw mut (*phar_globals.openssl_privatekey).val
+                    &raw mut (*(*phar_globals.as_ptr()).openssl_privatekey).val
                         as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-                    (*phar_globals.openssl_privatekey).len as ::core::ffi::c_int,
+                    (*(*phar_globals.as_ptr()).openssl_privatekey).len as ::core::ffi::c_int,
                 )
             } else {
                 ::core::ptr::null_mut::<BIO>()
@@ -4503,7 +4503,7 @@ unsafe fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_data) {
     );
     zend_hash_copy(&raw mut (*phar).virtual_dirs, &raw mut (**pphar).virtual_dirs, None);
     *pphar = phar;
-    let mut __ht: *const HashTable = &raw mut phar_globals.phar_persist_map;
+    let mut __ht: *const HashTable = &raw mut (*phar_globals.as_ptr()).phar_persist_map;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -4550,7 +4550,7 @@ pub unsafe fn phar_copy_on_write(
     zv.value.ptr = *pphar as *mut ::core::ffi::c_void;
     zv.u1.type_info = IS_PTR as uint32_t;
     pzv = zend_hash_str_add(
-        &raw mut phar_globals.phar_fname_map,
+        &raw mut (*phar_globals.as_ptr()).phar_fname_map,
         (**pphar).fname,
         (**pphar).fname_len as size_t,
         &raw mut zv,
@@ -4560,12 +4560,12 @@ pub unsafe fn phar_copy_on_write(
     }
     phar_copy_cached_phar(&raw mut (*pzv).value.ptr as *mut *mut phar_archive_data);
     newpphar = (*pzv).value.ptr as *mut phar_archive_data;
-    phar_globals.last_phar = ::core::ptr::null_mut::<phar_archive_data>();
-    phar_globals.last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    phar_globals.last_phar_name = phar_globals.last_alias;
+    (*phar_globals.as_ptr()).last_phar = ::core::ptr::null_mut::<phar_archive_data>();
+    (*phar_globals.as_ptr()).last_alias = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*phar_globals.as_ptr()).last_phar_name = (*phar_globals.as_ptr()).last_alias;
     if php_zend_type_core::value_is_nonzero((*newpphar).alias_len)
         && zend_hash_str_add_ptr(
-                &raw mut phar_globals.phar_alias_map,
+                &raw mut (*phar_globals.as_ptr()).phar_alias_map,
                 (*newpphar).alias,
                 (*newpphar).alias_len as size_t,
                 newpphar as *mut ::core::ffi::c_void,
@@ -4573,7 +4573,7 @@ pub unsafe fn phar_copy_on_write(
             .is_null()
     {
         zend_hash_str_del(
-            &raw mut phar_globals.phar_fname_map,
+            &raw mut (*phar_globals.as_ptr()).phar_fname_map,
             (**pphar).fname,
             (**pphar).fname_len as size_t,
         );

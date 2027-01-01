@@ -1618,7 +1618,7 @@ unsafe fn spl_get_iterator_from_aggregate(
         return FAILURE;
     }
     if zval_get_type(retval) as ::core::ffi::c_int != IS_OBJECT
-        || !instanceof_function((*(*retval).value.obj).ce, zend_ce_traversable)
+        || !instanceof_function((*(*retval).value.obj).ce, zend_ce_traversable.get())
     {
         zend_throw_exception_ex(
             spl_ce_LogicException.get(),
@@ -5745,7 +5745,7 @@ pub unsafe fn zim_IteratorIterator___construct(
         execute_data,
         return_value,
         spl_ce_IteratorIterator.get(),
-        zend_ce_traversable,
+        zend_ce_traversable.get(),
         DIT_IteratorIterator,
     );
 }
@@ -6855,7 +6855,7 @@ pub unsafe fn zif_iterator_apply(
         (*execute_data).This.u2.num_args,
         b"OF|h!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut traversable,
-        zend_ce_traversable,
+        zend_ce_traversable.get(),
         &raw mut dummy_fci,
         &raw mut apply_info.fcc,
         &raw mut apply_info.params_ht,

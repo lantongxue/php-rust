@@ -901,7 +901,7 @@ pub unsafe fn phpdbg_current_file() -> *const ::core::ffi::c_char {
         ::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t,
     ) == 0 as ::core::ffi::c_int
     {
-        return phpdbg_globals.exec;
+        return (*phpdbg_globals.as_ptr()).exec;
     }
     return file;
 }
@@ -969,7 +969,7 @@ pub unsafe fn phpdbg_set_color(
     mut element: ::core::ffi::c_int,
     mut color: *const phpdbg_color_t,
 ) {
-    phpdbg_globals.colors[element as usize] = color;
+    (*phpdbg_globals.as_ptr()).colors[element as usize] = color;
 }
 pub unsafe fn phpdbg_set_color_ex(
     mut element: ::core::ffi::c_int,
@@ -980,7 +980,7 @@ pub unsafe fn phpdbg_set_color_ex(
     if php_zend_type_core::ptr_is_present(color.is_null()) {
         phpdbg_set_color(element, color);
     } else {
-        phpdbg_globals.colors[element as usize] = &raw const colors
+        (*phpdbg_globals.as_ptr()).colors[element as usize] = &raw const colors
             as *const phpdbg_color_t;
     };
 }
@@ -1002,40 +1002,40 @@ pub unsafe fn phpdbg_get_element(
     return PHPDBG_COLOR_INVALID;
 }
 pub unsafe fn phpdbg_set_prompt(mut prompt: *const ::core::ffi::c_char) {
-    if !phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize].is_null() {
+    if !(*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize].is_null() {
         free(
-            phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize]
+            (*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize]
                 as *mut ::core::ffi::c_void,
         );
-        phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize] = ::core::ptr::null_mut::<
+        (*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize] = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
-    if !phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize].is_null() {
+    if !(*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize].is_null() {
         free(
-            phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize]
+            (*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize]
                 as *mut ::core::ffi::c_void,
         );
-        phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize] = ::core::ptr::null_mut::<
+        (*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize] = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
-    phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize] = strdup(prompt);
+    (*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize] = strdup(prompt);
 }
 pub unsafe fn phpdbg_get_prompt() -> *const ::core::ffi::c_char {
-    if !phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize].is_null() {
-        return phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize];
+    if !(*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize].is_null() {
+        return (*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize];
     }
     let mut pos: uint32_t = 0 as uint32_t;
     let mut end: uint32_t = strlen(
-        phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize],
+        (*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize],
     ) as uint32_t;
     let mut unicode_warned: bool = false_0 != 0;
     while pos < end {
-        if *phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize].offset(pos as isize)
+        if *(*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize].offset(pos as isize)
             as ::core::ffi::c_int & 0x80 as ::core::ffi::c_int != 0
         {
-            *phpdbg_globals
+            *phpdbg_globals.get()
                 .prompt[0 as ::core::ffi::c_int as usize]
                 .offset(pos as isize) = '?' as i32 as ::core::ffi::c_char;
             if !unicode_warned {
@@ -1049,32 +1049,32 @@ pub unsafe fn phpdbg_get_prompt() -> *const ::core::ffi::c_char {
         }
         pos = pos.wrapping_add(1);
     }
-    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED) {
+    if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED) {
         ({
             let mut __x: ::core::ffi::c_int = asprintf(
-                (&raw mut phpdbg_globals.prompt as *mut *mut ::core::ffi::c_char)
+                (&raw mut (*phpdbg_globals.as_ptr()).prompt as *mut *mut ::core::ffi::c_char)
                     .offset(1 as ::core::ffi::c_int as isize)
                     as *mut *mut ::core::ffi::c_char,
                 b"\x1B[%sm%s\x1B[0m \0" as *const u8 as *const ::core::ffi::c_char,
-                &raw const (**(&raw mut phpdbg_globals.colors
+                &raw const (**(&raw mut (*phpdbg_globals.as_ptr()).colors
                     as *mut *const phpdbg_color_t)
                     .offset(0 as ::core::ffi::c_int as isize))
                     .code as *const ::core::ffi::c_char,
-                phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize],
+                (*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize],
             ) as ::core::ffi::c_int;
         });
     } else {
         ({
             let mut __x: ::core::ffi::c_int = asprintf(
-                (&raw mut phpdbg_globals.prompt as *mut *mut ::core::ffi::c_char)
+                (&raw mut (*phpdbg_globals.as_ptr()).prompt as *mut *mut ::core::ffi::c_char)
                     .offset(1 as ::core::ffi::c_int as isize)
                     as *mut *mut ::core::ffi::c_char,
                 b"%s \0" as *const u8 as *const ::core::ffi::c_char,
-                phpdbg_globals.prompt[0 as ::core::ffi::c_int as usize],
+                (*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize],
             ) as ::core::ffi::c_int;
         });
     }
-    return phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize];
+    return (*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize];
 }
 pub unsafe fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null())
@@ -1082,7 +1082,7 @@ pub unsafe fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int {
     {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"No active op array!\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return FAILURE as ::core::ffi::c_int;
@@ -1090,7 +1090,7 @@ pub unsafe fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int {
     if zend_rebuild_symbol_table().is_null() {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"No active symbol table!\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return FAILURE as ::core::ffi::c_int;
@@ -1137,7 +1137,7 @@ pub unsafe fn phpdbg_safe_class_lookup(
     mut name_length: ::core::ffi::c_int,
     mut ce: *mut *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_SIGNAL_HANDLER) {
+    if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IN_SIGNAL_HANDLER) {
         if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(name_length) {
             return FAILURE as ::core::ffi::c_int;
         }
@@ -1147,13 +1147,13 @@ pub unsafe fn phpdbg_safe_class_lookup(
             name = name.offset(1 as ::core::ffi::c_int as isize);
             name_length -= 1 as ::core::ffi::c_int;
         }
-        let mut __orig_bailout: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*phpdbg_globals.as_ptr()).sigsegv_bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        phpdbg_globals.sigsegv_bailout = &raw mut __bailout;
+        (*phpdbg_globals.as_ptr()).sigsegv_bailout = &raw mut __bailout;
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
@@ -1163,17 +1163,17 @@ pub unsafe fn phpdbg_safe_class_lookup(
                 name_length as size_t,
             ) as *mut zend_class_entry;
         } else {
-            phpdbg_globals.sigsegv_bailout = __orig_bailout;
+            (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Could not fetch class %.*s, invalid data source\0" as *const u8
                     as *const ::core::ffi::c_char,
                 name_length,
                 name,
             );
         }
-        phpdbg_globals.sigsegv_bailout = __orig_bailout;
+        (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
     } else {
         let mut str_name: *mut zend_string = zend_string_init(
             name,
@@ -1268,7 +1268,7 @@ pub unsafe fn phpdbg_parse_variable_with_arg(
             4180211977438565704 => {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Malformed input\0" as *const u8 as *const ::core::ffi::c_char,
                 );
                 return FAILURE as ::core::ffi::c_int;
@@ -1700,7 +1700,7 @@ pub unsafe fn phpdbg_parse_variable_with_arg(
                             if !silent {
                                 phpdbg_print(
                                     P_ERROR as ::core::ffi::c_int,
-                                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                     b"%.*s is undefined\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                     (if *input.offset(i as isize) as ::core::ffi::c_int
@@ -1828,7 +1828,7 @@ pub unsafe fn phpdbg_parse_variable_with_arg(
                                 } else {
                                     phpdbg_print(
                                         P_ERROR as ::core::ffi::c_int,
-                                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                         b"%.*s is nor an array nor an object\0" as *const u8
                                             as *const ::core::ffi::c_char,
                                         (if *input.offset(i as isize) as ::core::ffi::c_int

@@ -324,7 +324,7 @@ pub unsafe fn xdebug_file_open(
     mut extension: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if xdebug_globals.settings.library.use_compression {
+    if (*xdebug_globals.as_ptr()).settings.library.use_compression {
         let mut tmp_file: *mut FILE = ::core::ptr::null_mut::<FILE>();
         let mut combined_extension: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,

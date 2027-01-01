@@ -1313,7 +1313,7 @@ unsafe fn print_extensions() {
         traverse_ptr: ::core::ptr::null::<zend_llist_element>()
             as *mut zend_llist_element,
     };
-    zend_llist_copy(&raw mut sorted_exts, &raw mut zend_extensions);
+    zend_llist_copy(&raw mut sorted_exts, zend_extensions.as_ptr());
     sorted_exts.dtor = None;
     zend_llist_sort(
         &raw mut sorted_exts,

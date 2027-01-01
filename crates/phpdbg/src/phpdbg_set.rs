@@ -591,7 +591,7 @@ pub unsafe fn phpdbg_do_set_prompt(
     {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Current prompt: %s\0" as *const u8 as *const ::core::ffi::c_char,
             phpdbg_get_prompt(),
         );
@@ -609,9 +609,9 @@ pub unsafe fn phpdbg_do_set_pagination(
     {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Pagination %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_PAGINATION)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_PAGINATION)
             {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -622,10 +622,10 @@ pub unsafe fn phpdbg_do_set_pagination(
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
                 if php_zend_type_core::value_is_nonzero((*param).num) {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong | PHPDBG_HAS_PAGINATION) as uint64_t;
                 } else {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong & !PHPDBG_HAS_PAGINATION)
                         as uint64_t;
                 }
@@ -633,7 +633,7 @@ pub unsafe fn phpdbg_do_set_pagination(
             _ => {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"set pagination used incorrectly: set pagination <on|off>\0"
                         as *const u8 as *const ::core::ffi::c_char,
                 );
@@ -651,19 +651,19 @@ pub unsafe fn phpdbg_do_set_lines(
     {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Lines %lu\0" as *const u8 as *const ::core::ffi::c_char,
-            phpdbg_globals.lines,
+            (*phpdbg_globals.as_ptr()).lines,
         );
     } else {
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
-                phpdbg_globals.lines = (*param).num as zend_ulong;
+                (*phpdbg_globals.as_ptr()).lines = (*param).num as zend_ulong;
             }
             _ => {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"set lines used incorrectly: set lines <number>\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -690,7 +690,7 @@ pub unsafe fn phpdbg_do_set_break(
                 if php_zend_type_core::ptr_is_present(brake.is_null()) {
                     phpdbg_print(
                         P_WRITELN as ::core::ffi::c_int,
-                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                         b"Breakpoint #%ld %s\0" as *const u8
                             as *const ::core::ffi::c_char,
                         (*param).num,
@@ -703,7 +703,7 @@ pub unsafe fn phpdbg_do_set_break(
                 } else {
                     phpdbg_print(
                         P_ERROR as ::core::ffi::c_int,
-                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                         b"Failed to find breakpoint #%ld\0" as *const u8
                             as *const ::core::ffi::c_char,
                         (*param).num,
@@ -714,7 +714,7 @@ pub unsafe fn phpdbg_do_set_break(
         _ => {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"set break used incorrectly: set break [id] <on|off>\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
@@ -731,9 +731,9 @@ pub unsafe fn phpdbg_do_set_breaks(
     {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoints %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_BP_ENABLED)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IS_BP_ENABLED)
             {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -752,7 +752,7 @@ pub unsafe fn phpdbg_do_set_breaks(
             _ => {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"set breaks used incorrectly: set breaks <on|off>\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -771,7 +771,7 @@ pub unsafe fn phpdbg_do_set_color(
     if php_zend_type_core::ptr_is_absent(color.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Failed to find the requested color (%s)\0" as *const u8
                 as *const ::core::ffi::c_char,
             (*(*param).next).str_0,
@@ -782,18 +782,18 @@ pub unsafe fn phpdbg_do_set_color(
         PHPDBG_COLOR_PROMPT => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"setting prompt color to %s (%s)\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*color).name,
                 &raw const (*color).code as *const ::core::ffi::c_char,
             );
-            if !phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize].is_null() {
+            if !(*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize].is_null() {
                 free(
-                    phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize]
+                    (*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize]
                         as *mut ::core::ffi::c_void,
                 );
-                phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize] = ::core::ptr::null_mut::<
+                (*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize] = ::core::ptr::null_mut::<
                     ::core::ffi::c_char,
                 >();
             }
@@ -802,7 +802,7 @@ pub unsafe fn phpdbg_do_set_color(
         PHPDBG_COLOR_ERROR => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"setting error color to %s (%s)\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*color).name,
@@ -813,7 +813,7 @@ pub unsafe fn phpdbg_do_set_color(
         PHPDBG_COLOR_NOTICE => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"setting notice color to %s (%s)\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*color).name,
@@ -824,7 +824,7 @@ pub unsafe fn phpdbg_do_set_color(
         _ => {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Failed to find the requested element (%s)\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*param).str_0,
@@ -842,9 +842,9 @@ pub unsafe fn phpdbg_do_set_colors(
     {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Colors %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IS_COLOURED)
             {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -855,17 +855,17 @@ pub unsafe fn phpdbg_do_set_colors(
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
                 if php_zend_type_core::value_is_nonzero((*param).num) {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong | PHPDBG_IS_COLOURED) as uint64_t;
                 } else {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong & !PHPDBG_IS_COLOURED) as uint64_t;
                 }
             }
             _ => {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"set colors used incorrectly: set colors <on|off>\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -883,9 +883,9 @@ pub unsafe fn phpdbg_do_set_quiet(
     {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Quietness %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUIET) {
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUIET) {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"off\0" as *const u8 as *const ::core::ffi::c_char
@@ -895,17 +895,17 @@ pub unsafe fn phpdbg_do_set_quiet(
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
                 if php_zend_type_core::value_is_nonzero((*param).num) {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong | PHPDBG_IS_QUIET) as uint64_t;
                 } else {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong & !PHPDBG_IS_QUIET) as uint64_t;
                 }
             }
             _ => {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Unsupported parameter type (%s) for command\0" as *const u8
                         as *const ::core::ffi::c_char,
                     phpdbg_get_param_type(param),
@@ -924,9 +924,9 @@ pub unsafe fn phpdbg_do_set_stepping(
     {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Stepping %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_STEP_OPCODE)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_STEP_OPCODE)
             {
                 b"opcode\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -946,7 +946,7 @@ pub unsafe fn phpdbg_do_set_stepping(
                         ::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t,
                     ) == 0
                 {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong | PHPDBG_STEP_OPCODE) as uint64_t;
                 } else if (*param).len
                     == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
@@ -958,12 +958,12 @@ pub unsafe fn phpdbg_do_set_stepping(
                         ::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t,
                     ) == 0
                 {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong & !PHPDBG_STEP_OPCODE) as uint64_t;
                 } else {
                     phpdbg_print(
                         P_ERROR as ::core::ffi::c_int,
-                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                         b"usage set stepping [<opcode|line>]\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
@@ -972,7 +972,7 @@ pub unsafe fn phpdbg_do_set_stepping(
             _ => {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Unsupported parameter type (%s) for command\0" as *const u8
                         as *const ::core::ffi::c_char,
                     phpdbg_get_param_type(param),
@@ -991,9 +991,9 @@ pub unsafe fn phpdbg_do_set_refcount(
     {
         phpdbg_print(
             P_WRITELN as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Showing refcounts %s\0" as *const u8 as *const ::core::ffi::c_char,
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUIET) {
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUIET) {
                 b"on\0" as *const u8 as *const ::core::ffi::c_char
             } else {
                 b"off\0" as *const u8 as *const ::core::ffi::c_char
@@ -1003,10 +1003,10 @@ pub unsafe fn phpdbg_do_set_refcount(
         match (*param).type_0 as ::core::ffi::c_uint {
             6 => {
                 if php_zend_type_core::value_is_nonzero((*param).num) {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong | PHPDBG_SHOW_REFCOUNTS) as uint64_t;
                 } else {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong & !PHPDBG_SHOW_REFCOUNTS)
                         as uint64_t;
                 }
@@ -1014,7 +1014,7 @@ pub unsafe fn phpdbg_do_set_refcount(
             _ => {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Unsupported parameter type (%s) for command\0" as *const u8
                         as *const ::core::ffi::c_char,
                     phpdbg_get_param_type(param),

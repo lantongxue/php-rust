@@ -586,8 +586,8 @@ unsafe fn xdebug_path_info_make_sure_level_exists(
                 .wrapping_mul((*path_info).paths_size as size_t),
         ) as *mut *mut xdebug_path;
         i = orig_size;
-        while i < xdebug_globals.globals.coverage.branches.size {
-            *xdebug_globals
+        while i < (*xdebug_globals.as_ptr()).globals.coverage.branches.size {
+            *xdebug_globals.get()
                 .globals
                 .coverage
                 .branches
@@ -808,16 +808,16 @@ pub unsafe fn xdebug_branch_info_mark_reached(
     let mut branch_info: *mut xdebug_branch_info = ::core::ptr::null_mut::<
         xdebug_branch_info,
     >();
-    if !xdebug_globals.globals.coverage.previous_mark_filename.is_null()
+    if !(*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename.is_null()
         && zend_string_equals(
-            xdebug_globals.globals.coverage.previous_mark_filename,
+            (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename,
             filename,
         ) as ::core::ffi::c_int != 0
     {
-        file = xdebug_globals.globals.coverage.previous_mark_file;
+        file = (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_file;
     } else {
         if xdebug_hash_extended_find(
-            xdebug_globals.globals.coverage.code_coverage_info,
+            (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info,
             &raw mut (*filename).val as *mut ::core::ffi::c_char,
             (*filename).len as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -826,16 +826,16 @@ pub unsafe fn xdebug_branch_info_mark_reached(
         {
             return;
         }
-        if !xdebug_globals.globals.coverage.previous_mark_filename.is_null() {
+        if !(*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename.is_null() {
             zend_string_release(
-                xdebug_globals.globals.coverage.previous_mark_filename
+                (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename
                     as *mut zend_string,
             );
         }
-        xdebug_globals.globals.coverage.previous_mark_filename = zend_string_copy(
+        (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename = zend_string_copy(
             (*file).name as *mut zend_string,
         ) as *mut zend_string;
-        xdebug_globals.globals.coverage.previous_mark_file = file;
+        (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_file = file;
     }
     if (*file).has_branch_info == 0 {
         return;
@@ -874,15 +874,15 @@ pub unsafe fn xdebug_branch_info_mark_reached(
             ::core::ffi::c_void,
         >();
         let mut tail_fse: *mut function_stack_entry = xdebug_vector_element_get(
-            xdebug_globals.globals.base.stack,
-            (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+            (*xdebug_globals.as_ptr()).globals.base.stack,
+            (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
         ) as *mut function_stack_entry;
-        if *xdebug_globals
+        if *xdebug_globals.get()
             .globals
             .coverage
             .branches
             .last_branch_nr
-            .offset((*xdebug_globals.globals.base.stack).count as isize)
+            .offset((*(*xdebug_globals.as_ptr()).globals.base.stack).count as isize)
             != -(1 as ::core::ffi::c_int)
         {
             let mut i: size_t = 0 as size_t;
@@ -891,12 +891,12 @@ pub unsafe fn xdebug_branch_info_mark_reached(
                 < (*(*branch_info)
                     .branches
                     .offset(
-                        *xdebug_globals
+                        *xdebug_globals.get()
                             .globals
                             .coverage
                             .branches
                             .last_branch_nr
-                            .offset((*xdebug_globals.globals.base.stack).count as isize)
+                            .offset((*(*xdebug_globals.as_ptr()).globals.base.stack).count as isize)
                             as isize,
                     ))
                     .outs_count as size_t
@@ -904,12 +904,12 @@ pub unsafe fn xdebug_branch_info_mark_reached(
                 if (*(*branch_info)
                     .branches
                     .offset(
-                        *xdebug_globals
+                        *xdebug_globals.get()
                             .globals
                             .coverage
                             .branches
                             .last_branch_nr
-                            .offset((*xdebug_globals.globals.base.stack).count as isize)
+                            .offset((*(*xdebug_globals.as_ptr()).globals.base.stack).count as isize)
                             as isize,
                     ))
                     .outs[i as usize] as ::core::ffi::c_long == opcode_nr
@@ -917,12 +917,12 @@ pub unsafe fn xdebug_branch_info_mark_reached(
                     (*(*branch_info)
                         .branches
                         .offset(
-                            *xdebug_globals
+                            *xdebug_globals.get()
                                 .globals
                                 .coverage
                                 .branches
                                 .last_branch_nr
-                                .offset((*xdebug_globals.globals.base.stack).count as isize)
+                                .offset((*(*xdebug_globals.as_ptr()).globals.base.stack).count as isize)
                                 as isize,
                         ))
                         .outs_hit[i as usize] = 1 as ::core::ffi::c_uchar;
@@ -933,16 +933,16 @@ pub unsafe fn xdebug_branch_info_mark_reached(
         key = xdebug_sprintf(
             b"%d:%d:%d\0" as *const u8 as *const ::core::ffi::c_char,
             opcode_nr,
-            *xdebug_globals
+            *xdebug_globals.get()
                 .globals
                 .coverage
                 .branches
                 .last_branch_nr
-                .offset((*xdebug_globals.globals.base.stack).count as isize),
+                .offset((*(*xdebug_globals.as_ptr()).globals.base.stack).count as isize),
             (*tail_fse).function_nr,
         );
         if xdebug_hash_extended_find(
-            xdebug_globals.globals.coverage.visited_branches,
+            (*xdebug_globals.as_ptr()).globals.coverage.visited_branches,
             key,
             strlen(key) as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -950,13 +950,13 @@ pub unsafe fn xdebug_branch_info_mark_reached(
         ) == 0
         {
             xdebug_path_add(
-                *(*xdebug_globals.globals.coverage.paths_stack)
+                *(*(*xdebug_globals.as_ptr()).globals.coverage.paths_stack)
                     .paths
-                    .offset((*xdebug_globals.globals.base.stack).count as isize),
+                    .offset((*(*xdebug_globals.as_ptr()).globals.base.stack).count as isize),
                 opcode_nr as ::core::ffi::c_uint,
             );
             xdebug_hash_add_or_update(
-                xdebug_globals.globals.coverage.visited_branches,
+                (*xdebug_globals.as_ptr()).globals.coverage.visited_branches,
                 key,
                 strlen(key) as ::core::ffi::c_uint,
                 0 as ::core::ffi::c_ulong,
@@ -966,12 +966,12 @@ pub unsafe fn xdebug_branch_info_mark_reached(
         free(key as *mut ::core::ffi::c_void);
         (*(*branch_info).branches.offset(opcode_nr as isize)).hit = 1
             as ::core::ffi::c_uchar;
-        *xdebug_globals
+        *xdebug_globals.get()
             .globals
             .coverage
             .branches
             .last_branch_nr
-            .offset((*xdebug_globals.globals.base.stack).count as isize) = opcode_nr
+            .offset((*(*xdebug_globals.as_ptr()).globals.base.stack).count as isize) = opcode_nr
             as ::core::ffi::c_int;
     }
 }
@@ -991,16 +991,16 @@ pub unsafe fn xdebug_branch_info_mark_end_of_function_reached(
         xdebug_branch_info,
     >();
     let mut path: *mut xdebug_path = ::core::ptr::null_mut::<xdebug_path>();
-    if !xdebug_globals.globals.coverage.previous_mark_filename.is_null()
+    if !(*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename.is_null()
         && zend_string_equals(
-            xdebug_globals.globals.coverage.previous_mark_filename,
+            (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename,
             filename,
         ) as ::core::ffi::c_int == 0 as ::core::ffi::c_int
     {
-        file = xdebug_globals.globals.coverage.previous_mark_file;
+        file = (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_file;
     } else {
         if xdebug_hash_extended_find(
-            xdebug_globals.globals.coverage.code_coverage_info,
+            (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info,
             &raw mut (*filename).val as *mut ::core::ffi::c_char,
             (*filename).len as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -1010,12 +1010,12 @@ pub unsafe fn xdebug_branch_info_mark_end_of_function_reached(
             return;
         }
         zend_string_release(
-            xdebug_globals.globals.coverage.previous_mark_filename as *mut zend_string,
+            (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename as *mut zend_string,
         );
-        xdebug_globals.globals.coverage.previous_mark_filename = zend_string_copy(
+        (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_filename = zend_string_copy(
             (*file).name as *mut zend_string,
         ) as *mut zend_string;
-        xdebug_globals.globals.coverage.previous_mark_file = file;
+        (*xdebug_globals.as_ptr()).globals.coverage.previous_mark_file = file;
     }
     if (*file).has_branch_info == 0 {
         return;
@@ -1055,16 +1055,16 @@ pub unsafe extern "C" fn xdebug_branch_info_add_branches_and_paths(
     let mut function: *mut xdebug_coverage_function = ::core::ptr::null_mut::<
         xdebug_coverage_function,
     >();
-    if !xdebug_globals.globals.coverage.previous_filename.is_null()
+    if !(*xdebug_globals.as_ptr()).globals.coverage.previous_filename.is_null()
         && zend_string_equals(
-            xdebug_globals.globals.coverage.previous_filename,
+            (*xdebug_globals.as_ptr()).globals.coverage.previous_filename,
             filename,
         ) as ::core::ffi::c_int == 0 as ::core::ffi::c_int
     {
-        file = xdebug_globals.globals.coverage.previous_file;
+        file = (*xdebug_globals.as_ptr()).globals.coverage.previous_file;
     } else {
         if xdebug_hash_extended_find(
-            xdebug_globals.globals.coverage.code_coverage_info,
+            (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info,
             &raw mut (*filename).val as *mut ::core::ffi::c_char,
             (*filename).len as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -1073,7 +1073,7 @@ pub unsafe extern "C" fn xdebug_branch_info_add_branches_and_paths(
         {
             file = xdebug_coverage_file_ctor(filename);
             xdebug_hash_add_or_update(
-                xdebug_globals.globals.coverage.code_coverage_info,
+                (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_info,
                 &raw mut (*filename).val as *mut ::core::ffi::c_char,
                 (*filename).len as ::core::ffi::c_uint,
                 0 as ::core::ffi::c_ulong,
@@ -1081,12 +1081,12 @@ pub unsafe extern "C" fn xdebug_branch_info_add_branches_and_paths(
             );
         }
         zend_string_release(
-            xdebug_globals.globals.coverage.previous_filename as *mut zend_string,
+            (*xdebug_globals.as_ptr()).globals.coverage.previous_filename as *mut zend_string,
         );
-        xdebug_globals.globals.coverage.previous_filename = zend_string_copy(
+        (*xdebug_globals.as_ptr()).globals.coverage.previous_filename = zend_string_copy(
             (*file).name as *mut zend_string,
         ) as *mut zend_string;
-        xdebug_globals.globals.coverage.previous_file = file;
+        (*xdebug_globals.as_ptr()).globals.coverage.previous_file = file;
     }
     if xdebug_hash_extended_find(
         (*file).functions,

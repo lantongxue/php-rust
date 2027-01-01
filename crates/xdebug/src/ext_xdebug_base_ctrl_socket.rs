@@ -669,11 +669,11 @@ unsafe fn xdebug_ctrl_handle_ps(
         ::core::ffi::c_char,
     >();
     let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
+        (*xdebug_globals.as_ptr()).globals.base.stack,
         0 as size_t,
     ) as *mut function_stack_entry;
     let mut time_elapsed: ::core::ffi::c_double = xdebug_get_nanotime()
-        .wrapping_sub(xdebug_globals.globals.base.start_nanotime)
+        .wrapping_sub((*xdebug_globals.as_ptr()).globals.base.start_nanotime)
         as ::core::ffi::c_double / NANOS_IN_SEC as ::core::ffi::c_double;
     response = xdebug_xml_node_init_ex(
         b"ps\0" as *const u8 as *const ::core::ffi::c_char,
@@ -829,7 +829,7 @@ unsafe fn xdebug_ctrl_handle_pause(
         xdebug_xml_add_child(*retval, response);
         return;
     }
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         action = xdebug_xml_node_init_ex(
             b"action\0" as *const u8 as *const ::core::ffi::c_char,
             0 as ::core::ffi::c_int,
@@ -840,7 +840,7 @@ unsafe fn xdebug_ctrl_handle_pause(
                 b"IDE Connection Signalled\0" as *const u8 as *const ::core::ffi::c_char,
             ),
         );
-        xdebug_globals.globals.debugger.context.do_connect_to_client = 1
+        (*xdebug_globals.as_ptr()).globals.debugger.context.do_connect_to_client = 1
             as ::core::ffi::c_int;
     } else {
         action = xdebug_xml_node_init_ex(
@@ -851,7 +851,7 @@ unsafe fn xdebug_ctrl_handle_pause(
             action,
             strdup(b"Breakpoint Signalled\0" as *const u8 as *const ::core::ffi::c_char),
         );
-        xdebug_globals.globals.debugger.context.do_break = 1 as ::core::ffi::c_int;
+        (*xdebug_globals.as_ptr()).globals.debugger.context.do_break = 1 as ::core::ffi::c_int;
     }
     xdebug_xml_add_child(response, action);
     xdebug_xml_add_child(*retval, response);
@@ -863,7 +863,7 @@ unsafe fn xdebug_control_socket_handle() {
     let mut timeout: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     let mut master_set: fd_set = fd_set { fds_bits: [0; 16] };
     let mut working_set: fd_set = fd_set { fds_bits: [0; 16] };
-    xdebug_globals.globals.base.control_socket_last_trigger = xdebug_get_nanotime()
+    (*xdebug_globals.as_ptr()).globals.base.control_socket_last_trigger = xdebug_get_nanotime()
         as zend_long;
     let mut __i: ::core::ffi::c_uint = 0;
     let mut __arr: *mut fd_set = &raw mut master_set;
@@ -876,9 +876,9 @@ unsafe fn xdebug_control_socket_handle() {
         __i = __i.wrapping_add(1);
     }
     master_set
-        .fds_bits[(xdebug_globals.globals.base.control_socket_fd / __NFDBITS) as usize]
+        .fds_bits[((*xdebug_globals.as_ptr()).globals.base.control_socket_fd / __NFDBITS) as usize]
         |= ((1 as ::core::ffi::c_ulong)
-            << xdebug_globals.globals.base.control_socket_fd % __NFDBITS) as __fd_mask;
+            << (*xdebug_globals.as_ptr()).globals.base.control_socket_fd % __NFDBITS) as __fd_mask;
     timeout.tv_sec = 0 as __time_t;
     timeout.tv_usec = 0 as __suseconds_t;
     memcpy(
@@ -887,7 +887,7 @@ unsafe fn xdebug_control_socket_handle() {
         ::core::mem::size_of::<fd_set>() as size_t,
     );
     rc = select(
-        xdebug_globals.globals.base.control_socket_fd + 1 as ::core::ffi::c_int,
+        (*xdebug_globals.as_ptr()).globals.base.control_socket_fd + 1 as ::core::ffi::c_int,
         &raw mut working_set,
         ::core::ptr::null_mut::<fd_set>(),
         ::core::ptr::null_mut::<fd_set>(),
@@ -907,13 +907,13 @@ unsafe fn xdebug_control_socket_handle() {
         return;
     }
     if working_set
-        .fds_bits[(xdebug_globals.globals.base.control_socket_fd / __NFDBITS) as usize]
+        .fds_bits[((*xdebug_globals.as_ptr()).globals.base.control_socket_fd / __NFDBITS) as usize]
         & ((1 as ::core::ffi::c_ulong)
-            << xdebug_globals.globals.base.control_socket_fd % __NFDBITS) as __fd_mask
+            << (*xdebug_globals.as_ptr()).globals.base.control_socket_fd % __NFDBITS) as __fd_mask
         != 0 as __fd_mask
     {
         let mut new_sd: ::core::ffi::c_int = accept(
-            xdebug_globals.globals.base.control_socket_fd,
+            (*xdebug_globals.as_ptr()).globals.base.control_socket_fd,
             __SOCKADDR_ARG {
                 __sockaddr__: ::core::ptr::null_mut::<::core::ffi::c_void>()
                     as *mut sockaddr,
@@ -966,7 +966,7 @@ unsafe fn xdebug_control_socket_handle() {
     }
 }
 unsafe fn is_control_socket_active() -> bool {
-    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.control_socket_path.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.control_socket_path.is_null()) {
         return false_0 != 0;
     }
     return true_0 != 0;
@@ -976,12 +976,12 @@ pub unsafe extern "C" fn xdebug_control_socket_dispatch() {
     if !is_control_socket_active() {
         return;
     }
-    match xdebug_globals.settings.base.control_socket_granularity {
+    match (*xdebug_globals.as_ptr()).settings.base.control_socket_granularity {
         XDEBUG_CONTROL_SOCKET_OFF => return,
         XDEBUG_CONTROL_SOCKET_DEFAULT | XDEBUG_CONTROL_SOCKET_TIME => {
             if xdebug_get_nanotime()
-                < (xdebug_globals.globals.base.control_socket_last_trigger
-                    + xdebug_globals.settings.base.control_socket_threshold_ms
+                < ((*xdebug_globals.as_ptr()).globals.base.control_socket_last_trigger
+                    + (*xdebug_globals.as_ptr()).settings.base.control_socket_threshold_ms
                         * 1000000 as zend_long) as uint64_t
             {
                 return;
@@ -994,18 +994,18 @@ pub unsafe extern "C" fn xdebug_control_socket_dispatch() {
 pub unsafe fn xdebug_control_socket_setup() {
     let mut servaddr: *mut sockaddr_un = ::core::ptr::null_mut::<sockaddr_un>();
     let mut addr_len: socklen_t = 0 as socklen_t;
-    xdebug_globals.globals.base.control_socket_fd = -(1 as ::core::ffi::c_int);
-    xdebug_globals.globals.base.control_socket_path = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.base.control_socket_fd = -(1 as ::core::ffi::c_int);
+    (*xdebug_globals.as_ptr()).globals.base.control_socket_path = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    xdebug_globals.globals.base.control_socket_last_trigger = xdebug_get_nanotime()
+    (*xdebug_globals.as_ptr()).globals.base.control_socket_last_trigger = xdebug_get_nanotime()
         as zend_long;
-    xdebug_globals.globals.base.control_socket_fd = socket(
+    (*xdebug_globals.as_ptr()).globals.base.control_socket_fd = socket(
         AF_UNIX,
         SOCK_STREAM as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
-    if 0 as ::core::ffi::c_int > xdebug_globals.globals.base.control_socket_fd {
+    if 0 as ::core::ffi::c_int > (*xdebug_globals.as_ptr()).globals.base.control_socket_fd {
         xdebug_log_ex(
             XLOG_CHAN_CONFIG,
             XLOG_WARN,
@@ -1014,7 +1014,7 @@ pub unsafe fn xdebug_control_socket_setup() {
         );
         return;
     }
-    xdebug_globals.globals.base.control_socket_path = xdebug_sprintf(
+    (*xdebug_globals.as_ptr()).globals.base.control_socket_path = xdebug_sprintf(
         b"xdebug-ctrl.%lu\0" as *const u8 as *const ::core::ffi::c_char,
         getpid(),
     );
@@ -1028,31 +1028,31 @@ pub unsafe fn xdebug_control_socket_setup() {
             b"Can't allocate memory\0" as *const u8 as *const ::core::ffi::c_char,
         );
         free(
-            xdebug_globals.globals.base.control_socket_path as *mut ::core::ffi::c_void,
+            (*xdebug_globals.as_ptr()).globals.base.control_socket_path as *mut ::core::ffi::c_void,
         );
-        xdebug_globals.globals.base.control_socket_path = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.base.control_socket_path = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
-        close(xdebug_globals.globals.base.control_socket_fd);
+        close((*xdebug_globals.as_ptr()).globals.base.control_socket_fd);
         return;
     }
     (*servaddr).sun_family = AF_UNIX as sa_family_t;
     ap_php_snprintf(
         (&raw mut (*servaddr).sun_path as *mut ::core::ffi::c_char)
             .offset(1 as ::core::ffi::c_int as isize),
-        strlen(xdebug_globals.globals.base.control_socket_path)
+        strlen((*xdebug_globals.as_ptr()).globals.base.control_socket_path)
             .wrapping_add(1 as size_t),
         b"%s\0" as *const u8 as *const ::core::ffi::c_char,
-        xdebug_globals.globals.base.control_socket_path,
+        (*xdebug_globals.as_ptr()).globals.base.control_socket_path,
     );
     addr_len = (2 as size_t)
-        .wrapping_add(strlen(xdebug_globals.globals.base.control_socket_path))
+        .wrapping_add(strlen((*xdebug_globals.as_ptr()).globals.base.control_socket_path))
         .wrapping_add(1 as size_t) as socklen_t;
     (*servaddr).sun_path[0 as ::core::ffi::c_int as usize] = '\0' as i32
         as ::core::ffi::c_char;
     if 0 as ::core::ffi::c_int
         != bind(
-            xdebug_globals.globals.base.control_socket_fd,
+            (*xdebug_globals.as_ptr()).globals.base.control_socket_fd,
             __CONST_SOCKADDR_ARG {
                 __sockaddr__: servaddr as *mut sockaddr,
             },
@@ -1067,15 +1067,15 @@ pub unsafe fn xdebug_control_socket_setup() {
         );
         free(servaddr as *mut ::core::ffi::c_void);
         free(
-            xdebug_globals.globals.base.control_socket_path as *mut ::core::ffi::c_void,
+            (*xdebug_globals.as_ptr()).globals.base.control_socket_path as *mut ::core::ffi::c_void,
         );
-        xdebug_globals.globals.base.control_socket_path = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.base.control_socket_path = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
-        close(xdebug_globals.globals.base.control_socket_fd);
+        close((*xdebug_globals.as_ptr()).globals.base.control_socket_fd);
         return;
     }
-    if listen(xdebug_globals.globals.base.control_socket_fd, 32 as ::core::ffi::c_int)
+    if listen((*xdebug_globals.as_ptr()).globals.base.control_socket_fd, 32 as ::core::ffi::c_int)
         < 0 as ::core::ffi::c_int
     {
         xdebug_log_ex(
@@ -1087,12 +1087,12 @@ pub unsafe fn xdebug_control_socket_setup() {
         );
         free(servaddr as *mut ::core::ffi::c_void);
         free(
-            xdebug_globals.globals.base.control_socket_path as *mut ::core::ffi::c_void,
+            (*xdebug_globals.as_ptr()).globals.base.control_socket_path as *mut ::core::ffi::c_void,
         );
-        xdebug_globals.globals.base.control_socket_path = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.base.control_socket_path = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
-        close(xdebug_globals.globals.base.control_socket_fd);
+        close((*xdebug_globals.as_ptr()).globals.base.control_socket_fd);
         return;
     }
     xdebug_log_ex(
@@ -1101,17 +1101,17 @@ pub unsafe fn xdebug_control_socket_setup() {
         b"CTRL-OK\0" as *const u8 as *const ::core::ffi::c_char,
         b"Control socket set up successfully: '@%s'\0" as *const u8
             as *const ::core::ffi::c_char,
-        xdebug_globals.globals.base.control_socket_path,
+        (*xdebug_globals.as_ptr()).globals.base.control_socket_path,
     );
     free(servaddr as *mut ::core::ffi::c_void);
 }
 pub unsafe fn xdebug_control_socket_teardown() {
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.control_socket_path.is_null()) {
-        close(xdebug_globals.globals.base.control_socket_fd);
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.control_socket_path.is_null()) {
+        close((*xdebug_globals.as_ptr()).globals.base.control_socket_fd);
         free(
-            xdebug_globals.globals.base.control_socket_path as *mut ::core::ffi::c_void,
+            (*xdebug_globals.as_ptr()).globals.base.control_socket_path as *mut ::core::ffi::c_void,
         );
-        xdebug_globals.globals.base.control_socket_path = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.base.control_socket_path = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }

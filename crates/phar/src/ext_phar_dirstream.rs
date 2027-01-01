@@ -1187,7 +1187,7 @@ pub unsafe fn phar_wrapper_mkdir(
     }
     _efree(arch as *mut ::core::ffi::c_void);
     _efree(entry2 as *mut ::core::ffi::c_void);
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (php_zend_type_core::ptr_is_absent(phar.is_null()) || (*phar).is_data() == 0)
     {
         php_stream_wrapper_log_error(
@@ -1458,7 +1458,7 @@ pub unsafe fn phar_wrapper_rmdir(
     }
     _efree(arch as *mut ::core::ffi::c_void);
     _efree(entry2 as *mut ::core::ffi::c_void);
-    if phar_globals.readonly as ::core::ffi::c_int != 0
+    if (*phar_globals.as_ptr()).readonly as ::core::ffi::c_int != 0
         && (php_zend_type_core::ptr_is_absent(phar.is_null()) || (*phar).is_data() == 0)
     {
         php_stream_wrapper_log_error(

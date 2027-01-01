@@ -14,7 +14,7 @@
 //! `zend_init_rsrc_list_dtors` + `php_init_stream_wrappers`,
 //! `init_executor`, `startup_scanner`, `zend_vm_init`,
 //! `zend_init_exception_op`, the `zend_startup` function-pointer wiring
-//! (`zend_compile_string.get()`, `zend_execute_ex.get()`), a capturing `zend_write`,
+//! (`zend_compile_string.get()`, `zend_execute_ex.get()`), a capturing `zend_write.get()`,
 //! the real ini system (`zend_ini_startup` + core/Zend/file/opcache
 //! tables), the ext function tables (standard, Zend builtins, ctype,
 //! json, opcache, date, hash, pcre, random, spl), the ext MINITs that
@@ -2517,7 +2517,7 @@ pub unsafe fn request_startup() {
         // The first attempt hoisted the GINITs just before this
         // Once but left the later Once-block calls in place, so the
         // clobber survived — the later calls are removed below.
-        mn::zm_globals_ctor_mysqlnd(&raw mut mn::mysqlnd_globals);
+        mn::zm_globals_ctor_mysqlnd(mn::mysqlnd_globals.as_ptr());
         mi::zm_globals_ctor_mysqli(mi::mysqli_globals.as_ptr());
         // Round 36: sqlite3 (memset-zero) + mbstring GINITs, same
         // round-33 rule — before any ini registration below, since
@@ -2554,10 +2554,10 @@ pub unsafe fn request_startup() {
         filt::php_filter_init_globals(&mut *filt::filter_globals.as_ptr());
         // Round 509: phar GINIT (zm_globals_ctor_phar), same
         // round-33 rule — before ini registration, whose
-        // phar.cache_list on_modify writes phar_globals; also
+        // phar.cache_list on_modify writes phar_globals.get(); also
         // builds the persistent mime_types hash and restores the
         // saved orig function handlers (zero on first run).
-        phar::zm_globals_ctor_phar(&raw mut phar::phar_globals);
+        phar::zm_globals_ctor_phar(phar::phar_globals.as_ptr());
         // Round 511: iconv GINIT (zm_globals_ctor_iconv), same
         // round-33 rule — NULLs input/output/internal_encoding
         // before ini registration, whose on_modify handlers
@@ -6482,7 +6482,7 @@ pub unsafe fn request_startup() {
     // PDO (probed oracle: Pcntl\\QosClass between mysqli_stmt and
     // PDOException; constant categories ...,mysqli,pcntl,posix,
     // random,...). Registers QosClass + the 129 constants and
-    // chains zend_interrupt_function to pcntl_interrupt_function
+    // chains zend_interrupt_function.get() to pcntl_interrupt_function
     // (orig captured once inside the MINIT — the harness re-runs
     // it per request). No ini entries. The RINIT
     // (zm_activate_pcntl: tick function + signal-table hash)
@@ -6615,7 +6615,7 @@ pub unsafe fn request_startup() {
     // 4 classes, replaces 22 standard function handlers with the
     // phar interceptors (function table is fresh per request, so
     // orig handlers are the real ones each time), hooks
-    // zend_compile_file.get()/zend_resolve_path and registers the
+    // zend_compile_file.get()/zend_resolve_path.get() and registers the
     // phar:// wrapper (wrappers hash re-inited per request
     // above). C runs MINIT once; here the compile/resolve hooks
     // would chain onto themselves from the second request on,
@@ -6638,7 +6638,7 @@ pub unsafe fn request_startup() {
         let resolve_fn: unsafe fn(
             *mut mm::zend_string,
         ) -> *mut mm::zend_string = mm::php_resolve_path_for_zend;
-        z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
+        z::zend_resolve_path.set(Some(std::mem::transmute(resolve_fn)));
     }
     // Round 509: phar ini table (3 entries: phar.readonly,
     // phar.require_hash, phar.cache_list), Once, at the MINIT
@@ -7074,7 +7074,7 @@ pub unsafe fn request_startup() {
         // zend_register_ini_entries_ex still reads -d/php.ini
         // values from configuration_hash.get(), so xdebug.mode and
         // friends apply exactly as in C's MINIT registration.
-        xdebug::php_xdebug_init_globals(&raw mut xdebug::xdebug_globals);
+        xdebug::php_xdebug_init_globals(xdebug::xdebug_globals.as_ptr());
         let xdebug_ini =
             &raw const xdebug::ini_entries as *const zi::zend_ini_entry_def;
         let result = zi::zend_register_ini_entries_ex(
@@ -7271,16 +7271,16 @@ pub unsafe fn request_startup() {
         *mut *mut mm::zend_string,
     ) -> *mut mm::FILE = mm::php_fopen_wrapper_for_zend;
     z::zend_fopen = Some(std::mem::transmute(fopen_fn));
-    // Round 16: wire `zend_resolve_path` to php_resolve_path_for_zend
+    // Round 16: wire `zend_resolve_path.get()` to php_resolve_path_for_zend
     // (zend_startup takes it from the utility functions,
     // main/main.c:2285; the harness never calls zend_startup).
     // Without it the first include/require panics on the None expect
     // in _php_stream_open_wrapper_ex (USE_PATH branch).
     let resolve_fn: unsafe fn(*mut mm::zend_string) -> *mut mm::zend_string =
         mm::php_resolve_path_for_zend;
-    z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
+    z::zend_resolve_path.set(Some(std::mem::transmute(resolve_fn)));
     // Round 509: the wiring above reset zend_compile_file.get() /
-    // zend_resolve_path to the base implementations, undoing the
+    // zend_resolve_path.get() to the base implementations, undoing the
     // phar MINIT hooks installed in phase 2. Re-install them:
     // phar_orig_compile_file.get() / phar_save_resolve_path already
     // hold the base pointers (the MINIT block reset the globals
@@ -7295,7 +7295,7 @@ pub unsafe fn request_startup() {
         let phar_resolve_fn: unsafe fn(
             *mut phar::zend_string,
         ) -> *mut phar::zend_string = phar::phar_resolve_path;
-        z::zend_resolve_path = Some(std::mem::transmute(phar_resolve_fn));
+        z::zend_resolve_path.set(Some(std::mem::transmute(phar_resolve_fn)));
     }
     let execute_ex_fn: unsafe extern "C" fn(*mut e::zend_execute_data) = e::execute_ex;
     ea::zend_execute_ex.set(Some(std::mem::transmute(execute_ex_fn)));
@@ -7383,7 +7383,7 @@ pub unsafe fn request_startup() {
     // (8 .phpt). Same signature, no transmute needed.
     z::zend_printf = Some(crate::main_printf::php_printf);
     // Round 18: `zend_startup` (Zend/zend.c:967-968) also wires
-    // `zend_stream_open_function` (zuf.stream_open_function =
+    // `zend_stream_open_function.get()` (zuf.stream_open_function =
     // php_stream_open_for_zend, main/main.c:2281) and
     // `zend_message_dispatcher_p.get()` (zuf.message_handler =
     // php_message_handler_for_zend, main/main.c:2283). The harness
@@ -7399,7 +7399,7 @@ pub unsafe fn request_startup() {
     // takes plain (zend_long, *const c_void), so it does not.
     let stream_open_fn: unsafe extern "C" fn(*mut mm::zend_file_handle) -> mm::zend_result =
         mm::php_stream_open_for_zend;
-    z::zend_stream_open_function = Some(std::mem::transmute(stream_open_fn));
+    z::zend_stream_open_function.set(Some(std::mem::transmute(stream_open_fn)));
     z::zend_message_dispatcher_p.set(Some(mm::php_message_handler_for_zend));
     // Round 11: mirror `zend_startup` (Zend/zend.c) calling
     // `zend_startup_system_id()` — it inits the MD5 context that
@@ -7418,7 +7418,7 @@ pub unsafe fn request_startup() {
     // (Zend/Optimizer/zend_func_info.c, landed this round), which
     // builds the function-signature database the DFA/SCCP passes
     // read. Once-only: it no-ops on repeat calls (rid != -1).
-    // `zend_get_resource_handle` (zend_extensions.rs) only bumps a
+    // `zend_get_resource_handle` ((*zend_extensions.as_ptr()).rs) only bumps a
     // static counter, so no executor state is needed here.
     static OPTIMIZER_INIT: Once = Once::new();
     OPTIMIZER_INIT.call_once(|| {
@@ -7642,14 +7642,14 @@ pub unsafe fn request_startup() {
             // slots of preloaded classes.
             z::php_harness_set_startup_done();
             // Round 557: the preload script's echo goes through
-            // zend_write -> php_output_write -> the preload
-            // ub_write (fwrite to stdout) in C, where zend_write
+            // zend_write.get() -> php_output_write -> the preload
+            // ub_write (fwrite to stdout) in C, where zend_write.get()
             // is wired at zend_startup. The harness wires it at
             // the per-request boundary below, after this Once,
             // so it was still NULL here and ZEND_ECHO panicked
             // on the null function pointer (measured). Wire it
             // now; the boundary re-wires the same value.
-            zend_write = Some(mo::php_output_write);
+            zend_write.set(Some(mo::php_output_write));
         }
         if let Some(cb) = z::zend_post_startup_cb {
             z::zend_post_startup_cb = None;
@@ -7766,11 +7766,11 @@ pub unsafe fn request_startup() {
             let stream_open_fn: unsafe fn(
                 *mut accel::zend_file_handle,
             ) -> accel::zend_result = accel::persistent_stream_open_function;
-            z::zend_stream_open_function = Some(std::mem::transmute(stream_open_fn));
+            z::zend_stream_open_function.set(Some(std::mem::transmute(stream_open_fn)));
             let resolve_fn: unsafe fn(
                 *mut accel::zend_string,
             ) -> *mut accel::zend_string = accel::persistent_zend_resolve_path;
-            z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
+            z::zend_resolve_path.set(Some(std::mem::transmute(resolve_fn)));
             accel::accel_override_chdir();
             oc::zend_accel_override_file_functions();
             // Round 557: the harness rebuilt fresh compiler
@@ -7909,7 +7909,7 @@ pub unsafe fn request_startup() {
     // Per request (mirrors php_request_startup, main/main.c:1922):
     // reset the output globals and the handler stack.
     mo::php_output_activate();
-    zend_write = Some(mo::php_output_write);
+    zend_write.set(Some(mo::php_output_write));
     // Round 50: the output layer is active from here (see
     // OUTPUT_ACTIVE) — errors from here on go into the capture
     // (the response under -S) until request_tail closes it.

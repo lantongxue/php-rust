@@ -3977,8 +3977,8 @@ pub unsafe fn php_write(mut buf: *mut ::core::ffi::c_void, mut size: size_t) -> 
 // php_printf / php_printf_unchecked are NOT defined here (round 8):
 // their c2rust bodies call php_output_write (main/output.c, not
 // translated), which would write to the process's real stdout/stderr
-// instead of the harness's capturing zend_write. The hand-written
-// src/main_printf.rs provides both (via zend_vspprintf + zend_write).
+// instead of the harness's capturing (*zend_write.as_ptr()). The hand-written
+// src/main_printf.rs provides both (via zend_vspprintf + zend_write.get()).
 unsafe fn escape_html(
     mut buffer: *const ::core::ffi::c_char,
     mut buffer_len: size_t,
@@ -4803,7 +4803,7 @@ unsafe fn php_zend_stream_fsizer(mut handle: *mut ::core::ffi::c_void) -> size_t
     return 0 as size_t;
 }
 // Round 18: made pub — the harness wires this to
-// zend_stream_open_function (the zend_startup equivalent,
+// zend_stream_open_function.get() (the zend_startup equivalent,
 // Zend/zend.c:967), so include/require and highlight_file open
 // streams through the SAPI path instead of the zend_fopen
 // fallback (which fails for fopencookie streams: fstat on a

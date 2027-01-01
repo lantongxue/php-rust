@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::zend_interfaces::zend_ce_traversable;
 use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_closures::zend_ce_closure;
@@ -153,7 +154,6 @@ extern "C" {
     // Round 19: TypeError ce — ZPP type failures (and
     // zend_argument_type_error) throw it, not ReflectionException;
     // the hand-written ctors below passed reflection_exception_ptr.get().
-    static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;
 }
 pub type size_t = usize;
@@ -13767,7 +13767,7 @@ pub unsafe fn zim_ReflectionClass_isIterable(
                 zend_hooked_object_get_iterator
                    ,
             )
-        || php_zend_type_core::value_is_nonzero(instanceof_function(ce, zend_ce_traversable) as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(instanceof_function(ce, zend_ce_traversable.get()) as ::core::ffi::c_int)
     {
         IS_TRUE
     } else {

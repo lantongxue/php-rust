@@ -442,30 +442,30 @@ pub unsafe fn xdebug_develop_minit(
 
 pub unsafe fn xdebug_develop_rinit() {
     let mut i: ::core::ffi::c_int = 0;
-    xdebug_globals.globals.develop.collected_errors = xdebug_llist_alloc(
+    (*xdebug_globals.as_ptr()).globals.develop.collected_errors = xdebug_llist_alloc(
         Some(
             xdebug_llist_string_dtor
                ,
         ),
     );
-    xdebug_globals.globals.develop.do_monitor_functions = false;
-    xdebug_globals.globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions = false;
+    (*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    xdebug_globals.globals.develop.monitored_functions_found = xdebug_llist_alloc(
+    (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found = xdebug_llist_alloc(
         Some(
             xdebug_monitored_function_dtor
                ,
         ),
     );
-    xdebug_globals.globals.develop.last_exception_trace.next_slot = 0
+    (*xdebug_globals.as_ptr()).globals.develop.last_exception_trace.next_slot = 0
         as ::core::ffi::c_int;
     i = 0 as ::core::ffi::c_int;
     while i < XDEBUG_LAST_EXCEPTION_TRACE_SLOTS {
-        xdebug_globals.globals.develop.last_exception_trace.obj_ptr[i as usize] = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.develop.last_exception_trace.obj_ptr[i as usize] = ::core::ptr::null_mut::<
             zend_object,
         >();
-        xdebug_globals
+        xdebug_globals.get()
             .globals
             .develop
             .last_exception_trace
@@ -477,22 +477,22 @@ pub unsafe fn xdebug_develop_rinit() {
 }
 pub unsafe fn xdebug_develop_rshutdown() {
     let mut i: ::core::ffi::c_int = 0;
-    xdebug_globals.globals.develop.last_exception_trace.next_slot = 0
+    (*xdebug_globals.as_ptr()).globals.develop.last_exception_trace.next_slot = 0
         as ::core::ffi::c_int;
     i = 0 as ::core::ffi::c_int;
     while i < XDEBUG_LAST_EXCEPTION_TRACE_SLOTS {
-        if !xdebug_globals
+        if !xdebug_globals.get()
             .globals
             .develop
             .last_exception_trace
             .obj_ptr[i as usize]
             .is_null()
         {
-            xdebug_globals.globals.develop.last_exception_trace.obj_ptr[i as usize] = ::core::ptr::null_mut::<
+            (*xdebug_globals.as_ptr()).globals.develop.last_exception_trace.obj_ptr[i as usize] = ::core::ptr::null_mut::<
                 zend_object,
             >();
             zval_ptr_dtor(
-                (&raw mut xdebug_globals.globals.develop.last_exception_trace.stack_trace
+                (&raw mut (*xdebug_globals.as_ptr()).globals.develop.last_exception_trace.stack_trace
                     as *mut zval)
                     .offset(i as isize) as *mut zval,
             );
@@ -501,20 +501,20 @@ pub unsafe fn xdebug_develop_rshutdown() {
     }
 }
 pub unsafe fn xdebug_develop_post_deactivate() {
-    xdebug_llist_destroy(xdebug_globals.globals.develop.collected_errors, NULL_0);
-    xdebug_globals.globals.develop.collected_errors = ::core::ptr::null_mut::<
+    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.develop.collected_errors, NULL_0);
+    (*xdebug_globals.as_ptr()).globals.develop.collected_errors = ::core::ptr::null_mut::<
         xdebug_llist,
     >();
     xdebug_llist_destroy(
-        xdebug_globals.globals.develop.monitored_functions_found,
+        (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found,
         NULL_0,
     );
-    xdebug_globals.globals.develop.monitored_functions_found = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found = ::core::ptr::null_mut::<
         xdebug_llist,
     >();
-    if !xdebug_globals.globals.develop.functions_to_monitor.is_null() {
-        xdebug_hash_destroy(xdebug_globals.globals.develop.functions_to_monitor);
-        xdebug_globals.globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
+    if !(*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor.is_null() {
+        xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor);
+        (*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
             xdebug_hash,
         >();
     }
@@ -533,12 +533,12 @@ unsafe fn xdebug_silence_handler(
     {
         xdebug_coverage_record_if_active(execute_data, op_array);
     }
-    if xdebug_globals.settings.develop.do_scream {
+    if (*xdebug_globals.as_ptr()).settings.develop.do_scream {
         (*execute_data).opline = (*execute_data).opline.offset(1);
         if (*cur_opcode).opcode as ::core::ffi::c_int == ZEND_BEGIN_SILENCE {
-            xdebug_globals.globals.develop.in_at = true;
+            (*xdebug_globals.as_ptr()).globals.develop.in_at = true;
         } else {
-            xdebug_globals.globals.develop.in_at = false;
+            (*xdebug_globals.as_ptr()).globals.develop.in_at = false;
         }
         return ZEND_USER_OPCODE_CONTINUE;
     }

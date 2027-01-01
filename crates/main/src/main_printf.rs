@@ -4,16 +4,16 @@
 //! The C versions format with `vspprintf` and write with `PHPWRITE`
 //! (main/output.c's `php_output_write`), which routes through the SAPI
 //! output layer — `php_output_stdout` writes to the process's real stdout,
-//! NOT to the harness's capturing `zend_write`. The test harness captures
-//! `echo` output via `zend_write`, so for the translated slices to be
+//! NOT to the harness's capturing `zend_write.get()`. The test harness captures
+//! `echo` output via `zend_write.get()`, so for the translated slices to be
 //! testable (var_dump, debug_zval_dump, ...), these two functions format
 //! with the translated `zend_vspprintf` (Zend/zend.c, wired to
-//! spprintf.c's engine since round 8) and write through `zend_write`
+//! spprintf.c's engine since round 8) and write through `zend_write.get()`
 //! instead of the output layer. Same observable behavior for the tests:
 //! formatted text lands in the captured output.
 //!
 //! DELETE this module when main/main.c is translated AND the output layer
-//! (main/output.c) is wired so PHPWRITE reaches `zend_write`; the c2rust
+//! (main/output.c) is wired so PHPWRITE reaches `zend_write.get()`; the c2rust
 //! `php_printf` / `php_printf_unchecked` from main.c will then take over
 //! (their fixup must drop the output-layer write or route it here).
 //! Until then, gen-shim.py must NOT generate stubs for these two symbols
@@ -46,11 +46,11 @@ pub unsafe extern "C" fn php_printf(
     mut args: ...
 ) -> size_t {
     // Mirror main/main.c:1020: vspprintf, then write, then efree —
-    // except the write goes through zend_write (see module docs).
+    // except the write goes through zend_write.get() (see module docs).
     let mut va = VaListImpl::from_va_list(args.clone());
     let mut buffer: *mut c_char = ::core::ptr::null_mut();
     let size = zend_vspprintf(&mut buffer, 0, format, va.as_va_list());
-    let ret = zend_write.expect("non-null function pointer")(buffer, size);
+    let ret = (*zend_write.as_ptr()).expect("non-null function pointer")(buffer, size);
     _efree(buffer as *mut c_void);
     ret
 }
@@ -61,11 +61,11 @@ pub unsafe extern "C" fn php_printf_unchecked(
 ) -> size_t {
     // Mirror main/main.c:1038 — identical body to php_printf; the
     // unchecked variant skips the output-layer checks in the C code,
-    // which do not apply to the zend_write path.
+    // which do not apply to the zend_write.get() path.
     let mut va = VaListImpl::from_va_list(args.clone());
     let mut buffer: *mut c_char = ::core::ptr::null_mut();
     let size = zend_vspprintf(&mut buffer, 0, format, va.as_va_list());
-    let ret = zend_write.expect("non-null function pointer")(buffer, size);
+    let ret = (*zend_write.as_ptr()).expect("non-null function pointer")(buffer, size);
     _efree(buffer as *mut c_void);
     ret
 }

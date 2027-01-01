@@ -6838,7 +6838,7 @@ pub unsafe fn zif_stream_resolve_include_path(
         }
         return;
     }
-    resolved_path = zend_resolve_path.expect("non-null function pointer")(filename);
+    resolved_path = (*zend_resolve_path.as_ptr()).expect("non-null function pointer")(filename);
     if php_zend_type_core::ptr_is_present(resolved_path.is_null()) {
         let mut __z_0: *mut zval = return_value;
         let mut __s: *mut zend_string = resolved_path;

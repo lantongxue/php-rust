@@ -6625,7 +6625,7 @@ unsafe fn to_xml_array(
         return xmlParam;
     }
     if zval_get_type(data) as ::core::ffi::c_int == IS_OBJECT
-        && instanceof_function((*(*data).value.obj).ce, zend_ce_traversable)
+        && instanceof_function((*(*data).value.obj).ce, zend_ce_traversable.get())
             as ::core::ffi::c_int != 0
     {
         let mut iter: *mut zend_object_iterator = ::core::ptr::null_mut::<

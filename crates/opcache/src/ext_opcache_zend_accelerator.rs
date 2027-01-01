@@ -1,4 +1,6 @@
 
+use php_zend_core::zend::zend_stream_open_function;
+use php_zend_core::zend::zend_resolve_path;
 use crate::ext_opcache_shared_alloc_mmap::jit_globals;
 use php_zend_helpers::sys::{stdout};
 use php_zend_core::sapi_globals::core_globals;
@@ -208,10 +210,6 @@ extern "C" {
         __data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zend_get_page_size() -> size_t;
-    static mut zend_stream_open_function:
-        php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
-    static mut zend_resolve_path:
-        php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     static mut zend_accel_schedule_restart_hook:
         php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
     fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
@@ -5049,7 +5047,7 @@ unsafe fn zps_startup_failure(
         reason
     });
     zend_llist_del_element(
-        &raw mut zend_extensions,
+        zend_extensions.as_ptr(),
         NULL_0,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_extension, ::core::ffi::c_int>,
@@ -5750,16 +5748,16 @@ unsafe fn accel_post_startup() -> zend_result {
            ,
     )
        );
-    accelerator_orig_zend_stream_open_function.set(zend_stream_open_function);
-    zend_stream_open_function = Some(
+    accelerator_orig_zend_stream_open_function.set(zend_stream_open_function.get());
+    zend_stream_open_function.set(Some(
         persistent_stream_open_function
            ,
     )
-       ;
-    accelerator_orig_zend_resolve_path.set(zend_resolve_path);
-    zend_resolve_path = Some(
+       );
+    accelerator_orig_zend_resolve_path.set(zend_resolve_path.get());
+    zend_resolve_path.set(Some(
         persistent_zend_resolve_path,
-    );
+    ));
     func = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
         b"chdir\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7233,7 +7231,7 @@ unsafe fn preload_resolve_path(mut filename: *mut zend_string) -> *mut zend_stri
     if php_is_stream_path(&raw const (*filename).val as *mut ::core::ffi::c_char) {
         return ::core::ptr::null_mut::<zend_string>();
     }
-    return zend_resolve_path.expect("non-null function pointer")(filename);
+    return (*zend_resolve_path.as_ptr()).expect("non-null function pointer")(filename);
 }
 unsafe fn preload_remove_empty_includes() {
     let mut script: *mut zend_persistent_script = ::core::ptr::null_mut::<zend_persistent_script>();

@@ -1078,11 +1078,11 @@ pub unsafe fn zm_startup_pcntl(
     static PCNTL_MINIT_ONCE: ::core::sync::atomic::AtomicBool =
         ::core::sync::atomic::AtomicBool::new(false);
     if !PCNTL_MINIT_ONCE.swap(true, ::core::sync::atomic::Ordering::SeqCst) {
-        orig_interrupt_function.set(zend_interrupt_function);
+        orig_interrupt_function.set(zend_interrupt_function.get());
     }
-    zend_interrupt_function = Some(
+    zend_interrupt_function.set(Some(
         pcntl_interrupt_function,
-    );
+    ));
     return SUCCESS;
 }
 pub unsafe fn zm_deactivate_pcntl(

@@ -752,7 +752,7 @@ unsafe fn _phpdbg_break_mapping(
     mut table: *mut HashTable,
 ) {
     zend_hash_index_update_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
             as *mut HashTable,
         id as zend_ulong,
         table as *mut ::core::ffi::c_void,
@@ -787,7 +787,7 @@ unsafe fn phpdbg_opline_breaks_dtor(mut data: *mut zval) {
 }
 pub unsafe fn phpdbg_reset_breakpoints() {
     let mut table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    let mut __ht: *const HashTable = (&raw mut phpdbg_globals.bp as *mut HashTable)
+    let mut __ht: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
         .offset(10 as ::core::ffi::c_int as isize) as *mut HashTable;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
@@ -849,17 +849,17 @@ pub unsafe fn phpdbg_export_breakpoints_to_string(
     let mut table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut id: zend_ulong = 0 as zend_ulong;
     *str = b"\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
-    if zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
+    if zend_hash_num_elements(&*((&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
             as *mut HashTable)) != 0
     {
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Exporting %d breakpoints\0" as *const u8 as *const ::core::ffi::c_char,
-            zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+            zend_hash_num_elements(&*((&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                     .offset(PHPDBG_BREAK_MAP as isize) as *mut HashTable)),
         );
-        let mut __ht: *const HashTable = (&raw mut phpdbg_globals.bp as *mut HashTable)
+        let mut __ht: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(10 as ::core::ffi::c_int as isize) as *mut HashTable;
         let mut __h: zend_ulong = 0;
         let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2419,7 +2419,7 @@ pub unsafe fn phpdbg_set_breakpoint_file(
     let mut pending: bool = false;
     let mut path_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut broken: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    let mut file_breaks: *mut HashTable = (&raw mut phpdbg_globals.bp as *mut HashTable)
+    let mut file_breaks: *mut HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
         .offset(PHPDBG_BREAK_FILE as isize) as *mut HashTable;
     let mut new_break: phpdbg_breakfile_t = _phpdbg_breakfile_t {
         id: 0,
@@ -2436,7 +2436,7 @@ pub unsafe fn phpdbg_set_breakpoint_file(
         }
     }
     path_len = strlen(path);
-    if !zend_hash_str_exists(&raw mut phpdbg_globals.file_sources, path, path_len) {
+    if !zend_hash_str_exists(&raw mut (*phpdbg_globals.as_ptr()).file_sources, path, path_len) {
         if _php_stream_stat_path(
             path,
             0 as ::core::ffi::c_int,
@@ -2449,14 +2449,14 @@ pub unsafe fn phpdbg_set_breakpoint_file(
             {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Cannot stat %s, it does not exist\0" as *const u8
                         as *const ::core::ffi::c_char,
                     original_path,
                 );
                 return;
             }
-            file_breaks = (&raw mut phpdbg_globals.bp as *mut HashTable)
+            file_breaks = (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_FILE_PENDING as isize) as *mut HashTable;
             path = original_path;
             path_len = strlen(path);
@@ -2464,7 +2464,7 @@ pub unsafe fn phpdbg_set_breakpoint_file(
         } else if ssb.sb.st_mode & (S_IFREG | S_IFLNK) as __mode_t == 0 {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Cannot set breakpoint in %s, it is not a regular file\0" as *const u8
                     as *const ::core::ffi::c_char,
                 path,
@@ -2520,8 +2520,8 @@ pub unsafe fn phpdbg_set_breakpoint_file(
             0 as ::core::ffi::c_int,
             ::core::mem::size_of::<phpdbg_breakfile_t>() as size_t,
         );
-        let fresh0 = phpdbg_globals.bp_count;
-        phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+        let fresh0 = (*phpdbg_globals.as_ptr()).bp_count;
+        (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
         new_break.id = fresh0;
         new_break.type_0 = 0 as uint8_t;
         new_break.disabled = false;
@@ -2537,7 +2537,7 @@ pub unsafe fn phpdbg_set_breakpoint_file(
         _phpdbg_break_mapping(new_break.id, broken);
         if pending {
             let mut file: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-            let mut __ht: *const HashTable = &raw mut phpdbg_globals.file_sources;
+            let mut __ht: *const HashTable = &raw mut (*phpdbg_globals.as_ptr()).file_sources;
             let mut _p: *mut Bucket = (*__ht)
                 .c2rust_unnamed
                 .arData
@@ -2576,11 +2576,11 @@ pub unsafe fn phpdbg_set_breakpoint_file(
             }
         }
         if pending {
-            phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+            (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
                 | PHPDBG_HAS_PENDING_FILE_BP) as uint64_t;
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Pending breakpoint #%d added at %s:%lu\0" as *const u8
                     as *const ::core::ffi::c_char,
                 new_break.id,
@@ -2588,11 +2588,11 @@ pub unsafe fn phpdbg_set_breakpoint_file(
                 new_break.line,
             );
         } else {
-            phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+            (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
                 | PHPDBG_HAS_FILE_BP) as uint64_t;
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Breakpoint #%d added at %s:%lu\0" as *const u8
                     as *const ::core::ffi::c_char,
                 new_break.id,
@@ -2603,7 +2603,7 @@ pub unsafe fn phpdbg_set_breakpoint_file(
     } else {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint at %s:%lu exists\0" as *const u8 as *const ::core::ffi::c_char,
             path,
             line_num,
@@ -2644,10 +2644,10 @@ pub unsafe fn phpdbg_resolve_pending_file_break_ex(
             line: 0,
         };
         let mut master: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-        phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+        (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
             | PHPDBG_HAS_FILE_BP) as uint64_t;
         master = zend_hash_str_find_ptr(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_FILE as isize) as *mut HashTable,
             file,
             filelen as size_t,
@@ -2684,7 +2684,7 @@ pub unsafe fn phpdbg_resolve_pending_file_break_ex(
                 false,
             );
             master = zend_hash_str_add_mem(
-                (&raw mut phpdbg_globals.bp as *mut HashTable)
+                (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                     .offset(PHPDBG_BREAK_FILE as isize) as *mut HashTable,
                 file,
                 filelen as size_t,
@@ -2711,7 +2711,7 @@ pub unsafe fn phpdbg_resolve_pending_file_break_ex(
                 new_brake = *brake;
                 new_brake.filename = _estrndup(file, filelen as size_t);
                 zend_hash_index_del(
-                    (&raw mut phpdbg_globals.bp as *mut HashTable)
+                    (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                         .offset(PHPDBG_BREAK_MAP as isize) as *mut HashTable,
                     (*brake).id as zend_ulong,
                 );
@@ -2730,14 +2730,14 @@ pub unsafe fn phpdbg_resolve_pending_file_break_ex(
             _count = _count.wrapping_sub(1);
         }
         zend_hash_del(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_FILE_PENDING as isize) as *mut HashTable,
             cur as *mut zend_string,
         );
-        if zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+        if zend_hash_num_elements(&*((&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_FILE_PENDING as isize) as *mut HashTable)) == 0
         {
-            phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+            (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
                 & !PHPDBG_HAS_PENDING_FILE_BP) as uint64_t;
         }
         return master;
@@ -2751,7 +2751,7 @@ pub unsafe fn phpdbg_resolve_pending_file_break(
     let mut fileht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut filelen: uint32_t = strlen(file) as uint32_t;
     let mut cur: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut __ht: *const HashTable = (&raw mut phpdbg_globals.bp as *mut HashTable)
+    let mut __ht: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
         .offset(1 as ::core::ffi::c_int as isize) as *mut HashTable;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
@@ -2791,7 +2791,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_symbol(
     }
     lcname = zend_str_tolower_dup(name, name_len);
     if !zend_hash_str_exists(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_SYM as isize)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_SYM as isize)
             as *mut HashTable,
         name,
         name_len,
@@ -2803,22 +2803,22 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_symbol(
             disabled: false,
             symbol: ::core::ptr::null::<::core::ffi::c_char>(),
         };
-        phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+        (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
             | PHPDBG_HAS_SYM_BP) as uint64_t;
         memset(
             &raw mut new_break as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             ::core::mem::size_of::<phpdbg_breaksymbol_t>() as size_t,
         );
-        let fresh1 = phpdbg_globals.bp_count;
-        phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+        let fresh1 = (*phpdbg_globals.as_ptr()).bp_count;
+        (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
         new_break.id = fresh1;
         new_break.type_0 = 2 as uint8_t;
         new_break.disabled = false;
         new_break.hits = 0 as zend_ulong;
         new_break.symbol = _estrndup(name, name_len);
         zend_hash_str_update_mem(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_SYM as isize) as *mut HashTable,
             lcname,
             name_len,
@@ -2827,20 +2827,20 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_symbol(
         );
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint #%d added at %s\0" as *const u8 as *const ::core::ffi::c_char,
             new_break.id,
             new_break.symbol,
         );
         _phpdbg_break_mapping(
             new_break.id,
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(2 as ::core::ffi::c_int as isize) as *mut HashTable,
         );
     } else {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint exists at %s\0" as *const u8 as *const ::core::ffi::c_char,
             name,
         );
@@ -2891,7 +2891,7 @@ pub unsafe fn phpdbg_set_breakpoint_method(
     func_lcname = zend_str_tolower_dup(func_name, func_len);
     class_lcname = zend_str_tolower_dup(class_name, class_len);
     class_table = zend_hash_str_find_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_METHOD as isize) as *mut HashTable,
         class_lcname,
         class_len,
@@ -2904,7 +2904,7 @@ pub unsafe fn phpdbg_set_breakpoint_method(
             false,
         );
         class_table = zend_hash_str_update_mem(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_METHOD as isize) as *mut HashTable,
             class_lcname,
             class_len,
@@ -2923,15 +2923,15 @@ pub unsafe fn phpdbg_set_breakpoint_method(
             func_name: ::core::ptr::null::<::core::ffi::c_char>(),
             func_len: 0,
         };
-        phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+        (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
             | PHPDBG_HAS_METHOD_BP) as uint64_t;
         memset(
             &raw mut new_break as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             ::core::mem::size_of::<phpdbg_breakmethod_t>() as size_t,
         );
-        let fresh2 = phpdbg_globals.bp_count;
-        phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+        let fresh2 = (*phpdbg_globals.as_ptr()).bp_count;
+        (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
         new_break.id = fresh2;
         new_break.type_0 = 4 as uint8_t;
         new_break.disabled = false;
@@ -2949,7 +2949,7 @@ pub unsafe fn phpdbg_set_breakpoint_method(
         );
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint #%d added at %s::%s\0" as *const u8
                 as *const ::core::ffi::c_char,
             new_break.id,
@@ -2960,7 +2960,7 @@ pub unsafe fn phpdbg_set_breakpoint_method(
     } else {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint exists at %s::%s\0" as *const u8 as *const ::core::ffi::c_char,
             class_name,
             func_name,
@@ -2971,7 +2971,7 @@ pub unsafe fn phpdbg_set_breakpoint_method(
 }
 pub unsafe fn phpdbg_set_breakpoint_opline(mut opline: zend_ulong) {
     if !zend_hash_index_exists(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
         opline,
     ) {
@@ -2984,15 +2984,15 @@ pub unsafe fn phpdbg_set_breakpoint_opline(mut opline: zend_ulong) {
             opline: 0,
             base: ::core::ptr::null_mut::<phpdbg_breakopline_t>(),
         };
-        phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+        (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
             | PHPDBG_HAS_OPLINE_BP) as uint64_t;
         memset(
             &raw mut new_break as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             ::core::mem::size_of::<phpdbg_breakline_t>() as size_t,
         );
-        let fresh4 = phpdbg_globals.bp_count;
-        phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+        let fresh4 = (*phpdbg_globals.as_ptr()).bp_count;
+        (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
         new_break.id = fresh4;
         new_break.type_0 = 3 as uint8_t;
         new_break.disabled = false;
@@ -3001,7 +3001,7 @@ pub unsafe fn phpdbg_set_breakpoint_opline(mut opline: zend_ulong) {
         new_break.opline = opline;
         new_break.base = ::core::ptr::null_mut::<phpdbg_breakopline_t>();
         zend_hash_index_update_mem(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
             opline,
             &raw mut new_break as *mut ::core::ffi::c_void,
@@ -3009,20 +3009,20 @@ pub unsafe fn phpdbg_set_breakpoint_opline(mut opline: zend_ulong) {
         );
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint #%d added at #%lu\0" as *const u8 as *const ::core::ffi::c_char,
             new_break.id,
             new_break.opline,
         );
         _phpdbg_break_mapping(
             new_break.id,
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(3 as ::core::ffi::c_int as isize) as *mut HashTable,
         );
     } else {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint exists at #%lu\0" as *const u8 as *const ::core::ffi::c_char,
             opline,
         );
@@ -3045,7 +3045,7 @@ pub unsafe fn phpdbg_resolve_op_array_break(
         if php_zend_type_core::ptr_is_absent((*brake).class_name.is_null()) {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"There are only %d oplines in function %s (breaking at opline %lu impossible)\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 (*op_array).last,
@@ -3055,7 +3055,7 @@ pub unsafe fn phpdbg_resolve_op_array_break(
         } else if php_zend_type_core::ptr_is_absent((*brake).func_name.is_null()) {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"There are only %d oplines in file %s (breaking at opline %lu impossible)\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 (*op_array).last,
@@ -3065,7 +3065,7 @@ pub unsafe fn phpdbg_resolve_op_array_break(
         } else {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"There are only %d oplines in method %s::%s (breaking at opline %lu impossible)\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 (*op_array).last,
@@ -3091,10 +3091,10 @@ pub unsafe fn phpdbg_resolve_op_array_break(
     } else {
         opline_break.type_0 = PHPDBG_BREAK_FILE_OPLINE as uint8_t;
     }
-    phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         | PHPDBG_HAS_OPLINE_BP) as uint64_t;
     zend_hash_index_update_mem(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
         opline_break.opline,
         &raw mut opline_break as *mut ::core::ffi::c_void,
@@ -3105,7 +3105,7 @@ pub unsafe fn phpdbg_resolve_op_array_break(
 pub unsafe fn phpdbg_resolve_op_array_breaks(
     mut op_array: *mut zend_op_array,
 ) {
-    let mut func_table: *mut HashTable = (&raw mut phpdbg_globals.bp as *mut HashTable)
+    let mut func_table: *mut HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
         .offset(PHPDBG_BREAK_FUNCTION_OPLINE as isize) as *mut HashTable;
     let mut oplines_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut brake: *mut phpdbg_breakopline_t = ::core::ptr::null_mut::<
@@ -3114,7 +3114,7 @@ pub unsafe fn phpdbg_resolve_op_array_breaks(
     if php_zend_type_core::ptr_is_present((*op_array).scope.is_null())
         && {
             func_table = zend_hash_find_ptr(
-                (&raw mut phpdbg_globals.bp as *mut HashTable)
+                (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                     .offset(PHPDBG_BREAK_METHOD_OPLINE as isize) as *mut HashTable,
                 (*(*op_array).scope).name as *mut zend_string,
             ) as *mut HashTable;
@@ -3125,7 +3125,7 @@ pub unsafe fn phpdbg_resolve_op_array_breaks(
     }
     if php_zend_type_core::ptr_is_absent((*op_array).function_name.is_null()) {
         oplines_table = zend_hash_find_ptr(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_FILE_OPLINE as isize) as *mut HashTable,
             (*op_array).filename as *mut zend_string,
         ) as *mut HashTable;
@@ -3169,19 +3169,19 @@ pub unsafe fn phpdbg_resolve_op_array_breaks(
                     phpdbg_breakline_t,
                 >();
                 zend_hash_internal_pointer_end(
-                    (&raw mut phpdbg_globals.bp as *mut HashTable)
+                    (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                         .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
                 );
                 opline_break = zend_hash_get_current_data_ptr_ex(
-                    (&raw mut phpdbg_globals.bp as *mut HashTable)
+                    (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                         .offset(3 as ::core::ffi::c_int as isize) as *mut HashTable,
-                    &raw mut (*(&raw mut phpdbg_globals.bp as *mut HashTable)
+                    &raw mut (*(&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                         .offset(3 as ::core::ffi::c_int as isize))
                         .nInternalPointer,
                 ) as *mut phpdbg_breakline_t;
                 phpdbg_print(
                     P_NOTICE as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Breakpoint #%d resolved at %s%s%s#%lu (opline #%lu)\0" as *const u8
                         as *const ::core::ffi::c_char,
                     (*opline_break).id,
@@ -3215,14 +3215,14 @@ pub unsafe fn phpdbg_resolve_opline_break(
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if php_zend_type_core::ptr_is_absent((*new_break).func_name.is_null()) {
         if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null()) {
-            if php_zend_type_core::ptr_is_present(phpdbg_globals.ops.is_null())
+            if php_zend_type_core::ptr_is_present((*phpdbg_globals.as_ptr()).ops.is_null())
                 && memcmp(
-                    (*phpdbg_globals.ops).filename as *const ::core::ffi::c_void,
+                    (*(*phpdbg_globals.as_ptr()).ops).filename as *const ::core::ffi::c_void,
                     (*new_break).class_name as *const ::core::ffi::c_void,
                     (*new_break).class_len,
                 ) == 0
             {
-                if phpdbg_resolve_op_array_break(new_break, phpdbg_globals.ops)
+                if phpdbg_resolve_op_array_break(new_break, (*phpdbg_globals.as_ptr()).ops)
                     == SUCCESS as ::core::ffi::c_int
                 {
                     return SUCCESS as ::core::ffi::c_int
@@ -3288,7 +3288,7 @@ pub unsafe fn phpdbg_resolve_opline_break(
         if php_zend_type_core::ptr_is_present((*new_break).class_name.is_null()) && php_zend_type_core::ptr_is_present((*new_break).func_name.is_null()) {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Method %s doesn't exist in class %s\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*new_break).func_name,
@@ -3302,7 +3302,7 @@ pub unsafe fn phpdbg_resolve_opline_break(
         if php_zend_type_core::ptr_is_absent((*new_break).class_name.is_null()) {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"%s is not a user defined function, no oplines exist\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*new_break).func_name,
@@ -3310,7 +3310,7 @@ pub unsafe fn phpdbg_resolve_opline_break(
         } else {
             phpdbg_print(
                 P_ERROR as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"%s::%s is not a user defined method, no oplines exist\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*new_break).class_name,
@@ -3398,8 +3398,8 @@ pub unsafe fn phpdbg_set_breakpoint_method_opline(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<phpdbg_breakopline_t>() as size_t,
     );
-    let fresh6 = phpdbg_globals.bp_count;
-    phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+    let fresh6 = (*phpdbg_globals.as_ptr()).bp_count;
+    (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
     new_break.id = fresh6;
     new_break.type_0 = 8 as uint8_t;
     new_break.disabled = false;
@@ -3414,7 +3414,7 @@ pub unsafe fn phpdbg_set_breakpoint_method_opline(
         -1 => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Pending breakpoint #%d at %s::%s#%lu\0" as *const u8
                     as *const ::core::ffi::c_char,
                 new_break.id,
@@ -3426,7 +3426,7 @@ pub unsafe fn phpdbg_set_breakpoint_method_opline(
         0 => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Breakpoint #%d added at %s::%s#%lu\0" as *const u8
                     as *const ::core::ffi::c_char,
                 new_break.id,
@@ -3439,7 +3439,7 @@ pub unsafe fn phpdbg_set_breakpoint_method_opline(
         _ => {}
     }
     class_table = zend_hash_str_find_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_METHOD_OPLINE as isize) as *mut HashTable,
         new_break.class_name,
         new_break.class_len,
@@ -3454,7 +3454,7 @@ pub unsafe fn phpdbg_set_breakpoint_method_opline(
             false,
         );
         class_table = zend_hash_str_update_mem(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_METHOD_OPLINE as isize) as *mut HashTable,
             new_break.class_name,
             new_break.class_len,
@@ -3485,7 +3485,7 @@ pub unsafe fn phpdbg_set_breakpoint_method_opline(
     if zend_hash_index_exists(method_table, opline) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint already exists for %s::%s#%lu\0" as *const u8
                 as *const ::core::ffi::c_char,
             new_break.class_name,
@@ -3498,10 +3498,10 @@ pub unsafe fn phpdbg_set_breakpoint_method_opline(
         _efree(
             new_break.class_name as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         );
-        phpdbg_globals.bp_count -= 1;
+        (*phpdbg_globals.as_ptr()).bp_count -= 1;
         return;
     }
-    phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         | PHPDBG_HAS_METHOD_OPLINE_BP) as uint64_t;
     _phpdbg_break_mapping(new_break.id, method_table);
     zend_hash_index_update_mem(
@@ -3557,8 +3557,8 @@ pub unsafe fn phpdbg_set_breakpoint_function_opline(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<phpdbg_breakopline_t>() as size_t,
     );
-    let fresh7 = phpdbg_globals.bp_count;
-    phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+    let fresh7 = (*phpdbg_globals.as_ptr()).bp_count;
+    (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
     new_break.id = fresh7;
     new_break.type_0 = 7 as uint8_t;
     new_break.disabled = false;
@@ -3573,7 +3573,7 @@ pub unsafe fn phpdbg_set_breakpoint_function_opline(
         -1 => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Pending breakpoint #%d at %s#%lu\0" as *const u8
                     as *const ::core::ffi::c_char,
                 new_break.id,
@@ -3584,7 +3584,7 @@ pub unsafe fn phpdbg_set_breakpoint_function_opline(
         0 => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Breakpoint #%d added at %s#%lu\0" as *const u8
                     as *const ::core::ffi::c_char,
                 new_break.id,
@@ -3596,7 +3596,7 @@ pub unsafe fn phpdbg_set_breakpoint_function_opline(
         _ => {}
     }
     func_table = zend_hash_str_find_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_FUNCTION_OPLINE as isize) as *mut HashTable,
         new_break.func_name,
         new_break.func_len,
@@ -3609,7 +3609,7 @@ pub unsafe fn phpdbg_set_breakpoint_function_opline(
             false,
         );
         func_table = zend_hash_str_update_mem(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_FUNCTION_OPLINE as isize) as *mut HashTable,
             new_break.func_name,
             new_break.func_len,
@@ -3620,7 +3620,7 @@ pub unsafe fn phpdbg_set_breakpoint_function_opline(
     if zend_hash_index_exists(func_table, opline) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint already exists for %s#%lu\0" as *const u8
                 as *const ::core::ffi::c_char,
             new_break.func_name,
@@ -3629,11 +3629,11 @@ pub unsafe fn phpdbg_set_breakpoint_function_opline(
         _efree(
             new_break.func_name as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         );
-        phpdbg_globals.bp_count -= 1;
+        (*phpdbg_globals.as_ptr()).bp_count -= 1;
         return;
     }
     _phpdbg_break_mapping(new_break.id, func_table);
-    phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         | PHPDBG_HAS_FUNCTION_OPLINE_BP) as uint64_t;
     zend_hash_index_update_mem(
         func_table,
@@ -3688,8 +3688,8 @@ pub unsafe fn phpdbg_set_breakpoint_file_opline(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<phpdbg_breakopline_t>() as size_t,
     );
-    let fresh8 = phpdbg_globals.bp_count;
-    phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+    let fresh8 = (*phpdbg_globals.as_ptr()).bp_count;
+    (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
     new_break.id = fresh8;
     new_break.type_0 = 9 as uint8_t;
     new_break.disabled = false;
@@ -3704,7 +3704,7 @@ pub unsafe fn phpdbg_set_breakpoint_file_opline(
         -1 => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Pending breakpoint #%d at %s:%lu\0" as *const u8
                     as *const ::core::ffi::c_char,
                 new_break.id,
@@ -3715,7 +3715,7 @@ pub unsafe fn phpdbg_set_breakpoint_file_opline(
         0 => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Breakpoint #%d added at %s:%lu\0" as *const u8
                     as *const ::core::ffi::c_char,
                 new_break.id,
@@ -3727,7 +3727,7 @@ pub unsafe fn phpdbg_set_breakpoint_file_opline(
         _ => {}
     }
     file_table = zend_hash_str_find_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_FILE_OPLINE as isize) as *mut HashTable,
         new_break.class_name,
         new_break.class_len,
@@ -3740,7 +3740,7 @@ pub unsafe fn phpdbg_set_breakpoint_file_opline(
             false,
         );
         file_table = zend_hash_str_update_mem(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_FILE_OPLINE as isize) as *mut HashTable,
             new_break.class_name,
             new_break.class_len,
@@ -3751,7 +3751,7 @@ pub unsafe fn phpdbg_set_breakpoint_file_opline(
     if zend_hash_index_exists(file_table, opline) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint already exists for %s:%lu\0" as *const u8
                 as *const ::core::ffi::c_char,
             new_break.class_name,
@@ -3760,11 +3760,11 @@ pub unsafe fn phpdbg_set_breakpoint_file_opline(
         _efree(
             new_break.class_name as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         );
-        phpdbg_globals.bp_count -= 1;
+        (*phpdbg_globals.as_ptr()).bp_count -= 1;
         return;
     }
     _phpdbg_break_mapping(new_break.id, file_table);
-    phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         | PHPDBG_HAS_FILE_OPLINE_BP) as uint64_t;
     zend_hash_index_update_mem(
         file_table,
@@ -3788,13 +3788,13 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_opcode(
     };
     let mut hash: zend_ulong = zend_hash_func(name, name_len);
     if zend_hash_index_exists(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPCODE as isize) as *mut HashTable,
         hash,
     ) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint exists for %s\0" as *const u8 as *const ::core::ffi::c_char,
             name,
         );
@@ -3805,8 +3805,8 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_opcode(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<phpdbg_breakop_t>() as size_t,
     );
-    let fresh3 = phpdbg_globals.bp_count;
-    phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+    let fresh3 = (*phpdbg_globals.as_ptr()).bp_count;
+    (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
     new_break.id = fresh3;
     new_break.type_0 = 6 as uint8_t;
     new_break.disabled = false;
@@ -3814,24 +3814,24 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_opcode(
     new_break.hash = hash;
     new_break.name = _estrndup(name, name_len);
     zend_hash_index_update_mem(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPCODE as isize) as *mut HashTable,
         hash,
         &raw mut new_break as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<phpdbg_breakop_t>() as size_t,
     );
-    phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         | PHPDBG_HAS_OPCODE_BP) as uint64_t;
     phpdbg_print(
         P_NOTICE as ::core::ffi::c_int,
-        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b"Breakpoint #%d added at %s\0" as *const u8 as *const ::core::ffi::c_char,
         new_break.id,
         name,
     );
     _phpdbg_break_mapping(
         new_break.id,
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(6 as ::core::ffi::c_int as isize) as *mut HashTable,
     );
 }
@@ -3839,7 +3839,7 @@ pub unsafe fn phpdbg_set_breakpoint_opline_ex(
     mut opline: phpdbg_opline_ptr_t,
 ) {
     if !zend_hash_index_exists(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
         opline as zend_ulong,
     ) {
@@ -3852,15 +3852,15 @@ pub unsafe fn phpdbg_set_breakpoint_opline_ex(
             opline: 0,
             base: ::core::ptr::null_mut::<phpdbg_breakopline_t>(),
         };
-        phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+        (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
             | PHPDBG_HAS_OPLINE_BP) as uint64_t;
         memset(
             &raw mut new_break as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             ::core::mem::size_of::<phpdbg_breakline_t>() as size_t,
         );
-        let fresh5 = phpdbg_globals.bp_count;
-        phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+        let fresh5 = (*phpdbg_globals.as_ptr()).bp_count;
+        (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
         new_break.id = fresh5;
         new_break.type_0 = 3 as uint8_t;
         new_break.disabled = false;
@@ -3868,7 +3868,7 @@ pub unsafe fn phpdbg_set_breakpoint_opline_ex(
         new_break.opline = opline as zend_ulong;
         new_break.base = ::core::ptr::null_mut::<phpdbg_breakopline_t>();
         zend_hash_index_update_mem(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
             opline as zend_ulong,
             &raw mut new_break as *mut ::core::ffi::c_void,
@@ -3876,20 +3876,20 @@ pub unsafe fn phpdbg_set_breakpoint_opline_ex(
         );
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint #%d added at #%lu\0" as *const u8 as *const ::core::ffi::c_char,
             new_break.id,
             new_break.opline,
         );
         _phpdbg_break_mapping(
             new_break.id,
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(3 as ::core::ffi::c_int as isize) as *mut HashTable,
         );
     } else {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Breakpoint exists for opline #%lu\0" as *const u8
                 as *const ::core::ffi::c_char,
             opline as zend_ulong,
@@ -3940,7 +3940,7 @@ unsafe fn phpdbg_create_conditional_break(
             _ => {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Invalid parameter type for conditional breakpoint\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
@@ -3953,8 +3953,8 @@ unsafe fn phpdbg_create_conditional_break(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<phpdbg_breakcond_t>() as size_t,
     );
-    let fresh9 = phpdbg_globals.bp_count;
-    phpdbg_globals.bp_count = phpdbg_globals.bp_count + 1;
+    let fresh9 = (*phpdbg_globals.as_ptr()).bp_count;
+    (*phpdbg_globals.as_ptr()).bp_count = (*phpdbg_globals.as_ptr()).bp_count + 1;
     new_break.id = fresh9;
     new_break.type_0 = 5 as uint8_t;
     new_break.disabled = false;
@@ -3982,7 +3982,7 @@ unsafe fn phpdbg_create_conditional_break(
             } else {
                 phpdbg_print(
                     P_ERROR as ::core::ffi::c_int,
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Invalid file for conditional break %s\0" as *const u8
                         as *const ::core::ffi::c_char,
                     new_break.param.file.name,
@@ -4019,7 +4019,7 @@ unsafe fn phpdbg_create_conditional_break(
     zend_string_release(bp_code as *mut zend_string);
     if php_zend_type_core::ptr_is_present(new_break.ops.is_null()) {
         brake = zend_hash_index_update_mem(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_COND as isize) as *mut HashTable,
             hash,
             &raw mut new_break as *mut ::core::ffi::c_void,
@@ -4027,30 +4027,30 @@ unsafe fn phpdbg_create_conditional_break(
         ) as *mut phpdbg_breakcond_t;
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Conditional breakpoint #%d added %s/%p\0" as *const u8
                 as *const ::core::ffi::c_char,
             (*brake).id,
             (*brake).code,
             (*brake).ops,
         );
-        phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+        (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
             | PHPDBG_HAS_COND_BP) as uint64_t;
         _phpdbg_break_mapping(
             new_break.id,
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(5 as ::core::ffi::c_int as isize) as *mut HashTable,
         );
     } else {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Failed to compile code for expression %s\0" as *const u8
                 as *const ::core::ffi::c_char,
             expr,
         );
         _efree(new_break.code as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
-        phpdbg_globals.bp_count -= 1;
+        (*phpdbg_globals.as_ptr()).bp_count -= 1;
     }
     (*compiler_globals.as_ptr()).compiler_options = cops;
 }
@@ -4088,7 +4088,7 @@ pub unsafe fn phpdbg_set_breakpoint_expression(
         ops: ::core::ptr::null_mut::<zend_op_array>(),
     };
     if !zend_hash_index_exists(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_COND as isize)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_COND as isize)
             as *mut HashTable,
         expr_hash,
     ) {
@@ -4102,7 +4102,7 @@ pub unsafe fn phpdbg_set_breakpoint_expression(
     } else {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Conditional break %s exists\0" as *const u8 as *const ::core::ffi::c_char,
             expr,
         );
@@ -4144,7 +4144,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_at(mut param: *const phpdbg_param
         condition = (*param).next;
         hash = zend_hash_func((*condition).str_0, (*condition).len);
         if !zend_hash_index_exists(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_COND as isize) as *mut HashTable,
             hash,
         ) {
@@ -4158,7 +4158,7 @@ pub unsafe extern "C" fn phpdbg_set_breakpoint_at(mut param: *const phpdbg_param
         } else {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Conditional break %s exists at the specified location\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*condition).str_0,
@@ -4175,7 +4175,7 @@ unsafe fn phpdbg_find_breakpoint_file(
         phpdbg_breakbase_t,
     >();
     breaks = zend_hash_find_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_FILE as isize)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_FILE as isize)
             as *mut HashTable,
         (*op_array).filename as *mut zend_string,
     ) as *mut HashTable;
@@ -4213,7 +4213,7 @@ unsafe fn phpdbg_find_breakpoint_symbol(
         >();
         let mut fname: *mut zend_string = zend_string_tolower((*ops).function_name);
         brake = zend_hash_find_ptr(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_SYM as isize) as *mut HashTable,
             fname as *mut zend_string,
         ) as *mut phpdbg_breakbase_t;
@@ -4221,7 +4221,7 @@ unsafe fn phpdbg_find_breakpoint_symbol(
         return brake;
     } else {
         return zend_hash_str_find_ptr(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_SYM as isize) as *mut HashTable,
             b"main\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -4239,7 +4239,7 @@ unsafe fn phpdbg_find_breakpoint_method(
     >();
     let mut class_lcname: *mut zend_string = zend_string_tolower((*(*ops).scope).name);
     class_table = zend_hash_find_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_METHOD as isize) as *mut HashTable,
         class_lcname as *mut zend_string,
     ) as *mut HashTable;
@@ -4260,7 +4260,7 @@ unsafe fn phpdbg_find_breakpoint_opline(
         phpdbg_breakline_t,
     >();
     brake = zend_hash_index_find_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
         opline as zend_ulong,
     ) as *mut phpdbg_breakline_t;
@@ -4278,7 +4278,7 @@ unsafe fn phpdbg_find_breakpoint_opcode(
         return ::core::ptr::null_mut::<phpdbg_breakbase_t>();
     }
     return zend_hash_index_find_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPCODE as isize) as *mut HashTable,
         zend_hash_func(opname, strlen(opname)),
     ) as *mut phpdbg_breakbase_t;
@@ -4395,7 +4395,7 @@ unsafe fn phpdbg_find_conditional_breakpoint(
 ) -> *mut phpdbg_breakbase_t {
     let mut bp: *mut phpdbg_breakcond_t = ::core::ptr::null_mut::<phpdbg_breakcond_t>();
     let mut breakpoint: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
-    let mut __ht: *const HashTable = (&raw mut phpdbg_globals.bp as *mut HashTable)
+    let mut __ht: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
         .offset(5 as ::core::ffi::c_int as isize) as *mut HashTable;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
@@ -4460,7 +4460,7 @@ unsafe fn phpdbg_find_conditional_breakpoint(
                             0 as ::core::ffi::c_int,
                         ) == 0 as ::core::ffi::c_int
                         {
-                            phpdbg_globals.flags = (phpdbg_globals.flags
+                            (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                                 as ::core::ffi::c_ulonglong | PHPDBG_IN_COND_BP)
                                 as uint64_t;
                             zend_execute((*bp).ops, &raw mut retval);
@@ -4474,7 +4474,7 @@ unsafe fn phpdbg_find_conditional_breakpoint(
                         (*(*executor_globals.as_ptr()).current_execute_data).func = orig_func;
                         (*(*executor_globals.as_ptr()).current_execute_data).return_value = orig_retval
                             as *mut zval;
-                        phpdbg_globals.flags = (phpdbg_globals.flags
+                        (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                             as ::core::ffi::c_ulonglong & !PHPDBG_IN_COND_BP)
                             as uint64_t;
                         if breakpoint == SUCCESS as ::core::ffi::c_int {
@@ -4499,17 +4499,17 @@ pub unsafe fn phpdbg_find_breakpoint(
     let mut base: *mut phpdbg_breakbase_t = ::core::ptr::null_mut::<
         phpdbg_breakbase_t,
     >();
-    if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_BP_ENABLED) {
+    if php_zend_type_core::flags_are_clear((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IS_BP_ENABLED) {
         return ::core::ptr::null_mut::<phpdbg_breakbase_t>();
     }
-    if !(php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_EVAL)
-        && php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_COND_BP)
+    if !(php_zend_type_core::flags_are_clear((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IN_EVAL)
+        && php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_COND_BP)
         && {
             base = phpdbg_find_conditional_breakpoint(execute_data);
             php_zend_type_core::ptr_is_present(base.is_null())
         })
     {
-        if !(php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_FILE_BP)
+        if !(php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_FILE_BP)
             && {
                 base = phpdbg_find_breakpoint_file(
                     &raw mut (*(*execute_data).func).op_array,
@@ -4517,7 +4517,7 @@ pub unsafe fn phpdbg_find_breakpoint(
                 php_zend_type_core::ptr_is_present(base.is_null())
             })
         {
-            if phpdbg_globals.flags as ::core::ffi::c_ulonglong
+            if (*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
                 & (PHPDBG_HAS_METHOD_BP | PHPDBG_HAS_SYM_BP) != 0
             {
                 let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func)
@@ -4546,7 +4546,7 @@ pub unsafe fn phpdbg_find_breakpoint(
             match current_block {
                 13502804720212611734 => {}
                 _ => {
-                    if !(php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_OPLINE_BP)
+                    if !(php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_OPLINE_BP)
                         && {
                             base = phpdbg_find_breakpoint_opline(
                                 (*execute_data).opline as phpdbg_opline_ptr_t,
@@ -4554,7 +4554,7 @@ pub unsafe fn phpdbg_find_breakpoint(
                             php_zend_type_core::ptr_is_present(base.is_null())
                         })
                     {
-                        if !(php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_OPCODE_BP)
+                        if !(php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_OPCODE_BP)
                             && {
                                 base = phpdbg_find_breakpoint_opcode(
                                     (*(*execute_data).opline).opcode,
@@ -4598,10 +4598,10 @@ pub unsafe fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
                 if zend_hash_num_elements(&*(table)) == 1 as uint32_t {
                     name = _estrdup((*brake).name);
                     name_len = strlen(name);
-                    if zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                    if zend_hash_num_elements(&*((&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                             .offset(type_0 as isize) as *mut HashTable)) == 1 as uint32_t
                     {
-                        phpdbg_globals.flags = (phpdbg_globals.flags
+                        (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                             as ::core::ffi::c_ulonglong
                             & !((1 as ::core::ffi::c_ulonglong)
                                 << (*brake).type_0 as ::core::ffi::c_int
@@ -4611,7 +4611,7 @@ pub unsafe fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
             }
             _ => {
                 if zend_hash_num_elements(&*(table)) == 1 as uint32_t {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong
                         & !((1 as ::core::ffi::c_ulonglong)
                             << (*brake).type_0 as ::core::ffi::c_int
@@ -4623,14 +4623,14 @@ pub unsafe fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
             PHPDBG_BREAK_FILE_OPLINE
             | PHPDBG_BREAK_FUNCTION_OPLINE
             | PHPDBG_BREAK_METHOD_OPLINE => {
-                if zend_hash_num_elements(&*((&raw mut phpdbg_globals.bp as *mut HashTable)
+                if zend_hash_num_elements(&*((&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                         .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable)) == 1 as uint32_t
                 {
-                    phpdbg_globals.flags = (phpdbg_globals.flags
+                    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags
                         as ::core::ffi::c_ulonglong & PHPDBG_HAS_OPLINE_BP) as uint64_t;
                 }
                 zend_hash_index_del(
-                    (&raw mut phpdbg_globals.bp as *mut HashTable)
+                    (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                         .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
                     (*(brake as *mut phpdbg_breakopline_t)).opline,
                 );
@@ -4646,7 +4646,7 @@ pub unsafe fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
             PHPDBG_BREAK_FILE | PHPDBG_BREAK_METHOD => {
                 if php_zend_type_core::ptr_is_present(name.is_null()) {
                     zend_hash_str_del(
-                        (&raw mut phpdbg_globals.bp as *mut HashTable)
+                        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                             .offset(type_0 as isize) as *mut HashTable,
                         name,
                         name_len,
@@ -4658,19 +4658,19 @@ pub unsafe fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
         }
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Deleted breakpoint #%lu\0" as *const u8 as *const ::core::ffi::c_char,
             num,
         );
         zend_hash_index_del(
-            (&raw mut phpdbg_globals.bp as *mut HashTable)
+            (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
                 .offset(PHPDBG_BREAK_MAP as isize) as *mut HashTable,
             num,
         );
     } else {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
-            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
             b"Failed to find breakpoint #%lu\0" as *const u8
                 as *const ::core::ffi::c_char,
             num,
@@ -4680,52 +4680,52 @@ pub unsafe fn phpdbg_delete_breakpoint(mut num: zend_ulong) {
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_clear_breakpoints() {
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_FILE as isize)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_FILE as isize)
             as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_FILE_PENDING as isize) as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_SYM as isize)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_SYM as isize)
             as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPLINE as isize) as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_METHOD_OPLINE as isize) as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_FUNCTION_OPLINE as isize) as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_FILE_OPLINE as isize) as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_OPCODE as isize) as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable)
             .offset(PHPDBG_BREAK_METHOD as isize) as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_COND as isize)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_COND as isize)
             as *mut HashTable,
     );
     zend_hash_clean(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
             as *mut HashTable,
     );
-    phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         & !PHPDBG_BP_MASK) as uint64_t;
-    phpdbg_globals.bp_count = 0 as ::core::ffi::c_int;
+    (*phpdbg_globals.as_ptr()).bp_count = 0 as ::core::ffi::c_int;
 }
 pub unsafe fn phpdbg_hit_breakpoint(
     mut brake: *mut phpdbg_breakbase_t,
@@ -4752,7 +4752,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                             >();
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: at %s if %s at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -4771,7 +4771,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                         } else {
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: on %s == true at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -4785,7 +4785,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     1466032923503285040 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s() at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breaksymbol_t)).id,
@@ -4798,7 +4798,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     859783746745366967 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakline_t)).id,
@@ -4811,7 +4811,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15874436097542321965 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -4826,7 +4826,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     17945659679570533036 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -4840,7 +4840,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15500406506166042557 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -4853,7 +4853,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     14565604264156744237 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakop_t)).id,
@@ -4866,7 +4866,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     16000413068882137758 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s() at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakmethod_t)).id,
@@ -4880,7 +4880,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     _ => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d at %s:%lu, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakfile_t)).id,
@@ -4902,7 +4902,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                             >();
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: at %s if %s at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -4921,7 +4921,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                         } else {
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: on %s == true at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -4935,7 +4935,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     1466032923503285040 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s() at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breaksymbol_t)).id,
@@ -4948,7 +4948,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     859783746745366967 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakline_t)).id,
@@ -4961,7 +4961,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15874436097542321965 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -4976,7 +4976,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     17945659679570533036 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -4990,7 +4990,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15500406506166042557 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5003,7 +5003,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     14565604264156744237 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakop_t)).id,
@@ -5016,7 +5016,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     16000413068882137758 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s() at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakmethod_t)).id,
@@ -5030,7 +5030,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     _ => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d at %s:%lu, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakfile_t)).id,
@@ -5052,7 +5052,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                             >();
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: at %s if %s at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5071,7 +5071,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                         } else {
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: on %s == true at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5085,7 +5085,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     1466032923503285040 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s() at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breaksymbol_t)).id,
@@ -5098,7 +5098,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     859783746745366967 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakline_t)).id,
@@ -5111,7 +5111,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15874436097542321965 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5126,7 +5126,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     17945659679570533036 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5140,7 +5140,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15500406506166042557 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5153,7 +5153,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     14565604264156744237 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakop_t)).id,
@@ -5166,7 +5166,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     16000413068882137758 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s() at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakmethod_t)).id,
@@ -5180,7 +5180,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     _ => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d at %s:%lu, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakfile_t)).id,
@@ -5202,7 +5202,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                             >();
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: at %s if %s at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5221,7 +5221,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                         } else {
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: on %s == true at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5235,7 +5235,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     1466032923503285040 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s() at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breaksymbol_t)).id,
@@ -5248,7 +5248,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     859783746745366967 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakline_t)).id,
@@ -5261,7 +5261,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15874436097542321965 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5276,7 +5276,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     17945659679570533036 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5290,7 +5290,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15500406506166042557 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5303,7 +5303,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     14565604264156744237 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakop_t)).id,
@@ -5316,7 +5316,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     16000413068882137758 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s() at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakmethod_t)).id,
@@ -5330,7 +5330,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     _ => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d at %s:%lu, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakfile_t)).id,
@@ -5352,7 +5352,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                             >();
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: at %s if %s at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5371,7 +5371,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                         } else {
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: on %s == true at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5385,7 +5385,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     1466032923503285040 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s() at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breaksymbol_t)).id,
@@ -5398,7 +5398,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     859783746745366967 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakline_t)).id,
@@ -5411,7 +5411,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15874436097542321965 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5426,7 +5426,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     17945659679570533036 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5440,7 +5440,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15500406506166042557 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5453,7 +5453,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     14565604264156744237 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakop_t)).id,
@@ -5466,7 +5466,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     16000413068882137758 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s() at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakmethod_t)).id,
@@ -5480,7 +5480,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     _ => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d at %s:%lu, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakfile_t)).id,
@@ -5502,7 +5502,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                             >();
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: at %s if %s at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5521,7 +5521,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                         } else {
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: on %s == true at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5535,7 +5535,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     1466032923503285040 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s() at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breaksymbol_t)).id,
@@ -5548,7 +5548,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     859783746745366967 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakline_t)).id,
@@ -5561,7 +5561,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15874436097542321965 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5576,7 +5576,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     17945659679570533036 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5590,7 +5590,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15500406506166042557 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5603,7 +5603,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     14565604264156744237 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakop_t)).id,
@@ -5616,7 +5616,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     16000413068882137758 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s() at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakmethod_t)).id,
@@ -5630,7 +5630,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     _ => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d at %s:%lu, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakfile_t)).id,
@@ -5652,7 +5652,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                             >();
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: at %s if %s at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5671,7 +5671,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                         } else {
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: on %s == true at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5685,7 +5685,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     1466032923503285040 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s() at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breaksymbol_t)).id,
@@ -5698,7 +5698,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     859783746745366967 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakline_t)).id,
@@ -5711,7 +5711,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15874436097542321965 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5726,7 +5726,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     17945659679570533036 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5740,7 +5740,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15500406506166042557 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5753,7 +5753,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     14565604264156744237 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakop_t)).id,
@@ -5766,7 +5766,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     16000413068882137758 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s() at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakmethod_t)).id,
@@ -5780,7 +5780,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     _ => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d at %s:%lu, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakfile_t)).id,
@@ -5802,7 +5802,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                             >();
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: at %s if %s at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5821,7 +5821,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                         } else {
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: on %s == true at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5835,7 +5835,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     1466032923503285040 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s() at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breaksymbol_t)).id,
@@ -5848,7 +5848,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     859783746745366967 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakline_t)).id,
@@ -5861,7 +5861,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15874436097542321965 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5876,7 +5876,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     17945659679570533036 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5890,7 +5890,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15500406506166042557 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -5903,7 +5903,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     14565604264156744237 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakop_t)).id,
@@ -5916,7 +5916,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     16000413068882137758 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s() at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakmethod_t)).id,
@@ -5930,7 +5930,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     _ => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d at %s:%lu, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakfile_t)).id,
@@ -5952,7 +5952,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                             >();
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: at %s if %s at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5971,7 +5971,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                         } else {
                             phpdbg_print(
                                 P_NOTICE as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"Conditional breakpoint #%d: on %s == true at %s:%u, hits: %lu\0"
                                     as *const u8 as *const ::core::ffi::c_char,
                                 (*(brake as *mut phpdbg_breakcond_t)).id,
@@ -5985,7 +5985,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     1466032923503285040 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s() at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breaksymbol_t)).id,
@@ -5998,7 +5998,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     859783746745366967 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakline_t)).id,
@@ -6011,7 +6011,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15874436097542321965 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -6026,7 +6026,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     17945659679570533036 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s()#%lu at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -6040,7 +6040,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     15500406506166042557 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in #%lu at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakopline_t)).id,
@@ -6053,7 +6053,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     14565604264156744237 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s at %s:%u, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakop_t)).id,
@@ -6066,7 +6066,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     16000413068882137758 => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d in %s::%s() at %s:%u, hits: %lu\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakmethod_t)).id,
@@ -6080,7 +6080,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
                     _ => {
                         phpdbg_print(
                             P_NOTICE as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"Breakpoint #%d at %s:%lu, hits: %lu\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             (*(brake as *mut phpdbg_breakfile_t)).id,
@@ -6101,7 +6101,7 @@ pub unsafe fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
         10754443327276485677 => {
             phpdbg_print(
                 P_NOTICE as ::core::ffi::c_int,
-                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                 b"Unknown breakpoint at %s:%u\0" as *const u8
                     as *const ::core::ffi::c_char,
                 zend_get_executed_filename(),
@@ -6124,11 +6124,11 @@ pub unsafe fn phpdbg_disable_breakpoint(mut id: zend_ulong) {
     }
 }
 pub unsafe fn phpdbg_enable_breakpoints() {
-    phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         | PHPDBG_IS_BP_ENABLED) as uint64_t;
 }
 pub unsafe fn phpdbg_disable_breakpoints() {
-    phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
+    (*phpdbg_globals.as_ptr()).flags = ((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong
         & !PHPDBG_IS_BP_ENABLED) as uint64_t;
 }
 pub unsafe fn phpdbg_find_breakbase(
@@ -6151,7 +6151,7 @@ pub unsafe fn phpdbg_find_breakbase_ex(
     mut strkey: *mut *mut zend_string,
 ) -> *mut phpdbg_breakbase_t {
     *table = zend_hash_index_find_ptr(
-        (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
+        (&raw mut (*phpdbg_globals.as_ptr()).bp as *mut HashTable).offset(PHPDBG_BREAK_MAP as isize)
             as *mut HashTable,
         id,
     ) as *mut HashTable;
@@ -6212,22 +6212,22 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
     let mut current_block: u64;
     match type_0 {
         2 => {
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_SYM_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_SYM_BP)
             {
                 let mut brake: *mut phpdbg_breaksymbol_t = ::core::ptr::null_mut::<
                     phpdbg_breaksymbol_t,
                 >();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Function Breakpoints:\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                let mut __ht: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(2 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p: *mut Bucket = (*__ht)
@@ -6252,7 +6252,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                         brake = (*_z).value.ptr as *mut phpdbg_breaksymbol_t;
                         phpdbg_print(
                             P_WRITELN as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"#%d\t\t%s%s\0" as *const u8 as *const ::core::ffi::c_char,
                             (*brake).id,
                             (*brake).symbol,
@@ -6270,21 +6270,21 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         4 => {
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_METHOD_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_METHOD_BP)
             {
                 let mut class_table: *mut HashTable = ::core::ptr::null_mut::<
                     HashTable,
                 >();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Method Breakpoints:\n\0" as *const u8 as *const ::core::ffi::c_char,
                 );
-                let mut __ht_0: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht_0: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(4 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p_0: *mut Bucket = (*__ht_0)
@@ -6333,7 +6333,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 brake_0 = (*_z_1).value.ptr as *mut phpdbg_breakmethod_t;
                                 phpdbg_print(
                                     P_WRITELN as ::core::ffi::c_int,
-                                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                     b"#%d\t\t%s::%s%s\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                     (*brake_0).id,
@@ -6356,19 +6356,19 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         0 => {
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_FILE_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_FILE_BP)
             {
                 let mut points: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"File Breakpoints:\n\0" as *const u8 as *const ::core::ffi::c_char,
                 );
-                let mut __ht_2: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht_2: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(0 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p_2: *mut Bucket = (*__ht_2)
@@ -6417,7 +6417,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 brake_1 = (*_z_3).value.ptr as *mut phpdbg_breakfile_t;
                                 phpdbg_print(
                                     P_WRITELN as ::core::ffi::c_int,
-                                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                     b"#%d\t\t%s:%lu%s\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                     (*brake_1).id,
@@ -6438,20 +6438,20 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     _p_2 = _p_2.offset(1);
                 }
             }
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_PENDING_FILE_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_PENDING_FILE_BP)
             {
                 let mut points_0: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Pending File Breakpoints:\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                let mut __ht_4: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht_4: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(1 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p_4: *mut Bucket = (*__ht_4)
@@ -6500,7 +6500,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 brake_2 = (*_z_5).value.ptr as *mut phpdbg_breakfile_t;
                                 phpdbg_print(
                                     P_WRITELN as ::core::ffi::c_int,
-                                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                     b"#%d\t\t%s:%lu%s\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                     (*brake_2).id,
@@ -6523,21 +6523,21 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         3 => {
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_OPLINE_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_OPLINE_BP)
             {
                 let mut brake_3: *mut phpdbg_breakline_t = ::core::ptr::null_mut::<
                     phpdbg_breakline_t,
                 >();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Opline Breakpoints:\n\0" as *const u8 as *const ::core::ffi::c_char,
                 );
-                let mut __ht_6: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht_6: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(3 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p_6: *mut Bucket = (*__ht_6)
@@ -6582,7 +6582,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                             _ => {
                                 phpdbg_print(
                                     P_WRITELN as ::core::ffi::c_int,
-                                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                     b"#%d\t\t#%lu%s\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                     (*brake_3).id,
@@ -6619,7 +6619,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 }
                                 phpdbg_print(
                                     P_WRITELN as ::core::ffi::c_int,
-                                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                     b"#%d\t\t#%lu\t\t(%s breakpoint)%s\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                     (*brake_3).id,
@@ -6641,7 +6641,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         8 => {
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_METHOD_OPLINE_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_METHOD_OPLINE_BP)
             {
                 let mut class_table_0: *mut HashTable = ::core::ptr::null_mut::<
                     HashTable,
@@ -6650,16 +6650,16 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                     HashTable,
                 >();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Method opline Breakpoints:\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                let mut __ht_7: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht_7: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(8 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p_7: *mut Bucket = (*__ht_7)
@@ -6729,7 +6729,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                         brake_4 = (*_z_9).value.ptr as *mut phpdbg_breakopline_t;
                                         phpdbg_print(
                                             P_WRITELN as ::core::ffi::c_int,
-                                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                             b"#%d\t\t%s::%s opline %lu%s\0" as *const u8
                                                 as *const ::core::ffi::c_char,
                                             (*brake_4).id,
@@ -6756,22 +6756,22 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         7 => {
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_FUNCTION_OPLINE_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_FUNCTION_OPLINE_BP)
             {
                 let mut function_table: *mut HashTable = ::core::ptr::null_mut::<
                     HashTable,
                 >();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Function opline Breakpoints:\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                let mut __ht_10: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht_10: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(7 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p_10: *mut Bucket = (*__ht_10)
@@ -6820,7 +6820,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 brake_5 = (*_z_11).value.ptr as *mut phpdbg_breakopline_t;
                                 phpdbg_print(
                                     P_WRITELN as ::core::ffi::c_int,
-                                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                     b"#%d\t\t%s opline %lu%s\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                     (*brake_5).id,
@@ -6843,22 +6843,22 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         9 => {
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_FILE_OPLINE_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_FILE_OPLINE_BP)
             {
                 let mut file_table: *mut HashTable = ::core::ptr::null_mut::<
                     HashTable,
                 >();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"File opline Breakpoints:\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                let mut __ht_12: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht_12: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(9 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p_12: *mut Bucket = (*__ht_12)
@@ -6907,7 +6907,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 brake_6 = (*_z_13).value.ptr as *mut phpdbg_breakopline_t;
                                 phpdbg_print(
                                     P_WRITELN as ::core::ffi::c_int,
-                                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                     b"#%d\t\t%s opline %lu%s\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                     (*brake_6).id,
@@ -6930,22 +6930,22 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         5 => {
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_COND_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_COND_BP)
             {
                 let mut brake_7: *mut phpdbg_breakcond_t = ::core::ptr::null_mut::<
                     phpdbg_breakcond_t,
                 >();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Conditional Breakpoints:\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                let mut __ht_14: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht_14: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(5 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p_14: *mut Bucket = (*__ht_14)
@@ -6973,7 +6973,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 5 => {
                                     phpdbg_print(
                                         P_WRITELN as ::core::ffi::c_int,
-                                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                         b"#%d\t\tat %s if %s%s\0" as *const u8
                                             as *const ::core::ffi::c_char,
                                         (*brake_7).id,
@@ -6991,7 +6991,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 7 => {
                                     phpdbg_print(
                                         P_WRITELN as ::core::ffi::c_int,
-                                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                         b"#%d\t\tat %s#%lu if %s%s\0" as *const u8
                                             as *const ::core::ffi::c_char,
                                         (*brake_7).id,
@@ -7010,7 +7010,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 4 => {
                                     phpdbg_print(
                                         P_WRITELN as ::core::ffi::c_int,
-                                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                         b"#%d\t\tat %s::%s if %s%s\0" as *const u8
                                             as *const ::core::ffi::c_char,
                                         (*brake_7).id,
@@ -7029,7 +7029,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 8 => {
                                     phpdbg_print(
                                         P_WRITELN as ::core::ffi::c_int,
-                                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                         b"#%d\t\tat %s::%s#%lu if %s%s\0" as *const u8
                                             as *const ::core::ffi::c_char,
                                         (*brake_7).id,
@@ -7049,7 +7049,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 2 => {
                                     phpdbg_print(
                                         P_WRITELN as ::core::ffi::c_int,
-                                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                         b"#%d\t\tat %s:%lu if %s%s\0" as *const u8
                                             as *const ::core::ffi::c_char,
                                         (*brake_7).id,
@@ -7068,7 +7068,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 1 => {
                                     phpdbg_print(
                                         P_WRITELN as ::core::ffi::c_int,
-                                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                         b"#%d\t\tat #%lu if %s%s\0" as *const u8
                                             as *const ::core::ffi::c_char,
                                         (*brake_7).id,
@@ -7086,7 +7086,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                                 _ => {
                                     phpdbg_print(
                                         P_ERROR as ::core::ffi::c_int,
-                                        phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                        (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                         b"Invalid parameter type for conditional breakpoint\0"
                                             as *const u8 as *const ::core::ffi::c_char,
                                     );
@@ -7096,7 +7096,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                         } else {
                             phpdbg_print(
                                 P_WRITELN as ::core::ffi::c_int,
-                                phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                                (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                                 b"#%d\t\tif %s%s\0" as *const u8
                                     as *const ::core::ffi::c_char,
                                 (*brake_7).id,
@@ -7116,21 +7116,21 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
             }
         }
         6 => {
-            if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_OPCODE_BP)
+            if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_OPCODE_BP)
             {
                 let mut brake_8: *mut phpdbg_breakop_t = ::core::ptr::null_mut::<
                     phpdbg_breakop_t,
                 >();
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"------------------------------------------------\n\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
                 phpdbg_out_internal(
-                    phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                    (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                     b"Opcode Breakpoints:\n\0" as *const u8 as *const ::core::ffi::c_char,
                 );
-                let mut __ht_15: *const HashTable = (&raw mut phpdbg_globals.bp
+                let mut __ht_15: *const HashTable = (&raw mut (*phpdbg_globals.as_ptr()).bp
                     as *mut HashTable)
                     .offset(6 as ::core::ffi::c_int as isize) as *mut HashTable;
                 let mut _p_15: *mut Bucket = (*__ht_15)
@@ -7155,7 +7155,7 @@ pub unsafe fn phpdbg_print_breakpoints(mut type_0: zend_ulong) {
                         brake_8 = (*_z_15).value.ptr as *mut phpdbg_breakop_t;
                         phpdbg_print(
                             P_WRITELN as ::core::ffi::c_int,
-                            phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
+                            (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
                             b"#%d\t\t%s%s\0" as *const u8 as *const ::core::ffi::c_char,
                             (*brake_8).id,
                             (*brake_8).name,

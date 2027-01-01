@@ -1355,7 +1355,7 @@ unsafe fn is_opcache_enabled() -> bool {
 }
 unsafe fn warn_if_opcache_is_loaded_after_xdebug() {
     let mut xdebug_loaded: bool = false_0 != 0;
-    let mut ext_ptr: *mut zend_llist_element = zend_extensions.head;
+    let mut ext_ptr: *mut zend_llist_element = (*zend_extensions.as_ptr()).head;
     loop {
         let mut zext: *mut zend_extension = &raw mut (*ext_ptr).data
             as *mut ::core::ffi::c_char as *mut zend_extension;

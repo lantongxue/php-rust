@@ -1186,7 +1186,7 @@ pub unsafe fn phpdbg_print_watch_diff(
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                 b"Old value: \0" as *const u8 as *const ::core::ffi::c_char,
             );
-            zend_write
+            zend_write.get()
                 .expect(
                     "non-null function pointer",
                 )(
@@ -1203,7 +1203,7 @@ pub unsafe fn phpdbg_print_watch_diff(
                 phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                 b"New value: \0" as *const u8 as *const ::core::ffi::c_char,
             );
-            zend_write
+            zend_write.get()
                 .expect(
                     "non-null function pointer",
                 )(

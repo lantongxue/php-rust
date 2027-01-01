@@ -2789,7 +2789,7 @@ unsafe fn filename_is_in_file_cache(
     mut filename: *mut zend_string,
 ) -> ::core::ffi::c_int {
     let mut realpath: *mut zend_string =
-        zend_resolve_path.expect("non-null function pointer")(filename);
+        (*zend_resolve_path.as_ptr()).expect("non-null function pointer")(filename);
     if php_zend_type_core::ptr_is_absent(realpath.is_null()) {
         return 0 as ::core::ffi::c_int;
     }

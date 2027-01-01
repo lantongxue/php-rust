@@ -810,12 +810,12 @@ pub unsafe fn xdebug_include_or_eval_handler(
         }
         inc_filename = &raw mut tmp_inc_filename;
     }
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.last_eval_statement.is_null()) {
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.last_eval_statement.is_null()) {
         zend_string_release(
-            xdebug_globals.globals.base.last_eval_statement as *mut zend_string,
+            (*xdebug_globals.as_ptr()).globals.base.last_eval_statement as *mut zend_string,
         );
     }
-    xdebug_globals.globals.base.last_eval_statement = zend_string_init(
+    (*xdebug_globals.as_ptr()).globals.base.last_eval_statement = zend_string_init(
         &raw mut (*(*inc_filename).value.str_0).val as *mut ::core::ffi::c_char,
         (*(*inc_filename).value.str_0).len,
         false,
@@ -931,8 +931,8 @@ pub unsafe fn xdebug_build_fname(
                     }
                     if php_zend_type_core::ptr_is_absent(fname.is_null()) {
                         let mut tmp_fse: *mut function_stack_entry = xdebug_vector_element_get(
-                            xdebug_globals.globals.base.stack,
-                            (*xdebug_globals.globals.base.stack)
+                            (*xdebug_globals.as_ptr()).globals.base.stack,
+                            (*(*xdebug_globals.as_ptr()).globals.base.stack)
                                 .count
                                 .wrapping_sub(1 as size_t),
                         ) as *mut function_stack_entry;
@@ -1440,21 +1440,21 @@ pub unsafe fn xdebug_add_stack_frame(
     if php_zend_type_core::ptr_is_present(edata.is_null()) {
         opline_ptr = &raw mut (*edata).opline as *mut *mut zend_op;
     }
-    tmp = xdebug_vector_push(xdebug_globals.globals.base.stack)
+    tmp = xdebug_vector_push((*xdebug_globals.as_ptr()).globals.base.stack)
         as *mut function_stack_entry;
     (*tmp)
         .set_level(
-            (*xdebug_globals.globals.base.stack).count as ::core::ffi::c_ushort
+            (*(*xdebug_globals.as_ptr()).globals.base.stack).count as ::core::ffi::c_ushort
                 as ::core::ffi::c_ushort,
         );
     (*tmp).set_user_defined(type_0 as ::core::ffi::c_ushort as ::core::ffi::c_ushort);
     (*tmp).op_array = op_array;
-    xdebug_globals.globals.base.function_count = xdebug_globals
+    (*xdebug_globals.as_ptr()).globals.base.function_count = xdebug_globals.get()
         .globals
         .base
         .function_count
         .wrapping_add(1);
-    (*tmp).function_nr = xdebug_globals.globals.base.function_count;
+    (*tmp).function_nr = (*xdebug_globals.as_ptr()).globals.base.function_count;
     let mut ptr: *mut zend_execute_data = edata;
     while php_zend_type_core::ptr_is_present(ptr.is_null())
         && (php_zend_type_core::ptr_is_absent((*ptr).func.is_null())
@@ -1476,10 +1476,10 @@ pub unsafe fn xdebug_add_stack_frame(
             ::core::ptr::null_mut::<zend_string>()
         }) as *mut zend_string;
     }
-    if php_zend_type_core::ptr_is_absent((*tmp).filename.is_null()) && php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.stack.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*tmp).filename.is_null()) && php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
         let mut tail_fse: *mut function_stack_entry = xdebug_vector_element_get(
-            xdebug_globals.globals.base.stack,
-            (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+            (*xdebug_globals.as_ptr()).globals.base.stack,
+            (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
         ) as *mut function_stack_entry;
         if php_zend_type_core::ptr_is_present((*tail_fse).filename.is_null()) {
             (*tmp).filename = zend_string_copy((*tail_fse).filename as *mut zend_string)
@@ -1495,10 +1495,10 @@ pub unsafe fn xdebug_add_stack_frame(
         ) as *mut zend_string;
     }
     (*tmp).lineno = 0 as ::core::ffi::c_int;
-    (*tmp).prev_memory = xdebug_globals.globals.base.prev_memory as ::core::ffi::c_long;
+    (*tmp).prev_memory = (*xdebug_globals.as_ptr()).globals.base.prev_memory as ::core::ffi::c_long;
     (*tmp).memory = zend_memory_usage(false)
         as ::core::ffi::c_long;
-    xdebug_globals.globals.base.prev_memory = (*tmp).memory as ::core::ffi::c_uint;
+    (*xdebug_globals.as_ptr()).globals.base.prev_memory = (*tmp).memory as ::core::ffi::c_uint;
     if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -1536,10 +1536,10 @@ pub unsafe fn xdebug_add_stack_frame(
             }
         }
         if (*tmp).function.type_0 == XFUNC_EVAL
-            && php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.last_eval_statement.is_null())
+            && php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.last_eval_statement.is_null())
         {
             (*tmp).function.include_filename = zend_string_copy(
-                xdebug_globals.globals.base.last_eval_statement as *mut zend_string,
+                (*xdebug_globals.as_ptr()).globals.base.last_eval_statement as *mut zend_string,
             ) as *mut zend_string;
         } else {
             (*tmp).function.include_filename = zend_string_copy(
@@ -1592,8 +1592,8 @@ unsafe fn xdebug_execute_user_code_begin(
     if php_zend_type_core::flags_are_clear((*(*execute_data).func).op_array.fn_flags, ZEND_ACC_GENERATOR as uint32_t) {
         (*execute_data).opline = (*(*execute_data).func).op_array.opcodes;
     }
-    if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.base.in_execution as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_zero((*xdebug_globals.globals.base.stack).count)
+    if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.base.in_execution as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_zero((*(*xdebug_globals.as_ptr()).globals.base.stack).count)
         && php_zend_type_core::flags_are_clear((*executor_globals.as_ptr()).flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN)
     {
         if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
@@ -1644,9 +1644,9 @@ unsafe fn xdebug_execute_user_code_begin(
     } else {
         0 as ::core::ffi::c_int
     }) != 0
-        && (*xdebug_globals.globals.base.stack).count as zend_long
-            >= xdebug_globals.settings.base.max_nesting_level
-        && xdebug_globals.settings.base.max_nesting_level
+        && (*(*xdebug_globals.as_ptr()).globals.base.stack).count as zend_long
+            >= (*xdebug_globals.as_ptr()).settings.base.max_nesting_level
+        && (*xdebug_globals.as_ptr()).settings.base.max_nesting_level
             != -(1 as ::core::ffi::c_int) as zend_long
     {
         zend_throw_exception_ex(
@@ -1654,14 +1654,14 @@ unsafe fn xdebug_execute_user_code_begin(
             0 as zend_long,
             b"Xdebug has detected a possible infinite loop, and aborted your script with a stack depth of '%ld' frames\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.settings.base.max_nesting_level,
+            (*xdebug_globals.as_ptr()).settings.base.max_nesting_level,
         );
     }
     fse = xdebug_add_stack_frame(execute_data, op_array, XDEBUG_USER_DEFINED);
     (*fse).function.internal = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present(fse.is_null())
         && xdebug_vector_element_is_valid(
-            xdebug_globals.globals.base.stack,
+            (*xdebug_globals.as_ptr()).globals.base.stack,
             fse.offset(-(1 as ::core::ffi::c_int as isize)) as *mut ::core::ffi::c_void,
         ) != 0 && php_zend_type_core::ptr_is_present((*fse).function.function.is_null())
         && zend_string_equals_cstr(
@@ -1749,8 +1749,8 @@ unsafe fn xdebug_execute_user_code_end(
         function_stack_entry,
     >();
     fse = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
-        (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+        (*xdebug_globals.as_ptr()).globals.base.stack,
+        (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
@@ -1797,8 +1797,8 @@ unsafe fn xdebug_execute_user_code_end(
             return_value,
         );
     }
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.stack.is_null()) {
-        xdebug_vector_pop(xdebug_globals.globals.base.stack);
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
+        xdebug_vector_pop((*xdebug_globals.as_ptr()).globals.base.stack);
     }
 }
 unsafe fn should_run_user_handler(
@@ -1831,7 +1831,7 @@ unsafe fn should_run_user_handler(
 unsafe fn should_run_user_handler_wrapper(
     mut execute_data: *mut zend_execute_data,
 ) -> bool {
-    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.stack.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
         return false_0 != 0;
     }
     return !should_run_user_handler(execute_data);
@@ -1894,7 +1894,7 @@ unsafe fn check_soap_call(
 unsafe fn should_run_internal_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> bool {
-    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.stack.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
         return false_0 != 0;
     }
     if php_zend_type_core::ptr_is_absent(execute_data.is_null()) || php_zend_type_core::ptr_is_absent((*execute_data).func.is_null())
@@ -1916,9 +1916,9 @@ unsafe fn xdebug_execute_internal_begin(
     } else {
         0 as ::core::ffi::c_int
     }) != 0
-        && (*xdebug_globals.globals.base.stack).count as zend_long
-            >= xdebug_globals.settings.base.max_nesting_level
-        && xdebug_globals.settings.base.max_nesting_level
+        && (*(*xdebug_globals.as_ptr()).globals.base.stack).count as zend_long
+            >= (*xdebug_globals.as_ptr()).settings.base.max_nesting_level
+        && (*xdebug_globals.as_ptr()).settings.base.max_nesting_level
             != -(1 as ::core::ffi::c_int) as zend_long
     {
         zend_throw_exception_ex(
@@ -1926,7 +1926,7 @@ unsafe fn xdebug_execute_internal_begin(
             0 as zend_long,
             b"Xdebug has detected a possible infinite loop, and aborted your script with a stack depth of '%ld' frames\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.settings.base.max_nesting_level,
+            (*xdebug_globals.as_ptr()).settings.base.max_nesting_level,
         );
     }
     fse = xdebug_add_stack_frame(
@@ -1992,8 +1992,8 @@ unsafe fn xdebug_execute_internal_end(
         function_stack_entry,
     >();
     fse = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
-        (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+        (*xdebug_globals.as_ptr()).globals.base.stack,
+        (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int != 0
     {
@@ -2029,12 +2029,12 @@ unsafe fn xdebug_execute_internal_end(
             return_value,
         );
     }
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.stack.is_null()) {
-        xdebug_vector_pop(xdebug_globals.globals.base.stack);
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
+        xdebug_vector_pop((*xdebug_globals.as_ptr()).globals.base.stack);
     }
 }
 unsafe fn xdebug_execute_begin(mut execute_data: *mut zend_execute_data) {
-    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.stack.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
         return;
     }
     if should_run_user_handler(execute_data) {
@@ -2048,7 +2048,7 @@ unsafe fn xdebug_execute_end(
     mut execute_data: *mut zend_execute_data,
     mut retval: *mut zval,
 ) {
-    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.stack.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
         return;
     }
     if should_run_user_handler(execute_data) {
@@ -2147,7 +2147,7 @@ unsafe fn xdebug_closure_serialize_deny_wrapper(
 ) -> ::core::ffi::c_int {
     let mut ce: *mut zend_class_entry = (*(*object).value.obj).ce
         as *mut zend_class_entry;
-    if !xdebug_globals.globals.base.in_var_serialisation {
+    if !(*xdebug_globals.as_ptr()).globals.base.in_var_serialisation {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -2185,11 +2185,11 @@ unsafe fn add_fiber_main(
     mut fiber: *mut zend_fiber_context,
 ) {
     let mut tmp: *mut function_stack_entry = xdebug_vector_push(
-        xdebug_globals.globals.base.stack,
+        (*xdebug_globals.as_ptr()).globals.base.stack,
     ) as *mut function_stack_entry;
     (*tmp)
         .set_level(
-            (*xdebug_globals.globals.base.stack).count as ::core::ffi::c_ushort
+            (*(*xdebug_globals.as_ptr()).globals.base.stack).count as ::core::ffi::c_ushort
                 as ::core::ffi::c_ushort,
         );
     (*tmp)
@@ -2205,10 +2205,10 @@ unsafe fn add_fiber_main(
         zend_get_executed_filename_ex() as *mut zend_string,
     ) as *mut zend_string;
     (*tmp).lineno = zend_get_executed_lineno() as ::core::ffi::c_int;
-    (*tmp).prev_memory = xdebug_globals.globals.base.prev_memory as ::core::ffi::c_long;
+    (*tmp).prev_memory = (*xdebug_globals.as_ptr()).globals.base.prev_memory as ::core::ffi::c_long;
     (*tmp).memory = zend_memory_usage(false)
         as ::core::ffi::c_long;
-    xdebug_globals.globals.base.prev_memory = (*tmp).memory as ::core::ffi::c_uint;
+    (*xdebug_globals.as_ptr()).globals.base.prev_memory = (*tmp).memory as ::core::ffi::c_uint;
     (*tmp).nanotime = xdebug_get_nanotime();
 }
 unsafe fn create_stack_for_fiber(
@@ -2224,7 +2224,7 @@ unsafe fn create_stack_for_fiber(
     );
     let mut entry: *mut xdebug_fiber_entry = xdebug_fiber_entry_ctor(tmp_stack);
     xdebug_hash_add_or_update(
-        xdebug_globals.globals.base.fiber_stacks,
+        (*xdebug_globals.as_ptr()).globals.base.fiber_stacks,
         &raw mut (*fiber_key).val as *mut ::core::ffi::c_char,
         (*fiber_key).len as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -2237,7 +2237,7 @@ unsafe fn remove_stack_for_fiber(
     mut fiber: *mut zend_fiber_context,
 ) {
     xdebug_hash_extended_delete(
-        xdebug_globals.globals.base.fiber_stacks,
+        (*xdebug_globals.as_ptr()).globals.base.fiber_stacks,
         &raw mut (*fiber_key).val as *mut ::core::ffi::c_char,
         (*fiber_key).len as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -2251,7 +2251,7 @@ unsafe fn find_stack_for_fiber(
         xdebug_fiber_entry,
     >();
     xdebug_hash_extended_find(
-        xdebug_globals.globals.base.fiber_stacks,
+        (*xdebug_globals.as_ptr()).globals.base.fiber_stacks,
         &raw mut (*fiber_key).val as *mut ::core::ffi::c_char,
         (*fiber_key).len as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -2269,10 +2269,10 @@ unsafe fn xdebug_fiber_switch_observer(
         == ZEND_FIBER_STATUS_DEAD as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut from_key: *mut zend_string = create_key_for_fiber(from);
-        if xdebug_globals.globals.debugger.context.next_stack
+        if (*xdebug_globals.as_ptr()).globals.debugger.context.next_stack
             == find_stack_for_fiber(from_key, from)
         {
-            xdebug_globals.globals.debugger.context.next_stack = ::core::ptr::null_mut::<
+            (*xdebug_globals.as_ptr()).globals.debugger.context.next_stack = ::core::ptr::null_mut::<
                 xdebug_vector,
             >();
         }
@@ -2286,7 +2286,7 @@ unsafe fn xdebug_fiber_switch_observer(
     } else {
         current_stack = find_stack_for_fiber(to_key, to);
     }
-    xdebug_globals.globals.base.stack = current_stack;
+    (*xdebug_globals.as_ptr()).globals.base.stack = current_stack;
     if (*to).status as ::core::ffi::c_uint
         == ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2314,24 +2314,24 @@ pub unsafe fn xdebug_base_minit(
     zend_execute_ex = Some(
         xdebug_execute_ex,
     );
-    xdebug_globals.globals.base.error_reporting_override = 0 as zend_long;
-    xdebug_globals.globals.base.error_reporting_overridden = 0 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.base.error_reporting_override = 0 as zend_long;
+    (*xdebug_globals.as_ptr()).globals.base.error_reporting_overridden = 0 as ::core::ffi::c_int
         != 0;
-    xdebug_globals.globals.base.output_is_tty = OUTPUT_NOT_CHECKED;
+    (*xdebug_globals.as_ptr()).globals.base.output_is_tty = OUTPUT_NOT_CHECKED;
     zend_observer_fiber_switch_register(
         Some(unsafe { ::core::mem::transmute::<*const (), _>(xdebug_fiber_switch_observer as *const ()) }),
     );
-    xdebug_globals.globals.base.private_tmp = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.base.private_tmp = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
     xdebug_read_systemd_private_tmp_directory(
-        &raw mut xdebug_globals.globals.base.private_tmp,
+        &raw mut (*xdebug_globals.as_ptr()).globals.base.private_tmp,
     );
-    xdebug_globals.globals.base.control_socket_path = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.base.control_socket_path = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    xdebug_globals.globals.base.control_socket_fd = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.base.control_socket_last_trigger = 0 as zend_long;
+    (*xdebug_globals.as_ptr()).globals.base.control_socket_fd = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.base.control_socket_last_trigger = 0 as zend_long;
     xdebug_base_overloaded_functions_setup();
 }
 
@@ -2366,7 +2366,7 @@ pub unsafe fn xdebug_base_rinit() {
     {
         let mut fiber_key: *mut zend_string =
             create_key_for_fiber((*executor_globals.as_ptr()).main_fiber_context);
-        xdebug_globals.globals.base.fiber_stacks = xdebug_hash_alloc(
+        (*xdebug_globals.as_ptr()).globals.base.fiber_stacks = xdebug_hash_alloc(
             64 as ::core::ffi::c_int,
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn1<*mut xdebug_fiber_entry, ()>,
@@ -2376,26 +2376,26 @@ pub unsafe fn xdebug_base_rinit() {
                    ,
             )),
         );
-        xdebug_globals.globals.base.stack =
+        (*xdebug_globals.as_ptr()).globals.base.stack =
             create_stack_for_fiber(fiber_key, (*executor_globals.as_ptr()).main_fiber_context);
         zend_string_release(fiber_key as *mut zend_string);
     }
-    xdebug_globals.globals.base.in_debug_info = false;
-    xdebug_globals.globals.base.prev_memory = 0 as ::core::ffi::c_uint;
-    xdebug_globals.globals.base.function_count =
+    (*xdebug_globals.as_ptr()).globals.base.in_debug_info = false;
+    (*xdebug_globals.as_ptr()).globals.base.prev_memory = 0 as ::core::ffi::c_uint;
+    (*xdebug_globals.as_ptr()).globals.base.function_count =
         (-1 as ::core::ffi::c_int) as ::core::ffi::c_uint;
-    xdebug_globals.globals.base.last_eval_statement =
+    (*xdebug_globals.as_ptr()).globals.base.last_eval_statement =
         ::core::ptr::null_mut::<zend_string>();
-    xdebug_globals.globals.base.last_exception_trace =
+    (*xdebug_globals.as_ptr()).globals.base.last_exception_trace =
         ::core::ptr::null_mut::<::core::ffi::c_char>();
-    xdebug_globals.globals.base.start_nanotime = xdebug_get_nanotime();
-    xdebug_globals.globals.base.in_var_serialisation = false;
+    (*xdebug_globals.as_ptr()).globals.base.start_nanotime = xdebug_get_nanotime();
+    (*xdebug_globals.as_ptr()).globals.base.in_var_serialisation = false;
     (*zend_ce_closure.get()).serialize = Some(
         xdebug_closure_serialize_deny_wrapper
            ,
     );
-    if php_zend_type_core::value_is_zero(xdebug_globals.globals.base.working_tsc_clock) {
-        if xdebug_globals.settings.base.control_socket_granularity
+    if php_zend_type_core::value_is_zero((*xdebug_globals.as_ptr()).globals.base.working_tsc_clock) {
+        if (*xdebug_globals.as_ptr()).settings.base.control_socket_granularity
             == 2 as ::core::ffi::c_int
         {
             xdebug_log_ex(
@@ -2405,10 +2405,10 @@ pub unsafe fn xdebug_base_rinit() {
                 b"Not setting up control socket with default value due to unavailable 'tsc' clock\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            xdebug_globals.settings.base.control_socket_granularity =
+            (*xdebug_globals.as_ptr()).settings.base.control_socket_granularity =
                 1 as ::core::ffi::c_int;
         }
-        if xdebug_globals.settings.base.control_socket_granularity
+        if (*xdebug_globals.as_ptr()).settings.base.control_socket_granularity
             == 3 as ::core::ffi::c_int
         {
             xdebug_log_ex(
@@ -2418,76 +2418,76 @@ pub unsafe fn xdebug_base_rinit() {
                 b"Due to unavailable TSC clock, setting poll granularity to 100ms instead of 25ms\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            xdebug_globals.settings.base.control_socket_threshold_ms =
+            (*xdebug_globals.as_ptr()).settings.base.control_socket_threshold_ms =
                 100 as zend_long;
         }
     }
-    if xdebug_globals.settings.base.control_socket_granularity
+    if (*xdebug_globals.as_ptr()).settings.base.control_socket_granularity
         != 1 as ::core::ffi::c_int
     {
         xdebug_control_socket_setup();
     }
-    xdebug_globals.globals.base.in_execution = true;
-    xdebug_globals.globals.base.filter_type_code_coverage = 0 as zend_long;
-    xdebug_globals.globals.base.filter_type_stack = 0 as zend_long;
-    xdebug_globals.globals.base.filter_type_tracing = 0 as zend_long;
-    xdebug_globals.globals.base.filters_code_coverage = xdebug_llist_alloc(Some(
+    (*xdebug_globals.as_ptr()).globals.base.in_execution = true;
+    (*xdebug_globals.as_ptr()).globals.base.filter_type_code_coverage = 0 as zend_long;
+    (*xdebug_globals.as_ptr()).globals.base.filter_type_stack = 0 as zend_long;
+    (*xdebug_globals.as_ptr()).globals.base.filter_type_tracing = 0 as zend_long;
+    (*xdebug_globals.as_ptr()).globals.base.filters_code_coverage = xdebug_llist_alloc(Some(
         xdebug_llist_string_dtor
            ,
     ));
-    xdebug_globals.globals.base.filters_stack = xdebug_llist_alloc(Some(
+    (*xdebug_globals.as_ptr()).globals.base.filters_stack = xdebug_llist_alloc(Some(
         xdebug_llist_string_dtor
            ,
     ));
-    xdebug_globals.globals.base.filters_tracing = xdebug_llist_alloc(Some(
+    (*xdebug_globals.as_ptr()).globals.base.filters_tracing = xdebug_llist_alloc(Some(
         xdebug_llist_string_dtor
            ,
     ));
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.private_tmp.is_null()) {
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.private_tmp.is_null()) {
         xdebug_log_ex(
             0 as ::core::ffi::c_int,
             7 as ::core::ffi::c_int,
             b"PRIVTMP\0" as *const u8 as *const ::core::ffi::c_char,
             b"Systemd Private Temp Directory is enabled (%s)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            xdebug_globals.globals.base.private_tmp,
+            (*xdebug_globals.as_ptr()).globals.base.private_tmp,
         );
     }
 }
 pub unsafe fn xdebug_base_post_deactivate() {
-    xdebug_hash_destroy(xdebug_globals.globals.base.fiber_stacks);
-    xdebug_globals.globals.base.fiber_stacks = ::core::ptr::null_mut::<xdebug_hash>();
-    xdebug_globals.globals.base.stack = ::core::ptr::null_mut::<xdebug_vector>();
-    xdebug_globals.globals.base.in_debug_info = false;
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.last_eval_statement.is_null()) {
+    xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.base.fiber_stacks);
+    (*xdebug_globals.as_ptr()).globals.base.fiber_stacks = ::core::ptr::null_mut::<xdebug_hash>();
+    (*xdebug_globals.as_ptr()).globals.base.stack = ::core::ptr::null_mut::<xdebug_vector>();
+    (*xdebug_globals.as_ptr()).globals.base.in_debug_info = false;
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.last_eval_statement.is_null()) {
         zend_string_release(
-            xdebug_globals.globals.base.last_eval_statement as *mut zend_string,
+            (*xdebug_globals.as_ptr()).globals.base.last_eval_statement as *mut zend_string,
         );
-        xdebug_globals.globals.base.last_eval_statement = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.base.last_eval_statement = ::core::ptr::null_mut::<
             zend_string,
         >();
     }
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.last_exception_trace.is_null()) {
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.last_exception_trace.is_null()) {
         free(
-            xdebug_globals.globals.base.last_exception_trace as *mut ::core::ffi::c_void,
+            (*xdebug_globals.as_ptr()).globals.base.last_exception_trace as *mut ::core::ffi::c_void,
         );
-        xdebug_globals.globals.base.last_exception_trace = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.base.last_exception_trace = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
-    xdebug_llist_destroy(xdebug_globals.globals.base.filters_code_coverage, NULL_1);
-    xdebug_llist_destroy(xdebug_globals.globals.base.filters_stack, NULL_1);
-    xdebug_llist_destroy(xdebug_globals.globals.base.filters_tracing, NULL_1);
-    xdebug_globals.globals.base.filters_tracing = ::core::ptr::null_mut::<
+    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.base.filters_code_coverage, NULL_1);
+    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.base.filters_stack, NULL_1);
+    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.base.filters_tracing, NULL_1);
+    (*xdebug_globals.as_ptr()).globals.base.filters_tracing = ::core::ptr::null_mut::<
         xdebug_llist,
     >();
-    xdebug_globals.globals.base.filters_code_coverage = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.base.filters_code_coverage = ::core::ptr::null_mut::<
         xdebug_llist,
     >();
     xdebug_control_socket_teardown();
 }
 pub unsafe fn xdebug_base_rshutdown() {
-    xdebug_globals.globals.base.in_execution = false;
+    (*xdebug_globals.as_ptr()).globals.base.in_execution = false;
 }
 unsafe fn xdebug_error_cb(
     mut orig_type: ::core::ffi::c_int,
@@ -2679,7 +2679,7 @@ pub unsafe fn zif_xdebug_set_time_limit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    if !xdebug_globals.globals.debugger.remote_connection_enabled {
+    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         orig_set_time_limit_func.get()
             .expect("non-null function pointer")(execute_data, return_value);
         return;
@@ -2691,11 +2691,11 @@ pub unsafe fn zif_xdebug_error_reporting(
     mut return_value: *mut zval,
 ) {
     if php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)
-        && xdebug_globals.globals.base.error_reporting_overridden as ::core::ffi::c_int
-            != 0 && xdebug_globals.globals.debugger.remote_connection_enabled
+        && (*xdebug_globals.as_ptr()).globals.base.error_reporting_overridden as ::core::ffi::c_int
+            != 0 && (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
     {
         let mut __z: *mut zval = return_value;
-        (*__z).value.lval = xdebug_globals.globals.base.error_reporting_override;
+        (*__z).value.lval = (*xdebug_globals.as_ptr()).globals.base.error_reporting_override;
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     }
