@@ -2547,6 +2547,8 @@ unsafe fn sapi_cgi_deactivate() -> ::core::ffi::c_int {
 unsafe fn php_cgi_startup(
     mut sapi_module_0: *mut sapi_module_struct,
 ) -> ::core::ffi::c_int {
+    php_c2rust_main::main_main::php_register_internal_extensions_func
+        .set(Some(php_sapi::internal_extensions::php_register_internal_extensions));
     return php_module_startup(sapi_module_0, &raw mut cgi_module_entry)
         as ::core::ffi::c_int;
 }

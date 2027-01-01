@@ -18,6 +18,7 @@ pub use php_c2rust_standard::{ext_standard_basic_functions, ext_standard_head, e
 pub use php_c2rust_uri::{ext_uri_php_uri, ext_uri_uri_parser_whatwg};
 pub use php_zend_core::{ps_title, sccp, zend, zend_API, zend_alloc, zend_attributes, zend_builtin_functions, zend_call_stack, zend_closures, zend_compile, zend_constants, zend_default_classes, zend_enum, zend_exceptions, zend_execute, zend_execute_API, zend_extensions, zend_fibers, zend_gc, zend_generators, zend_hash, zend_ini, zend_interfaces, zend_iterators, zend_language_scanner, zend_lazy_objects, zend_list, zend_llist, zend_objects_API, zend_observer, zend_opcode, zend_operators, zend_optimizer, zend_signal, zend_stack, zend_stream, zend_string, zend_system_id, zend_variables, zend_weakrefs};
 pub mod harness;
+pub mod internal_extensions;
 pub mod cgi;
 pub mod cli_server;
 pub mod zend_alloc_shim;

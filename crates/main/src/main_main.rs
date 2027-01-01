@@ -178,7 +178,6 @@ use crate::main_sapi::sapi_deactivate_module;
 use crate::main_sapi::sapi_deactivate_destroy;
 use crate::main_sapi::sapi_deactivate;
 use crate::main_sapi::sapi_initialize_empty_request;
-use crate::main_sapi::php_register_internal_extensions;
 use crate::main_spprintf::php_printf_to_smart_string;
 use crate::main_spprintf::php_printf_to_smart_str;
 use crate::main_streams::_php_stream_stat;
@@ -927,9 +926,11 @@ pub const LOG_LOCAL4: ::core::ffi::c_int = (20 as ::core::ffi::c_int) << 3 as ::
 pub const LOG_LOCAL5: ::core::ffi::c_int = (21 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const LOG_LOCAL6: ::core::ffi::c_int = (22 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 pub const LOG_LOCAL7: ::core::ffi::c_int = (23 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
-pub static php_register_internal_extensions_func: php_zend_layout::OptRustFn0<::core::ffi::c_int> = {
-    Some(php_register_internal_extensions)
-};
+// Pure-Rust round 200: php_register_internal_extensions moved to the
+// sapi crate (above every extension); phpdbg/fpm set this hook before
+// php_module_startup. The harness never calls php_module_startup.
+pub static php_register_internal_extensions_func: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<::core::ffi::c_int>> =
+    php_zend_helpers::SyncCell::new(None);
 pub use php_zend_core::sapi_globals::core_globals;
 pub static php_build_date: [::core::ffi::c_char; 21] = unsafe {
     ::core::mem::transmute::<[u8; 21], [::core::ffi::c_char; 21]>(build_date_bytes())
@@ -5464,7 +5465,7 @@ pub unsafe fn php_module_startup(
     zend_set_utility_values(&raw mut zuv);
     php_startup_sapi_content_types();
     zend_startup_system_id();
-    if php_register_internal_extensions_func.expect("non-null function pointer")()
+    if php_register_internal_extensions_func.get().expect("non-null function pointer")()
         == FAILURE as ::core::ffi::c_int
     {
         fprintf(
