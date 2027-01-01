@@ -7552,3 +7552,43 @@ standard offset 80 起。可并行分片：
 dl 登记表、handler 按扩展、static
 mut 按 crate；应用验证推送单线。
 php-test 不刷新。
+
+第 199 轮（3 批 + docs，b4 净 0 登记）：只读 static mut 去 mut +
+SyncStatic 包装 + clean 签名 safe 化。
+b1 只读定义剥 mut 211 处逐波恢复净 201 处/3 文件
+56292bf6d offset120 双边同 40 过（dom/xmlreader prop handler
+fn 指针表 plain static；首验失败留存：zend-core/json/phpdbg
+yyval_default、redis hello_ctx、lexbor digits/rep、sapi_globals
+非 Sync 型逐文件恢复，b2 包装回收）。
+b2 SyncStatic 包装非 Sync 只读 9 处 + SyncStatic::as_ptr
+43ad4f635 offset160 双边同 40 过（裸值使用改解引用、digits/rep
+cast 手工修复首验留存）。
+b3 clean unsafe 剥离 33 逐波恢复净 23/6 文件 2d240a619
+offset200 双边同 40 过（opcache eg 别名、hash/mbstring SIMD
+target_feature、zlib from_stream_mut 恢复，首验留存；dead
+fixpoint 0、SyncCell 全型再扫仅 ansi_formats/maker_note_array
+DEF NO END 净 0、strip_nm2 redis 36 值使用型不符已知净 0
+回退登记）。
+b4 净 0 登记：同 crate extern static 声明改 use 候选 81/39
+逐波恢复净 0（型文本相同但本地别名锚点型不符：
+zend-core/standard/mysqlnd/spl/xdebug/intl/mbstring/phpdbg/
+phar/ffi/fpm 全恢复，首验失败留存）；module_entry 58 处
+main_sapi extern 声明改 use 因 ext 反依赖 main 成环登记，
+须先把 php_register_internal_extensions 上移 sapi 评估。
+docs offset280。
+各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,188→26,165（-23 b3 真签名
+safe 化；去 mut/SyncStatic 不消 unsafe 定义、不冒充消除）；
+static mut 900→690（-210）；extern "C" 2,962、no_mangle
+2,663、transmute 1,908、transmute_const 975、export_name
+83、*mut 241,570 持平；forbid 15+64、crate 98；VPS 剩
+11G/target 1.9G。尚未真正纯 Rust。
+登记：dl 217 不变（静态 199/不做 6/评估 12），get_module
+仅 dl_test/skeleton；handler OptRustFn 2,475/
+NominalZifHandler 525；static mut 剩余以 extern 声明 434、
+导出 module_entry 59 为主。
+下一轮 dl 集成、handler 引用化、剩余 extern 值使用回调型
+Rust 化、module_entry 上移 sapi 评估；standard offset 320 起。
+可并行分片：dl 登记表、handler 按扩展、static mut 按 crate；
+应用验证推送单线。php-test 不刷新。
