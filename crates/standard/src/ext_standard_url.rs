@@ -725,10 +725,11 @@ pub unsafe fn php_url_parse_ex2(
     (*ret).fragment = init_part2(str, parts.fragment);
     return ret;
 }
-pub unsafe fn zif_parse_url(
+pub fn zif_parse_url(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut str_len: size_t = 0;
     let mut resource: *mut php_url = ::core::ptr::null_mut::<php_url>();
@@ -1090,6 +1091,7 @@ pub unsafe fn zif_parse_url(
         }
     }
     php_url_free(resource);
+    }
 }
 unsafe fn php_url_encode_impl(
     mut to: *mut ::core::ffi::c_uchar,
@@ -1126,10 +1128,11 @@ pub unsafe fn php_url_encode(
 ) -> *mut zend_string {
     return php_url_encode_helper(s, len, php_zend_type_core::value_is_nonzero(false_0));
 }
-pub unsafe fn zif_urlencode(
+pub fn zif_urlencode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut in_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1195,11 +1198,13 @@ pub unsafe fn zif_urlencode(
     );
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_urldecode(
+pub fn zif_urldecode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut in_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut out_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1269,6 +1274,7 @@ pub unsafe fn zif_urldecode(
     let mut __s: *mut zend_string = out_str;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub unsafe fn php_url_decode_ex(
     mut dest: *mut ::core::ffi::c_char,
@@ -1310,10 +1316,11 @@ pub unsafe fn php_url_encode_to_smart_str(
     let mut length: size_t = php_url_encode_impl(dest as *mut ::core::ffi::c_uchar, s, len, raw);
     (*(*buf).s).len = start_length.wrapping_add(length);
 }
-pub unsafe fn zif_rawurlencode(
+pub fn zif_rawurlencode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut in_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1379,11 +1386,13 @@ pub unsafe fn zif_rawurlencode(
     );
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_rawurldecode(
+pub fn zif_rawurldecode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut in_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut out_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1453,6 +1462,7 @@ pub unsafe fn zif_rawurldecode(
     let mut __s: *mut zend_string = out_str;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub unsafe fn php_raw_url_decode_ex(
     mut dest: *mut ::core::ffi::c_char,
@@ -1476,10 +1486,11 @@ pub unsafe extern "C" fn php_raw_url_decode(
 ) -> size_t {
     return php_raw_url_decode_ex(str, str, len);
 }
-pub unsafe fn zif_get_headers(
+pub fn zif_get_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut url: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut url_len: size_t = 0;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -1764,6 +1775,7 @@ pub unsafe fn zif_get_headers(
         _count = _count.wrapping_sub(1);
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
+    }
 }
 pub const ZEND_MM_CHUNK_SIZE: size_t =
     (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;

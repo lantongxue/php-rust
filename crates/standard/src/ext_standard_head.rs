@@ -464,10 +464,11 @@ pub const COOKIE_SAMESITE: [::core::ffi::c_char; 12] =
     { const __S: &[u8; 12] = b"; SameSite=\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const COOKIE_PARTITIONED: [::core::ffi::c_char; 14] =
     { const __S: &[u8; 14] = b"; Partitioned\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe fn zif_header(
+pub fn zif_header(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut rep: bool = true;
     let mut ctr: sapi_header_line = sapi_header_line {
         line: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -624,11 +625,13 @@ pub unsafe fn zif_header(
         }) as sapi_header_op_enum,
         &raw mut ctr as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zif_header_remove(
+pub fn zif_header_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctr: sapi_header_line = sapi_header_line {
         line: ::core::ptr::null::<::core::ffi::c_char>(),
         line_len: 0,
@@ -710,6 +713,7 @@ pub unsafe fn zif_header_remove(
         }) as sapi_header_op_enum,
         &raw mut ctr as *mut ::core::ffi::c_void,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_header() -> bool {
@@ -1417,22 +1421,27 @@ unsafe fn php_setcookie_common(
         _ => {}
     };
 }
-pub unsafe fn zif_setcookie(
+pub fn zif_setcookie(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_setcookie_common(execute_data, return_value, php_zend_type_core::value_is_nonzero(false_0));
+    }
 }
-pub unsafe fn zif_setrawcookie(
+pub fn zif_setrawcookie(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_setcookie_common(execute_data, return_value, php_zend_type_core::value_is_nonzero(true_0));
+    }
 }
-pub unsafe fn zif_headers_sent(
+pub fn zif_headers_sent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut file: *const ::core::ffi::c_char = b"\0" as *const u8 as *const ::core::ffi::c_char;
@@ -1623,6 +1632,7 @@ pub unsafe fn zif_headers_sent(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 unsafe fn php_head_apply_header_list_to_hash(
     mut data: *mut ::core::ffi::c_void,
@@ -1633,10 +1643,11 @@ unsafe fn php_head_apply_header_list_to_hash(
         add_next_index_string(arg as *mut zval, (*sapi_header).header);
     }
 }
-pub unsafe fn zif_headers_list(
+pub fn zif_headers_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1664,11 +1675,13 @@ pub unsafe fn zif_headers_list(
         ),
         return_value as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zif_http_response_code(
+pub fn zif_http_response_code(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut response_code: zend_long = 0 as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -1788,6 +1801,7 @@ pub unsafe fn zif_http_response_code(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = (*sapi_globals.as_ptr()).sapi_headers.http_response_code as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub const SAPI_HEADER_ADD_0: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

@@ -841,17 +841,21 @@ unsafe fn _php_do_opendir(
         (*dirp).set___exposed(1 as uint16_t as uint16_t);
     };
 }
-pub unsafe fn zif_opendir(
+pub fn zif_opendir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_do_opendir(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_dir(
+pub fn zif_dir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_do_opendir(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
 unsafe fn php_dir_get_directory_stream_from_user_arg(
     mut dir_stream: *mut php_stream,
@@ -915,10 +919,11 @@ unsafe fn php_dir_get_directory_stream_from_this(
     }
     return dir_stream;
 }
-pub unsafe fn zif_closedir(
+pub fn zif_closedir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dirp: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -995,11 +1000,13 @@ pub unsafe fn zif_closedir(
     if res == (*dir_globals.as_ptr()).default_dir {
         php_set_default_dir(::core::ptr::null_mut::<zend_resource>());
     }
+    }
 }
-pub unsafe fn zim_Directory_close(
+pub fn zim_Directory_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1017,11 +1024,13 @@ pub unsafe fn zim_Directory_close(
     if res == (*dir_globals.as_ptr()).default_dir {
         php_set_default_dir(::core::ptr::null_mut::<zend_resource>());
     }
+    }
 }
-pub unsafe fn zif_rewinddir(
+pub fn zif_rewinddir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dirp: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -1094,11 +1103,13 @@ pub unsafe fn zif_rewinddir(
         return;
     }
     _php_stream_seek(dirp, 0 as zend_off_t, SEEK_SET);
+    }
 }
-pub unsafe fn zim_Directory_rewind(
+pub fn zim_Directory_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1112,11 +1123,13 @@ pub unsafe fn zim_Directory_rewind(
         return;
     }
     _php_stream_seek(dirp, 0 as zend_off_t, SEEK_SET);
+    }
 }
-pub unsafe fn zif_readdir(
+pub fn zif_readdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dirp: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -1202,11 +1215,13 @@ pub unsafe fn zif_readdir(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_Directory_read(
+pub fn zim_Directory_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1233,11 +1248,13 @@ pub unsafe fn zim_Directory_read(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_chroot(
+pub fn zif_chroot(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut ret: ::core::ffi::c_int = 0;
     let mut str_len: size_t = 0;
@@ -1334,11 +1351,13 @@ pub unsafe fn zif_chroot(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_chdir(
+pub fn zif_chdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut ret: ::core::ffi::c_int = 0;
     let mut str_len: size_t = 0;
@@ -1438,11 +1457,13 @@ pub unsafe fn zif_chdir(
         (*basic_globals.as_ptr()).CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_getcwd(
+pub fn zif_getcwd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1465,11 +1486,13 @@ pub unsafe fn zif_getcwd(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_glob(
+pub fn zif_glob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut cwd_skip: size_t = 0 as size_t;
     let mut pattern: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut pattern_len: size_t = 0;
@@ -1742,11 +1765,13 @@ pub unsafe fn zif_glob(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
     (*__z_1).u1.type_info = IS_ARRAY as uint32_t;
+    }
 }
-pub unsafe fn zif_scandir(
+pub fn zif_scandir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dirn: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut dirn_len: size_t = 0;
     let mut flags: zend_long = PHP_SCANDIR_SORT_ASCENDING as zend_long;
@@ -1986,6 +2011,7 @@ pub unsafe fn zif_scandir(
     }
     if php_zend_type_core::value_is_nonzero(n) {
         _efree(namelist as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub const PHP_SCANDIR_SORT_ASCENDING: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

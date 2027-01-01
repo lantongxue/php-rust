@@ -319,10 +319,11 @@ pub unsafe fn php_uudecode(
         }
     }
 }
-pub unsafe fn zif_convert_uuencode(
+pub fn zif_convert_uuencode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut src: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -391,11 +392,13 @@ pub unsafe fn zif_convert_uuencode(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_convert_uudecode(
+pub fn zif_convert_uudecode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut src: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut dest: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -475,6 +478,7 @@ pub unsafe fn zif_convert_uudecode(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

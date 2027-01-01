@@ -458,10 +458,11 @@ unsafe fn php_iptc_next_marker(
     }
     return c as ::core::ffi::c_uint as ::core::ffi::c_int;
 }
-pub unsafe fn zif_iptcembed(
+pub fn zif_iptcembed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut psheader: [::core::ffi::c_char; 29] =
         { const __S: &[u8; 29] = b"\xFF\xED\0\0Photoshop 3.0\08BIM\x04\x04\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -936,11 +937,13 @@ pub unsafe fn zif_iptcembed(
         zend_string_efree(spoolbuf as *mut zend_string);
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_iptcparse(
+pub fn zif_iptcparse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut inx: size_t = 0 as size_t;
     let mut len: size_t = 0;
     let mut tagsfound: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
@@ -1061,6 +1064,7 @@ pub unsafe fn zif_iptcparse(
             (str as *mut ::core::ffi::c_char).offset(start as isize),
             (end - start) as size_t,
         );
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

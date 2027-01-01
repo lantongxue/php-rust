@@ -2362,10 +2362,11 @@ unsafe fn browser_reg_compare(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn zif_get_browser(
+pub fn zif_get_browser(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut agent_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lookup_browser_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut return_array: bool = false;
@@ -2630,6 +2631,7 @@ pub unsafe fn zif_get_browser(
             break;
         }
         browscap_entry_add_kv_to_existing_array(bdata, found_entry, target_ht);
+    }
     }
 }
 pub const ZEND_INI_SCANNER_RAW: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

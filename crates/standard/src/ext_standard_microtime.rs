@@ -556,22 +556,27 @@ unsafe fn _php_gettimeofday(
         }
     };
 }
-pub unsafe fn zif_microtime(
+pub fn zif_microtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_gettimeofday(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_gettimeofday(
+pub fn zif_gettimeofday(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _php_gettimeofday(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_getrusage(
+pub fn zif_getrusage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut usg: rusage = rusage {
         ru_utime: timeval { tv_sec: 0, tv_usec: 0 },
         ru_stime: timeval { tv_sec: 0, tv_usec: 0 },
@@ -848,6 +853,7 @@ pub unsafe fn zif_getrusage(
         b"ru_stime.tv_sec\0" as *const u8 as *const ::core::ffi::c_char,
         usg.ru_stime.tv_sec as zend_long,
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

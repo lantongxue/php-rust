@@ -491,10 +491,11 @@ unsafe fn php_pack_parse_double(
     let inp = ::core::slice::from_raw_parts(src as *const u8, 8);
     crate::pack_core::parse_double(php_zend_type_core::value_is_nonzero(is_little_endian), inp)
 }
-pub unsafe fn zif_pack(
+pub fn zif_pack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut argv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut num_args: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut i: size_t = 0;
@@ -2083,11 +2084,13 @@ pub unsafe fn zif_pack(
     let mut __s: *mut zend_string = output;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_unpack(
+pub fn zif_unpack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -3612,6 +3615,7 @@ pub unsafe fn zif_unpack(
             }
         }
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

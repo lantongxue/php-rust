@@ -318,10 +318,11 @@ pub unsafe fn zm_deactivate_syslog(
     }
     return SUCCESS;
 }
-pub unsafe fn zif_openlog(
+pub fn zif_openlog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ident: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut option: zend_long = 0;
     let mut facility: zend_long = 0;
@@ -473,11 +474,13 @@ pub unsafe fn zif_openlog(
         facility as ::core::ffi::c_int,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_closelog(
+pub fn zif_closelog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -491,11 +494,13 @@ pub unsafe fn zif_closelog(
         (*basic_globals.as_ptr()).syslog_device = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_syslog(
+pub fn zif_syslog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut priority: zend_long = 0;
     let mut message: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -605,6 +610,7 @@ pub unsafe fn zif_syslog(
     }
     php_syslog_str(priority as ::core::ffi::c_int, message);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

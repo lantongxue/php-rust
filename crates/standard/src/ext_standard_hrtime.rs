@@ -248,10 +248,11 @@ use php_zend_helpers::zend_parse_arg_bool;
 
 use php_zend_helpers::zend_hrtime;
 
-pub unsafe fn zif_hrtime(
+pub fn zif_hrtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut get_as_num: bool = false;
     let mut t: zend_hrtime_t = zend_hrtime();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -349,6 +350,7 @@ pub unsafe fn zif_hrtime(
         (*__z_3).u1.type_info = IS_ARRAY_EX as uint32_t;
         return;
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

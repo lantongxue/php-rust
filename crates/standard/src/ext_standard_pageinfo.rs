@@ -242,10 +242,11 @@ pub unsafe fn php_getgid() -> zend_long {
     php_statpage();
     return (*basic_globals.as_ptr()).page_gid;
 }
-pub unsafe fn zif_getmyuid(
+pub fn zif_getmyuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut uid: zend_long = 0;
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -264,11 +265,13 @@ pub unsafe fn zif_getmyuid(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_getmygid(
+pub fn zif_getmygid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut gid: zend_long = 0;
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -287,11 +290,13 @@ pub unsafe fn zif_getmygid(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_getmypid(
+pub fn zif_getmypid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pid: zend_long = 0;
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -310,11 +315,13 @@ pub unsafe fn zif_getmypid(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_getmyinode(
+pub fn zif_getmyinode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -332,15 +339,17 @@ pub unsafe fn zif_getmyinode(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
 pub unsafe fn php_getlastmod() -> time_t {
     php_statpage();
     return (*basic_globals.as_ptr()).page_mtime;
 }
-pub unsafe fn zif_getlastmod(
+pub fn zif_getlastmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut lm: zend_long = 0;
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -359,5 +368,6 @@ pub unsafe fn zif_getlastmod(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -942,10 +942,11 @@ pub unsafe fn zm_deactivate_assert(
 pub unsafe fn zm_info_assert(mut zend_module: *mut zend_module_entry) {
     display_ini_entries(zend_module);
 }
-pub unsafe fn zif_assert(
+pub fn zif_assert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut assertion: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut description_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut description_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -1169,11 +1170,13 @@ pub unsafe fn zif_assert(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_assert_options(
+pub fn zif_assert_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut what: zend_long = 0;
     let mut oldint: bool = false;
@@ -1429,6 +1432,7 @@ pub unsafe fn zif_assert_options(
             return;
         }
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

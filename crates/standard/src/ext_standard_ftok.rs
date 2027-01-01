@@ -255,10 +255,11 @@ use php_zend_helpers::zend_parse_arg_path_str;
 
 use php_zend_helpers::zend_parse_arg_path;
 
-pub unsafe fn zif_ftok(
+pub fn zif_ftok(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pathname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut proj: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut pathname_len: size_t = 0;
@@ -395,6 +396,7 @@ pub unsafe fn zif_ftok(
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.lval = k as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

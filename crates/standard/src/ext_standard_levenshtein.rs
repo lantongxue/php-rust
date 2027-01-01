@@ -225,10 +225,11 @@ unsafe fn reference_levdist(
     *result = value;
     true
 }
-pub unsafe fn zif_levenshtein(
+pub fn zif_levenshtein(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut string1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut string2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut cost_ins: zend_long = 1 as zend_long;
@@ -262,6 +263,7 @@ pub unsafe fn zif_levenshtein(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = distance;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

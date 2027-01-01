@@ -1165,10 +1165,11 @@ pub unsafe fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_s
     smart_str_0(&raw mut s);
     return s.s;
 }
-pub unsafe fn zif_mail(
+pub fn zif_mail(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut to: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut message: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut subject: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1575,6 +1576,7 @@ pub unsafe fn zif_mail(
     }
     if subject_r != subject {
         _efree(subject_r as *mut ::core::ffi::c_void);
+    }
     }
 }
 unsafe fn php_mail_log_crlf_to_spaces(mut message: *mut ::core::ffi::c_char) {

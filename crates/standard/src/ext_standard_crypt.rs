@@ -892,10 +892,11 @@ pub unsafe extern "C" fn php_crypt(
         }
     };
 }
-pub unsafe fn zif_crypt(
+pub fn zif_crypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut salt: [::core::ffi::c_char; 124] = [0; 124];
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1164,6 +1165,7 @@ pub unsafe fn zif_crypt(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
 pub const PHP_MAX_SALT_LEN: ::core::ffi::c_int = 123 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

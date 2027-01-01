@@ -424,10 +424,11 @@ pub unsafe fn _php_math_round(
         }
     })
 }
-pub unsafe fn zif_abs(
+pub fn zif_abs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -515,11 +516,13 @@ pub unsafe fn zif_abs(
             unreachable!();
         }
     };
+    }
 }
-pub unsafe fn zif_ceil(
+pub fn zif_ceil(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -595,11 +598,13 @@ pub unsafe fn zif_ceil(
             unreachable!();
         }
     };
+    }
 }
-pub unsafe fn zif_floor(
+pub fn zif_floor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -675,6 +680,7 @@ pub unsafe fn zif_floor(
             unreachable!();
         }
     };
+    }
 }
 pub unsafe fn php_math_round_mode_from_enum(
     mut mode: *mut zend_object,
@@ -699,10 +705,11 @@ pub unsafe fn php_math_round_mode_from_enum(
         }
     };
 }
-pub unsafe fn zif_round(
+pub fn zif_round(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut places: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut precision: zend_long = 0 as zend_long;
@@ -892,11 +899,13 @@ pub unsafe fn zif_round(
     (*__z_3).value.dval =
         _php_math_round(zval_get_double(value), places, mode as ::core::ffi::c_int);
     (*__z_3).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_sin(
+pub fn zif_sin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -964,11 +973,13 @@ pub unsafe fn zif_sin(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = sin(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_cos(
+pub fn zif_cos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1036,11 +1047,13 @@ pub unsafe fn zif_cos(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = cos(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_tan(
+pub fn zif_tan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1108,11 +1121,13 @@ pub unsafe fn zif_tan(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = tan(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_asin(
+pub fn zif_asin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1180,11 +1195,13 @@ pub unsafe fn zif_asin(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = asin(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_acos(
+pub fn zif_acos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1252,11 +1269,13 @@ pub unsafe fn zif_acos(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = acos(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_atan(
+pub fn zif_atan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1324,11 +1343,13 @@ pub unsafe fn zif_atan(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = atan(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_atan2(
+pub fn zif_atan2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num1: ::core::ffi::c_double = 0.;
     let mut num2: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1433,11 +1454,13 @@ pub unsafe fn zif_atan2(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.dval = atan2(num1, num2);
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_sinh(
+pub fn zif_sinh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1505,11 +1528,13 @@ pub unsafe fn zif_sinh(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = sinh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_cosh(
+pub fn zif_cosh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1577,11 +1602,13 @@ pub unsafe fn zif_cosh(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = cosh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_tanh(
+pub fn zif_tanh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1649,11 +1676,13 @@ pub unsafe fn zif_tanh(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = tanh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_asinh(
+pub fn zif_asinh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1721,11 +1750,13 @@ pub unsafe fn zif_asinh(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = asinh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_acosh(
+pub fn zif_acosh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1793,11 +1824,13 @@ pub unsafe fn zif_acosh(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = acosh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_atanh(
+pub fn zif_atanh(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1865,11 +1898,13 @@ pub unsafe fn zif_atanh(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = atanh(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_pi(
+pub fn zif_pi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1880,11 +1915,13 @@ pub unsafe fn zif_pi(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = 3.14159265358979323846f64;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_is_finite(
+pub fn zif_is_finite(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dval: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1954,11 +1991,13 @@ pub unsafe fn zif_is_finite(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_is_infinite(
+pub fn zif_is_infinite(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dval: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2037,11 +2076,13 @@ pub unsafe fn zif_is_infinite(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_is_nan(
+pub fn zif_is_nan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dval: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2111,11 +2152,13 @@ pub unsafe fn zif_is_nan(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_pow(
+pub fn zif_pow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zexp: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2194,11 +2237,13 @@ pub unsafe fn zif_pow(
         zbase as *mut zval,
         zexp as *mut zval,
     );
+    }
 }
-pub unsafe fn zif_exp(
+pub fn zif_exp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2266,11 +2311,13 @@ pub unsafe fn zif_exp(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = exp(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_expm1(
+pub fn zif_expm1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2338,11 +2385,13 @@ pub unsafe fn zif_expm1(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = expm1(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_log1p(
+pub fn zif_log1p(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2410,11 +2459,13 @@ pub unsafe fn zif_log1p(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = log1p(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_log(
+pub fn zif_log(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let mut base: ::core::ffi::c_double = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2551,11 +2602,13 @@ pub unsafe fn zif_log(
     let mut __z_5: *mut zval = return_value;
     (*__z_5).value.dval = log(num) / log(base);
     (*__z_5).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_log10(
+pub fn zif_log10(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2623,11 +2676,13 @@ pub unsafe fn zif_log10(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = log10(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_sqrt(
+pub fn zif_sqrt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2695,11 +2750,13 @@ pub unsafe fn zif_sqrt(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = sqrt(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_hypot(
+pub fn zif_hypot(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num1: ::core::ffi::c_double = 0.;
     let mut num2: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2804,11 +2861,13 @@ pub unsafe fn zif_hypot(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.dval = hypot(num1, num2);
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_deg2rad(
+pub fn zif_deg2rad(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut deg: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2876,11 +2935,13 @@ pub unsafe fn zif_deg2rad(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = deg / 180.0f64 * 3.14159265358979323846f64;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_rad2deg(
+pub fn zif_rad2deg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut rad: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2949,6 +3010,7 @@ pub unsafe fn zif_rad2deg(
     (*__z_0).value.dval =
         rad / 3.14159265358979323846f64 * 180 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
 
 pub unsafe fn _php_math_basetozval(
@@ -3040,10 +3102,11 @@ pub unsafe fn _php_math_zvaltobase(
     }
     _php_math_longtobase((*arg).value.lval, base)
 }
-pub unsafe fn zif_bindec(
+pub fn zif_bindec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3103,11 +3166,13 @@ pub unsafe fn zif_bindec(
         return;
     }
     _php_math_basetozval(arg, 2 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_hexdec(
+pub fn zif_hexdec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3167,11 +3232,13 @@ pub unsafe fn zif_hexdec(
         return;
     }
     _php_math_basetozval(arg, 16 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_octdec(
+pub fn zif_octdec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3231,11 +3298,13 @@ pub unsafe fn zif_octdec(
         return;
     }
     _php_math_basetozval(arg, 8 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_decbin(
+pub fn zif_decbin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3309,11 +3378,13 @@ pub unsafe fn zif_decbin(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_decoct(
+pub fn zif_decoct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3387,11 +3458,13 @@ pub unsafe fn zif_decoct(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_dechex(
+pub fn zif_dechex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3465,6 +3538,7 @@ pub unsafe fn zif_dechex(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 pub unsafe fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     let mut arg: zend_long = 0;
@@ -3489,10 +3563,11 @@ pub unsafe fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *mut zval) {
             }) as uint32_t;
     };
 }
-pub unsafe fn zif_base_convert(
+pub fn zif_base_convert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut temp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3661,6 +3736,7 @@ pub unsafe fn zif_base_convert(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 
 pub unsafe fn _php_math_number_format_ex(
@@ -3901,10 +3977,11 @@ pub unsafe fn _php_math_number_format_long(
     zend_string_release_ex(tmpbuf as *mut zend_string, false);
     return res;
 }
-pub unsafe fn zif_number_format(
+pub fn zif_number_format(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dec: zend_long = 0 as zend_long;
     let mut dec_int: ::core::ffi::c_int = 0;
@@ -4189,11 +4266,13 @@ pub unsafe fn zif_number_format(
             unreachable!();
         }
     };
+    }
 }
-pub unsafe fn zif_fmod(
+pub fn zif_fmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num1: ::core::ffi::c_double = 0.;
     let mut num2: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4298,11 +4377,13 @@ pub unsafe fn zif_fmod(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.dval = fmod(num1, num2);
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_fdiv(
+pub fn zif_fdiv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dividend: ::core::ffi::c_double = 0.;
     let mut divisor: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4407,11 +4488,13 @@ pub unsafe fn zif_fdiv(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.dval = dividend / divisor;
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_fpow(
+pub fn zif_fpow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut base: ::core::ffi::c_double = 0.;
     let mut exponent: ::core::ffi::c_double = 0.;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4516,11 +4599,13 @@ pub unsafe fn zif_fpow(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.dval = pow(base, exponent);
     (*__z_1).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_intdiv(
+pub fn zif_intdiv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dividend: zend_long = 0;
     let mut divisor: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4643,6 +4728,7 @@ pub unsafe fn zif_intdiv(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = dividend / divisor;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub const PHP_ROUND_HALF_UP: ::core::ffi::c_int = 1;
 pub const PHP_ROUND_HALF_DOWN: ::core::ffi::c_int = 2;

@@ -367,10 +367,11 @@ pub unsafe fn make_digest_ex(
     }
     *md5str.offset(len.wrapping_mul(2 as size_t) as isize) = '\0' as i32 as ::core::ffi::c_char;
 }
-pub unsafe fn zif_md5(
+pub fn zif_md5(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut context: PHP_MD5_CTX = PHP_MD5_CTX {
         lo: 0,
@@ -510,11 +511,13 @@ pub unsafe fn zif_md5(
             16 as size_t,
         );
     };
+    }
 }
-pub unsafe fn zif_md5_file(
+pub fn zif_md5_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut arg_len: size_t = 0;
     let mut raw_output: bool = php_zend_type_core::value_is_nonzero(false_0);
@@ -695,6 +698,7 @@ pub unsafe fn zif_md5_file(
             16 as size_t,
         );
     };
+    }
 }
 // Keep the Zend ABI at the boundary; the algorithm only accepts slices.
 #[no_mangle]

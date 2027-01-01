@@ -1085,23 +1085,29 @@ unsafe fn php_exec_ex(
         }
     }
 }
-pub unsafe fn zif_exec(
+pub fn zif_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_exec_ex(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_system(
+pub fn zif_system(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_exec_ex(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_passthru(
+pub fn zif_passthru(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_exec_ex(execute_data, return_value, 3 as ::core::ffi::c_int);
+    }
 }
 unsafe fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
     if php_zend_type_core::value_is_zero((*str).len) {
@@ -1208,10 +1214,11 @@ pub unsafe fn php_escape_shell_arg(
     (*cmd).len = y;
     return cmd;
 }
-pub unsafe fn zif_escapeshellcmd(
+pub fn zif_escapeshellcmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut command: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1291,11 +1298,13 @@ pub unsafe fn zif_escapeshellcmd(
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_escapeshellarg(
+pub fn zif_escapeshellarg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut argument: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1368,11 +1377,13 @@ pub unsafe fn zif_escapeshellarg(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_shell_exec(
+pub fn zif_shell_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut in_0: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut command: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut command_len: size_t = 0;
@@ -1474,11 +1485,13 @@ pub unsafe fn zif_shell_exec(
                 IS_STRING_EX
             }) as uint32_t;
     }
+    }
 }
-pub unsafe fn zif_proc_nice(
+pub fn zif_proc_nice(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pri: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1558,6 +1571,7 @@ pub unsafe fn zif_proc_nice(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

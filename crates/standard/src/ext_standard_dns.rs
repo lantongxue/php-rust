@@ -519,10 +519,11 @@ pub const DNS_T_NAPTR: ::core::ffi::c_int = 35 as ::core::ffi::c_int;
 pub const DNS_T_A6: ::core::ffi::c_int = 38 as ::core::ffi::c_int;
 pub const DNS_T_CAA: ::core::ffi::c_int = 257 as ::core::ffi::c_int;
 pub const DNS_T_ANY: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
-pub unsafe fn zif_gethostname(
+pub fn zif_gethostname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 65] = [0; 65];
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -552,11 +553,13 @@ pub unsafe fn zif_gethostname(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_gethostbyaddr(
+pub fn zif_gethostbyaddr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut addr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut addr_len: size_t = 0;
     let mut hostname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -638,6 +641,7 @@ pub unsafe fn zif_gethostbyaddr(
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
 unsafe fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut zend_string {
     let mut sa4: sockaddr_in = sockaddr_in {
@@ -721,10 +725,11 @@ unsafe fn php_gethostbyaddr(mut ip: *mut ::core::ffi::c_char) -> *mut zend_strin
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-pub unsafe fn zif_gethostbyname(
+pub fn zif_gethostbyname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hostname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut hostname_len: size_t = 0;
     let mut ipaddr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -829,11 +834,13 @@ pub unsafe fn zif_gethostbyname(
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_gethostbynamel(
+pub fn zif_gethostbynamel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hostname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut hostname_len: size_t = 0;
     let mut hp: *mut hostent = ::core::ptr::null_mut::<hostent>();
@@ -963,6 +970,7 @@ pub unsafe fn zif_gethostbynamel(
         }
         i += 1;
     }
+    }
 }
 unsafe fn php_gethostbyname(mut name: *mut ::core::ffi::c_char) -> *mut zend_string {
     let mut hp: *mut hostent = ::core::ptr::null_mut::<hostent>();
@@ -1013,10 +1021,11 @@ unsafe fn _php_dns_free_res(mut res: *mut __res_state) {
         ns += 1;
     }
 }
-pub unsafe fn zif_dns_check_record(
+pub fn zif_dns_check_record(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hp: *mut HEADER = ::core::ptr::null_mut::<HEADER>();
     let mut answer: querybuf = querybuf {
         qb1: {
@@ -1228,6 +1237,7 @@ pub unsafe fn zif_dns_check_record(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 unsafe fn php_parserr(
     mut cp: *mut uint8_t,
@@ -3268,10 +3278,11 @@ unsafe fn php_parserr(
     (*subarray).u1.type_info = IS_UNDEF as uint32_t;
     return ::core::ptr::null_mut::<uint8_t>();
 }
-pub unsafe fn zif_dns_get_record(
+pub fn zif_dns_get_record(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hostname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut hostname_len: size_t = 0;
     let mut type_param: zend_long = PHP_DNS_ANY as zend_long;
@@ -3959,11 +3970,13 @@ pub unsafe fn zif_dns_get_record(
         }
         type_0 += 1;
     }
+    }
 }
-pub unsafe fn zif_dns_get_mx(
+pub fn zif_dns_get_mx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hostname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut hostname_len: size_t = 0;
     let mut mx_list: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5282,6 +5295,7 @@ pub unsafe fn zif_dns_get_mx(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

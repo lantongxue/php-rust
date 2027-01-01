@@ -653,10 +653,11 @@ unsafe fn php_disk_total_space(
     *space = bytestotal;
     return SUCCESS;
 }
-pub unsafe fn zif_disk_total_space(
+pub fn zif_disk_total_space(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut bytestotal: ::core::ffi::c_double = 0.;
     let mut path: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut fullpath: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -744,6 +745,7 @@ pub unsafe fn zif_disk_total_space(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 unsafe fn php_disk_free_space(
     mut path: *mut ::core::ffi::c_char,
@@ -782,10 +784,11 @@ unsafe fn php_disk_free_space(
     *space = bytesfree;
     return SUCCESS;
 }
-pub unsafe fn zif_disk_free_space(
+pub fn zif_disk_free_space(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut bytesfree: ::core::ffi::c_double = 0.;
     let mut path: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut fullpath: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -873,6 +876,7 @@ pub unsafe fn zif_disk_free_space(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_get_gid_by_name(
@@ -1102,17 +1106,21 @@ unsafe fn php_do_chgrp(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe fn zif_chgrp(
+pub fn zif_chgrp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_do_chgrp(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_lchgrp(
+pub fn zif_lchgrp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_do_chgrp(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_get_uid_by_name(
@@ -1342,23 +1350,28 @@ unsafe fn php_do_chown(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe fn zif_chown(
+pub fn zif_chown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_do_chown(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_lchown(
+pub fn zif_lchown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     php_do_chown(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_chmod(
+pub fn zif_chmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut filename_len: size_t = 0;
     let mut mode: zend_long = 0;
@@ -1526,11 +1539,13 @@ pub unsafe fn zif_chmod(
         0 as size_t,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_touch(
+pub fn zif_touch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut filename_len: size_t = 0;
     let mut filetime: zend_long = 0 as zend_long;
@@ -1797,6 +1812,7 @@ pub unsafe fn zif_touch(
         0 as size_t,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_clear_stat_cache(
@@ -1820,10 +1836,11 @@ pub unsafe extern "C" fn php_clear_stat_cache(
         }
     }
 }
-pub unsafe fn zif_clearstatcache(
+pub fn zif_clearstatcache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut clear_realpath_cache: bool = false;
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut filename_len: size_t = 0 as size_t;
@@ -1928,6 +1945,7 @@ pub unsafe fn zif_clearstatcache(
         return;
     }
     php_clear_stat_cache(clear_realpath_cache, filename, filename_len);
+    }
 }
 pub unsafe fn php_stat(
     mut filename: *mut zend_string,
@@ -2581,10 +2599,11 @@ pub unsafe fn php_stat(
     );
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe fn zif_fileperms(
+pub fn zif_fileperms(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2644,11 +2663,13 @@ pub unsafe fn zif_fileperms(
         return;
     }
     php_stat(filename, 0 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_fileinode(
+pub fn zif_fileinode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2708,11 +2729,13 @@ pub unsafe fn zif_fileinode(
         return;
     }
     php_stat(filename, 1 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_filesize(
+pub fn zif_filesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2772,11 +2795,13 @@ pub unsafe fn zif_filesize(
         return;
     }
     php_stat(filename, 2 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_fileowner(
+pub fn zif_fileowner(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2836,11 +2861,13 @@ pub unsafe fn zif_fileowner(
         return;
     }
     php_stat(filename, 3 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_filegroup(
+pub fn zif_filegroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2900,11 +2927,13 @@ pub unsafe fn zif_filegroup(
         return;
     }
     php_stat(filename, 4 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_fileatime(
+pub fn zif_fileatime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2964,11 +2993,13 @@ pub unsafe fn zif_fileatime(
         return;
     }
     php_stat(filename, 5 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_filemtime(
+pub fn zif_filemtime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3028,11 +3059,13 @@ pub unsafe fn zif_filemtime(
         return;
     }
     php_stat(filename, 6 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_filectime(
+pub fn zif_filectime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3092,11 +3125,13 @@ pub unsafe fn zif_filectime(
         return;
     }
     php_stat(filename, 7 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_filetype(
+pub fn zif_filetype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3156,11 +3191,13 @@ pub unsafe fn zif_filetype(
         return;
     }
     php_stat(filename, 8 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_is_writable(
+pub fn zif_is_writable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3220,11 +3257,13 @@ pub unsafe fn zif_is_writable(
         return;
     }
     php_stat(filename, 9 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_is_readable(
+pub fn zif_is_readable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3284,11 +3323,13 @@ pub unsafe fn zif_is_readable(
         return;
     }
     php_stat(filename, 10 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_is_executable(
+pub fn zif_is_executable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3348,11 +3389,13 @@ pub unsafe fn zif_is_executable(
         return;
     }
     php_stat(filename, 11 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_is_file(
+pub fn zif_is_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3412,11 +3455,13 @@ pub unsafe fn zif_is_file(
         return;
     }
     php_stat(filename, 12 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_is_dir(
+pub fn zif_is_dir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3476,11 +3521,13 @@ pub unsafe fn zif_is_dir(
         return;
     }
     php_stat(filename, 13 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_is_link(
+pub fn zif_is_link(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3540,11 +3587,13 @@ pub unsafe fn zif_is_link(
         return;
     }
     php_stat(filename, 14 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_file_exists(
+pub fn zif_file_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3604,11 +3653,13 @@ pub unsafe fn zif_file_exists(
         return;
     }
     php_stat(filename, 15 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_lstat(
+pub fn zif_lstat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3668,11 +3719,13 @@ pub unsafe fn zif_lstat(
         return;
     }
     php_stat(filename, 16 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_stat(
+pub fn zif_stat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3732,11 +3785,13 @@ pub unsafe fn zif_stat(
         return;
     }
     php_stat(filename, 17 as ::core::ffi::c_int, return_value);
+    }
 }
-pub unsafe fn zif_realpath_cache_size(
+pub fn zif_realpath_cache_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3747,11 +3802,13 @@ pub unsafe fn zif_realpath_cache_size(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = realpath_cache_size();
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_realpath_cache_get(
+pub fn zif_realpath_cache_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut buckets: *mut *mut realpath_cache_bucket = realpath_cache_get_buckets();
     let mut end: *mut *mut realpath_cache_bucket =
         buckets.offset(realpath_cache_max_buckets() as isize);
@@ -3842,6 +3899,7 @@ pub unsafe fn zif_realpath_cache_get(
             bucket = (*bucket).next as *mut realpath_cache_bucket;
         }
         buckets = buckets.offset(1);
+    }
     }
 }
 pub const FS_PERMS: ::core::ffi::c_int = 0;

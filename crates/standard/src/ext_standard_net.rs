@@ -425,10 +425,11 @@ unsafe fn iface_append_unicast(
     }
     add_next_index_zval(unicast, &raw mut u);
 }
-pub unsafe fn zif_net_get_interfaces(
+pub fn zif_net_get_interfaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut addrs: *mut ifaddrs = ::core::ptr::null_mut::<ifaddrs>();
     let mut p: *mut ifaddrs = ::core::ptr::null_mut::<ifaddrs>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -559,6 +560,7 @@ pub unsafe fn zif_net_get_interfaces(
         p = (*p).ifa_next;
     }
     freeifaddrs(addrs);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

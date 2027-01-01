@@ -952,10 +952,11 @@ pub unsafe fn php_url_encode_hash_ex(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe fn zif_http_build_query(
+pub fn zif_http_build_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut formdata: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut prefix: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut prefix_len: size_t = 0 as size_t;
@@ -1189,6 +1190,7 @@ pub unsafe fn zif_http_build_query(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 unsafe fn cache_request_parse_body_option(
     mut options: *mut HashTable,
@@ -1431,10 +1433,11 @@ unsafe fn cache_request_parse_body_options(mut options: *mut HashTable) -> zend_
     }
     return SUCCESS;
 }
-pub unsafe fn zif_request_parse_body(
+pub fn zif_request_parse_body(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut post: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1656,11 +1659,13 @@ pub unsafe fn zif_request_parse_body(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<[C2RustUnnamed_15; 5]>() as size_t,
     );
+    }
 }
-pub unsafe fn zif_http_get_last_response_headers(
+pub fn zif_http_get_last_response_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1689,11 +1694,13 @@ pub unsafe fn zif_http_get_last_response_headers(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_http_clear_last_response_headers(
+pub fn zif_http_clear_last_response_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1708,6 +1715,7 @@ pub unsafe fn zif_http_clear_last_response_headers(
     }
     zval_ptr_dtor(&raw mut (*basic_globals.as_ptr()).last_http_headers);
     (*basic_globals.as_ptr()).last_http_headers.u1.type_info = IS_UNDEF as uint32_t;
+    }
 }
 pub const PHP_QUERY_RFC1738: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_QUERY_RFC3986: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

@@ -918,17 +918,21 @@ unsafe fn php_fsockopen_stream(
     (*__z_8).u1.type_info = IS_RESOURCE_EX as uint32_t;
     (*stream).set___exposed(1 as uint16_t as uint16_t);
 }
-pub unsafe fn zif_fsockopen(
+pub fn zif_fsockopen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_fsockopen_stream(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_pfsockopen(
+pub fn zif_pfsockopen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_fsockopen_stream(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

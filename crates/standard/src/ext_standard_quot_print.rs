@@ -335,10 +335,11 @@ pub unsafe fn php_quot_print_encode(
     zend_string_truncate(ret, written, false)
 }
 
-pub unsafe fn zif_quoted_printable_decode(
+pub fn zif_quoted_printable_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -417,11 +418,13 @@ pub unsafe fn zif_quoted_printable_decode(
     let mut __s_0: *mut zend_string = str_out;
     (*__z_1).value.str_0 = __s_0 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_quoted_printable_encode(
+pub fn zif_quoted_printable_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut new_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -501,6 +504,7 @@ pub unsafe fn zif_quoted_printable_encode(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

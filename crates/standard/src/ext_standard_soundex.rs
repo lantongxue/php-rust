@@ -261,10 +261,11 @@ use php_zend_helpers::toupper;
 #[path = "soundex_core.rs"]
 mod soundex_core;
 
-pub unsafe fn zif_soundex(
+pub fn zif_soundex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut str_len: size_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -341,6 +342,7 @@ pub unsafe fn zif_soundex(
     let __s = zend_string_init(key.as_ptr().cast(), key.len(), false);
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

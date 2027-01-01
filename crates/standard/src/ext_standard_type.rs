@@ -575,10 +575,11 @@ use php_zend_helpers::zval_get_double;
 
 use php_zend_helpers::zval_get_string;
 
-pub unsafe fn zif_gettype(
+pub fn zif_gettype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut type_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -717,11 +718,13 @@ pub unsafe fn zif_gettype(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_get_debug_type(
+pub fn zif_get_debug_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -1007,11 +1010,13 @@ pub unsafe fn zif_get_debug_type(
             }
         }
     };
+    }
 }
-pub unsafe fn zif_settype(
+pub fn zif_settype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut var: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut type_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp: zval = _zval_struct {
@@ -1555,11 +1560,13 @@ pub unsafe fn zif_settype(
         _ => {}
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_intval(
+pub fn zif_intval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut base: zend_long = 10 as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1748,11 +1755,13 @@ pub unsafe fn zif_intval(
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.lval = value as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_floatval(
+pub fn zif_floatval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1864,11 +1873,13 @@ pub unsafe fn zif_floatval(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.dval = zval_get_double(num);
     (*__z_0).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_boolval(
+pub fn zif_boolval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1982,11 +1993,13 @@ pub unsafe fn zif_boolval(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_strval(
+pub fn zif_strval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2104,6 +2117,7 @@ pub unsafe fn zif_strval(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
 #[inline]
 unsafe fn php_is_type(
@@ -2263,22 +2277,27 @@ unsafe fn php_is_type(
         }
     };
 }
-pub unsafe fn zif_is_null(
+pub fn zif_is_null(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_is_type(execute_data, return_value, IS_NULL);
+    }
 }
-pub unsafe fn zif_is_resource(
+pub fn zif_is_resource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_is_type(execute_data, return_value, IS_RESOURCE);
+    }
 }
-pub unsafe fn zif_is_bool(
+pub fn zif_is_bool(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2395,35 +2414,45 @@ pub unsafe fn zif_is_bool(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_is_int(
+pub fn zif_is_int(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_is_type(execute_data, return_value, IS_LONG);
+    }
 }
-pub unsafe fn zif_is_float(
+pub fn zif_is_float(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_is_type(execute_data, return_value, IS_DOUBLE);
+    }
 }
-pub unsafe fn zif_is_string(
+pub fn zif_is_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_is_type(execute_data, return_value, IS_STRING);
+    }
 }
-pub unsafe fn zif_is_array(
+pub fn zif_is_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_is_type(execute_data, return_value, IS_ARRAY);
+    }
 }
-pub unsafe fn zif_array_is_list(
+pub fn zif_array_is_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut array: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2557,12 +2586,15 @@ pub unsafe fn zif_array_is_list(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_is_object(
+pub fn zif_is_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_is_type(execute_data, return_value, IS_OBJECT);
+    }
 }
 #[inline]
 unsafe fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut zval) {
@@ -2617,10 +2649,11 @@ unsafe fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut zval) {
         }
     };
 }
-pub unsafe fn zif_is_numeric(
+pub fn zif_is_numeric(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2730,6 +2763,7 @@ pub unsafe fn zif_is_numeric(
         }
     }
     _zend_is_numeric(return_value, arg);
+    }
 }
 pub unsafe fn zflf_is_numeric_1(
     mut return_value: *mut zval,
@@ -2739,10 +2773,11 @@ pub unsafe fn zflf_is_numeric_1(
     arg = arg1;
     _zend_is_numeric(return_value, arg);
 }
-pub unsafe fn zif_is_scalar(
+pub fn zif_is_scalar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2882,11 +2917,13 @@ pub unsafe fn zif_is_scalar(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_is_callable(
+pub fn zif_is_callable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut var: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut callable_name: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3174,11 +3211,13 @@ pub unsafe fn zif_is_callable(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_is_iterable(
+pub fn zif_is_iterable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut var: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3292,11 +3331,13 @@ pub unsafe fn zif_is_iterable(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_is_countable(
+pub fn zif_is_countable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut var: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3411,6 +3452,7 @@ pub unsafe fn zif_is_countable(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

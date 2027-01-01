@@ -284,10 +284,11 @@ use php_zend_helpers::zend_string_fextend;
 
 use php_zend_helpers::zend_string_extend;
 
-pub unsafe fn zif_metaphone(
+pub fn zif_metaphone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut phones: zend_long = 0 as zend_long;
@@ -407,6 +408,7 @@ pub unsafe fn zif_metaphone(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 unsafe fn metaphone(
     word: *const u8,

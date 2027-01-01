@@ -2170,10 +2170,11 @@ pub unsafe fn php_image_type_to_mime_type(
     }
     return b"application/octet-stream\0" as *const u8 as *const ::core::ffi::c_char;
 }
-pub unsafe fn zif_image_type_to_mime_type(
+pub fn zif_image_type_to_mime_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut p_image_type: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2245,11 +2246,13 @@ pub unsafe fn zif_image_type_to_mime_type(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_image_type_to_extension(
+pub fn zif_image_type_to_extension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut image_type: zend_long = 0;
     let mut inc_dot: bool = true;
     let mut imgext: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -2377,6 +2380,7 @@ pub unsafe fn zif_image_type_to_extension(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 pub unsafe fn php_getimagetype(
     mut stream: *mut php_stream,
@@ -2998,17 +3002,21 @@ unsafe fn php_getimagesize_from_any(
     );
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
 }
-pub unsafe fn zif_getimagesize(
+pub fn zif_getimagesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_getimagesize_from_any(execute_data, return_value, FROM_PATH);
+    }
 }
-pub unsafe fn zif_getimagesizefromstring(
+pub fn zif_getimagesizefromstring(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_getimagesize_from_any(execute_data, return_value, FROM_DATA);
+    }
 }
 pub unsafe fn zm_startup_image(
     mut type_0: ::core::ffi::c_int,

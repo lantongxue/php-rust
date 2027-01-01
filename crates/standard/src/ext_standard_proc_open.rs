@@ -1116,10 +1116,11 @@ pub unsafe fn zm_startup_proc_open(
     ));
     return SUCCESS;
 }
-pub unsafe fn zif_proc_terminate(
+pub fn zif_proc_terminate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zproc: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut proc_0: *mut php_process_handle = ::core::ptr::null_mut::<php_process_handle>();
     let mut sig_no: zend_long = SIGTERM as zend_long;
@@ -1233,11 +1234,13 @@ pub unsafe fn zif_proc_terminate(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_proc_close(
+pub fn zif_proc_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zproc: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut proc_0: *mut php_process_handle = ::core::ptr::null_mut::<php_process_handle>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1331,11 +1334,13 @@ pub unsafe fn zif_proc_close(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = (*file_globals.as_ptr()).pclose_ret as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_proc_get_status(
+pub fn zif_proc_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zproc: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut proc_0: *mut php_process_handle = ::core::ptr::null_mut::<php_process_handle>();
     let mut wstatus: ::core::ffi::c_int = 0;
@@ -1490,6 +1495,7 @@ pub unsafe fn zif_proc_get_status(
         b"stopsig\0" as *const u8 as *const ::core::ffi::c_char,
         stopsig as zend_long,
     );
+    }
 }
 unsafe fn get_valid_arg_string(
     mut zv: *mut zval,
@@ -2027,10 +2033,11 @@ unsafe fn efree_argv(mut argv: *mut *mut ::core::ffi::c_char) {
         _efree(argv as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn zif_proc_open(
+pub fn zif_proc_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut factions: posix_spawn_file_actions_t = posix_spawn_file_actions_t {
         __allocated: 0,
         __used: 0,
@@ -2925,6 +2932,7 @@ pub unsafe fn zif_proc_open(
     }
     if php_zend_type_core::ptr_is_present(descriptors.is_null()) {
         _efree(descriptors as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub const O_RDONLY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

@@ -280,10 +280,11 @@ static prev_tv: php_zend_helpers::SyncCell<timeval> = php_zend_helpers::SyncCell
     tv_sec: 0 as __time_t,
     tv_usec: 0 as __suseconds_t,
 });
-pub unsafe fn zif_uniqid(
+pub fn zif_uniqid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prefix: *mut ::core::ffi::c_char = b"\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     let mut more_entropy: bool = false;
@@ -511,6 +512,7 @@ pub unsafe fn zif_uniqid(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -345,10 +345,11 @@ pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi:
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
 
-pub unsafe fn zif_sha1(
+pub fn zif_sha1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut raw_output: bool = false;
     let mut context: PHP_SHA1_CTX = PHP_SHA1_CTX {
@@ -483,11 +484,13 @@ pub unsafe fn zif_sha1(
             20 as size_t,
         );
     };
+    }
 }
-pub unsafe fn zif_sha1_file(
+pub fn zif_sha1_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut arg_len: size_t = 0;
     let mut raw_output: bool = false;
@@ -659,6 +662,7 @@ pub unsafe fn zif_sha1_file(
             20 as size_t,
         );
     };
+    }
 }
 // Keep the Zend ABI at this boundary and use slices inside the algorithm.
 #[no_mangle]

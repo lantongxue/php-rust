@@ -657,10 +657,11 @@ unsafe fn _php_check_fd_setsize(
 }
 pub const PHP_SOCK_CHUNK_SIZE: ::core::ffi::c_int = 8192 as ::core::ffi::c_int;
 pub const PHP_TIMEOUT_ULL_MAX: ::core::ffi::c_ulonglong = ULLONG_MAX;
-pub unsafe fn zif_stream_socket_pair(
+pub fn zif_stream_socket_pair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut domain: zend_long = 0;
     let mut type_0: zend_long = 0;
     let mut protocol: zend_long = 0;
@@ -873,11 +874,13 @@ pub unsafe fn zif_stream_socket_pair(
     (*s2).set___exposed(1 as uint16_t as uint16_t);
     add_next_index_resource(return_value, (*s1).res);
     add_next_index_resource(return_value, (*s2).res);
+    }
 }
-pub unsafe fn zif_stream_socket_client(
+pub fn zif_stream_socket_client(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut host: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zerrno: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zerrstr: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1347,11 +1350,13 @@ pub unsafe fn zif_stream_socket_client(
     (*__z_9).value.res = (*stream).res;
     (*__z_9).u1.type_info = IS_RESOURCE_EX as uint32_t;
     (*stream).set___exposed(1 as uint16_t as uint16_t);
+    }
 }
-pub unsafe fn zif_stream_socket_server(
+pub fn zif_stream_socket_server(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut host: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut host_len: size_t = 0;
     let mut zerrno: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1723,11 +1728,13 @@ pub unsafe fn zif_stream_socket_server(
     (*__z_8).value.res = (*stream).res;
     (*__z_8).u1.type_info = IS_RESOURCE_EX as uint32_t;
     (*stream).set___exposed(1 as uint16_t as uint16_t);
+    }
 }
-pub unsafe fn zif_stream_socket_accept(
+pub fn zif_stream_socket_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut timeout: ::core::ffi::c_double = 0.;
     let mut timeout_is_null: bool = true;
     let mut zpeername: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1957,11 +1964,13 @@ pub unsafe fn zif_stream_socket_accept(
     if php_zend_type_core::ptr_is_present(errstr.is_null()) {
         zend_string_release_ex(errstr as *mut zend_string, false);
     }
+    }
 }
-pub unsafe fn zif_stream_socket_get_name(
+pub fn zif_stream_socket_get_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut want_peer: bool = false;
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2097,11 +2106,13 @@ pub unsafe fn zif_stream_socket_get_name(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_socket_sendto(
+pub fn zif_stream_socket_sendto(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut flags: zend_long = 0 as zend_long;
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2331,11 +2342,13 @@ pub unsafe fn zif_stream_socket_sendto(
         sl,
     ) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_socket_recvfrom(
+pub fn zif_stream_socket_recvfrom(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut zremote: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut remote_addr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2603,11 +2616,13 @@ pub unsafe fn zif_stream_socket_recvfrom(
     }
     zend_string_efree(read_buf as *mut zend_string);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_get_contents(
+pub fn zif_stream_get_contents(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut maxlen: zend_long = 0;
     let mut desiredpos: zend_long = -(1 as zend_long);
@@ -2806,11 +2821,13 @@ pub unsafe fn zif_stream_get_contents(
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_stream_copy_to_stream(
+pub fn zif_stream_copy_to_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut src: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut dest: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut maxlen: zend_long = 0;
@@ -3029,11 +3046,13 @@ pub unsafe fn zif_stream_copy_to_stream(
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.lval = len as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_get_meta_data(
+pub fn zif_stream_get_meta_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3183,11 +3202,13 @@ pub unsafe fn zif_stream_get_meta_data(
             (*stream).orig_path,
         );
     }
+    }
 }
-pub unsafe fn zif_stream_get_transports(
+pub fn zif_stream_get_transports(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3233,11 +3254,13 @@ pub unsafe fn zif_stream_get_transports(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zif_stream_get_wrappers(
+pub fn zif_stream_get_wrappers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3284,6 +3307,7 @@ pub unsafe fn zif_stream_get_wrappers(
             }
         }
         _p = _p.offset(1);
+    }
     }
 }
 unsafe fn stream_array_to_fd_set(
@@ -3554,10 +3578,11 @@ unsafe fn stream_array_emulate_read_fd_set(
     }
     return ret;
 }
-pub unsafe fn zif_stream_select(
+pub fn zif_stream_select(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r_array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut w_array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut e_array: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3969,6 +3994,7 @@ pub unsafe fn zif_stream_select(
     let mut __z_7: *mut zval = return_value;
     (*__z_7).value.lval = retval as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn user_space_stream_notifier(
     mut context: *mut php_stream_context,
@@ -4295,10 +4321,11 @@ unsafe fn decode_context_param(
     }
     return context;
 }
-pub unsafe fn zif_stream_context_get_options(
+pub fn zif_stream_context_get_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4375,11 +4402,13 @@ pub unsafe fn zif_stream_context_get_options(
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
     }
+    }
 }
-pub unsafe fn zif_stream_context_set_option(
+pub fn zif_stream_context_set_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     let mut wrappername: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4613,11 +4642,13 @@ pub unsafe fn zif_stream_context_set_option(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_stream_context_set_options(
+pub fn zif_stream_context_set_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -4728,11 +4759,13 @@ pub unsafe fn zif_stream_context_set_options(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_context_set_params(
+pub fn zif_stream_context_set_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut params: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
@@ -4842,11 +4875,13 @@ pub unsafe fn zif_stream_context_set_params(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_context_get_params(
+pub fn zif_stream_context_get_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4959,11 +4994,13 @@ pub unsafe fn zif_stream_context_get_params(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
         &raw mut (*context).options,
     );
+    }
 }
-pub unsafe fn zif_stream_context_get_default(
+pub fn zif_stream_context_get_default(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut params: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5045,11 +5082,13 @@ pub unsafe fn zif_stream_context_get_default(
     (*__z_0).value.res = (*context).res;
     (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
     zend_gc_addref(&mut (*(*context).res).gc);
+    }
 }
-pub unsafe fn zif_stream_context_set_default(
+pub fn zif_stream_context_set_default(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5128,11 +5167,13 @@ pub unsafe fn zif_stream_context_set_default(
     (*__z_0).value.res = (*context).res;
     (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
     zend_gc_addref(&mut (*(*context).res).gc);
+    }
 }
-pub unsafe fn zif_stream_context_create(
+pub fn zif_stream_context_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut params: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
@@ -5254,6 +5295,7 @@ pub unsafe fn zif_stream_context_create(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.res = (*context).res;
     (*__z_1).u1.type_info = IS_RESOURCE_EX as uint32_t;
+    }
 }
 unsafe fn apply_filter_to_stream(
     mut append: bool,
@@ -5524,22 +5566,27 @@ unsafe fn apply_filter_to_stream(
         return;
     };
 }
-pub unsafe fn zif_stream_filter_prepend(
+pub fn zif_stream_filter_prepend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     apply_filter_to_stream(false, execute_data, return_value);
+    }
 }
-pub unsafe fn zif_stream_filter_append(
+pub fn zif_stream_filter_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     apply_filter_to_stream(true, execute_data, return_value);
+    }
 }
-pub unsafe fn zif_stream_filter_remove(
+pub fn zif_stream_filter_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zfilter: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut filter: *mut php_stream_filter = ::core::ptr::null_mut::<php_stream_filter>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5647,11 +5694,13 @@ pub unsafe fn zif_stream_filter_remove(
     zend_list_close((*zfilter).value.res);
     php_stream_filter_remove(filter, true);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_get_line(
+pub fn zif_stream_get_line(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut str_len: size_t = 0 as size_t;
     let mut max_length: zend_long = 0;
@@ -5823,11 +5872,13 @@ pub unsafe fn zif_stream_get_line(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_stream_set_blocking(
+pub fn zif_stream_set_blocking(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut block: bool = false;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5942,11 +5993,13 @@ pub unsafe fn zif_stream_set_blocking(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_set_timeout(
+pub fn zif_stream_set_timeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut seconds: zend_long = 0;
     let mut microseconds: zend_long = 0 as zend_long;
     let mut t: timeval = timeval {
@@ -6113,11 +6166,13 @@ pub unsafe fn zif_stream_set_timeout(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_set_write_buffer(
+pub fn zif_stream_set_write_buffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut arg2: zend_long = 0;
     let mut buff: size_t = 0;
@@ -6246,11 +6301,13 @@ pub unsafe fn zif_stream_set_write_buffer(
         -(1 as ::core::ffi::c_int)
     }) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_set_chunk_size(
+pub fn zif_stream_set_chunk_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut csize: zend_long = 0;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -6382,11 +6439,13 @@ pub unsafe fn zif_stream_set_chunk_size(
         -(1 as ::core::ffi::c_int) as zend_long
     };
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_set_read_buffer(
+pub fn zif_stream_set_read_buffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut arg2: zend_long = 0;
     let mut buff: size_t = 0;
@@ -6515,11 +6574,13 @@ pub unsafe fn zif_stream_set_read_buffer(
         -(1 as ::core::ffi::c_int)
     }) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_socket_enable_crypto(
+pub fn zif_stream_socket_enable_crypto(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut cryptokind: zend_long = 0 as zend_long;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut sessstream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -6769,11 +6830,13 @@ pub unsafe fn zif_stream_socket_enable_crypto(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_stream_resolve_include_path(
+pub fn zif_stream_resolve_include_path(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut resolved_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6852,11 +6915,13 @@ pub unsafe fn zif_stream_resolve_include_path(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_is_local(
+pub fn zif_stream_is_local(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zstream: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut wrapper: *mut php_stream_wrapper = ::core::ptr::null_mut::<php_stream_wrapper>();
@@ -6936,11 +7001,13 @@ pub unsafe fn zif_stream_is_local(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_supports_lock(
+pub fn zif_stream_supports_lock(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -7023,11 +7090,13 @@ pub unsafe fn zif_stream_supports_lock(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_isatty(
+pub fn zif_stream_isatty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut fileno: php_socket_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -7132,11 +7201,13 @@ pub unsafe fn zif_stream_isatty(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_socket_shutdown(
+pub fn zif_stream_socket_shutdown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut how: zend_long = 0;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -7258,6 +7329,7 @@ pub unsafe fn zif_stream_socket_shutdown(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

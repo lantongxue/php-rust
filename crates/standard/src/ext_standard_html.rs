@@ -2474,16 +2474,19 @@ unsafe fn php_html_entities(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe fn zif_htmlspecialchars(
+pub fn zif_htmlspecialchars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_html_entities(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_htmlspecialchars_decode(
+pub fn zif_htmlspecialchars_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut quote_style: zend_long = (ENT_QUOTES | ENT_SUBSTITUTE) as zend_long;
     let mut replaced: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2596,11 +2599,13 @@ pub unsafe fn zif_htmlspecialchars_decode(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_html_entity_decode(
+pub fn zif_html_entity_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut hint_charset: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut quote_style: zend_long = (ENT_QUOTES | ENT_SUBSTITUTE) as zend_long;
@@ -2755,12 +2760,15 @@ pub unsafe fn zif_html_entity_decode(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_htmlentities(
+pub fn zif_htmlentities(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_html_entities(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
 #[inline]
 unsafe fn write_s3row_data(
@@ -2918,10 +2926,11 @@ unsafe fn write_s3row_data(
         }
     };
 }
-pub unsafe fn zif_get_html_translation_table(
+pub fn zif_get_html_translation_table(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut all: zend_long = PHP_HTML_SPECIALCHARS as zend_long;
     let mut flags: zend_long = (ENT_QUOTES | ENT_SUBSTITUTE) as zend_long;
     let mut doctype: ::core::ffi::c_int = 0;
@@ -3207,6 +3216,7 @@ pub unsafe fn zif_get_html_translation_table(
             j_0 = j_0.wrapping_add(1);
         }
     };
+    }
 }
 pub const ENT_HTML_QUOTE_SINGLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ENT_HTML_QUOTE_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

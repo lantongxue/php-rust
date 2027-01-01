@@ -354,10 +354,11 @@ pub unsafe fn php_crc32_stream_bulk_update(
     }
     return SUCCESS;
 }
-pub unsafe fn zif_crc32(
+pub fn zif_crc32(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut nr: size_t = 0;
     let mut crc: uint32_t = 0 as uint32_t ^ 0xffffffff as uint32_t;
@@ -428,6 +429,7 @@ pub unsafe fn zif_crc32(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (crc ^ 0xffffffff as uint32_t) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

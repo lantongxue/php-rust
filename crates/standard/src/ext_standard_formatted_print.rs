@@ -1441,10 +1441,11 @@ unsafe fn php_formatted_print_get_array(
     *argc = n;
     return args;
 }
-pub unsafe fn zif_sprintf(
+pub fn zif_sprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut format_len: size_t = 0;
@@ -1545,11 +1546,13 @@ pub unsafe fn zif_sprintf(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_vsprintf(
+pub fn zif_vsprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut format_len: size_t = 0;
@@ -1670,11 +1673,13 @@ pub unsafe fn zif_vsprintf(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_printf(
+pub fn zif_printf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut rlen: size_t = 0;
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1775,11 +1780,13 @@ pub unsafe fn zif_printf(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = rlen as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_vprintf(
+pub fn zif_vprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut rlen: size_t = 0;
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1900,11 +1907,13 @@ pub unsafe fn zif_vprintf(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = rlen as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_fprintf(
+pub fn zif_fprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut format_len: size_t = 0;
@@ -2049,11 +2058,13 @@ pub unsafe fn zif_fprintf(
     (*__z_1).value.lval = (*result).len as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
     zend_string_efree(result as *mut zend_string);
+    }
 }
-pub unsafe fn zif_vfprintf(
+pub fn zif_vfprintf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut format: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut format_len: size_t = 0;
@@ -2215,6 +2226,7 @@ pub unsafe fn zif_vfprintf(
     (*__z_2).value.lval = (*result).len as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
     zend_string_efree(result as *mut zend_string);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

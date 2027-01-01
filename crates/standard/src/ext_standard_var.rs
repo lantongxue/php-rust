@@ -1190,10 +1190,11 @@ pub unsafe fn php_var_dump(mut struc: *mut zval, mut level: ::core::ffi::c_int) 
         }
     }
 }
-pub unsafe fn zif_var_dump(
+pub fn zif_var_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut argc: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0;
@@ -1250,6 +1251,7 @@ pub unsafe fn zif_var_dump(
             1 as ::core::ffi::c_int,
         );
         i += 1;
+    }
     }
 }
 unsafe fn zval_array_element_dump(
@@ -1705,10 +1707,11 @@ pub unsafe fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::core::ffi::
         }
     };
 }
-pub unsafe fn zif_debug_zval_dump(
+pub fn zif_debug_zval_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut argc: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0;
@@ -1765,6 +1768,7 @@ pub unsafe fn zif_debug_zval_dump(
             1 as ::core::ffi::c_int,
         );
         i += 1;
+    }
     }
 }
 unsafe fn php_array_element_export(
@@ -2416,10 +2420,11 @@ pub unsafe fn php_var_export_ex(
     return SUCCESS;
 }
 
-pub unsafe fn zif_var_export(
+pub fn zif_var_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut var: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut return_output: bool = false;
     let mut buf: smart_str = smart_str {
@@ -2530,6 +2535,7 @@ pub unsafe fn zif_var_export(
         );
         smart_str_free(&raw mut buf);
     };
+    }
 }
 #[inline]
 unsafe fn php_add_var_hash(
@@ -3919,10 +3925,11 @@ pub unsafe extern "C" fn php_var_serialize_destroy(mut d: php_serialize_data_t) 
         }
     };
 }
-pub unsafe fn zif_serialize(
+pub fn zif_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut struc: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut var_hash: php_serialize_data_t = ::core::ptr::null_mut::<php_serialize_data>();
     let mut buf: smart_str = smart_str {
@@ -3994,6 +4001,7 @@ pub unsafe fn zif_serialize(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 pub unsafe fn php_unserialize_with_options(
     mut return_value: *mut zval,
@@ -4391,10 +4399,11 @@ pub unsafe fn php_unserialize_with_options(
         zend_unwrap_reference(return_value as *mut zval);
     }
 }
-pub unsafe fn zif_unserialize(
+pub fn zif_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut buf_len: size_t = 0;
     let mut options: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -4505,11 +4514,13 @@ pub unsafe fn zif_unserialize(
         options,
         b"unserialize\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zif_memory_get_usage(
+pub fn zif_memory_get_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut real_usage: bool = false;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -4578,11 +4589,13 @@ pub unsafe fn zif_memory_get_usage(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = zend_memory_usage(real_usage) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_memory_get_peak_usage(
+pub fn zif_memory_get_peak_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut real_usage: bool = false;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -4651,11 +4664,13 @@ pub unsafe fn zif_memory_get_peak_usage(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = zend_memory_peak_usage(real_usage) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_memory_reset_peak_usage(
+pub fn zif_memory_reset_peak_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -4664,6 +4679,7 @@ pub unsafe fn zif_memory_reset_peak_usage(
         return;
     }
     zend_memory_reset_peak_usage();
+    }
 }
 static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {

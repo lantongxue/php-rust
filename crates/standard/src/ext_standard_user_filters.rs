@@ -607,10 +607,11 @@ pub const PHP_STREAM_BRIGADE_RES_NAME: [::core::ffi::c_char; 26] = { const __S: 
 pub const PHP_STREAM_BUCKET_RES_NAME: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"userfilter.bucket\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static le_bucket_brigade: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static le_bucket: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-pub unsafe fn zim_php_user_filter_filter(
+pub fn zim_php_user_filter_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut in_0: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut out: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut consumed: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -630,11 +631,13 @@ pub unsafe fn zim_php_user_filter_filter(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = PSFS_ERR_FATAL as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_php_user_filter_onCreate(
+pub fn zim_php_user_filter_onCreate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -643,17 +646,20 @@ pub unsafe fn zim_php_user_filter_onCreate(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_php_user_filter_onClose(
+pub fn zim_php_user_filter_onClose(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
         zend_wrong_parameters_none_error();
         return;
+    }
     }
 }
 static user_filter_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -1180,10 +1186,11 @@ unsafe fn filter_item_dtor(mut zv: *mut zval) {
     );
     _efree(fdat as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zif_stream_bucket_make_writeable(
+pub fn zif_stream_bucket_make_writeable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbrigade: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zbucket: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1303,6 +1310,7 @@ pub unsafe fn zif_stream_bucket_make_writeable(
     } else {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
     };
+    }
 }
 unsafe fn php_stream_bucket_attach(
     mut append: ::core::ffi::c_int,
@@ -1515,22 +1523,27 @@ unsafe fn php_stream_bucket_attach(
         php_stream_bucket_prepend(brigade, bucket);
     };
 }
-pub unsafe fn zif_stream_bucket_prepend(
+pub fn zif_stream_bucket_prepend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_stream_bucket_attach(0 as ::core::ffi::c_int, execute_data, return_value);
+    }
 }
-pub unsafe fn zif_stream_bucket_append(
+pub fn zif_stream_bucket_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_stream_bucket_attach(1 as ::core::ffi::c_int, execute_data, return_value);
+    }
 }
-pub unsafe fn zif_stream_bucket_new(
+pub fn zif_stream_bucket_new(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbucket: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1759,11 +1772,13 @@ pub unsafe fn zif_stream_bucket_new(
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
         (*bucket).buflen as zend_long,
     );
+    }
 }
-pub unsafe fn zif_stream_get_filters(
+pub fn zif_stream_get_filters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filter_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut filters_hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -1824,11 +1839,13 @@ pub unsafe fn zif_stream_get_filters(
         (*__z_0).u1.type_info = IS_ARRAY as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_stream_filter_register(
+pub fn zif_stream_filter_register(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filtername: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut classname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut fdat: *mut php_user_filter_data = ::core::ptr::null_mut::<php_user_filter_data>();
@@ -2045,6 +2062,7 @@ pub unsafe fn zif_stream_filter_register(
         _efree(fdat as *mut ::core::ffi::c_void);
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 static arginfo_class_php_user_filter_filter: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

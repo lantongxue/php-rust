@@ -1266,10 +1266,11 @@ pub unsafe fn php_password_algo_identify_ex(
         algo
     };
 }
-pub unsafe fn zif_password_get_info(
+pub fn zif_password_get_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut algo: *const php_password_algo = ::core::ptr::null::<php_password_algo>();
     let mut hash: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ident: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1414,11 +1415,13 @@ pub unsafe fn zif_password_get_info(
         b"options\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut options,
     );
+    }
 }
-pub unsafe fn zif_password_needs_rehash(
+pub fn zif_password_needs_rehash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut old_algo: *const php_password_algo = ::core::ptr::null::<
         php_password_algo,
     >();
@@ -1594,11 +1597,13 @@ pub unsafe fn zif_password_needs_rehash(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_password_verify(
+pub fn zif_password_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut password: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut hash: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut algo: *const php_password_algo = ::core::ptr::null::<php_password_algo>();
@@ -1713,11 +1718,13 @@ pub unsafe fn zif_password_verify(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_password_hash(
+pub fn zif_password_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut password: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut digest: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut algo_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1888,11 +1895,13 @@ pub unsafe fn zif_password_hash(
     let mut __s: *mut zend_string = digest;
     (*__z_2).value.str_0 = __s as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_password_algos(
+pub fn zif_password_algos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut algo: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -1937,6 +1946,7 @@ pub unsafe fn zif_password_algos(
             );
         }
         _p = _p.offset(1);
+    }
     }
 }
 pub const PHP_PASSWORD_BCRYPT_COST: ::core::ffi::c_int = 12 as ::core::ffi::c_int;

@@ -327,10 +327,11 @@ use php_zend_helpers::zend_parse_arg_string;
 use php_zend_helpers::zend_hash_str_exists;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-pub unsafe fn zif_dl(
+pub fn zif_dl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut filename_len: size_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -425,6 +426,7 @@ pub unsafe fn zif_dl(
     );
     if zval_get_type(return_value) as ::core::ffi::c_int == IS_TRUE {
         (*executor_globals.as_ptr()).full_tables_cleanup = true;
+    }
     }
 }
 #[no_mangle]

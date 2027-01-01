@@ -1280,10 +1280,11 @@ pub unsafe fn php_base64_decode_ex_default(
     (*result).len = outl;
     return result;
 }
-pub unsafe fn zif_base64_encode(
+pub fn zif_base64_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1424,11 +1425,13 @@ pub unsafe fn zif_base64_encode(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_base64_decode(
+pub fn zif_base64_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1635,6 +1638,7 @@ pub unsafe fn zif_base64_decode(
             return;
         }
     };
+    }
 }
 pub const PHP_BASE64_NO_PADDING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::php_base64_encode;
