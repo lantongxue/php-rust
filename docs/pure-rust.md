@@ -7913,3 +7913,54 @@ imagick/reflection/dom/event 等）+ dl 集成续
 项；standard offset 2120 起。可并行分片：handler
 按扩展、dl 登记表；应用验证推送单线。php-test
 不刷新。
+
+## 第 208 轮（2027-01-01，handler 收官 + dl zend_extension，5 批 + docs）
+转段续：handler 签名 safe 化大切片 + dl 集成，
+static mut 未追。
+b1 redis 622 + dl zend_extension 静态解析
+8f14d2e53 offset2160 双边同 32 过/8 跳：
+zend_load_extension 在 dlopen 前按 basename 解析
+opcache→Zend OPcache、xdebug→Xdebug 查
+zend_get_extension，已加载报 Cannot load %s - it
+was already loaded 并 FAILURE。
+b2 imagick 543 + dl ini 路径 acdcb25ad offset2200
+oracle 39 过/1 跳、Rust 38 过/1 失败/1 跳：
+相对路径 zend_extension= 绕过 zend_load_extension
+走 php_load_zend_extension_cb，抽
+zend_static_extension_name helper 两处共用；
+Rust 独有失败 1 为 parse_ini_string_003
+（typed scanner null 变空串，非本批触及面，
+登记待查，首跑保留）。
+b3 reflection/dom/event 625 + dl 已知静态名
+3e00fda39 offset2240 双边同 35 过/4 跳 +
+proc_open_array 已知抖动 Rust 独有失败 1：
+ini 回调运行时 opcache/xdebug 尚未注册，
+已知静态名无条件解析；实测
+zend_extension=opcache.so/xdebug.so 均报
+Cannot load ... already loaded。
+b4 zend-core/mysqli/sodium/gd/pgsql/phar/pdo 700
+16ee7bc00 offset2280 双边同 35 过/5 跳。
+b5 剩余全部 901 + 非 pub zif/zim 102 + 非 zif
+命名 handler 8 + accel 3，NominalZifHandler
+表型翻 safe fn，sapi harness handler 型同步
+313486772+2cd935607 offset2320 双边同 40 过；
+首验三波失败留存（zend-core 非 zif handler、
+opcache accel、sapi harness 型不符逐波修复）。
+handler unsafe 签名全树清零（r207 1,637 +
+r208 3,501），表型已 safe；函数体 unsafe 块
+隔离仍在，不冒充消除。
+各批 php -m 79 行差仅 oracle 缺 PECL，
+zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,166→26,160（-6 为
+表型/harness 型字面量，handler 签名转函数体
+块净 0）；extern "C" 2,961、no_mangle 2,565、
+static mut 254、transmute 1,916、export_name
+83、*mut 241,534；forbid 15+64、crate 98；
+VPS 剩 11G/target 1.4G。尚未真正纯 Rust。
+dl 217 登记不变（静态 199/不做 6/评估 12），
+三决策仍待定；parse_ini_string_003 待查。
+下一轮：dl 集成续 + handler 函数体 unsafe 块
+引用化/隔离收敛（OptRustFn 表型评估），
+static mut 只作顺手项；standard offset 2360 起。
+可并行分片：dl 登记表、handler 按扩展；
+应用验证推送单线。php-test 不刷新。
