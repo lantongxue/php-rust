@@ -1273,23 +1273,21 @@ fn zim__ZendTestFiber_pipeTo(
     }
 }
 pub fn zend_test_fiber_init() {
-    unsafe {
     zend_test_fiber_class.set(register_class__ZendTestFiber());
-    (*zend_test_fiber_class.get()).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut(zend_test_fiber_class.get()).c2rust_unnamed_0.create_object = Some(
         zend_test_fiber_object_create
            ,
     );
-    (*zend_test_fiber_class.get()).default_object_handlers = zend_test_fiber_handlers.as_ptr();
+    php_zend_helpers::ptr_mut(zend_test_fiber_class.get()).default_object_handlers = zend_test_fiber_handlers.as_ptr();
     zend_test_fiber_handlers.set(std_object_handlers);
-    (*zend_test_fiber_handlers.as_ptr()).dtor_obj = Some(
+    php_zend_helpers::ptr_mut(zend_test_fiber_handlers.as_ptr()).dtor_obj = Some(
         zend_test_fiber_object_destroy,
     );
-    (*zend_test_fiber_handlers.as_ptr()).free_obj = Some(
+    php_zend_helpers::ptr_mut(zend_test_fiber_handlers.as_ptr()).free_obj = Some(
         zend_test_fiber_object_free,
     );
-    (*zend_test_fiber_handlers.as_ptr()).clone_obj = None;
+    php_zend_helpers::ptr_mut(zend_test_fiber_handlers.as_ptr()).clone_obj = None;
     }
-}
 static arginfo_class__ZendTestFiber___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,

@@ -37,21 +37,19 @@ pub extern "C" fn uriPushToStack(
     mut parser: *mut UriIp4Parser,
     mut digit: ::core::ffi::c_uchar,
 ) {
-    unsafe {
-    match (*parser).stackCount as ::core::ffi::c_int {
+    match php_zend_helpers::ptr_mut(parser).stackCount as ::core::ffi::c_int {
         0 => {
-            (*parser).stackOne = digit;
-            (*parser).stackCount = 1 as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_mut(parser).stackOne = digit;
+            php_zend_helpers::ptr_mut(parser).stackCount = 1 as ::core::ffi::c_uchar;
         }
         1 => {
-            (*parser).stackTwo = digit;
-            (*parser).stackCount = 2 as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_mut(parser).stackTwo = digit;
+            php_zend_helpers::ptr_mut(parser).stackCount = 2 as ::core::ffi::c_uchar;
         }
         2 => {
-            (*parser).stackThree = digit;
-            (*parser).stackCount = 3 as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_mut(parser).stackThree = digit;
+            php_zend_helpers::ptr_mut(parser).stackCount = 3 as ::core::ffi::c_uchar;
         }
         _ => {}
     };
     }
-}

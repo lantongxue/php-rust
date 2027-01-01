@@ -2532,19 +2532,18 @@ fn spl_RecursiveIteratorIterator_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut object: *mut spl_recursive_it_object = spl_recursive_it_from_obj(obj);
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
-    if php_zend_type_core::ptr_is_present((*object).iterators.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(object).iterators.is_null()) {
         let mut level: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-        while level <= (*object).level {
+        while level <= php_zend_helpers::ptr_mut(object).level {
             zend_get_gc_buffer_add_zval(
                 gc_buffer,
-                &raw mut (*(*object).iterators.offset(level as isize)).zobject,
+                &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(object).iterators.wrapping_offset(level as isize)).zobject,
             );
             zend_get_gc_buffer_add_obj(
                 gc_buffer,
-                &raw mut (*(*(*object).iterators.offset(level as isize)).iterator).std,
+                &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(object).iterators.wrapping_offset(level as isize)).iterator).std,
             );
             level += 1;
         }
@@ -2552,7 +2551,6 @@ fn spl_RecursiveIteratorIterator_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(obj);
     }
-}
 fn spl_RecursiveIteratorIterator_new_ex(
     mut class_type: *mut zend_class_entry,
     mut init_prefix: ::core::ffi::c_int,

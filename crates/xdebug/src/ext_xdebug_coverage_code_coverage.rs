@@ -2331,20 +2331,18 @@ pub fn zif_xdebug_code_coverage_started(
 pub extern "C" fn xdebug_init_coverage_globals(
     mut xg: *mut xdebug_coverage_globals_t,
 ) {
-    unsafe {
-    (*xg).previous_filename = ::core::ptr::null_mut::<zend_string>();
-    (*xg).previous_file = ::core::ptr::null_mut::<xdebug_coverage_file>();
-    (*xg).previous_mark_filename = ::core::ptr::null_mut::<zend_string>();
-    (*xg).previous_mark_file = ::core::ptr::null_mut::<xdebug_coverage_file>();
-    (*xg).paths_stack = ::core::ptr::null_mut::<xdebug_path_info>();
-    (*xg).branches.size = 0 as ::core::ffi::c_uint;
-    (*xg).branches.last_branch_nr = ::core::ptr::null_mut::<::core::ffi::c_int>();
-    (*xg).code_coverage_active = false;
-    (*xg).dead_code_analysis_tracker_offset = zend_xdebug_cc_run_offset.get();
-    (*xg).dead_code_last_start_id = 1 as ::core::ffi::c_long;
-    (*xg).code_coverage_filter_offset = zend_xdebug_filter_offset.get() as ::core::ffi::c_long;
+    php_zend_helpers::ptr_mut(xg).previous_filename = ::core::ptr::null_mut::<zend_string>();
+    php_zend_helpers::ptr_mut(xg).previous_file = ::core::ptr::null_mut::<xdebug_coverage_file>();
+    php_zend_helpers::ptr_mut(xg).previous_mark_filename = ::core::ptr::null_mut::<zend_string>();
+    php_zend_helpers::ptr_mut(xg).previous_mark_file = ::core::ptr::null_mut::<xdebug_coverage_file>();
+    php_zend_helpers::ptr_mut(xg).paths_stack = ::core::ptr::null_mut::<xdebug_path_info>();
+    php_zend_helpers::ptr_mut(xg).branches.size = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(xg).branches.last_branch_nr = ::core::ptr::null_mut::<::core::ffi::c_int>();
+    php_zend_helpers::ptr_mut(xg).code_coverage_active = false;
+    php_zend_helpers::ptr_mut(xg).dead_code_analysis_tracker_offset = zend_xdebug_cc_run_offset.get();
+    php_zend_helpers::ptr_mut(xg).dead_code_last_start_id = 1 as ::core::ffi::c_long;
+    php_zend_helpers::ptr_mut(xg).code_coverage_filter_offset = zend_xdebug_filter_offset.get() as ::core::ffi::c_long;
     }
-}
 pub fn xdebug_coverage_count_line_if_active(
     mut op_array: *mut zend_op_array,
     mut file: *mut zend_string,
@@ -2637,29 +2635,27 @@ fn xdebug_fiber_switch_coverage_observer(
     mut from: *mut zend_fiber_context,
     mut to: *mut zend_fiber_context,
 ) {
-    unsafe {
     let mut current_path_info: *mut xdebug_path_info = ::core::ptr::null_mut::<
         xdebug_path_info,
     >();
     let mut to_key: *mut zend_string = create_key_for_fiber(to);
-    if (*from).status as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(from).status as ::core::ffi::c_uint
         == ZEND_FIBER_STATUS_DEAD as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut from_key: *mut zend_string = create_key_for_fiber(from);
         remove_path_info_for_fiber(from_key, from);
         zend_string_release(from_key as *mut zend_string);
     }
-    if (*to).status as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(to).status as ::core::ffi::c_uint
         == ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         current_path_info = create_path_info_for_fiber(to_key, to);
     } else {
         current_path_info = find_path_info_for_fiber(to_key, to);
     }
-    (*xdebug_globals.as_ptr()).globals.coverage.paths_stack = current_path_info;
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.paths_stack = current_path_info;
     zend_string_release(to_key as *mut zend_string);
     }
-}
 pub fn xdebug_coverage_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

@@ -23138,9 +23138,8 @@ fn zend_delayed_compile_var(
     mut type_0: uint32_t,
     mut by_ref: bool,
 ) -> *mut zend_op {
-    unsafe {
     zend_check_stack_limit();
-    match (*ast).kind as ::core::ffi::c_int {
+    match php_zend_helpers::ptr_mut(ast).kind as ::core::ffi::c_int {
         256 => {
             return zend_compile_simple_var(result, ast, type_0, crate::zend_type_core::c_bool_is_true(1));
         }
@@ -23148,7 +23147,7 @@ fn zend_delayed_compile_var(
         513 | 514 => {
             let mut opline: *mut zend_op = zend_delayed_compile_prop(result, ast, type_0);
             if by_ref {
-                (*opline).extended_value |= ZEND_FETCH_REF as uint32_t;
+                php_zend_helpers::ptr_mut(opline).extended_value |= ZEND_FETCH_REF as uint32_t;
             }
             return opline;
         }
@@ -23164,7 +23163,6 @@ fn zend_delayed_compile_var(
         _ => return zend_compile_var(result, ast, type_0, crate::zend_type_core::c_bool_is_true(0)),
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_try_ct_eval_cast(
     mut result: *mut zval,

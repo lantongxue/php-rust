@@ -154,9 +154,8 @@ fn AvifInfoInternalSkip(
     mut stream: *mut AvifInfoInternalStream,
     mut num_bytes: uint32_t,
 ) -> AvifInfoInternalStatus {
-    unsafe {
     if php_zend_type_core::value_is_positive(num_bytes) {
-        if (*stream).skip.is_none() {
+        if php_zend_helpers::ptr_mut(stream).skip.is_none() {
             let mut unused: *const uint8_t = ::core::ptr::null::<uint8_t>();
             while num_bytes > AVIFINFO_MAX_NUM_READ_BYTES as uint32_t {
                 let status_returned: AvifInfoInternalStatus =
@@ -171,12 +170,11 @@ fn AvifInfoInternalSkip(
             }
             return AvifInfoInternalRead(stream, num_bytes, &raw mut unused);
         }
-        (*stream).skip.expect("non-null function pointer")((*stream).stream, num_bytes as size_t);
-        (*stream).num_read_bytes = (*stream).num_read_bytes.wrapping_add(num_bytes as uint64_t);
+        php_zend_helpers::ptr_mut(stream).skip.expect("non-null function pointer")(php_zend_helpers::ptr_mut(stream).stream, num_bytes as size_t);
+        php_zend_helpers::ptr_mut(stream).num_read_bytes = php_zend_helpers::ptr_mut(stream).num_read_bytes.wrapping_add(num_bytes as uint64_t);
     }
     return kFound;
     }
-}
 fn AvifInfoInternalGetItemFeatures(
     mut f: *mut AvifInfoInternalFeatures,
     mut target_item_id: uint32_t,

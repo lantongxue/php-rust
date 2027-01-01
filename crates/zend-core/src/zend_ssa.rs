@@ -553,24 +553,22 @@ fn pi_range(
     mut overflow: ::core::ffi::c_char,
     mut negative: ::core::ffi::c_char,
 ) {
-    unsafe {
-    let mut constraint: *mut zend_ssa_range_constraint = &raw mut (*phi).constraint.range;
-    (*constraint).min_var = min_var;
-    (*constraint).max_var = max_var;
-    (*constraint).min_ssa_var = -(1 as ::core::ffi::c_int);
-    (*constraint).max_ssa_var = -(1 as ::core::ffi::c_int);
-    (*constraint).range.min = min;
-    (*constraint).range.max = max;
-    (*constraint).range.underflow = crate::zend_type_core::value_is_nonzero(underflow);
-    (*constraint).range.overflow = crate::zend_type_core::value_is_nonzero(overflow);
-    (*constraint).negative = (if crate::zend_type_core::value_is_nonzero(negative as ::core::ffi::c_int) {
+    let mut constraint: *mut zend_ssa_range_constraint = &raw mut php_zend_helpers::ptr_mut(phi).constraint.range;
+    php_zend_helpers::ptr_mut(constraint).min_var = min_var;
+    php_zend_helpers::ptr_mut(constraint).max_var = max_var;
+    php_zend_helpers::ptr_mut(constraint).min_ssa_var = -(1 as ::core::ffi::c_int);
+    php_zend_helpers::ptr_mut(constraint).max_ssa_var = -(1 as ::core::ffi::c_int);
+    php_zend_helpers::ptr_mut(constraint).range.min = min;
+    php_zend_helpers::ptr_mut(constraint).range.max = max;
+    php_zend_helpers::ptr_mut(constraint).range.underflow = crate::zend_type_core::value_is_nonzero(underflow);
+    php_zend_helpers::ptr_mut(constraint).range.overflow = crate::zend_type_core::value_is_nonzero(overflow);
+    php_zend_helpers::ptr_mut(constraint).negative = (if crate::zend_type_core::value_is_nonzero(negative as ::core::ffi::c_int) {
         NEG_INIT as ::core::ffi::c_int
     } else {
         NEG_NONE as ::core::ffi::c_int
     }) as zend_ssa_negative_lat;
-    (*phi).has_range_constraint = true_0 != 0;
+    php_zend_helpers::ptr_mut(phi).has_range_constraint = true_0 != 0;
     }
-}
 #[inline]
 fn pi_range_equals(
     mut phi: *mut zend_ssa_phi,

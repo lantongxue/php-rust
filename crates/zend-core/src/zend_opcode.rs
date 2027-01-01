@@ -1779,29 +1779,27 @@ pub fn destroy_op_array(mut op_array: *mut zend_op_array) {
     }
 }
 fn zend_update_extended_stmts(mut op_array: *mut zend_op_array) {
-    unsafe {
-    let mut opline: *mut zend_op = (*op_array).opcodes as *mut zend_op;
-    let mut end: *mut zend_op = opline.wrapping_offset((*op_array).last as isize);
+    let mut opline: *mut zend_op = php_zend_helpers::ptr_mut(op_array).opcodes as *mut zend_op;
+    let mut end: *mut zend_op = opline.wrapping_offset(php_zend_helpers::ptr_mut(op_array).last as isize);
     while opline < end {
-        if (*opline).opcode as ::core::ffi::c_int == ZEND_EXT_STMT {
+        if php_zend_helpers::ptr_mut(opline).opcode as ::core::ffi::c_int == ZEND_EXT_STMT {
             if opline.wrapping_offset(1 as ::core::ffi::c_int as isize) < end {
-                if (*opline.wrapping_offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
+                if php_zend_helpers::ptr_mut(opline.wrapping_offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
                     == ZEND_EXT_STMT
                 {
-                    (*opline).opcode = ZEND_NOP as uint8_t;
+                    php_zend_helpers::ptr_mut(opline).opcode = ZEND_NOP as uint8_t;
                     opline = opline.wrapping_offset(1);
                     continue;
                 } else if opline.wrapping_offset(1 as ::core::ffi::c_int as isize) < end {
-                    (*opline).lineno = (*opline.wrapping_offset(1 as ::core::ffi::c_int as isize)).lineno;
+                    php_zend_helpers::ptr_mut(opline).lineno = php_zend_helpers::ptr_mut(opline.wrapping_offset(1 as ::core::ffi::c_int as isize)).lineno;
                 }
             } else {
-                (*opline).opcode = ZEND_NOP as uint8_t;
+                php_zend_helpers::ptr_mut(opline).opcode = ZEND_NOP as uint8_t;
             }
         }
         opline = opline.wrapping_offset(1);
     }
     }
-}
 fn zend_extension_op_array_handler(
     mut extension: *mut zend_extension,
     mut op_array: *mut zend_op_array,
@@ -2101,19 +2099,17 @@ fn cmp_live_range(
     return php_zend_helpers::ptr_ref(a).start.wrapping_sub(php_zend_helpers::ptr_ref(b).start) as ::core::ffi::c_int;
     }
 fn swap_live_range(mut a: *mut zend_live_range, mut b: *mut zend_live_range) {
-    unsafe {
     let mut tmp: uint32_t = 0;
-    tmp = (*a).var;
-    (*a).var = (*b).var;
-    (*b).var = tmp;
-    tmp = (*a).start;
-    (*a).start = (*b).start;
-    (*b).start = tmp;
-    tmp = (*a).end;
-    (*a).end = (*b).end;
-    (*b).end = tmp;
+    tmp = php_zend_helpers::ptr_mut(a).var;
+    php_zend_helpers::ptr_mut(a).var = php_zend_helpers::ptr_mut(b).var;
+    php_zend_helpers::ptr_mut(b).var = tmp;
+    tmp = php_zend_helpers::ptr_mut(a).start;
+    php_zend_helpers::ptr_mut(a).start = php_zend_helpers::ptr_mut(b).start;
+    php_zend_helpers::ptr_mut(b).start = tmp;
+    tmp = php_zend_helpers::ptr_mut(a).end;
+    php_zend_helpers::ptr_mut(a).end = php_zend_helpers::ptr_mut(b).end;
+    php_zend_helpers::ptr_mut(b).end = tmp;
     }
-}
 fn zend_calc_live_ranges(
     mut op_array: *mut zend_op_array,
     mut needs_live_range: zend_needs_live_range_cb,

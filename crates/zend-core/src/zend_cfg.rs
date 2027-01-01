@@ -1020,13 +1020,12 @@ pub fn zend_cfg_remark_reachable_blocks(
     mut op_array: *const zend_op_array,
     mut cfg: *mut zend_cfg,
 ) {
-    unsafe {
-    let mut blocks: *mut zend_basic_block = (*cfg).blocks;
+    let mut blocks: *mut zend_basic_block = php_zend_helpers::ptr_mut(cfg).blocks;
     let mut i: ::core::ffi::c_int = 0;
     let mut start: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     i = 0 as ::core::ffi::c_int;
-    while i < (*cfg).blocks_count {
-        if crate::zend_type_core::flags_any_set((*blocks.offset(i as isize)).flags, ZEND_BB_REACHABLE as uint32_t) {
+    while i < php_zend_helpers::ptr_mut(cfg).blocks_count {
+        if crate::zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(blocks.wrapping_offset(i as isize)).flags, ZEND_BB_REACHABLE as uint32_t) {
             start = i;
             i += 1;
             break;
@@ -1035,13 +1034,12 @@ pub fn zend_cfg_remark_reachable_blocks(
         }
     }
     i = 0 as ::core::ffi::c_int;
-    while i < (*cfg).blocks_count {
-        (*blocks.offset(i as isize)).flags = 0 as uint32_t;
+    while i < php_zend_helpers::ptr_mut(cfg).blocks_count {
+        php_zend_helpers::ptr_mut(blocks.wrapping_offset(i as isize)).flags = 0 as uint32_t;
         i += 1;
     }
     zend_mark_reachable_blocks(op_array, cfg, start);
     }
-}
 fn initialize_block(block: &mut zend_basic_block) {
     (*block).flags = 0 as uint32_t;
     (*block).successors = &raw mut (*block).successors_storage as *mut ::core::ffi::c_int;

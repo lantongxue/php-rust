@@ -832,11 +832,10 @@ pub fn zend_generator_freeze_call_stack(
 fn zend_generator_revert_call_stack(
     mut call: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
-    unsafe {
     let mut prev: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     loop {
-        let mut next: *mut zend_execute_data = (*call).prev_execute_data;
-        (*call).prev_execute_data = prev;
+        let mut next: *mut zend_execute_data = php_zend_helpers::ptr_mut(call).prev_execute_data;
+        php_zend_helpers::ptr_mut(call).prev_execute_data = prev;
         prev = call;
         call = next;
         if crate::zend_type_core::ptr_is_absent(call.is_null()) {
@@ -845,7 +844,6 @@ fn zend_generator_revert_call_stack(
     }
     return prev;
     }
-}
 fn zend_generator_cleanup_unfinished_execution(
     mut generator: *mut zend_generator,
     mut execute_data: *mut zend_execute_data,

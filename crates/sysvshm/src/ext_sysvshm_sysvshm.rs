@@ -977,25 +977,23 @@ fn php_check_shm_data(
     mut ptr: *mut sysvshm_chunk_head,
     mut key: zend_long,
 ) -> ssize_t {
-    unsafe {
     let mut shm_var: *mut sysvshm_chunk = ::core::ptr::null_mut::<sysvshm_chunk>();
-    let mut pos: size_t = (*ptr).start;
+    let mut pos: size_t = php_zend_helpers::ptr_mut(ptr).start;
     loop {
-        if pos >= (*ptr).end {
+        if pos >= php_zend_helpers::ptr_mut(ptr).end {
             return -(1 as ::core::ffi::c_int) as ssize_t;
         }
-        shm_var = (ptr as *mut ::core::ffi::c_char).offset(pos as isize)
+        shm_var = (ptr as *mut ::core::ffi::c_char).wrapping_offset(pos as isize)
             as *mut sysvshm_chunk;
-        if (*shm_var).key == key {
+        if php_zend_helpers::ptr_mut(shm_var).key == key {
             return pos as ssize_t;
         }
-        pos = pos.wrapping_add((*shm_var).next);
-        if php_zend_type_core::value_is_nonpositive((*shm_var).next) || pos < (*ptr).start {
+        pos = pos.wrapping_add(php_zend_helpers::ptr_mut(shm_var).next);
+        if php_zend_type_core::value_is_nonpositive(php_zend_helpers::ptr_mut(shm_var).next) || pos < php_zend_helpers::ptr_mut(ptr).start {
             return -(1 as ::core::ffi::c_int) as ssize_t;
         }
     };
     }
-}
 fn php_remove_shm_data(
     mut ptr: *mut sysvshm_chunk_head,
     mut shm_varpos: size_t,

@@ -342,81 +342,77 @@ fn xdebug_develop_overloaded_functions_setup() {
 pub fn xdebug_init_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
 ) {
-    unsafe {
-    (*xg).do_monitor_functions = false;
-    (*xg).in_at = false;
+    php_zend_helpers::ptr_mut(xg).do_monitor_functions = false;
+    php_zend_helpers::ptr_mut(xg).in_at = false;
     xdebug_llist_init(
-        &raw mut (*xg).server,
+        &raw mut php_zend_helpers::ptr_mut(xg).server,
         Some(
             xdebug_superglobals_dump_dtor
                ,
         ),
     );
     xdebug_llist_init(
-        &raw mut (*xg).get,
+        &raw mut php_zend_helpers::ptr_mut(xg).get,
         Some(
             xdebug_superglobals_dump_dtor
                ,
         ),
     );
     xdebug_llist_init(
-        &raw mut (*xg).post,
+        &raw mut php_zend_helpers::ptr_mut(xg).post,
         Some(
             xdebug_superglobals_dump_dtor
                ,
         ),
     );
     xdebug_llist_init(
-        &raw mut (*xg).cookie,
+        &raw mut php_zend_helpers::ptr_mut(xg).cookie,
         Some(
             xdebug_superglobals_dump_dtor
                ,
         ),
     );
     xdebug_llist_init(
-        &raw mut (*xg).files,
+        &raw mut php_zend_helpers::ptr_mut(xg).files,
         Some(
             xdebug_superglobals_dump_dtor
                ,
         ),
     );
     xdebug_llist_init(
-        &raw mut (*xg).env,
+        &raw mut php_zend_helpers::ptr_mut(xg).env,
         Some(
             xdebug_superglobals_dump_dtor
                ,
         ),
     );
     xdebug_llist_init(
-        &raw mut (*xg).request,
+        &raw mut php_zend_helpers::ptr_mut(xg).request,
         Some(
             xdebug_superglobals_dump_dtor
                ,
         ),
     );
     xdebug_llist_init(
-        &raw mut (*xg).session,
+        &raw mut php_zend_helpers::ptr_mut(xg).session,
         Some(
             xdebug_superglobals_dump_dtor
                ,
         ),
     );
     }
-}
 pub fn xdebug_deinit_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
 ) {
-    unsafe {
-    xdebug_llist_empty(&raw mut (*xg).server, NULL_0);
-    xdebug_llist_empty(&raw mut (*xg).get, NULL_0);
-    xdebug_llist_empty(&raw mut (*xg).post, NULL_0);
-    xdebug_llist_empty(&raw mut (*xg).cookie, NULL_0);
-    xdebug_llist_empty(&raw mut (*xg).files, NULL_0);
-    xdebug_llist_empty(&raw mut (*xg).env, NULL_0);
-    xdebug_llist_empty(&raw mut (*xg).request, NULL_0);
-    xdebug_llist_empty(&raw mut (*xg).session, NULL_0);
+    xdebug_llist_empty(&raw mut php_zend_helpers::ptr_mut(xg).server, NULL_0);
+    xdebug_llist_empty(&raw mut php_zend_helpers::ptr_mut(xg).get, NULL_0);
+    xdebug_llist_empty(&raw mut php_zend_helpers::ptr_mut(xg).post, NULL_0);
+    xdebug_llist_empty(&raw mut php_zend_helpers::ptr_mut(xg).cookie, NULL_0);
+    xdebug_llist_empty(&raw mut php_zend_helpers::ptr_mut(xg).files, NULL_0);
+    xdebug_llist_empty(&raw mut php_zend_helpers::ptr_mut(xg).env, NULL_0);
+    xdebug_llist_empty(&raw mut php_zend_helpers::ptr_mut(xg).request, NULL_0);
+    xdebug_llist_empty(&raw mut php_zend_helpers::ptr_mut(xg).session, NULL_0);
     }
-}
 pub fn xdebug_develop_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -449,29 +445,28 @@ pub fn xdebug_develop_minit(
 }
 
 pub fn xdebug_develop_rinit() {
-    unsafe {
     let mut i: ::core::ffi::c_int = 0;
-    (*xdebug_globals.as_ptr()).globals.develop.collected_errors = xdebug_llist_alloc(
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.collected_errors = xdebug_llist_alloc(
         Some(
             xdebug_llist_string_dtor
                ,
         ),
     );
-    (*xdebug_globals.as_ptr()).globals.develop.do_monitor_functions = false;
-    (*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.do_monitor_functions = false;
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found = xdebug_llist_alloc(
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.monitored_functions_found = xdebug_llist_alloc(
         Some(
             xdebug_monitored_function_dtor
                ,
         ),
     );
-    (*xdebug_globals.as_ptr()).globals.develop.last_exception_trace.next_slot = 0
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.last_exception_trace.next_slot = 0
         as ::core::ffi::c_int;
     i = 0 as ::core::ffi::c_int;
     while i < XDEBUG_LAST_EXCEPTION_TRACE_SLOTS {
-        (*xdebug_globals.as_ptr()).globals.develop.last_exception_trace.obj_ptr[i as usize] = ::core::ptr::null_mut::<
+        php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.last_exception_trace.obj_ptr[i as usize] = ::core::ptr::null_mut::<
             zend_object,
         >();
         xdebug_globals.get()
@@ -484,7 +479,6 @@ pub fn xdebug_develop_rinit() {
         i += 1;
     }
     }
-}
 pub fn xdebug_develop_rshutdown() {
     unsafe {
     let mut i: ::core::ffi::c_int = 0;

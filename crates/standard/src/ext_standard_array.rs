@@ -1266,9 +1266,8 @@ fn php_array_key_compare_numeric_unstable_i(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*f).key.is_null()) && php_zend_type_core::ptr_is_absent((*s).key.is_null()) {
-        return if (*f).h as zend_long > (*s).h as zend_long {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(f).key.is_null()) && php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(s).key.is_null()) {
+        return if php_zend_helpers::ptr_mut(f).h as zend_long > php_zend_helpers::ptr_mut(s).h as zend_long {
             1 as ::core::ffi::c_int
         } else {
             -(1 as ::core::ffi::c_int)
@@ -1276,21 +1275,21 @@ fn php_array_key_compare_numeric_unstable_i(
     } else {
         let mut d1: ::core::ffi::c_double = 0.;
         let mut d2: ::core::ffi::c_double = 0.;
-        if php_zend_type_core::ptr_is_present((*f).key.is_null()) {
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(f).key.is_null()) {
             d1 = zend_strtod(
-                &raw mut (*(*f).key).val as *mut ::core::ffi::c_char,
+                &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(f).key).val as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
             );
         } else {
-            d1 = (*f).h as zend_long as ::core::ffi::c_double;
+            d1 = php_zend_helpers::ptr_mut(f).h as zend_long as ::core::ffi::c_double;
         }
-        if php_zend_type_core::ptr_is_present((*s).key.is_null()) {
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(s).key.is_null()) {
             d2 = zend_strtod(
-                &raw mut (*(*s).key).val as *mut ::core::ffi::c_char,
+                &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(s).key).val as *mut ::core::ffi::c_char,
                 ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
             );
         } else {
-            d2 = (*s).h as zend_long as ::core::ffi::c_double;
+            d2 = php_zend_helpers::ptr_mut(s).h as zend_long as ::core::ffi::c_double;
         }
         return if d1 == d2 {
             0 as ::core::ffi::c_int
@@ -1301,7 +1300,6 @@ fn php_array_key_compare_numeric_unstable_i(
         };
     };
     }
-}
 #[inline(always)]
 fn php_array_key_compare_string_case_unstable_i(
     mut f: *mut Bucket,

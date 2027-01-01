@@ -2333,23 +2333,21 @@ fn long_castable_no_operation_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     if type_0 == IS_LONG {
         let mut _z1: *mut zval = result;
-        let mut _z2: *const zval = (&raw mut (*obj).properties_table as *mut zval)
-            .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-        let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-        let mut _t: uint32_t = (*_z2).u1.type_info;
-        (*_z1).value.counted = _gc;
-        (*_z1).u1.type_info = _t;
+        let mut _z2: *const zval = (&raw mut php_zend_helpers::ptr_mut(obj).properties_table as *mut zval)
+            .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_mut(_z2).value.counted;
+        let mut _t: uint32_t = php_zend_helpers::ptr_mut(_z2).u1.type_info;
+        php_zend_helpers::ptr_mut(_z1).value.counted = _gc;
+        php_zend_helpers::ptr_mut(_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&mut (*_gc).gc);
+            zend_gc_addref(&mut php_zend_helpers::ptr_mut(_gc).gc);
         }
         return SUCCESS;
     }
     return FAILURE;
     }
-}
 use self::zim_DoOperationNoCast___construct as zim_LongCastableNoOperations___construct;
 static float_castable_no_operation_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -2407,23 +2405,21 @@ fn float_castable_no_operation_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     if type_0 == IS_DOUBLE {
         let mut _z1: *mut zval = result;
-        let mut _z2: *const zval = (&raw mut (*obj).properties_table as *mut zval)
-            .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-        let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-        let mut _t: uint32_t = (*_z2).u1.type_info;
-        (*_z1).value.counted = _gc;
-        (*_z1).u1.type_info = _t;
+        let mut _z2: *const zval = (&raw mut php_zend_helpers::ptr_mut(obj).properties_table as *mut zval)
+            .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_mut(_z2).value.counted;
+        let mut _t: uint32_t = php_zend_helpers::ptr_mut(_z2).u1.type_info;
+        php_zend_helpers::ptr_mut(_z1).value.counted = _gc;
+        php_zend_helpers::ptr_mut(_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&mut (*_gc).gc);
+            zend_gc_addref(&mut php_zend_helpers::ptr_mut(_gc).gc);
         }
         return SUCCESS;
     }
     return FAILURE;
     }
-}
 fn zim_FloatCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2576,23 +2572,21 @@ fn numeric_castable_no_operation_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     if type_0 == _IS_NUMBER {
         let mut _z1: *mut zval = result;
-        let mut _z2: *const zval = (&raw mut (*obj).properties_table as *mut zval)
-            .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-        let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-        let mut _t: uint32_t = (*_z2).u1.type_info;
-        (*_z1).value.counted = _gc;
-        (*_z1).u1.type_info = _t;
+        let mut _z2: *const zval = (&raw mut php_zend_helpers::ptr_mut(obj).properties_table as *mut zval)
+            .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_mut(_z2).value.counted;
+        let mut _t: uint32_t = php_zend_helpers::ptr_mut(_z2).u1.type_info;
+        php_zend_helpers::ptr_mut(_z1).value.counted = _gc;
+        php_zend_helpers::ptr_mut(_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&mut (*_gc).gc);
+            zend_gc_addref(&mut php_zend_helpers::ptr_mut(_gc).gc);
         }
         return SUCCESS;
     }
     return FAILURE;
     }
-}
 fn zim_NumericCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

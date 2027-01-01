@@ -14738,25 +14738,23 @@ fn ZEND_DO_UCALL_SPEC_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    unsafe {
-    let mut call: *mut zend_execute_data = (*execute_data).call as *mut zend_execute_data;
-    let mut fbc: *mut zend_function = (*call).func;
+    let mut call: *mut zend_execute_data = php_zend_helpers::ptr_mut(execute_data).call as *mut zend_execute_data;
+    let mut fbc: *mut zend_function = php_zend_helpers::ptr_mut(call).func;
     let mut ret: *mut zval = ::core::ptr::null_mut::<zval>();
-    (*execute_data).opline = opline as *const zend_op;
-    (*execute_data).call = (*call).prev_execute_data;
+    php_zend_helpers::ptr_mut(execute_data).opline = opline as *const zend_op;
+    php_zend_helpers::ptr_mut(execute_data).call = php_zend_helpers::ptr_mut(call).prev_execute_data;
     ret = ::core::ptr::null_mut::<zval>();
-    (*call).prev_execute_data = execute_data as *mut zend_execute_data;
+    php_zend_helpers::ptr_mut(call).prev_execute_data = execute_data as *mut zend_execute_data;
     execute_data = call;
     i_init_func_execute_data(
-        &raw mut (*fbc).op_array,
+        &raw mut php_zend_helpers::ptr_mut(fbc).op_array,
         ret,
         crate::zend_type_core::c_bool_is_true(0),
         execute_data,
     );
-    opline = (*execute_data).opline as *const zend_op;
+    opline = php_zend_helpers::ptr_mut(execute_data).opline as *const zend_op;
     return crate::zend_type_core::vm_set_enter_bit(opline as uintptr_t) as *mut zend_op;
     }
-}
 fn ZEND_DO_UCALL_SPEC_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,

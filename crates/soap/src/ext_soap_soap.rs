@@ -1983,20 +1983,18 @@ fn php_soap_prepare_globals() {
     }
 }
 pub fn php_soap_init_globals(mut soap_globals_0: *mut zend_soap_globals) {
-    unsafe {
-    (*soap_globals_0).typemap = ::core::ptr::null_mut::<HashTable>();
-    (*soap_globals_0).use_soap_error_handler = false;
-    (*soap_globals_0).error_code = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    let mut __z: *mut zval = &raw mut (*soap_globals_0).error_object;
-    (*__z).value.obj = ::core::ptr::null_mut::<zend_object>();
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*soap_globals_0).sdl = ::core::ptr::null_mut::<_sdl>();
-    (*soap_globals_0).soap_version = SOAP_1_1;
-    (*soap_globals_0).mem_cache = ::core::ptr::null_mut::<HashTable>();
-    (*soap_globals_0).ref_map = ::core::ptr::null_mut::<HashTable>();
-    (*soap_globals_0).decode_depth = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(soap_globals_0).typemap = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(soap_globals_0).use_soap_error_handler = false;
+    php_zend_helpers::ptr_mut(soap_globals_0).error_code = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    let mut __z: *mut zval = &raw mut php_zend_helpers::ptr_mut(soap_globals_0).error_object;
+    php_zend_helpers::ptr_mut(__z).value.obj = ::core::ptr::null_mut::<zend_object>();
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    php_zend_helpers::ptr_mut(soap_globals_0).sdl = ::core::ptr::null_mut::<_sdl>();
+    php_zend_helpers::ptr_mut(soap_globals_0).soap_version = SOAP_1_1;
+    php_zend_helpers::ptr_mut(soap_globals_0).mem_cache = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(soap_globals_0).ref_map = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(soap_globals_0).decode_depth = 0 as ::core::ffi::c_uint;
     }
-}
 pub fn zm_shutdown_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

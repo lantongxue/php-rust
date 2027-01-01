@@ -1041,7 +1041,6 @@ pub fn uriMakeOwnerMmA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
@@ -1052,17 +1051,16 @@ pub fn uriMakeOwnerMmA(
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_ERROR_NULL;
     }
-    if (*uri).owner == URI_TRUE {
+    if php_zend_helpers::ptr_mut(uri).owner == URI_TRUE {
         return URI_SUCCESS;
     }
     if uriMakeOwnerEngineA(uri, &raw mut revertMask, memory) == 0 {
         uriPreventLeakageA(uri, revertMask, memory);
         return URI_ERROR_MALLOC;
     }
-    (*uri).owner = URI_TRUE as UriBool;
+    php_zend_helpers::ptr_mut(uri).owner = URI_TRUE as UriBool;
     return URI_SUCCESS;
     }
-}
 
 pub fn uriPreventLeakageW(
     mut uri: *mut UriUriW,
@@ -1366,7 +1364,6 @@ pub fn uriMakeOwnerMmW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(memory.is_null()) {
@@ -1377,17 +1374,16 @@ pub fn uriMakeOwnerMmW(
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_ERROR_NULL;
     }
-    if (*uri).owner == URI_TRUE {
+    if php_zend_helpers::ptr_mut(uri).owner == URI_TRUE {
         return URI_SUCCESS;
     }
     if uriMakeOwnerEngineW(uri, &raw mut revertMask, memory) == 0 {
         uriPreventLeakageW(uri, revertMask, memory);
         return URI_ERROR_MALLOC;
     }
-    (*uri).owner = URI_TRUE as UriBool;
+    php_zend_helpers::ptr_mut(uri).owner = URI_TRUE as UriBool;
     return URI_SUCCESS;
     }
-}
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

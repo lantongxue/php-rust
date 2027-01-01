@@ -2420,41 +2420,38 @@ fn zend_mm_add_huge_block(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {
-    unsafe {
-    let mut was_fallible: bool = (*heap).fallible;
-    (*heap).fallible = false_0 != 0;
+    let mut was_fallible: bool = php_zend_helpers::ptr_mut(heap).fallible;
+    php_zend_helpers::ptr_mut(heap).fallible = false_0 != 0;
     let mut list: *mut zend_mm_huge_list = zend_mm_alloc_heap(
         heap,
         ::core::mem::size_of::<zend_mm_huge_list>() as size_t,
     ) as *mut zend_mm_huge_list;
-    (*list).ptr = ptr;
-    (*list).size = size;
-    (*list).next = (*heap).huge_list;
-    (*heap).huge_list = list;
-    (*heap).fallible = was_fallible;
+    php_zend_helpers::ptr_mut(list).ptr = ptr;
+    php_zend_helpers::ptr_mut(list).size = size;
+    php_zend_helpers::ptr_mut(list).next = php_zend_helpers::ptr_mut(heap).huge_list;
+    php_zend_helpers::ptr_mut(heap).huge_list = list;
+    php_zend_helpers::ptr_mut(heap).fallible = was_fallible;
     }
-}
 fn zend_mm_del_huge_block(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) -> size_t {
-    unsafe {
     let mut prev: *mut zend_mm_huge_list = ::core::ptr::null_mut::<zend_mm_huge_list>();
-    let mut list: *mut zend_mm_huge_list = (*heap).huge_list;
+    let mut list: *mut zend_mm_huge_list = php_zend_helpers::ptr_mut(heap).huge_list;
     while crate::zend_type_core::ptr_is_present(list.is_null()) {
-        if (*list).ptr == ptr {
+        if php_zend_helpers::ptr_mut(list).ptr == ptr {
             let mut size: size_t = 0;
             if crate::zend_type_core::ptr_is_present(prev.is_null()) {
-                (*prev).next = (*list).next;
+                php_zend_helpers::ptr_mut(prev).next = php_zend_helpers::ptr_mut(list).next;
             } else {
-                (*heap).huge_list = (*list).next;
+                php_zend_helpers::ptr_mut(heap).huge_list = php_zend_helpers::ptr_mut(list).next;
             }
-            size = (*list).size;
+            size = php_zend_helpers::ptr_mut(list).size;
             zend_mm_free_heap(heap, list as *mut ::core::ffi::c_void);
             return size;
         }
         prev = list;
-        list = (*list).next;
+        list = php_zend_helpers::ptr_mut(list).next;
     }
     if (true) {
         zend_mm_panic(
@@ -2463,7 +2460,6 @@ fn zend_mm_del_huge_block(
     }
     return 0 as size_t;
     }
-}
 fn zend_mm_get_huge_block_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
@@ -5535,8 +5531,7 @@ fn poison_realloc(
     }
 }
 fn poison_gc() -> size_t {
-    unsafe {
-    let mut heap: *mut zend_mm_heap = (*alloc_globals.as_ptr()).mm_heap;
+    let mut heap: *mut zend_mm_heap = php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap;
     let mut _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void> = None;
     let mut _free: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()> = None;
     let mut _realloc: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void> = None;
@@ -5555,7 +5550,6 @@ fn poison_gc() -> size_t {
     zend_mm_set_custom_handlers_ex(heap, _malloc, _free, _realloc, _gc, _shutdown);
     return collected;
     }
-}
 fn poison_shutdown(mut full: bool, mut silent: bool) {
     unsafe {
     let mut heap: *mut zend_mm_heap = (*alloc_globals.as_ptr()).mm_heap;
@@ -5866,20 +5860,18 @@ pub fn zend_mm_set_custom_handlers_ex(
     mut _gc: php_zend_layout::OptRustFn0<size_t>,
     mut _shutdown: php_zend_layout::OptRustFn2<bool, bool, ()>,
 ) {
-    unsafe {
     let mut _heap: *mut zend_mm_heap = heap;
     if _malloc.is_none() && _free.is_none() && _realloc.is_none() {
-        (*_heap).use_custom_heap = ZEND_MM_CUSTOM_HEAP_NONE;
+        php_zend_helpers::ptr_mut(_heap).use_custom_heap = ZEND_MM_CUSTOM_HEAP_NONE;
     } else {
-        (*_heap).use_custom_heap = ZEND_MM_CUSTOM_HEAP_STD;
-        (*_heap).custom_heap._malloc = _malloc;
-        (*_heap).custom_heap._free = _free;
-        (*_heap).custom_heap._realloc = _realloc;
-        (*_heap).custom_heap._gc = _gc;
-        (*_heap).custom_heap._shutdown = _shutdown;
+        php_zend_helpers::ptr_mut(_heap).use_custom_heap = ZEND_MM_CUSTOM_HEAP_STD;
+        php_zend_helpers::ptr_mut(_heap).custom_heap._malloc = _malloc;
+        php_zend_helpers::ptr_mut(_heap).custom_heap._free = _free;
+        php_zend_helpers::ptr_mut(_heap).custom_heap._realloc = _realloc;
+        php_zend_helpers::ptr_mut(_heap).custom_heap._gc = _gc;
+        php_zend_helpers::ptr_mut(_heap).custom_heap._shutdown = _shutdown;
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_mm_get_custom_handlers(
     mut heap: *mut zend_mm_heap,

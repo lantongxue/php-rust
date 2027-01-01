@@ -10990,34 +10990,32 @@ fn sdl_serialize_resriction_int(
     x: sdlRestrictionIntPtr,
     mut out: *mut smart_str,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(x.is_null()) {
         smart_str_appendc(out, 1 as ::core::ffi::c_char);
         smart_str_appendc(
             out,
-            ((*x).value & 0xff as ::core::ffi::c_int) as ::core::ffi::c_char,
+            (php_zend_helpers::ptr_mut(x).value & 0xff as ::core::ffi::c_int) as ::core::ffi::c_char,
         );
         smart_str_appendc(
             out,
-            ((*x).value >> 8 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
+            (php_zend_helpers::ptr_mut(x).value >> 8 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
                 as ::core::ffi::c_char,
         );
         smart_str_appendc(
             out,
-            ((*x).value >> 16 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
+            (php_zend_helpers::ptr_mut(x).value >> 16 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
                 as ::core::ffi::c_char,
         );
         smart_str_appendc(
             out,
-            ((*x).value >> 24 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
+            (php_zend_helpers::ptr_mut(x).value >> 24 as ::core::ffi::c_int & 0xff as ::core::ffi::c_int)
                 as ::core::ffi::c_char,
         );
-        smart_str_appendc(out, (*x).fixed);
+        smart_str_appendc(out, php_zend_helpers::ptr_mut(x).fixed);
     } else {
         smart_str_appendc(out, 0 as ::core::ffi::c_char);
     };
     }
-}
 fn sdl_serialize_resriction_char(
     x: sdlRestrictionCharPtr,
     mut out: *mut smart_str,

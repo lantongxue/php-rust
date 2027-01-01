@@ -1206,14 +1206,13 @@ fn ct_eval_isset_isempty(
     mut extended_value: uint32_t,
     mut op1: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
     if crate::zend_type_core::flags_are_clear(extended_value, ZEND_ISEMPTY as uint32_t) {
-        (*result).u1.type_info = (if crate::zend_type_core::ptr_is_present(op1.is_null())
+        php_zend_helpers::ptr_mut(result).u1.type_info = (if crate::zend_type_core::ptr_is_present(op1.is_null())
             && crate::zend_type_core::value_is_not_one(zval_get_type(op1) as ::core::ffi::c_int)
         {
             IS_TRUE
@@ -1222,12 +1221,12 @@ fn ct_eval_isset_isempty(
         }) as uint32_t;
         return SUCCESS;
     } else if crate::zend_type_core::ptr_is_absent(op1.is_null()) {
-        (*result).u1.type_info = IS_TRUE as uint32_t;
+        php_zend_helpers::ptr_mut(result).u1.type_info = IS_TRUE as uint32_t;
         return SUCCESS;
     } else if ct_eval_bool_cast(&raw mut zv, op1) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {
-        (*result).u1.type_info =
+        php_zend_helpers::ptr_mut(result).u1.type_info =
             (if zval_get_type(&raw const zv) as ::core::ffi::c_int == 2 as ::core::ffi::c_int {
                 IS_TRUE
             } else {
@@ -1238,7 +1237,6 @@ fn ct_eval_isset_isempty(
         return FAILURE;
     };
     }
-}
 #[inline]
 fn ct_eval_isset_dim(
     mut result: *mut zval,
@@ -1246,7 +1244,6 @@ fn ct_eval_isset_dim(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY
         || zval_get_type(op1) as ::core::ffi::c_int
             == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
@@ -1272,7 +1269,7 @@ fn ct_eval_isset_dim(
     {
         return FAILURE;
     } else {
-        (*result).u1.type_info = (if extended_value
+        php_zend_helpers::ptr_mut(result).u1.type_info = (if extended_value
             & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
             != 0
         {
@@ -1283,7 +1280,6 @@ fn ct_eval_isset_dim(
         return SUCCESS;
     };
     }
-}
 #[inline]
 fn ct_eval_del_array_elem(
     mut result: *mut zval,
@@ -1662,7 +1658,6 @@ fn ct_eval_isset_obj(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int == PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int {
         let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
         if fetch_obj_prop(&raw mut value, op1, op2) as ::core::ffi::c_int
@@ -1677,7 +1672,7 @@ fn ct_eval_isset_obj(
         }
         return ct_eval_isset_isempty(result, extended_value, value);
     } else {
-        (*result).u1.type_info = (if extended_value
+        php_zend_helpers::ptr_mut(result).u1.type_info = (if extended_value
             & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t
             != 0
         {
@@ -1688,7 +1683,6 @@ fn ct_eval_isset_obj(
         return SUCCESS;
     };
     }
-}
 #[inline]
 fn ct_eval_del_obj_prop(
     mut result: *mut zval,
@@ -1890,7 +1884,6 @@ fn ct_eval_array_key_exists(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     if zval_get_type(op2) as ::core::ffi::c_int != IS_ARRAY
         && !(zval_get_type(op2) as ::core::ffi::c_int
@@ -1915,10 +1908,9 @@ fn ct_eval_array_key_exists(
     {
         return FAILURE;
     }
-    (*result).u1.type_info = (if crate::zend_type_core::ptr_is_present(value.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    php_zend_helpers::ptr_mut(result).u1.type_info = (if crate::zend_type_core::ptr_is_present(value.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
     return SUCCESS;
     }
-}
 fn can_ct_eval_func_call(
     mut func: *mut zend_function,
     mut name: *mut zend_string,

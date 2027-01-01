@@ -4401,15 +4401,14 @@ pub fn php_session_register_serializer(
     mut encode: php_zend_layout::OptRustFn0<*mut zend_string>,
     mut decode: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, zend_result>,
 ) -> zend_result {
-    unsafe {
     let mut ret: zend_result = FAILURE;
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < MAX_SERIALIZERS {
-        if (*ps_serializers.as_ptr())[i as usize].name.is_null() {
-            (*ps_serializers.as_ptr())[i as usize].name = name;
-            (*ps_serializers.as_ptr())[i as usize].encode = encode;
-            (*ps_serializers.as_ptr())[i as usize].decode = decode;
-            (*ps_serializers.as_ptr())[(i + 1 as ::core::ffi::c_int) as usize].name = ::core::ptr::null::<
+        if php_zend_helpers::ptr_mut(ps_serializers.as_ptr())[i as usize].name.is_null() {
+            php_zend_helpers::ptr_mut(ps_serializers.as_ptr())[i as usize].name = name;
+            php_zend_helpers::ptr_mut(ps_serializers.as_ptr())[i as usize].encode = encode;
+            php_zend_helpers::ptr_mut(ps_serializers.as_ptr())[i as usize].decode = decode;
+            php_zend_helpers::ptr_mut(ps_serializers.as_ptr())[(i + 1 as ::core::ffi::c_int) as usize].name = ::core::ptr::null::<
                 ::core::ffi::c_char,
             >();
             ret = SUCCESS;
@@ -4420,7 +4419,6 @@ pub fn php_session_register_serializer(
     }
     return ret;
     }
-}
 pub const MAX_MODULES: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const PREDEFINED_MODULES: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static ps_modules: php_zend_helpers::SyncCell<[*const ps_module; 33]> = php_zend_helpers::SyncCell::new({
@@ -4463,12 +4461,11 @@ static ps_modules: php_zend_helpers::SyncCell<[*const ps_module; 33]> = php_zend
 pub fn php_session_register_module(
     mut ptr: *const ps_module,
 ) -> zend_result {
-    unsafe {
     let mut ret: zend_result = FAILURE;
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < MAX_MODULES {
-        if (*ps_modules.as_ptr())[i as usize].is_null() {
-            (*ps_modules.as_ptr())[i as usize] = ptr;
+        if php_zend_helpers::ptr_mut(ps_modules.as_ptr())[i as usize].is_null() {
+            php_zend_helpers::ptr_mut(ps_modules.as_ptr())[i as usize] = ptr;
             ret = SUCCESS;
             break;
         } else {
@@ -4477,7 +4474,6 @@ pub fn php_session_register_module(
     }
     return ret;
     }
-}
 pub fn php_session_validate_sid(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,

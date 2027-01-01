@@ -909,34 +909,32 @@ fn gc_grow_root_buffer() {
     }
 }
 fn gc_adjust_threshold(mut count: ::core::ffi::c_int) {
-    unsafe {
     let mut new_threshold: uint32_t = 0;
-    if count < GC_THRESHOLD_TRIGGER || (*gc_globals.as_ptr()).num_roots >= (*gc_globals.as_ptr()).gc_threshold {
-        if (*gc_globals.as_ptr()).gc_threshold < GC_THRESHOLD_MAX as uint32_t {
+    if count < GC_THRESHOLD_TRIGGER || php_zend_helpers::ptr_mut(gc_globals.as_ptr()).num_roots >= php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_threshold {
+        if php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_threshold < GC_THRESHOLD_MAX as uint32_t {
             new_threshold = gc_globals.get()
                 .gc_threshold
                 .wrapping_add(GC_THRESHOLD_STEP as uint32_t);
             if new_threshold > GC_THRESHOLD_MAX as uint32_t {
                 new_threshold = GC_THRESHOLD_MAX as uint32_t;
             }
-            if new_threshold > (*gc_globals.as_ptr()).buf_size {
+            if new_threshold > php_zend_helpers::ptr_mut(gc_globals.as_ptr()).buf_size {
                 gc_grow_root_buffer();
             }
-            if new_threshold <= (*gc_globals.as_ptr()).buf_size {
-                (*gc_globals.as_ptr()).gc_threshold = new_threshold;
+            if new_threshold <= php_zend_helpers::ptr_mut(gc_globals.as_ptr()).buf_size {
+                php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_threshold = new_threshold;
             }
         }
-    } else if (*gc_globals.as_ptr()).gc_threshold > GC_THRESHOLD_DEFAULT as uint32_t {
+    } else if php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_threshold > GC_THRESHOLD_DEFAULT as uint32_t {
         new_threshold = gc_globals.get()
             .gc_threshold
             .wrapping_sub(GC_THRESHOLD_STEP as uint32_t);
         if new_threshold < GC_THRESHOLD_DEFAULT as uint32_t {
             new_threshold = GC_THRESHOLD_DEFAULT as uint32_t;
         }
-        (*gc_globals.as_ptr()).gc_threshold = new_threshold;
+        php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_threshold = new_threshold;
     }
     }
-}
 #[inline(never)]
 fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted) {
     unsafe {

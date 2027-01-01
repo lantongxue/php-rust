@@ -644,25 +644,23 @@ fn spl_ptr_llist_offset(
     mut offset: zend_long,
     mut backward: ::core::ffi::c_int,
 ) -> *mut spl_ptr_llist_element {
-    unsafe {
     let mut current: *mut spl_ptr_llist_element = ::core::ptr::null_mut::<spl_ptr_llist_element>();
     let mut pos: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::value_is_nonzero(backward) {
-        current = (*llist).tail;
+        current = php_zend_helpers::ptr_mut(llist).tail;
     } else {
-        current = (*llist).head;
+        current = php_zend_helpers::ptr_mut(llist).head;
     }
     while php_zend_type_core::ptr_is_present(current.is_null()) && (pos as zend_long) < offset {
         pos += 1;
         if php_zend_type_core::value_is_nonzero(backward) {
-            current = (*current).prev as *mut spl_ptr_llist_element;
+            current = php_zend_helpers::ptr_mut(current).prev as *mut spl_ptr_llist_element;
         } else {
-            current = (*current).next as *mut spl_ptr_llist_element;
+            current = php_zend_helpers::ptr_mut(current).next as *mut spl_ptr_llist_element;
         }
     }
     return current;
     }
-}
 fn spl_ptr_llist_unshift(mut llist: *mut spl_ptr_llist, mut data: *mut zval) {
     unsafe {
     let mut elem: *mut spl_ptr_llist_element = (if false {

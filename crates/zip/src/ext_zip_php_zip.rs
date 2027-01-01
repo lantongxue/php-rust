@@ -7067,7 +7067,6 @@ fn php_zip_progress_callback(
     mut state: ::core::ffi::c_double,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut cb_args: [zval; 1] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -7075,18 +7074,17 @@ fn php_zip_progress_callback(
     }; 1];
     let mut archive: *mut php_zip_archive = ptr as *mut php_zip_archive;
     let mut __z: *mut zval = (&raw mut cb_args as *mut zval)
-        .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
-    (*__z).value.dval = state;
-    (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+        .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut zval;
+    php_zend_helpers::ptr_mut(__z).value.dval = state;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_DOUBLE as uint32_t;
     zend_call_known_fcc(
-        &raw mut (*archive).progress_callback,
+        &raw mut php_zend_helpers::ptr_mut(archive).progress_callback,
         ::core::ptr::null_mut::<zval>(),
         1 as uint32_t,
         &raw mut cb_args as *mut zval,
         ::core::ptr::null_mut::<HashTable>(),
     );
     }
-}
 pub fn zim_ZipArchive_registerProgressCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

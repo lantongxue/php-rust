@@ -306,7 +306,6 @@ pub fn uriSetPathMmA(
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(uri.is_null())
         || (first == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
             != (afterLast == NULL as *const ::core::ffi::c_char) as ::core::ffi::c_int
@@ -327,11 +326,11 @@ pub fn uriSetPathMmA(
     if res != URI_SUCCESS {
         return res;
     }
-    (*uri).absolutePath = URI_FALSE as UriBool;
+    php_zend_helpers::ptr_mut(uri).absolutePath = URI_FALSE as UriBool;
     if php_zend_type_core::ptr_is_absent(first.is_null()) {
         return URI_SUCCESS;
     }
-    if (*uri).owner == URI_FALSE {
+    if php_zend_helpers::ptr_mut(uri).owner == URI_FALSE {
         res = uriMakeOwnerMmA(uri, memory);
         if res != URI_SUCCESS {
             return res;
@@ -340,7 +339,6 @@ pub fn uriSetPathMmA(
     res = uriInternalSetPathA(uri, first, afterLast, memory);
     return res;
     }
-}
 
 
 

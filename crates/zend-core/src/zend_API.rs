@@ -3948,19 +3948,17 @@ pub fn object_init(mut arg: *mut zval) {
     }
 }
 pub fn object_finit(mut arg: *mut zval) -> bool {
-    unsafe {
     let mut obj: *mut zend_object =
         zend_objects_fnew(zend_standard_class_def.get() as *mut zend_class_entry);
     if crate::zend_type_core::ptr_is_absent(obj.is_null()) {
-        (*arg).u1.type_info = IS_NULL as uint32_t;
+        php_zend_helpers::ptr_mut(arg).u1.type_info = IS_NULL as uint32_t;
         return false_0 != 0;
     }
     let mut __z: *mut zval = arg;
-    (*__z).value.obj = obj as *mut zend_object;
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.obj = obj as *mut zend_object;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn add_assoc_long_ex(
     mut arg: *mut zval,

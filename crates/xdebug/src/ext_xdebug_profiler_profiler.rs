@@ -476,21 +476,19 @@ pub fn xdebug_init_profiler_globals(
 pub fn xdebug_profiler_minit() {}
 pub fn xdebug_profiler_mshutdown() {}
 pub fn xdebug_profiler_rinit() {
-    unsafe {
-    xdebug_file_init(&raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file);
-    (*xdebug_globals.as_ptr()).globals.profiler.profile_filename_refs = ::core::ptr::null_mut::<
+    xdebug_file_init(&raw mut php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.profile_file);
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.profile_filename_refs = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    (*xdebug_globals.as_ptr()).globals.profiler.profile_functionname_refs = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.profile_functionname_refs = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    (*xdebug_globals.as_ptr()).globals.profiler.profile_last_filename_ref = 0 as ::core::ffi::c_int;
-    (*xdebug_globals.as_ptr()).globals.profiler.php_internal_seen_before = 0 as ::core::ffi::c_int;
-    (*xdebug_globals.as_ptr()).globals.profiler.profile_last_functionname_ref = 0
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.profile_last_filename_ref = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.php_internal_seen_before = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.profile_last_functionname_ref = 0
         as ::core::ffi::c_int;
-    (*xdebug_globals.as_ptr()).globals.profiler.active = false;
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.active = false;
     }
-}
 fn deinit_if_active() {
     if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.active {
         return;

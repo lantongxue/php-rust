@@ -39600,7 +39600,6 @@ fn safe_instanceof(
     mut ce1: *mut zend_class_entry,
     mut ce2: *mut zend_class_entry,
 ) -> bool {
-    unsafe {
     let mut current_block_1: u64;
     if ce1 == ce2 {
         current_block_1 = 18088007599891946824;
@@ -39612,7 +39611,7 @@ fn safe_instanceof(
         _ => return true,
     }
     let mut current_block_4: u64;
-    if crate::zend_type_core::flags_are_clear((*ce1).ce_flags, ZEND_ACC_LINKED as uint32_t) {
+    if crate::zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut(ce1).ce_flags, ZEND_ACC_LINKED as uint32_t) {
         current_block_4 = 8258075665625361029;
     } else {
         current_block_4 = 16658872821858055392;
@@ -39623,7 +39622,6 @@ fn safe_instanceof(
     }
     return instanceof_function(ce1, ce2);
     }
-}
 fn zend_infer_types_ex(
     mut op_array: *const zend_op_array,
     mut script: *const zend_script,

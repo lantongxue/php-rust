@@ -1274,17 +1274,15 @@ fn zho_it_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
-    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*iter).data);
-    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*hooked_iter).declared_props);
-    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*hooked_iter).current_data);
+    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut php_zend_helpers::ptr_mut(iter).data);
+    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut php_zend_helpers::ptr_mut(hooked_iter).declared_props);
+    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut php_zend_helpers::ptr_mut(hooked_iter).current_data);
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
     }
-}
 static zend_hooked_object_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(zho_it_dtor),
