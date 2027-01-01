@@ -3269,8 +3269,7 @@ static dom_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> = php_zend_h
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-#[no_mangle]
-pub static mut dom_module_entry: zend_module_entry = unsafe {
+pub static dom_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -3313,7 +3312,7 @@ pub static mut dom_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub unsafe fn zm_startup_dom(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -7662,7 +7661,7 @@ unsafe fn dom_objects_set_class_ex(
     let mut base_class: *mut zend_class_entry = class_type;
     while ((*base_class).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS
         || (*(*base_class).info.internal.module).module_number
-            != dom_module_entry.module_number)
+            != (*dom_module_entry.as_ptr()).module_number)
         && php_zend_type_core::ptr_is_present((*base_class).c2rust_unnamed.parent.is_null())
     {
         base_class = (*base_class).c2rust_unnamed.parent as *mut zend_class_entry;

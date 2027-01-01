@@ -458,8 +458,7 @@ static pdo_firebird_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = p
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-#[no_mangle]
-pub static mut pdo_firebird_module_entry: zend_module_entry = {
+pub static pdo_firebird_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -494,7 +493,7 @@ pub static mut pdo_firebird_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub unsafe fn zm_startup_pdo_firebird(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

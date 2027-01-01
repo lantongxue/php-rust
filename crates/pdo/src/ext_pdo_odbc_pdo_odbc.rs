@@ -439,8 +439,7 @@ static pdo_odbc_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_z
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-#[no_mangle]
-pub static mut pdo_odbc_module_entry: zend_module_entry = {
+pub static pdo_odbc_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -475,7 +474,7 @@ pub static mut pdo_odbc_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub static pdo_odbc_pool_on: php_zend_helpers::SyncCell<zend_ulong> = php_zend_helpers::SyncCell::new(SQL_CP_OFF as zend_ulong);
 pub static pdo_odbc_pool_mode: php_zend_helpers::SyncCell<zend_ulong> = php_zend_helpers::SyncCell::new(SQL_CP_ONE_PER_HENV as zend_ulong);
 pub unsafe fn zm_startup_pdo_odbc(

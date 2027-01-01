@@ -5720,8 +5720,7 @@ pub unsafe fn zm_globals_ctor_sqlite3(mut sqlite3_globals_0: *mut zend_sqlite3_g
         ::core::mem::size_of::<zend_sqlite3_globals>() as size_t,
     );
 }
-#[no_mangle]
-pub static mut sqlite3_module_entry: zend_module_entry = unsafe {
+pub static sqlite3_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -5760,7 +5759,7 @@ pub static mut sqlite3_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub const PHP_SQLITE3_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_SQLITE3_ASSOC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

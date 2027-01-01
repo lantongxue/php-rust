@@ -4387,8 +4387,7 @@ pub unsafe fn zm_info_hash(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-#[no_mangle]
-pub static mut hash_module_entry: zend_module_entry = {
+pub static hash_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -4421,7 +4420,7 @@ pub static mut hash_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 static arginfo_hash: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 2 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,

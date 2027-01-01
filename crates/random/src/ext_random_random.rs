@@ -2111,8 +2111,7 @@ pub unsafe fn zm_activate_random(
     (*random_globals.as_ptr()).mt19937_seeded = false_0 != 0;
     return SUCCESS;
 }
-#[no_mangle]
-pub static mut random_module_entry: zend_module_entry = unsafe {
+pub static random_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -2154,7 +2153,7 @@ pub static mut random_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub const PHP_MT_RAND_MAX: zend_long = 0x7fffffff as ::core::ffi::c_int as zend_long;
 pub const PHP_RANDOM_RANGE_ATTEMPTS: ::core::ffi::c_int = 50 as ::core::ffi::c_int;
 use php_zend_helpers::php_random_engine_from_obj;

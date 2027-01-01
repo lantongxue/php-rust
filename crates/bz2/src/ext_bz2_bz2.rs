@@ -640,8 +640,7 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
 pub const PHP_BZ_ERRNO: ::core::ffi::c_int = 0;
 pub const PHP_BZ_ERRSTR: ::core::ffi::c_int = 1;
 pub const PHP_BZ_ERRBOTH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
-pub static mut bz2_module_entry: zend_module_entry = {
+pub static bz2_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -676,7 +675,7 @@ pub static mut bz2_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe fn php_bz2iop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,

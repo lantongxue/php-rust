@@ -916,8 +916,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-#[no_mangle]
-pub static mut intl_module_entry: zend_module_entry = unsafe {
+pub static intl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -967,7 +966,7 @@ pub static mut intl_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub unsafe fn zm_globals_ctor_intl(mut intl_globals_0: *mut zend_intl_globals) {
     memset(
         intl_globals_0 as *mut ::core::ffi::c_void,

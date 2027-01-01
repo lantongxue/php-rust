@@ -3878,8 +3878,7 @@ pub static bcmath_globals: php_zend_helpers::SyncCell<zend_bcmath_globals> = php
     arena: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     arena_offset: 0,
 });
-#[no_mangle]
-pub static mut bcmath_module_entry: zend_module_entry = unsafe {
+pub static bcmath_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -3931,7 +3930,7 @@ pub static mut bcmath_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub unsafe fn OnUpdateScale(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,

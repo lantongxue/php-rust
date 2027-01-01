@@ -1370,8 +1370,7 @@ unsafe fn date_throw_uninitialized_error(mut ce: *mut zend_class_entry) {
         );
     };
 }
-#[no_mangle]
-pub static mut date_module_entry: zend_module_entry = unsafe {
+pub static date_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -1417,7 +1416,7 @@ pub static mut date_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe fn zm_globals_ctor_date(mut date_globals_0: *mut zend_date_globals) {
     (*date_globals_0).default_timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*date_globals_0).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();

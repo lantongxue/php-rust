@@ -977,8 +977,7 @@ pub static pcntl_globals: php_zend_helpers::SyncCell<zend_pcntl_globals> = php_z
     spares: ::core::ptr::null::<php_pcntl_pending_signal>()
         as *mut php_pcntl_pending_signal,
 });
-#[no_mangle]
-pub static mut pcntl_module_entry: zend_module_entry = unsafe {
+pub static pcntl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -1025,7 +1024,7 @@ pub static mut pcntl_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 static orig_interrupt_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
 pub unsafe fn zm_globals_ctor_pcntl(
     mut pcntl_globals_0: *mut zend_pcntl_globals,

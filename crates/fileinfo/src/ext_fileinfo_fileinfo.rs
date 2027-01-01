@@ -601,8 +601,7 @@ pub unsafe fn zm_startup_finfo(
     register_fileinfo_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
-pub static mut fileinfo_module_entry: zend_module_entry = {
+pub static fileinfo_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -634,7 +633,7 @@ pub static mut fileinfo_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub unsafe fn zm_info_fileinfo(mut zend_module: *mut zend_module_entry) {
     let mut magic_ver: [::core::ffi::c_char; 15] = [0; 15];
     let mut raw_version: ::core::ffi::c_int = magic_version();

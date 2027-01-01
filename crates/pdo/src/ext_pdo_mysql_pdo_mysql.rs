@@ -1161,7 +1161,7 @@ unsafe fn pdo_mysql_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
 }
 static pdo_mysql_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> = php_zend_helpers::SyncStatic({
     st_mysqlnd_reverse_api {
-        module: &raw const pdo_mysql_module_entry as *mut zend_module_entry,
+        module: (pdo_mysql_module_entry.as_ptr() as *const _) as *mut zend_module_entry,
         conversion_cb: Some(
             pdo_mysql_convert_zv_to_mysqlnd,
         ),
@@ -1439,8 +1439,7 @@ static pdo_mysql_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-#[no_mangle]
-pub static mut pdo_mysql_module_entry: zend_module_entry = unsafe {
+pub static pdo_mysql_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -1479,7 +1478,7 @@ pub static mut pdo_mysql_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 static arginfo_class_Pdo_Mysql_getWarningCount: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {
         name: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: zend_type {

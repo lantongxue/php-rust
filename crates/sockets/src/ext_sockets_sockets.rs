@@ -917,8 +917,7 @@ unsafe fn address_info_free_obj(mut object: *mut zend_object) {
     _efree((*address_info).addrinfo.ai_addr as *mut ::core::ffi::c_void);
     zend_object_std_dtor(&raw mut (*address_info).std);
 }
-#[no_mangle]
-pub static mut sockets_module_entry: zend_module_entry = unsafe {
+pub static sockets_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -973,7 +972,7 @@ pub static mut sockets_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe fn php_open_listen_sock(
     mut sock: *mut php_socket,
     mut port: ::core::ffi::c_ushort,

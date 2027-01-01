@@ -609,8 +609,7 @@ unsafe fn enchant_dict_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-#[no_mangle]
-pub static mut enchant_module_entry: zend_module_entry = {
+pub static enchant_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -642,7 +641,7 @@ pub static mut enchant_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe fn enumerate_providers_fn(
     name: *const ::core::ffi::c_char,
     desc: *const ::core::ffi::c_char,

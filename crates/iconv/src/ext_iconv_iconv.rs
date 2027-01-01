@@ -617,8 +617,7 @@ pub static iconv_globals: php_zend_helpers::SyncCell<zend_iconv_globals> = php_z
     output_encoding: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
 });
-#[no_mangle]
-pub static mut iconv_module_entry: zend_module_entry = unsafe {
+pub static iconv_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -662,7 +661,7 @@ pub static mut iconv_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub unsafe fn zm_globals_ctor_iconv(
     mut iconv_globals_0: *mut zend_iconv_globals,
 ) {

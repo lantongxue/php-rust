@@ -1875,8 +1875,7 @@ unsafe fn php_openssl_pkey_free_obj(mut object: *mut zend_object) {
     EVP_PKEY_free((*key_object).pkey);
     zend_object_std_dtor(&raw mut (*key_object).std);
 }
-#[no_mangle]
-pub static mut openssl_module_entry: zend_module_entry = unsafe {
+pub static openssl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -1928,7 +1927,7 @@ pub static mut openssl_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub unsafe fn php_openssl_store_errors() {
     let mut errors: *mut php_openssl_errors = ::core::ptr::null_mut::<
         php_openssl_errors,

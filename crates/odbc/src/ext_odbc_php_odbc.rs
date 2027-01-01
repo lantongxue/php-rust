@@ -1303,8 +1303,7 @@ pub static odbc_globals: php_zend_helpers::SyncCell<zend_odbc_globals> = php_zen
         pDestructor: None,
     },
 });
-#[no_mangle]
-pub static mut odbc_module_entry: zend_module_entry = unsafe {
+pub static odbc_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -1362,7 +1361,7 @@ pub static mut odbc_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe fn close_results_with_connection(mut conn: *mut odbc_connection) {
     let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = &raw mut (*conn).results;
@@ -1738,7 +1737,7 @@ pub unsafe fn zm_startup_odbc(
         b"odbc link persistent\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     ));
-    odbc_module_entry.type_0 = type_0 as ::core::ffi::c_uchar;
+    (*odbc_module_entry.as_ptr()).type_0 = type_0 as ::core::ffi::c_uchar;
     register_odbc_symbols(module_number);
     odbc_connection_ce.set(register_class_Odbc_Connection());
     (*odbc_connection_ce.get()).c2rust_unnamed_0.create_object = Some(

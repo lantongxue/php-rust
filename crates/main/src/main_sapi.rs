@@ -241,7 +241,7 @@ pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *c
 // the generated C order (67 entries) and
 // php_register_internal_extensions. phpext_<name>_ptr is
 // &<name>_module_entry in the ext headers (standard is
-// basic_functions_module, ftp/gettext/zlib carry the php_
+// basic_functions_module.get(), ftp/gettext/zlib carry the php_
 // prefix); redis is a PECL extension and, like the oracle
 // phpdbg, is not in this table.
 

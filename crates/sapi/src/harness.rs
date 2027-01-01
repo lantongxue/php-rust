@@ -3568,134 +3568,134 @@ pub unsafe fn request_startup() {
         // getConstants/getINIEntries/reflection_constant_find_ext.
         // Stamp each entry once, before registering it: persistent
         // + its round-19 number from the constants above.
-        rf::reflection_module_entry.type_0 =
+        (*rf::reflection_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        rf::reflection_module_entry.module_number = REFLECTION_MODULE_NUMBER;
-        spl::spl_module_entry.type_0 =
+        (*rf::reflection_module_entry.as_ptr()).module_number = REFLECTION_MODULE_NUMBER;
+        (*spl::spl_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        spl::spl_module_entry.module_number = SPL_MODULE_NUMBER;
-        dt::date_module_entry.type_0 =
+        (*spl::spl_module_entry.as_ptr()).module_number = SPL_MODULE_NUMBER;
+        (*dt::date_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        dt::date_module_entry.module_number = DATE_MODULE_NUMBER;
-        js::json_module_entry.type_0 =
+        (*dt::date_module_entry.as_ptr()).module_number = DATE_MODULE_NUMBER;
+        (*js::json_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        js::json_module_entry.module_number = JSON_MODULE_NUMBER;
-        hh::hash_module_entry.type_0 =
+        (*js::json_module_entry.as_ptr()).module_number = JSON_MODULE_NUMBER;
+        (*hh::hash_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        hh::hash_module_entry.module_number = HASH_MODULE_NUMBER;
+        (*hh::hash_module_entry.as_ptr()).module_number = HASH_MODULE_NUMBER;
         (*pc::pcre_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         (*pc::pcre_module_entry.as_ptr()).module_number = PCRE_MODULE_NUMBER;
-        rr::random_module_entry.type_0 =
+        (*rr::random_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        rr::random_module_entry.module_number = RANDOM_MODULE_NUMBER;
+        (*rr::random_module_entry.as_ptr()).module_number = RANDOM_MODULE_NUMBER;
         // Round 542: readline entry (#45), stamped like the others.
-        readline::readline_module_entry.type_0 =
+        (*readline::readline_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        readline::readline_module_entry.module_number = READLINE_MODULE_NUMBER;
+        (*readline::readline_module_entry.as_ptr()).module_number = READLINE_MODULE_NUMBER;
         (*ct::ctype_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         (*ct::ctype_module_entry.as_ptr()).module_number = CTYPE_MODULE_NUMBER;
         // Round 497: curl entry (#8), stamped like the others.
-        cu::curl_module_entry.type_0 =
+        (*cu::curl_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        cu::curl_module_entry.module_number = CURL_MODULE_NUMBER;
+        (*cu::curl_module_entry.as_ptr()).module_number = CURL_MODULE_NUMBER;
         // Round 534: dba entry (#11), stamped like the others.
-        dba::dba_module_entry.type_0 =
+        (*dba::dba_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        dba::dba_module_entry.module_number = DBA_MODULE_NUMBER;
+        (*dba::dba_module_entry.as_ptr()).module_number = DBA_MODULE_NUMBER;
         (*oc::opcache_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         (*oc::opcache_module_entry.as_ptr()).module_number = OPCACHE_MODULE_NUMBER;
-        uri::uri_module_entry.type_0 =
+        (*uri::uri_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        uri::uri_module_entry.module_number = URI_MODULE_NUMBER;
-        mn::mysqlnd_module_entry.type_0 =
+        (*uri::uri_module_entry.as_ptr()).module_number = URI_MODULE_NUMBER;
+        (*mn::mysqlnd_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        mn::mysqlnd_module_entry.module_number = MYSQLND_MODULE_NUMBER;
-        mi::mysqli_module_entry.type_0 =
+        (*mn::mysqlnd_module_entry.as_ptr()).module_number = MYSQLND_MODULE_NUMBER;
+        (*mi::mysqli_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        mi::mysqli_module_entry.module_number = MYSQLI_MODULE_NUMBER;
-        pd::pdo_module_entry.type_0 =
+        (*mi::mysqli_module_entry.as_ptr()).module_number = MYSQLI_MODULE_NUMBER;
+        (*pd::pdo_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        pd::pdo_module_entry.module_number = PDO_MODULE_NUMBER;
-        pm::pdo_mysql_module_entry.type_0 =
+        (*pd::pdo_module_entry.as_ptr()).module_number = PDO_MODULE_NUMBER;
+        (*pm::pdo_mysql_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        pm::pdo_mysql_module_entry.module_number = PDO_MYSQL_MODULE_NUMBER;
+        (*pm::pdo_mysql_module_entry.as_ptr()).module_number = PDO_MYSQL_MODULE_NUMBER;
         // Round 541: pdo_dblib entry (#36), stamped like the others.
-        pdodblib::pdo_dblib_module_entry.type_0 =
+        (*pdodblib::pdo_dblib_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        pdodblib::pdo_dblib_module_entry.module_number = PDO_DBLIB_MODULE_NUMBER;
+        (*pdodblib::pdo_dblib_module_entry.as_ptr()).module_number = PDO_DBLIB_MODULE_NUMBER;
         // Round 538: PDO_Firebird entry (#35), stamped like the others.
-        pdofb::pdo_firebird_module_entry.type_0 =
+        (*pdofb::pdo_firebird_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        pdofb::pdo_firebird_module_entry.module_number = PDO_FIREBIRD_MODULE_NUMBER;
+        (*pdofb::pdo_firebird_module_entry.as_ptr()).module_number = PDO_FIREBIRD_MODULE_NUMBER;
         // Round 544: PDO_ODBC entry (#40), stamped like the others.
-        pdoodbc::pdo_odbc_module_entry.type_0 =
+        (*pdoodbc::pdo_odbc_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        pdoodbc::pdo_odbc_module_entry.module_number = PDO_ODBC_MODULE_NUMBER;
-        ps::pdo_sqlite_module_entry.type_0 =
+        (*pdoodbc::pdo_odbc_module_entry.as_ptr()).module_number = PDO_ODBC_MODULE_NUMBER;
+        (*ps::pdo_sqlite_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        ps::pdo_sqlite_module_entry.module_number = PDO_SQLITE_MODULE_NUMBER;
+        (*ps::pdo_sqlite_module_entry.as_ptr()).module_number = PDO_SQLITE_MODULE_NUMBER;
         // Round 36: sqlite3 (#3) + mbstring (#8) entries, stamped
         // like the others above (see the round-19 note).
-        sq::sqlite3_module_entry.type_0 =
+        (*sq::sqlite3_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        sq::sqlite3_module_entry.module_number = SQLITE3_MODULE_NUMBER;
-        zb::php_zlib_module_entry.type_0 =
+        (*sq::sqlite3_module_entry.as_ptr()).module_number = SQLITE3_MODULE_NUMBER;
+        (*zb::php_zlib_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        zb::php_zlib_module_entry.module_number = ZLIB_MODULE_NUMBER;
-        mb::mbstring_module_entry.type_0 =
+        (*zb::php_zlib_module_entry.as_ptr()).module_number = ZLIB_MODULE_NUMBER;
+        (*mb::mbstring_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        mb::mbstring_module_entry.module_number = MBSTRING_MODULE_NUMBER;
+        (*mb::mbstring_module_entry.as_ptr()).module_number = MBSTRING_MODULE_NUMBER;
         // Round 489: session entry (#20), stamped like the others.
-        sess::session_module_entry.type_0 =
+        (*sess::session_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        sess::session_module_entry.module_number = SESSION_MODULE_NUMBER;
+        (*sess::session_module_entry.as_ptr()).module_number = SESSION_MODULE_NUMBER;
         // Round 490: sockets entry (#21), stamped like the others.
-        sock::sockets_module_entry.type_0 =
+        (*sock::sockets_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        sock::sockets_module_entry.module_number = SOCKETS_MODULE_NUMBER;
+        (*sock::sockets_module_entry.as_ptr()).module_number = SOCKETS_MODULE_NUMBER;
         // Round 491: libxml entry (#2), stamped like the others.
-        lx::libxml_module_entry.type_0 =
+        (*lx::libxml_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        lx::libxml_module_entry.module_number = LIBXML_MODULE_NUMBER;
+        (*lx::libxml_module_entry.as_ptr()).module_number = LIBXML_MODULE_NUMBER;
         // Round 492: xml entry (#24), stamped like the others.
-        xm::xml_module_entry.type_0 =
+        (*xm::xml_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        xm::xml_module_entry.module_number = XML_MODULE_NUMBER;
+        (*xm::xml_module_entry.as_ptr()).module_number = XML_MODULE_NUMBER;
         // Round 493: SimpleXML entry (#22), stamped like the others.
-        sx::simplexml_module_entry.type_0 =
+        (*sx::simplexml_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        sx::simplexml_module_entry.module_number = SIMPLEXML_MODULE_NUMBER;
+        (*sx::simplexml_module_entry.as_ptr()).module_number = SIMPLEXML_MODULE_NUMBER;
         // Round 531: soap entry (#41), stamped like the others.
-        soap::soap_module_entry.type_0 =
+        (*soap::soap_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        soap::soap_module_entry.module_number = SOAP_MODULE_NUMBER;
+        (*soap::soap_module_entry.as_ptr()).module_number = SOAP_MODULE_NUMBER;
         // Round 539: snmp entry (#46), stamped like the others.
-        snmp::snmp_module_entry.type_0 =
+        (*snmp::snmp_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        snmp::snmp_module_entry.module_number = SNMP_MODULE_NUMBER;
+        (*snmp::snmp_module_entry.as_ptr()).module_number = SNMP_MODULE_NUMBER;
         // Round 540: enchant entry (#14), stamped like the others.
-        enchant::enchant_module_entry.type_0 =
+        (*enchant::enchant_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        enchant::enchant_module_entry.module_number = ENCHANT_MODULE_NUMBER;
+        (*enchant::enchant_module_entry.as_ptr()).module_number = ENCHANT_MODULE_NUMBER;
         // Round 494: xmlreader entry (#26), stamped like the others.
-        xr::xmlreader_module_entry.type_0 =
+        (*xr::xmlreader_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        xr::xmlreader_module_entry.module_number = XMLREADER_MODULE_NUMBER;
+        (*xr::xmlreader_module_entry.as_ptr()).module_number = XMLREADER_MODULE_NUMBER;
         // Round 495: xmlwriter entry (#27), stamped like the others.
-        xw::xmlwriter_module_entry.type_0 =
+        (*xw::xmlwriter_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        xw::xmlwriter_module_entry.module_number = XMLWRITER_MODULE_NUMBER;
+        (*xw::xmlwriter_module_entry.as_ptr()).module_number = XMLWRITER_MODULE_NUMBER;
         // Round 532: xsl entry (#49), stamped like the others.
-        xsl::xsl_module_entry.type_0 =
+        (*xsl::xsl_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        xsl::xsl_module_entry.module_number = XSL_MODULE_NUMBER;
+        (*xsl::xsl_module_entry.as_ptr()).module_number = XSL_MODULE_NUMBER;
         // Round 498: zip entry (#30), stamped like the others.
-        zp::zip_module_entry.type_0 =
+        (*zp::zip_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        zp::zip_module_entry.module_number = ZIP_MODULE_NUMBER;
+        (*zp::zip_module_entry.as_ptr()).module_number = ZIP_MODULE_NUMBER;
         // Round 525: redis entry (#42 since round 526), stamped
         // like the others.
         (*redis::redis_module_entry.as_ptr()).type_0 =
@@ -3733,129 +3733,129 @@ pub unsafe fn request_startup() {
         // like the others.
         #[cfg(unix)]
         {
-            pcntl::pcntl_module_entry.type_0 =
+            (*pcntl::pcntl_module_entry.as_ptr()).type_0 =
                 crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-            pcntl::pcntl_module_entry.module_number = PCNTL_MODULE_NUMBER;
-            posix::posix_module_entry.type_0 =
+            (*pcntl::pcntl_module_entry.as_ptr()).module_number = PCNTL_MODULE_NUMBER;
+            (*posix::posix_module_entry.as_ptr()).type_0 =
                 crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-            posix::posix_module_entry.module_number = POSIX_MODULE_NUMBER;
+            (*posix::posix_module_entry.as_ptr()).module_number = POSIX_MODULE_NUMBER;
         }
         // Round 527: calendar (#7) + exif (#13) + sodium (#38)
         // entries, stamped like the others.
         (*cal::calendar_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         (*cal::calendar_module_entry.as_ptr()).module_number = CALENDAR_MODULE_NUMBER;
-        exif::exif_module_entry.type_0 =
+        (*exif::exif_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        exif::exif_module_entry.module_number = EXIF_MODULE_NUMBER;
-        sodium::sodium_module_entry.type_0 =
+        (*exif::exif_module_entry.as_ptr()).module_number = EXIF_MODULE_NUMBER;
+        (*sodium::sodium_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        sodium::sodium_module_entry.module_number = SODIUM_MODULE_NUMBER;
+        (*sodium::sodium_module_entry.as_ptr()).module_number = SODIUM_MODULE_NUMBER;
         // Round 528: ldap (#22) + pdo_pgsql (#31) + pgsql (#33)
         // entries, stamped like the others.
-        ldap::ldap_module_entry.type_0 =
+        (*ldap::ldap_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        ldap::ldap_module_entry.module_number = LDAP_MODULE_NUMBER;
-        pdopg::pdo_pgsql_module_entry.type_0 =
+        (*ldap::ldap_module_entry.as_ptr()).module_number = LDAP_MODULE_NUMBER;
+        (*pdopg::pdo_pgsql_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        pdopg::pdo_pgsql_module_entry.module_number = PDO_PGSQL_MODULE_NUMBER;
-        pgsql::pgsql_module_entry.type_0 =
+        (*pdopg::pdo_pgsql_module_entry.as_ptr()).module_number = PDO_PGSQL_MODULE_NUMBER;
+        (*pgsql::pgsql_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        pgsql::pgsql_module_entry.module_number = PGSQL_MODULE_NUMBER;
+        (*pgsql::pgsql_module_entry.as_ptr()).module_number = PGSQL_MODULE_NUMBER;
         // Round 529: bcmath entry (#7), stamped like the others.
-        bcmath::bcmath_module_entry.type_0 =
+        (*bcmath::bcmath_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        bcmath::bcmath_module_entry.module_number = BCMATH_MODULE_NUMBER;
+        (*bcmath::bcmath_module_entry.as_ptr()).module_number = BCMATH_MODULE_NUMBER;
         // Round 543: bz2 entry (#8), stamped like the others.
-        bz2::bz2_module_entry.type_0 =
+        (*bz2::bz2_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        bz2::bz2_module_entry.module_number = BZ2_MODULE_NUMBER;
+        (*bz2::bz2_module_entry.as_ptr()).module_number = BZ2_MODULE_NUMBER;
         // Round 499: dom entry (#10), stamped like the others.
-        dom::dom_module_entry.type_0 =
+        (*dom::dom_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        dom::dom_module_entry.module_number = DOM_MODULE_NUMBER;
+        (*dom::dom_module_entry.as_ptr()).module_number = DOM_MODULE_NUMBER;
         // Round 500: lexbor entry (#9), stamped like the others.
         (*lexb::lexbor_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         (*lexb::lexbor_module_entry.as_ptr()).module_number = LEXBOR_MODULE_NUMBER;
         // Round 504: gd entry (#11), stamped like the others.
-        gd::gd_module_entry.type_0 =
+        (*gd::gd_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        gd::gd_module_entry.module_number = GD_MODULE_NUMBER;
+        (*gd::gd_module_entry.as_ptr()).module_number = GD_MODULE_NUMBER;
         // Round 545: gettext entry (#23), stamped like the others.
         (*gettext::php_gettext_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         (*gettext::php_gettext_module_entry.as_ptr()).module_number = GETTEXT_MODULE_NUMBER;
         // Round 513: gmp entry (#13), stamped like the others.
-        gmp::gmp_module_entry.type_0 =
+        (*gmp::gmp_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        gmp::gmp_module_entry.module_number = GMP_MODULE_NUMBER;
+        (*gmp::gmp_module_entry.as_ptr()).module_number = GMP_MODULE_NUMBER;
         // Round 508: filter entry (#11), stamped like the others.
-        filt::filter_module_entry.type_0 =
+        (*filt::filter_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        filt::filter_module_entry.module_number = FILTER_MODULE_NUMBER;
+        (*filt::filter_module_entry.as_ptr()).module_number = FILTER_MODULE_NUMBER;
         // Round 533: ftp entry (#17), stamped like the others.
-        ftp::php_ftp_module_entry.type_0 =
+        (*ftp::php_ftp_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        ftp::php_ftp_module_entry.module_number = FTP_MODULE_NUMBER;
+        (*ftp::php_ftp_module_entry.as_ptr()).module_number = FTP_MODULE_NUMBER;
         // Round 514: fileinfo entry (#11), stamped like the others.
-        finfo::fileinfo_module_entry.type_0 =
+        (*finfo::fileinfo_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        finfo::fileinfo_module_entry.module_number = FILEINFO_MODULE_NUMBER;
+        (*finfo::fileinfo_module_entry.as_ptr()).module_number = FILEINFO_MODULE_NUMBER;
         // Round 535: ffi entry (#16), stamped like the others.
-        ffi::ffi_module_entry.type_0 =
+        (*ffi::ffi_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        ffi::ffi_module_entry.module_number = FFI_MODULE_NUMBER;
+        (*ffi::ffi_module_entry.as_ptr()).module_number = FFI_MODULE_NUMBER;
         // Round 536: odbc entry (#31), stamped like the others
         // (the MINIT itself writes type = type_0, as ldap's does).
-        odbc::odbc_module_entry.type_0 =
+        (*odbc::odbc_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        odbc::odbc_module_entry.module_number = ODBC_MODULE_NUMBER;
+        (*odbc::odbc_module_entry.as_ptr()).module_number = ODBC_MODULE_NUMBER;
         // Round 546: shmop (#51) + sysvmsg (#57) + sysvsem
         // (#58) + sysvshm (#59) entries, stamped like the
         // others.
         (*shmop::shmop_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         (*shmop::shmop_module_entry.as_ptr()).module_number = SHMOP_MODULE_NUMBER;
-        sysvmsg::sysvmsg_module_entry.type_0 =
+        (*sysvmsg::sysvmsg_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        sysvmsg::sysvmsg_module_entry.module_number = SYSVMSG_MODULE_NUMBER;
+        (*sysvmsg::sysvmsg_module_entry.as_ptr()).module_number = SYSVMSG_MODULE_NUMBER;
         (*sysvsem::sysvsem_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         (*sysvsem::sysvsem_module_entry.as_ptr()).module_number = SYSVSEM_MODULE_NUMBER;
-        sysvshm::sysvshm_module_entry.type_0 =
+        (*sysvshm::sysvshm_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        sysvshm::sysvshm_module_entry.module_number = SYSVSHM_MODULE_NUMBER;
+        (*sysvshm::sysvshm_module_entry.as_ptr()).module_number = SYSVSHM_MODULE_NUMBER;
         // Round 537: tidy entry (#48), stamped like the others.
-        tidy::tidy_module_entry.type_0 =
+        (*tidy::tidy_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        tidy::tidy_module_entry.module_number = TIDY_MODULE_NUMBER;
+        (*tidy::tidy_module_entry.as_ptr()).module_number = TIDY_MODULE_NUMBER;
         // Round 509: Phar entry (#24), stamped like the others.
-        phar::phar_module_entry.type_0 =
+        (*phar::phar_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        phar::phar_module_entry.module_number = PHAR_MODULE_NUMBER;
+        (*phar::phar_module_entry.as_ptr()).module_number = PHAR_MODULE_NUMBER;
         // Round 511: iconv entry (#14), stamped like the others.
-        icv::iconv_module_entry.type_0 =
+        (*icv::iconv_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        icv::iconv_module_entry.module_number = ICONV_MODULE_NUMBER;
+        (*icv::iconv_module_entry.as_ptr()).module_number = ICONV_MODULE_NUMBER;
         // Round 512: tokenizer entry (#31), stamped like the others.
         (*tok::tokenizer_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         (*tok::tokenizer_module_entry.as_ptr()).module_number = TOKENIZER_MODULE_NUMBER;
         // Round 518: intl entry (#17), stamped like the others.
-        intl::intl_module_entry.type_0 =
+        (*intl::intl_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        intl::intl_module_entry.module_number = INTL_MODULE_NUMBER;
+        (*intl::intl_module_entry.as_ptr()).module_number = INTL_MODULE_NUMBER;
         // Round 496: openssl entry (#3), stamped like the others.
-        ossl::openssl_module_entry.type_0 =
+        (*ossl::openssl_module_entry.as_ptr()).type_0 =
             crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
-        ossl::openssl_module_entry.module_number = OPENSSL_MODULE_NUMBER;
-        // Round 491: basic_functions_module (ext/standard) carries
+        (*ossl::openssl_module_entry.as_ptr()).module_number = OPENSSL_MODULE_NUMBER;
+        // Round 491: basic_functions_module.get() (ext/standard) carries
         // module_number 0 statically; ext/standard/image.c registers
         // IMAGETYPE_* handler constants with it, so stamp the real
         // standard number or IMAGETYPE_SVG (registered from the
         // libxml MINIT via the SVG handler) lands in Core.
-        bf::basic_functions_module.module_number = STANDARD_MODULE_NUMBER;
+        (*bf::basic_functions_module.as_ptr()).module_number = STANDARD_MODULE_NUMBER;
         // Round 39: registry insertion order is observable through
         // get_loaded_extensions() (the translated zif iterates
         // EG(module_registry) in hash order). C registers in the
@@ -3877,7 +3877,7 @@ pub unsafe fn request_startup() {
         registry_add("core", core_module_entry());
         registry_add(
             "date",
-            std::mem::transmute(&raw mut dt::date_module_entry),
+            std::mem::transmute(dt::date_module_entry.as_ptr()),
         );
         // Round 500: lexbor after date (probed oracle
         // get_loaded_extensions: Core,date,lexbor,openssl,...).
@@ -3887,7 +3887,7 @@ pub unsafe fn request_startup() {
         );
         registry_add(
             "openssl",
-            std::mem::transmute(&raw mut ossl::openssl_module_entry),
+            std::mem::transmute(ossl::openssl_module_entry.as_ptr()),
         );
         registry_add(
             "pcre",
@@ -3895,25 +3895,25 @@ pub unsafe fn request_startup() {
         );
         registry_add(
             "sqlite3",
-            std::mem::transmute(&raw mut sq::sqlite3_module_entry),
+            std::mem::transmute(sq::sqlite3_module_entry.as_ptr()),
         );
         registry_add(
             "zlib",
-            std::mem::transmute(&raw mut zb::php_zlib_module_entry),
+            std::mem::transmute(zb::php_zlib_module_entry.as_ptr()),
         );
         // Round 529: bcmath between zlib and calendar (probed
         // oracle get_loaded_extensions: ...,zlib,bcmath,
         // calendar,ctype,...).
         registry_add(
             "bcmath",
-            std::mem::transmute(&raw mut bcmath::bcmath_module_entry),
+            std::mem::transmute(bcmath::bcmath_module_entry.as_ptr()),
         );
         // Round 543: bz2 between bcmath and calendar (probed
         // oracle get_loaded_extensions: ...,zlib,bcmath,bz2,
         // calendar,ctype,...).
         registry_add(
             "bz2",
-            std::mem::transmute(&raw mut bz2::bz2_module_entry),
+            std::mem::transmute(bz2::bz2_module_entry.as_ptr()),
         );
         // Round 527: calendar between zlib and ctype (probed
         // oracle get_loaded_extensions).
@@ -3927,28 +3927,28 @@ pub unsafe fn request_startup() {
         );
         registry_add(
             "curl",
-            std::mem::transmute(&raw mut cu::curl_module_entry),
+            std::mem::transmute(cu::curl_module_entry.as_ptr()),
         );
         // Round 534: dba between curl and uri (probed oracle
         // get_loaded_extensions: ...,curl,dba,uri,...).
         registry_add(
             "dba",
-            std::mem::transmute(&raw mut dba::dba_module_entry),
+            std::mem::transmute(dba::dba_module_entry.as_ptr()),
         );
         registry_add(
             "uri",
-            std::mem::transmute(&raw mut uri::uri_module_entry),
+            std::mem::transmute(uri::uri_module_entry.as_ptr()),
         );
         registry_add(
             "json",
-            std::mem::transmute(&raw mut js::json_module_entry),
+            std::mem::transmute(js::json_module_entry.as_ptr()),
         );
         // Round 540: enchant between json and mbstring (probed
         // oracle get_loaded_extensions: ...,uri,json,enchant,
         // mbstring,SPL,...; php -m same order).
         registry_add(
             "enchant",
-            std::mem::transmute(&raw mut enchant::enchant_module_entry),
+            std::mem::transmute(enchant::enchant_module_entry.as_ptr()),
         );
         // Round 527: mbstring + SPL between json and fileinfo
         // (adding exif re-sorted the dependency order; probed
@@ -3956,43 +3956,43 @@ pub unsafe fn request_startup() {
         // fileinfo,...).
         registry_add(
             "mbstring",
-            std::mem::transmute(&raw mut mb::mbstring_module_entry),
+            std::mem::transmute(mb::mbstring_module_entry.as_ptr()),
         );
         registry_add(
             "spl",
-            std::mem::transmute(&raw mut spl::spl_module_entry),
+            std::mem::transmute(spl::spl_module_entry.as_ptr()),
         );
         // Round 535: FFI between SPL and fileinfo (probed
         // oracle get_loaded_extensions: ...,mbstring,SPL,FFI,
         // fileinfo,...).
         registry_add(
             "ffi",
-            std::mem::transmute(&raw mut ffi::ffi_module_entry),
+            std::mem::transmute(ffi::ffi_module_entry.as_ptr()),
         );
         // Round 514: fileinfo between json and filter (probed
         // oracle get_loaded_extensions: ...,json,fileinfo,
         // filter,gd,...).
         registry_add(
             "fileinfo",
-            std::mem::transmute(&raw mut finfo::fileinfo_module_entry),
+            std::mem::transmute(finfo::fileinfo_module_entry.as_ptr()),
         );
         // Round 508: filter between json and gd (probed oracle
         // get_loaded_extensions: ...,json,filter,gd,hash,...).
         registry_add(
             "filter",
-            std::mem::transmute(&raw mut filt::filter_module_entry),
+            std::mem::transmute(filt::filter_module_entry.as_ptr()),
         );
         // Round 533: ftp between filter and gd (probed oracle
         // get_loaded_extensions: ...,filter,ftp,gd,...).
         registry_add(
             "ftp",
-            std::mem::transmute(&raw mut ftp::php_ftp_module_entry),
+            std::mem::transmute(ftp::php_ftp_module_entry.as_ptr()),
         );
         // Round 504: gd after json (probed oracle
         // get_loaded_extensions: ...,json,gd,hash,...).
         registry_add(
             "gd",
-            std::mem::transmute(&raw mut gd::gd_module_entry),
+            std::mem::transmute(gd::gd_module_entry.as_ptr()),
         );
         // Round 545: gettext between gd and gmp (probed oracle
         // get_loaded_extensions: ...,gd,gettext,gmp,...;
@@ -4005,56 +4005,56 @@ pub unsafe fn request_startup() {
         // get_loaded_extensions: ...,gd,gmp,hash,iconv,...).
         registry_add(
             "gmp",
-            std::mem::transmute(&raw mut gmp::gmp_module_entry),
+            std::mem::transmute(gmp::gmp_module_entry.as_ptr()),
         );
         registry_add(
             "hash",
-            std::mem::transmute(&raw mut hh::hash_module_entry),
+            std::mem::transmute(hh::hash_module_entry.as_ptr()),
         );
         // Round 511: iconv between hash and SPL (probed oracle
         // get_loaded_extensions: ...,gd,hash,iconv,SPL,
         // mbstring,...).
         registry_add(
             "iconv",
-            std::mem::transmute(&raw mut icv::iconv_module_entry),
+            std::mem::transmute(icv::iconv_module_entry.as_ptr()),
         );
         // Round 518: intl between iconv and SPL (probed oracle
         // get_loaded_extensions: ...,iconv,intl,SPL,mbstring,...).
         registry_add(
             "intl",
-            std::mem::transmute(&raw mut intl::intl_module_entry),
+            std::mem::transmute(intl::intl_module_entry.as_ptr()),
         );
         registry_add(
             "session",
-            std::mem::transmute(&raw mut sess::session_module_entry),
+            std::mem::transmute(sess::session_module_entry.as_ptr()),
         );
         // Round 528: ldap between session and standard (probed
         // oracle get_loaded_extensions).
         registry_add(
             "ldap",
-            std::mem::transmute(&raw mut ldap::ldap_module_entry),
+            std::mem::transmute(ldap::ldap_module_entry.as_ptr()),
         );
         registry_add("standard", standard_module_entry());
         // Round 527: libxml between standard and mysqlnd (the
         // exif re-sort; probed oracle get_loaded_extensions).
         registry_add(
             "libxml",
-            std::mem::transmute(&raw mut lx::libxml_module_entry),
+            std::mem::transmute(lx::libxml_module_entry.as_ptr()),
         );
         registry_add(
             "mysqlnd",
-            std::mem::transmute(&raw mut mn::mysqlnd_module_entry),
+            std::mem::transmute(mn::mysqlnd_module_entry.as_ptr()),
         );
         registry_add(
             "mysqli",
-            std::mem::transmute(&raw mut mi::mysqli_module_entry),
+            std::mem::transmute(mi::mysqli_module_entry.as_ptr()),
         );
         // Round 536: odbc between mysqli and Zend OPcache
         // (probed oracle get_loaded_extensions: ...,mysqli,odbc,
         // Zend OPcache,pcntl,...).
         registry_add(
             "odbc",
-            std::mem::transmute(&raw mut odbc::odbc_module_entry),
+            std::mem::transmute(odbc::odbc_module_entry.as_ptr()),
         );
         registry_add(
             "zend opcache",
@@ -4066,86 +4066,86 @@ pub unsafe fn request_startup() {
         #[cfg(unix)]
         registry_add(
             "pcntl",
-            std::mem::transmute(&raw mut pcntl::pcntl_module_entry),
+            std::mem::transmute(pcntl::pcntl_module_entry.as_ptr()),
         );
         registry_add(
             "pdo",
-            std::mem::transmute(&raw mut pd::pdo_module_entry),
+            std::mem::transmute(pd::pdo_module_entry.as_ptr()),
         );
         // Round 541: pdo_dblib between PDO and PDO_Firebird
         // (probed oracle get_loaded_extensions: ...,PDO,
         // pdo_dblib,PDO_Firebird,pdo_mysql,...; php -m same).
         registry_add(
             "pdo_dblib",
-            std::mem::transmute(&raw mut pdodblib::pdo_dblib_module_entry),
+            std::mem::transmute(pdodblib::pdo_dblib_module_entry.as_ptr()),
         );
         // Round 538: PDO_Firebird between PDO and pdo_mysql
         // (probed oracle get_loaded_extensions: ...,PDO,
         // PDO_Firebird,pdo_mysql,...; php -m same order).
         registry_add(
             "pdo_firebird",
-            std::mem::transmute(&raw mut pdofb::pdo_firebird_module_entry),
+            std::mem::transmute(pdofb::pdo_firebird_module_entry.as_ptr()),
         );
         registry_add(
             "pdo_mysql",
-            std::mem::transmute(&raw mut pm::pdo_mysql_module_entry),
+            std::mem::transmute(pm::pdo_mysql_module_entry.as_ptr()),
         );
         // Round 544: PDO_ODBC between pdo_mysql and pdo_pgsql
         // (probed oracle get_loaded_extensions: ...,pdo_mysql,
         // PDO_ODBC,pdo_pgsql,...; php -m same).
         registry_add(
             "pdo_odbc",
-            std::mem::transmute(&raw mut pdoodbc::pdo_odbc_module_entry),
+            std::mem::transmute(pdoodbc::pdo_odbc_module_entry.as_ptr()),
         );
         // Round 528: pdo_pgsql between pdo_mysql and pdo_sqlite,
         // pgsql between pdo_sqlite and Phar (probed oracle
         // get_loaded_extensions).
         registry_add(
             "pdo_pgsql",
-            std::mem::transmute(&raw mut pdopg::pdo_pgsql_module_entry),
+            std::mem::transmute(pdopg::pdo_pgsql_module_entry.as_ptr()),
         );
         registry_add(
             "pdo_sqlite",
-            std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry),
+            std::mem::transmute(ps::pdo_sqlite_module_entry.as_ptr()),
         );
         registry_add(
             "pgsql",
-            std::mem::transmute(&raw mut pgsql::pgsql_module_entry),
+            std::mem::transmute(pgsql::pgsql_module_entry.as_ptr()),
         );
         // Round 509: Phar between pdo_sqlite and random (probed
         // oracle get_loaded_extensions: ...,pdo_sqlite,Phar,
         // random,Reflection,...).
         registry_add(
             "phar",
-            std::mem::transmute(&raw mut phar::phar_module_entry),
+            std::mem::transmute(phar::phar_module_entry.as_ptr()),
         );
         // Round 526: posix between Phar and random (probed oracle
         // get_loaded_extensions: ...,Phar,posix,random,...).
         #[cfg(unix)]
         registry_add(
             "posix",
-            std::mem::transmute(&raw mut posix::posix_module_entry),
+            std::mem::transmute(posix::posix_module_entry.as_ptr()),
         );
         registry_add(
             "random",
-            std::mem::transmute(&raw mut rr::random_module_entry),
+            std::mem::transmute(rr::random_module_entry.as_ptr()),
         );
         // Round 542: readline between random and Reflection
         // (probed oracle get_loaded_extensions: ...,random,
         // readline,Reflection,...; php -m same).
         registry_add(
             "readline",
-            std::mem::transmute(&raw mut readline::readline_module_entry),
+            std::mem::transmute(readline::readline_module_entry.as_ptr()),
         );
         registry_add(
             "reflection",
-            std::mem::transmute(&raw mut rf::reflection_module_entry),
+            std::mem::transmute(rf::reflection_module_entry.as_ptr()),
         );
         // Round 527: exif between Reflection and SimpleXML
         // (probed oracle get_loaded_extensions).
         registry_add(
             "exif",
-            std::mem::transmute(&raw mut exif::exif_module_entry),
+            std::mem::transmute(exif::exif_module_entry.as_ptr()),
         );
         // Round 546: shmop between exif and SimpleXML (probed
         // oracle get_loaded_extensions: ...,exif,shmop,
@@ -4156,37 +4156,37 @@ pub unsafe fn request_startup() {
         );
         registry_add(
             "simplexml",
-            std::mem::transmute(&raw mut sx::simplexml_module_entry),
+            std::mem::transmute(sx::simplexml_module_entry.as_ptr()),
         );
         // Round 539: snmp between SimpleXML and soap (probed
         // oracle get_loaded_extensions: ...,SimpleXML,snmp,soap,
         // sockets,...; php -m same order).
         registry_add(
             "snmp",
-            std::mem::transmute(&raw mut snmp::snmp_module_entry),
+            std::mem::transmute(snmp::snmp_module_entry.as_ptr()),
         );
         // Round 531: soap between SimpleXML and sockets (probed
         // oracle get_loaded_extensions).
         registry_add(
             "soap",
-            std::mem::transmute(&raw mut soap::soap_module_entry),
+            std::mem::transmute(soap::soap_module_entry.as_ptr()),
         );
         registry_add(
             "sockets",
-            std::mem::transmute(&raw mut sock::sockets_module_entry),
+            std::mem::transmute(sock::sockets_module_entry.as_ptr()),
         );
         // Round 527: sodium between sockets and tokenizer
         // (probed oracle get_loaded_extensions).
         registry_add(
             "sodium",
-            std::mem::transmute(&raw mut sodium::sodium_module_entry),
+            std::mem::transmute(sodium::sodium_module_entry.as_ptr()),
         );
         // Round 546: sysvmsg/sysvsem/sysvshm between sodium
         // and tidy (probed oracle get_loaded_extensions:
         // ...,sodium,sysvmsg,sysvsem,sysvshm,tidy,...).
         registry_add(
             "sysvmsg",
-            std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry),
+            std::mem::transmute(sysvmsg::sysvmsg_module_entry.as_ptr()),
         );
         registry_add(
             "sysvsem",
@@ -4194,14 +4194,14 @@ pub unsafe fn request_startup() {
         );
         registry_add(
             "sysvshm",
-            std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry),
+            std::mem::transmute(sysvshm::sysvshm_module_entry.as_ptr()),
         );
         // Round 537: tidy between sodium and tokenizer
         // (probed oracle get_loaded_extensions: ...,sodium,tidy,
         // tokenizer,dom,...).
         registry_add(
             "tidy",
-            std::mem::transmute(&raw mut tidy::tidy_module_entry),
+            std::mem::transmute(tidy::tidy_module_entry.as_ptr()),
         );
         // Round 512: tokenizer between sockets and dom (probed
         // oracle get_loaded_extensions: ...,sockets,tokenizer,
@@ -4212,29 +4212,29 @@ pub unsafe fn request_startup() {
         );
         registry_add(
             "dom",
-            std::mem::transmute(&raw mut dom::dom_module_entry),
+            std::mem::transmute(dom::dom_module_entry.as_ptr()),
         );
         registry_add(
             "xml",
-            std::mem::transmute(&raw mut xm::xml_module_entry),
+            std::mem::transmute(xm::xml_module_entry.as_ptr()),
         );
         registry_add(
             "xmlreader",
-            std::mem::transmute(&raw mut xr::xmlreader_module_entry),
+            std::mem::transmute(xr::xmlreader_module_entry.as_ptr()),
         );
         registry_add(
             "xmlwriter",
-            std::mem::transmute(&raw mut xw::xmlwriter_module_entry),
+            std::mem::transmute(xw::xmlwriter_module_entry.as_ptr()),
         );
         // Round 532: xsl between xmlwriter and zip (probed
         // oracle get_loaded_extensions).
         registry_add(
             "xsl",
-            std::mem::transmute(&raw mut xsl::xsl_module_entry),
+            std::mem::transmute(xsl::xsl_module_entry.as_ptr()),
         );
         registry_add(
             "zip",
-            std::mem::transmute(&raw mut zp::zip_module_entry),
+            std::mem::transmute(zp::zip_module_entry.as_ptr()),
         );
         // Round 547: cgi-fcgi between zip and redis in CGI
         // mode (probed oracle php-cgi get_loaded_extensions).
@@ -4384,7 +4384,7 @@ pub unsafe fn request_startup() {
     // above) for the Date*Exception parents. Round 16: current_module
     // is the date entry for this call, so the classes carry
     // module "date" (ReflectionExtension::getClasses("date")).
-    set_current_module(std::mem::transmute(&raw mut dt::date_module_entry));
+    set_current_module(std::mem::transmute(dt::date_module_entry.as_ptr()));
     if !fast_request {
     dt::date_register_classes();
     }
@@ -4439,7 +4439,7 @@ pub unsafe fn request_startup() {
     set_current_module(standard_module_entry());
 
     // date table (49 entries) — insertion order #2.
-    set_current_module(std::mem::transmute(&raw mut dt::date_module_entry));
+    set_current_module(std::mem::transmute(dt::date_module_entry.as_ptr()));
     let dtable = &raw const dt::ext_functions as *const dt::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4452,7 +4452,7 @@ pub unsafe fn request_startup() {
 
     // libxml table (8 entries) — insertion order after date
     // (round 491; php_builtin_extensions order date, libxml, pcre).
-    set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
+    set_current_module(std::mem::transmute(lx::libxml_module_entry.as_ptr()));
     let lxtable = &raw const lx::ext_functions as *const lx::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4466,7 +4466,7 @@ pub unsafe fn request_startup() {
     // openssl table (64 entries) — insertion order after libxml
     // (round 496; php_builtin_extensions order date, libxml,
     // openssl, pcre; probed openssl_* after libxml_*, before preg_*).
-    set_current_module(std::mem::transmute(&raw mut ossl::openssl_module_entry));
+    set_current_module(std::mem::transmute(ossl::openssl_module_entry.as_ptr()));
     let ossltable = &raw const ossl::ext_functions as *const ossl::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4492,7 +4492,7 @@ pub unsafe fn request_startup() {
     // zlib table (30 entries) — insertion order after sqlite3
     // (round 488; oracle rebuilt with --with-zlib, php_builtin_extensions
     // order date, pcre, sqlite3, zlib, ctype, ...).
-    set_current_module(std::mem::transmute(&raw mut zb::php_zlib_module_entry));
+    set_current_module(std::mem::transmute(zb::php_zlib_module_entry.as_ptr()));
     let zltable = &raw const zb::ext_functions as *const zb::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4506,7 +4506,7 @@ pub unsafe fn request_startup() {
     // Round 529: bcmath table (14 entries) — insertion order
     // after zlib, before calendar (probed get_defined_functions:
     // inflate_get_read_len, bcadd..bcround, cal_days_in_month).
-    set_current_module(std::mem::transmute(&raw mut bcmath::bcmath_module_entry));
+    set_current_module(std::mem::transmute(bcmath::bcmath_module_entry.as_ptr()));
     let bcmathtable = &raw const bcmath::ext_functions as *const bcmath::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4521,7 +4521,7 @@ pub unsafe fn request_startup() {
     // after bcmath, before calendar (probed
     // get_defined_functions: bcround, bzopen..bzdecompress,
     // cal_days_in_month; 2,128 internal functions).
-    set_current_module(std::mem::transmute(&raw mut bz2::bz2_module_entry));
+    set_current_module(std::mem::transmute(bz2::bz2_module_entry.as_ptr()));
     let bz2table = &raw const bz2::ext_functions as *const bz2::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4560,7 +4560,7 @@ pub unsafe fn request_startup() {
 
     // curl table (35 entries) — insertion order after ctype
     // (round 497; probed curl_* after ctype_*, before hash_*).
-    set_current_module(std::mem::transmute(&raw mut cu::curl_module_entry));
+    set_current_module(std::mem::transmute(cu::curl_module_entry.as_ptr()));
     let cutable = &raw const cu::ext_functions as *const cu::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4574,7 +4574,7 @@ pub unsafe fn request_startup() {
     // Round 534: dba table (15 entries) — insertion order
     // after curl, before dom (probed get_defined_functions:
     // curl_version, dba_popen..dba_list, dom_import_simplexml).
-    set_current_module(std::mem::transmute(&raw mut dba::dba_module_entry));
+    set_current_module(std::mem::transmute(dba::dba_module_entry.as_ptr()));
     let dbatable = &raw const dba::ext_functions as *const dba::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4588,7 +4588,7 @@ pub unsafe fn request_startup() {
     // dom table (2 entries: dom_import_simplexml +
     // Dom\import_simplexml) — insertion order after curl, before
     // hash (round 499; probed get_defined_functions).
-    set_current_module(std::mem::transmute(&raw mut dom::dom_module_entry));
+    set_current_module(std::mem::transmute(dom::dom_module_entry.as_ptr()));
     let domtable = &raw const dom::ext_functions as *const dom::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4603,7 +4603,7 @@ pub unsafe fn request_startup() {
     // after dom, before mbstring (probed get_defined_functions:
     // enchant_broker_init..enchant_dict_describe between
     // dom\\import_simplexml and mb_language).
-    set_current_module(std::mem::transmute(&raw mut enchant::enchant_module_entry));
+    set_current_module(std::mem::transmute(enchant::enchant_module_entry.as_ptr()));
     let enchanttable = &raw const enchant::ext_functions as *const enchant::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4619,7 +4619,7 @@ pub unsafe fn request_startup() {
     // get_defined_functions: dom\\import_simplexml, mb_language..
     // mb_regex_set_options, exif_tagname). The MINIT + symbols
     // run in phase 2 below.
-    set_current_module(std::mem::transmute(&raw mut mb::mbstring_module_entry));
+    set_current_module(std::mem::transmute(mb::mbstring_module_entry.as_ptr()));
     let mbtable = &raw const mb::ext_functions as *const mb::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4634,7 +4634,7 @@ pub unsafe fn request_startup() {
     // mbstring, before fileinfo (probed get_defined_functions:
     // mb_regex_set_options, exif_tagname, exif_read_data,
     // exif_thumbnail, exif_imagetype, finfo_open).
-    set_current_module(std::mem::transmute(&raw mut exif::exif_module_entry));
+    set_current_module(std::mem::transmute(exif::exif_module_entry.as_ptr()));
     let exiftable = &raw const exif::ext_functions as *const exif::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4649,7 +4649,7 @@ pub unsafe fn request_startup() {
     // before filter (round 514; probed get_defined_functions:
     // dom\\import_simplexml,finfo_open..mime_content_type,
     // filter_has_var).
-    set_current_module(std::mem::transmute(&raw mut finfo::fileinfo_module_entry));
+    set_current_module(std::mem::transmute(finfo::fileinfo_module_entry.as_ptr()));
     let finfotable = &raw const finfo::ext_functions as *const finfo::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4663,7 +4663,7 @@ pub unsafe fn request_startup() {
     // filter table (7 entries) — insertion order after dom,
     // before gd (round 508; probed filter_has_var after
     // dom\\import_simplexml, filter_id before gd_info).
-    set_current_module(std::mem::transmute(&raw mut filt::filter_module_entry));
+    set_current_module(std::mem::transmute(filt::filter_module_entry.as_ptr()));
     let filttable = &raw const filt::ext_functions as *const filt::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4677,7 +4677,7 @@ pub unsafe fn request_startup() {
     // Round 533: ftp table (36 entries) — insertion order
     // after filter, before gd (probed get_defined_functions:
     // filter_id, ftp_connect..ftp_get_option, gd_info).
-    set_current_module(std::mem::transmute(&raw mut ftp::php_ftp_module_entry));
+    set_current_module(std::mem::transmute(ftp::php_ftp_module_entry.as_ptr()));
     let ftptable = &raw const ftp::ext_functions as *const ftp::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4691,7 +4691,7 @@ pub unsafe fn request_startup() {
     // gd table (104 entries) — insertion order after dom, before
     // hash (round 504; probed gd_info after dom\\import_simplexml,
     // before hash_*).
-    set_current_module(std::mem::transmute(&raw mut gd::gd_module_entry));
+    set_current_module(std::mem::transmute(gd::gd_module_entry.as_ptr()));
     let gdtable = &raw const gd::ext_functions as *const gd::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4720,7 +4720,7 @@ pub unsafe fn request_startup() {
     // gmp table (51 entries) — insertion order after gd,
     // before hash (round 513; probed get_defined_functions:
     // imageresolution,gmp_init..gmp_binomial,hash).
-    set_current_module(std::mem::transmute(&raw mut gmp::gmp_module_entry));
+    set_current_module(std::mem::transmute(gmp::gmp_module_entry.as_ptr()));
     let gmptable = &raw const gmp::ext_functions as *const gmp::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4732,7 +4732,7 @@ pub unsafe fn request_startup() {
     set_current_module(standard_module_entry());
 
     // hash table (15 entries) — insertion order #5.
-    set_current_module(std::mem::transmute(&raw mut hh::hash_module_entry));
+    set_current_module(std::mem::transmute(hh::hash_module_entry.as_ptr()));
     let htable = &raw const hh::ext_functions as *const hh::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4745,7 +4745,7 @@ pub unsafe fn request_startup() {
     // Round 511: iconv table (10 entries) — insertion order
     // after hash, before json (probed oracle: hash_hkdf,
     // iconv_strlen..iconv_get_encoding, json_encode).
-    set_current_module(std::mem::transmute(&raw mut icv::iconv_module_entry));
+    set_current_module(std::mem::transmute(icv::iconv_module_entry.as_ptr()));
     let ictable = &raw const icv::ext_functions as *const icv::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4763,7 +4763,7 @@ pub unsafe fn request_startup() {
     // the other 180 oracle functions are absent, listed in
     // NOTES R518, not stubbed) — insertion order after iconv,
     // before json.
-    set_current_module(std::mem::transmute(&raw mut intl::intl_module_entry));
+    set_current_module(std::mem::transmute(intl::intl_module_entry.as_ptr()));
     let intltable = &raw const intl::ext_functions as *const intl::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4775,7 +4775,7 @@ pub unsafe fn request_startup() {
     set_current_module(standard_module_entry());
 
     // json table (5 entries) — insertion order #6 (the MINIT runs in phase 2 below, sorted order).
-    set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
+    set_current_module(std::mem::transmute(js::json_module_entry.as_ptr()));
     let jtable = &raw const js::ext_functions as *const js::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4789,7 +4789,7 @@ pub unsafe fn request_startup() {
     // json, before standard (probed get_defined_functions:
     // json_last_error_msg, ldap_connect..ldap_parse_exop,
     // set_time_limit).
-    set_current_module(std::mem::transmute(&raw mut ldap::ldap_module_entry));
+    set_current_module(std::mem::transmute(ldap::ldap_module_entry.as_ptr()));
     let ldaptable = &raw const ldap::ext_functions as *const ldap::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4829,7 +4829,7 @@ pub unsafe fn request_startup() {
     assert_eq!(result, api::SUCCESS);
 
     // SPL table (15 entries) — insertion order #9 (the 8 sub-MINITs run in phase 2 below).
-    set_current_module(std::mem::transmute(&raw mut spl::spl_module_entry));
+    set_current_module(std::mem::transmute(spl::spl_module_entry.as_ptr()));
     let stable = &raw const spl::ext_functions as *const spl::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4840,7 +4840,7 @@ pub unsafe fn request_startup() {
     assert_eq!(result, api::SUCCESS);
 
     // mysqli table (107 entries) — insertion order #10 (the MINIT + RINIT run last in phase 2).
-    set_current_module(std::mem::transmute(&raw mut mi::mysqli_module_entry));
+    set_current_module(std::mem::transmute(mi::mysqli_module_entry.as_ptr()));
     let mitable = &raw const mi::ext_functions as *const mi::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4854,7 +4854,7 @@ pub unsafe fn request_startup() {
     // after mysqli, before opcache (probed oracle
     // get_defined_functions: ...,mysqli_refresh,odbc_close_all,
     // ...,odbc_connection_string_quote,opcache_reset,...).
-    set_current_module(std::mem::transmute(&raw mut odbc::odbc_module_entry));
+    set_current_module(std::mem::transmute(odbc::odbc_module_entry.as_ptr()));
     let odbctable = &raw const odbc::ext_functions as *const odbc::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4881,7 +4881,7 @@ pub unsafe fn request_startup() {
     // after opcache, before PDO (probed get_defined_functions).
     #[cfg(unix)]
     {
-        set_current_module(std::mem::transmute(&raw mut pcntl::pcntl_module_entry));
+        set_current_module(std::mem::transmute(pcntl::pcntl_module_entry.as_ptr()));
         let pcntltable = &raw const pcntl::ext_functions as *const pcntl::zend_function_entry;
         let result = api::zend_register_functions(
             std::ptr::null_mut(),
@@ -4894,7 +4894,7 @@ pub unsafe fn request_startup() {
     }
 
     // PDO table (pdo_drivers, 1 entry) — insertion order #12 (the MINIT runs in phase 2 below).
-    set_current_module(std::mem::transmute(&raw mut pd::pdo_module_entry));
+    set_current_module(std::mem::transmute(pd::pdo_module_entry.as_ptr()));
     let pdtable = &raw const pd::ext_functions as *const pd::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4908,7 +4908,7 @@ pub unsafe fn request_startup() {
     // after PDO, before posix (probed get_defined_functions:
     // pdo_drivers, pg_connect..pg_socket_poll, posix_kill).
     // pdo_pgsql has no function table (NULL in the module entry).
-    set_current_module(std::mem::transmute(&raw mut pgsql::pgsql_module_entry));
+    set_current_module(std::mem::transmute(pgsql::pgsql_module_entry.as_ptr()));
     let pgsqltable = &raw const pgsql::ext_functions as *const pgsql::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4924,7 +4924,7 @@ pub unsafe fn request_startup() {
     // pdo_drivers, posix_kill..posix_fpathconf, lcg_value).
     #[cfg(unix)]
     {
-        set_current_module(std::mem::transmute(&raw mut posix::posix_module_entry));
+        set_current_module(std::mem::transmute(posix::posix_module_entry.as_ptr()));
         let posixtable = &raw const posix::ext_functions as *const posix::zend_function_entry;
         let result = api::zend_register_functions(
             std::ptr::null_mut(),
@@ -4937,7 +4937,7 @@ pub unsafe fn request_startup() {
     }
 
     // random table (9 entries) — insertion order #13 (classes/symbols/RINIT run in phase 2 below).
-    set_current_module(std::mem::transmute(&raw mut rr::random_module_entry));
+    set_current_module(std::mem::transmute(rr::random_module_entry.as_ptr()));
     let rtable = &raw const rr::ext_functions as *const rr::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4951,7 +4951,7 @@ pub unsafe fn request_startup() {
     // after random, before session (probed
     // get_defined_functions: readline..readline_on_new_line
     // between random_int and session_name).
-    set_current_module(std::mem::transmute(&raw mut readline::readline_module_entry));
+    set_current_module(std::mem::transmute(readline::readline_module_entry.as_ptr()));
     let readlinetable =
         &raw const readline::ext_functions as *const readline::zend_function_entry;
     let result = api::zend_register_functions(
@@ -4965,7 +4965,7 @@ pub unsafe fn request_startup() {
     // session table (23 entries) — insertion order after random
     // (round 489; php_builtin_extensions order ..., random,
     // reflection, session, uri; reflection/uri have no table).
-    set_current_module(std::mem::transmute(&raw mut sess::session_module_entry));
+    set_current_module(std::mem::transmute(sess::session_module_entry.as_ptr()));
     let sesstable = &raw const sess::ext_functions as *const sess::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -4993,7 +4993,7 @@ pub unsafe fn request_startup() {
     // simplexml table (3 entries) — insertion order after session
     // (round 493; probed get_defined_functions: simplexml_* after
     // session_start, before socket_select).
-    set_current_module(std::mem::transmute(&raw mut sx::simplexml_module_entry));
+    set_current_module(std::mem::transmute(sx::simplexml_module_entry.as_ptr()));
     let sxtable = &raw const sx::ext_functions as *const sx::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5007,7 +5007,7 @@ pub unsafe fn request_startup() {
     // simplexml, before soap (probed get_defined_functions:
     // snmpget..snmp_read_mib between simplexml_import_dom and
     // use_soap_error_handler).
-    set_current_module(std::mem::transmute(&raw mut snmp::snmp_module_entry));
+    set_current_module(std::mem::transmute(snmp::snmp_module_entry.as_ptr()));
     let snmptable = &raw const snmp::ext_functions as *const snmp::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5021,7 +5021,7 @@ pub unsafe fn request_startup() {
     // simplexml, before sockets (probed get_defined_functions:
     // use_soap_error_handler,is_soap_fault between
     // simplexml_import_dom and socket_select).
-    set_current_module(std::mem::transmute(&raw mut soap::soap_module_entry));
+    set_current_module(std::mem::transmute(soap::soap_module_entry.as_ptr()));
     let soaptable = &raw const soap::ext_functions as *const soap::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5034,7 +5034,7 @@ pub unsafe fn request_startup() {
     // sockets table (37 entries) — insertion order after session
     // (round 490; php_builtin_extensions order ..., session,
     // sockets, uri; uri has no table).
-    set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
+    set_current_module(std::mem::transmute(sock::sockets_module_entry.as_ptr()));
     let socktable = &raw const sock::ext_functions as *const sock::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5049,7 +5049,7 @@ pub unsafe fn request_startup() {
     // get_defined_functions: socket_addrinfo_explain,
     // sodium_crypto_aead_aes256gcm_is_available..
     // sodium_crypto_scalarmult_base, token_get_all).
-    set_current_module(std::mem::transmute(&raw mut sodium::sodium_module_entry));
+    set_current_module(std::mem::transmute(sodium::sodium_module_entry.as_ptr()));
     let sodiumtable = &raw const sodium::ext_functions as *const sodium::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5064,7 +5064,7 @@ pub unsafe fn request_startup() {
     // order after sodium, before sysvsem (probed
     // get_defined_functions: sodium_crypto_scalarmult_base,
     // msg_get_queue..msg_queue_exists, sem_get).
-    set_current_module(std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry));
+    set_current_module(std::mem::transmute(sysvmsg::sysvmsg_module_entry.as_ptr()));
     let sysvmsgtable = &raw const sysvmsg::ext_functions as *const sysvmsg::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5094,7 +5094,7 @@ pub unsafe fn request_startup() {
     // order after sysvsem, before tidy (probed
     // get_defined_functions: sem_remove,
     // shm_attach..shm_remove_var, tidy_parse_string).
-    set_current_module(std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry));
+    set_current_module(std::mem::transmute(sysvshm::sysvshm_module_entry.as_ptr()));
     let sysvshmtable = &raw const sysvshm::ext_functions as *const sysvshm::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5109,7 +5109,7 @@ pub unsafe fn request_startup() {
     // after sodium, before tokenizer (probed oracle
     // get_defined_functions: ...,sodium_crypto_scalarmult_base,
     // tidy_parse_string..tidy_get_body, token_get_all).
-    set_current_module(std::mem::transmute(&raw mut tidy::tidy_module_entry));
+    set_current_module(std::mem::transmute(tidy::tidy_module_entry.as_ptr()));
     let tidytable = &raw const tidy::ext_functions as *const tidy::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5139,7 +5139,7 @@ pub unsafe fn request_startup() {
     // xml table (22 entries) — insertion order after sockets
     // (round 492; probed get_defined_functions: xml_* after
     // socket_addrinfo_*, before the dl/cli tail).
-    set_current_module(std::mem::transmute(&raw mut xm::xml_module_entry));
+    set_current_module(std::mem::transmute(xm::xml_module_entry.as_ptr()));
     let xmltable = &raw const xm::ext_functions as *const xm::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5153,7 +5153,7 @@ pub unsafe fn request_startup() {
     // xmlwriter table (42 entries) — insertion order after xml
     // (round 495; probed get_defined_functions: xmlwriter_* after
     // xml_parser_get_option, before the dl/cli tail).
-    set_current_module(std::mem::transmute(&raw mut xw::xmlwriter_module_entry));
+    set_current_module(std::mem::transmute(xw::xmlwriter_module_entry.as_ptr()));
     let xwtable = &raw const xw::ext_functions as *const xw::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5167,7 +5167,7 @@ pub unsafe fn request_startup() {
     // zip table (10 entries) — insertion order after xmlwriter
     // (round 498; probed get_defined_functions: zip_* after
     // xmlwriter_flush, before the dl/cli tail).
-    set_current_module(std::mem::transmute(&raw mut zp::zip_module_entry));
+    set_current_module(std::mem::transmute(zp::zip_module_entry.as_ptr()));
     let zptable = &raw const zp::ext_functions as *const zp::zend_function_entry;
     let result = api::zend_register_functions(
         std::ptr::null_mut(),
@@ -5692,7 +5692,7 @@ pub unsafe fn request_startup() {
     // override) and https/ftps wrappers (already hand-registered
     // above, duplicate ignored). No RINIT/RSHUTDOWN in the C module
     // entry; ini table registered Once in INI_INIT (stripped).
-    set_current_module(std::mem::transmute(&raw mut ossl::openssl_module_entry));
+    set_current_module(std::mem::transmute(ossl::openssl_module_entry.as_ptr()));
     let result = if fast_request { ossl::SUCCESS } else { ossl::zm_startup_openssl(0, OPENSSL_MODULE_NUMBER) };
     assert_eq!(result, ossl::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5727,7 +5727,7 @@ pub unsafe fn request_startup() {
     // classes, the SQLITE3_* constants and the sqlite3.* ini entries).
     // The module has no function table (methods are class methods).
     // current_module is the sqlite3 entry.
-    set_current_module(std::mem::transmute(&raw mut sq::sqlite3_module_entry));
+    set_current_module(std::mem::transmute(sq::sqlite3_module_entry.as_ptr()));
     let result = if fast_request { sq::SUCCESS } else { sq::zm_startup_sqlite3(0, SQLITE3_MODULE_NUMBER) };
     assert_eq!(result, sq::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5737,7 +5737,7 @@ pub unsafe fn request_startup() {
     // the 27 ZLIB_*/FORCE_* constants; constants order in the
     // oracle is date, pcre, sqlite3, zlib, hash). INI entries are
     // registered Once in INI_INIT (stripped from the MINIT).
-    set_current_module(std::mem::transmute(&raw mut zb::php_zlib_module_entry));
+    set_current_module(std::mem::transmute(zb::php_zlib_module_entry.as_ptr()));
     let result = if fast_request { zb::SUCCESS } else { zb::zm_startup_zlib(0, ZLIB_MODULE_NUMBER) };
     assert_eq!(result, zb::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5750,7 +5750,7 @@ pub unsafe fn request_startup() {
     // from the MINIT); no RINIT/RSHUTDOWN in the C module
     // entry, MSHUTDOWN (unregister ini) never called like
     // gd/curl. GINIT Once in INI_INIT (persistent _zero_ etc.).
-    set_current_module(std::mem::transmute(&raw mut bcmath::bcmath_module_entry));
+    set_current_module(std::mem::transmute(bcmath::bcmath_module_entry.as_ptr()));
     let result = if fast_request { bcmath::SUCCESS } else { bcmath::zm_startup_bcmath(0, BCMATH_MODULE_NUMBER) };
     assert_eq!(result, bcmath::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5763,7 +5763,7 @@ pub unsafe fn request_startup() {
     // lands second). No classes/constants/ini/globals, no
     // RINIT/RSHUTDOWN in the C module entry, MSHUTDOWN
     // (unregister wrapper/factory) never called like gd/curl.
-    set_current_module(std::mem::transmute(&raw mut bz2::bz2_module_entry));
+    set_current_module(std::mem::transmute(bz2::bz2_module_entry.as_ptr()));
     let result = if fast_request { bz2::SUCCESS } else { bz2::zm_startup_bz2(0, BZ2_MODULE_NUMBER) };
     assert_eq!(result, bz2::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5786,7 +5786,7 @@ pub unsafe fn request_startup() {
     // no RINIT/RSHUTDOWN in the C module entry, MSHUTDOWN
     // (curl_global_cleanup) never called like sockets/session;
     // ini table registered Once in INI_INIT (stripped).
-    set_current_module(std::mem::transmute(&raw mut cu::curl_module_entry));
+    set_current_module(std::mem::transmute(cu::curl_module_entry.as_ptr()));
     let result = if fast_request { cu::SUCCESS } else { cu::zm_startup_curl(0, CURL_MODULE_NUMBER) };
     assert_eq!(result, cu::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5799,7 +5799,7 @@ pub unsafe fn request_startup() {
     // registered Once in INI_INIT (stripped), GINIT Once
     // there too; no RINIT/RSHUTDOWN in the C module entry,
     // MSHUTDOWN (unregister ini) never called like curl.
-    set_current_module(std::mem::transmute(&raw mut dba::dba_module_entry));
+    set_current_module(std::mem::transmute(dba::dba_module_entry.as_ptr()));
     let result = if fast_request { dba::SUCCESS } else { dba::zm_startup_dba(0, DBA_MODULE_NUMBER) };
     assert_eq!(result, dba::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5820,7 +5820,7 @@ pub unsafe fn request_startup() {
     // called — it only initialises per-request whatwg state, and
     // the stream stack uses the php_parse_url parser. Round 16:
     // current_module is the uri entry for this MINIT.
-    set_current_module(std::mem::transmute(&raw mut uri::uri_module_entry));
+    set_current_module(std::mem::transmute(uri::uri_module_entry.as_ptr()));
     let result = if fast_request { uri::SUCCESS } else { uri::zm_startup_uri(0, URI_MODULE_NUMBER) };
     assert_eq!(result, uri::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5834,7 +5834,7 @@ pub unsafe fn request_startup() {
     // the two classes used to register under "Zend OPcache". Set
     // the json entry first, and pass its module number so the JSON_*
     // constants attribute to json. Restored to standard after.
-    set_current_module(std::mem::transmute(&raw mut js::json_module_entry));
+    set_current_module(std::mem::transmute(js::json_module_entry.as_ptr()));
     if !fast_request {
     js::zm_startup_json(0, JSON_MODULE_NUMBER);
     }
@@ -5847,7 +5847,7 @@ pub unsafe fn request_startup() {
     // methods, object handlers with free_obj) + 3 constants;
     // no GINIT, no ini, no RINIT/RSHUTDOWN/MSHUTDOWN in the C
     // module entry.
-    set_current_module(std::mem::transmute(&raw mut enchant::enchant_module_entry));
+    set_current_module(std::mem::transmute(enchant::enchant_module_entry.as_ptr()));
     let result = if fast_request { enchant::SUCCESS } else { enchant::zm_startup_enchant(0, ENCHANT_MODULE_NUMBER) };
     assert_eq!(result, enchant::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5880,7 +5880,7 @@ pub unsafe fn request_startup() {
     // Round 16: current_module is the spl entry for the
     // sub-MINITs — set explicitly below (round 47: the table
     // that used to set it moved to phase 1 above).
-    set_current_module(std::mem::transmute(&raw mut spl::spl_module_entry));
+    set_current_module(std::mem::transmute(spl::spl_module_entry.as_ptr()));
     let result = if fast_request { se::SUCCESS } else { se::zm_startup_spl_exceptions(0, SPL_MODULE_NUMBER) };
     assert_eq!(result, se::SUCCESS);
     let result = if fast_request { si::SUCCESS } else { si::zm_startup_spl_iterators(0, SPL_MODULE_NUMBER) };
@@ -5964,7 +5964,7 @@ pub unsafe fn request_startup() {
     // too; RSHUTDOWN (destroys callbacks/weak_types hashes)
     // runs in request_tail; no MSHUTDOWN in the C entry.
     let saved_post_startup_cb = crate::zend::zend_post_startup_cb;
-    set_current_module(std::mem::transmute(&raw mut ffi::ffi_module_entry));
+    set_current_module(std::mem::transmute(ffi::ffi_module_entry.as_ptr()));
     let result = if fast_request { ffi::SUCCESS } else { ffi::zm_startup_ffi(0, FFI_MODULE_NUMBER) };
     assert_eq!(result, ffi::SUCCESS);
     crate::zend::zend_post_startup_cb = saved_post_startup_cb;
@@ -5978,7 +5978,7 @@ pub unsafe fn request_startup() {
     // GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C module entry
     // (MINIT + MINFO only). Depends on pcre (convert_libmagic_
     // pattern builds PCRE2 patterns for libmagic regex matches).
-    set_current_module(std::mem::transmute(&raw mut finfo::fileinfo_module_entry));
+    set_current_module(std::mem::transmute(finfo::fileinfo_module_entry.as_ptr()));
     let result = if fast_request { finfo::SUCCESS } else { finfo::zm_startup_finfo(0, FILEINFO_MODULE_NUMBER) };
     assert_eq!(result, finfo::SUCCESS);
     set_current_module(standard_module_entry());
@@ -5994,7 +5994,7 @@ pub unsafe fn request_startup() {
     // from the MINIT); RSHUTDOWN (dtors the raw input arrays)
     // runs in request_tail; MSHUTDOWN (unregister ini) never
     // called like gd/curl/session.
-    set_current_module(std::mem::transmute(&raw mut filt::filter_module_entry));
+    set_current_module(std::mem::transmute(filt::filter_module_entry.as_ptr()));
     let result = if fast_request { filt::SUCCESS } else { filt::zm_startup_filter(0, FILTER_MODULE_NUMBER) };
     assert_eq!(result, filt::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6007,7 +6007,7 @@ pub unsafe fn request_startup() {
     // RSHUTDOWN/MSHUTDOWN in the C module entry. The ftp://
     // and ftps:// stream wrappers are standard's
     // (ftp_fopen_wrapper.c), already registered.
-    set_current_module(std::mem::transmute(&raw mut ftp::php_ftp_module_entry));
+    set_current_module(std::mem::transmute(ftp::php_ftp_module_entry.as_ptr()));
     let result = if fast_request { ftp::SUCCESS } else { ftp::zm_startup_ftp(0, FTP_MODULE_NUMBER) };
     assert_eq!(result, ftp::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6021,7 +6021,7 @@ pub unsafe fn request_startup() {
     // the C module entry, RSHUTDOWN (gdFontCacheShutdown) runs
     // in request_tail, MSHUTDOWN (unregister ini) never called
     // like curl/session.
-    set_current_module(std::mem::transmute(&raw mut gd::gd_module_entry));
+    set_current_module(std::mem::transmute(gd::gd_module_entry.as_ptr()));
     let result = if fast_request { gd::SUCCESS } else { gd::zm_startup_gd(0, GD_MODULE_NUMBER) };
     assert_eq!(result, gd::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6034,7 +6034,7 @@ pub unsafe fn request_startup() {
     // RINIT/MSHUTDOWN in the C module entry, RSHUTDOWN
     // (zm_deactivate_gmp, clears the rand state) runs in
     // request_tail, GINIT Once in INI_INIT above.
-    set_current_module(std::mem::transmute(&raw mut gmp::gmp_module_entry));
+    set_current_module(std::mem::transmute(gmp::gmp_module_entry.as_ptr()));
     let result = if fast_request { gmp::SUCCESS } else { gmp::zm_startup_gmp(0, GMP_MODULE_NUMBER) };
     assert_eq!(result, gmp::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6049,7 +6049,7 @@ pub unsafe fn request_startup() {
     // hashtable + algo registration lives in the Once-guarded
     // zm_startup_hash below. Round 16: current_module is the hash
     // entry for this call.
-    set_current_module(std::mem::transmute(&raw mut hh::hash_module_entry));
+    set_current_module(std::mem::transmute(hh::hash_module_entry.as_ptr()));
     if !fast_request {
     hh::hash_register_classes();
     }
@@ -6070,7 +6070,7 @@ pub unsafe fn request_startup() {
     // calls hash_register_classes() again internally (Once), and the
     // class attributes to EG(current_module); in round 46 the table
     // block just above set it, now the table is in phase 1.
-    set_current_module(std::mem::transmute(&raw mut hh::hash_module_entry));
+    set_current_module(std::mem::transmute(hh::hash_module_entry.as_ptr()));
     static HASH_INIT: Once = Once::new();
     HASH_INIT.call_once(|| {
         let result = hh::zm_startup_hash(0, HASH_MODULE_NUMBER);
@@ -6095,7 +6095,7 @@ pub unsafe fn request_startup() {
     // (stripped from the MINIT); no RINIT/RSHUTDOWN in the C
     // module entry, MSHUTDOWN (unregister factory/ini) never
     // called like gd/curl/session.
-    set_current_module(std::mem::transmute(&raw mut icv::iconv_module_entry));
+    set_current_module(std::mem::transmute(icv::iconv_module_entry.as_ptr()));
     let result = if fast_request { icv::SUCCESS } else { icv::zm_startup_miconv(0, ICONV_MODULE_NUMBER) };
     assert_eq!(result, icv::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6109,7 +6109,7 @@ pub unsafe fn request_startup() {
     // INI_INIT (stripped from the MINIT); RSHUTDOWN
     // (zm_deactivate_intl, resets the global error) runs in
     // request_tail; MSHUTDOWN never called like gd/curl/session.
-    set_current_module(std::mem::transmute(&raw mut intl::intl_module_entry));
+    set_current_module(std::mem::transmute(intl::intl_module_entry.as_ptr()));
     let result = if fast_request { intl::SUCCESS } else { intl::zm_startup_intl(0, INTL_MODULE_NUMBER) };
     assert_eq!(result, intl::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6192,7 +6192,7 @@ pub unsafe fn request_startup() {
             std::sync::atomic::Ordering::SeqCst,
         );
     }
-    set_current_module(std::mem::transmute(&raw mut sess::session_module_entry));
+    set_current_module(std::mem::transmute(sess::session_module_entry.as_ptr()));
     let result = if fast_request { sess::SUCCESS } else { sess::zm_startup_session(0, SESSION_MODULE_NUMBER) };
     assert_eq!(result, sess::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6206,8 +6206,8 @@ pub unsafe fn request_startup() {
     // RINITs below; no RSHUTDOWN in the C module entry,
     // MSHUTDOWN (unregister ini) never called like gd/curl.
     // type = MODULE_PERSISTENT: the MINIT stores it into
-    // ldap_module_entry.type, which --re prints as <persistent>.
-    set_current_module(std::mem::transmute(&raw mut ldap::ldap_module_entry));
+    // (*ldap_module_entry.as_ptr()).type, which --re prints as <persistent>.
+    set_current_module(std::mem::transmute(ldap::ldap_module_entry.as_ptr()));
     let result = if fast_request { ldap::SUCCESS } else { ldap::zm_startup_ldap(crate::zend::MODULE_PERSISTENT, LDAP_MODULE_NUMBER) };
     assert_eq!(result, ldap::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6401,7 +6401,7 @@ pub unsafe fn request_startup() {
     // Required). Registers the 28 LIBXML_* constants +
     // LibXMLError, inits libxml2, registers the SVG image
     // handler; no ini entries.
-    set_current_module(std::mem::transmute(&raw mut lx::libxml_module_entry));
+    set_current_module(std::mem::transmute(lx::libxml_module_entry.as_ptr()));
     let result = if fast_request { lx::SUCCESS } else { lx::zm_startup_libxml(0, LIBXML_MODULE_NUMBER) };
     assert_eq!(result, lx::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6455,7 +6455,7 @@ pub unsafe fn request_startup() {
     // re-sorted C's MINIT order: ..., mysqli, sockets, libxml —
     // probed via get_defined_constants categories and class
     // positions mysqli_stmt, Socket, AddressInfo, LibXMLError).
-    set_current_module(std::mem::transmute(&raw mut mi::mysqli_module_entry));
+    set_current_module(std::mem::transmute(mi::mysqli_module_entry.as_ptr()));
     let result = if fast_request { mi::SUCCESS } else { mi::zm_startup_mysqli(0, MYSQLI_MODULE_NUMBER) };
     assert_eq!(result, mi::SUCCESS);
     let result = mi::zm_activate_mysqli(0, 0);
@@ -6469,9 +6469,9 @@ pub unsafe fn request_startup() {
     // (num_links = num_persistent, laststate/lasterrormsg
     // cleared) runs right after, like mysqli's; RSHUTDOWN is
     // a no-op in C and is not called.
-    set_current_module(std::mem::transmute(&raw mut odbc::odbc_module_entry));
+    set_current_module(std::mem::transmute(odbc::odbc_module_entry.as_ptr()));
     // MODULE_PERSISTENT as type: the MINIT writes it into
-    // odbc_module_entry.type (like ldap), and Reflection
+    // (*odbc_module_entry.as_ptr()).type (like ldap), and Reflection
     // prints <persistent> from it.
     let result = if fast_request { odbc::SUCCESS } else { odbc::zm_startup_odbc(crate::zend::MODULE_PERSISTENT, ODBC_MODULE_NUMBER) };
     assert_eq!(result, odbc::SUCCESS);
@@ -6491,7 +6491,7 @@ pub unsafe fn request_startup() {
     // RSHUTDOWN runs in request_tail.
     #[cfg(unix)]
     {
-        set_current_module(std::mem::transmute(&raw mut pcntl::pcntl_module_entry));
+        set_current_module(std::mem::transmute(pcntl::pcntl_module_entry.as_ptr()));
         let result = if fast_request { pcntl::SUCCESS } else { pcntl::zm_startup_pcntl(0, PCNTL_MODULE_NUMBER) };
         assert_eq!(result, pcntl::SUCCESS);
         set_current_module(standard_module_entry());
@@ -6502,7 +6502,7 @@ pub unsafe fn request_startup() {
     // class constants. current_module is the pdo entry — set
     // explicitly below (round 47: the table that used to set it
     // moved to phase 1 above).
-    set_current_module(std::mem::transmute(&raw mut pd::pdo_module_entry));
+    set_current_module(std::mem::transmute(pd::pdo_module_entry.as_ptr()));
     let result = if fast_request { pd::SUCCESS } else { pd::zm_startup_pdo(0, PDO_MODULE_NUMBER) };
     assert_eq!(result, pd::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6519,7 +6519,7 @@ pub unsafe fn request_startup() {
     // strings) runs in request_tail; MSHUTDOWN (unregister
     // driver + dbexit) never called like the other PDO
     // drivers.
-    set_current_module(std::mem::transmute(&raw mut pdodblib::pdo_dblib_module_entry));
+    set_current_module(std::mem::transmute(pdodblib::pdo_dblib_module_entry.as_ptr()));
     let result = if fast_request { pdodblib::SUCCESS } else { pdodblib::zm_startup_pdo_dblib(0, PDO_DBLIB_MODULE_NUMBER) };
     assert_eq!(result, pdodblib::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6534,7 +6534,7 @@ pub unsafe fn request_startup() {
     // module constants, no ini, no RINIT/RSHUTDOWN in the C
     // module entry; MSHUTDOWN (unregister driver) never called
     // like the other PDO drivers.
-    set_current_module(std::mem::transmute(&raw mut pdofb::pdo_firebird_module_entry));
+    set_current_module(std::mem::transmute(pdofb::pdo_firebird_module_entry.as_ptr()));
     let result = if fast_request { pdofb::SUCCESS } else { pdofb::zm_startup_pdo_firebird(0, PDO_FIREBIRD_MODULE_NUMBER) };
     assert_eq!(result, pdofb::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6547,7 +6547,7 @@ pub unsafe fn request_startup() {
     // PDO::getAvailableDrivers() = mysql, sqlite). The module
     // has no function table. current_module is the pdo_mysql
     // entry.
-    set_current_module(std::mem::transmute(&raw mut pm::pdo_mysql_module_entry));
+    set_current_module(std::mem::transmute(pm::pdo_mysql_module_entry.as_ptr()));
     let result = if fast_request { pm::SUCCESS } else { pm::zm_startup_pdo_mysql(0, PDO_MYSQL_MODULE_NUMBER) };
     assert_eq!(result, pm::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6565,7 +6565,7 @@ pub unsafe fn request_startup() {
     // RINIT/RSHUTDOWN in the C module entry; MSHUTDOWN
     // (unregister driver) never called like the other PDO
     // drivers.
-    set_current_module(std::mem::transmute(&raw mut pdoodbc::pdo_odbc_module_entry));
+    set_current_module(std::mem::transmute(pdoodbc::pdo_odbc_module_entry.as_ptr()));
     let result = if fast_request { pdoodbc::SUCCESS } else { pdoodbc::zm_startup_pdo_odbc(0, PDO_ODBC_MODULE_NUMBER) };
     assert_eq!(result, pdoodbc::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6577,7 +6577,7 @@ pub unsafe fn request_startup() {
     // the pgsql driver into the per-request driver hash; no
     // functions, no module constants, no ini entries, no
     // RINIT/RSHUTDOWN in the C module entry.
-    set_current_module(std::mem::transmute(&raw mut pdopg::pdo_pgsql_module_entry));
+    set_current_module(std::mem::transmute(pdopg::pdo_pgsql_module_entry.as_ptr()));
     let result = if fast_request { pdopg::SUCCESS } else { pdopg::zm_startup_pdo_pgsql(0, PDO_PGSQL_MODULE_NUMBER) };
     assert_eq!(result, pdopg::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6586,7 +6586,7 @@ pub unsafe fn request_startup() {
     // Pdo\Sqlite class + the deprecated PDO::SQLITE_* constants).
     // The module has no function table and no ini entries.
     // current_module is the pdo_sqlite entry.
-    set_current_module(std::mem::transmute(&raw mut ps::pdo_sqlite_module_entry));
+    set_current_module(std::mem::transmute(ps::pdo_sqlite_module_entry.as_ptr()));
     let result = if fast_request { ps::SUCCESS } else { ps::zm_startup_pdo_sqlite(0, PDO_SQLITE_MODULE_NUMBER) };
     assert_eq!(result, ps::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6602,7 +6602,7 @@ pub unsafe fn request_startup() {
     // persistent transactions) in request_tail; MSHUTDOWN
     // (unregister ini, destroy connections hash + regexes) never
     // called like gd/curl/session.
-    set_current_module(std::mem::transmute(&raw mut pgsql::pgsql_module_entry));
+    set_current_module(std::mem::transmute(pgsql::pgsql_module_entry.as_ptr()));
     let result = if fast_request { pgsql::SUCCESS } else { pgsql::zm_startup_pgsql(0, PGSQL_MODULE_NUMBER) };
     assert_eq!(result, pgsql::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6668,7 +6668,7 @@ pub unsafe fn request_startup() {
             zl::zend_init_rsrc_list();
         }
     });
-    set_current_module(std::mem::transmute(&raw mut phar::phar_module_entry));
+    set_current_module(std::mem::transmute(phar::phar_module_entry.as_ptr()));
     let result = if fast_request { phar::SUCCESS } else { phar::zm_startup_phar(0, PHAR_MODULE_NUMBER) };
     assert_eq!(result, phar::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6679,7 +6679,7 @@ pub unsafe fn request_startup() {
     // RSHUTDOWN (last_error = 0) runs in request_tail.
     #[cfg(unix)]
     {
-        set_current_module(std::mem::transmute(&raw mut posix::posix_module_entry));
+        set_current_module(std::mem::transmute(posix::posix_module_entry.as_ptr()));
         let result = if fast_request { posix::SUCCESS } else { posix::zm_startup_posix(0, POSIX_MODULE_NUMBER) };
         assert_eq!(result, posix::SUCCESS);
         set_current_module(standard_module_entry());
@@ -6691,7 +6691,7 @@ pub unsafe fn request_startup() {
     // (round 47 closed the function-order gap). current_module
     // is the random entry here (the classes/symbols attribute
     // to it) — set explicitly below.
-    set_current_module(std::mem::transmute(&raw mut rr::random_module_entry));
+    set_current_module(std::mem::transmute(rr::random_module_entry.as_ptr()));
     if !fast_request {
     rr::random_register_classes();
     }
@@ -6712,7 +6712,7 @@ pub unsafe fn request_startup() {
     // rl_callback_handler_remove) runs in request_tail;
     // MSHUTDOWN (unregister ini + clear callbacks) never
     // called like the other extensions.
-    set_current_module(std::mem::transmute(&raw mut readline::readline_module_entry));
+    set_current_module(std::mem::transmute(readline::readline_module_entry.as_ptr()));
     let result = if fast_request { readline::SUCCESS } else { readline::zm_startup_readline(0, READLINE_MODULE_NUMBER) };
     assert_eq!(result, readline::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6737,7 +6737,7 @@ pub unsafe fn request_startup() {
     // ext_functions table (NULL in the module entry) and no
     // constants, so there is nothing else to register. Round 16:
     // current_module is the reflection entry for this MINIT.
-    set_current_module(std::mem::transmute(&raw mut rf::reflection_module_entry));
+    set_current_module(std::mem::transmute(rf::reflection_module_entry.as_ptr()));
     let result = if fast_request { rf::SUCCESS } else { rf::zm_startup_reflection(0, REFLECTION_MODULE_NUMBER) };
     assert_eq!(result, rf::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6749,7 +6749,7 @@ pub unsafe fn request_startup() {
     // INI_INIT (stripped from the MINIT); no RINIT/RSHUTDOWN in
     // the C module entry, MSHUTDOWN (unregister ini + destroy
     // the tag-table cache) never called like gd/curl/session.
-    set_current_module(std::mem::transmute(&raw mut exif::exif_module_entry));
+    set_current_module(std::mem::transmute(exif::exif_module_entry.as_ptr()));
     let result = if fast_request { exif::SUCCESS } else { exif::zm_startup_exif(0, EXIF_MODULE_NUMBER) };
     assert_eq!(result, exif::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6767,7 +6767,7 @@ pub unsafe fn request_startup() {
     // Required). Registers SimpleXMLElement + SimpleXMLIterator
     // and the libxml export handler; no constants, no ini
     // entries, no RINIT/RSHUTDOWN in the C module entry.
-    set_current_module(std::mem::transmute(&raw mut sx::simplexml_module_entry));
+    set_current_module(std::mem::transmute(sx::simplexml_module_entry.as_ptr()));
     let result = if fast_request { sx::SUCCESS } else { sx::zm_startup_simplexml(0, SIMPLEXML_MODULE_NUMBER) };
     assert_eq!(result, sx::SUCCESS);
     // Round 539: snmp MINIT, per request, between SimpleXML and
@@ -6780,7 +6780,7 @@ pub unsafe fn request_startup() {
     // in INI_INIT, no ini, no RINIT/RSHUTDOWN in the C module
     // entry; MSHUTDOWN (snmp_shutdown + destroy properties
     // hash) never called like the other extensions.
-    set_current_module(std::mem::transmute(&raw mut snmp::snmp_module_entry));
+    set_current_module(std::mem::transmute(snmp::snmp_module_entry.as_ptr()));
     let result = if fast_request { snmp::SUCCESS } else { snmp::zm_startup_snmp(0, SNMP_MODULE_NUMBER) };
     assert_eq!(result, snmp::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6796,7 +6796,7 @@ pub unsafe fn request_startup() {
     // from the MINIT), RINIT below. MSHUTDOWN (destroy the
     // persistent hashes/mem_cache, restore error handler,
     // unregister ini) never called like gd/curl/session.
-    set_current_module(std::mem::transmute(&raw mut soap::soap_module_entry));
+    set_current_module(std::mem::transmute(soap::soap_module_entry.as_ptr()));
     let result = if fast_request {
         // Round 625: run_script_inner resets zend_error_cb to
         // cli_error_cb per request and the soap MINIT used to
@@ -6811,7 +6811,7 @@ pub unsafe fn request_startup() {
     // Round 490: sockets MINIT, per request. Registers
     // Socket/AddressInfo classes and the 243 AF_*/SOCK_*/MSG_*
     // constants; no ini entries.
-    set_current_module(std::mem::transmute(&raw mut sock::sockets_module_entry));
+    set_current_module(std::mem::transmute(sock::sockets_module_entry.as_ptr()));
     let result = if fast_request { sock::SUCCESS } else { sock::zm_startup_sockets(0, SOCKETS_MODULE_NUMBER) };
     assert_eq!(result, sock::SUCCESS);
     // Round 527: sodium MINIT, per request, between sockets and
@@ -6827,7 +6827,7 @@ pub unsafe fn request_startup() {
     // entries, no RINIT/RSHUTDOWN in the C module entry,
     // MSHUTDOWN (randombytes_close) never called like
     // gd/curl/session.
-    set_current_module(std::mem::transmute(&raw mut sodium::sodium_module_entry));
+    set_current_module(std::mem::transmute(sodium::sodium_module_entry.as_ptr()));
     let result = if fast_request { sodium::SUCCESS } else { sodium::zm_startup_sodium(0, SODIUM_MODULE_NUMBER) };
     assert_eq!(result, sodium::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6838,7 +6838,7 @@ pub unsafe fn request_startup() {
     // SysvMessageQueue + the 5 MSG_* constants; no
     // ini/GINIT/RINIT/RSHUTDOWN/MSHUTDOWN in the C module
     // entry.
-    set_current_module(std::mem::transmute(&raw mut sysvmsg::sysvmsg_module_entry));
+    set_current_module(std::mem::transmute(sysvmsg::sysvmsg_module_entry.as_ptr()));
     let result = if fast_request { sysvmsg::SUCCESS } else { sysvmsg::zm_startup_sysvmsg(0, SYSVMSG_MODULE_NUMBER) };
     assert_eq!(result, sysvmsg::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6859,7 +6859,7 @@ pub unsafe fn request_startup() {
     // sysvshm.init_mem config (cfg_get_long, default
     // 10000; not an ini entry); no constants/ini/GINIT/
     // RINIT/RSHUTDOWN/MSHUTDOWN in the C module entry.
-    set_current_module(std::mem::transmute(&raw mut sysvshm::sysvshm_module_entry));
+    set_current_module(std::mem::transmute(sysvshm::sysvshm_module_entry.as_ptr()));
     let result = if fast_request { sysvshm::SUCCESS } else { sysvshm::zm_startup_sysvshm(0, SYSVSHM_MODULE_NUMBER) };
     assert_eq!(result, sysvshm::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6875,7 +6875,7 @@ pub unsafe fn request_startup() {
     // runs at the zend_activate_modules site below, RSHUTDOWN
     // (clean_output = INI_ORIG_BOOL) in request_tail, MSHUTDOWN
     // (unregister ini) never called like gd/curl/session.
-    set_current_module(std::mem::transmute(&raw mut tidy::tidy_module_entry));
+    set_current_module(std::mem::transmute(tidy::tidy_module_entry.as_ptr()));
     let result = if fast_request { tidy::SUCCESS } else { tidy::zm_startup_tidy(0, TIDY_MODULE_NUMBER) };
     assert_eq!(result, tidy::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6904,7 +6904,7 @@ pub unsafe fn request_startup() {
         let result = dom::zm_shutdown_dom(0, DOM_MODULE_NUMBER);
         assert_eq!(result, dom::SUCCESS);
     }
-    set_current_module(std::mem::transmute(&raw mut dom::dom_module_entry));
+    set_current_module(std::mem::transmute(dom::dom_module_entry.as_ptr()));
     let result = if fast_request { dom::SUCCESS } else { dom::zm_startup_dom(0, DOM_MODULE_NUMBER) };
     assert_eq!(result, dom::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6912,7 +6912,7 @@ pub unsafe fn request_startup() {
     // Required; probed XMLParser is the last declared class and
     // xml the last constants category). Registers XMLParser +
     // the 28 XML_* constants; no ini entries, no RINIT/RSHUTDOWN.
-    set_current_module(std::mem::transmute(&raw mut xm::xml_module_entry));
+    set_current_module(std::mem::transmute(xm::xml_module_entry.as_ptr()));
     let result = if fast_request { xm::SUCCESS } else { xm::zm_startup_xml(0, XML_MODULE_NUMBER) };
     assert_eq!(result, xm::SUCCESS);
     // Round 494: xmlreader MINIT, per request, last (deps: libxml
@@ -6936,7 +6936,7 @@ pub unsafe fn request_startup() {
         assert_eq!(result, xr::SUCCESS);
     }
     let saved_post_startup_cb = crate::zend::zend_post_startup_cb;
-    set_current_module(std::mem::transmute(&raw mut xr::xmlreader_module_entry));
+    set_current_module(std::mem::transmute(xr::xmlreader_module_entry.as_ptr()));
     let result = if fast_request { xr::SUCCESS } else { xr::zm_startup_xmlreader(0, XMLREADER_MODULE_NUMBER) };
     assert_eq!(result, xr::SUCCESS);
     crate::zend::zend_post_startup_cb = saved_post_startup_cb;
@@ -6945,7 +6945,7 @@ pub unsafe fn request_startup() {
     // constants/ini entries, no GINIT/RINIT/RSHUTDOWN/MSHUTDOWN/
     // post-startup chaining in the C module entry — MINIT only
     // memcpys object handlers and registers the class).
-    set_current_module(std::mem::transmute(&raw mut xw::xmlwriter_module_entry));
+    set_current_module(std::mem::transmute(xw::xmlwriter_module_entry.as_ptr()));
     let result = if fast_request { xw::SUCCESS } else { xw::zm_startup_xmlwriter(0, XMLWRITER_MODULE_NUMBER) };
     assert_eq!(result, xw::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6959,7 +6959,7 @@ pub unsafe fn request_startup() {
     // are Once-guarded in the translation (process-global
     // libxslt registrations); MSHUTDOWN never called like
     // soap/gd.
-    set_current_module(std::mem::transmute(&raw mut xsl::xsl_module_entry));
+    set_current_module(std::mem::transmute(xsl::xsl_module_entry.as_ptr()));
     let result = if fast_request { xsl::SUCCESS } else { xsl::zm_startup_xsl(0, XSL_MODULE_NUMBER) };
     assert_eq!(result, xsl::SUCCESS);
     set_current_module(standard_module_entry());
@@ -6981,7 +6981,7 @@ pub unsafe fn request_startup() {
         let result = zp::zm_shutdown_zip(0, ZIP_MODULE_NUMBER);
         assert_eq!(result, zp::SUCCESS);
     }
-    set_current_module(std::mem::transmute(&raw mut zp::zip_module_entry));
+    set_current_module(std::mem::transmute(zp::zip_module_entry.as_ptr()));
     let result = if fast_request { zp::SUCCESS } else { zp::zm_startup_zip(0, ZIP_MODULE_NUMBER) };
     assert_eq!(result, zp::SUCCESS);
     set_current_module(standard_module_entry());

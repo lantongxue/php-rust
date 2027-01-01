@@ -1960,7 +1960,7 @@ unsafe fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
 }
 static mysqli_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> = php_zend_helpers::SyncStatic({
     st_mysqlnd_reverse_api {
-        module: &raw const mysqli_module_entry as *mut zend_module_entry,
+        module: (mysqli_module_entry.as_ptr() as *const _) as *mut zend_module_entry,
         conversion_cb: Some(
             mysqli_convert_zv_to_mysqlnd,
         ),
@@ -2603,8 +2603,7 @@ static mysqli_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zen
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-#[no_mangle]
-pub static mut mysqli_module_entry: zend_module_entry = unsafe {
+pub static mysqli_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -2649,7 +2648,7 @@ pub static mut mysqli_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub unsafe fn zim_mysqli_stmt___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

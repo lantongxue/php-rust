@@ -76,73 +76,73 @@ use php_c2rust_zip::ext_zip_php_zip::zip_module_entry;
 
 pub unsafe fn php_register_internal_extensions() -> c_int {
     static mut BUILTIN: [*mut c_void; 67] = [
-        &raw mut date_module_entry as *mut ::core::ffi::c_void, // phpext_date_ptr
-        &raw mut libxml_module_entry as *mut ::core::ffi::c_void, // phpext_libxml_ptr
-        &raw mut openssl_module_entry as *mut ::core::ffi::c_void, // phpext_openssl_ptr
+        date_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_date_ptr
+        libxml_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_libxml_ptr
+        openssl_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_openssl_ptr
         pcre_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pcre_ptr
-        &raw mut sqlite3_module_entry as *mut ::core::ffi::c_void, // phpext_sqlite3_ptr
-        &raw mut php_zlib_module_entry as *mut ::core::ffi::c_void, // phpext_zlib_ptr
-        &raw mut bcmath_module_entry as *mut ::core::ffi::c_void, // phpext_bcmath_ptr
-        &raw mut bz2_module_entry as *mut ::core::ffi::c_void, // phpext_bz2_ptr
+        sqlite3_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_sqlite3_ptr
+        php_zlib_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_zlib_ptr
+        bcmath_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_bcmath_ptr
+        bz2_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_bz2_ptr
         calendar_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_calendar_ptr
         ctype_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_ctype_ptr
-        &raw mut curl_module_entry as *mut ::core::ffi::c_void, // phpext_curl_ptr
-        &raw mut dba_module_entry as *mut ::core::ffi::c_void, // phpext_dba_ptr
+        curl_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_curl_ptr
+        dba_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_dba_ptr
         lexbor_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_lexbor_ptr
-        &raw mut dom_module_entry as *mut ::core::ffi::c_void, // phpext_dom_ptr
-        &raw mut enchant_module_entry as *mut ::core::ffi::c_void, // phpext_enchant_ptr
-        &raw mut mbstring_module_entry as *mut ::core::ffi::c_void, // phpext_mbstring_ptr
-        &raw mut exif_module_entry as *mut ::core::ffi::c_void, // phpext_exif_ptr
-        &raw mut ffi_module_entry as *mut ::core::ffi::c_void, // phpext_ffi_ptr
-        &raw mut fileinfo_module_entry as *mut ::core::ffi::c_void, // phpext_fileinfo_ptr
-        &raw mut filter_module_entry as *mut ::core::ffi::c_void, // phpext_filter_ptr
-        &raw mut php_ftp_module_entry as *mut ::core::ffi::c_void, // phpext_ftp_ptr
-        &raw mut gd_module_entry as *mut ::core::ffi::c_void, // phpext_gd_ptr
+        dom_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_dom_ptr
+        enchant_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_enchant_ptr
+        mbstring_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_mbstring_ptr
+        exif_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_exif_ptr
+        ffi_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_ffi_ptr
+        fileinfo_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_fileinfo_ptr
+        filter_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_filter_ptr
+        php_ftp_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_ftp_ptr
+        gd_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_gd_ptr
         php_gettext_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_gettext_ptr
-        &raw mut gmp_module_entry as *mut ::core::ffi::c_void, // phpext_gmp_ptr
-        &raw mut hash_module_entry as *mut ::core::ffi::c_void, // phpext_hash_ptr
-        &raw mut iconv_module_entry as *mut ::core::ffi::c_void, // phpext_iconv_ptr
-        &raw mut intl_module_entry as *mut ::core::ffi::c_void, // phpext_intl_ptr
-        &raw mut json_module_entry as *mut ::core::ffi::c_void, // phpext_json_ptr
-        &raw mut ldap_module_entry as *mut ::core::ffi::c_void, // phpext_ldap_ptr
-        &raw mut basic_functions_module as *mut ::core::ffi::c_void, // phpext_standard_ptr
-        &raw mut spl_module_entry as *mut ::core::ffi::c_void, // phpext_spl_ptr
-        &raw mut mysqlnd_module_entry as *mut ::core::ffi::c_void, // phpext_mysqlnd_ptr
-        &raw mut mysqli_module_entry as *mut ::core::ffi::c_void, // phpext_mysqli_ptr
-        &raw mut odbc_module_entry as *mut ::core::ffi::c_void, // phpext_odbc_ptr
+        gmp_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_gmp_ptr
+        hash_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_hash_ptr
+        iconv_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_iconv_ptr
+        intl_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_intl_ptr
+        json_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_json_ptr
+        ldap_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_ldap_ptr
+        basic_functions_module.as_ptr() as *mut ::core::ffi::c_void, // phpext_standard_ptr
+        spl_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_spl_ptr
+        mysqlnd_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_mysqlnd_ptr
+        mysqli_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_mysqli_ptr
+        odbc_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_odbc_ptr
         opcache_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_opcache_ptr
-        &raw mut pcntl_module_entry as *mut ::core::ffi::c_void, // phpext_pcntl_ptr
-        &raw mut pdo_module_entry as *mut ::core::ffi::c_void, // phpext_pdo_ptr
-        &raw mut pdo_dblib_module_entry as *mut ::core::ffi::c_void, // phpext_pdo_dblib_ptr
-        &raw mut pdo_firebird_module_entry as *mut ::core::ffi::c_void, // phpext_pdo_firebird_ptr
-        &raw mut pdo_mysql_module_entry as *mut ::core::ffi::c_void, // phpext_pdo_mysql_ptr
-        &raw mut pdo_odbc_module_entry as *mut ::core::ffi::c_void, // phpext_pdo_odbc_ptr
-        &raw mut pdo_pgsql_module_entry as *mut ::core::ffi::c_void, // phpext_pdo_pgsql_ptr
-        &raw mut pdo_sqlite_module_entry as *mut ::core::ffi::c_void, // phpext_pdo_sqlite_ptr
-        &raw mut pgsql_module_entry as *mut ::core::ffi::c_void, // phpext_pgsql_ptr
-        &raw mut phar_module_entry as *mut ::core::ffi::c_void, // phpext_phar_ptr
-        &raw mut posix_module_entry as *mut ::core::ffi::c_void, // phpext_posix_ptr
-        &raw mut random_module_entry as *mut ::core::ffi::c_void, // phpext_random_ptr
-        &raw mut readline_module_entry as *mut ::core::ffi::c_void, // phpext_readline_ptr
-        &raw mut reflection_module_entry as *mut ::core::ffi::c_void, // phpext_reflection_ptr
-        &raw mut session_module_entry as *mut ::core::ffi::c_void, // phpext_session_ptr
+        pcntl_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pcntl_ptr
+        pdo_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pdo_ptr
+        pdo_dblib_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pdo_dblib_ptr
+        pdo_firebird_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pdo_firebird_ptr
+        pdo_mysql_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pdo_mysql_ptr
+        pdo_odbc_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pdo_odbc_ptr
+        pdo_pgsql_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pdo_pgsql_ptr
+        pdo_sqlite_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pdo_sqlite_ptr
+        pgsql_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_pgsql_ptr
+        phar_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_phar_ptr
+        posix_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_posix_ptr
+        random_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_random_ptr
+        readline_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_readline_ptr
+        reflection_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_reflection_ptr
+        session_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_session_ptr
         shmop_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_shmop_ptr
-        &raw mut simplexml_module_entry as *mut ::core::ffi::c_void, // phpext_simplexml_ptr
-        &raw mut snmp_module_entry as *mut ::core::ffi::c_void, // phpext_snmp_ptr
-        &raw mut soap_module_entry as *mut ::core::ffi::c_void, // phpext_soap_ptr
-        &raw mut sockets_module_entry as *mut ::core::ffi::c_void, // phpext_sockets_ptr
-        &raw mut sodium_module_entry as *mut ::core::ffi::c_void, // phpext_sodium_ptr
-        &raw mut sysvmsg_module_entry as *mut ::core::ffi::c_void, // phpext_sysvmsg_ptr
+        simplexml_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_simplexml_ptr
+        snmp_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_snmp_ptr
+        soap_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_soap_ptr
+        sockets_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_sockets_ptr
+        sodium_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_sodium_ptr
+        sysvmsg_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_sysvmsg_ptr
         sysvsem_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_sysvsem_ptr
-        &raw mut sysvshm_module_entry as *mut ::core::ffi::c_void, // phpext_sysvshm_ptr
-        &raw mut tidy_module_entry as *mut ::core::ffi::c_void, // phpext_tidy_ptr
+        sysvshm_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_sysvshm_ptr
+        tidy_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_tidy_ptr
         tokenizer_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_tokenizer_ptr
-        &raw mut uri_module_entry as *mut ::core::ffi::c_void, // phpext_uri_ptr
-        &raw mut xml_module_entry as *mut ::core::ffi::c_void, // phpext_xml_ptr
-        &raw mut xmlreader_module_entry as *mut ::core::ffi::c_void, // phpext_xmlreader_ptr
-        &raw mut xmlwriter_module_entry as *mut ::core::ffi::c_void, // phpext_xmlwriter_ptr
-        &raw mut xsl_module_entry as *mut ::core::ffi::c_void, // phpext_xsl_ptr
-        &raw mut zip_module_entry as *mut ::core::ffi::c_void, // phpext_zip_ptr
+        uri_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_uri_ptr
+        xml_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_xml_ptr
+        xmlreader_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_xmlreader_ptr
+        xmlwriter_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_xmlwriter_ptr
+        xsl_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_xsl_ptr
+        zip_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_zip_ptr
     ];
     php_register_extensions((&raw mut BUILTIN) as *mut *mut c_void, 67)
 }

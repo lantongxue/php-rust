@@ -679,8 +679,7 @@ pub static gmp_globals: php_zend_helpers::SyncCell<zend_gmp_globals> = php_zend_
         _mp_d: ::core::ptr::null::<mp_limb_t>() as *mut mp_limb_t,
     }; 1]; 3],
 });
-#[no_mangle]
-pub static mut gmp_module_entry: zend_module_entry = unsafe {
+pub static gmp_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -730,7 +729,7 @@ pub static mut gmp_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 static gmp_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
 static gmp_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {

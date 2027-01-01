@@ -456,8 +456,7 @@ unsafe fn zm_activate_json(
     (*json_globals.as_ptr()).error_code = PHP_JSON_ERROR_NONE;
     return SUCCESS;
 }
-#[no_mangle]
-pub static mut json_module_entry: zend_module_entry = unsafe {
+pub static json_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -495,7 +494,7 @@ pub static mut json_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe fn zm_info_json(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

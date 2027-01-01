@@ -901,8 +901,7 @@ static xsl_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_h
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ]);
-#[no_mangle]
-pub static mut xsl_module_entry: zend_module_entry = {
+pub static xsl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -937,7 +936,7 @@ pub static mut xsl_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe fn xsl_objects_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,

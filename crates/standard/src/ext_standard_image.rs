@@ -3042,7 +3042,7 @@ pub unsafe fn php_image_register_handler(
         strlen((*handler).const_name),
         php_image_handler_next_id.get() as zend_long,
         CONST_PERSISTENT,
-        basic_functions_module.module_number,
+        (*basic_functions_module.as_ptr()).module_number,
     );
     let ref mut fresh0 = (*zend_get_constant_str(
         b"IMAGETYPE_COUNT\0" as *const u8 as *const ::core::ffi::c_char,

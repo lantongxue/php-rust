@@ -3691,8 +3691,7 @@ pub unsafe fn zm_post_zend_deactivate_uri() -> zend_result {
     }
     return SUCCESS;
 }
-#[no_mangle]
-pub static mut uri_module_entry: zend_module_entry = {
+pub static uri_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -3730,7 +3729,7 @@ pub static mut uri_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 static arginfo_class_Uri_Rfc3986_Uri_parse: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
