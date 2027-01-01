@@ -18287,11 +18287,11 @@ unsafe fn ZEND_TICKS_SPEC_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe fn ZEND_EXT_NOP_SPEC_HANDLER(
+fn ZEND_EXT_NOP_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    opline = opline.offset(1 as ::core::ffi::c_int as isize);
+    opline = opline.wrapping_offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
 use self::ZEND_EXT_NOP_SPEC_HANDLER as ZEND_NOP_SPEC_HANDLER;
@@ -177350,7 +177350,7 @@ pub const MAY_BE_ARRAY_SHIFT: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const MAY_BE_ARRAY_OF_ARRAY: ::core::ffi::c_int = MAY_BE_ARRAY << MAY_BE_ARRAY_SHIFT;
 pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const __ATOMIC_SEQ_CST: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

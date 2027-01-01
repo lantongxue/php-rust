@@ -2684,8 +2684,7 @@ unsafe fn master_to_xml_int(
     }
     return node;
 }
-#[no_mangle]
-pub unsafe extern "C" fn master_to_xml(
+pub unsafe fn master_to_xml(
     mut encode: encodePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
@@ -2786,8 +2785,7 @@ unsafe fn master_to_zval_int(
     }
     return ret;
 }
-#[no_mangle]
-pub unsafe extern "C" fn master_to_zval(
+pub unsafe fn master_to_zval(
     mut ret: *mut zval,
     mut encode: encodePtr,
     mut data: xmlNodePtr,
