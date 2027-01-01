@@ -170,11 +170,12 @@ unsafe fn bc_standard_mul(
         _efree(n1_vector as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn bc_multiply(
+pub fn bc_multiply(
     mut n1: bc_num,
     mut n2: bc_num,
     mut scale: size_t,
 ) -> bc_num {
+    unsafe {
     let mut prod: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut len1: size_t = (*n1).n_len.wrapping_add((*n1).n_scale);
     let mut len2: size_t = (*n2).n_len.wrapping_add((*n2).n_scale);
@@ -220,8 +221,9 @@ pub unsafe fn bc_multiply(
         (*prod).n_scale = 0 as size_t;
     }
     return prod;
+    }
 }
-pub unsafe fn bc_multiply_vector(
+pub fn bc_multiply_vector(
     mut n1_vector: *const BC_VECTOR,
     mut n1_arr_size: size_t,
     mut n2_vector: *const BC_VECTOR,
@@ -229,6 +231,7 @@ pub unsafe fn bc_multiply_vector(
     mut prod_vector: *mut BC_VECTOR,
     mut prod_arr_size: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_one(n1_arr_size) && php_zend_type_core::value_is_one(n2_arr_size) {
         *prod_vector.offset(0 as ::core::ffi::c_int as isize) = (*n1_vector)
             .wrapping_mul(*n2_vector);
@@ -249,6 +252,7 @@ pub unsafe fn bc_multiply_vector(
             prod_arr_size,
         );
     };
+    }
 }
 pub const BC_VECTOR_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const BC_VECTOR_BOUNDARY_NUM: BC_VECTOR = 100000000 as ::core::ffi::c_int

@@ -247,7 +247,8 @@ unsafe fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
 unsafe fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_trans_info) {
     _efree(ts as *mut ::core::ffi::c_void);
 }
-pub unsafe fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) {
+pub fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ps).std.is_null()) {
         _efree((*ps).std as *mut ::core::ffi::c_void);
     }
@@ -261,10 +262,12 @@ pub unsafe fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) {
         timelib_posix_trans_info_dtor((*ps).dst_end);
     }
     _efree(ps as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn timelib_parse_posix_str(
+pub fn timelib_parse_posix_str(
     mut posix: *const ::core::ffi::c_char,
 ) -> *mut timelib_posix_str {
+    unsafe {
     let mut tmp: *mut timelib_posix_str = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<timelib_posix_str>() as size_t,
@@ -321,6 +324,7 @@ pub unsafe fn timelib_parse_posix_str(
         return ::core::ptr::null_mut::<timelib_posix_str>();
     }
     return tmp;
+    }
 }
 static month_lengths: [[::core::ffi::c_int; 12]; 2] = [
     [
@@ -475,11 +479,12 @@ pub unsafe extern "C" fn timelib_get_transitions_for_year(
     }
     (*transitions).count = (*transitions).count.wrapping_add(2 as size_t);
 }
-pub unsafe fn timelib_fetch_posix_timezone_offset(
+pub fn timelib_fetch_posix_timezone_offset(
     mut tz: *mut timelib_tzinfo,
     mut ts: timelib_sll,
     mut transition_time: *mut timelib_sll,
 ) -> *mut ttinfo {
+    unsafe {
     let mut year: timelib_sll = 0;
     let mut dummy: timelib_time = _timelib_time {
         y: 0,
@@ -561,5 +566,6 @@ pub unsafe fn timelib_fetch_posix_timezone_offset(
         i = i.wrapping_add(1);
     }
     return ::core::ptr::null_mut::<ttinfo>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

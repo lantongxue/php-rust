@@ -58396,10 +58396,11 @@ unsafe fn timelib_scan_a(
         }
     };
 }
-pub unsafe fn timelib_scan(
+pub fn timelib_scan(
     mut s: *mut Scanner,
     mut tz_get_wrapper: timelib_tz_get_wrapper,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*s).scan_cursor = (*s).cur;
     (*s).scan_str = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*s).scan_ptr = ::core::ptr::null::<::core::ffi::c_char>();
@@ -58428,6 +58429,7 @@ pub unsafe fn timelib_scan(
         }
     }
     return r;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

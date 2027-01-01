@@ -107,19 +107,22 @@ pub unsafe extern "C" fn timelib_day_of_year(
         + d
         - 1 as timelib_sll;
 }
-pub unsafe fn timelib_days_in_month(
+pub fn timelib_days_in_month(
     mut y: timelib_sll,
     mut m: timelib_sll,
 ) -> timelib_sll {
+    unsafe {
     return crate::date_core::days_in_month(y, m);
+    }
 }
-pub unsafe fn timelib_isoweek_from_date(
+pub fn timelib_isoweek_from_date(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,
     mut iw: *mut timelib_sll,
     mut iy: *mut timelib_sll,
 ) {
+    unsafe {
     let mut y_leap: ::core::ffi::c_int = 0;
     let mut prev_y_leap: ::core::ffi::c_int = 0;
     let mut doy: ::core::ffi::c_int = 0;
@@ -177,6 +180,7 @@ pub unsafe fn timelib_isoweek_from_date(
             *iw -= 1 as timelib_sll;
         }
     }
+    }
 }
 
 #[no_mangle]
@@ -196,7 +200,7 @@ pub unsafe extern "C" fn timelib_daynr_from_weeknr(
         });
     return day + (iw - 1 as timelib_sll) * 7 as timelib_sll + id;
 }
-pub unsafe fn timelib_date_from_isodate(
+pub fn timelib_date_from_isodate(
     mut iy: timelib_sll,
     mut iw: timelib_sll,
     mut id: timelib_sll,
@@ -204,6 +208,7 @@ pub unsafe fn timelib_date_from_isodate(
     mut m: *mut timelib_sll,
     mut d: *mut timelib_sll,
 ) {
+    unsafe {
     let mut daynr: timelib_sll = timelib_daynr_from_weeknr(iy, iw, id) + 1 as timelib_sll;
     let mut table: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
     let mut is_leap_year: bool = false;
@@ -250,6 +255,7 @@ pub unsafe fn timelib_date_from_isodate(
         *m += 1 as timelib_sll;
     }
     *d = daynr;
+    }
 }
 pub fn timelib_valid_time(
     mut h: timelib_sll,
@@ -258,10 +264,12 @@ pub fn timelib_valid_time(
 ) -> ::core::ffi::c_int {
     return crate::date_core::valid_time(h, i, s) as ::core::ffi::c_int;
 }
-pub unsafe fn timelib_valid_date(
+pub fn timelib_valid_date(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return crate::date_core::valid_date(y, m, d) as ::core::ffi::c_int;
+    }
 }

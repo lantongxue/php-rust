@@ -742,9 +742,10 @@ unsafe fn apc_iterator_free(mut object: *mut zend_object) {
     (*iterator).initialized = 0 as ::core::ffi::c_short;
     zend_object_std_dtor(object);
 }
-pub unsafe fn apc_iterator_create(
+pub fn apc_iterator_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = (if false {
         if (::core::mem::size_of::<apc_iterator_t>() as usize)
             .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize) <= 8 as usize
@@ -895,6 +896,7 @@ pub unsafe fn apc_iterator_create(
     (*iterator).search_hash = ::core::ptr::null_mut::<HashTable>();
     (*iterator).obj.handlers = apc_iterator_object_handlers.as_ptr();
     return &raw mut (*iterator).obj;
+    }
 }
 unsafe fn apc_iterator_search_match(
     mut iterator: *mut apc_iterator_t,
@@ -1188,13 +1190,14 @@ unsafe fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
         );
     }
 }
-pub unsafe fn apc_iterator_obj_init(
+pub fn apc_iterator_obj_init(
     mut iterator: *mut apc_iterator_t,
     mut search: *mut zval,
     mut format: zend_long,
     mut chunk_size: size_t,
     mut list: zend_long,
 ) {
+    unsafe {
     if !(*apcu_globals.as_ptr()).enabled {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1275,6 +1278,7 @@ pub unsafe fn apc_iterator_obj_init(
         (*iterator).search_hash = apc_flip_hash((*search).value.arr as *mut HashTable);
     }
     (*iterator).initialized = 1 as ::core::ffi::c_short;
+    }
 }
 pub fn zim_APCUIterator___construct(
     mut execute_data: *mut zend_execute_data,
@@ -1859,9 +1863,10 @@ pub fn zim_APCUIterator_getTotalCount(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     }
 }
-pub unsafe fn apc_iterator_init(
+pub fn apc_iterator_init(
     mut module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2150,13 +2155,15 @@ pub unsafe fn apc_iterator_init(
     (*apc_iterator_object_handlers.as_ptr()).offset = 136 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn apc_iterator_shutdown(
     mut module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn apc_iterator_delete(mut zobj: *mut zval) -> ::core::ffi::c_int {
+pub fn apc_iterator_delete(mut zobj: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = ::core::ptr::null_mut::<apc_iterator_t>();
     let mut ce: *mut zend_class_entry = (*(*zobj).value.obj).ce as *mut zend_class_entry;
     let mut item: *mut apc_iterator_item_t = ::core::ptr::null_mut::<
@@ -2194,6 +2201,7 @@ pub unsafe fn apc_iterator_delete(mut zobj: *mut zval) -> ::core::ffi::c_int {
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

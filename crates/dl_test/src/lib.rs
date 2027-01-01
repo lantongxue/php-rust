@@ -526,10 +526,11 @@ pub fn zif_dl_test_frameless(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     }
 }
-pub unsafe fn zflf_dl_test_frameless_1(
+pub fn zflf_dl_test_frameless_1(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
 ) {
+    unsafe {
     let mut value: zend_long = 0;
     if !zend_parse_arg_long_ex(
         arg1,
@@ -545,6 +546,7 @@ pub unsafe fn zflf_dl_test_frameless_1(
         (*__z).value.lval = value;
         (*__z).u1.type_info = IS_LONG as uint32_t;
     };
+    }
 }
 static arginfo_dl_test_use_register_functions_directly: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
@@ -813,10 +815,11 @@ pub fn zim_DlTestSuperClass_test(
     (*return_value).u1.type_info = IS_NULL as uint32_t;
     }
 }
-pub unsafe fn zm_startup_dl_test(
+pub fn zm_startup_dl_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     register_class_DlTest();
     ce = register_class_DlTestSuperClass();
@@ -860,6 +863,7 @@ pub unsafe fn zm_startup_dl_test(
     }
     register_dl_test_symbols(module_number);
     return SUCCESS;
+    }
 }
 unsafe fn zm_shutdown_dl_test(
     mut type_0: ::core::ffi::c_int,
@@ -885,21 +889,24 @@ unsafe fn zm_shutdown_dl_test(
     }
     return SUCCESS;
 }
-pub unsafe fn zm_activate_dl_test(
+pub fn zm_activate_dl_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if !getenv(b"PHP_DL_TEST_MODULE_DEBUG\0" as *const u8 as *const ::core::ffi::c_char)
         .is_null()
     {
         fprintf(stderr, b"DL TEST RINIT\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_dl_test(
+pub fn zm_deactivate_dl_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if !getenv(b"PHP_DL_TEST_MODULE_DEBUG\0" as *const u8 as *const ::core::ffi::c_char)
         .is_null()
     {
@@ -909,8 +916,10 @@ pub unsafe fn zm_deactivate_dl_test(
         );
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_dl_test(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_dl_test(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -919,6 +928,7 @@ pub unsafe fn zm_info_dl_test(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 unsafe fn zm_globals_ctor_dl_test(
     mut dl_test_globals_0: *mut zend_dl_test_globals,

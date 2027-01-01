@@ -252,10 +252,11 @@ unsafe fn do_adjust_for_weekday(mut time: *mut timelib_time) {
     }
     (*time).relative.have_weekday_relative = 0 as ::core::ffi::c_uint;
 }
-pub unsafe fn timelib_do_rel_normalize(
+pub fn timelib_do_rel_normalize(
     mut base: *mut timelib_time,
     mut rt: *mut timelib_rel_time,
 ) {
+    unsafe {
     do_range_limit(0 as timelib_sll, 1000000 as timelib_sll, 1000000 as timelib_sll, &mut (*rt).us, &mut (*rt).s);
     do_range_limit(0 as timelib_sll, 60 as timelib_sll, 60 as timelib_sll, &mut (*rt).s, &mut (*rt).i);
     do_range_limit(0 as timelib_sll, 60 as timelib_sll, 60 as timelib_sll, &mut (*rt).i, &mut (*rt).h);
@@ -270,8 +271,10 @@ pub unsafe fn timelib_do_rel_normalize(
         (*rt).invert as timelib_sll,
     );
     do_range_limit(0 as timelib_sll, 12 as timelib_sll, 12 as timelib_sll, &mut (*rt).m, &mut (*rt).y);
+    }
 }
-pub unsafe fn timelib_do_normalize(mut time: *mut timelib_time) {
+pub fn timelib_do_normalize(mut time: *mut timelib_time) {
+    unsafe {
     if (*time).us != TIMELIB_UNSET as timelib_sll {
         do_range_limit(0 as timelib_sll, 1000000 as timelib_sll, 1000000 as timelib_sll, &mut (*time).us, &mut (*time).s);
     }
@@ -296,6 +299,7 @@ pub unsafe fn timelib_do_normalize(mut time: *mut timelib_time) {
     }
     while do_range_limit_days(&raw mut (*time).y, &raw mut (*time).m, &raw mut (*time).d) != 0 {}
     do_range_limit(1 as timelib_sll, 13 as timelib_sll, 12 as timelib_sll, &mut (*time).m, &mut (*time).y);
+    }
 }
 unsafe fn do_adjust_relative(mut time: *mut timelib_time) {
     if php_zend_type_core::value_is_nonzero((*time).relative.have_weekday_relative) {
@@ -494,7 +498,8 @@ unsafe fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut timelib_tz
     (*tz).sse += adjustment;
     timelib_set_timezone(tz, tzi);
 }
-pub unsafe fn timelib_epoch_days_from_time(mut time: *mut timelib_time) -> timelib_sll {
+pub fn timelib_epoch_days_from_time(mut time: *mut timelib_time) -> timelib_sll {
+    unsafe {
     let mut y: timelib_sll = (*time).y;
     let mut era: timelib_sll = 0;
     let mut year_of_era: timelib_sll = 0;
@@ -522,6 +527,7 @@ pub unsafe fn timelib_epoch_days_from_time(mut time: *mut timelib_time) -> timel
         - year_of_era / 100 as timelib_sll
         + day_of_year;
     return era * DAYS_PER_ERA as timelib_sll + day_of_era - HINNANT_EPOCH_SHIFT as timelib_sll;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_update_ts(

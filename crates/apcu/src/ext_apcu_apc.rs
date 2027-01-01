@@ -210,7 +210,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-pub unsafe fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTable {
+pub fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTable {
+    unsafe {
     let mut data: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -338,6 +339,7 @@ pub unsafe fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTable {
         _count = _count.wrapping_sub(1);
     }
     return new_hash;
+    }
 }
 pub const APC_MAX_SERIALIZERS: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 static apc_serializers: php_zend_helpers::SyncCell<[apc_serializer_t; 16]> = php_zend_helpers::SyncCell::new([
@@ -438,12 +440,13 @@ static apc_serializers: php_zend_helpers::SyncCell<[apc_serializer_t; 16]> = php
         config: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     },
 ]);
-pub unsafe fn _apc_register_serializer(
+pub fn _apc_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut serialize: apc_serialize_t,
     mut unserialize: apc_unserialize_t,
     mut config: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut serializer: *mut apc_serializer_t = ::core::ptr::null_mut::<
         apc_serializer_t,
@@ -467,14 +470,18 @@ pub unsafe fn _apc_register_serializer(
         i += 1;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn apc_get_serializers() -> *mut apc_serializer_t {
+pub fn apc_get_serializers() -> *mut apc_serializer_t {
+    unsafe {
     return (apc_serializers.as_ptr() as *mut apc_serializer_t)
         .offset(0 as ::core::ffi::c_int as isize) as *mut apc_serializer_t;
+    }
 }
-pub unsafe fn apc_find_serializer(
+pub fn apc_find_serializer(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut apc_serializer_t {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut serializer: *mut apc_serializer_t = ::core::ptr::null_mut::<
         apc_serializer_t,
@@ -491,6 +498,7 @@ pub unsafe fn apc_find_serializer(
         i += 1;
     }
     return ::core::ptr::null_mut::<apc_serializer_t>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

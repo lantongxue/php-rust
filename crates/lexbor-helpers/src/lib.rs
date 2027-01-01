@@ -14,30 +14,36 @@
 
 #![allow(non_camel_case_types, dead_code, non_snake_case)]
 
-pub unsafe fn lxb_html_document_original_ref(
+pub fn lxb_html_document_original_ref(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_document_t {
+    unsafe {
     if (*(document as *mut lxb_dom_node_t)).owner_document
         != &raw mut (*document).dom_document
     {
         return (*(document as *mut lxb_dom_node_t)).owner_document;
     }
     return document as *mut lxb_dom_document_t;
+    }
 }
 
-pub unsafe fn lexbor_hash_entry_str(
+pub fn lexbor_hash_entry_str(
     mut entry: *const lexbor_hash_entry_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
         return &raw const (*entry).u.short_str as *const lxb_char_t as *mut lxb_char_t;
     }
     return (*entry).u.long_str;
+    }
 }
 
-pub unsafe fn lxb_dom_document_owner(
+pub fn lxb_dom_document_owner(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
+    unsafe {
     return (*(document as *mut lxb_dom_node_t)).owner_document;
+    }
 }
 
 pub fn lxb_html_tag_is_void(mut tag_id: lxb_tag_id_t) -> bool {
@@ -49,40 +55,49 @@ pub fn lxb_html_tag_is_void(mut tag_id: lxb_tag_id_t) -> bool {
     };
 }
 
-pub unsafe fn lexbor_array_obj_length(
+pub fn lexbor_array_obj_length(
     mut array: *mut lexbor_array_obj_t,
 ) -> size_t {
+    unsafe {
     return (*array).length;
+    }
 }
 
-pub unsafe fn lexbor_array_obj_get(
+pub fn lexbor_array_obj_get(
     mut array: *const lexbor_array_obj_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if idx >= (*array).length {
         return NULL;
     }
     return (*array).list.offset(idx.wrapping_mul((*array).struct_size) as isize)
         as *mut ::core::ffi::c_void;
+    }
 }
 
-pub unsafe fn lexbor_array_get(
+pub fn lexbor_array_get(
     mut array: *mut lexbor_array_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if idx >= (*array).length {
         return NULL;
     }
     return *(*array).list.offset(idx as isize);
+    }
 }
 
-pub unsafe fn lexbor_array_length(mut array: *mut lexbor_array_t) -> size_t {
+pub fn lexbor_array_length(mut array: *mut lexbor_array_t) -> size_t {
+    unsafe {
     return (*array).length;
+    }
 }
 
-pub unsafe fn lexbor_mraw_data_size(
+pub fn lexbor_mraw_data_size(
     mut data: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     return *((data as *mut uint8_t)
         .wrapping_offset(
             -((if (::core::mem::size_of::<size_t>() as usize)
@@ -100,10 +115,13 @@ pub unsafe fn lexbor_mraw_data_size(
                 ::core::mem::size_of::<size_t>() as usize
             }) as isize),
         ) as *mut size_t);
+    }
 }
 
-pub unsafe fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
+pub fn lexbor_str_size(mut str: *mut lexbor_str_t) -> size_t {
+    unsafe {
     return lexbor_mraw_data_size((*str).data as *mut ::core::ffi::c_void);
+    }
 }
 
 pub fn lexbor_mem_align(mut size: size_t) -> size_t {
@@ -116,10 +134,11 @@ pub fn lexbor_mem_align(mut size: size_t) -> size_t {
     };
 }
 
-pub unsafe fn lxb_dom_attr_value(
+pub fn lxb_dom_attr_value(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
         if php_zend_type_core::ptr_is_present(len.is_null()) {
             *len = 0 as size_t;
@@ -130,32 +149,39 @@ pub unsafe fn lxb_dom_attr_value(
         *len = (*(*attr).value).length;
     }
     return (*(*attr).value).data;
+    }
 }
 
-pub unsafe fn lxb_dom_document_create_text(
+pub fn lxb_dom_document_create_text(
     mut document: *mut lxb_dom_document_t,
     mut len: size_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     return lexbor_mraw_alloc(
         (*document).text,
         (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(len),
     ) as *mut lxb_char_t;
+    }
 }
 
-pub unsafe fn lxb_dom_document_destroy_interface(
+pub fn lxb_dom_document_destroy_interface(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return (*(*(intrfc as *mut lxb_dom_node_t)).owner_document)
         .destroy_interface
         .expect("non-null function pointer")(intrfc);
+    }
 }
 
-pub unsafe fn lxb_html_token_clean(mut token: *mut lxb_html_token_t) {
+pub fn lxb_html_token_clean(mut token: *mut lxb_html_token_t) {
+    unsafe {
     memset(
         token as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lxb_html_token_t>() as size_t,
     );
+    }
 }
 
 // support decls copied from TU definitions (round 114)

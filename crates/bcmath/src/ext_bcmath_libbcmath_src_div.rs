@@ -381,12 +381,13 @@ unsafe fn bc_divide_by_pow_10(
             .wrapping_sub(qend.offset_from(qptr) as ::core::ffi::c_long as size_t);
     };
 }
-pub unsafe fn bc_divide(
+pub fn bc_divide(
     mut numerator: bc_num,
     mut divisor: bc_num,
     mut quot: *mut bc_num,
     mut scale: size_t,
 ) -> bool {
+    unsafe {
     let mut numeratorptr: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -542,6 +543,7 @@ pub unsafe fn bc_divide(
     }
     *quot = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
     return true_0 != 0;
+    }
 }
 pub const BC_VECTOR_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const BC_VECTOR_BOUNDARY_NUM: BC_VECTOR = 100000000 as ::core::ffi::c_int

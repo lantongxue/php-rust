@@ -26,7 +26,8 @@ pub type bcmath_compare_result = ::core::ffi::c_int;
 pub const BCMATH_RIGHT_GREATER: bcmath_compare_result = -1;
 pub const BCMATH_LEFT_GREATER: bcmath_compare_result = 1;
 pub const BCMATH_EQUAL: bcmath_compare_result = 0;
-pub unsafe fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> bool {
+pub fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> bool {
+    unsafe {
     let local_num: bc_num = *num;
     if bc_is_neg(local_num) {
         return false_0 != 0;
@@ -111,6 +112,7 @@ pub unsafe fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> bool {
     _bc_free_num_ex(&raw mut point5, false);
     _bc_free_num_ex(&raw mut diff, false);
     return true_0 != 0;
+    }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

@@ -57,12 +57,13 @@ pub const DAYS_PER_YEAR: ::core::ffi::c_int = 365 as ::core::ffi::c_int;
 pub const DAYS_PER_ERA: ::core::ffi::c_int = 146097 as ::core::ffi::c_int;
 pub const YEARS_PER_ERA: ::core::ffi::c_int = 400 as ::core::ffi::c_int;
 pub const HINNANT_EPOCH_SHIFT: ::core::ffi::c_int = 719468 as ::core::ffi::c_int;
-pub unsafe fn timelib_date_from_epoch_days(
+pub fn timelib_date_from_epoch_days(
     mut epoch_days: timelib_sll,
     mut y: *mut timelib_sll,
     mut m: *mut timelib_sll,
     mut d: *mut timelib_sll,
 ) {
+    unsafe {
     let mut days: timelib_sll = 0;
     let mut era: timelib_sll = 0;
     let mut day_of_era: timelib_ull = 0;
@@ -109,13 +110,15 @@ pub unsafe fn timelib_date_from_epoch_days(
         }) as timelib_ull,
     ) as timelib_sll;
     *y += (*m <= 2 as timelib_sll) as ::core::ffi::c_int as timelib_sll;
+    }
 }
-pub unsafe fn timelib_unixtime2date(
+pub fn timelib_unixtime2date(
     mut ts: timelib_sll,
     mut y: *mut timelib_sll,
     mut m: *mut timelib_sll,
     mut d: *mut timelib_sll,
 ) {
+    unsafe {
     let mut epoch_days: timelib_sll = 0;
     let mut t: timelib_sll = 0;
     epoch_days = ts / SECS_PER_DAY as timelib_sll;
@@ -126,6 +129,7 @@ pub unsafe fn timelib_unixtime2date(
         0 as ::core::ffi::c_int
     }) as timelib_sll;
     timelib_date_from_epoch_days(epoch_days, y, m, d);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_unixtime2gmt(mut tm: *mut timelib_time, mut ts: timelib_sll) {

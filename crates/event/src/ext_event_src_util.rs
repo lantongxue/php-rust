@@ -355,7 +355,8 @@ pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 use php_zend_helpers::socket_from_obj;
 
-pub unsafe fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
+pub fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
+    unsafe {
     let mut file_desc: php_socket_t = -(1 as php_socket_t);
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
@@ -485,12 +486,14 @@ pub unsafe fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_t {
         return -(1 as php_socket_t);
     }
     return file_desc;
+    }
 }
-pub unsafe fn _php_event_getsockname(
+pub fn _php_event_getsockname(
     mut fd: ::core::ffi::c_int,
     mut pzaddr: *mut zval,
     mut pzport: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sa_storage: php_sockaddr_storage = sockaddr_storage {
         ss_family: 0,
         __ss_padding: [0; 118],
@@ -706,14 +709,16 @@ pub unsafe fn _php_event_getsockname(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_event_call_or_break(
+pub fn php_event_call_or_break(
     mut base: *mut event_base,
     mut fci: *mut zend_fcall_info,
     mut fcc: *mut zend_fcall_info_cache,
     mut cleanup_cb: php_event_break_loop_cleanup,
     mut cleanup_data: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if zend_call_function(fci, fcc) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {
@@ -736,6 +741,7 @@ pub unsafe fn php_event_call_or_break(
         return;
     }
     _php_event_break_loop_or_throw(base, cleanup_cb, cleanup_data);
+    }
 }
 #[inline(always)]
 unsafe fn _php_event_break_loop_or_throw(

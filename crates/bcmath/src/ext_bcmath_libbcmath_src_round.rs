@@ -27,12 +27,13 @@ pub const PHP_ROUND_CEILING: zend_long = 5 as zend_long;
 pub const PHP_ROUND_FLOOR: zend_long = 6 as zend_long;
 pub const PHP_ROUND_TOWARD_ZERO: zend_long = 7 as zend_long;
 pub const PHP_ROUND_AWAY_FROM_ZERO: zend_long = 8 as zend_long;
-pub unsafe fn bc_round(
+pub fn bc_round(
     mut num: bc_num,
     mut precision: zend_long,
     mut mode: zend_long,
     mut result: *mut bc_num,
 ) -> size_t {
+    unsafe {
     let mut count: size_t = 0;
     let mut current_block: u64;
     _bc_free_num_ex(result, false);
@@ -339,6 +340,7 @@ pub unsafe fn bc_round(
         (**result).n_scale = 0 as size_t;
     }
     return scale;
+    }
 }
 use php_zend_helpers::bc_copy_num;
 

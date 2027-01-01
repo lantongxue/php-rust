@@ -13,7 +13,8 @@ pub type uint64_t = __uint64_t;
 pub type BC_VECTOR = uint64_t;
 pub const SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);
-pub unsafe fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
+pub fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
+    unsafe {
     let mut sum: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut sum_len: size_t = (if (*n1).n_len > (*n2).n_len {
         (*n1).n_len
@@ -178,8 +179,10 @@ pub unsafe fn _bc_do_add(mut n1: bc_num, mut n2: bc_num) -> bc_num {
     *sumptr = carry as ::core::ffi::c_char;
     _bc_rm_leading_zeros(sum);
     return sum;
+    }
 }
-pub unsafe fn _bc_do_sub(mut n1: bc_num, mut n2: bc_num) -> bc_num {
+pub fn _bc_do_sub(mut n1: bc_num, mut n2: bc_num) -> bc_num {
+    unsafe {
     let mut diff: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut diff_len: size_t = if ((*n1).n_len >= (*n2).n_len) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -353,5 +356,6 @@ pub unsafe fn _bc_do_sub(mut n1: bc_num, mut n2: bc_num) -> bc_num {
     }
     _bc_rm_leading_zeros(diff);
     return diff;
+    }
 }
 pub const BASE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;

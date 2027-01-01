@@ -4,7 +4,8 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-pub unsafe fn bc_num2long(mut num: bc_num) -> ::core::ffi::c_long {
+pub fn bc_num2long(mut num: bc_num) -> ::core::ffi::c_long {
+    unsafe {
     let mut val: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
     let mut nptr: *const ::core::ffi::c_char = (*num).n_value;
     let mut index: size_t = (*num).n_len;
@@ -29,6 +30,7 @@ pub unsafe fn bc_num2long(mut num: bc_num) -> ::core::ffi::c_long {
     } else {
         return -val
     };
+    }
 }
 pub const LONG_MAX: ::core::ffi::c_long = __LONG_MAX__;
 pub const BASE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;

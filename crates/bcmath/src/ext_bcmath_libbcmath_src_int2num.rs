@@ -8,7 +8,8 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-pub unsafe fn bc_int2num(mut num: *mut bc_num, mut val: ::core::ffi::c_int) {
+pub fn bc_int2num(mut num: *mut bc_num, mut val: ::core::ffi::c_int) {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 30] = [0; 30];
     let mut bptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -51,5 +52,6 @@ pub unsafe fn bc_int2num(mut num: *mut bc_num, mut val: ::core::ffi::c_int) {
         vptr = vptr.offset(1);
         *fresh3 = *bptr;
     };
+    }
 }
 pub const BASE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;

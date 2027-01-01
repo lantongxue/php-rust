@@ -62,7 +62,8 @@ unsafe fn apc_shm_create(mut size: size_t) -> ::core::ffi::c_int {
 unsafe fn apc_shm_destroy(mut shmid: ::core::ffi::c_int) {
     shmctl(shmid, IPC_RMID, ::core::ptr::null_mut::<shmid_ds>());
 }
-pub unsafe fn apc_shm_attach(mut size: size_t) -> *mut ::core::ffi::c_void {
+pub fn apc_shm_attach(mut size: size_t) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut shmaddr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -80,13 +81,16 @@ pub unsafe fn apc_shm_attach(mut size: size_t) -> *mut ::core::ffi::c_void {
     }
     apc_shm_destroy(shmid);
     return shmaddr;
+    }
 }
-pub unsafe fn apc_shm_detach(mut shmaddr: *mut ::core::ffi::c_void) {
+pub fn apc_shm_detach(mut shmaddr: *mut ::core::ffi::c_void) {
+    unsafe {
     if shmdt(shmaddr) < 0 as ::core::ffi::c_int {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"apc_shm_detach: shmdt failed:\0" as *const u8 as *const ::core::ffi::c_char,
         );
+    }
     }
 }

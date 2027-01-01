@@ -947,12 +947,13 @@ unsafe fn apc_persist_create_entry(
 unsafe fn apc_persist_sma_init_entry(mut entry: *mut apc_cache_entry_t) {
     (*entry).ref_count = 1 as zend_long;
 }
-pub unsafe fn apc_persist(
+pub fn apc_persist(
     mut sma: *mut apc_sma_t,
     mut serializer: *mut apc_serializer_t,
     mut key: *mut zend_string,
     mut val: *const zval,
 ) -> *mut apc_cache_entry_t {
+    unsafe {
     let mut ctxt: apc_persist_context_t = _apc_persist_context_t {
         serializer: ::core::ptr::null_mut::<apc_serializer_t>(),
         size: 0,
@@ -1068,6 +1069,7 @@ pub unsafe fn apc_persist(
     (*entry).mem_size = ctxt.size as zend_long;
     apc_persist_destroy_context(&raw mut ctxt);
     return entry;
+    }
 }
 #[inline]
 unsafe fn apc_unpersist_compute_pointer(
@@ -1626,11 +1628,12 @@ unsafe fn apc_unpersist_zval_impl(
         _ => return,
     };
 }
-pub unsafe fn apc_unpersist(
+pub fn apc_unpersist(
     mut dst: *mut zval,
     mut entry: *const apc_cache_entry_t,
     mut serializer: *mut apc_serializer_t,
 ) -> zend_bool {
+    unsafe {
     let mut ctxt: apc_unpersist_context_t = _apc_unpersist_context_t {
         memoization_needed: false,
         already_copied: _zend_array {
@@ -1689,6 +1692,7 @@ pub unsafe fn apc_unpersist(
         zend_hash_destroy(&raw mut ctxt.already_copied);
     }
     return true;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

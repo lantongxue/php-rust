@@ -65,7 +65,8 @@ static apc_lock_ready: php_zend_helpers::SyncCell<zend_bool> = php_zend_helpers:
 static apc_lock_attr: php_zend_helpers::SyncCell<pthread_rwlockattr_t> = php_zend_helpers::SyncCell::new(pthread_rwlockattr_t {
     __size: [0; 8],
 });
-pub unsafe fn apc_lock_init() -> zend_bool {
+pub fn apc_lock_init() -> zend_bool {
+    unsafe {
     if apc_lock_ready.get() {
         return true;
     }
@@ -81,17 +82,22 @@ pub unsafe fn apc_lock_init() -> zend_bool {
         return false;
     }
     return true;
+    }
 }
-pub unsafe fn apc_lock_cleanup() {
+pub fn apc_lock_cleanup() {
+    unsafe {
     if !apc_lock_ready.get() {
         return;
     }
     apc_lock_ready.set(false);
     pthread_rwlockattr_destroy(apc_lock_attr.as_ptr());
+    }
 }
-pub unsafe fn apc_lock_create(mut lock: *mut apc_lock_t) -> zend_bool {
+pub fn apc_lock_create(mut lock: *mut apc_lock_t) -> zend_bool {
+    unsafe {
     return pthread_rwlock_init(lock as *mut pthread_rwlock_t, apc_lock_attr.as_ptr())
         == SUCCESS as ::core::ffi::c_int;
+    }
 }
 #[inline]
 unsafe fn apc_lock_rlock_impl(mut lock: *mut apc_lock_t) -> zend_bool {
@@ -103,16 +109,21 @@ unsafe fn apc_lock_wlock_impl(mut lock: *mut apc_lock_t) -> zend_bool {
     return pthread_rwlock_wrlock(lock as *mut pthread_rwlock_t)
         == 0 as ::core::ffi::c_int;
 }
-pub unsafe fn apc_lock_wunlock(mut lock: *mut apc_lock_t) -> zend_bool {
+pub fn apc_lock_wunlock(mut lock: *mut apc_lock_t) -> zend_bool {
+    unsafe {
     pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
     return true;
+    }
 }
-pub unsafe fn apc_lock_runlock(mut lock: *mut apc_lock_t) -> zend_bool {
+pub fn apc_lock_runlock(mut lock: *mut apc_lock_t) -> zend_bool {
+    unsafe {
     pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
     return true;
+    }
 }
 
-pub unsafe fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
+pub fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
+    unsafe {
     (*zend_signal_globals.as_ptr()).depth += 1;
     if apc_lock_wlock_impl(lock) {
         return true;
@@ -128,8 +139,10 @@ pub unsafe fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
         b"Failed to acquire write lock\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return false;
+    }
 }
-pub unsafe fn apc_lock_rlock(mut lock: *mut apc_lock_t) -> zend_bool {
+pub fn apc_lock_rlock(mut lock: *mut apc_lock_t) -> zend_bool {
+    unsafe {
     (*zend_signal_globals.as_ptr()).depth += 1;
     if apc_lock_rlock_impl(lock) {
         return true;
@@ -145,6 +158,7 @@ pub unsafe fn apc_lock_rlock(mut lock: *mut apc_lock_t) -> zend_bool {
         b"Failed to acquire read lock\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return false;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

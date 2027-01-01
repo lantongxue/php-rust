@@ -85,7 +85,7 @@ unsafe fn bc_skip_zero_reverse(
     }
     return scanner;
 }
-pub unsafe fn bc_str2num(
+pub fn bc_str2num(
     mut num: *mut bc_num,
     mut str: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
@@ -93,6 +93,7 @@ pub unsafe fn bc_str2num(
     mut full_scale: *mut size_t,
     mut auto_scale: bool,
 ) -> bool {
+    unsafe {
     let mut nptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -228,6 +229,7 @@ pub unsafe fn bc_str2num(
     }
     *num = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
     return false_0 != 0;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

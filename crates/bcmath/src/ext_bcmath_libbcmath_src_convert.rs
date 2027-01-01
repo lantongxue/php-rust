@@ -24,11 +24,12 @@ pub type __storeu_si128 = php_zend_layout::SimdStoreu<__m128i_u>;
 pub type BC_VECTOR = uint64_t;
 pub const SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);
-pub unsafe fn bc_copy_and_toggle_bcd(
+pub fn bc_copy_and_toggle_bcd(
     mut dest: *mut ::core::ffi::c_char,
     mut source: *const ::core::ffi::c_char,
     mut source_end: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let bulk_shift: size_t = SWAR_ONES.wrapping_mul('0' as i32 as size_t);
     let mut shift_vector: __m128i = _mm_set1_epi8('0' as i32 as ::core::ffi::c_char);
     while source.offset(::core::mem::size_of::<__m128i>() as usize as isize)
@@ -63,6 +64,7 @@ pub unsafe fn bc_copy_and_toggle_bcd(
         source = source.offset(1);
     }
     return dest;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn bc_parse_chunk_chars(

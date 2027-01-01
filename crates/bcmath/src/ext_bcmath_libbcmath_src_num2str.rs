@@ -32,10 +32,11 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-pub unsafe fn bc_num2str_ex(
+pub fn bc_num2str_ex(
     mut num: bc_num,
     mut scale: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut sptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -91,6 +92,7 @@ pub unsafe fn bc_num2str_ex(
     (*str).len = sptr.offset_from(&raw mut (*str).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as size_t;
     return str;
+    }
 }
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int

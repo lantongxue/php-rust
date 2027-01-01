@@ -38,12 +38,13 @@ fn bc_compare_get_result_val(
         return BCMATH_LEFT_GREATER
     };
 }
-pub unsafe fn _bc_do_compare(
+pub fn _bc_do_compare(
     mut n1: bc_num,
     mut n2: bc_num,
     mut scale: size_t,
     mut use_sign: bool,
 ) -> bcmath_compare_result {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(use_sign as ::core::ffi::c_int)
         && (*n1).n_sign as ::core::ffi::c_uint != (*n2).n_sign as ::core::ffi::c_uint
     {
@@ -157,12 +158,15 @@ pub unsafe fn _bc_do_compare(
         }
     }
     return BCMATH_EQUAL;
+    }
 }
-pub unsafe fn bc_compare(
+pub fn bc_compare(
     mut n1: bc_num,
     mut n2: bc_num,
     mut scale: size_t,
 ) -> bcmath_compare_result {
+    unsafe {
     return _bc_do_compare(n1, n2, scale, true_0 != 0);
+    }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

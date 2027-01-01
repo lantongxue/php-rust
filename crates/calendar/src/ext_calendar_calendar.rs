@@ -379,14 +379,17 @@ pub static calendar_module_entry: php_zend_helpers::SyncCell<zend_module_entry> 
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zm_startup_calendar(
+pub fn zm_startup_calendar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     register_calendar_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_calendar(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_calendar(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -394,6 +397,7 @@ pub unsafe fn zm_info_calendar(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 unsafe fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zval) {
     let mut months: zval = _zval_struct {

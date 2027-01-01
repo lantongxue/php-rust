@@ -13,10 +13,11 @@ pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
 pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
-pub unsafe fn bc_floor_or_ceil(
+pub fn bc_floor_or_ceil(
     mut num: bc_num,
     mut is_floor: bool,
 ) -> bc_num {
+    unsafe {
     let mut count: size_t = 0;
     let mut nptr: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -60,4 +61,5 @@ pub unsafe fn bc_floor_or_ceil(
         (*result).n_sign = PLUS;
     }
     return result;
+    }
 }

@@ -2017,20 +2017,24 @@ pub static curl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zm_globals_ctor_curl(
+pub fn zm_globals_ctor_curl(
     mut curl_globals_0: *mut zend_curl_globals,
 ) {
+    unsafe {
     _zend_hash_init(
         &raw mut (*curl_globals_0).persistent_curlsh,
         0 as uint32_t,
         Some(curl_share_free_persistent_curlsh),
         true,
     );
+    }
 }
-pub unsafe fn zm_globals_dtor_curl(
+pub fn zm_globals_dtor_curl(
     mut curl_globals_0: *mut zend_curl_globals,
 ) {
+    unsafe {
     zend_hash_destroy(&raw mut (*curl_globals_0).persistent_curlsh);
+    }
 }
 pub static curl_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
@@ -2096,7 +2100,8 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_info_curl(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_curl(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut d: *mut curl_version_info_data = ::core::ptr::null_mut::<
         curl_version_info_data,
     >();
@@ -2335,11 +2340,13 @@ pub unsafe fn zm_info_curl(mut zend_module: *mut zend_module_entry) {
     }
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
-pub unsafe fn zm_startup_curl(
+pub fn zm_startup_curl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -2403,6 +2410,7 @@ pub unsafe fn zm_startup_curl(
     curl_share_persistent_register_handlers();
     curlfile_register_class();
     return SUCCESS;
+    }
 }
 unsafe fn curl_create_object(
     mut class_type: *mut zend_class_entry,
@@ -2525,11 +2533,12 @@ unsafe fn curl_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
 }
-pub unsafe fn curl_cast_object(
+pub fn curl_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == IS_LONG {
         let mut __z: *mut zval = result;
         (*__z).value.lval = (*obj).handle as zend_long;
@@ -2537,14 +2546,17 @@ pub unsafe fn curl_cast_object(
         return SUCCESS;
     }
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
+    }
 }
-pub unsafe fn zm_shutdown_curl(
+pub fn zm_shutdown_curl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     curl_global_cleanup();
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
 unsafe fn php_curl_call_callback(
     mut ch: *mut php_curl,
@@ -3651,7 +3663,8 @@ pub unsafe extern "C" fn init_curl_handle_into_zval(
     init_curl_handle(ch);
     return ch;
 }
-pub unsafe fn init_curl_handle(mut ch: *mut php_curl) {
+pub fn init_curl_handle(mut ch: *mut php_curl) {
+    unsafe {
     (*ch).to_free = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<_php_curl_free>() as size_t,
@@ -3784,6 +3797,7 @@ pub unsafe fn init_curl_handle(mut ch: *mut php_curl) {
         false,
     );
     (*ch).postfields.u1.type_info = IS_UNDEF as uint32_t;
+    }
 }
 unsafe fn create_certinfo(
     mut ci: *mut curl_certinfo,
@@ -4149,7 +4163,8 @@ pub unsafe extern "C" fn _php_setup_easy_copy_handlers(
     (*ch).clone = (*source).clone;
     *(*source).clone = (*(*source).clone).wrapping_add(1);
 }
-pub unsafe fn php_curl_get_long(mut zv: *mut zval) -> zend_long {
+pub fn php_curl_get_long(mut zv: *mut zval) -> zend_long {
+    unsafe {
     if (zval_get_type(zv) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
     {
         return (*zv).value.lval
@@ -4158,6 +4173,7 @@ pub unsafe fn php_curl_get_long(mut zv: *mut zval) -> zend_long {
         zval_ptr_dtor(zv as *mut zval);
         return ret;
     };
+    }
 }
 unsafe fn read_cb(
     mut buffer: *mut ::core::ffi::c_char,

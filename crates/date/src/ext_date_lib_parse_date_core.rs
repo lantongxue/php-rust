@@ -9642,7 +9642,7 @@ pub unsafe extern "C" fn timelib_parse_from_format(
         &raw const default_format_config as *const _,
     );
 }
-pub unsafe fn timelib_parse_from_format_with_map(
+pub fn timelib_parse_from_format_with_map(
     mut format: *const ::core::ffi::c_char,
     mut string: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -9651,6 +9651,7 @@ pub unsafe fn timelib_parse_from_format_with_map(
     mut tz_get_wrapper: timelib_tz_get_wrapper,
     mut format_config: *const timelib_format_config,
 ) -> *mut timelib_time {
+    unsafe {
     let mut fptr: *const ::core::ffi::c_char = format;
     let mut ptr: *const ::core::ffi::c_char = string;
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -11541,6 +11542,7 @@ pub unsafe fn timelib_parse_from_format_with_map(
         }
     }
     return in_0.time;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_fill_holes(
@@ -11791,11 +11793,12 @@ pub unsafe extern "C" fn timelib_fill_holes(
         _ => {}
     };
 }
-pub unsafe fn timelib_timezone_id_from_abbr(
+pub fn timelib_timezone_id_from_abbr(
     mut abbr: *const ::core::ffi::c_char,
     mut gmtoffset: timelib_long,
     mut isdst: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut tp: *const timelib_tz_lookup_table = ::core::ptr::null::<
         timelib_tz_lookup_table,
     >();
@@ -11810,6 +11813,7 @@ pub unsafe fn timelib_timezone_id_from_abbr(
         16668937799742929182 => return ::core::ptr::null::<::core::ffi::c_char>(),
         _ => return (*tp).full_tz_name,
     };
+    }
 }
 pub fn timelib_timezone_abbreviations_list() -> *const timelib_tz_lookup_table {
     return &raw const timelib_timezone_lookup as *const timelib_tz_lookup_table;

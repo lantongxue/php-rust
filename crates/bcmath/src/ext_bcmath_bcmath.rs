@@ -3931,7 +3931,7 @@ pub static bcmath_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = 
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn OnUpdateScale(
+pub fn OnUpdateScale(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -3939,6 +3939,7 @@ pub unsafe fn OnUpdateScale(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
     let mut tmp: zend_long = 0;
     tmp = zend_ini_parse_quantity_warn(new_value, (*entry).name);
@@ -3949,6 +3950,7 @@ pub unsafe fn OnUpdateScale(
         as *mut ::core::ffi::c_int;
     *p = tmp as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -3983,13 +3985,15 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_globals_ctor_bcmath(
+pub fn zm_globals_ctor_bcmath(
     mut bcmath_globals_0: *mut zend_bcmath_globals,
 ) {
+    unsafe {
     (*bcmath_globals_0).bc_precision = 0 as ::core::ffi::c_int;
     (*bcmath_globals_0).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*bcmath_globals_0).arena_offset = 0 as size_t;
     bc_init_numbers();
+    }
 }
 unsafe fn zm_globals_dtor_bcmath(
     mut bcmath_globals_0: *mut zend_bcmath_globals,
@@ -4000,10 +4004,11 @@ unsafe fn zm_globals_dtor_bcmath(
     (*bcmath_globals_0).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*bcmath_globals_0).arena_offset = 0 as size_t;
 }
-pub unsafe fn zm_startup_bcmath(
+pub fn zm_startup_bcmath(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -4023,6 +4028,7 @@ pub unsafe fn zm_startup_bcmath(
     // like the other extensions.
     bcmath_number_register_class();
     return SUCCESS;
+    }
 }
 unsafe fn zm_shutdown_bcmath(
     mut type_0: ::core::ffi::c_int,

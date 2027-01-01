@@ -86,7 +86,8 @@ static apc_mutex_ready: php_zend_helpers::SyncCell<zend_bool> = php_zend_helpers
 static apc_mutex_attr: php_zend_helpers::SyncCell<pthread_mutexattr_t> = php_zend_helpers::SyncCell::new(pthread_mutexattr_t {
     __size: [0; 4],
 });
-pub unsafe fn apc_mutex_init() -> zend_bool {
+pub fn apc_mutex_init() -> zend_bool {
+    unsafe {
     if apc_mutex_ready.get() {
         return true;
     }
@@ -102,13 +103,16 @@ pub unsafe fn apc_mutex_init() -> zend_bool {
         return false;
     }
     return true;
+    }
 }
-pub unsafe fn apc_mutex_cleanup() {
+pub fn apc_mutex_cleanup() {
+    unsafe {
     if !apc_mutex_ready.get() {
         return;
     }
     apc_mutex_ready.set(false);
     pthread_mutexattr_destroy(apc_mutex_attr.as_ptr());
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_create(mut lock: *mut apc_mutex_t) -> zend_bool {

@@ -1397,16 +1397,20 @@ pub static event_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = p
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn php_event_get_exception_base(
+pub fn php_event_get_exception_base(
     mut root: ::core::ffi::c_int,
 ) -> *mut zend_class_entry {
+    unsafe {
     if root == 0 {
         return spl_ce_RuntimeException.get();
     }
     return zend_ce_exception.get();
+    }
 }
-pub unsafe fn php_event_get_exception() -> *mut zend_class_entry {
+pub fn php_event_get_exception() -> *mut zend_class_entry {
+    unsafe {
     return php_event_exception_ce.get();
+    }
 }
 unsafe fn free_prop_handler(mut el: *mut zval) {
     if 1 as ::core::ffi::c_int != 0 {
@@ -7645,10 +7649,11 @@ unsafe fn register_classes() {
         ZEND_ACC_PUBLIC,
     );
 }
-pub unsafe fn zm_startup_event(
+pub fn zm_startup_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     memcpy(
         event_event_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -9015,11 +9020,13 @@ pub unsafe fn zm_startup_event(
         ),
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_event(
+pub fn zm_shutdown_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     CONF_modules_unload(1 as ::core::ffi::c_int);
     libevent_global_shutdown();
     zend_hash_destroy(event_properties.as_ptr());
@@ -9029,6 +9036,7 @@ pub unsafe fn zm_shutdown_event(
     zend_hash_destroy(event_ssl_context_properties.as_ptr());
     zend_hash_destroy(&raw mut classes);
     return SUCCESS;
+    }
 }
 pub fn zm_activate_event(
     mut type_0: ::core::ffi::c_int,
@@ -9042,7 +9050,8 @@ pub fn zm_deactivate_event(
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe fn zm_info_event(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_event(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_header(
         2 as ::core::ffi::c_int,
@@ -9086,6 +9095,7 @@ pub unsafe fn zm_info_event(mut zend_module: *mut zend_module_entry) {
         LIBEVENT_VERSION.as_ptr(),
     );
     php_info_print_table_end();
+    }
 }
 pub const PHP_EVENT_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"4.0.2\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::php_event_free_callback;

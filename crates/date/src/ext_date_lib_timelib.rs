@@ -140,10 +140,11 @@ pub unsafe extern "C" fn timelib_rel_time_clone(
     );
     return tmp;
 }
-pub unsafe fn timelib_time_tz_abbr_update(
+pub fn timelib_time_tz_abbr_update(
     mut tm: *mut timelib_time,
     mut tz_abbr: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut tz_abbr_len: size_t = strlen(tz_abbr);
     if php_zend_type_core::ptr_is_present((*tm).tz_abbr.is_null()) {
@@ -179,6 +180,7 @@ pub unsafe fn timelib_time_tz_abbr_update(
             __res
         }) as ::core::ffi::c_char;
         i = i.wrapping_add(1);
+    }
     }
 }
 #[no_mangle]
@@ -241,13 +243,14 @@ pub unsafe extern "C" fn timelib_date_to_int(
 }
 
 
-pub unsafe fn timelib_hmsf_to_decimal_hour(
+pub fn timelib_hmsf_to_decimal_hour(
     mut hour: ::core::ffi::c_int,
     mut min: ::core::ffi::c_int,
     mut sec: ::core::ffi::c_int,
     mut us: ::core::ffi::c_int,
     mut h: *mut ::core::ffi::c_double,
 ) {
+    unsafe {
     if hour >= 0 as ::core::ffi::c_int {
         *h = hour as ::core::ffi::c_double
             + min as ::core::ffi::c_double / MINS_PER_HOUR as ::core::ffi::c_double
@@ -261,6 +264,7 @@ pub unsafe fn timelib_hmsf_to_decimal_hour(
             - us as ::core::ffi::c_double
                 / 3600000000 as ::core::ffi::c_longlong as ::core::ffi::c_double;
     };
+    }
 }
 pub fn timelib_hms_to_seconds(
     mut h: timelib_sll,
@@ -527,10 +531,11 @@ static timelib_tolower_map: [::core::ffi::c_uchar; 256] = [
     0xfe as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-pub unsafe fn timelib_strcasecmp(
+pub fn timelib_strcasecmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut len: size_t = 0;
     let mut len1: size_t = strlen(s1);
     let mut len2: size_t = strlen(s2);
@@ -559,12 +564,14 @@ pub unsafe fn timelib_strcasecmp(
         }
     }
     return len1.wrapping_sub(len2) as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn timelib_strncasecmp(
+pub fn timelib_strncasecmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut len: size_t = 0;
     let mut len1: size_t = strlen(s1);
     let mut len2: size_t = strlen(s2);
@@ -601,6 +608,7 @@ pub unsafe fn timelib_strncasecmp(
     return (if length < len1 { length } else { len1 })
         .wrapping_sub((if length < len2 { length } else { len2 }))
         as ::core::ffi::c_int;
+    }
 }
 
 

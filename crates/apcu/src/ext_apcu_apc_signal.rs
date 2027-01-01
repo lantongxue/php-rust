@@ -557,7 +557,8 @@ unsafe fn apc_register_signal(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-pub unsafe fn apc_set_signals() {
+pub fn apc_set_signals() {
+    unsafe {
     if (*apc_signal_info.as_ptr()).installed == 0 as ::core::ffi::c_int {
         if (*apcu_globals.as_ptr()).coredump_unmap {
             apc_register_signal(
@@ -639,8 +640,10 @@ pub unsafe fn apc_set_signals() {
             );
         }
     }
+    }
 }
-pub unsafe fn apc_shutdown_signals() {
+pub fn apc_shutdown_signals() {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*apc_signal_info.as_ptr()).installed > 0 as ::core::ffi::c_int {
         i = 0 as ::core::ffi::c_int;
@@ -650,6 +653,7 @@ pub unsafe fn apc_shutdown_signals() {
         }
         free((*apc_signal_info.as_ptr()).prev as *mut ::core::ffi::c_void);
         (*apc_signal_info.as_ptr()).installed = 0 as ::core::ffi::c_int;
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

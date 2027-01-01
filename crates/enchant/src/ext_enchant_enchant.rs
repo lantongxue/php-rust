@@ -778,10 +778,11 @@ unsafe fn php_enchant_dict_free(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(object);
 }
-pub unsafe fn zm_startup_enchant(
+pub fn zm_startup_enchant(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     enchant_broker_ce.set(register_class_EnchantBroker());
     (*enchant_broker_ce.get()).c2rust_unnamed_0.create_object = Some(
         enchant_broker_create_object
@@ -824,6 +825,7 @@ pub unsafe fn zm_startup_enchant(
     );
     register_enchant_symbols(module_number);
     return SUCCESS;
+    }
 }
 unsafe fn __enumerate_providers_fn(
     name: *const ::core::ffi::c_char,
@@ -833,7 +835,8 @@ unsafe fn __enumerate_providers_fn(
 ) {
     php_info_print_table_row(3 as ::core::ffi::c_int, name, desc, file);
 }
-pub unsafe fn zm_info_enchant(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_enchant(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut pbroker: *mut EnchantBroker = ::core::ptr::null_mut::<EnchantBroker>();
     pbroker = enchant_broker_init();
     php_info_print_table_start();
@@ -859,6 +862,7 @@ pub unsafe fn zm_info_enchant(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     enchant_broker_free(pbroker);
+    }
 }
 pub fn zif_enchant_broker_init(
     mut execute_data: *mut zend_execute_data,

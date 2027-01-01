@@ -226,10 +226,11 @@ pub unsafe extern "C" fn timelib_diff(
     timelib_do_rel_normalize(if php_zend_type_core::value_is_nonzero((*rt).invert) { one } else { two }, rt);
     return rt;
 }
-pub unsafe fn timelib_diff_days(
+pub fn timelib_diff_days(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut days: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if timelib_same_timezone(one, two) != 0 {
         let mut earliest: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
@@ -271,6 +272,7 @@ pub unsafe fn timelib_diff_days(
         ) as ::core::ffi::c_int;
     }
     return days;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_add(

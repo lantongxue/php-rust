@@ -439,10 +439,11 @@ unsafe fn set_ciphers(
         );
     }
 }
-pub unsafe fn _php_event_ssl_ctx_set_private_key(
+pub fn _php_event_ssl_ctx_set_private_key(
     mut ctx: *mut SSL_CTX,
     mut private_key: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if !private_key.is_null() {
         let mut resolved_path_buff_pk: [::core::ffi::c_char; 4096] = [0; 4096];
         if !tsrm_realpath(
@@ -470,12 +471,14 @@ pub unsafe fn _php_event_ssl_ctx_set_private_key(
         }
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn _php_event_ssl_ctx_set_local_cert(
+pub fn _php_event_ssl_ctx_set_local_cert(
     mut ctx: *mut SSL_CTX,
     mut certfile: *const ::core::ffi::c_char,
     mut private_key: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut resolved_path_buff: [::core::ffi::c_char; 4096] = [0; 4096];
     if !tsrm_realpath(certfile, &raw mut resolved_path_buff as *mut ::core::ffi::c_char)
         .is_null()
@@ -515,6 +518,7 @@ pub unsafe fn _php_event_ssl_ctx_set_local_cert(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline]
 unsafe fn set_ssl_ctx_options(mut ectx: *mut php_event_ssl_context_t) {

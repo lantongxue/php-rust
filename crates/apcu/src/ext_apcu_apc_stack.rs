@@ -333,9 +333,10 @@ pub unsafe extern "C" fn apc_stack_pop(
     (*stack).size = (*stack).size.wrapping_sub(1);
     return *(*stack).data.offset((*stack).size as isize);
 }
-pub unsafe fn apc_stack_top(
+pub fn apc_stack_top(
     mut stack: *mut apc_stack_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     '_c2rust_label: {
         if php_zend_type_core::ptr_is_present(stack.is_null()) && php_zend_type_core::value_is_positive((*stack).size) {} else {
             __assert_fail(
@@ -350,6 +351,7 @@ pub unsafe fn apc_stack_top(
         }
     };
     return *(*stack).data.offset((*stack).size.wrapping_sub(1 as size_t) as isize);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_stack_get(

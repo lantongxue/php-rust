@@ -898,11 +898,13 @@ pub fn zif_curl_multi_add_handle(
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
     }
 }
-pub unsafe fn _php_curl_multi_cleanup_list(
+pub fn _php_curl_multi_cleanup_list(
     mut data: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut z_ch: *mut zval = data as *mut zval;
     zval_ptr_dtor(z_ch as *mut zval);
+    }
 }
 unsafe fn curl_compare_objects(
     mut z1: *mut zval,
@@ -2501,7 +2503,8 @@ static curl_multi_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = p
     compare: None,
     get_properties_for: None,
 });
-pub unsafe fn curl_multi_register_handlers() {
+pub fn curl_multi_register_handlers() {
+    unsafe {
     (*curl_multi_ce.get()).c2rust_unnamed_0.create_object = Some(
         curl_multi_create_object
            ,
@@ -2533,6 +2536,7 @@ pub unsafe fn curl_multi_register_handlers() {
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
+    }
 }
 pub const CURL_PUSH_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CURL_PUSH_DENY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

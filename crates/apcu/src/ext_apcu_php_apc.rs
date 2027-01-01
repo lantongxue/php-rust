@@ -548,7 +548,8 @@ pub static apc_str_deletion_time: php_zend_helpers::SyncCell<*mut zend_string> =
 >() as *mut zend_string);
 pub static apc_str_hits: php_zend_helpers::SyncCell<*mut zend_string> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_string>()
     as *mut zend_string);
-pub unsafe fn php_apc_init_globals(mut apcu_globals_0: *mut zend_apcu_globals) {
+pub fn php_apc_init_globals(mut apcu_globals_0: *mut zend_apcu_globals) {
+    unsafe {
     (*apcu_globals_0).initialized = false;
     (*apcu_globals_0).slam_defense = false;
     (*apcu_globals_0).expunge_threshold = 0 as ::core::ffi::c_int
@@ -558,6 +559,7 @@ pub unsafe fn php_apc_init_globals(mut apcu_globals_0: *mut zend_apcu_globals) {
     (*apcu_globals_0).use_request_time = false;
     (*apcu_globals_0).serializer_name = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*apcu_globals_0).entry_level = 0 as ::core::ffi::c_uint;
+    }
 }
 unsafe fn OnUpdateExpungeThreshold(
     mut entry: *mut zend_ini_entry,
@@ -995,10 +997,11 @@ unsafe fn zm_info_apcu(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe fn zm_startup_apcu(
+pub fn zm_startup_apcu(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // NOTE (round 553): ZEND_INIT_MODULE_GLOBALS +
     // REGISTER_INI_ENTRIES stripped here; the harness inits
     // globals and registers ini_entries Once in INI_INIT.
@@ -1275,6 +1278,7 @@ pub unsafe fn zm_startup_apcu(
     }
     apc_iterator_init(module_number);
     return SUCCESS;
+    }
 }
 unsafe fn zm_shutdown_apcu(
     mut type_0: ::core::ffi::c_int,
@@ -1309,10 +1313,11 @@ unsafe fn zm_shutdown_apcu(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe fn zm_activate_apcu(
+pub fn zm_activate_apcu(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*apcu_globals.as_ptr()).request_time = 0 as time_t;
     if (*apcu_globals.as_ptr()).enabled {
         if php_zend_type_core::ptr_is_present((*apcu_globals.as_ptr()).serializer_name.is_null()) {
@@ -1321,6 +1326,7 @@ pub unsafe fn zm_activate_apcu(
         apc_set_signals();
     }
     return SUCCESS;
+    }
 }
 pub fn zif_apcu_clear_cache(
     mut execute_data: *mut zend_execute_data,
@@ -1701,13 +1707,14 @@ pub fn zif_apcu_sma_info(
     apc_sma_free_info(apc_sma.as_ptr(), info);
     }
 }
-pub unsafe fn php_apc_update(
+pub fn php_apc_update(
     mut key: *mut zend_string,
     mut updater: apc_cache_atomic_updater_t,
     mut data: *mut ::core::ffi::c_void,
     mut insert_if_not_found: zend_bool,
     mut ttl: time_t,
 ) -> zend_bool {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*apcu_globals.as_ptr()).serializer_name.is_null()) {
         apc_cache_serializer(apc_user_cache.get(), (*apcu_globals.as_ptr()).serializer_name);
     }
@@ -1719,6 +1726,7 @@ pub unsafe fn php_apc_update(
         insert_if_not_found,
         ttl as zend_long,
     );
+    }
 }
 unsafe fn apc_store_helper(
     mut execute_data: *mut zend_execute_data,

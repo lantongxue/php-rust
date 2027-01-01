@@ -9,10 +9,11 @@ pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
 pub type _zend_bcmath_globals = php_zend_layout::ZendBcmathGlobals<bc_num>;
 pub type zend_bcmath_globals = _zend_bcmath_globals;
-pub unsafe fn bc_is_zero_for_scale(
+pub fn bc_is_zero_for_scale(
     mut num: bc_num,
     mut scale: size_t,
 ) -> bool {
+    unsafe {
     let mut count: size_t = 0;
     let mut nptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -35,8 +36,11 @@ pub unsafe fn bc_is_zero_for_scale(
         count = count.wrapping_sub(1);
     }
     return php_zend_type_core::value_is_zero(count);
+    }
 }
-pub unsafe fn bc_is_zero(mut num: bc_num) -> bool {
+pub fn bc_is_zero(mut num: bc_num) -> bool {
+    unsafe {
     return bc_is_zero_for_scale(num, (*num).n_scale);
+    }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

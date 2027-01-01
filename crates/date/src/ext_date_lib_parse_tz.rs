@@ -2552,12 +2552,14 @@ pub unsafe fn timelib_timezone_identifiers_list(
     *count = (*tzdb).index_size;
     return (*tzdb).index;
 }
-pub unsafe fn timelib_timezone_id_is_valid(
+pub fn timelib_timezone_id_is_valid(
     mut timezone: *const ::core::ffi::c_char,
     mut tzdb: *const timelib_tzdb,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tzf: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
     return seek_to_tz_position(&raw mut tzf, timezone, tzdb);
+    }
 }
 unsafe fn skip_64bit_preamble(
     mut tzf: *mut *const ::core::ffi::c_uchar,
@@ -2734,7 +2736,8 @@ pub unsafe extern "C" fn timelib_tzinfo_dtor(mut tz: *mut timelib_tzinfo) {
     }
     tz = ::core::ptr::null_mut::<timelib_tzinfo>();
 }
-pub unsafe fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *mut timelib_tzinfo {
+pub fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *mut timelib_tzinfo {
+    unsafe {
     let mut tmp: *mut timelib_tzinfo = timelib_tzinfo_ctor((*tz).name);
     (*tmp)._bit32.ttisgmtcnt = (*tz)._bit32.ttisgmtcnt;
     (*tmp)._bit32.ttisstdcnt = (*tz)._bit32.ttisstdcnt;
@@ -3785,12 +3788,14 @@ pub unsafe fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *mut timelib_
         (*tmp).posix_string = _estrdup((*tz).posix_string);
     }
     return tmp;
+    }
 }
-pub unsafe fn timelib_fetch_timezone_offset(
+pub fn timelib_fetch_timezone_offset(
     mut tz: *mut timelib_tzinfo,
     mut ts: timelib_sll,
     mut transition_time: *mut timelib_sll,
 ) -> *mut ttinfo {
+    unsafe {
     let mut left: uint32_t = 0;
     let mut right: uint32_t = 0;
     if php_zend_type_core::value_is_zero((*tz).bit64.timecnt) || php_zend_type_core::ptr_is_absent((*tz).trans.is_null()) {
@@ -3846,6 +3851,7 @@ pub unsafe fn timelib_fetch_timezone_offset(
     return (*tz)
         .type_0
         .offset(*(*tz).trans_idx.offset(left as isize) as isize) as *mut ttinfo;
+    }
 }
 unsafe fn fetch_leaptime_offset(
     mut tz: *mut timelib_tzinfo,
@@ -3902,13 +3908,14 @@ pub unsafe extern "C" fn timelib_get_time_zone_info(
     };
     return tmp;
 }
-pub unsafe fn timelib_get_time_zone_offset_info(
+pub fn timelib_get_time_zone_offset_info(
     mut ts: timelib_sll,
     mut tz: *mut timelib_tzinfo,
     mut offset: *mut int32_t,
     mut transition_time: *mut timelib_sll,
     mut is_dst: *mut ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut to: *mut ttinfo = ::core::ptr::null_mut::<ttinfo>();
     let mut tmp_transition_time: timelib_sll = 0;
     if php_zend_type_core::ptr_is_absent(tz.is_null()) {
@@ -3928,6 +3935,7 @@ pub unsafe fn timelib_get_time_zone_offset_info(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_get_current_offset(mut t: *mut timelib_time) -> timelib_sll {
@@ -3947,10 +3955,11 @@ pub unsafe extern "C" fn timelib_get_current_offset(mut t: *mut timelib_time) ->
         _ => return 0 as timelib_sll,
     };
 }
-pub unsafe fn timelib_same_timezone(
+pub fn timelib_same_timezone(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*one).zone_type != (*two).zone_type {
         return 0 as ::core::ffi::c_int;
     }
@@ -3970,6 +3979,7 @@ pub unsafe fn timelib_same_timezone(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub static timezonedb_idx_builtin: php_zend_helpers::SyncStatic<[timelib_tzdb_index_entry; 598]> = php_zend_helpers::SyncStatic([
     _timelib_tzdb_index_entry {

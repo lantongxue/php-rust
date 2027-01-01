@@ -202,12 +202,13 @@ unsafe fn bc_standard_raise(
     _efree(buf as *mut ::core::ffi::c_void);
     return power;
 }
-pub unsafe fn bc_raise(
+pub fn bc_raise(
     mut base: bc_num,
     mut exponent: ::core::ffi::c_long,
     mut result: *mut bc_num,
     mut scale: size_t,
 ) -> bc_raise_status {
+    unsafe {
     let mut rscale: size_t = 0;
     let mut is_neg: bool = false;
     if exponent == 0 as ::core::ffi::c_long {
@@ -317,19 +318,22 @@ pub unsafe fn bc_raise(
         }
     }
     return BC_RAISE_STATUS_OK;
+    }
 }
-pub unsafe fn bc_raise_bc_exponent(
+pub fn bc_raise_bc_exponent(
     mut base: bc_num,
     mut expo: bc_num,
     mut result: *mut bc_num,
     mut scale: size_t,
 ) {
+    unsafe {
     let mut exponent: ::core::ffi::c_long = bc_num2long(expo);
     exponent == 0 as ::core::ffi::c_long
         && ((*expo).n_len > 1 as size_t
             || *(*expo).n_value.offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int != 0 as ::core::ffi::c_int);
     bc_raise(base, exponent, result, scale);
+    }
 }
 pub const BC_VECTOR_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 use php_zend_helpers::bc_partial_convert_to_vector;

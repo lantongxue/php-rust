@@ -29,13 +29,14 @@ pub const EXPO_IS_NEGATIVE: raise_mod_status = 3;
 pub const EXPO_HAS_FRACTIONAL: raise_mod_status = 2;
 pub const BASE_HAS_FRACTIONAL: raise_mod_status = 1;
 pub const OK: raise_mod_status = 0;
-pub unsafe fn bc_raisemod(
+pub fn bc_raisemod(
     mut base: bc_num,
     mut expo: bc_num,
     mut mod_0: bc_num,
     mut result: *mut bc_num,
     mut scale: size_t,
 ) -> raise_mod_status {
+    unsafe {
     let mut power: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut exponent: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut modulus: bc_num = ::core::ptr::null_mut::<bc_struct>();
@@ -94,6 +95,7 @@ pub unsafe fn bc_raisemod(
     _bc_free_num_ex(&raw mut parity, false);
     *result = temp;
     return OK;
+    }
 }
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::bc_copy_num;

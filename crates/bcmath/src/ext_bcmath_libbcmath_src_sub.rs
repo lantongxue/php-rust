@@ -14,11 +14,12 @@ pub type bcmath_compare_result = ::core::ffi::c_int;
 pub const BCMATH_RIGHT_GREATER: bcmath_compare_result = -1;
 pub const BCMATH_LEFT_GREATER: bcmath_compare_result = 1;
 pub const BCMATH_EQUAL: bcmath_compare_result = 0;
-pub unsafe fn bc_sub(
+pub fn bc_sub(
     mut n1: bc_num,
     mut n2: bc_num,
     mut scale_min: size_t,
 ) -> bc_num {
+    unsafe {
     let mut diff: bc_num = ::core::ptr::null_mut::<bc_struct>();
     if (*n1).n_sign as ::core::ffi::c_uint != (*n2).n_sign as ::core::ffi::c_uint {
         diff = _bc_do_add(n1, n2);
@@ -63,6 +64,7 @@ pub unsafe fn bc_sub(
         }
     }
     return diff;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

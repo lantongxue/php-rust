@@ -326,7 +326,7 @@ unsafe fn sma_deallocate(
     link_free_block_at_start(smaheader, cur);
     return size;
 }
-pub unsafe fn apc_sma_init(
+pub fn apc_sma_init(
     mut sma: *mut apc_sma_t,
     mut data: *mut *mut ::core::ffi::c_void,
     mut expunge: apc_sma_expunge_f,
@@ -335,6 +335,7 @@ pub unsafe fn apc_sma_init(
     mut mask: *mut ::core::ffi::c_char,
     mut hugepage_size: zend_long,
 ) {
+    unsafe {
     if (*sma).initialized {
         return;
     }
@@ -426,8 +427,10 @@ pub unsafe fn apc_sma_init(
         .offset_from(smaheader as *mut ::core::ffi::c_char) as ::core::ffi::c_long
         as size_t;
     (*last).prev_size = (*empty).size;
+    }
 }
-pub unsafe fn apc_sma_detach(mut sma: *mut apc_sma_t) {
+pub fn apc_sma_detach(mut sma: *mut apc_sma_t) {
+    unsafe {
     '_c2rust_label: {
         if (*sma).initialized {} else {
             __assert_fail(
@@ -442,6 +445,7 @@ pub unsafe fn apc_sma_detach(mut sma: *mut apc_sma_t) {
     };
     (*sma).initialized = false;
     apc_unmap((*sma).shmaddr, (*sma).size);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_sma_malloc(
@@ -769,10 +773,11 @@ pub unsafe fn apc_sma_check_avail(
             .wrapping_add(ZEND_MM_ALIGNMENT)
             .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK;
 }
-pub unsafe fn apc_sma_check_avail_contiguous(
+pub fn apc_sma_check_avail_contiguous(
     mut sma: *mut apc_sma_t,
     mut size: size_t,
 ) -> zend_bool {
+    unsafe {
     let mut realsize: size_t = size
         .wrapping_add(
             (::core::mem::size_of::<block_t>() as size_t)
@@ -806,12 +811,14 @@ pub unsafe fn apc_sma_check_avail_contiguous(
     }
     apc_mutex_unlock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock);
     return false;
+    }
 }
-pub unsafe fn apc_sma_defrag(
+pub fn apc_sma_defrag(
     mut sma: *mut apc_sma_t,
     mut data: *mut ::core::ffi::c_void,
     mut move_0: apc_sma_move_f,
 ) {
+    unsafe {
     let mut smaheader: *mut sma_header_t = (*sma).shmaddr as *mut sma_header_t;
     let mut cur: *mut block_t = (smaheader as *mut ::core::ffi::c_char)
         .offset(
@@ -906,6 +913,7 @@ pub unsafe fn apc_sma_defrag(
     }
     (*smaheader).avail = (*smaheader).avail.wrapping_add(reclaimed_size);
     apc_mutex_unlock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -1135,10 +1135,12 @@ pub fn zif_curl_share_init_persistent(
     zval_ptr_dtor(&raw mut share_opts_prop);
     }
 }
-pub unsafe fn curl_share_free_persistent_curlsh(mut data: *mut zval) {
+pub fn curl_share_free_persistent_curlsh(mut data: *mut zval) {
+    unsafe {
     let mut handle: *mut ::core::ffi::c_void = (*data).value.ptr
         as *mut ::core::ffi::c_void;
     curl_share_cleanup(handle);
+    }
 }
 unsafe fn curl_share_create_object(
     mut class_type: *mut zend_class_entry,
@@ -1161,10 +1163,12 @@ unsafe fn curl_share_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-pub unsafe fn curl_share_free_obj(mut object: *mut zend_object) {
+pub fn curl_share_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut sh: *mut php_curlsh = curl_share_from_obj(object);
     curl_share_cleanup((*sh).share);
     zend_object_std_dtor(&raw mut (*sh).std);
+    }
 }
 static curl_share_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -1194,7 +1198,8 @@ static curl_share_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = p
     compare: None,
     get_properties_for: None,
 });
-pub unsafe fn curl_share_register_handlers() {
+pub fn curl_share_register_handlers() {
+    unsafe {
     (*curl_share_ce.get()).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
            ,
@@ -1218,6 +1223,7 @@ pub unsafe fn curl_share_register_handlers() {
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
+    }
 }
 static curl_share_persistent_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -1257,7 +1263,8 @@ unsafe fn curl_share_persistent_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-pub unsafe fn curl_share_persistent_register_handlers() {
+pub fn curl_share_persistent_register_handlers() {
+    unsafe {
     (*curl_share_persistent_ce.get()).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
            ,
@@ -1279,6 +1286,7 @@ pub unsafe fn curl_share_persistent_register_handlers() {
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

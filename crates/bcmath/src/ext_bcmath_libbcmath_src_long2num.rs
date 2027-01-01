@@ -19,7 +19,8 @@ pub const BC_LONG_MAX_DIGITS: usize = (::core::mem::size_of::<
     [::core::ffi::c_char; 20],
 >() as usize)
     .wrapping_sub(1 as usize);
-pub unsafe fn bc_long2num(mut lval: zend_long) -> bc_num {
+pub fn bc_long2num(mut lval: zend_long) -> bc_num {
+    unsafe {
     let mut num: bc_num = ::core::ptr::null_mut::<bc_struct>();
     if (php_zend_type_core::value_is_zero(lval)) {
         num = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
@@ -69,6 +70,7 @@ pub unsafe fn bc_long2num(mut lval: zend_long) -> bc_num {
         PLUS as ::core::ffi::c_int
     }) as sign;
     return num;
+    }
 }
 pub const BASE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 use php_zend_helpers::bc_copy_num;

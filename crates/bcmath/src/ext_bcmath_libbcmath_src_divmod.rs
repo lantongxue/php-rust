@@ -12,13 +12,14 @@ pub const MINUS: sign = 1;
 pub const PLUS: sign = 0;
 pub type bc_struct = php_zend_layout::BcStruct<sign>;
 pub type bc_num = *mut bc_struct;
-pub unsafe fn bc_divmod(
+pub fn bc_divmod(
     mut num1: bc_num,
     mut num2: bc_num,
     mut quot: *mut bc_num,
     mut rem: *mut bc_num,
     mut scale: size_t,
 ) -> bool {
+    unsafe {
     let mut quotient: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut temp: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut rscale: size_t = 0;
@@ -52,14 +53,17 @@ pub unsafe fn bc_divmod(
         (**rem).n_scale = 0 as size_t;
     }
     return true_0 != 0;
+    }
 }
-pub unsafe fn bc_modulo(
+pub fn bc_modulo(
     mut num1: bc_num,
     mut num2: bc_num,
     mut result: *mut bc_num,
     mut scale: size_t,
 ) -> bool {
+    unsafe {
     return bc_divmod(num1, num2, ::core::ptr::null_mut::<bc_num>(), result, scale);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

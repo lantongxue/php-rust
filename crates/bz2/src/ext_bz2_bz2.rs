@@ -832,11 +832,12 @@ unsafe fn php_bz2_bzdopen(
     }
     return bz;
 }
-pub unsafe fn _php_stream_bz2open_from_BZFILE(
+pub fn _php_stream_bz2open_from_BZFILE(
     mut bz: *mut ::core::ffi::c_void,
     mut mode: *const ::core::ffi::c_char,
     mut innerstream: *mut php_stream,
 ) -> *mut php_stream {
+    unsafe {
     let mut self_0: *mut php_bz2_stream_data_t = ::core::ptr::null_mut::<
         php_bz2_stream_data_t,
     >();
@@ -972,8 +973,9 @@ pub unsafe fn _php_stream_bz2open_from_BZFILE(
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
     );
+    }
 }
-pub unsafe fn _php_stream_bz2open(
+pub fn _php_stream_bz2open(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -981,6 +983,7 @@ pub unsafe fn _php_stream_bz2open(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut retstream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut path_copy: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1052,6 +1055,7 @@ pub unsafe fn _php_stream_bz2open(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return ::core::ptr::null_mut::<php_stream>();
+    }
 }
 static bzip2_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
@@ -1078,10 +1082,11 @@ pub static php_stream_bzip2_wrapper: php_zend_helpers::SyncStatic<php_stream_wra
         is_url: 0 as ::core::ffi::c_int,
     }
 });
-pub unsafe fn zm_startup_bz2(
+pub fn zm_startup_bz2(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_register_url_stream_wrapper(
         b"compress.bzip2\0" as *const u8 as *const ::core::ffi::c_char,
         &raw const php_stream_bzip2_wrapper as *const _,
@@ -1091,6 +1096,7 @@ pub unsafe fn zm_startup_bz2(
         &raw const php_bz2_filter_factory,
     );
     return SUCCESS;
+    }
 }
 unsafe fn zm_shutdown_bz2(
     mut type_0: ::core::ffi::c_int,
