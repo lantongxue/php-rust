@@ -3065,17 +3065,21 @@ unsafe fn dom_import_simplexml_common(
         return;
     };
 }
-pub unsafe fn zif_dom_import_simplexml(
+pub fn zif_dom_import_simplexml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     dom_import_simplexml_common(execute_data, return_value, PHP_LIBXML_CLASS_LEGACY);
+    }
 }
-pub unsafe fn zif_Dom_import_simplexml(
+pub fn zif_Dom_import_simplexml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     dom_import_simplexml_common(execute_data, return_value, PHP_LIBXML_CLASS_MODERN);
+    }
 }
 pub unsafe fn php_dom_update_document_after_clone(
     mut original: *mut dom_object,

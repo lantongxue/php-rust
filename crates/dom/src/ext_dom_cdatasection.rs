@@ -254,10 +254,11 @@ pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe fn zim_DOMCdataSection___construct(
+pub fn zim_DOMCdataSection___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut nodep: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut oldnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
@@ -293,6 +294,7 @@ pub unsafe fn zim_DOMCdataSection___construct(
         nodep,
         intern as *mut ::core::ffi::c_void,
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

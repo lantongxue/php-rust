@@ -734,10 +734,11 @@ unsafe fn listener_error_cb(
             as *mut zval,
     );
 }
-pub unsafe fn zim_EventListener___construct(
+pub fn zim_EventListener___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut listener: *mut evconnlistener = ::core::ptr::null_mut::<evconnlistener>();
     let mut zself: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
@@ -885,33 +886,39 @@ pub unsafe fn zim_EventListener___construct(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_EventListener___sleep(
+pub fn zim_EventListener___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception_ex(
         php_event_get_exception(),
         0 as zend_long,
         b"EventListener instances are not serializable\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_EventListener___wakeup(
+pub fn zim_EventListener___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception_ex(
         php_event_get_exception(),
         0 as zend_long,
         b"EventListener instances are not serializable\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_EventListener_free(
+pub fn zim_EventListener_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut self_0: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -943,11 +950,13 @@ pub unsafe fn zim_EventListener_free(
         (*l).listener = ::core::ptr::null_mut::<evconnlistener>();
         php_event_unbind_base_obj(&raw mut (*l).base_obj);
     }
+    }
 }
-pub unsafe fn zim_EventListener_enable(
+pub fn zim_EventListener_enable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zlistener: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -989,11 +998,13 @@ pub unsafe fn zim_EventListener_enable(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventListener_disable(
+pub fn zim_EventListener_disable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zlistener: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1035,11 +1046,13 @@ pub unsafe fn zim_EventListener_disable(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventListener_setCallback(
+pub fn zim_EventListener_setCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut l: *mut php_event_listener_t = ::core::ptr::null_mut::<
         php_event_listener_t,
     >();
@@ -1109,11 +1122,13 @@ pub unsafe fn zim_EventListener_setCallback(
     }
     php_event_replace_callback(&raw mut (*l).cb, &raw mut fci.function_name);
     php_event_replace_zval(&raw mut (*l).data, zarg);
+    }
 }
-pub unsafe fn zim_EventListener_setErrorCallback(
+pub fn zim_EventListener_setErrorCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut l: *mut php_event_listener_t = ::core::ptr::null_mut::<
         php_event_listener_t,
     >();
@@ -1187,11 +1202,13 @@ pub unsafe fn zim_EventListener_setErrorCallback(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_EventListener_getBase(
+pub fn zim_EventListener_getBase(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut l: *mut php_event_listener_t = ::core::ptr::null_mut::<
         php_event_listener_t,
     >();
@@ -1237,11 +1254,13 @@ pub unsafe fn zim_EventListener_getBase(
     };
     (*b).base = evconnlistener_get_base((*l).listener);
     (*b).internal = 1 as ::core::ffi::c_int != 0;
+    }
 }
-pub unsafe fn zim_EventListener_getSocketName(
+pub fn zim_EventListener_getSocketName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut l: *mut php_event_listener_t = ::core::ptr::null_mut::<
         php_event_listener_t,
     >();
@@ -1289,6 +1308,7 @@ pub unsafe fn zim_EventListener_getSocketName(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

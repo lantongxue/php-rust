@@ -561,10 +561,11 @@ pub unsafe fn dom_mark_namespaces_as_attributes_too(
         );
     }
 }
-pub unsafe fn zim_Dom_XMLDocument_createEmpty(
+pub fn zim_Dom_XMLDocument_createEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut version: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -615,6 +616,7 @@ pub unsafe fn zim_Dom_XMLDocument_createEmpty(
         ) as *mut php_libxml_private_data_header;
         return;
     };
+    }
 }
 unsafe fn load_from_helper(
     mut execute_data: *mut zend_execute_data,
@@ -786,17 +788,21 @@ pub unsafe fn dom_document_convert_to_modern(
     ) as *mut php_libxml_private_data_header;
     dom_mark_namespaces_as_attributes_too(ns_mapper, lxml_doc);
 }
-pub unsafe fn zim_Dom_XMLDocument_createFromString(
+pub fn zim_Dom_XMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     load_from_helper(execute_data, return_value, DOM_LOAD_STRING as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zim_Dom_XMLDocument_createFromFile(
+pub fn zim_Dom_XMLDocument_createFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     load_from_helper(execute_data, return_value, DOM_LOAD_FILE as ::core::ffi::c_int);
+    }
 }
 use crate::ext_dom_inner_outer_html_mixin::dom_write_smart_str as php_new_dom_write_smart_str;
 unsafe fn get_private_data_from_node(

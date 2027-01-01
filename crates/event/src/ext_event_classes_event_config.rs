@@ -178,10 +178,11 @@ use php_zend_helpers::zval_get_type;
 
 use php_zend_helpers::php_event_config_fetch_object;
 
-pub unsafe fn zim_EventConfig___construct(
+pub fn zim_EventConfig___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut cfg: *mut php_event_config_t = ::core::ptr::null_mut::<php_event_config_t>();
     if (if ((*execute_data).This.u2.num_args == 0 as uint32_t) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -218,33 +219,39 @@ pub unsafe fn zim_EventConfig___construct(
         ::core::ptr::null_mut::<php_event_config_t>()
     };
     (*cfg).ptr = event_config_new();
+    }
 }
-pub unsafe fn zim_EventConfig___sleep(
+pub fn zim_EventConfig___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception_ex(
         php_event_get_exception(),
         0 as zend_long,
         b"EventConfig instances are not serializable\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_EventConfig___wakeup(
+pub fn zim_EventConfig___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception_ex(
         php_event_get_exception(),
         0 as zend_long,
         b"EventConfig instances are not serializable\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_EventConfig_avoidMethod(
+pub fn zim_EventConfig_avoidMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zcfg: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -276,11 +283,13 @@ pub unsafe fn zim_EventConfig_avoidMethod(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventConfig_requireFeatures(
+pub fn zim_EventConfig_requireFeatures(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zcfg: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -308,11 +317,13 @@ pub unsafe fn zim_EventConfig_requireFeatures(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventConfig_setMaxDispatchInterval(
+pub fn zim_EventConfig_setMaxDispatchInterval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zcfg: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -359,11 +370,13 @@ pub unsafe fn zim_EventConfig_setMaxDispatchInterval(
             min_priority as ::core::ffi::c_int,
         );
     };
+    }
 }
-pub unsafe fn zim_EventConfig_setFlags(
+pub fn zim_EventConfig_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut flags: zend_long = 0;
     let mut cfg: *mut php_event_config_t = ::core::ptr::null_mut::<php_event_config_t>();
     if zend_parse_parameters(
@@ -402,6 +415,7 @@ pub unsafe fn zim_EventConfig_setFlags(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

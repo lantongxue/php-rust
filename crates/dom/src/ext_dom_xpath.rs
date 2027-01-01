@@ -931,21 +931,25 @@ unsafe fn dom_xpath_construct(
         docp,
     );
 }
-pub unsafe fn zim_DOMXPath___construct(
+pub fn zim_DOMXPath___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     dom_xpath_construct(execute_data, return_value, dom_document_class_entry.get());
+    }
 }
-pub unsafe fn zim_Dom_XPath___construct(
+pub fn zim_Dom_XPath___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     dom_xpath_construct(
         execute_data,
         return_value,
         dom_abstract_base_document_class_entry.get(),
     );
+    }
 }
 pub unsafe fn dom_xpath_document_read(
     mut obj: *mut dom_object,
@@ -990,10 +994,11 @@ pub unsafe fn dom_xpath_register_node_ns_write(
     (*php_xpath_obj_from_dom_obj(obj)).register_node_ns = zend_is_true(newval);
     return SUCCESS;
 }
-pub unsafe fn zim_DOMXPath_registerNamespace(
+pub fn zim_DOMXPath_registerNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prefix_len: size_t = 0;
     let mut ns_uri_len: size_t = 0;
     let mut prefix: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
@@ -1029,6 +1034,7 @@ pub unsafe fn zim_DOMXPath_registerNamespace(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn php_xpath_eval(
     mut execute_data: *mut zend_execute_data,
@@ -1348,34 +1354,43 @@ unsafe fn php_xpath_eval(
     }
     xmlXPathFreeObject(xpathobjp);
 }
-pub unsafe fn zim_DOMXPath_query(
+pub fn zim_DOMXPath_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_QUERY, false_0 != 0);
+    }
 }
-pub unsafe fn zim_Dom_XPath_query(
+pub fn zim_Dom_XPath_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_QUERY, true_0 != 0);
+    }
 }
-pub unsafe fn zim_DOMXPath_evaluate(
+pub fn zim_DOMXPath_evaluate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_EVALUATE, false_0 != 0);
+    }
 }
-pub unsafe fn zim_Dom_XPath_evaluate(
+pub fn zim_Dom_XPath_evaluate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_EVALUATE, true_0 != 0);
+    }
 }
-pub unsafe fn zim_DOMXPath_registerPhpFunctions(
+pub fn zim_DOMXPath_registerPhpFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut dom_xpath_object = php_xpath_obj_from_obj(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -1460,6 +1475,7 @@ pub unsafe fn zim_DOMXPath_registerPhpFunctions(
         PHP_DOM_XPATH_CALLBACK_NAME_VALIDATE_NULLS,
         None,
     );
+    }
 }
 unsafe fn dom_xpath_register_func_in_ctx(
     mut ctxt: *mut ::core::ffi::c_void,
@@ -1476,10 +1492,11 @@ unsafe fn dom_xpath_register_func_in_ctx(
         ),
     );
 }
-pub unsafe fn zim_DOMXPath_registerPhpFunctionNS(
+pub fn zim_DOMXPath_registerPhpFunctionNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut dom_xpath_object = php_xpath_obj_from_obj(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -1679,11 +1696,13 @@ pub unsafe fn zim_DOMXPath_registerPhpFunctionNS(
     {
         zend_release_fcall_info_cache(&raw mut fcc);
     }
+    }
 }
-pub unsafe fn zim_DOMXPath_quote(
+pub fn zim_DOMXPath_quote(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut input: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1830,6 +1849,7 @@ pub unsafe fn zim_DOMXPath_quote(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

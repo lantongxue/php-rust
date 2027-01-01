@@ -373,10 +373,11 @@ pub unsafe fn dom_nodelist_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe fn zim_DOMNodeList_count(
+pub fn zim_DOMNodeList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -389,11 +390,13 @@ pub unsafe fn zim_DOMNodeList_count(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = php_dom_get_nodelist_length(intern);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_DOMNodeList_item(
+pub fn zim_DOMNodeList_item(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -470,11 +473,13 @@ pub unsafe fn zim_DOMNodeList_item(
     );
     let mut objmap: *mut dom_nnodemap_object = (*intern).ptr as *mut dom_nnodemap_object;
     php_dom_obj_map_get_item_into_zval(objmap, index, return_value);
+    }
 }
-pub unsafe fn zim_DOMNodeList_getIterator(
+pub fn zim_DOMNodeList_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -482,6 +487,7 @@ pub unsafe fn zim_DOMNodeList_getIterator(
         return;
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn dom_modern_nodelist_get_index(

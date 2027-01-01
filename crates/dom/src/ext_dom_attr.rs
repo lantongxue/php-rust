@@ -296,10 +296,11 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe fn zim_DOMAttr___construct(
+pub fn zim_DOMAttr___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut nodep: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut oldnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
@@ -348,6 +349,7 @@ pub unsafe fn zim_DOMAttr___construct(
         nodep as xmlNodePtr,
         intern as *mut ::core::ffi::c_void,
     );
+    }
 }
 pub unsafe fn dom_attr_name_read(
     mut obj: *mut dom_object,
@@ -460,10 +462,11 @@ pub unsafe fn dom_attr_schema_type_info_read(
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
 }
-pub unsafe fn zim_DOMAttr_isId(
+pub fn zim_DOMAttr_isId(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut attrp: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -489,6 +492,7 @@ pub unsafe fn zim_DOMAttr_isId(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 pub unsafe fn dom_compare_value(
     mut attr: *const xmlAttr,

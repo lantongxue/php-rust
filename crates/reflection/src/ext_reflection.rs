@@ -4403,20 +4403,23 @@ unsafe fn get_parameter_default(
         return SUCCESS;
     };
 }
-pub unsafe fn zim_ReflectionClass___clone(
+pub fn zim_ReflectionClass___clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception(
         reflection_exception_ptr.get(),
         b"Cannot clone object using __clone()\0" as *const u8 as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
-pub unsafe fn zim_Reflection_getModifierNames(
+pub fn zim_Reflection_getModifierNames(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut modifiers: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -4457,11 +4460,13 @@ pub unsafe fn zim_Reflection_getModifierNames(
             );
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionFunction___toString(
+pub fn zim_ReflectionFunction___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut str: smart_str = smart_str {
@@ -4505,11 +4510,13 @@ pub unsafe fn zim_ReflectionFunction___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getName(
+pub fn zim_ReflectionFunctionAbstract_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4543,11 +4550,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getName(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_isClosure(
+pub fn zim_ReflectionFunctionAbstract_isClosure(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4580,11 +4589,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_isClosure(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getClosureThis(
+pub fn zim_ReflectionFunctionAbstract_getClosureThis(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut closure_this: *mut zval = ::core::ptr::null_mut::<zval>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4619,11 +4630,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getClosureThis(
             return;
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getClosureScopeClass(
+pub fn zim_ReflectionFunctionAbstract_getClosureScopeClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut closure_func: *const zend_function = ::core::ptr::null::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4653,11 +4666,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getClosureScopeClass(
             zend_reflection_class_factory((*closure_func).common.scope, return_value);
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getClosureCalledClass(
+pub fn zim_ReflectionFunctionAbstract_getClosureCalledClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -4708,11 +4723,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getClosureCalledClass(
             );
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getClosureUsedVariables(
+pub fn zim_ReflectionFunctionAbstract_getClosureUsedVariables(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut closure_func: *const zend_function = ::core::ptr::null::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4799,11 +4816,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getClosureUsedVariables(
             opline = opline.offset(1);
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionFunction_getClosure(
+pub fn zim_ReflectionFunction_getClosure(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4844,11 +4863,13 @@ pub unsafe fn zim_ReflectionFunction_getClosure(
             ::core::ptr::null_mut::<zval>(),
         );
     };
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_isInternal(
+pub fn zim_ReflectionFunctionAbstract_isInternal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4879,11 +4900,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_isInternal(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_isUserDefined(
+pub fn zim_ReflectionFunctionAbstract_isUserDefined(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4914,11 +4937,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_isUserDefined(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunction_isAnonymous(
+pub fn zim_ReflectionFunction_isAnonymous(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -4952,11 +4977,13 @@ pub unsafe fn zim_ReflectionFunction_isAnonymous(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunction_isDisabled(
+pub fn zim_ReflectionFunction_isDisabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -4965,11 +4992,13 @@ pub unsafe fn zim_ReflectionFunction_isDisabled(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getFileName(
+pub fn zim_ReflectionFunctionAbstract_getFileName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5007,11 +5036,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getFileName(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getStartLine(
+pub fn zim_ReflectionFunctionAbstract_getStartLine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5043,11 +5074,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getStartLine(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getEndLine(
+pub fn zim_ReflectionFunctionAbstract_getEndLine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5079,11 +5112,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getEndLine(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getDocComment(
+pub fn zim_ReflectionFunctionAbstract_getDocComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5140,11 +5175,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getDocComment(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getAttributes(
+pub fn zim_ReflectionFunctionAbstract_getAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut target: uint32_t = 0;
@@ -5184,11 +5221,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getAttributes(
             ::core::ptr::null_mut::<zend_string>()
         },
     );
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getStaticVariables(
+pub fn zim_ReflectionFunctionAbstract_getStaticVariables(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5265,11 +5304,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getStaticVariables(
         (*__z_0).u1.type_info = IS_ARRAY as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionFunction_invoke(
+pub fn zim_ReflectionFunction_invoke(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5386,11 +5427,13 @@ pub unsafe fn zim_ReflectionFunction_invoke(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_ReflectionFunction_invokeArgs(
+pub fn zim_ReflectionFunction_invokeArgs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5471,11 +5514,13 @@ pub unsafe fn zim_ReflectionFunction_invokeArgs(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_returnsReference(
+pub fn zim_ReflectionFunctionAbstract_returnsReference(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5508,11 +5553,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_returnsReference(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getNumberOfParameters(
+pub fn zim_ReflectionFunctionAbstract_getNumberOfParameters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut num_args: uint32_t = 0;
@@ -5545,11 +5592,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getNumberOfParameters(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = num_args as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getNumberOfRequiredParameters(
+pub fn zim_ReflectionFunctionAbstract_getNumberOfRequiredParameters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5577,11 +5626,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getNumberOfRequiredParameters(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*fptr).common.required_num_args as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getParameters(
+pub fn zim_ReflectionFunctionAbstract_getParameters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut i: uint32_t = 0;
@@ -5658,11 +5709,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getParameters(
         arg_info = arg_info.offset(1);
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getExtension(
+pub fn zim_ReflectionFunctionAbstract_getExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut internal: *mut zend_internal_function =
@@ -5700,11 +5753,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getExtension(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getExtensionName(
+pub fn zim_ReflectionFunctionAbstract_getExtensionName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut internal: *mut zend_internal_function =
@@ -5748,11 +5803,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getExtensionName(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionGenerator___construct(
+pub fn zim_ReflectionGenerator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
@@ -5778,11 +5835,13 @@ pub unsafe fn zim_ReflectionGenerator___construct(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*intern).ce = zend_ce_generator.get();
+    }
 }
-pub unsafe fn zim_ReflectionGenerator_getTrace(
+pub fn zim_ReflectionGenerator_getTrace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut options: zend_long = DEBUG_BACKTRACE_PROVIDE_OBJECT as zend_long;
     let mut generator: *mut zend_generator =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
@@ -5834,11 +5893,13 @@ pub unsafe fn zim_ReflectionGenerator_getTrace(
     (*executor_globals.as_ptr()).current_execute_data = ex_backup as *mut _zend_execute_data;
     (*(*root_generator).execute_data).prev_execute_data = root_prev;
     (*(*generator).execute_data).prev_execute_data = cur_prev;
+    }
 }
-pub unsafe fn zim_ReflectionGenerator_getExecutingLine(
+pub fn zim_ReflectionGenerator_getExecutingLine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -5864,11 +5925,13 @@ pub unsafe fn zim_ReflectionGenerator_getExecutingLine(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*(*ex).opline).lineno as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionGenerator_getExecutingFile(
+pub fn zim_ReflectionGenerator_getExecutingFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -5900,11 +5963,13 @@ pub unsafe fn zim_ReflectionGenerator_getExecutingFile(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionGenerator_getFunction(
+pub fn zim_ReflectionGenerator_getFunction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -5940,11 +6005,13 @@ pub unsafe fn zim_ReflectionGenerator_getFunction(
     } else {
         reflection_function_factory(func, ::core::ptr::null_mut::<zval>(), return_value);
     };
+    }
 }
-pub unsafe fn zim_ReflectionGenerator_getThis(
+pub fn zim_ReflectionGenerator_getThis(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -5978,11 +6045,13 @@ pub unsafe fn zim_ReflectionGenerator_getThis(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionGenerator_getExecutingGenerator(
+pub fn zim_ReflectionGenerator_getExecutingGenerator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -6012,11 +6081,13 @@ pub unsafe fn zim_ReflectionGenerator_getExecutingGenerator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionGenerator_isClosed(
+pub fn zim_ReflectionGenerator_isClosed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut generator: *mut zend_generator =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -6031,11 +6102,13 @@ pub unsafe fn zim_ReflectionGenerator_isClosed(
         return;
     }
     (*return_value).u1.type_info = (if php_zend_type_core::ptr_is_absent(ex.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter___toString(
+pub fn zim_ReflectionParameter___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     let mut str: smart_str = smart_str {
@@ -6081,11 +6154,13 @@ pub unsafe fn zim_ReflectionParameter___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_getName(
+pub fn zim_ReflectionParameter_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6131,11 +6206,13 @@ pub unsafe fn zim_ReflectionParameter_getName(
         }
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionParameter_getDeclaringFunction(
+pub fn zim_ReflectionParameter_getDeclaringFunction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6182,11 +6259,13 @@ pub unsafe fn zim_ReflectionParameter_getDeclaringFunction(
             return_value,
         );
     };
+    }
 }
-pub unsafe fn zim_ReflectionParameter_getDeclaringClass(
+pub fn zim_ReflectionParameter_getDeclaringClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6214,11 +6293,13 @@ pub unsafe fn zim_ReflectionParameter_getDeclaringClass(
     if !(*(*param).fptr).common.scope.is_null() {
         zend_reflection_class_factory((*(*param).fptr).common.scope, return_value);
     }
+    }
 }
-pub unsafe fn zim_ReflectionParameter_getClass(
+pub fn zim_ReflectionParameter_getClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -6312,11 +6393,13 @@ pub unsafe fn zim_ReflectionParameter_getClass(
         }
         zend_reflection_class_factory(ce, return_value);
     }
+    }
 }
-pub unsafe fn zim_ReflectionParameter_hasType(
+pub fn zim_ReflectionParameter_hasType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6349,11 +6432,13 @@ pub unsafe fn zim_ReflectionParameter_hasType(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_getType(
+pub fn zim_ReflectionParameter_getType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6387,11 +6472,13 @@ pub unsafe fn zim_ReflectionParameter_getType(
         return_value,
         true,
     );
+    }
 }
-pub unsafe fn zim_ReflectionParameter_isArray(
+pub fn zim_ReflectionParameter_isArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     let mut type_mask: uint32_t = 0;
@@ -6431,11 +6518,13 @@ pub unsafe fn zim_ReflectionParameter_isArray(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_isCallable(
+pub fn zim_ReflectionParameter_isCallable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     let mut type_mask: uint32_t = 0;
@@ -6470,11 +6559,13 @@ pub unsafe fn zim_ReflectionParameter_isCallable(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_allowsNull(
+pub fn zim_ReflectionParameter_allowsNull(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6508,11 +6599,13 @@ pub unsafe fn zim_ReflectionParameter_allowsNull(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_isPassedByReference(
+pub fn zim_ReflectionParameter_isPassedByReference(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6546,11 +6639,13 @@ pub unsafe fn zim_ReflectionParameter_isPassedByReference(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_canBePassedByValue(
+pub fn zim_ReflectionParameter_canBePassedByValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6583,11 +6678,13 @@ pub unsafe fn zim_ReflectionParameter_canBePassedByValue(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_getAttributes(
+pub fn zim_ReflectionParameter_getAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -6620,11 +6717,13 @@ pub unsafe fn zim_ReflectionParameter_getAttributes(
             ::core::ptr::null_mut::<zend_string>()
         },
     );
+    }
 }
-pub unsafe fn zim_ReflectionParameter_getPosition(
+pub fn zim_ReflectionParameter_getPosition(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6652,11 +6751,13 @@ pub unsafe fn zim_ReflectionParameter_getPosition(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*param).offset as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_isOptional(
+pub fn zim_ReflectionParameter_isOptional(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6686,11 +6787,13 @@ pub unsafe fn zim_ReflectionParameter_isOptional(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_isDefaultValueAvailable(
+pub fn zim_ReflectionParameter_isDefaultValueAvailable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6738,11 +6841,13 @@ pub unsafe fn zim_ReflectionParameter_isDefaultValueAvailable(
         }) as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionParameter_getDefaultValue(
+pub fn zim_ReflectionParameter_getDefaultValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6781,11 +6886,13 @@ pub unsafe fn zim_ReflectionParameter_getDefaultValue(
     if zval_get_type(return_value) as ::core::ffi::c_int == IS_CONSTANT_AST {
         zval_update_constant_ex(return_value as *mut zval, (*(*param).fptr).common.scope);
     }
+    }
 }
-pub unsafe fn zim_ReflectionParameter_isDefaultValueConstant(
+pub fn zim_ReflectionParameter_isDefaultValueConstant(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6843,11 +6950,13 @@ pub unsafe fn zim_ReflectionParameter_isDefaultValueConstant(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     zval_ptr_dtor_nogc(&raw mut default_value);
+    }
 }
-pub unsafe fn zim_ReflectionParameter_getDefaultValueConstantName(
+pub fn zim_ReflectionParameter_getDefaultValueConstantName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6939,11 +7048,13 @@ pub unsafe fn zim_ReflectionParameter_getDefaultValueConstantName(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
     }
     zval_ptr_dtor_nogc(&raw mut default_value);
+    }
 }
-pub unsafe fn zim_ReflectionParameter_isVariadic(
+pub fn zim_ReflectionParameter_isVariadic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -6977,11 +7088,13 @@ pub unsafe fn zim_ReflectionParameter_isVariadic(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionParameter_isPromoted(
+pub fn zim_ReflectionParameter_isPromoted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7015,11 +7128,13 @@ pub unsafe fn zim_ReflectionParameter_isPromoted(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionType_allowsNull(
+pub fn zim_ReflectionType_allowsNull(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7050,6 +7165,7 @@ pub unsafe fn zim_ReflectionType_allowsNull(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 unsafe fn zend_named_reflection_type_to_string(
     mut type_0: zend_type,
@@ -7074,10 +7190,11 @@ unsafe fn zend_type_to_string_without_null(mut type_0: zend_type) -> *mut zend_s
     type_0.type_mask &= !MAY_BE_NULL as uint32_t;
     return zend_named_reflection_type_to_string(type_0);
 }
-pub unsafe fn zim_ReflectionType___toString(
+pub fn zim_ReflectionType___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7111,11 +7228,13 @@ pub unsafe fn zim_ReflectionType___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionNamedType_getName(
+pub fn zim_ReflectionNamedType_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7161,11 +7280,13 @@ pub unsafe fn zim_ReflectionNamedType_getName(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionNamedType_isBuiltin(
+pub fn zim_ReflectionNamedType_isBuiltin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7206,6 +7327,7 @@ pub unsafe fn zim_ReflectionNamedType_isBuiltin(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 unsafe fn append_type(mut return_value: *mut zval, mut type_0: zend_type) {
     let mut reflection_type: zval = _zval_struct {
@@ -7236,10 +7358,11 @@ unsafe fn append_type_mask(mut return_value: *mut zval, mut type_mask: uint32_t)
         },
     );
 }
-pub unsafe fn zim_ReflectionUnionType_getTypes(
+pub fn zim_ReflectionUnionType_getTypes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
     let mut type_mask: uint32_t = 0;
@@ -7336,11 +7459,13 @@ pub unsafe fn zim_ReflectionUnionType_getTypes(
     if php_zend_type_core::flags_any_set(type_mask, MAY_BE_NULL as uint32_t) {
         append_type_mask(return_value, MAY_BE_NULL as uint32_t);
     }
+    }
 }
-pub unsafe fn zim_ReflectionIntersectionType_getTypes(
+pub fn zim_ReflectionIntersectionType_getTypes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut param: *mut type_reference = ::core::ptr::null_mut::<type_reference>();
     let mut list_type: *const zend_type = ::core::ptr::null::<zend_type>();
@@ -7387,23 +7512,29 @@ pub unsafe fn zim_ReflectionIntersectionType_getTypes(
         append_type(return_value, *list_type);
         _list = _list.offset(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionMethod___construct(
+pub fn zim_ReflectionMethod___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     instantiate_reflection_method(execute_data, return_value, true_0 != 0);
+    }
 }
-pub unsafe fn zim_ReflectionMethod_createFromMethodName(
+pub fn zim_ReflectionMethod_createFromMethodName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     instantiate_reflection_method(execute_data, return_value, false_0 != 0);
+    }
 }
-pub unsafe fn zim_ReflectionMethod___toString(
+pub fn zim_ReflectionMethod___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut str: smart_str = smart_str {
@@ -7447,6 +7578,7 @@ pub unsafe fn zim_ReflectionMethod___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 unsafe fn reflection_method_invoke(
     mut execute_data: *mut zend_execute_data,
@@ -7656,76 +7788,99 @@ unsafe fn reflection_method_invoke(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe fn zim_ReflectionMethod_invoke(
+pub fn zim_ReflectionMethod_invoke(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_method_invoke(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zim_ReflectionMethod_invokeArgs(
+pub fn zim_ReflectionMethod_invokeArgs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_method_invoke(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zim_ReflectionMethod_isFinal(
+pub fn zim_ReflectionMethod_isFinal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_FINAL);
+    }
 }
-pub unsafe fn zim_ReflectionMethod_isAbstract(
+pub fn zim_ReflectionMethod_isAbstract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_ABSTRACT);
+    }
 }
-pub unsafe fn zim_ReflectionMethod_isPublic(
+pub fn zim_ReflectionMethod_isPublic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_PUBLIC);
+    }
 }
-pub unsafe fn zim_ReflectionMethod_isPrivate(
+pub fn zim_ReflectionMethod_isPrivate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_PRIVATE);
+    }
 }
-pub unsafe fn zim_ReflectionMethod_isProtected(
+pub fn zim_ReflectionMethod_isProtected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_PROTECTED);
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_isDeprecated(
+pub fn zim_ReflectionFunctionAbstract_isDeprecated(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_DEPRECATED);
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_isGenerator(
+pub fn zim_ReflectionFunctionAbstract_isGenerator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_GENERATOR);
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_isVariadic(
+pub fn zim_ReflectionFunctionAbstract_isVariadic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_VARIADIC);
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_isStatic(
+pub fn zim_ReflectionFunctionAbstract_isStatic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _function_check_flag(execute_data, return_value, ZEND_ACC_STATIC);
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_inNamespace(
+pub fn zim_ReflectionFunctionAbstract_inNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7767,11 +7922,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_inNamespace(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getNamespaceName(
+pub fn zim_ReflectionFunctionAbstract_getNamespaceName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7827,11 +7984,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getNamespaceName(
     let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getShortName(
+pub fn zim_ReflectionFunctionAbstract_getShortName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7890,11 +8049,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getShortName(
         zend_gc_addref(&mut (*__s_0).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_hasReturnType(
+pub fn zim_ReflectionFunctionAbstract_hasReturnType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7936,11 +8097,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_hasReturnType(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getReturnType(
+pub fn zim_ReflectionFunctionAbstract_getReturnType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -7987,11 +8150,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getReturnType(
         return_value,
         true,
     );
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_hasTentativeReturnType(
+pub fn zim_ReflectionFunctionAbstract_hasTentativeReturnType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8033,11 +8198,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_hasTentativeReturnType(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFunctionAbstract_getTentativeReturnType(
+pub fn zim_ReflectionFunctionAbstract_getTentativeReturnType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8084,11 +8251,13 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getTentativeReturnType(
         return_value,
         true,
     );
+    }
 }
-pub unsafe fn zim_ReflectionMethod_isConstructor(
+pub fn zim_ReflectionMethod_isConstructor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8123,11 +8292,13 @@ pub unsafe fn zim_ReflectionMethod_isConstructor(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionMethod_isDestructor(
+pub fn zim_ReflectionMethod_isDestructor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8166,11 +8337,13 @@ pub unsafe fn zim_ReflectionMethod_isDestructor(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionMethod_getModifiers(
+pub fn zim_ReflectionMethod_getModifiers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut keep_flags: uint32_t =
@@ -8200,11 +8373,13 @@ pub unsafe fn zim_ReflectionMethod_getModifiers(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = ((*mptr).common.fn_flags & keep_flags) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionMethod_getDeclaringClass(
+pub fn zim_ReflectionMethod_getDeclaringClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8230,11 +8405,13 @@ pub unsafe fn zim_ReflectionMethod_getDeclaringClass(
     }
     mptr = (*intern).ptr as *mut zend_function;
     zend_reflection_class_factory((*mptr).common.scope, return_value);
+    }
 }
-pub unsafe fn zim_ReflectionMethod_hasPrototype(
+pub fn zim_ReflectionMethod_hasPrototype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8264,11 +8441,13 @@ pub unsafe fn zim_ReflectionMethod_hasPrototype(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionMethod_getPrototype(
+pub fn zim_ReflectionMethod_getPrototype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8309,11 +8488,13 @@ pub unsafe fn zim_ReflectionMethod_getPrototype(
         ::core::ptr::null_mut::<zval>(),
         return_value,
     );
+    }
 }
-pub unsafe fn zim_ReflectionMethod_setAccessible(
+pub fn zim_ReflectionMethod_setAccessible(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut visible: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -8324,11 +8505,13 @@ pub unsafe fn zim_ReflectionMethod_setAccessible(
     {
         return;
     }
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant___construct(
+pub fn zim_ReflectionClassConstant___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut classname_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut classname_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -8494,11 +8677,13 @@ pub unsafe fn zim_ReflectionClassConstant___construct(
         zend_gc_addref(&mut (*__s_0).gc);
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant___toString(
+pub fn zim_ReflectionClassConstant___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     let mut str: smart_str = smart_str {
@@ -8557,11 +8742,13 @@ pub unsafe fn zim_ReflectionClassConstant___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_getName(
+pub fn zim_ReflectionClassConstant_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -8598,11 +8785,13 @@ pub unsafe fn zim_ReflectionClassConstant_getName(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_getType(
+pub fn zim_ReflectionClassConstant_getType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8632,11 +8821,13 @@ pub unsafe fn zim_ReflectionClassConstant_getType(
         return;
     }
     reflection_type_factory((*ref_0).type_0, return_value, true);
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_hasType(
+pub fn zim_ReflectionClassConstant_hasType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8669,6 +8860,7 @@ pub unsafe fn zim_ReflectionClassConstant_hasType(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 unsafe fn _class_constant_check_flag(
     mut execute_data: *mut zend_execute_data,
@@ -8705,34 +8897,43 @@ unsafe fn _class_constant_check_flag(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe fn zim_ReflectionClassConstant_isPublic(
+pub fn zim_ReflectionClassConstant_isPublic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_constant_check_flag(execute_data, return_value, ZEND_ACC_PUBLIC);
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_isPrivate(
+pub fn zim_ReflectionClassConstant_isPrivate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_constant_check_flag(execute_data, return_value, ZEND_ACC_PRIVATE);
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_isProtected(
+pub fn zim_ReflectionClassConstant_isProtected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_constant_check_flag(execute_data, return_value, ZEND_ACC_PROTECTED);
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_isFinal(
+pub fn zim_ReflectionClassConstant_isFinal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_constant_check_flag(execute_data, return_value, ZEND_ACC_FINAL);
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_getModifiers(
+pub fn zim_ReflectionClassConstant_getModifiers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     let mut keep_flags: uint32_t = (ZEND_ACC_FINAL | ZEND_ACC_PPP_MASK) as uint32_t;
@@ -8761,11 +8962,13 @@ pub unsafe fn zim_ReflectionClassConstant_getModifiers(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = ((*ref_0).value.u2.constant_flags & keep_flags) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_getValue(
+pub fn zim_ReflectionClassConstant_getValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8823,11 +9026,13 @@ pub unsafe fn zim_ReflectionClassConstant_getValue(
             zval_copy_ctor_func(_z1 as *mut zval);
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_getDeclaringClass(
+pub fn zim_ReflectionClassConstant_getDeclaringClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8853,11 +9058,13 @@ pub unsafe fn zim_ReflectionClassConstant_getDeclaringClass(
     }
     ref_0 = (*intern).ptr as *mut zend_class_constant;
     zend_reflection_class_factory((*ref_0).ce, return_value);
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_getDocComment(
+pub fn zim_ReflectionClassConstant_getDocComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8895,11 +9102,13 @@ pub unsafe fn zim_ReflectionClassConstant_getDocComment(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_getAttributes(
+pub fn zim_ReflectionClassConstant_getAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -8930,11 +9139,13 @@ pub unsafe fn zim_ReflectionClassConstant_getAttributes(
             ::core::ptr::null_mut::<zend_string>()
         },
     );
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_isEnumCase(
+pub fn zim_ReflectionClassConstant_isEnumCase(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -8960,11 +9171,13 @@ pub unsafe fn zim_ReflectionClassConstant_isEnumCase(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClassConstant_isDeprecated(
+pub fn zim_ReflectionClassConstant_isDeprecated(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -8997,6 +9210,7 @@ pub unsafe fn zim_ReflectionClassConstant_isDeprecated(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 unsafe fn reflection_class_object_ctor(
     mut execute_data: *mut zend_execute_data,
@@ -9202,11 +9416,13 @@ unsafe fn reflection_class_object_ctor(
     }
     (*intern).ref_type = REF_TYPE_OTHER;
 }
-pub unsafe fn zim_ReflectionClass___construct(
+pub fn zim_ReflectionClass___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_class_object_ctor(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
 unsafe fn add_class_vars(
     mut ce: *mut zend_class_entry,
@@ -9296,10 +9512,11 @@ unsafe fn add_class_vars(
         _p = _p.offset(1);
     }
 }
-pub unsafe fn zim_ReflectionClass_getStaticProperties(
+pub fn zim_ReflectionClass_getStaticProperties(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
@@ -9415,11 +9632,13 @@ pub unsafe fn zim_ReflectionClass_getStaticProperties(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_getStaticPropertyValue(
+pub fn zim_ReflectionClass_getStaticPropertyValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -9512,6 +9731,7 @@ pub unsafe fn zim_ReflectionClass_getStaticPropertyValue(
             name,
         );
     };
+    }
 }
 /* R214 (GH-24729): local copies of the C static inlines from
  * Zend/zend_execute.h, which this TU otherwise cannot call (every TU
@@ -9592,10 +9812,11 @@ unsafe fn zend_assign_to_variable(
     zend_copy_to_variable(variable_ptr, value, value_type);
     variable_ptr
 }
-pub unsafe fn zim_ReflectionClass_setStaticPropertyValue(
+pub fn zim_ReflectionClass_setStaticPropertyValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
@@ -9673,11 +9894,13 @@ pub unsafe fn zim_ReflectionClass_setStaticPropertyValue(
         ((1 as ::core::ffi::c_int) << 1) as uint8_t,
         false,
     );
+    }
 }
-pub unsafe fn zim_ReflectionClass_getDefaultProperties(
+pub fn zim_ReflectionClass_getDefaultProperties(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -9720,11 +9943,13 @@ pub unsafe fn zim_ReflectionClass_getDefaultProperties(
     }
     add_class_vars(ce, true, return_value);
     add_class_vars(ce, false, return_value);
+    }
 }
-pub unsafe fn zim_ReflectionClass___toString(
+pub fn zim_ReflectionClass___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut str: smart_str = smart_str {
@@ -9768,11 +9993,13 @@ pub unsafe fn zim_ReflectionClass___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getName(
+pub fn zim_ReflectionClass_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -9806,11 +10033,13 @@ pub unsafe fn zim_ReflectionClass_getName(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_isInternal(
+pub fn zim_ReflectionClass_isInternal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -9841,11 +10070,13 @@ pub unsafe fn zim_ReflectionClass_isInternal(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_isUserDefined(
+pub fn zim_ReflectionClass_isUserDefined(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -9876,11 +10107,13 @@ pub unsafe fn zim_ReflectionClass_isUserDefined(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_isAnonymous(
+pub fn zim_ReflectionClass_isAnonymous(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -9913,11 +10146,13 @@ pub unsafe fn zim_ReflectionClass_isAnonymous(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getFileName(
+pub fn zim_ReflectionClass_getFileName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -9955,11 +10190,13 @@ pub unsafe fn zim_ReflectionClass_getFileName(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getStartLine(
+pub fn zim_ReflectionClass_getStartLine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -9991,11 +10228,13 @@ pub unsafe fn zim_ReflectionClass_getStartLine(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getEndLine(
+pub fn zim_ReflectionClass_getEndLine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -10027,11 +10266,13 @@ pub unsafe fn zim_ReflectionClass_getEndLine(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getDocComment(
+pub fn zim_ReflectionClass_getDocComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -10069,11 +10310,13 @@ pub unsafe fn zim_ReflectionClass_getDocComment(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getAttributes(
+pub fn zim_ReflectionClass_getAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -10104,11 +10347,13 @@ pub unsafe fn zim_ReflectionClass_getAttributes(
             ::core::ptr::null_mut::<zend_string>()
         },
     );
+    }
 }
-pub unsafe fn zim_ReflectionClass_getConstructor(
+pub fn zim_ReflectionClass_getConstructor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -10144,11 +10389,13 @@ pub unsafe fn zim_ReflectionClass_getConstructor(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_hasMethod(
+pub fn zim_ReflectionClass_hasMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -10189,11 +10436,13 @@ pub unsafe fn zim_ReflectionClass_hasMethod(
             IS_FALSE
         }) as uint32_t;
     zend_string_release(lc_name as *mut zend_string);
+    }
 }
-pub unsafe fn zim_ReflectionClass_getMethod(
+pub fn zim_ReflectionClass_getMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut mptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -10266,6 +10515,7 @@ pub unsafe fn zim_ReflectionClass_getMethod(
         }
     }
     zend_string_release(lc_name as *mut zend_string);
+    }
 }
 unsafe fn _addmethod(
     mut mptr: *mut zend_function,
@@ -10288,10 +10538,11 @@ unsafe fn _addmethod(
     }
     return false_0 != 0;
 }
-pub unsafe fn zim_ReflectionClass_hasProperty(
+pub fn zim_ReflectionClass_hasProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut property_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -10343,11 +10594,13 @@ pub unsafe fn zim_ReflectionClass_hasProperty(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getProperty(
+pub fn zim_ReflectionClass_getProperty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -11127,6 +11380,7 @@ pub unsafe fn zim_ReflectionClass_getProperty(
             name,
         );
     };
+    }
 }
 unsafe fn _addproperty(
     mut pptr: *mut zend_property_info,
@@ -11173,10 +11427,11 @@ unsafe fn _adddynproperty(
     );
     add_next_index_zval(retval as *mut zval, &raw mut property);
 }
-pub unsafe fn zim_ReflectionClass_getProperties(
+pub fn zim_ReflectionClass_getProperties(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -11301,11 +11556,13 @@ pub unsafe fn zim_ReflectionClass_getProperties(
             _count = _count.wrapping_sub(1);
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_hasConstant(
+pub fn zim_ReflectionClass_hasConstant(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -11340,11 +11597,13 @@ pub unsafe fn zim_ReflectionClass_hasConstant(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_getConstants(
+pub fn zim_ReflectionClass_getConstants(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -11453,11 +11712,13 @@ pub unsafe fn zim_ReflectionClass_getConstants(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_getReflectionConstants(
+pub fn zim_ReflectionClass_getReflectionConstants(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -11537,11 +11798,13 @@ pub unsafe fn zim_ReflectionClass_getReflectionConstants(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_getConstant(
+pub fn zim_ReflectionClass_getConstant(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut constants_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -11630,11 +11893,13 @@ pub unsafe fn zim_ReflectionClass_getConstant(
             zval_copy_ctor_func(_z1 as *mut zval);
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_getReflectionConstant(
+pub fn zim_ReflectionClass_getReflectionConstant(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut constant: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
@@ -11670,6 +11935,7 @@ pub unsafe fn zim_ReflectionClass_getReflectionConstant(
         return;
     }
     reflection_class_constant_factory(name, constant, return_value);
+    }
 }
 unsafe fn _class_check_flag(
     mut execute_data: *mut zend_execute_data,
@@ -11706,10 +11972,11 @@ unsafe fn _class_check_flag(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe fn zim_ReflectionClass_isInstantiable(
+pub fn zim_ReflectionClass_isInstantiable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -11757,11 +12024,13 @@ pub unsafe fn zim_ReflectionClass_isInstantiable(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_isCloneable(
+pub fn zim_ReflectionClass_isCloneable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut obj: zval = _zval_struct {
@@ -11834,51 +12103,65 @@ pub unsafe fn zim_ReflectionClass_isCloneable(
         }) as uint32_t;
         zval_ptr_dtor(&raw mut obj);
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_isInterface(
+pub fn zim_ReflectionClass_isInterface(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_INTERFACE);
+    }
 }
-pub unsafe fn zim_ReflectionClass_isTrait(
+pub fn zim_ReflectionClass_isTrait(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_TRAIT);
+    }
 }
-pub unsafe fn zim_ReflectionClass_isEnum(
+pub fn zim_ReflectionClass_isEnum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_ENUM);
+    }
 }
-pub unsafe fn zim_ReflectionClass_isFinal(
+pub fn zim_ReflectionClass_isFinal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_FINAL);
+    }
 }
-pub unsafe fn zim_ReflectionClass_isReadOnly(
+pub fn zim_ReflectionClass_isReadOnly(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_check_flag(execute_data, return_value, ZEND_ACC_READONLY_CLASS);
+    }
 }
-pub unsafe fn zim_ReflectionClass_isAbstract(
+pub fn zim_ReflectionClass_isAbstract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _class_check_flag(
         execute_data,
         return_value,
         ZEND_ACC_IMPLICIT_ABSTRACT_CLASS | ZEND_ACC_EXPLICIT_ABSTRACT_CLASS,
     );
+    }
 }
-pub unsafe fn zim_ReflectionClass_getModifiers(
+pub fn zim_ReflectionClass_getModifiers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut keep_flags: uint32_t =
@@ -11908,11 +12191,13 @@ pub unsafe fn zim_ReflectionClass_getModifiers(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = ((*ce).ce_flags & keep_flags) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_isInstance(
+pub fn zim_ReflectionClass_isInstance(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -11946,11 +12231,13 @@ pub unsafe fn zim_ReflectionClass_isInstance(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_newInstance(
+pub fn zim_ReflectionClass_newInstance(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut constructor: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -12072,11 +12359,13 @@ pub unsafe fn zim_ReflectionClass_newInstance(
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
         );
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_newInstanceWithoutConstructor(
+pub fn zim_ReflectionClass_newInstanceWithoutConstructor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -12115,11 +12404,13 @@ pub unsafe fn zim_ReflectionClass_newInstanceWithoutConstructor(
         return;
     }
     object_init_ex(return_value as *mut zval, ce);
+    }
 }
-pub unsafe fn zim_ReflectionClass_newInstanceArgs(
+pub fn zim_ReflectionClass_newInstanceArgs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut argc: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -12199,6 +12490,7 @@ pub unsafe fn zim_ReflectionClass_newInstanceArgs(
                 as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
         );
+    }
     }
 }
 pub unsafe fn reflection_class_new_lazy(
@@ -12588,54 +12880,63 @@ pub unsafe fn reflection_class_new_lazy(
         return;
     }
 }
-pub unsafe fn zim_ReflectionClass_newLazyGhost(
+pub fn zim_ReflectionClass_newLazyGhost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_class_new_lazy(
         execute_data,
         return_value,
         ZEND_LAZY_OBJECT_STRATEGY_GHOST,
         false_0 != 0,
     );
+    }
 }
-pub unsafe fn zim_ReflectionClass_newLazyProxy(
+pub fn zim_ReflectionClass_newLazyProxy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_class_new_lazy(
         execute_data,
         return_value,
         ZEND_LAZY_OBJECT_STRATEGY_PROXY,
         false_0 != 0,
     );
+    }
 }
-pub unsafe fn zim_ReflectionClass_resetAsLazyGhost(
+pub fn zim_ReflectionClass_resetAsLazyGhost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_class_new_lazy(
         execute_data,
         return_value,
         ZEND_LAZY_OBJECT_STRATEGY_GHOST,
         true_0 != 0,
     );
+    }
 }
-pub unsafe fn zim_ReflectionClass_resetAsLazyProxy(
+pub fn zim_ReflectionClass_resetAsLazyProxy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_class_new_lazy(
         execute_data,
         return_value,
         ZEND_LAZY_OBJECT_STRATEGY_PROXY,
         true_0 != 0,
     );
+    }
 }
-pub unsafe fn zim_ReflectionClass_isUninitializedLazyObject(
+pub fn zim_ReflectionClass_isUninitializedLazyObject(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -12727,11 +13028,13 @@ pub unsafe fn zim_ReflectionClass_isUninitializedLazyObject(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_initializeLazyObject(
+pub fn zim_ReflectionClass_initializeLazyObject(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -12831,11 +13134,13 @@ pub unsafe fn zim_ReflectionClass_initializeLazyObject(
     } else {
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_markLazyObjectAsInitialized(
+pub fn zim_ReflectionClass_markLazyObjectAsInitialized(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -12935,11 +13240,13 @@ pub unsafe fn zim_ReflectionClass_markLazyObjectAsInitialized(
     } else {
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_getLazyInitializer(
+pub fn zim_ReflectionClass_getLazyInitializer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -13066,11 +13373,13 @@ pub unsafe fn zim_ReflectionClass_getLazyInitializer(
             zval_ptr_dtor(__zv_0 as *mut zval);
         }
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_getInterfaces(
+pub fn zim_ReflectionClass_getInterfaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -13133,11 +13442,13 @@ pub unsafe fn zim_ReflectionClass_getInterfaces(
         (*__z_0).u1.type_info = IS_ARRAY as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_getInterfaceNames(
+pub fn zim_ReflectionClass_getInterfaceNames(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut i: uint32_t = 0;
@@ -13191,11 +13502,13 @@ pub unsafe fn zim_ReflectionClass_getInterfaceNames(
         );
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_getTraits(
+pub fn zim_ReflectionClass_getTraits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut i: uint32_t = 0;
@@ -13260,11 +13573,13 @@ pub unsafe fn zim_ReflectionClass_getTraits(
         );
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_getTraitNames(
+pub fn zim_ReflectionClass_getTraitNames(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut i: uint32_t = 0;
@@ -13317,11 +13632,13 @@ pub unsafe fn zim_ReflectionClass_getTraitNames(
         );
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_getTraitAliases(
+pub fn zim_ReflectionClass_getTraitAliases(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -13421,11 +13738,13 @@ pub unsafe fn zim_ReflectionClass_getTraitAliases(
         (*__z_0).u1.type_info = IS_ARRAY as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_getParentClass(
+pub fn zim_ReflectionClass_getParentClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -13456,11 +13775,13 @@ pub unsafe fn zim_ReflectionClass_getParentClass(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_isSubclassOf(
+pub fn zim_ReflectionClass_isSubclassOf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut argument: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -13582,11 +13903,13 @@ pub unsafe fn zim_ReflectionClass_isSubclassOf(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_implementsInterface(
+pub fn zim_ReflectionClass_implementsInterface(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut argument: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut interface_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -13722,11 +14045,13 @@ pub unsafe fn zim_ReflectionClass_implementsInterface(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_isIterable(
+pub fn zim_ReflectionClass_isIterable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -13773,11 +14098,13 @@ pub unsafe fn zim_ReflectionClass_isIterable(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getExtension(
+pub fn zim_ReflectionClass_getExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -13807,11 +14134,13 @@ pub unsafe fn zim_ReflectionClass_getExtension(
     {
         reflection_extension_factory(return_value, (*(*ce).info.internal.module).name);
     }
+    }
 }
-pub unsafe fn zim_ReflectionClass_getExtensionName(
+pub fn zim_ReflectionClass_getExtensionName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -13850,11 +14179,13 @@ pub unsafe fn zim_ReflectionClass_getExtensionName(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionClass_inNamespace(
+pub fn zim_ReflectionClass_inNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -13890,11 +14221,13 @@ pub unsafe fn zim_ReflectionClass_inNamespace(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getNamespaceName(
+pub fn zim_ReflectionClass_getNamespaceName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -13941,11 +14274,13 @@ pub unsafe fn zim_ReflectionClass_getNamespaceName(
     let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionClass_getShortName(
+pub fn zim_ReflectionClass_getShortName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -14000,17 +14335,21 @@ pub unsafe fn zim_ReflectionClass_getShortName(
         zend_gc_addref(&mut (*__s_0).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionObject___construct(
+pub fn zim_ReflectionObject___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_class_object_ctor(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zim_ReflectionProperty___construct(
+pub fn zim_ReflectionProperty___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut classname_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut classname_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -14284,11 +14623,13 @@ pub unsafe fn zim_ReflectionProperty___construct(
     (*intern).ptr = reference as *mut ::core::ffi::c_void;
     (*intern).ref_type = REF_TYPE_PROPERTY;
     (*intern).ce = ce;
+    }
 }
-pub unsafe fn zim_ReflectionProperty___toString(
+pub fn zim_ReflectionProperty___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut str: smart_str = smart_str {
@@ -14332,11 +14673,13 @@ pub unsafe fn zim_ReflectionProperty___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getName(
+pub fn zim_ReflectionProperty_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -14370,11 +14713,13 @@ pub unsafe fn zim_ReflectionProperty_getName(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getMangledName(
+pub fn zim_ReflectionProperty_getMangledName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -14420,6 +14765,7 @@ pub unsafe fn zim_ReflectionProperty_getMangledName(
         zend_gc_addref(&mut (*__s_0).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
 unsafe fn _property_check_flag(
     mut execute_data: *mut zend_execute_data,
@@ -14456,59 +14802,77 @@ unsafe fn _property_check_flag(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe fn zim_ReflectionProperty_isPublic(
+pub fn zim_ReflectionProperty_isPublic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PUBLIC);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isPrivate(
+pub fn zim_ReflectionProperty_isPrivate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PRIVATE);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isProtected(
+pub fn zim_ReflectionProperty_isProtected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PROTECTED);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isPrivateSet(
+pub fn zim_ReflectionProperty_isPrivateSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PRIVATE_SET);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isProtectedSet(
+pub fn zim_ReflectionProperty_isProtectedSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PROTECTED_SET);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isStatic(
+pub fn zim_ReflectionProperty_isStatic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_STATIC);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isReadOnly(
+pub fn zim_ReflectionProperty_isReadOnly(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_READONLY);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isAbstract(
+pub fn zim_ReflectionProperty_isAbstract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_ABSTRACT);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isVirtual(
+pub fn zim_ReflectionProperty_isVirtual(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_VIRTUAL);
+    }
 }
 unsafe fn _property_check_dynamic(
     mut execute_data: *mut zend_execute_data,
@@ -14551,28 +14915,35 @@ unsafe fn _property_check_dynamic(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe fn zim_ReflectionProperty_isDefault(
+pub fn zim_ReflectionProperty_isDefault(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_dynamic(execute_data, return_value, false_0 != 0);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isDynamic(
+pub fn zim_ReflectionProperty_isDynamic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_dynamic(execute_data, return_value, true_0 != 0);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isPromoted(
+pub fn zim_ReflectionProperty_isPromoted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_PROMOTED);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getModifiers(
+pub fn zim_ReflectionProperty_getModifiers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut keep_flags: uint32_t = (ZEND_ACC_PPP_MASK
@@ -14607,11 +14978,13 @@ pub unsafe fn zim_ReflectionProperty_getModifiers(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (prop_get_flags(ref_0) & keep_flags) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getValue(
+pub fn zim_ReflectionProperty_getValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -14834,11 +15207,13 @@ pub unsafe fn zim_ReflectionProperty_getValue(
             return;
         }
     };
+    }
 }
-pub unsafe fn zim_ReflectionProperty_setValue(
+pub fn zim_ReflectionProperty_setValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -15017,6 +15392,7 @@ pub unsafe fn zim_ReflectionProperty_setValue(
         );
         (*executor_globals.as_ptr()).fake_scope = old_scope;
     };
+    }
 }
 unsafe fn reflection_property_get_effective_prop(
     mut ref_0: *mut property_reference,
@@ -15034,10 +15410,11 @@ unsafe fn reflection_property_get_effective_prop(
     }
     return prop;
 }
-pub unsafe fn zim_ReflectionProperty_getRawValue(
+pub fn zim_ReflectionProperty_getRawValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -15245,6 +15622,7 @@ pub unsafe fn zim_ReflectionProperty_getRawValue(
             return_value as *mut zval,
         );
     };
+    }
 }
 unsafe fn reflection_property_set_raw_value(
     mut prop: *mut zend_property_info,
@@ -15283,10 +15661,11 @@ unsafe fn reflection_property_set_raw_value(
         );
     };
 }
-pub unsafe fn zim_ReflectionProperty_setRawValue(
+pub fn zim_ReflectionProperty_setRawValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -15415,6 +15794,7 @@ pub unsafe fn zim_ReflectionProperty_setRawValue(
         (*object).value.obj as *mut zend_object,
         value,
     );
+    }
 }
 unsafe fn reflection_property_check_lazy_compatible(
     mut prop: *mut zend_property_info,
@@ -15480,10 +15860,11 @@ unsafe fn reflection_property_check_lazy_compatible(
     }
     return SUCCESS;
 }
-pub unsafe fn zim_ReflectionProperty_setRawValueWithoutLazyInitialization(
+pub fn zim_ReflectionProperty_setRawValueWithoutLazyInitialization(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -15644,11 +16025,13 @@ pub unsafe fn zim_ReflectionProperty_setRawValueWithoutLazyInitialization(
             zend_lazy_object_realize(object);
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionProperty_skipLazyInitialization(
+pub fn zim_ReflectionProperty_skipLazyInitialization(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -15790,11 +16173,13 @@ pub unsafe fn zim_ReflectionProperty_skipLazyInitialization(
             zend_lazy_object_realize(object);
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isLazy(
+pub fn zim_ReflectionProperty_isLazy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -15906,11 +16291,13 @@ pub unsafe fn zim_ReflectionProperty_isLazy(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isInitialized(
+pub fn zim_ReflectionProperty_isInitialized(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -16074,11 +16461,13 @@ pub unsafe fn zim_ReflectionProperty_isInitialized(
         (*executor_globals.as_ptr()).fake_scope = old_scope;
         (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(retval) { IS_TRUE } else { IS_FALSE }) as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getDeclaringClass(
+pub fn zim_ReflectionProperty_getDeclaringClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -16110,11 +16499,13 @@ pub unsafe fn zim_ReflectionProperty_getDeclaringClass(
         (*intern).ce
     };
     zend_reflection_class_factory(ce, return_value);
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getDocComment(
+pub fn zim_ReflectionProperty_getDocComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -16152,11 +16543,13 @@ pub unsafe fn zim_ReflectionProperty_getDocComment(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getAttributes(
+pub fn zim_ReflectionProperty_getAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -16193,11 +16586,13 @@ pub unsafe fn zim_ReflectionProperty_getAttributes(
             ::core::ptr::null_mut::<zend_string>()
         },
     );
+    }
 }
-pub unsafe fn zim_ReflectionProperty_setAccessible(
+pub fn zim_ReflectionProperty_setAccessible(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut visible: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -16208,11 +16603,13 @@ pub unsafe fn zim_ReflectionProperty_setAccessible(
     {
         return;
     }
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getType(
+pub fn zim_ReflectionProperty_getType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -16248,11 +16645,13 @@ pub unsafe fn zim_ReflectionProperty_getType(
         return_value,
         true,
     );
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getSettableType(
+pub fn zim_ReflectionProperty_getSettableType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -16355,11 +16754,13 @@ pub unsafe fn zim_ReflectionProperty_getSettableType(
         return_value,
         true,
     );
+    }
 }
-pub unsafe fn zim_ReflectionProperty_hasType(
+pub fn zim_ReflectionProperty_hasType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -16393,11 +16794,13 @@ pub unsafe fn zim_ReflectionProperty_hasType(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionProperty_hasDefaultValue(
+pub fn zim_ReflectionProperty_hasDefaultValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
@@ -16437,11 +16840,13 @@ pub unsafe fn zim_ReflectionProperty_hasDefaultValue(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getDefaultValue(
+pub fn zim_ReflectionProperty_getDefaultValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
@@ -16519,11 +16924,13 @@ pub unsafe fn zim_ReflectionProperty_getDefaultValue(
             return;
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionProperty_hasHooks(
+pub fn zim_ReflectionProperty_hasHooks(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -16554,11 +16961,13 @@ pub unsafe fn zim_ReflectionProperty_hasHooks(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getHooks(
+pub fn zim_ReflectionProperty_getHooks(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -16651,11 +17060,13 @@ pub unsafe fn zim_ReflectionProperty_getHooks(
             &raw mut hook_obj_0,
         );
     }
+    }
 }
-pub unsafe fn zim_ReflectionProperty_hasHook(
+pub fn zim_ReflectionProperty_hasHook(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut type_0: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -16764,11 +17175,13 @@ pub unsafe fn zim_ReflectionProperty_hasHook(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionProperty_getHook(
+pub fn zim_ReflectionProperty_getHook(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut property_reference = ::core::ptr::null_mut::<property_reference>();
     let mut type_0: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -16887,17 +17300,21 @@ pub unsafe fn zim_ReflectionProperty_getHook(
         ::core::ptr::null_mut::<zval>(),
         return_value,
     );
+    }
 }
-pub unsafe fn zim_ReflectionProperty_isFinal(
+pub fn zim_ReflectionProperty_isFinal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     _property_check_flag(execute_data, return_value, ZEND_ACC_FINAL);
+    }
 }
-pub unsafe fn zim_ReflectionExtension___construct(
+pub fn zim_ReflectionExtension___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut lcname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -17025,11 +17442,13 @@ pub unsafe fn zim_ReflectionExtension___construct(
     (*intern).ptr = module as *mut ::core::ffi::c_void;
     (*intern).ref_type = REF_TYPE_OTHER;
     (*intern).ce = ::core::ptr::null_mut::<zend_class_entry>();
+    }
 }
-pub unsafe fn zim_ReflectionExtension___toString(
+pub fn zim_ReflectionExtension___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut str: smart_str = smart_str {
@@ -17072,11 +17491,13 @@ pub unsafe fn zim_ReflectionExtension___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionExtension_getName(
+pub fn zim_ReflectionExtension_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -17107,11 +17528,13 @@ pub unsafe fn zim_ReflectionExtension_getName(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionExtension_getVersion(
+pub fn zim_ReflectionExtension_getVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -17148,11 +17571,13 @@ pub unsafe fn zim_ReflectionExtension_getVersion(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionExtension_getFunctions(
+pub fn zim_ReflectionExtension_getFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut function: zval = _zval_struct {
@@ -17229,11 +17654,13 @@ pub unsafe fn zim_ReflectionExtension_getFunctions(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionExtension_getConstants(
+pub fn zim_ReflectionExtension_getConstants(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut constant: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
@@ -17325,6 +17752,7 @@ pub unsafe fn zim_ReflectionExtension_getConstants(
         }
         _p = _p.offset(1);
     }
+    }
 }
 unsafe fn _addinientry(
     mut ini_entry: *mut zend_ini_entry,
@@ -17357,10 +17785,11 @@ unsafe fn _addinientry(
         );
     }
 }
-pub unsafe fn zim_ReflectionExtension_getINIEntries(
+pub fn zim_ReflectionExtension_getINIEntries(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
@@ -17419,6 +17848,7 @@ pub unsafe fn zim_ReflectionExtension_getINIEntries(
         }
         _p = _p.offset(1);
     }
+    }
 }
 unsafe fn add_extension_class(
     mut ce: *mut zend_class_entry,
@@ -17464,10 +17894,11 @@ unsafe fn add_extension_class(
         }
     }
 }
-pub unsafe fn zim_ReflectionExtension_getClasses(
+pub fn zim_ReflectionExtension_getClasses(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -17528,11 +17959,13 @@ pub unsafe fn zim_ReflectionExtension_getClasses(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionExtension_getClassNames(
+pub fn zim_ReflectionExtension_getClassNames(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -17593,11 +18026,13 @@ pub unsafe fn zim_ReflectionExtension_getClassNames(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionExtension_getDependencies(
+pub fn zim_ReflectionExtension_getDependencies(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut dep: *const zend_module_dep = ::core::ptr::null::<zend_module_dep>();
@@ -17716,11 +18151,13 @@ pub unsafe fn zim_ReflectionExtension_getDependencies(
         add_assoc_str(return_value as *mut zval, (*dep).name, relation);
         dep = dep.offset(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionExtension_info(
+pub fn zim_ReflectionExtension_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -17746,11 +18183,13 @@ pub unsafe fn zim_ReflectionExtension_info(
     }
     module = (*intern).ptr as *mut zend_module_entry;
     php_info_print_module(module);
+    }
 }
-pub unsafe fn zim_ReflectionExtension_isPersistent(
+pub fn zim_ReflectionExtension_isPersistent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -17781,11 +18220,13 @@ pub unsafe fn zim_ReflectionExtension_isPersistent(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionExtension_isTemporary(
+pub fn zim_ReflectionExtension_isTemporary(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -17816,11 +18257,13 @@ pub unsafe fn zim_ReflectionExtension_isTemporary(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionZendExtension___construct(
+pub fn zim_ReflectionZendExtension___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
@@ -17852,11 +18295,13 @@ pub unsafe fn zim_ReflectionZendExtension___construct(
     (*intern).ptr = extension as *mut ::core::ffi::c_void;
     (*intern).ref_type = REF_TYPE_OTHER;
     (*intern).ce = ::core::ptr::null_mut::<zend_class_entry>();
+    }
 }
-pub unsafe fn zim_ReflectionZendExtension___toString(
+pub fn zim_ReflectionZendExtension___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
     let mut str: smart_str = smart_str {
@@ -17899,11 +18344,13 @@ pub unsafe fn zim_ReflectionZendExtension___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionZendExtension_getName(
+pub fn zim_ReflectionZendExtension_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -17934,11 +18381,13 @@ pub unsafe fn zim_ReflectionZendExtension_getName(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionZendExtension_getVersion(
+pub fn zim_ReflectionZendExtension_getVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -17978,11 +18427,13 @@ pub unsafe fn zim_ReflectionZendExtension_getVersion(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionZendExtension_getAuthor(
+pub fn zim_ReflectionZendExtension_getAuthor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -18022,11 +18473,13 @@ pub unsafe fn zim_ReflectionZendExtension_getAuthor(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionZendExtension_getURL(
+pub fn zim_ReflectionZendExtension_getURL(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -18066,11 +18519,13 @@ pub unsafe fn zim_ReflectionZendExtension_getURL(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionZendExtension_getCopyright(
+pub fn zim_ReflectionZendExtension_getCopyright(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut extension: *mut zend_extension = ::core::ptr::null_mut::<zend_extension>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -18110,17 +18565,20 @@ pub unsafe fn zim_ReflectionZendExtension_getCopyright(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionReference___construct(
+pub fn zim_ReflectionReference___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception(
         reflection_exception_ptr.get(),
         b"Cannot directly instantiate ReflectionReference. Use ReflectionReference::fromArrayElement() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
 unsafe fn is_ignorable_reference(mut ht: *mut HashTable, mut ref_0: *mut zval) -> bool {
     if zval_refcount_p(ref_0) != 1 as uint32_t {
@@ -18129,10 +18587,11 @@ unsafe fn is_ignorable_reference(mut ht: *mut HashTable, mut ref_0: *mut zval) -
     return zval_get_type(&raw mut (*(*ref_0).value.ref_0).val) as ::core::ffi::c_int != IS_ARRAY
         || (*(*ref_0).value.ref_0).val.value.arr != ht;
 }
-pub unsafe fn zim_ReflectionReference_fromArrayElement(
+pub fn zim_ReflectionReference_fromArrayElement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut item: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -18269,11 +18728,13 @@ pub unsafe fn zim_ReflectionReference_fromArrayElement(
         zend_gc_addref(&mut (*_gc).gc);
     }
     (*intern).ref_type = REF_TYPE_OTHER;
+    }
 }
-pub unsafe fn zim_ReflectionReference_getId(
+pub fn zim_ReflectionReference_getId(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut digest: [::core::ffi::c_uchar; 20] = [0; 20];
     let mut context: PHP_SHA1_CTX = PHP_SHA1_CTX {
@@ -18331,32 +18792,38 @@ pub unsafe fn zim_ReflectionReference_getId(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionAttribute___construct(
+pub fn zim_ReflectionAttribute___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception(
         reflection_exception_ptr.get(),
         b"Cannot directly instantiate ReflectionAttribute\0" as *const u8
             as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
-pub unsafe fn zim_ReflectionAttribute___clone(
+pub fn zim_ReflectionAttribute___clone(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception(
         reflection_exception_ptr.get(),
         b"Cannot clone object using __clone()\0" as *const u8 as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
-pub unsafe fn zim_ReflectionAttribute___toString(
+pub fn zim_ReflectionAttribute___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -18458,11 +18925,13 @@ pub unsafe fn zim_ReflectionAttribute___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionAttribute_getName(
+pub fn zim_ReflectionAttribute_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -18496,11 +18965,13 @@ pub unsafe fn zim_ReflectionAttribute_getName(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionAttribute_getTarget(
+pub fn zim_ReflectionAttribute_getTarget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -18528,11 +18999,13 @@ pub unsafe fn zim_ReflectionAttribute_getTarget(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*attr).target as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionAttribute_isRepeated(
+pub fn zim_ReflectionAttribute_isRepeated(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -18564,11 +19037,13 @@ pub unsafe fn zim_ReflectionAttribute_isRepeated(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionAttribute_getArguments(
+pub fn zim_ReflectionAttribute_getArguments(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
     let mut tmp: zval = _zval_struct {
@@ -18634,11 +19109,13 @@ pub unsafe fn zim_ReflectionAttribute_getArguments(
         }
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionAttribute_newInstance(
+pub fn zim_ReflectionAttribute_newInstance(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut attr: *mut attribute_reference = ::core::ptr::null_mut::<attribute_reference>();
     let mut marker: *mut zend_attribute = ::core::ptr::null_mut::<zend_attribute>();
@@ -18750,11 +19227,13 @@ pub unsafe fn zim_ReflectionAttribute_newInstance(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_ReflectionEnum___construct(
+pub fn zim_ReflectionEnum___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_class_object_ctor(execute_data, return_value, 0 as ::core::ffi::c_int);
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
@@ -18785,11 +19264,13 @@ pub unsafe fn zim_ReflectionEnum___construct(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_ReflectionEnum_hasCase(
+pub fn zim_ReflectionEnum_hasCase(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -18832,11 +19313,13 @@ pub unsafe fn zim_ReflectionEnum_hasCase(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionEnum_getCase(
+pub fn zim_ReflectionEnum_getCase(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -18890,11 +19373,13 @@ pub unsafe fn zim_ReflectionEnum_getCase(
         return;
     }
     reflection_enum_case_factory(ce, name, constant, return_value);
+    }
 }
-pub unsafe fn zim_ReflectionEnum_getCases(
+pub fn zim_ReflectionEnum_getCases(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -18966,11 +19451,13 @@ pub unsafe fn zim_ReflectionEnum_getCases(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zim_ReflectionEnum_isBacked(
+pub fn zim_ReflectionEnum_isBacked(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -19000,11 +19487,13 @@ pub unsafe fn zim_ReflectionEnum_isBacked(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionEnum_getBackingType(
+pub fn zim_ReflectionEnum_getBackingType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -19065,11 +19554,13 @@ pub unsafe fn zim_ReflectionEnum_getBackingType(
         };
         reflection_type_factory(type_0, return_value, false);
     };
+    }
 }
-pub unsafe fn zim_ReflectionEnumUnitCase___construct(
+pub fn zim_ReflectionEnumUnitCase___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zim_ReflectionClassConstant___construct(execute_data, return_value);
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
@@ -19102,11 +19593,13 @@ pub unsafe fn zim_ReflectionEnumUnitCase___construct(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_ReflectionEnumUnitCase_getEnum(
+pub fn zim_ReflectionEnumUnitCase_getEnum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -19132,11 +19625,13 @@ pub unsafe fn zim_ReflectionEnumUnitCase_getEnum(
     }
     ref_0 = (*intern).ptr as *mut zend_class_constant;
     zend_reflection_class_factory((*ref_0).ce, return_value);
+    }
 }
-pub unsafe fn zim_ReflectionEnumBackedCase___construct(
+pub fn zim_ReflectionEnumBackedCase___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zim_ReflectionEnumUnitCase___construct(execute_data, return_value);
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
@@ -19169,11 +19664,13 @@ pub unsafe fn zim_ReflectionEnumBackedCase___construct(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_ReflectionEnumBackedCase_getBackingValue(
+pub fn zim_ReflectionEnumBackedCase_getBackingValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ref_0: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -19223,11 +19720,13 @@ pub unsafe fn zim_ReflectionEnumBackedCase_getBackingValue(
             zval_copy_ctor_func(_z1 as *mut zval);
         }
     }
+    }
 }
-pub unsafe fn zim_ReflectionFiber___construct(
+pub fn zim_ReflectionFiber___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
@@ -19314,11 +19813,13 @@ pub unsafe fn zim_ReflectionFiber___construct(
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*intern).ce = zend_ce_fiber.get();
+    }
 }
-pub unsafe fn zim_ReflectionFiber_getFiber(
+pub fn zim_ReflectionFiber_getFiber(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -19335,11 +19836,13 @@ pub unsafe fn zim_ReflectionFiber_getFiber(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFiber_getTrace(
+pub fn zim_ReflectionFiber_getTrace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -19438,11 +19941,13 @@ pub unsafe fn zim_ReflectionFiber_getTrace(
     );
     (*executor_globals.as_ptr()).current_execute_data = execute_data as *mut _zend_execute_data;
     (*(*fiber).stack_bottom).prev_execute_data = prev_execute_data;
+    }
 }
-pub unsafe fn zim_ReflectionFiber_getExecutingLine(
+pub fn zim_ReflectionFiber_getExecutingLine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -19493,11 +19998,13 @@ pub unsafe fn zim_ReflectionFiber_getExecutingLine(
         return;
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFiber_getExecutingFile(
+pub fn zim_ReflectionFiber_getExecutingFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -19555,11 +20062,13 @@ pub unsafe fn zim_ReflectionFiber_getExecutingFile(
         return;
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionFiber_getCallable(
+pub fn zim_ReflectionFiber_getCallable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fiber: *mut zend_fiber =
         (*reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object))
             .obj
@@ -19591,6 +20100,7 @@ pub unsafe fn zim_ReflectionFiber_getCallable(
     (*_z1).u1.type_info = _t;
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
+    }
     }
 }
 unsafe fn _reflection_write_property(
@@ -19627,10 +20137,11 @@ unsafe fn _reflection_write_property(
         return zend_std_write_property(object, name, value as *mut zval, cache_slot) as *mut zval;
     };
 }
-pub unsafe fn zim_ReflectionConstant___construct(
+pub fn zim_ReflectionConstant___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut reflection_object =
@@ -19748,11 +20259,13 @@ pub unsafe fn zim_ReflectionConstant___construct(
         zend_gc_addref(&mut (*__s).gc);
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionConstant_getName(
+pub fn zim_ReflectionConstant_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -19786,11 +20299,13 @@ pub unsafe fn zim_ReflectionConstant_getName(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_ReflectionConstant_getNamespaceName(
+pub fn zim_ReflectionConstant_getNamespaceName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -19840,11 +20355,13 @@ pub unsafe fn zim_ReflectionConstant_getNamespaceName(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionConstant_getShortName(
+pub fn zim_ReflectionConstant_getShortName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -19901,11 +20418,13 @@ pub unsafe fn zim_ReflectionConstant_getShortName(
         }
         return;
     };
+    }
 }
-pub unsafe fn zim_ReflectionConstant_getValue(
+pub fn zim_ReflectionConstant_getValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -19939,11 +20458,13 @@ pub unsafe fn zim_ReflectionConstant_getValue(
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
     }
+    }
 }
-pub unsafe fn zim_ReflectionConstant_isDeprecated(
+pub fn zim_ReflectionConstant_isDeprecated(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -19977,11 +20498,13 @@ pub unsafe fn zim_ReflectionConstant_isDeprecated(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_ReflectionConstant_getFileName(
+pub fn zim_ReflectionConstant_getFileName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -20019,6 +20542,7 @@ pub unsafe fn zim_ReflectionConstant_getFileName(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 unsafe fn reflection_constant_find_ext(
     mut execute_data: *mut zend_execute_data,
@@ -20103,22 +20627,27 @@ unsafe fn reflection_constant_find_ext(
         &raw mut (*(*const_).name).val as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe fn zim_ReflectionConstant_getExtension(
+pub fn zim_ReflectionConstant_getExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_constant_find_ext(execute_data, return_value, false_0 != 0);
+    }
 }
-pub unsafe fn zim_ReflectionConstant_getExtensionName(
+pub fn zim_ReflectionConstant_getExtensionName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     reflection_constant_find_ext(execute_data, return_value, true_0 != 0);
+    }
 }
-pub unsafe fn zim_ReflectionConstant_getAttributes(
+pub fn zim_ReflectionConstant_getAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     intern = reflection_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -20145,11 +20674,13 @@ pub unsafe fn zim_ReflectionConstant_getAttributes(
         ZEND_ATTRIBUTE_TARGET_CONST as uint32_t,
         (*const_).filename,
     );
+    }
 }
-pub unsafe fn zim_ReflectionConstant___toString(
+pub fn zim_ReflectionConstant___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut const_: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     let mut str: smart_str = smart_str {
@@ -20193,6 +20724,7 @@ pub unsafe fn zim_ReflectionConstant___toString(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
 pub unsafe fn zm_startup_reflection(
     mut type_0: ::core::ffi::c_int,
@@ -37069,10 +37601,11 @@ unsafe fn instantiate_reflection_method(
     (*intern).ce = ce;
 }
 
-pub unsafe fn zim_ReflectionFunction___construct(
+pub fn zim_ReflectionFunction___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     // php_reflection.c:1776-1831.
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut closure_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -37175,12 +37708,14 @@ pub unsafe fn zim_ReflectionFunction___construct(
         (*intern).obj.u1.type_info = IS_UNDEF as uint32_t;
     }
     (*intern).ce = ::core::ptr::null_mut::<zend_class_entry>();
+    }
 }
 
-pub unsafe fn zim_ReflectionMethod_getClosure(
+pub fn zim_ReflectionMethod_getClosure(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     // php_reflection.c:3483-3522.
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut obj: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -37264,12 +37799,14 @@ pub unsafe fn zim_ReflectionMethod_getClosure(
             );
         }
     }
+    }
 }
 
-pub unsafe fn zim_ReflectionClass_getMethods(
+pub fn zim_ReflectionClass_getMethods(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     // php_reflection.c:4662-4705.
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -37350,12 +37887,14 @@ pub unsafe fn zim_ReflectionClass_getMethods(
             zval_ptr_dtor(&raw mut obj_tmp);
         }
     }
+    }
 }
 
-pub unsafe fn zim_ReflectionParameter___construct(
+pub fn zim_ReflectionParameter___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     // php_reflection.c:2533-2730.
     let mut ref_: *mut parameter_reference = ::core::ptr::null_mut::<parameter_reference>();
     let mut reference: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -37667,5 +38206,6 @@ pub unsafe fn zim_ReflectionParameter___construct(
             zend_gc_addref(&mut (*__s).gc);
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
+    }
     }
 }

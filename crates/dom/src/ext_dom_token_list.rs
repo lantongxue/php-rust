@@ -1251,10 +1251,11 @@ pub unsafe fn dom_token_list_value_write(
     );
     return SUCCESS;
 }
-pub unsafe fn zim_Dom_TokenList_item(
+pub fn zim_Dom_TokenList_item(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1330,11 +1331,13 @@ pub unsafe fn zim_Dom_TokenList_item(
         return_value,
         index,
     );
+    }
 }
-pub unsafe fn zim_Dom_TokenList_contains(
+pub fn zim_Dom_TokenList_contains(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut token: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1416,6 +1419,7 @@ pub unsafe fn zim_Dom_TokenList_contains(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 unsafe fn dom_validate_token(mut str: *const zend_string) -> bool {
     if php_zend_type_core::value_is_zero((*str).len) {
@@ -1472,10 +1476,11 @@ unsafe fn dom_validate_tokens_varargs(
     }
     return true_0 != 0;
 }
-pub unsafe fn zim_Dom_TokenList_add(
+pub fn zim_Dom_TokenList_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut argc: uint32_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1547,11 +1552,13 @@ pub unsafe fn zim_Dom_TokenList_add(
         i = i.wrapping_add(1);
     }
     dom_token_list_update(intern);
+    }
 }
-pub unsafe fn zim_Dom_TokenList_remove(
+pub fn zim_Dom_TokenList_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut argc: uint32_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1623,11 +1630,13 @@ pub unsafe fn zim_Dom_TokenList_remove(
         i = i.wrapping_add(1);
     }
     dom_token_list_update(intern);
+    }
 }
-pub unsafe fn zim_Dom_TokenList_toggle(
+pub fn zim_Dom_TokenList_toggle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut token: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut force: bool = false;
     let mut force_not_given: bool = true_0 != 0;
@@ -1761,11 +1770,13 @@ pub unsafe fn zim_Dom_TokenList_toggle(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_Dom_TokenList_replace(
+pub fn zim_Dom_TokenList_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut token: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut new_token: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1899,11 +1910,13 @@ pub unsafe fn zim_Dom_TokenList_replace(
     }
     dom_token_list_update(intern);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Dom_TokenList_supports(
+pub fn zim_Dom_TokenList_supports(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut token: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1978,11 +1991,13 @@ pub unsafe fn zim_Dom_TokenList_supports(
         b"Attribute \"class\" does not define any supported tokens\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_Dom_TokenList_count(
+pub fn zim_Dom_TokenList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1995,11 +2010,13 @@ pub unsafe fn zim_Dom_TokenList_count(
     (*__z).value.lval = zend_hash_num_elements(&(*intern).token_set)
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Dom_TokenList_getIterator(
+pub fn zim_Dom_TokenList_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -2007,6 +2024,7 @@ pub unsafe fn zim_Dom_TokenList_getIterator(
         return;
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
+    }
 }
 unsafe fn dom_token_list_it_dtor(mut iter: *mut zend_object_iterator) {
     zval_ptr_dtor(&raw mut (*iter).data);

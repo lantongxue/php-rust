@@ -331,8 +331,11 @@ pub unsafe fn zend_static_extension_name(
     if mapped.is_empty() {
         return None;
     }
+    // opcache/xdebug are always statically registered, but the ini
+    // callback runs before registration, so resolve them by name.
+    let known_static = name == b"opcache" || name == b"xdebug";
     if let Ok(cname) = ::std::ffi::CString::new(mapped) {
-        if !zend_get_extension(cname.as_ptr()).is_null() {
+        if known_static || !zend_get_extension(cname.as_ptr()).is_null() {
             return Some(cname);
         }
     }

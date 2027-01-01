@@ -220,21 +220,24 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::socket_from_obj;
 
-pub unsafe fn zim_EventUtil___construct(
+pub fn zim_EventUtil___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"An object of this type cannot be created with the new operator\0" as *const u8
             as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
-pub unsafe fn zim_EventUtil_getLastSocketErrno(
+pub fn zim_EventUtil_getLastSocketErrno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pzfd: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -258,11 +261,13 @@ pub unsafe fn zim_EventUtil_getLastSocketErrno(
         (*__z_0).value.lval = *__errno_location() as zend_long;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_EventUtil_getLastSocketError(
+pub fn zim_EventUtil_getLastSocketError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pzfd: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -298,18 +303,22 @@ pub unsafe fn zim_EventUtil_getLastSocketError(
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_EventUtil_sslRandPoll(
+pub fn zim_EventUtil_sslRandPoll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     (*return_value).u1.type_info = (if RAND_poll() != 0 { IS_TRUE } else { IS_FALSE })
         as uint32_t;
+    }
 }
-pub unsafe fn zim_EventUtil_getSocketName(
+pub fn zim_EventUtil_getSocketName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pzfd: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zaddress: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zport: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -334,11 +343,13 @@ pub unsafe fn zim_EventUtil_getSocketName(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventUtil_setSocketOption(
+pub fn zim_EventUtil_setSocketOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zfd: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zoptval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut level: zend_long = 0;
@@ -508,11 +519,13 @@ pub unsafe fn zim_EventUtil_setSocketOption(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventUtil_getSocketFd(
+pub fn zim_EventUtil_getSocketFd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pzfd: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -529,11 +542,13 @@ pub unsafe fn zim_EventUtil_getSocketFd(
         -(1 as ::core::ffi::c_int)
     }) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_EventUtil_createSocket(
+pub fn zim_EventUtil_createSocket(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fd: zend_long = 0;
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     if zend_parse_parameters(
@@ -556,6 +571,7 @@ pub unsafe fn zim_EventUtil_createSocket(
     object_init_ex(return_value, socket_ce.get());
     php_sock = socket_from_obj((*return_value).value.obj as *mut zend_object);
     socket_import_file_descriptor(fd as PHP_SOCKET, php_sock);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

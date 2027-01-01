@@ -291,10 +291,11 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe fn zim_DOMImplementation_hasFeature(
+pub fn zim_DOMImplementation_hasFeature(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut feature: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut version: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -313,11 +314,13 @@ pub unsafe fn zim_DOMImplementation_hasFeature(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_DOMImplementation_createDocumentType(
+pub fn zim_DOMImplementation_createDocumentType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut doctype: *mut xmlDtd = ::core::ptr::null_mut::<xmlDtd>();
     let mut name_len: size_t = 0 as size_t;
     let mut publicid_len: size_t = 0 as size_t;
@@ -403,11 +406,13 @@ pub unsafe fn zim_DOMImplementation_createDocumentType(
         return_value,
         ::core::ptr::null_mut::<dom_object>(),
     );
+    }
 }
-pub unsafe fn zim_Dom_Implementation_createDocumentType(
+pub fn zim_Dom_Implementation_createDocumentType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name_len: size_t = 0;
     let mut publicid_len: size_t = 0 as size_t;
     let mut systemid_len: size_t = 0 as size_t;
@@ -463,11 +468,13 @@ pub unsafe fn zim_Dom_Implementation_createDocumentType(
         doctype as xmlNodePtr,
         ::core::ptr::null_mut::<dom_object>(),
     );
+    }
 }
-pub unsafe fn zim_DOMImplementation_createDocument(
+pub fn zim_DOMImplementation_createDocument(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut node: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut docp: *mut xmlDoc = ::core::ptr::null_mut::<xmlDoc>();
     let mut nodep: *mut xmlNode = ::core::ptr::null_mut::<xmlNode>();
@@ -624,11 +631,13 @@ pub unsafe fn zim_DOMImplementation_createDocument(
             docp as xmlDocPtr,
         );
     }
+    }
 }
-pub unsafe fn zim_Dom_Implementation_createDocument(
+pub fn zim_Dom_Implementation_createDocument(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut element: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut current_block: u64;
@@ -758,11 +767,13 @@ pub unsafe fn zim_Dom_Implementation_createDocument(
     xmlFree.expect("non-null function pointer")(prefix as *mut ::core::ffi::c_void);
     xmlFreeDoc(document);
     php_dom_private_data_destroy(private_data);
+    }
 }
-pub unsafe fn zim_Dom_Implementation_createHTMLDocument(
+pub fn zim_Dom_Implementation_createHTMLDocument(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut title: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -845,6 +856,7 @@ pub unsafe fn zim_Dom_Implementation_createHTMLDocument(
     dom_set_xml_class((*intern).document);
     (*(*intern).document).private_data = php_dom_libxml_private_data_header(private_data)
         as *mut php_libxml_private_data_header;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

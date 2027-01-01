@@ -736,10 +736,11 @@ unsafe fn bevent_event_cb(
 fn is_valid_ssl_state(mut state: zend_long) -> zend_bool {
     return crate::event_core::is_valid_ssl_state(state);
 }
-pub unsafe fn zim_EventBufferEvent___construct(
+pub fn zim_EventBufferEvent___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zself: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -938,11 +939,13 @@ pub unsafe fn zim_EventBufferEvent___construct(
             bev as *mut ::core::ffi::c_void,
         );
     }
+    }
 }
-pub unsafe fn zim_EventBufferEvent_free(
+pub fn zim_EventBufferEvent_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -969,11 +972,13 @@ pub unsafe fn zim_EventBufferEvent_free(
         }
         php_event_base_zval_release(&raw mut (*bev).base);
     }
+    }
 }
-pub unsafe fn zim_EventBufferEvent_close(
+pub fn zim_EventBufferEvent_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -998,11 +1003,13 @@ pub unsafe fn zim_EventBufferEvent_close(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_createPair(
+pub fn zim_EventBufferEvent_createPair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut base: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     let mut options: zend_long = 0 as zend_long;
@@ -1092,11 +1099,13 @@ pub unsafe fn zim_EventBufferEvent_createPair(
         );
         i += 1;
     }
+    }
 }
-pub unsafe fn zim_EventBufferEvent_connect(
+pub fn zim_EventBufferEvent_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = ::core::ptr::null_mut::<php_event_bevent_t>();
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
@@ -1186,11 +1195,13 @@ pub unsafe fn zim_EventBufferEvent_connect(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_connectHost(
+pub fn zim_EventBufferEvent_connectHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut bev: *mut php_event_bevent_t = ::core::ptr::null_mut::<php_event_bevent_t>();
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
@@ -1271,11 +1282,13 @@ pub unsafe fn zim_EventBufferEvent_connectHost(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_getDnsErrorString(
+pub fn zim_EventBufferEvent_getDnsErrorString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1328,11 +1341,13 @@ pub unsafe fn zim_EventBufferEvent_getDnsErrorString(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_setCallbacks(
+pub fn zim_EventBufferEvent_setCallbacks(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1481,11 +1496,13 @@ pub unsafe fn zim_EventBufferEvent_setCallbacks(
         event_cb,
         bev as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zim_EventBufferEvent_enable(
+pub fn zim_EventBufferEvent_enable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1523,11 +1540,13 @@ pub unsafe fn zim_EventBufferEvent_enable(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_disable(
+pub fn zim_EventBufferEvent_disable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1565,11 +1584,13 @@ pub unsafe fn zim_EventBufferEvent_disable(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_getEnabled(
+pub fn zim_EventBufferEvent_getEnabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1607,11 +1628,13 @@ pub unsafe fn zim_EventBufferEvent_getEnabled(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = bufferevent_get_enabled((*bev).bevent) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_getInput(
+pub fn zim_EventBufferEvent_getInput(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1655,11 +1678,13 @@ pub unsafe fn zim_EventBufferEvent_getInput(
     };
     (*b).buf = bufferevent_get_input((*bev).bevent);
     (*b).internal = 1 as ::core::ffi::c_int != 0;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_getOutput(
+pub fn zim_EventBufferEvent_getOutput(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1703,11 +1728,13 @@ pub unsafe fn zim_EventBufferEvent_getOutput(
     };
     (*b).buf = bufferevent_get_output((*bev).bevent);
     (*b).internal = 1 as ::core::ffi::c_int != 0;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_setWatermark(
+pub fn zim_EventBufferEvent_setWatermark(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1750,11 +1777,13 @@ pub unsafe fn zim_EventBufferEvent_setWatermark(
         lowmark as size_t,
         highmark as size_t,
     );
+    }
 }
-pub unsafe fn zim_EventBufferEvent_write(
+pub fn zim_EventBufferEvent_write(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1798,11 +1827,13 @@ pub unsafe fn zim_EventBufferEvent_write(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_writeBuffer(
+pub fn zim_EventBufferEvent_writeBuffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1847,11 +1878,13 @@ pub unsafe fn zim_EventBufferEvent_writeBuffer(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_read(
+pub fn zim_EventBufferEvent_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1914,11 +1947,13 @@ pub unsafe fn zim_EventBufferEvent_read(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
     }
     _efree(data as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zim_EventBufferEvent_readBuffer(
+pub fn zim_EventBufferEvent_readBuffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1963,11 +1998,13 @@ pub unsafe fn zim_EventBufferEvent_readBuffer(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_setPriority(
+pub fn zim_EventBufferEvent_setPriority(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -2005,11 +2042,13 @@ pub unsafe fn zim_EventBufferEvent_setPriority(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_setTimeouts(
+pub fn zim_EventBufferEvent_setTimeouts(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -2058,11 +2097,13 @@ pub unsafe fn zim_EventBufferEvent_setTimeouts(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_createSslFilter(
+pub fn zim_EventBufferEvent_createSslFilter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut base: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     let mut zunderlying: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut bev_underlying: *mut php_event_bevent_t = ::core::ptr::null_mut::<
@@ -2178,11 +2219,13 @@ pub unsafe fn zim_EventBufferEvent_createSslFilter(
     (*bev).input.u1.type_info = IS_UNDEF as uint32_t;
     (*bev).output.u1.type_info = IS_UNDEF as uint32_t;
     (*bev).data.u1.type_info = IS_UNDEF as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_sslSocket(
+pub fn zim_EventBufferEvent_sslSocket(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut base: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     let mut zctx: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2281,11 +2324,13 @@ pub unsafe fn zim_EventBufferEvent_sslSocket(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     php_event_base_zval_copy(&raw mut (*bev).base, zbase);
+    }
 }
-pub unsafe fn zim_EventBufferEvent_sslError(
+pub fn zim_EventBufferEvent_sslError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -2339,11 +2384,13 @@ pub unsafe fn zim_EventBufferEvent_sslError(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_sslRenegotiate(
+pub fn zim_EventBufferEvent_sslRenegotiate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -2379,11 +2426,13 @@ pub unsafe fn zim_EventBufferEvent_sslRenegotiate(
         return;
     }
     bufferevent_ssl_renegotiate((*bev).bevent);
+    }
 }
-pub unsafe fn zim_EventBufferEvent_sslGetCipherInfo(
+pub fn zim_EventBufferEvent_sslGetCipherInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -2451,11 +2500,13 @@ pub unsafe fn zim_EventBufferEvent_sslGetCipherInfo(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_sslGetCipherName(
+pub fn zim_EventBufferEvent_sslGetCipherName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -2507,11 +2558,13 @@ pub unsafe fn zim_EventBufferEvent_sslGetCipherName(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_sslGetCipherVersion(
+pub fn zim_EventBufferEvent_sslGetCipherVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -2563,11 +2616,13 @@ pub unsafe fn zim_EventBufferEvent_sslGetCipherVersion(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBufferEvent_sslGetProtocol(
+pub fn zim_EventBufferEvent_sslGetProtocol(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -2617,6 +2672,7 @@ pub unsafe fn zim_EventBufferEvent_sslGetProtocol(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

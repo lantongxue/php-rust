@@ -2130,10 +2130,11 @@ unsafe fn check_options_validity(
     }
     return true_0 != 0;
 }
-pub unsafe fn zim_Dom_HTMLDocument_createEmpty(
+pub fn zim_Dom_HTMLDocument_createEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut encoding: *const ::core::ffi::c_char = b"UTF-8\0" as *const u8
         as *const ::core::ffi::c_char;
@@ -2179,6 +2180,7 @@ pub unsafe fn zim_Dom_HTMLDocument_createEmpty(
         ) as *mut php_libxml_private_data_header;
         return;
     };
+    }
 }
 unsafe fn dom_should_register_error_handlers(mut options: zend_long) -> bool {
     if options & XML_PARSE_NOERROR as ::core::ffi::c_int as zend_long != 0 {
@@ -2188,10 +2190,11 @@ unsafe fn dom_should_register_error_handlers(mut options: zend_long) -> bool {
         || ((*executor_globals.as_ptr()).error_reporting
             | (*executor_globals.as_ptr()).user_error_handler_error_reporting) & E_WARNING != 0;
 }
-pub unsafe fn zim_Dom_HTMLDocument_createFromString(
+pub fn zim_Dom_HTMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut lexbor_status: lxb_status_t = 0;
     let mut parser: *mut lxb_html_parser_t = ::core::ptr::null_mut::<
         lxb_html_parser_t,
@@ -2465,11 +2468,13 @@ pub unsafe fn zim_Dom_HTMLDocument_createFromString(
     }
     lxb_html_document_destroy(document);
     php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
+    }
 }
-pub unsafe fn zim_Dom_HTMLDocument_createFromFile(
+pub fn zim_Dom_HTMLDocument_createFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut lexbor_status: lxb_status_t = 0;
     let mut tokenizer_error_offset: size_t = 0;
     let mut tree_error_offset: size_t = 0;
@@ -2888,6 +2893,7 @@ pub unsafe fn zim_Dom_HTMLDocument_createFromFile(
     if php_zend_type_core::ptr_is_present(opened_path.is_null()) {
         zend_string_release_ex(opened_path as *mut zend_string, false_0 != 0);
     }
+    }
 }
 unsafe fn dom_write_output_smart_str(
     mut ctx: *mut ::core::ffi::c_void,
@@ -3216,10 +3222,11 @@ unsafe fn dom_common_save(
     }
     return SUCCESS;
 }
-pub unsafe fn zim_Dom_HTMLDocument_saveHtmlFile(
+pub fn zim_Dom_HTMLDocument_saveHtmlFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut docp: *mut xmlDoc = ::core::ptr::null_mut::<xmlDoc>();
     let mut file_len: size_t = 0;
@@ -3291,11 +3298,13 @@ pub unsafe fn zim_Dom_HTMLDocument_saveHtmlFile(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = bytes;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Dom_HTMLDocument_saveHtml(
+pub fn zim_Dom_HTMLDocument_saveHtml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut nodep: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut docp: *const xmlDoc = ::core::ptr::null::<xmlDoc>();
     let mut node: *const xmlNode = ::core::ptr::null::<xmlNode>();
@@ -3373,6 +3382,7 @@ pub unsafe fn zim_Dom_HTMLDocument_saveHtml(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
 pub unsafe fn dom_html_document_encoding_write(
     mut obj: *mut dom_object,

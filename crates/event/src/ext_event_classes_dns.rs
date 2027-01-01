@@ -313,10 +313,11 @@ use php_zend_helpers::php_event_release_base;
 
 use php_zend_helpers::php_event_bind_base_obj;
 
-pub unsafe fn zim_EventDnsBase___construct(
+pub fn zim_EventDnsBase___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut base: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dnsb: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
@@ -500,11 +501,13 @@ pub unsafe fn zim_EventDnsBase___construct(
             php_event_bind_base_obj(&raw mut (*dnsb).base_obj, zbase);
         }
     }
+    }
 }
-pub unsafe fn zim_EventDnsBase_parseResolvConf(
+pub fn zim_EventDnsBase_parseResolvConf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dnsb: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
         php_event_dns_base_t,
     >();
@@ -609,11 +612,13 @@ pub unsafe fn zim_EventDnsBase_parseResolvConf(
         );
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventDnsBase_addNameserverIp(
+pub fn zim_EventDnsBase_addNameserverIp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dnsb: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
         php_event_dns_base_t,
     >();
@@ -647,11 +652,13 @@ pub unsafe fn zim_EventDnsBase_addNameserverIp(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventDnsBase_loadHosts(
+pub fn zim_EventDnsBase_loadHosts(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dnsb: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
         php_event_dns_base_t,
     >();
@@ -685,11 +692,13 @@ pub unsafe fn zim_EventDnsBase_loadHosts(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventDnsBase_clearSearch(
+pub fn zim_EventDnsBase_clearSearch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dnsb: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
         php_event_dns_base_t,
     >();
@@ -717,11 +726,13 @@ pub unsafe fn zim_EventDnsBase_clearSearch(
         ::core::ptr::null_mut::<php_event_dns_base_t>()
     };
     evdns_base_search_clear((*dnsb).dns_base);
+    }
 }
-pub unsafe fn zim_EventDnsBase_addSearch(
+pub fn zim_EventDnsBase_addSearch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dnsb: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
         php_event_dns_base_t,
     >();
@@ -751,11 +762,13 @@ pub unsafe fn zim_EventDnsBase_addSearch(
         ::core::ptr::null_mut::<php_event_dns_base_t>()
     };
     evdns_base_search_add((*dnsb).dns_base, domain);
+    }
 }
-pub unsafe fn zim_EventDnsBase_setSearchNdots(
+pub fn zim_EventDnsBase_setSearchNdots(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dnsb: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
         php_event_dns_base_t,
     >();
@@ -781,11 +794,13 @@ pub unsafe fn zim_EventDnsBase_setSearchNdots(
         ::core::ptr::null_mut::<php_event_dns_base_t>()
     };
     evdns_base_search_ndots_set((*dnsb).dns_base, ndots as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zim_EventDnsBase_setOption(
+pub fn zim_EventDnsBase_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dnsb: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
         php_event_dns_base_t,
     >();
@@ -825,11 +840,13 @@ pub unsafe fn zim_EventDnsBase_setOption(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventDnsBase_countNameservers(
+pub fn zim_EventDnsBase_countNameservers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dnsb: *mut php_event_dns_base_t = ::core::ptr::null_mut::<
         php_event_dns_base_t,
     >();
@@ -859,6 +876,7 @@ pub unsafe fn zim_EventDnsBase_countNameservers(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = evdns_base_count_nameservers((*dnsb).dns_base) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

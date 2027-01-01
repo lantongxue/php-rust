@@ -228,10 +228,11 @@ use php_zend_helpers::php_event_event_fetch_object;
 
 use php_zend_helpers::php_event_config_fetch_object;
 
-pub unsafe fn zim_EventBase___construct(
+pub fn zim_EventBase___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     let mut cfg: *mut php_event_config_t = ::core::ptr::null_mut::<php_event_config_t>();
     let mut zcfg: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -285,33 +286,39 @@ pub unsafe fn zim_EventBase___construct(
             );
         }
     };
+    }
 }
-pub unsafe fn zim_EventBase___sleep(
+pub fn zim_EventBase___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception_ex(
         php_event_get_exception(),
         0 as zend_long,
         b"EventBase instances are not serializable\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_EventBase___wakeup(
+pub fn zim_EventBase___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception_ex(
         php_event_get_exception(),
         0 as zend_long,
         b"EventBase instances are not serializable\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_EventBase_free(
+pub fn zim_EventBase_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -344,11 +351,13 @@ pub unsafe fn zim_EventBase_free(
         }
         (*b).base = ::core::ptr::null_mut::<event_base>();
     }
+    }
 }
-pub unsafe fn zim_EventBase_getMethod(
+pub fn zim_EventBase_getMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -391,11 +400,13 @@ pub unsafe fn zim_EventBase_getMethod(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_getFeatures(
+pub fn zim_EventBase_getFeatures(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -431,11 +442,13 @@ pub unsafe fn zim_EventBase_getFeatures(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = event_base_get_features((*b).base) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_priorityInit(
+pub fn zim_EventBase_priorityInit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -471,11 +484,13 @@ pub unsafe fn zim_EventBase_priorityInit(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_loop(
+pub fn zim_EventBase_loop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -518,11 +533,13 @@ pub unsafe fn zim_EventBase_loop(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_dispatch(
+pub fn zim_EventBase_dispatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -560,11 +577,13 @@ pub unsafe fn zim_EventBase_dispatch(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_exit(
+pub fn zim_EventBase_exit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -611,11 +630,13 @@ pub unsafe fn zim_EventBase_exit(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_stop(
+pub fn zim_EventBase_stop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -653,11 +674,13 @@ pub unsafe fn zim_EventBase_stop(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_set(
+pub fn zim_EventBase_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -722,11 +745,13 @@ pub unsafe fn zim_EventBase_set(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_gotStop(
+pub fn zim_EventBase_gotStop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -764,11 +789,13 @@ pub unsafe fn zim_EventBase_gotStop(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_gotExit(
+pub fn zim_EventBase_gotExit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -806,11 +833,13 @@ pub unsafe fn zim_EventBase_gotExit(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_getTimeOfDayCached(
+pub fn zim_EventBase_getTimeOfDayCached(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -852,11 +881,13 @@ pub unsafe fn zim_EventBase_getTimeOfDayCached(
     (*__z).value.dval = tv.tv_sec as ::core::ffi::c_double
         + tv.tv_usec as ::core::ffi::c_double * 1e-6f64;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_updateCacheTime(
+pub fn zim_EventBase_updateCacheTime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -894,11 +925,13 @@ pub unsafe fn zim_EventBase_updateCacheTime(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_reInit(
+pub fn zim_EventBase_reInit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -936,11 +969,13 @@ pub unsafe fn zim_EventBase_reInit(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventBase_resume(
+pub fn zim_EventBase_resume(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -978,6 +1013,7 @@ pub unsafe fn zim_EventBase_resume(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

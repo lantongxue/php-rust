@@ -336,10 +336,11 @@ pub unsafe fn dom_namednodemap_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe fn zim_DOMNamedNodeMap_getNamedItem(
+pub fn zim_DOMNamedNodeMap_getNamedItem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut named: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -359,11 +360,13 @@ pub unsafe fn zim_DOMNamedNodeMap_getNamedItem(
         ::core::ptr::null::<::core::ffi::c_char>(),
         return_value,
     );
+    }
 }
-pub unsafe fn zim_DOMNamedNodeMap_item(
+pub fn zim_DOMNamedNodeMap_item(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -454,11 +457,13 @@ pub unsafe fn zim_DOMNamedNodeMap_item(
         .expect(
             "non-null function pointer",
         )(objmap as *mut dom_nnodemap_object, index, return_value);
+    }
 }
-pub unsafe fn zim_DOMNamedNodeMap_getNamedItemNS(
+pub fn zim_DOMNamedNodeMap_getNamedItemNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut urilen: size_t = 0 as size_t;
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
     let mut uri: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -488,11 +493,13 @@ pub unsafe fn zim_DOMNamedNodeMap_getNamedItemNS(
         }
         php_dom_obj_map_get_ns_named_item_into_zval(objmap, named, uri, return_value);
     }
+    }
 }
-pub unsafe fn zim_DOMNamedNodeMap_count(
+pub fn zim_DOMNamedNodeMap_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -505,11 +512,13 @@ pub unsafe fn zim_DOMNamedNodeMap_count(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = php_dom_get_namednodemap_length(intern);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_DOMNamedNodeMap_getIterator(
+pub fn zim_DOMNamedNodeMap_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -517,6 +526,7 @@ pub unsafe fn zim_DOMNamedNodeMap_getIterator(
         return;
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

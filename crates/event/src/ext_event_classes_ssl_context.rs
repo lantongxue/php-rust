@@ -884,10 +884,11 @@ unsafe fn get_ssl_method(mut in_method: zend_long) -> *mut SSL_METHOD {
     }
     return method;
 }
-pub unsafe fn zim_EventSslContext___construct(
+pub fn zim_EventSslContext___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ectx: *mut php_event_ssl_context_t = ::core::ptr::null_mut::<
         php_event_ssl_context_t,
     >();
@@ -1040,11 +1041,13 @@ pub unsafe fn zim_EventSslContext___construct(
         (*ectx).ctx as *mut ::core::ffi::c_void as *mut ::core::ffi::c_uchar,
         ::core::mem::size_of::<*mut SSL_CTX>() as ::core::ffi::c_uint,
     );
+    }
 }
-pub unsafe fn zim_EventSslContext_setMinProtoVersion(
+pub fn zim_EventSslContext_setMinProtoVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ectx: *mut php_event_ssl_context_t = ::core::ptr::null_mut::<
         php_event_ssl_context_t,
     >();
@@ -1090,11 +1093,13 @@ pub unsafe fn zim_EventSslContext_setMinProtoVersion(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventSslContext_setMaxProtoVersion(
+pub fn zim_EventSslContext_setMaxProtoVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ectx: *mut php_event_ssl_context_t = ::core::ptr::null_mut::<
         php_event_ssl_context_t,
     >();
@@ -1140,6 +1145,7 @@ pub unsafe fn zim_EventSslContext_setMaxProtoVersion(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

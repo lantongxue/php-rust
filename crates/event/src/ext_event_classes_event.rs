@@ -620,10 +620,11 @@ unsafe fn signal_cb(
             as *mut zval,
     );
 }
-pub unsafe fn zim_Event___construct(
+pub fn zim_Event___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut event: *mut event = ::core::ptr::null_mut::<event>();
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pzfd: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -745,11 +746,13 @@ pub unsafe fn zim_Event___construct(
     } else {
         (*e).stream_res = ::core::ptr::null_mut::<zend_resource>();
     };
+    }
 }
-pub unsafe fn zim_Event_free(
+pub fn zim_Event_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut e: *mut php_event_t = ::core::ptr::null_mut::<php_event_t>();
     e = (if !if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
         == 8 as ::core::ffi::c_int
@@ -779,11 +782,13 @@ pub unsafe fn zim_Event_free(
         (*e).event = ::core::ptr::null_mut::<event>();
     }
     php_event_unbind_base_obj(&raw mut (*e).base_obj);
+    }
 }
-pub unsafe fn zim_Event_set(
+pub fn zim_Event_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     let mut e: *mut php_event_t = ::core::ptr::null_mut::<php_event_t>();
@@ -977,11 +982,13 @@ pub unsafe fn zim_Event_set(
     }
     php_event_bind_base_obj(&raw mut (*e).base_obj, zbase);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Event_getSupportedMethods(
+pub fn zim_Event_getSupportedMethods(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut methods: *mut *const ::core::ffi::c_char = ::core::ptr::null_mut::<
         *const ::core::ffi::c_char,
@@ -1019,11 +1026,13 @@ pub unsafe fn zim_Event_getSupportedMethods(
         add_next_index_string(return_value, *methods.offset(i as isize));
         i += 1;
     }
+    }
 }
-pub unsafe fn zim_Event_add(
+pub fn zim_Event_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1077,11 +1086,13 @@ pub unsafe fn zim_Event_add(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Event_del(
+pub fn zim_Event_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1116,11 +1127,13 @@ pub unsafe fn zim_Event_del(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Event_removeTimer(
+pub fn zim_Event_removeTimer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1163,11 +1176,13 @@ pub unsafe fn zim_Event_removeTimer(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Event_setPriority(
+pub fn zim_Event_setPriority(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1210,11 +1225,13 @@ pub unsafe fn zim_Event_setPriority(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Event_pending(
+pub fn zim_Event_pending(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zevent: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1255,11 +1272,13 @@ pub unsafe fn zim_Event_pending(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_Event_timer(
+pub fn zim_Event_timer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     let mut zcb: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1327,11 +1346,13 @@ pub unsafe fn zim_Event_timer(
     }
     php_event_copy_callback(&raw mut (*e).cb, zcb);
     (*e).stream_res = ::core::ptr::null_mut::<zend_resource>();
+    }
 }
-pub unsafe fn zim_Event_setTimer(
+pub fn zim_Event_setTimer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     let mut e: *mut php_event_t = ::core::ptr::null_mut::<php_event_t>();
@@ -1458,11 +1479,13 @@ pub unsafe fn zim_Event_setTimer(
     }
     php_event_bind_base_obj(&raw mut (*e).base_obj, zbase);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_Event_signal(
+pub fn zim_Event_signal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut event: *mut event = ::core::ptr::null_mut::<event>();
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zcb: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1541,6 +1564,7 @@ pub unsafe fn zim_Event_signal(
     }
     php_event_copy_callback(&raw mut (*e).cb, zcb);
     (*e).stream_res = ::core::ptr::null_mut::<zend_resource>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

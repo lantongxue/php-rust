@@ -690,27 +690,31 @@ unsafe fn _bev_ssl_callback(
     );
     return bev;
 }
-pub unsafe fn zim_EventHttp___sleep(
+pub fn zim_EventHttp___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception_ex(
         php_event_get_exception(),
         0 as zend_long,
         b"EventHttp instances are not serializable\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_EventHttp___wakeup(
+pub fn zim_EventHttp___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception_ex(
         php_event_get_exception(),
         0 as zend_long,
         b"EventHttp instances are not serializable\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn _php_event_free_http_cb(mut http_cb: *mut php_event_http_cb_t) {
@@ -723,10 +727,11 @@ pub unsafe extern "C" fn _php_event_free_http_cb(mut http_cb: *mut php_event_htt
     php_event_free_callback(&raw mut (*http_cb).cb);
     _efree(http_cb as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zim_EventHttp___construct(
+pub fn zim_EventHttp___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbase: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     let mut http: *mut php_event_http_t = ::core::ptr::null_mut::<php_event_http_t>();
@@ -804,11 +809,13 @@ pub unsafe fn zim_EventHttp___construct(
             (*ectx).ctx as *mut ::core::ffi::c_void,
         );
     }
+    }
 }
-pub unsafe fn zim_EventHttp_accept(
+pub fn zim_EventHttp_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut http: *mut php_event_http_t = ::core::ptr::null_mut::<php_event_http_t>();
     let mut zhttp: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
@@ -843,11 +850,13 @@ pub unsafe fn zim_EventHttp_accept(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventHttp_bind(
+pub fn zim_EventHttp_bind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhttp: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -881,11 +890,13 @@ pub unsafe fn zim_EventHttp_bind(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventHttp_setCallback(
+pub fn zim_EventHttp_setCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut http: *mut php_event_http_t = ::core::ptr::null_mut::<php_event_http_t>();
     let mut path: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -963,11 +974,13 @@ pub unsafe fn zim_EventHttp_setCallback(
     (*http).cb_head = cb;
     (*cb).next = cb_head;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventHttp_setDefaultCallback(
+pub fn zim_EventHttp_setDefaultCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut http: *mut php_event_http_t = ::core::ptr::null_mut::<php_event_http_t>();
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0 as size_t,
@@ -1045,11 +1058,13 @@ pub unsafe fn zim_EventHttp_setDefaultCallback(
         ),
         http as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zim_EventHttp_setAllowedMethods(
+pub fn zim_EventHttp_setAllowedMethods(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut http: *mut php_event_http_t = ::core::ptr::null_mut::<php_event_http_t>();
     let mut methods: zend_long = 0;
     if zend_parse_parameters(
@@ -1084,11 +1099,13 @@ pub unsafe fn zim_EventHttp_setAllowedMethods(
         ::core::ptr::null_mut::<php_event_http_t>()
     };
     evhttp_set_allowed_methods((*http).ptr, methods as uint16_t);
+    }
 }
-pub unsafe fn zim_EventHttp_setMaxBodySize(
+pub fn zim_EventHttp_setMaxBodySize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhttp: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1112,11 +1129,13 @@ pub unsafe fn zim_EventHttp_setMaxBodySize(
         ::core::ptr::null_mut::<php_event_http_t>()
     };
     evhttp_set_max_body_size((*http).ptr, value as ssize_t);
+    }
 }
-pub unsafe fn zim_EventHttp_setMaxHeadersSize(
+pub fn zim_EventHttp_setMaxHeadersSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhttp: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1140,11 +1159,13 @@ pub unsafe fn zim_EventHttp_setMaxHeadersSize(
         ::core::ptr::null_mut::<php_event_http_t>()
     };
     evhttp_set_max_headers_size((*http).ptr, value as ssize_t);
+    }
 }
-pub unsafe fn zim_EventHttp_setTimeout(
+pub fn zim_EventHttp_setTimeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhttp: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1168,11 +1189,13 @@ pub unsafe fn zim_EventHttp_setTimeout(
         ::core::ptr::null_mut::<php_event_http_t>()
     };
     evhttp_set_timeout((*http).ptr, value as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zim_EventHttp_addServerAlias(
+pub fn zim_EventHttp_addServerAlias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhttp: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1204,11 +1227,13 @@ pub unsafe fn zim_EventHttp_addServerAlias(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_EventHttp_removeServerAlias(
+pub fn zim_EventHttp_removeServerAlias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhttp: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
         as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1240,6 +1265,7 @@ pub unsafe fn zim_EventHttp_removeServerAlias(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

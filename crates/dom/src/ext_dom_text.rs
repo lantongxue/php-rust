@@ -329,10 +329,11 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe fn zim_DOMText___construct(
+pub fn zim_DOMText___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut nodep: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut oldnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
@@ -364,6 +365,7 @@ pub unsafe fn zim_DOMText___construct(
         nodep,
         intern as *mut ::core::ffi::c_void,
     );
+    }
 }
 pub unsafe fn dom_text_whole_text_read(
     mut obj: *mut dom_object,
@@ -411,10 +413,11 @@ pub unsafe fn dom_text_whole_text_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe fn zim_DOMText_splitText(
+pub fn zim_DOMText_splitText(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut first: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut second: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
@@ -481,11 +484,13 @@ pub unsafe fn zim_DOMText_splitText(
         (*nnode).type_0 = XML_TEXT_NODE;
     }
     php_dom_create_object(nnode, return_value, intern);
+    }
 }
-pub unsafe fn zim_DOMText_isWhitespaceInElementContent(
+pub fn zim_DOMText_isWhitespaceInElementContent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut dom_object = ::core::ptr::null_mut::<dom_object>();
@@ -518,6 +523,7 @@ pub unsafe fn zim_DOMText_isWhitespaceInElementContent(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

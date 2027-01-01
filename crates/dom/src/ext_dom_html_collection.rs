@@ -442,10 +442,11 @@ unsafe fn dom_html_collection_named_item_into_zval(
         return;
     };
 }
-pub unsafe fn zim_Dom_HTMLCollection_namedItem(
+pub fn zim_Dom_HTMLCollection_namedItem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -520,6 +521,7 @@ pub unsafe fn zim_Dom_HTMLCollection_namedItem(
         key,
         (*execute_data).This.value.obj as *mut zend_object,
     );
+    }
 }
 pub unsafe fn dom_html_collection_read_dimension(
     mut object: *mut zend_object,
