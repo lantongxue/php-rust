@@ -397,7 +397,7 @@ pub fn mbfl_filt_conv_ucs4_wchar(
                         .output_function
                         .expect("non-null function pointer"),
                 )
-                .expect("non-null function pointer")(n, (php_zend_helpers::ptr_read(filter)).data)
+                .expect("non-null function pointer")(n, (php_zend_helpers::ptr_mut(filter)).data)
                     < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);

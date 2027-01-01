@@ -996,7 +996,7 @@ fn mbfl_filt_conv_utf8_wchar(
                             .output_function
                             .expect("non-null function pointer"),
                     )
-                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_read(filter)).data)
+                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_mut(filter)).data)
                         < 0 as ::core::ffi::c_int
                     {
                         return -(1 as ::core::ffi::c_int);
@@ -1007,32 +1007,32 @@ fn mbfl_filt_conv_utf8_wchar(
                 }
             }
             32 => {
-                s = (php_zend_helpers::ptr_read(filter)).cache << 6 as ::core::ffi::c_int | c & 0x3f as ::core::ffi::c_int;
-                c1 = (php_zend_helpers::ptr_read(filter)).cache & 0xf as ::core::ffi::c_int;
+                s = (php_zend_helpers::ptr_mut(filter)).cache << 6 as ::core::ffi::c_int | c & 0x3f as ::core::ffi::c_int;
+                c1 = (php_zend_helpers::ptr_mut(filter)).cache & 0xf as ::core::ffi::c_int;
                 if c >= 0x80 as ::core::ffi::c_int
                     && c <= 0xbf as ::core::ffi::c_int
                     && (c1 == 0 as ::core::ffi::c_int && c >= 0xa0 as ::core::ffi::c_int
                         || c1 == 0xd as ::core::ffi::c_int && c < 0xa0 as ::core::ffi::c_int
                         || c1 > 0 as ::core::ffi::c_int && c1 != 0xd as ::core::ffi::c_int)
                 {
-                    (php_zend_helpers::ptr_read(filter)).cache = s;
-                    (php_zend_helpers::ptr_read(filter)).status += 1;
+                    (php_zend_helpers::ptr_mut(filter)).cache = s;
+                    (php_zend_helpers::ptr_mut(filter)).status += 1;
                     break;
                 } else if mbfl_filt_put_invalid_char(filter) < 0 as ::core::ffi::c_int {
                     return -(1 as ::core::ffi::c_int);
                 }
             }
             48 => {
-                s = (php_zend_helpers::ptr_read(filter)).cache << 6 as ::core::ffi::c_int | c & 0x3f as ::core::ffi::c_int;
-                c1 = (php_zend_helpers::ptr_read(filter)).cache & 0x7 as ::core::ffi::c_int;
+                s = (php_zend_helpers::ptr_mut(filter)).cache << 6 as ::core::ffi::c_int | c & 0x3f as ::core::ffi::c_int;
+                c1 = (php_zend_helpers::ptr_mut(filter)).cache & 0x7 as ::core::ffi::c_int;
                 if c >= 0x80 as ::core::ffi::c_int
                     && c <= 0xbf as ::core::ffi::c_int
                     && (c1 == 0 as ::core::ffi::c_int && c >= 0x90 as ::core::ffi::c_int
                         || c1 == 0x4 as ::core::ffi::c_int && c < 0x90 as ::core::ffi::c_int
                         || c1 > 0 as ::core::ffi::c_int && c1 != 0x4 as ::core::ffi::c_int)
                 {
-                    (php_zend_helpers::ptr_read(filter)).cache = s;
-                    (php_zend_helpers::ptr_read(filter)).status += 1;
+                    (php_zend_helpers::ptr_mut(filter)).cache = s;
+                    (php_zend_helpers::ptr_mut(filter)).status += 1;
                     break;
                 } else if mbfl_filt_put_invalid_char(filter) < 0 as ::core::ffi::c_int {
                     return -(1 as ::core::ffi::c_int);
@@ -1040,9 +1040,9 @@ fn mbfl_filt_conv_utf8_wchar(
             }
             49 => {
                 if c >= 0x80 as ::core::ffi::c_int && c <= 0xbf as ::core::ffi::c_int {
-                    (php_zend_helpers::ptr_read(filter)).cache =
-                        (php_zend_helpers::ptr_read(filter)).cache << 6 as ::core::ffi::c_int | c & 0x3f as ::core::ffi::c_int;
-                    (php_zend_helpers::ptr_read(filter)).status += 1;
+                    (php_zend_helpers::ptr_mut(filter)).cache =
+                        (php_zend_helpers::ptr_mut(filter)).cache << 6 as ::core::ffi::c_int | c & 0x3f as ::core::ffi::c_int;
+                    (php_zend_helpers::ptr_mut(filter)).status += 1;
                     break;
                 } else if mbfl_filt_put_invalid_char(filter) < 0 as ::core::ffi::c_int {
                     return -(1 as ::core::ffi::c_int);

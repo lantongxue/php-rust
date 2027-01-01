@@ -3059,9 +3059,9 @@ fn xdebug_init_base_globals(mut xg: *mut xdebug_base_globals_t) {
     php_zend_helpers::ptr_mut(xg).filter_type_tracing = XDEBUG_FILTER_NONE as zend_long;
     php_zend_helpers::ptr_mut(xg).filters_code_coverage = ::core::ptr::null_mut::<xdebug_llist>();
     php_zend_helpers::ptr_mut(xg).filters_stack = ::core::ptr::null_mut::<xdebug_llist>();
-    (php_zend_helpers::ptr_read(xg)).filters_tracing = ::core::ptr::null_mut::<xdebug_llist>();
-    (php_zend_helpers::ptr_read(xg)).php_version_compile_time = PHP_VERSION.as_ptr();
-    (php_zend_helpers::ptr_read(xg)).php_version_run_time = zend_get_module_version(
+    (php_zend_helpers::ptr_mut(xg)).filters_tracing = ::core::ptr::null_mut::<xdebug_llist>();
+    (php_zend_helpers::ptr_mut(xg)).php_version_compile_time = PHP_VERSION.as_ptr();
+    (php_zend_helpers::ptr_mut(xg)).php_version_run_time = zend_get_module_version(
         b"standard\0" as *const u8 as *const ::core::ffi::c_char,
     );
     xdebug_nanotime_init(xg);

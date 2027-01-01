@@ -1703,12 +1703,12 @@ fn ir_match_fuse_load_cmp_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref)
         || ir_match_try_fuse_load(ctx, php_zend_helpers::ptr_mut(insn).op1, root)
     {
         ir_swap_ops(insn);
-        if (php_zend_helpers::ptr_read(insn)).op != IR_EQ
-            && (php_zend_helpers::ptr_read(insn)).op != IR_NE
-            && (php_zend_helpers::ptr_read(insn)).op != IR_ORDERED
-            && (php_zend_helpers::ptr_read(insn)).op != IR_UNORDERED
+        if (php_zend_helpers::ptr_mut(insn)).op != IR_EQ
+            && (php_zend_helpers::ptr_mut(insn)).op != IR_NE
+            && (php_zend_helpers::ptr_mut(insn)).op != IR_ORDERED
+            && (php_zend_helpers::ptr_mut(insn)).op != IR_UNORDERED
         {
-            (php_zend_helpers::ptr_read(insn)).op ^= 3;
+            (php_zend_helpers::ptr_mut(insn)).op ^= 3;
         }
     }
     }
@@ -1739,11 +1739,11 @@ fn ir_match_fuse_load_cmp_fp_br(
     {
         ir_swap_ops(insn);
         if php_zend_helpers::ptr_mut(insn).op != IR_EQ
-            && (php_zend_helpers::ptr_read(insn)).op != IR_NE
-            && (php_zend_helpers::ptr_read(insn)).op != IR_ORDERED
-            && (php_zend_helpers::ptr_read(insn)).op != IR_UNORDERED
+            && (php_zend_helpers::ptr_mut(insn)).op != IR_NE
+            && (php_zend_helpers::ptr_mut(insn)).op != IR_ORDERED
+            && (php_zend_helpers::ptr_mut(insn)).op != IR_UNORDERED
         {
-            (php_zend_helpers::ptr_read(insn)).op ^= 3;
+            (php_zend_helpers::ptr_mut(insn)).op ^= 3;
         }
     }
     }

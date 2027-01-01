@@ -193,17 +193,17 @@ pub fn bc_multiply(
         {
             scale
         } else {
-            (if php_zend_helpers::ptr_mut(n1).n_scale > php_zend_helpers::ptr_mut(n2).n_scale { (php_zend_helpers::ptr_read(n1)).n_scale } else { (php_zend_helpers::ptr_read(n2)).n_scale })
+            (if php_zend_helpers::ptr_mut(n1).n_scale > php_zend_helpers::ptr_mut(n2).n_scale { (php_zend_helpers::ptr_mut(n1)).n_scale } else { (php_zend_helpers::ptr_mut(n2)).n_scale })
         })
     {
         if scale
-            > (if (php_zend_helpers::ptr_read(n1)).n_scale > (php_zend_helpers::ptr_read(n2)).n_scale { (php_zend_helpers::ptr_read(n1)).n_scale } else { (php_zend_helpers::ptr_read(n2)).n_scale })
+            > (if (php_zend_helpers::ptr_mut(n1)).n_scale > (php_zend_helpers::ptr_mut(n2)).n_scale { (php_zend_helpers::ptr_mut(n1)).n_scale } else { (php_zend_helpers::ptr_mut(n2)).n_scale })
         {
             scale
-        } else if (php_zend_helpers::ptr_read(n1)).n_scale > (php_zend_helpers::ptr_read(n2)).n_scale {
-            (php_zend_helpers::ptr_read(n1)).n_scale
+        } else if (php_zend_helpers::ptr_mut(n1)).n_scale > (php_zend_helpers::ptr_mut(n2)).n_scale {
+            (php_zend_helpers::ptr_mut(n1)).n_scale
         } else {
-            (php_zend_helpers::ptr_read(n2)).n_scale
+            (php_zend_helpers::ptr_mut(n2)).n_scale
         }
     } else {
         full_scale
@@ -213,19 +213,19 @@ pub fn bc_multiply(
     } else {
         bc_standard_mul(n1, len1, n2, len2, &raw mut prod);
     }
-    (php_zend_helpers::ptr_read(prod)).n_sign = (if (php_zend_helpers::ptr_read(n1)).n_sign as ::core::ffi::c_uint
-        == (php_zend_helpers::ptr_read(n2)).n_sign as ::core::ffi::c_uint
+    (php_zend_helpers::ptr_mut(prod)).n_sign = (if (php_zend_helpers::ptr_mut(n1)).n_sign as ::core::ffi::c_uint
+        == (php_zend_helpers::ptr_mut(n2)).n_sign as ::core::ffi::c_uint
     {
         PLUS as ::core::ffi::c_int
     } else {
         MINUS as ::core::ffi::c_int
     }) as sign;
-    (php_zend_helpers::ptr_read(prod)).n_len = (php_zend_helpers::ptr_read(prod)).n_len.wrapping_sub(full_scale);
-    (php_zend_helpers::ptr_read(prod)).n_scale = prod_scale;
+    (php_zend_helpers::ptr_mut(prod)).n_len = (php_zend_helpers::ptr_mut(prod)).n_len.wrapping_sub(full_scale);
+    (php_zend_helpers::ptr_mut(prod)).n_scale = prod_scale;
     _bc_rm_leading_zeros(prod);
     if bc_is_zero(prod) {
-        (php_zend_helpers::ptr_read(prod)).n_sign = PLUS;
-        (php_zend_helpers::ptr_read(prod)).n_scale = 0 as size_t;
+        (php_zend_helpers::ptr_mut(prod)).n_sign = PLUS;
+        (php_zend_helpers::ptr_mut(prod)).n_scale = 0 as size_t;
     }
     return prod;
     }

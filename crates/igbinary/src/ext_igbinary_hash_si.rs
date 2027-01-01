@@ -169,7 +169,7 @@ pub extern "C" fn hash_si_find_or_insert(
                 as ::core::ffi::c_long != 0
         {
             result.code = hash_si_code_exists;
-            result.value = (php_zend_helpers::ptr_read(pair)).value;
+            result.value = (php_zend_helpers::ptr_mut(pair)).value;
             return result;
         }
         hv = (hv.wrapping_add(1 as uint32_t) as size_t & mask) as uint32_t;

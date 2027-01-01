@@ -2019,7 +2019,7 @@ fn lxb_dom_node_by_attr_cmp_end(
             return true_0 != 0;
         }
     }
-    return php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_type_core::value_is_zero((php_zend_helpers::ptr_read(ctx)).value_length);
+    return php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_type_core::value_is_zero((php_zend_helpers::ptr_mut(ctx)).value_length);
     }
 fn lxb_dom_node_by_attr_cmp_end_case(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,
@@ -2035,7 +2035,7 @@ fn lxb_dom_node_by_attr_cmp_end_case(
             return true_0 != 0;
         }
     }
-    return php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_type_core::value_is_zero((php_zend_helpers::ptr_read(ctx)).value_length);
+    return php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(attr).value.is_null()) && php_zend_type_core::value_is_zero((php_zend_helpers::ptr_mut(ctx)).value_length);
     }
 fn lxb_dom_node_by_attr_cmp_contain(
     mut ctx: *mut lxb_dom_node_cb_ctx_t,

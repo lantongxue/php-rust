@@ -406,7 +406,7 @@ fn _zend_object_std_init(
         let mut guard_value: *mut zval = (&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
             .wrapping_offset(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(object).ce).default_properties_count as isize);
         php_zend_helpers::ptr_mut(guard_value).u1.type_info = IS_UNDEF as uint32_t;
-        (php_zend_helpers::ptr_read(guard_value)).u2.guard = 0 as uint32_t;
+        (php_zend_helpers::ptr_mut(guard_value)).u2.guard = 0 as uint32_t;
     }
     }
 #[no_mangle]

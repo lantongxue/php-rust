@@ -239,18 +239,18 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                     }
                 } else {
                     php_zend_helpers::ptr_mut(filter).status = 0 as ::core::ffi::c_int;
-                    (php_zend_helpers::ptr_read(filter)).cache = (php_zend_helpers::ptr_read(filter)).status;
+                    (php_zend_helpers::ptr_mut(filter)).cache = (php_zend_helpers::ptr_mut(filter)).status;
                 }
             } else {
-                (php_zend_helpers::ptr_read(filter)).status = 0 as ::core::ffi::c_int;
-                (php_zend_helpers::ptr_read(filter)).cache = (php_zend_helpers::ptr_read(filter)).status;
+                (php_zend_helpers::ptr_mut(filter)).status = 0 as ::core::ffi::c_int;
+                (php_zend_helpers::ptr_mut(filter)).cache = (php_zend_helpers::ptr_mut(filter)).status;
                 if Some(
                     (php_zend_helpers::ptr_read(filter))
                         .output_function
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_read(filter)).data
+                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
@@ -259,17 +259,17 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
             return 0 as ::core::ffi::c_int;
         }
     }
-    match (php_zend_helpers::ptr_read(filter)).status {
+    match (php_zend_helpers::ptr_mut(filter)).status {
         0 => {
             if c == '&' as i32 {
-                (php_zend_helpers::ptr_read(filter)).status += 1;
+                (php_zend_helpers::ptr_mut(filter)).status += 1;
             } else if c >= 0x20 as ::core::ffi::c_int && c <= 0x7e as ::core::ffi::c_int {
                 if Some(
                     (php_zend_helpers::ptr_read(filter))
                         .output_function
                         .expect("non-null function pointer"),
                 )
-                .expect("non-null function pointer")(c, (php_zend_helpers::ptr_read(filter)).data)
+                .expect("non-null function pointer")(c, (php_zend_helpers::ptr_mut(filter)).data)
                     < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
@@ -280,42 +280,42 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                     .expect("non-null function pointer"),
             )
             .expect("non-null function pointer")(
-                -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_read(filter)).data
+                -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_mut(filter)).data
             ) < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);
             }
         }
         1 | 2 => {
-            (php_zend_helpers::ptr_read(filter)).cache |= n << 10 as ::core::ffi::c_int;
-            (php_zend_helpers::ptr_read(filter)).status = 3 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).cache |= n << 10 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).status = 3 as ::core::ffi::c_int;
         }
         3 => {
-            (php_zend_helpers::ptr_read(filter)).cache |= n << 4 as ::core::ffi::c_int;
-            (php_zend_helpers::ptr_read(filter)).status = 4 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).cache |= n << 4 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).status = 4 as ::core::ffi::c_int;
         }
         4 => {
             s = n >> 2 as ::core::ffi::c_int & 0xf as ::core::ffi::c_int
-                | (php_zend_helpers::ptr_read(filter)).cache & 0xffff as ::core::ffi::c_int;
+                | (php_zend_helpers::ptr_mut(filter)).cache & 0xffff as ::core::ffi::c_int;
             n = (n & 0x3 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int;
-            (php_zend_helpers::ptr_read(filter)).status = 5 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).status = 5 as ::core::ffi::c_int;
             if s >= 0xd800 as ::core::ffi::c_int && s < 0xdc00 as ::core::ffi::c_int {
                 s = ((s & 0x3ff as ::core::ffi::c_int) << 16 as ::core::ffi::c_int)
                     + 0x400000 as ::core::ffi::c_int
                     | n;
-                (php_zend_helpers::ptr_read(filter)).cache = s;
+                (php_zend_helpers::ptr_mut(filter)).cache = s;
             } else if s >= 0xdc00 as ::core::ffi::c_int && s < 0xe000 as ::core::ffi::c_int {
-                if (php_zend_helpers::ptr_read(filter)).cache & 0xfff0000 as ::core::ffi::c_int != 0 {
+                if (php_zend_helpers::ptr_mut(filter)).cache & 0xfff0000 as ::core::ffi::c_int != 0 {
                     s &= 0x3ff as ::core::ffi::c_int;
-                    s |= ((php_zend_helpers::ptr_read(filter)).cache & 0xfff0000 as ::core::ffi::c_int)
+                    s |= ((php_zend_helpers::ptr_mut(filter)).cache & 0xfff0000 as ::core::ffi::c_int)
                         >> 6 as ::core::ffi::c_int;
-                    (php_zend_helpers::ptr_read(filter)).cache = n;
+                    (php_zend_helpers::ptr_mut(filter)).cache = n;
                     if Some(
                         (php_zend_helpers::ptr_read(filter))
                             .output_function
                             .expect("non-null function pointer"),
                     )
-                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_read(filter)).data)
+                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_mut(filter)).data)
                         < 0 as ::core::ffi::c_int
                     {
                         return -(1 as ::core::ffi::c_int);
@@ -326,13 +326,13 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_read(filter)).data
+                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
             } else {
-                (php_zend_helpers::ptr_read(filter)).cache = n;
+                (php_zend_helpers::ptr_mut(filter)).cache = n;
                 if s < 0x20 as ::core::ffi::c_int
                     || s > 0x7e as ::core::ffi::c_int
                     || s == '&' as i32
@@ -342,7 +342,7 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                             .output_function
                             .expect("non-null function pointer"),
                     )
-                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_read(filter)).data)
+                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_mut(filter)).data)
                         < 0 as ::core::ffi::c_int
                     {
                         return -(1 as ::core::ffi::c_int);
@@ -353,7 +353,7 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_read(filter)).data
+                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
@@ -361,35 +361,35 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
             }
         }
         5 => {
-            (php_zend_helpers::ptr_read(filter)).cache |= n << 8 as ::core::ffi::c_int;
-            (php_zend_helpers::ptr_read(filter)).status = 6 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).cache |= n << 8 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).status = 6 as ::core::ffi::c_int;
         }
         6 => {
-            (php_zend_helpers::ptr_read(filter)).cache |= n << 2 as ::core::ffi::c_int;
-            (php_zend_helpers::ptr_read(filter)).status = 7 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).cache |= n << 2 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).status = 7 as ::core::ffi::c_int;
         }
         7 => {
             s = n >> 4 as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int
-                | (php_zend_helpers::ptr_read(filter)).cache & 0xffff as ::core::ffi::c_int;
+                | (php_zend_helpers::ptr_mut(filter)).cache & 0xffff as ::core::ffi::c_int;
             n = (n & 0xf as ::core::ffi::c_int) << 12 as ::core::ffi::c_int;
-            (php_zend_helpers::ptr_read(filter)).status = 8 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).status = 8 as ::core::ffi::c_int;
             if s >= 0xd800 as ::core::ffi::c_int && s < 0xdc00 as ::core::ffi::c_int {
                 s = ((s & 0x3ff as ::core::ffi::c_int) << 16 as ::core::ffi::c_int)
                     + 0x400000 as ::core::ffi::c_int
                     | n;
-                (php_zend_helpers::ptr_read(filter)).cache = s;
+                (php_zend_helpers::ptr_mut(filter)).cache = s;
             } else if s >= 0xdc00 as ::core::ffi::c_int && s < 0xe000 as ::core::ffi::c_int {
-                if (php_zend_helpers::ptr_read(filter)).cache & 0xfff0000 as ::core::ffi::c_int != 0 {
+                if (php_zend_helpers::ptr_mut(filter)).cache & 0xfff0000 as ::core::ffi::c_int != 0 {
                     s &= 0x3ff as ::core::ffi::c_int;
-                    s |= ((php_zend_helpers::ptr_read(filter)).cache & 0xfff0000 as ::core::ffi::c_int)
+                    s |= ((php_zend_helpers::ptr_mut(filter)).cache & 0xfff0000 as ::core::ffi::c_int)
                         >> 6 as ::core::ffi::c_int;
-                    (php_zend_helpers::ptr_read(filter)).cache = n;
+                    (php_zend_helpers::ptr_mut(filter)).cache = n;
                     if Some(
                         (php_zend_helpers::ptr_read(filter))
                             .output_function
                             .expect("non-null function pointer"),
                     )
-                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_read(filter)).data)
+                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_mut(filter)).data)
                         < 0 as ::core::ffi::c_int
                     {
                         return -(1 as ::core::ffi::c_int);
@@ -400,13 +400,13 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_read(filter)).data
+                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
             } else {
-                (php_zend_helpers::ptr_read(filter)).cache = n;
+                (php_zend_helpers::ptr_mut(filter)).cache = n;
                 if s < 0x20 as ::core::ffi::c_int
                     || s > 0x7e as ::core::ffi::c_int
                     || s == '&' as i32
@@ -416,7 +416,7 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                             .output_function
                             .expect("non-null function pointer"),
                     )
-                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_read(filter)).data)
+                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_mut(filter)).data)
                         < 0 as ::core::ffi::c_int
                     {
                         return -(1 as ::core::ffi::c_int);
@@ -427,7 +427,7 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_read(filter)).data
+                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
@@ -435,28 +435,28 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
             }
         }
         8 => {
-            (php_zend_helpers::ptr_read(filter)).cache |= n << 6 as ::core::ffi::c_int;
-            (php_zend_helpers::ptr_read(filter)).status = 9 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).cache |= n << 6 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).status = 9 as ::core::ffi::c_int;
         }
         9 => {
-            s = n | (php_zend_helpers::ptr_read(filter)).cache & 0xffff as ::core::ffi::c_int;
-            (php_zend_helpers::ptr_read(filter)).status = 2 as ::core::ffi::c_int;
+            s = n | (php_zend_helpers::ptr_mut(filter)).cache & 0xffff as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).status = 2 as ::core::ffi::c_int;
             if s >= 0xd800 as ::core::ffi::c_int && s < 0xdc00 as ::core::ffi::c_int {
                 s = ((s & 0x3ff as ::core::ffi::c_int) << 16 as ::core::ffi::c_int)
                     + 0x400000 as ::core::ffi::c_int;
-                (php_zend_helpers::ptr_read(filter)).cache = s;
+                (php_zend_helpers::ptr_mut(filter)).cache = s;
             } else if s >= 0xdc00 as ::core::ffi::c_int && s < 0xe000 as ::core::ffi::c_int {
-                if (php_zend_helpers::ptr_read(filter)).cache & 0xfff0000 as ::core::ffi::c_int != 0 {
+                if (php_zend_helpers::ptr_mut(filter)).cache & 0xfff0000 as ::core::ffi::c_int != 0 {
                     s &= 0x3ff as ::core::ffi::c_int;
-                    s |= ((php_zend_helpers::ptr_read(filter)).cache & 0xfff0000 as ::core::ffi::c_int)
+                    s |= ((php_zend_helpers::ptr_mut(filter)).cache & 0xfff0000 as ::core::ffi::c_int)
                         >> 6 as ::core::ffi::c_int;
-                    (php_zend_helpers::ptr_read(filter)).cache = 0 as ::core::ffi::c_int;
+                    (php_zend_helpers::ptr_mut(filter)).cache = 0 as ::core::ffi::c_int;
                     if Some(
                         (php_zend_helpers::ptr_read(filter))
                             .output_function
                             .expect("non-null function pointer"),
                     )
-                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_read(filter)).data)
+                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_mut(filter)).data)
                         < 0 as ::core::ffi::c_int
                     {
                         return -(1 as ::core::ffi::c_int);
@@ -467,13 +467,13 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_read(filter)).data
+                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
             } else {
-                (php_zend_helpers::ptr_read(filter)).cache = 0 as ::core::ffi::c_int;
+                (php_zend_helpers::ptr_mut(filter)).cache = 0 as ::core::ffi::c_int;
                 if s < 0x20 as ::core::ffi::c_int
                     || s > 0x7e as ::core::ffi::c_int
                     || s == '&' as i32
@@ -483,7 +483,7 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                             .output_function
                             .expect("non-null function pointer"),
                     )
-                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_read(filter)).data)
+                    .expect("non-null function pointer")(s, (php_zend_helpers::ptr_mut(filter)).data)
                         < 0 as ::core::ffi::c_int
                     {
                         return -(1 as ::core::ffi::c_int);
@@ -494,7 +494,7 @@ pub fn mbfl_filt_conv_utf7imap_wchar(
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_read(filter)).data
+                    -(1 as ::core::ffi::c_int), (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
@@ -1065,7 +1065,7 @@ fn mbfl_filt_conv_wchar_utf7imap_flush(
                 mbfl_utf7imap_base64_table
                     [(cache << 4 as ::core::ffi::c_int & 0x30 as ::core::ffi::c_int) as usize]
                     as ::core::ffi::c_int,
-                (php_zend_helpers::ptr_read(filter)).data,
+                (php_zend_helpers::ptr_mut(filter)).data,
             ) < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);
@@ -1075,7 +1075,7 @@ fn mbfl_filt_conv_wchar_utf7imap_flush(
                     .output_function
                     .expect("non-null function pointer"),
             )
-            .expect("non-null function pointer")('-' as i32, (php_zend_helpers::ptr_read(filter)).data)
+            .expect("non-null function pointer")('-' as i32, (php_zend_helpers::ptr_mut(filter)).data)
                 < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);
@@ -1091,7 +1091,7 @@ fn mbfl_filt_conv_wchar_utf7imap_flush(
                 mbfl_utf7imap_base64_table
                     [(cache >> 12 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
                     as ::core::ffi::c_int,
-                (php_zend_helpers::ptr_read(filter)).data,
+                (php_zend_helpers::ptr_mut(filter)).data,
             ) < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);
@@ -1105,7 +1105,7 @@ fn mbfl_filt_conv_wchar_utf7imap_flush(
                 mbfl_utf7imap_base64_table
                     [(cache >> 6 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
                     as ::core::ffi::c_int,
-                (php_zend_helpers::ptr_read(filter)).data,
+                (php_zend_helpers::ptr_mut(filter)).data,
             ) < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);
@@ -1118,7 +1118,7 @@ fn mbfl_filt_conv_wchar_utf7imap_flush(
             .expect("non-null function pointer")(
                 mbfl_utf7imap_base64_table[(cache & 0x3f as ::core::ffi::c_int) as usize]
                     as ::core::ffi::c_int,
-                (php_zend_helpers::ptr_read(filter)).data,
+                (php_zend_helpers::ptr_mut(filter)).data,
             ) < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);
@@ -1128,7 +1128,7 @@ fn mbfl_filt_conv_wchar_utf7imap_flush(
                     .output_function
                     .expect("non-null function pointer"),
             )
-            .expect("non-null function pointer")('-' as i32, (php_zend_helpers::ptr_read(filter)).data)
+            .expect("non-null function pointer")('-' as i32, (php_zend_helpers::ptr_mut(filter)).data)
                 < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);

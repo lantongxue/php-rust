@@ -2240,9 +2240,9 @@ pub fn zm_globals_ctor_mysqli(mut mysqli_globals_0: *mut zend_mysqli_globals) {
     php_zend_helpers::ptr_mut(mysqli_globals_0).default_pw = ::core::ptr::null_mut::<::core::ffi::c_char>();
     php_zend_helpers::ptr_mut(mysqli_globals_0).default_socket = ::core::ptr::null_mut::<::core::ffi::c_char>();
     php_zend_helpers::ptr_mut(mysqli_globals_0).report_mode = (MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT) as zend_long;
-    (php_zend_helpers::ptr_read(mysqli_globals_0)).allow_local_infile = false;
-    (php_zend_helpers::ptr_read(mysqli_globals_0)).local_infile_directory = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (php_zend_helpers::ptr_read(mysqli_globals_0)).rollback_on_cached_plink = false_0 != 0;
+    (php_zend_helpers::ptr_mut(mysqli_globals_0)).allow_local_infile = false;
+    (php_zend_helpers::ptr_mut(mysqli_globals_0)).local_infile_directory = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (php_zend_helpers::ptr_mut(mysqli_globals_0)).rollback_on_cached_plink = false_0 != 0;
     }
 pub fn zm_startup_mysqli(
     mut type_0: ::core::ffi::c_int,

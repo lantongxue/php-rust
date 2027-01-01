@@ -323,7 +323,7 @@ pub fn mbfl_filt_conv_base64enc(
         .expect("non-null function pointer")(
             mbfl_base64_table[(n >> 18 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
                 as ::core::ffi::c_int,
-            (php_zend_helpers::ptr_read(filter)).data,
+            (php_zend_helpers::ptr_mut(filter)).data,
         ) < 0 as ::core::ffi::c_int
         {
             return -(1 as ::core::ffi::c_int);
@@ -336,7 +336,7 @@ pub fn mbfl_filt_conv_base64enc(
         .expect("non-null function pointer")(
             mbfl_base64_table[(n >> 12 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
                 as ::core::ffi::c_int,
-            (php_zend_helpers::ptr_read(filter)).data,
+            (php_zend_helpers::ptr_mut(filter)).data,
         ) < 0 as ::core::ffi::c_int
         {
             return -(1 as ::core::ffi::c_int);
@@ -349,7 +349,7 @@ pub fn mbfl_filt_conv_base64enc(
         .expect("non-null function pointer")(
             mbfl_base64_table[(n >> 6 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
                 as ::core::ffi::c_int,
-            (php_zend_helpers::ptr_read(filter)).data,
+            (php_zend_helpers::ptr_mut(filter)).data,
         ) < 0 as ::core::ffi::c_int
         {
             return -(1 as ::core::ffi::c_int);
@@ -361,7 +361,7 @@ pub fn mbfl_filt_conv_base64enc(
         )
         .expect("non-null function pointer")(
             mbfl_base64_table[(n & 0x3f as ::core::ffi::c_int) as usize] as ::core::ffi::c_int,
-            (php_zend_helpers::ptr_read(filter)).data,
+            (php_zend_helpers::ptr_mut(filter)).data,
         ) < 0 as ::core::ffi::c_int
         {
             return -(1 as ::core::ffi::c_int);
@@ -576,7 +576,7 @@ pub fn mbfl_filt_conv_base64dec(
                     .expect("non-null function pointer"),
             )
             .expect("non-null function pointer")(
-                n & 0xff as ::core::ffi::c_int, (php_zend_helpers::ptr_read(filter)).data
+                n & 0xff as ::core::ffi::c_int, (php_zend_helpers::ptr_mut(filter)).data
             ) < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);

@@ -617,14 +617,14 @@ fn gc_globals_ctor_ex(mut gc_globals_0: *mut zend_gc_globals) {
     php_zend_helpers::ptr_mut(gc_globals_0).num_roots = 0 as uint32_t;
     php_zend_helpers::ptr_mut(gc_globals_0).gc_runs = 0 as uint32_t;
     php_zend_helpers::ptr_mut(gc_globals_0).collected = 0 as uint32_t;
-    (php_zend_helpers::ptr_read(gc_globals_0)).collector_time = 0 as zend_hrtime_t;
-    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_time = 0 as zend_hrtime_t;
-    (php_zend_helpers::ptr_read(gc_globals_0)).free_time = 0 as zend_hrtime_t;
-    (php_zend_helpers::ptr_read(gc_globals_0)).activated_at = 0 as zend_hrtime_t;
-    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_idx = GC_FIRST_ROOT as uint32_t;
-    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_end = 0 as uint32_t;
-    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
-    (php_zend_helpers::ptr_read(gc_globals_0)).dtor_fiber_running = false_0 != 0;
+    (php_zend_helpers::ptr_mut(gc_globals_0)).collector_time = 0 as zend_hrtime_t;
+    (php_zend_helpers::ptr_mut(gc_globals_0)).dtor_time = 0 as zend_hrtime_t;
+    (php_zend_helpers::ptr_mut(gc_globals_0)).free_time = 0 as zend_hrtime_t;
+    (php_zend_helpers::ptr_mut(gc_globals_0)).activated_at = 0 as zend_hrtime_t;
+    (php_zend_helpers::ptr_mut(gc_globals_0)).dtor_idx = GC_FIRST_ROOT as uint32_t;
+    (php_zend_helpers::ptr_mut(gc_globals_0)).dtor_end = 0 as uint32_t;
+    (php_zend_helpers::ptr_mut(gc_globals_0)).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
+    (php_zend_helpers::ptr_mut(gc_globals_0)).dtor_fiber_running = false_0 != 0;
     }
 pub fn gc_globals_ctor() {
     gc_globals_ctor_ex(gc_globals.as_ptr());
@@ -645,12 +645,12 @@ pub fn gc_reset() {
         php_zend_helpers::ptr_mut(gc_globals.as_ptr()).collector_time = 0 as zend_hrtime_t;
         php_zend_helpers::ptr_mut(gc_globals.as_ptr()).dtor_time = 0 as zend_hrtime_t;
         php_zend_helpers::ptr_mut(gc_globals.as_ptr()).free_time = 0 as zend_hrtime_t;
-        (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_idx = GC_FIRST_ROOT as uint32_t;
-        (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_end = 0 as uint32_t;
-        (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
-        (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_fiber_running = false_0 != 0;
+        (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).dtor_idx = GC_FIRST_ROOT as uint32_t;
+        (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).dtor_end = 0 as uint32_t;
+        (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
+        (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).dtor_fiber_running = false_0 != 0;
     }
-    (php_zend_helpers::ptr_read(gc_globals.as_ptr())).activated_at = zend_hrtime();
+    (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).activated_at = zend_hrtime();
     }
 #[no_mangle]
 pub extern "C" fn gc_enable(mut enable: bool) -> bool {
@@ -3001,12 +3001,12 @@ pub fn zend_gc_get_status(mut status: *mut zend_gc_status) {
     php_zend_helpers::ptr_mut(status).runs = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_runs;
     php_zend_helpers::ptr_mut(status).collected = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).collected;
     php_zend_helpers::ptr_mut(status).threshold = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_threshold;
-    (php_zend_helpers::ptr_read(status)).buf_size = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).buf_size;
-    (php_zend_helpers::ptr_read(status)).num_roots = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).num_roots;
-    (php_zend_helpers::ptr_read(status)).application_time = zend_hrtime().wrapping_sub((php_zend_helpers::ptr_read(gc_globals.as_ptr())).activated_at);
-    (php_zend_helpers::ptr_read(status)).collector_time = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).collector_time;
-    (php_zend_helpers::ptr_read(status)).dtor_time = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).dtor_time;
-    (php_zend_helpers::ptr_read(status)).free_time = (php_zend_helpers::ptr_read(gc_globals.as_ptr())).free_time;
+    (php_zend_helpers::ptr_mut(status)).buf_size = (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).buf_size;
+    (php_zend_helpers::ptr_mut(status)).num_roots = (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).num_roots;
+    (php_zend_helpers::ptr_mut(status)).application_time = zend_hrtime().wrapping_sub((php_zend_helpers::ptr_mut(gc_globals.as_ptr())).activated_at);
+    (php_zend_helpers::ptr_mut(status)).collector_time = (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).collector_time;
+    (php_zend_helpers::ptr_mut(status)).dtor_time = (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).dtor_time;
+    (php_zend_helpers::ptr_mut(status)).free_time = (php_zend_helpers::ptr_mut(gc_globals.as_ptr())).free_time;
     }
 pub fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
     unsafe {

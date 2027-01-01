@@ -299,7 +299,7 @@ pub extern "C" fn scdf_mark_edge_feasible(
                 .handlers
                 .visit_phi
                 .expect("non-null function pointer")(scdf as *mut _scdf_ctx, phi);
-            phi = (php_zend_helpers::ptr_read(phi)).next;
+            phi = (php_zend_helpers::ptr_mut(phi)).next;
         }
     };
     }

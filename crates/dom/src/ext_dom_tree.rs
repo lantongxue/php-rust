@@ -957,11 +957,11 @@ fn php_dom_pre_insert_helper(
         php_zend_helpers::ptr_mut(last).next = insertion_point as *mut _xmlNode;
         if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(insertion_point).prev.is_null()) {
             php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(insertion_point).prev).next = newchild as *mut _xmlNode;
-            php_zend_helpers::ptr_mut(newchild).prev = (php_zend_helpers::ptr_read(insertion_point)).prev;
+            php_zend_helpers::ptr_mut(newchild).prev = (php_zend_helpers::ptr_mut(insertion_point)).prev;
         }
-        (php_zend_helpers::ptr_read(insertion_point)).prev = last as *mut _xmlNode;
-        if (php_zend_helpers::ptr_read(parentNode)).children == insertion_point {
-            (php_zend_helpers::ptr_read(parentNode)).children = newchild as *mut _xmlNode;
+        (php_zend_helpers::ptr_mut(insertion_point)).prev = last as *mut _xmlNode;
+        if (php_zend_helpers::ptr_mut(parentNode)).children == insertion_point {
+            (php_zend_helpers::ptr_mut(parentNode)).children = newchild as *mut _xmlNode;
         }
     };
     }

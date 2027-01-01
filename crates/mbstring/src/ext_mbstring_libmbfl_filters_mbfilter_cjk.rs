@@ -1013,20 +1013,20 @@ fn mbfl_filt_conv_wchar_2022jp(
                     .expect("non-null function pointer"),
             )
             .expect("non-null function pointer")(
-                s & 0x7f as ::core::ffi::c_int, (php_zend_helpers::ptr_read(filter)).data
+                s & 0x7f as ::core::ffi::c_int, (php_zend_helpers::ptr_mut(filter)).data
             ) < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);
             }
         } else {
-            if (php_zend_helpers::ptr_read(filter)).status & 0xff00 as ::core::ffi::c_int != 0x400 as ::core::ffi::c_int {
+            if (php_zend_helpers::ptr_mut(filter)).status & 0xff00 as ::core::ffi::c_int != 0x400 as ::core::ffi::c_int {
                 if Some(
                     (php_zend_helpers::ptr_read(filter))
                         .output_function
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    0x1b as ::core::ffi::c_int, (php_zend_helpers::ptr_read(filter)).data
+                    0x1b as ::core::ffi::c_int, (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
@@ -1037,7 +1037,7 @@ fn mbfl_filt_conv_wchar_2022jp(
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    0x28 as ::core::ffi::c_int, (php_zend_helpers::ptr_read(filter)).data
+                    0x28 as ::core::ffi::c_int, (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
@@ -1048,20 +1048,20 @@ fn mbfl_filt_conv_wchar_2022jp(
                         .expect("non-null function pointer"),
                 )
                 .expect("non-null function pointer")(
-                    0x4a as ::core::ffi::c_int, (php_zend_helpers::ptr_read(filter)).data
+                    0x4a as ::core::ffi::c_int, (php_zend_helpers::ptr_mut(filter)).data
                 ) < 0 as ::core::ffi::c_int
                 {
                     return -(1 as ::core::ffi::c_int);
                 }
             }
-            (php_zend_helpers::ptr_read(filter)).status = 0x400 as ::core::ffi::c_int;
+            (php_zend_helpers::ptr_mut(filter)).status = 0x400 as ::core::ffi::c_int;
             if Some(
                 (php_zend_helpers::ptr_read(filter))
                     .output_function
                     .expect("non-null function pointer"),
             )
             .expect("non-null function pointer")(
-                s & 0x7f as ::core::ffi::c_int, (php_zend_helpers::ptr_read(filter)).data
+                s & 0x7f as ::core::ffi::c_int, (php_zend_helpers::ptr_mut(filter)).data
             ) < 0 as ::core::ffi::c_int
             {
                 return -(1 as ::core::ffi::c_int);
@@ -2681,7 +2681,7 @@ fn mbfl_filt_conv_wchar_2022jp_mobile_flush(
     php_zend_helpers::ptr_mut(filter).status = php_zend_helpers::ptr_mut(filter).cache;
     if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
         Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((php_zend_helpers::ptr_read(filter)).data);
+            .expect("non-null function pointer")((php_zend_helpers::ptr_mut(filter)).data);
     }
     return 0 as ::core::ffi::c_int;
     }

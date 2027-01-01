@@ -45,9 +45,9 @@ pub fn bc_sub(
                 {
                     scale_min
                 } else if php_zend_helpers::ptr_mut(n1).n_scale > php_zend_helpers::ptr_mut(n2).n_scale {
-                    (php_zend_helpers::ptr_read(n1)).n_scale
+                    (php_zend_helpers::ptr_mut(n1)).n_scale
                 } else {
-                    (php_zend_helpers::ptr_read(n2)).n_scale
+                    (php_zend_helpers::ptr_mut(n2)).n_scale
                 };
                 diff = _bc_new_num_ex(
                     1 as size_t,
@@ -57,7 +57,7 @@ pub fn bc_sub(
             }
             1 => {
                 diff = _bc_do_sub(n1, n2);
-                (php_zend_helpers::ptr_read(diff)).n_sign = (php_zend_helpers::ptr_read(n1)).n_sign;
+                (php_zend_helpers::ptr_mut(diff)).n_sign = (php_zend_helpers::ptr_mut(n1)).n_sign;
             }
             _ => {}
         }

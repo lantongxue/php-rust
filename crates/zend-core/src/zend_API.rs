@@ -5787,20 +5787,20 @@ fn zend_normalize_internal_type(mut type_0: *mut zend_type) {
             if php_zend_helpers::ptr_mut(current).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
                 let mut _list_0: *mut zend_type_list = php_zend_helpers::ptr_mut(current).ptr as *mut zend_type_list;
                 _cur_0 = &raw mut php_zend_helpers::ptr_mut(_list_0).types as *mut zend_type;
-                _end_0 = _cur_0.wrapping_offset((php_zend_helpers::ptr_read(_list_0)).num_types as isize);
+                _end_0 = _cur_0.wrapping_offset((php_zend_helpers::ptr_mut(_list_0)).num_types as isize);
             } else {
                 _cur_0 = current;
                 _end_0 = _cur_0.wrapping_offset(1 as ::core::ffi::c_int as isize);
             }
             loop {
                 inner = _cur_0;
-                if (php_zend_helpers::ptr_read(inner)).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
+                if (php_zend_helpers::ptr_mut(inner)).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
                     let mut name_0: *mut zend_string = zend_new_interned_string.get()
                         .expect("non-null function pointer")(
-                        (php_zend_helpers::ptr_read(inner)).ptr as *mut zend_string
+                        (php_zend_helpers::ptr_mut(inner)).ptr as *mut zend_string
                     ) as *mut zend_string;
                     zend_alloc_ce_cache(name_0 as *mut zend_string);
-                    (php_zend_helpers::ptr_read(inner)).ptr = name_0 as *mut ::core::ffi::c_void;
+                    (php_zend_helpers::ptr_mut(inner)).ptr = name_0 as *mut ::core::ffi::c_void;
                 }
                 _cur_0 = _cur_0.wrapping_offset(1);
                 if !(_cur_0 < _end_0 as *mut zend_type) {

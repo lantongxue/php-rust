@@ -2199,9 +2199,9 @@ fn zend_mm_realloc_huge(
                     .size
                     .wrapping_add(new_size.wrapping_sub(old_size));
                 php_zend_helpers::ptr_mut(heap).peak = if php_zend_helpers::ptr_mut(heap).peak > php_zend_helpers::ptr_mut(heap).size {
-                    (php_zend_helpers::ptr_read(heap)).peak
+                    (php_zend_helpers::ptr_mut(heap)).peak
                 } else {
-                    (php_zend_helpers::ptr_read(heap)).size
+                    (php_zend_helpers::ptr_mut(heap)).size
                 };
                 zend_mm_change_huge_block_size(heap, ptr, new_size);
                 return ptr;

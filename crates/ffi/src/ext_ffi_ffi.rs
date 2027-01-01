@@ -24596,26 +24596,26 @@ pub extern "C" fn zend_ffi_expr_alignof_val(mut val: *mut zend_ffi_val) {
     } else if php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_DOUBLE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_UINT32;
-        (php_zend_helpers::ptr_read(val)).c2rust_unnamed.u64_0 = zend_ffi_type_double.align as uint64_t;
-    } else if (php_zend_helpers::ptr_read(val)).kind as ::core::ffi::c_uint
+        (php_zend_helpers::ptr_mut(val)).kind = ZEND_FFI_VAL_UINT32;
+        (php_zend_helpers::ptr_mut(val)).c2rust_unnamed.u64_0 = zend_ffi_type_double.align as uint64_t;
+    } else if (php_zend_helpers::ptr_mut(val)).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_LONG_DOUBLE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_UINT32;
-        (php_zend_helpers::ptr_read(val)).c2rust_unnamed.u64_0 = zend_ffi_type_long_double.align as uint64_t;
-    } else if (php_zend_helpers::ptr_read(val)).kind as ::core::ffi::c_uint
+        (php_zend_helpers::ptr_mut(val)).kind = ZEND_FFI_VAL_UINT32;
+        (php_zend_helpers::ptr_mut(val)).c2rust_unnamed.u64_0 = zend_ffi_type_long_double.align as uint64_t;
+    } else if (php_zend_helpers::ptr_mut(val)).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_CHAR as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_UINT32;
-        (php_zend_helpers::ptr_read(val)).c2rust_unnamed.u64_0 = zend_ffi_type_char.size as uint64_t;
-    } else if (php_zend_helpers::ptr_read(val)).kind as ::core::ffi::c_uint
+        (php_zend_helpers::ptr_mut(val)).kind = ZEND_FFI_VAL_UINT32;
+        (php_zend_helpers::ptr_mut(val)).c2rust_unnamed.u64_0 = zend_ffi_type_char.size as uint64_t;
+    } else if (php_zend_helpers::ptr_mut(val)).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_STRING as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_UINT32;
-        (php_zend_helpers::ptr_read(val)).c2rust_unnamed.u64_0 = ::core::mem::align_of::<*mut ::core::ffi::c_char>()
+        (php_zend_helpers::ptr_mut(val)).kind = ZEND_FFI_VAL_UINT32;
+        (php_zend_helpers::ptr_mut(val)).c2rust_unnamed.u64_0 = ::core::mem::align_of::<*mut ::core::ffi::c_char>()
             as uint64_t;
     } else {
-        (php_zend_helpers::ptr_read(val)).kind = ZEND_FFI_VAL_ERROR;
+        (php_zend_helpers::ptr_mut(val)).kind = ZEND_FFI_VAL_ERROR;
     };
     }
 #[no_mangle]
