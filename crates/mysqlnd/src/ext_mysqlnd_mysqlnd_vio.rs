@@ -1203,13 +1203,13 @@ unsafe fn mysqlnd_mysqlnd_vio_network_write_pub(
     return ret;
 }
 unsafe fn mysqlnd_fixup_regular_list(mut net_stream: *mut php_stream) {
-    let mut origin_dtor: dtor_func_t = executor_globals.regular_list.pDestructor;
-    executor_globals.regular_list.pDestructor = None;
+    let mut origin_dtor: dtor_func_t = (*executor_globals.as_ptr()).regular_list.pDestructor;
+    (*executor_globals.as_ptr()).regular_list.pDestructor = None;
     zend_hash_index_del(
-        &raw mut executor_globals.regular_list,
+        &raw mut (*executor_globals.as_ptr()).regular_list,
         (*(*net_stream).res).handle as zend_ulong,
     );
-    executor_globals.regular_list.pDestructor = origin_dtor;
+    (*executor_globals.as_ptr()).regular_list.pDestructor = origin_dtor;
     _efree((*net_stream).res as *mut ::core::ffi::c_void);
     (*net_stream).res = ::core::ptr::null_mut::<zend_resource>();
 }
@@ -1254,7 +1254,7 @@ unsafe fn mysqlnd_mysqlnd_vio_open_pipe_pub(
     }
     if persistent {
         let mut bucket: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
-        let mut __ht: *mut HashTable = &raw mut executor_globals.persistent_list;
+        let mut __ht: *mut HashTable = &raw mut (*executor_globals.as_ptr()).persistent_list;
         let mut _idx: uint32_t = (*__ht).nNumUsed;
         let mut _p: *mut Bucket = (*__ht).c2rust_unnamed.arData.offset(_idx as isize);
         let mut _z: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1272,10 +1272,10 @@ unsafe fn mysqlnd_mysqlnd_vio_open_pipe_pub(
                 bucket = _p;
                 let mut current_res: *mut zend_resource = (*bucket).val.value.res;
                 if (*current_res).ptr == net_stream as *mut ::core::ffi::c_void {
-                    let mut origin_dtor: dtor_func_t = executor_globals.persistent_list.pDestructor;
-                    executor_globals.persistent_list.pDestructor = None;
-                    zend_hash_del_bucket(&raw mut executor_globals.persistent_list, bucket);
-                    executor_globals.persistent_list.pDestructor = origin_dtor;
+                    let mut origin_dtor: dtor_func_t = (*executor_globals.as_ptr()).persistent_list.pDestructor;
+                    (*executor_globals.as_ptr()).persistent_list.pDestructor = None;
+                    zend_hash_del_bucket(&raw mut (*executor_globals.as_ptr()).persistent_list, bucket);
+                    (*executor_globals.as_ptr()).persistent_list.pDestructor = origin_dtor;
                     if true {
                         free(current_res as *mut ::core::ffi::c_void);
                     } else {
@@ -1375,19 +1375,19 @@ unsafe fn mysqlnd_mysqlnd_vio_open_tcp_or_unix_pub(
     if php_zend_type_core::ptr_is_present(hashed_details.is_null()) {
         let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
         le = zend_hash_str_find_ptr(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             hashed_details,
             hashed_details_len as size_t,
         ) as *mut zend_resource;
         if php_zend_type_core::ptr_is_present(le.is_null()) {
-            origin_dtor = executor_globals.persistent_list.pDestructor;
-            executor_globals.persistent_list.pDestructor = None;
+            origin_dtor = (*executor_globals.as_ptr()).persistent_list.pDestructor;
+            (*executor_globals.as_ptr()).persistent_list.pDestructor = None;
             zend_hash_str_del(
-                &raw mut executor_globals.persistent_list,
+                &raw mut (*executor_globals.as_ptr()).persistent_list,
                 hashed_details,
                 hashed_details_len as size_t,
             );
-            executor_globals.persistent_list.pDestructor = origin_dtor;
+            (*executor_globals.as_ptr()).persistent_list.pDestructor = origin_dtor;
             if true {
                 free(le as *mut ::core::ffi::c_void);
             } else {

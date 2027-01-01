@@ -1701,14 +1701,14 @@ unsafe fn load_wsdl_ex(
                     let mut uri: *mut xmlChar = schema_location_construct_uri(
                         tmp as *const xmlAttr,
                     );
-                    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+                    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
                     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                         __jmpbuf: [0; 8],
                         __mask_was_saved: 0,
                         __saved_mask: __sigset_t { __val: [0; 16] },
                     }; 1];
-                    executor_globals.bailout = &raw mut __bailout;
+                    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                     if __sigsetjmp(
                         &raw mut __bailout as *mut __jmp_buf_tag,
                         0 as ::core::ffi::c_int,
@@ -1721,7 +1721,7 @@ unsafe fn load_wsdl_ex(
                             true_0 != 0,
                         );
                     } else {
-                        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+                        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
                         xmlFree
                             .expect(
                                 "non-null function pointer",
@@ -1732,7 +1732,7 @@ unsafe fn load_wsdl_ex(
                             376 as uint32_t,
                         );
                     }
-                    executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+                    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
                     xmlFree
                         .expect(
                             "non-null function pointer",
@@ -3464,14 +3464,14 @@ unsafe fn load_wsdl(
         None,
         false,
     );
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -5881,7 +5881,7 @@ unsafe fn load_wsdl(
             );
         }
     } else {
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         zend_hash_destroy(&raw mut ctx.docs);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/php_sdl.c\0" as *const u8
@@ -5889,7 +5889,7 @@ unsafe fn load_wsdl(
             1148 as uint32_t,
         );
     }
-    executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
     zend_hash_destroy(&raw mut ctx.messages);
     zend_hash_destroy(&raw mut ctx.bindings);
     zend_hash_destroy(&raw mut ctx.portTypes);
@@ -14270,7 +14270,7 @@ pub unsafe fn get_sdl(
         if php_zend_type_core::ptr_is_present(p.is_null()) {
             if ((*p).time as zend_long) < t as zend_long - (*soap_globals.as_ptr()).cache_ttl {
                 zend_hash_str_del(
-                    &raw mut executor_globals.persistent_list,
+                    &raw mut (*executor_globals.as_ptr()).persistent_list,
                     uri,
                     uri_len,
                 );

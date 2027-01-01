@@ -853,7 +853,7 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) {
-    let mut func_table: *mut HashTable = executor_globals.function_table;
+    let mut func_table: *mut HashTable = (*executor_globals.as_ptr()).function_table;
     let mut fbc: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut func_name: *mut ::core::ffi::c_char = str as *mut ::core::ffi::c_char;
     let mut func_name_len: size_t = len;
@@ -873,7 +873,7 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
             );
             return;
         }
-    } else if php_zend_type_core::ptr_is_absent(executor_globals.function_table.is_null()) {
+    } else if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).function_table.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -881,7 +881,7 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
         );
         return;
     } else {
-        func_table = executor_globals.function_table;
+        func_table = (*executor_globals.as_ptr()).function_table;
     }
     func_name = zend_str_tolower_dup(func_name, func_name_len);
     let mut __orig_bailout: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;

@@ -1177,7 +1177,7 @@ pub unsafe fn zif_sodium_memzero(
         &raw mut buf_zv,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if (zval_get_type(buf_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -1219,7 +1219,7 @@ pub unsafe fn zif_sodium_increment(
         &raw mut val_zv,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if (zval_get_type(val_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -1261,7 +1261,7 @@ pub unsafe fn zif_sodium_add(
         &raw mut addv_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if (zval_get_type(val_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -1312,7 +1312,7 @@ pub unsafe fn zif_sodium_memcmp(
         &raw mut len2,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if len1 != len2 {
@@ -1354,7 +1354,7 @@ pub unsafe fn zif_sodium_crypto_shorthash(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if key_len != crypto_shorthash_KEYBYTES as size_t {
@@ -1420,7 +1420,7 @@ pub unsafe fn zif_sodium_crypto_secretbox(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if nonce_len != crypto_secretbox_NONCEBYTES as size_t {
@@ -1506,7 +1506,7 @@ pub unsafe fn zif_sodium_crypto_secretbox_open(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if nonce_len != crypto_secretbox_NONCEBYTES as size_t {
@@ -1582,7 +1582,7 @@ pub unsafe fn zif_sodium_crypto_generichash(
         &raw mut hash_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if hash_len < crypto_generichash_BYTES_MIN as zend_long
@@ -1655,7 +1655,7 @@ pub unsafe fn zif_sodium_crypto_generichash_init(
         &raw mut hash_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if hash_len < crypto_generichash_BYTES_MIN as zend_long
@@ -1745,7 +1745,7 @@ pub unsafe fn zif_sodium_crypto_generichash_update(
         &raw mut msg_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -1827,7 +1827,7 @@ pub unsafe fn zif_sodium_crypto_generichash_final(
         &raw mut hash_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -1963,7 +1963,7 @@ pub unsafe fn zif_sodium_crypto_box_seed_keypair(
         &raw mut seed_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if seed_len != crypto_box_SEEDBYTES as size_t {
@@ -2025,7 +2025,7 @@ pub unsafe fn zif_sodium_crypto_box_keypair_from_secretkey_and_publickey(
         &raw mut publickey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if secretkey_len != crypto_box_SECRETKEYBYTES as size_t {
@@ -2089,7 +2089,7 @@ pub unsafe fn zif_sodium_crypto_box_secretkey(
         &raw mut keypair_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if keypair_len
@@ -2141,7 +2141,7 @@ pub unsafe fn zif_sodium_crypto_box_publickey(
         &raw mut keypair_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if keypair_len
@@ -2193,7 +2193,7 @@ pub unsafe fn zif_sodium_crypto_box_publickey_from_secretkey(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if secretkey_len != crypto_box_SECRETKEYBYTES as size_t {
@@ -2260,7 +2260,7 @@ pub unsafe fn zif_sodium_crypto_box(
         &raw mut keypair_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if nonce_len != crypto_box_NONCEBYTES as size_t {
@@ -2357,7 +2357,7 @@ pub unsafe fn zif_sodium_crypto_box_open(
         &raw mut keypair_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if nonce_len != crypto_box_NONCEBYTES as size_t {
@@ -2436,7 +2436,7 @@ pub unsafe fn zif_sodium_crypto_box_seal(
         &raw mut publickey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if publickey_len != crypto_box_PUBLICKEYBYTES as size_t {
@@ -2512,7 +2512,7 @@ pub unsafe fn zif_sodium_crypto_box_seal_open(
         &raw mut keypair_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if keypair_len
@@ -2619,7 +2619,7 @@ pub unsafe fn zif_sodium_crypto_sign_seed_keypair(
         &raw mut seed_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if seed_len != crypto_sign_SEEDBYTES as size_t {
@@ -2681,7 +2681,7 @@ pub unsafe fn zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey(
         &raw mut publickey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if secretkey_len != crypto_sign_SECRETKEYBYTES as size_t {
@@ -2745,7 +2745,7 @@ pub unsafe fn zif_sodium_crypto_sign_publickey_from_secretkey(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if secretkey_len != crypto_sign_SECRETKEYBYTES as size_t {
@@ -2803,7 +2803,7 @@ pub unsafe fn zif_sodium_crypto_sign_secretkey(
         &raw mut keypair_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if keypair_len
@@ -2855,7 +2855,7 @@ pub unsafe fn zif_sodium_crypto_sign_publickey(
         &raw mut keypair_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if keypair_len
@@ -2916,7 +2916,7 @@ pub unsafe fn zif_sodium_crypto_sign(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if secretkey_len != crypto_sign_SECRETKEYBYTES as size_t {
@@ -2999,7 +2999,7 @@ pub unsafe fn zif_sodium_crypto_sign_open(
         &raw mut publickey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if publickey_len != crypto_sign_PUBLICKEYBYTES as size_t {
@@ -3075,7 +3075,7 @@ pub unsafe fn zif_sodium_crypto_sign_detached(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if secretkey_len != crypto_sign_SECRETKEYBYTES as size_t {
@@ -3160,7 +3160,7 @@ pub unsafe fn zif_sodium_crypto_sign_verify_detached(
         &raw mut publickey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if signature_len != crypto_sign_BYTES as size_t {
@@ -3217,7 +3217,7 @@ pub unsafe fn zif_sodium_crypto_stream(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if php_zend_type_core::value_is_nonpositive(ciphertext_len) || ciphertext_len as size_t >= ZSTR_MAX_LEN {
@@ -3302,7 +3302,7 @@ pub unsafe fn zif_sodium_crypto_stream_xor(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if nonce_len != crypto_stream_NONCEBYTES as size_t {
@@ -3374,7 +3374,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if php_zend_type_core::value_is_nonpositive(ciphertext_len) || ciphertext_len as size_t >= ZSTR_MAX_LEN {
@@ -3459,7 +3459,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if nonce_len != crypto_stream_xchacha20_NONCEBYTES as size_t {
@@ -3537,7 +3537,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor_ic(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if nonce_len != crypto_stream_xchacha20_NONCEBYTES as size_t {
@@ -3617,7 +3617,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
         &raw mut alg,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if php_zend_type_core::value_is_nonpositive(hash_len) {
@@ -3773,7 +3773,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_str(
         &raw mut memlimit,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if php_zend_type_core::value_is_nonpositive(opslimit) {
@@ -3910,7 +3910,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_str_verify(
         &raw mut passwd_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if passwd_len >= 0xffffffff as ::core::ffi::c_uint as size_t {
@@ -3966,7 +3966,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
         &raw mut memlimit,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if php_zend_type_core::value_is_nonpositive(hash_len) || hash_len as size_t >= ZSTR_MAX_LEN
@@ -4078,7 +4078,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
         &raw mut memlimit,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if php_zend_type_core::value_is_nonpositive(opslimit) {
@@ -4175,7 +4175,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify(
         &raw mut passwd_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if php_zend_type_core::value_is_nonpositive(passwd_len) {
@@ -4264,7 +4264,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_encrypt(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if npub_len != crypto_aead_aes256gcm_NPUBBYTES as size_t {
@@ -4389,7 +4389,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_decrypt(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if npub_len != crypto_aead_aes256gcm_NPUBBYTES as size_t {
@@ -4510,7 +4510,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if npub_len != crypto_aead_chacha20poly1305_NPUBBYTES as size_t {
@@ -4621,7 +4621,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if npub_len != crypto_aead_chacha20poly1305_NPUBBYTES as size_t {
@@ -4727,7 +4727,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if npub_len != crypto_aead_chacha20poly1305_IETF_NPUBBYTES as size_t {
@@ -4852,7 +4852,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if npub_len != crypto_aead_chacha20poly1305_IETF_NPUBBYTES as size_t {
@@ -4974,7 +4974,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if npub_len != crypto_aead_xchacha20poly1305_IETF_NPUBBYTES as size_t {
@@ -5086,7 +5086,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
         &raw mut secretkey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if npub_len != crypto_aead_xchacha20poly1305_IETF_NPUBBYTES as size_t {
@@ -5190,7 +5190,7 @@ pub unsafe fn zif_sodium_bin2hex(
         &raw mut bin_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if bin_len >= ZSTR_MAX_LEN.wrapping_div(2 as size_t) {
@@ -5246,7 +5246,7 @@ pub unsafe fn zif_sodium_hex2bin(
         &raw mut ignore_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     bin_len = hex_len.wrapping_div(2 as size_t);
@@ -5307,7 +5307,7 @@ pub unsafe fn zif_sodium_bin2base64(
         &raw mut variant,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if !crate::sodium_core::valid_base64_variant(variant) {
@@ -5378,7 +5378,7 @@ pub unsafe fn zif_sodium_base642bin(
         &raw mut ignore_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if !crate::sodium_core::valid_base64_variant(variant) {
@@ -5454,7 +5454,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult(
         &raw mut p_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if n_len != crypto_scalarmult_SCALARBYTES as size_t {
@@ -5522,7 +5522,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255(
         &raw mut p_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if n_len != crypto_scalarmult_ristretto255_SCALARBYTES as size_t {
@@ -5585,7 +5585,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255_base(
         &raw mut n_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if n_len != crypto_scalarmult_ristretto255_SCALARBYTES as size_t {
@@ -5645,7 +5645,7 @@ pub unsafe fn zif_sodium_crypto_kx_seed_keypair(
         &raw mut seed_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if seed_len != crypto_kx_SEEDBYTES as size_t {
@@ -5762,7 +5762,7 @@ pub unsafe fn zif_sodium_crypto_kx_secretkey(
         &raw mut keypair_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if keypair_len != (crypto_kx_SECRETKEYBYTES + crypto_kx_PUBLICKEYBYTES) as size_t {
@@ -5812,7 +5812,7 @@ pub unsafe fn zif_sodium_crypto_kx_publickey(
         &raw mut keypair_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if keypair_len != (crypto_kx_SECRETKEYBYTES + crypto_kx_PUBLICKEYBYTES) as size_t {
@@ -5878,7 +5878,7 @@ pub unsafe fn zif_sodium_crypto_kx_client_session_keys(
         &raw mut server_pk_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if keypair_len != (crypto_kx_SECRETKEYBYTES + crypto_kx_PUBLICKEYBYTES) as size_t {
@@ -6004,7 +6004,7 @@ pub unsafe fn zif_sodium_crypto_kx_server_session_keys(
         &raw mut client_pk_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if keypair_len != (crypto_kx_SECRETKEYBYTES + crypto_kx_PUBLICKEYBYTES) as size_t {
@@ -6120,7 +6120,7 @@ pub unsafe fn zif_sodium_crypto_auth(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if key_len != crypto_auth_KEYBYTES as size_t {
@@ -6188,7 +6188,7 @@ pub unsafe fn zif_sodium_crypto_auth_verify(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if key_len != crypto_auth_KEYBYTES as size_t {
@@ -6237,7 +6237,7 @@ pub unsafe fn zif_sodium_crypto_sign_ed25519_sk_to_curve25519(
         &raw mut eddsakey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if eddsakey_len != crypto_sign_SECRETKEYBYTES as size_t {
@@ -6294,7 +6294,7 @@ pub unsafe fn zif_sodium_crypto_sign_ed25519_pk_to_curve25519(
         &raw mut eddsakey_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if eddsakey_len != crypto_sign_PUBLICKEYBYTES as size_t {
@@ -6356,7 +6356,7 @@ pub unsafe fn zif_sodium_compare(
         &raw mut len2,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if len1 != len2 {
@@ -6724,7 +6724,7 @@ pub unsafe fn zif_sodium_crypto_kdf_derive_from_key(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if crate::sodium_core::kdf_subkey_len_error(subkey_len, crypto_kdf_BYTES_MIN as zend_long, crypto_kdf_BYTES_MAX as zend_long, ZSTR_MAX_LEN) == 1 {
@@ -6829,7 +6829,7 @@ pub unsafe fn zif_sodium_pad(
         &raw mut blocksize,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if php_zend_type_core::value_is_nonpositive(blocksize) {
@@ -6941,7 +6941,7 @@ pub unsafe fn zif_sodium_unpad(
         &raw mut blocksize,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if php_zend_type_core::value_is_nonpositive(blocksize) {
@@ -7048,7 +7048,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_push(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if key_len != crypto_secretstream_xchacha20poly1305_KEYBYTES as size_t {
@@ -7129,7 +7129,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
         &raw mut tag,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -7283,7 +7283,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull(
         &raw mut key_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if header_len != crypto_secretstream_xchacha20poly1305_HEADERBYTES as size_t {
@@ -7357,7 +7357,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
         &raw mut ad_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -7453,7 +7453,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_rekey(
         &raw mut state_zv,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if (zval_get_type(state_zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -7510,7 +7510,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_add(
         &raw mut q_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if p_len != crypto_core_ristretto255_BYTES as size_t {
@@ -7572,7 +7572,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_from_hash(
         &raw mut s_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if s_len != crypto_core_ristretto255_HASHBYTES as size_t {
@@ -7624,7 +7624,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_is_valid_point(
         &raw mut s_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if s_len != crypto_core_ristretto255_BYTES as size_t {
@@ -7694,7 +7694,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_add(
         &raw mut q_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if p_len != crypto_core_ristretto255_SCALARBYTES as size_t {
@@ -7748,7 +7748,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_complement(
         &raw mut s_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if s_len != crypto_core_ristretto255_SCALARBYTES as size_t {
@@ -7792,7 +7792,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_invert(
         &raw mut s_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if s_len != crypto_core_ristretto255_SCALARBYTES as size_t {
@@ -7851,7 +7851,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_mul(
         &raw mut y_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if x_len != crypto_core_ristretto255_SCALARBYTES as size_t {
@@ -7905,7 +7905,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_negate(
         &raw mut s_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if s_len != crypto_core_ristretto255_SCALARBYTES as size_t {
@@ -7980,7 +7980,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_reduce(
         &raw mut s_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if s_len != crypto_core_ristretto255_NONREDUCEDSCALARBYTES as size_t {
@@ -8030,7 +8030,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_sub(
         &raw mut q_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if p_len != crypto_core_ristretto255_SCALARBYTES as size_t {
@@ -8090,7 +8090,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_sub(
         &raw mut q_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
-        sodium_remove_param_values_from_backtrace(executor_globals.exception);
+        sodium_remove_param_values_from_backtrace((*executor_globals.as_ptr()).exception);
         return;
     }
     if p_len != crypto_core_ristretto255_BYTES as size_t {

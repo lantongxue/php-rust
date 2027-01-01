@@ -695,7 +695,7 @@ unsafe fn spl_ptr_heap_cmp_cb_helper(
         a,
         b,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return FAILURE;
     }
     *result = zval_get_long(&raw mut zresult);
@@ -777,7 +777,7 @@ unsafe fn spl_ptr_heap_zval_max_cmp(
 ) -> ::core::ffi::c_int {
     let mut a: *mut zval = x as *mut zval;
     let mut b: *mut zval = y as *mut zval;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if php_zend_type_core::ptr_is_present(object.is_null()) {
@@ -811,7 +811,7 @@ unsafe fn spl_ptr_heap_zval_min_cmp(
 ) -> ::core::ffi::c_int {
     let mut a: *mut zval = x as *mut zval;
     let mut b: *mut zval = y as *mut zval;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if php_zend_type_core::ptr_is_present(object.is_null()) {
@@ -847,7 +847,7 @@ unsafe fn spl_ptr_pqueue_elem_cmp(
     let mut b: *mut spl_pqueue_elem = y as *mut spl_pqueue_elem;
     let mut a_priority_p: *mut zval = &raw mut (*a).priority;
     let mut b_priority_p: *mut zval = &raw mut (*b).priority;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     if php_zend_type_core::ptr_is_present(object.is_null()) {
@@ -1035,7 +1035,7 @@ unsafe fn spl_ptr_heap_insert(
     }
     (*heap).count = (*heap).count.wrapping_add(1);
     (*heap).flags &= !SPL_HEAP_WRITE_LOCKED;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         (*heap).flags |= SPL_HEAP_CORRUPTED;
     }
     spl_heap_elem_copy(heap, spl_heap_elem(heap, pos), elem);
@@ -1099,7 +1099,7 @@ unsafe fn spl_ptr_heap_delete_top(
         parent_idx = child_idx;
     }
     (*heap).flags &= !SPL_HEAP_WRITE_LOCKED;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         (*heap).flags |= SPL_HEAP_CORRUPTED;
     }
     let mut to: *mut ::core::ffi::c_void = spl_heap_elem(heap, parent_idx);
@@ -2634,7 +2634,7 @@ unsafe fn spl_heap_unserialize_internal_state(
                     &raw mut elem as *mut ::core::ffi::c_void,
                     this_ptr as *mut ::core::ffi::c_void,
                 );
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return FAILURE;
                 }
             } else {
@@ -2647,7 +2647,7 @@ unsafe fn spl_heap_unserialize_internal_state(
                     val as *mut ::core::ffi::c_void,
                     this_ptr as *mut ::core::ffi::c_void,
                 );
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return FAILURE;
                 }
             }
@@ -2815,7 +2815,7 @@ pub unsafe fn zim_SplPriorityQueue___unserialize(
         return;
     }
     object_properties_load(&raw mut (*intern).std, (*props).value.arr as *mut HashTable);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,
@@ -2853,7 +2853,7 @@ pub unsafe fn zim_SplPriorityQueue___unserialize(
         );
         return;
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if (spl_heap_consistency_validations(intern, false)
@@ -2967,7 +2967,7 @@ pub unsafe fn zim_SplHeap___unserialize(
         return;
     }
     object_properties_load(&raw mut (*intern).std, (*props).value.arr as *mut HashTable);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,

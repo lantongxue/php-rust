@@ -2755,7 +2755,7 @@ pub unsafe extern "C" fn cluster_free(
     if php_zend_type_core::ptr_is_present((*c).cache_key.is_null()) {
         if php_zend_type_core::value_is_nonzero((*c).redirections) {
             zend_hash_del(
-                &raw mut executor_globals.persistent_list,
+                &raw mut (*executor_globals.as_ptr()).persistent_list,
                 (*c).cache_key as *mut zend_string,
             );
         }
@@ -3708,9 +3708,9 @@ pub unsafe extern "C" fn cluster_reconnect(
         if redis_sock_reconnect(*socks.offset(i as isize))
             != SUCCESS as ::core::ffi::c_int
         {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
                 || !instanceof_function(
-                    (*executor_globals.exception).ce,
+                    (*(*executor_globals.as_ptr()).exception).ce,
                     redis_cluster_exception_ce.get(),
                 )
             {
@@ -7372,7 +7372,7 @@ unsafe fn mbulk_resp_loop_dbl(
         if php_zend_type_core::ptr_is_present(line.is_null()) {
             add_next_index_double(z_result, atof(line));
             _efree(line as *mut ::core::ffi::c_void);
-        } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        } else if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return FAILURE as ::core::ffi::c_int
         } else {
             add_next_index_bool(z_result, false);
@@ -7431,7 +7431,7 @@ unsafe fn mbulk_resp_loop(
             redis_unpack(redis_sock, line, line_len, &raw mut z_unpacked);
             add_next_index_zval(z_result, &raw mut z_unpacked);
             _efree(line as *mut ::core::ffi::c_void);
-        } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        } else if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return FAILURE as ::core::ffi::c_int
         } else {
             add_next_index_bool(z_result, false);
@@ -7544,7 +7544,7 @@ unsafe fn mbulk_resp_loop_zipdbl(
                 key = ::core::ptr::null_mut::<::core::ffi::c_char>();
                 _efree(line as *mut ::core::ffi::c_void);
             }
-        } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        } else if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             if php_zend_type_core::ptr_is_present(key.is_null()) {
                 _efree(key as *mut ::core::ffi::c_void);
             }
@@ -7592,7 +7592,7 @@ unsafe fn mbulk_resp_loop_assoc(
             if php_zend_type_core::ptr_is_present(line.is_null()) {
                 redis_unpack(redis_sock, line, line_len, &raw mut z_unpacked);
                 _efree(line as *mut ::core::ffi::c_void);
-            } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            } else if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return FAILURE as ::core::ffi::c_int
             } else {
                 z_unpacked.u1.type_info = IS_FALSE as uint32_t;
@@ -8004,7 +8004,7 @@ pub unsafe fn cluster_cache_load(
 ) -> *mut redisCachedCluster {
     let mut le: *const zend_resource = ::core::ptr::null::<zend_resource>();
     le = zend_hash_find_ptr(
-        &raw mut executor_globals.persistent_list,
+        &raw mut (*executor_globals.as_ptr()).persistent_list,
         hash as *mut zend_string,
     ) as *const zend_resource;
     if php_zend_type_core::ptr_is_present(le.is_null()) {
@@ -8033,7 +8033,7 @@ pub unsafe fn cluster_cache_store(
 pub unsafe fn cluster_cache_clear(mut c: *const redisCluster) {
     if php_zend_type_core::ptr_is_present((*c).cache_key.is_null()) {
         zend_hash_del(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             (*c).cache_key as *mut zend_string,
         );
     }

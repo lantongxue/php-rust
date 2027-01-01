@@ -1742,7 +1742,7 @@ pub unsafe fn cluster_process_cmd(
         as ::core::ffi::c_int as ::core::ffi::c_short;
     cmd = cmd_cb
         .expect("non-null function pointer")(execute_data, return_value, (*c).flags);
-    if (php_zend_type_core::ptr_is_absent(cmd.is_null()) || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())) as ::core::ffi::c_int
+    if (php_zend_type_core::ptr_is_absent(cmd.is_null()) || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         redis_cmd_free_ex(cmd, 1 as ::core::ffi::c_int);
@@ -1826,7 +1826,7 @@ pub unsafe fn cluster_process_kw_cmd(
         .expect(
             "non-null function pointer",
         )(execute_data, return_value, (*c).flags, kw, kw_len);
-    if (php_zend_type_core::ptr_is_absent(cmd.is_null()) || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())) as ::core::ffi::c_int
+    if (php_zend_type_core::ptr_is_absent(cmd.is_null()) || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         redis_cmd_free_ex(cmd, 1 as ::core::ffi::c_int);
@@ -3050,7 +3050,7 @@ unsafe fn get_key_val_ht(
         &raw mut (*kv).val,
         &raw mut (*kv).val_len,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
     {
         if php_zend_type_core::value_is_nonzero((*kv).key_free) {
             _efree((*kv).key as *mut ::core::ffi::c_void);
@@ -3083,7 +3083,7 @@ unsafe fn get_key_ht(
         return ::core::ptr::null_mut::<zend_string>();
     }
     key = zval_get_tmp_string(z_key as *mut zval, &raw mut tmp);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zend_tmp_string_release(tmp);
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -9893,7 +9893,7 @@ pub unsafe fn zim_RedisCluster_watch(
             break;
         }
         zstr = zval_get_string(argv.offset(i as isize) as *mut zval);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             zend_string_release(zstr as *mut zend_string);
             current_block = 10707763530407359121;
             break;
@@ -10865,7 +10865,7 @@ unsafe fn cluster_kscan_cmd(
     }
     (*c).readonly = 1 as ::core::ffi::c_short;
     cursor = redisGetScanCursor(z_it, &raw mut completed);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) || php_zend_type_core::value_is_nonzero(completed as ::core::ffi::c_int) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) || php_zend_type_core::value_is_nonzero(completed as ::core::ffi::c_int) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -11445,7 +11445,7 @@ pub unsafe fn zim_RedisCluster_scan(
         return;
     }
     cursor = redisGetScanCursor(zcursor, &raw mut completed);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) || php_zend_type_core::value_is_nonzero(completed as ::core::ffi::c_int) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) || php_zend_type_core::value_is_nonzero(completed as ::core::ffi::c_int) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

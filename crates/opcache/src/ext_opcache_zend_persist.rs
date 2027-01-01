@@ -1827,7 +1827,7 @@ unsafe fn zend_persist_op_array_ex(
     (*op_array).refcount = ::core::ptr::null_mut::<uint32_t>();
     if php_zend_type_core::ptr_is_present(main_persistent_script.is_null()) {
         let mut orig_execute_data: *mut zend_execute_data =
-            executor_globals.current_execute_data as *mut zend_execute_data;
+            (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
         let mut fake_execute_data: zend_execute_data = _zend_execute_data {
             opline: ::core::ptr::null::<zend_op>(),
             call: ::core::ptr::null_mut::<zend_execute_data>(),
@@ -1850,7 +1850,7 @@ unsafe fn zend_persist_op_array_ex(
             ::core::mem::size_of::<zend_execute_data>() as size_t,
         );
         fake_execute_data.func = op_array as *mut zend_function;
-        executor_globals.current_execute_data =
+        (*executor_globals.as_ptr()).current_execute_data =
             &raw mut fake_execute_data as *mut _zend_execute_data;
         offset = zend_get_constant_str(
             b"__COMPILER_HALT_OFFSET__\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1860,7 +1860,7 @@ unsafe fn zend_persist_op_array_ex(
         if php_zend_type_core::ptr_is_present(offset.is_null()) {
             (*main_persistent_script).compiler_halt_offset = (*offset).value.lval;
         }
-        executor_globals.current_execute_data = orig_execute_data as *mut _zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data = orig_execute_data as *mut _zend_execute_data;
     }
     if php_zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
         let mut old_name: *mut zend_string = (*op_array).function_name;

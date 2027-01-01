@@ -1412,7 +1412,7 @@ pub unsafe extern "C" fn pdo_parse_params(
                                                             buf_0 = zval_try_get_string(
                                                                 parameter as *mut zval,
                                                             );
-                                                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                                                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                                                             {
                                                                 ret = -(1 as ::core::ffi::c_int);
                                                                 strncpy(

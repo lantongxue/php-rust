@@ -1342,7 +1342,7 @@ unsafe fn phar_file_action(
             phar_globals.cwd_len = 0 as uint32_t;
             dummy.u1.type_info = IS_NULL as uint32_t;
             if !zend_hash_str_add(
-                    &raw mut executor_globals.included_files,
+                    &raw mut (*executor_globals.as_ptr()).included_files,
                     name,
                     name_len,
                     &raw mut dummy,
@@ -1386,7 +1386,7 @@ unsafe fn phar_file_action(
                     )(&raw mut file_handle, ZEND_REQUIRE);
                 if php_zend_type_core::ptr_is_absent(new_op_array.is_null()) {
                     zend_hash_str_del(
-                        &raw mut executor_globals.included_files,
+                        &raw mut (*executor_globals.as_ptr()).included_files,
                         name,
                         name_len,
                     );
@@ -1398,13 +1398,13 @@ unsafe fn phar_file_action(
             zend_destroy_file_handle((&raw mut file_handle) as *mut _);
             if php_zend_type_core::ptr_is_present(new_op_array.is_null()) {
                 result.u1.type_info = IS_UNDEF as uint32_t;
-                let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+                let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                 let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                     __jmpbuf: [0; 8],
                     __mask_was_saved: 0,
                     __saved_mask: __sigset_t { __val: [0; 16] },
                 }; 1];
-                executor_globals.bailout = &raw mut __bailout;
+                (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                 if __sigsetjmp(
                     &raw mut __bailout as *mut __jmp_buf_tag,
                     0 as ::core::ffi::c_int,
@@ -1424,7 +1424,7 @@ unsafe fn phar_file_action(
                     _efree(new_op_array as *mut ::core::ffi::c_void);
                     zval_ptr_dtor(&raw mut result);
                 } else {
-                    executor_globals.bailout = __orig_bailout;
+                    (*executor_globals.as_ptr()).bailout = __orig_bailout;
                     if php_zend_type_core::ptr_is_present(phar_globals.cwd.is_null()) {
                         _efree(phar_globals.cwd as *mut ::core::ffi::c_void);
                         phar_globals.cwd = ::core::ptr::null_mut::<
@@ -1435,7 +1435,7 @@ unsafe fn phar_file_action(
                     phar_globals.cwd_init = false;
                     _efree(name as *mut ::core::ffi::c_void);
                 }
-                executor_globals.bailout = __orig_bailout;
+                (*executor_globals.as_ptr()).bailout = __orig_bailout;
                 _zend_bailout(
                     b"/home/hatch/workspace/php-src/ext/phar/phar_object.c\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -2492,7 +2492,7 @@ pub unsafe fn zim_Phar_webPhar(
                         as ::core::ffi::c_int
                 {
                     zval_ptr_dtor_str(&raw mut params);
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_throw_exception_ex(
                             phar_ce_PharException.get(),
                             0 as zend_long,
@@ -3444,7 +3444,7 @@ pub unsafe fn zim_Phar___construct(
     zval_ptr_dtor(&raw mut arg1);
     if (*phar_data).is_persistent() == 0 {
         (*(*phar_obj).archive).set_is_data(is_data as uint32_t as uint32_t);
-    } else if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    } else if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         zend_hash_str_add_ptr(
             &raw mut phar_globals.phar_persist_map,
             (*phar_obj).archive as *const ::core::ffi::c_char,
@@ -3794,7 +3794,7 @@ unsafe fn phar_build(
         .get_current_data
         .expect("non-null function pointer")(iter as *mut zend_object_iterator)
         as *mut zval;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return ZEND_HASH_APPLY_STOP;
     }
     if php_zend_type_core::ptr_is_absent(value.is_null()) {
@@ -3841,7 +3841,7 @@ unsafe fn phar_build(
                     .expect(
                         "non-null function pointer",
                     )(iter as *mut zend_object_iterator, &raw mut key);
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return ZEND_HASH_APPLY_STOP;
                 }
                 if zval_get_type(&raw mut key) as ::core::ffi::c_int != IS_STRING {
@@ -4145,7 +4145,7 @@ unsafe fn phar_build(
                     .expect(
                         "non-null function pointer",
                     )(iter as *mut zend_object_iterator, &raw mut key_0);
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return ZEND_HASH_APPLY_STOP;
                 }
                 if zval_get_type(&raw mut key_0) as ::core::ffi::c_int != IS_STRING {
@@ -4436,7 +4436,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         &raw mut arg,
         &raw mut arg2,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zval_ptr_dtor(&raw mut iter);
         return;
     }
@@ -4461,7 +4461,7 @@ pub unsafe fn zim_Phar_buildFromDirectory(
         ::core::ptr::null_mut::<zval>(),
         &raw mut iter,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zval_ptr_dtor(&raw mut iter);
         zval_ptr_dtor(&raw mut iteriter);
         return;
@@ -6637,7 +6637,7 @@ pub unsafe fn zim_Phar_setStub(
             &raw mut (*method_name).val as *mut ::core::ffi::c_char,
         );
         zend_string_release(method_name as *mut zend_string);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return;
@@ -9004,11 +9004,11 @@ unsafe fn serialize_metadata_or_throw(
     metadata_hash = php_var_serialize_init();
     php_var_serialize(&raw mut main_metadata_str, metadata, &raw mut metadata_hash);
     php_var_serialize_destroy(metadata_hash);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return FAILURE;
     }
     phar_metadata_tracker_free(tracker, php_zend_type_core::value_is_nonzero(persistent));
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zend_string_release(main_metadata_str.s as *mut zend_string);
         return FAILURE;
     }

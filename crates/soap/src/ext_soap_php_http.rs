@@ -890,8 +890,8 @@ unsafe fn http_connect(
         tv.tv_usec = 0 as __suseconds_t;
         timeout = &raw mut tv;
     }
-    old_error_reporting = executor_globals.error_reporting;
-    executor_globals.error_reporting
+    old_error_reporting = (*executor_globals.as_ptr()).error_reporting;
+    (*executor_globals.as_ptr()).error_reporting
         &= !(E_WARNING | E_NOTICE | E_USER_WARNING | E_USER_NOTICE);
     if php_zend_type_core::value_is_nonzero(use_ssl) && *use_proxy == 0 {
         tmp = (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
@@ -1086,7 +1086,7 @@ unsafe fn http_connect(
             }
         }
     }
-    executor_globals.error_reporting = old_error_reporting;
+    (*executor_globals.as_ptr()).error_reporting = old_error_reporting;
     return stream;
 }
 unsafe fn in_domain(
@@ -3672,7 +3672,7 @@ pub unsafe fn make_http_soap_request(
             ) == 0 as ::core::ffi::c_int)
             && {
                 decompression_fn = zend_hash_str_find_ptr(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     b"gzdecode\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                         .wrapping_sub(1 as size_t),
@@ -3696,7 +3696,7 @@ pub unsafe fn make_http_soap_request(
         ) == 0 as ::core::ffi::c_int
             && {
                 decompression_fn = zend_hash_str_find_ptr(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     b"gzuncompress\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                         .wrapping_sub(1 as size_t),
@@ -4217,7 +4217,7 @@ unsafe fn get_http_headers(mut stream: *mut php_stream) -> *mut zend_string {
             &raw mut tmp_response,
             &raw mut headerbuf as *mut ::core::ffi::c_char,
         );
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             break;

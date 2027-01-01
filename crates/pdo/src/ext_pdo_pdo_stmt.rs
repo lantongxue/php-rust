@@ -2564,7 +2564,7 @@ unsafe fn pdo_verify_fetch_mode(
                 b"The PDO::FETCH_SERIALIZE mode is deprecated\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return false_0 != 0;
             }

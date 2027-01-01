@@ -1654,7 +1654,7 @@ unsafe fn spl_object_storage_read_dimension(
     ) as *mut spl_SplObjectStorageElement;
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         if type_0 == BP_VAR_IS {
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
         zend_throw_exception_ex(
             spl_ce_UnexpectedValueException,
@@ -3343,7 +3343,7 @@ pub unsafe fn zim_MultipleIterator_rewind(
         element =
             zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
                 as *mut spl_SplObjectStorageElement;
-        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
+        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())) {
             break;
         }
         let mut it: *mut zend_object = (*element).obj;
@@ -3382,7 +3382,7 @@ pub unsafe fn zim_MultipleIterator_next(
         element =
             zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
                 as *mut spl_SplObjectStorageElement;
-        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
+        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())) {
             break;
         }
         let mut it: *mut zend_object = (*element).obj;
@@ -3437,7 +3437,7 @@ pub unsafe fn zim_MultipleIterator_valid(
         element =
             zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
                 as *mut spl_SplObjectStorageElement;
-        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
+        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())) {
             break;
         }
         let mut it: *mut zend_object = (*element).obj;
@@ -3509,7 +3509,7 @@ unsafe fn spl_multiple_iterator_get_all(
         element =
             zend_hash_get_current_data_ptr_ex(&raw mut (*intern).storage, &raw mut (*intern).pos)
                 as *mut spl_SplObjectStorageElement;
-        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
+        if !(php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())) {
             break;
         }
         let mut it: *mut zend_object = (*element).obj;

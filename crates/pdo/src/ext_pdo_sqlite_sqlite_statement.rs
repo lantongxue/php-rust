@@ -586,13 +586,13 @@ unsafe fn pdo_sqlite_stmt_step(mut S: *mut pdo_sqlite_stmt) -> ::core::ffi::c_in
     let mut return_code: ::core::ffi::c_int = 0;
     let mut bailout: bool = false_0 != 0;
     (*S).set_stepping(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(
         &raw mut __bailout as *mut __jmp_buf_tag,
         0 as ::core::ffi::c_int,
@@ -600,10 +600,10 @@ unsafe fn pdo_sqlite_stmt_step(mut S: *mut pdo_sqlite_stmt) -> ::core::ffi::c_in
     {
         return_code = sqlite3_step((*S).stmt);
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         bailout = true_0 != 0;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     (*S).set_stepping(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     if bailout {
         _zend_bailout(

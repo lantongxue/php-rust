@@ -289,13 +289,13 @@ pub unsafe fn zim_SessionHandler_open(
         );
         return;
     }
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -305,7 +305,7 @@ pub unsafe fn zim_SessionHandler_open(
                 "non-null function pointer",
             )(&raw mut (*ps_globals.as_ptr()).mod_data, save_path, session_name);
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         (*ps_globals.as_ptr()).session_status = php_session_none;
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/session/mod_user_class.c\0" as *const u8
@@ -313,7 +313,7 @@ pub unsafe fn zim_SessionHandler_open(
             53 as uint32_t,
         );
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     if SUCCESS as ::core::ffi::c_int == ret as ::core::ffi::c_int {
         (*ps_globals.as_ptr()).mod_user_is_open = true;
     }
@@ -363,13 +363,13 @@ pub unsafe fn zim_SessionHandler_close(
         return;
     }
     (*ps_globals.as_ptr()).mod_user_is_open = false;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -377,7 +377,7 @@ pub unsafe fn zim_SessionHandler_close(
             .s_close
             .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         (*ps_globals.as_ptr()).session_status = php_session_none;
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/session/mod_user_class.c\0" as *const u8
@@ -385,7 +385,7 @@ pub unsafe fn zim_SessionHandler_close(
             79 as uint32_t,
         );
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     (*return_value).u1.type_info = (if SUCCESS as ::core::ffi::c_int
         == ret as ::core::ffi::c_int
     {
@@ -653,7 +653,7 @@ pub unsafe fn zim_SessionHandler_create_sid(
         .s_create_sid
         .expect("non-null function pointer")(&raw mut (*ps_globals.as_ptr()).mod_data);
     if php_zend_type_core::ptr_is_absent(id.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Failed to create session ID: %s\0" as *const u8

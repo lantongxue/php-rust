@@ -689,14 +689,14 @@ pub unsafe fn phpdbg_restore_frame() {
         phpdbg_globals.frame.generator = ::core::ptr::null_mut::<zend_generator>();
     }
     phpdbg_globals.frame.num = 0 as ::core::ffi::c_int;
-    executor_globals.current_execute_data = phpdbg_globals.frame.execute_data
+    (*executor_globals.as_ptr()).current_execute_data = phpdbg_globals.frame.execute_data
         as *mut _zend_execute_data;
 }
 pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
     let mut execute_data: *mut zend_execute_data = if php_zend_type_core::value_is_nonzero(phpdbg_globals.frame.num) {
         phpdbg_globals.frame.execute_data
     } else {
-        executor_globals.current_execute_data as *mut zend_execute_data
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data
     };
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if phpdbg_globals.frame.num == frame {
@@ -754,9 +754,9 @@ pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
     phpdbg_restore_frame();
     if frame > 0 as ::core::ffi::c_int {
         phpdbg_globals.frame.num = frame;
-        phpdbg_globals.frame.execute_data = executor_globals.current_execute_data
+        phpdbg_globals.frame.execute_data = (*executor_globals.as_ptr()).current_execute_data
             as *mut zend_execute_data;
-        executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data = execute_data as *mut _zend_execute_data;
     }
     let mut __orig_bailout_0: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;
     let mut __bailout_0: sigjmp_buf = [__jmp_buf_tag {
@@ -769,7 +769,7 @@ pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
         == 0 as ::core::ffi::c_int
     {
         let mut s: *mut zend_string = phpdbg_compile_stackframe(
-            executor_globals.current_execute_data as *mut zend_execute_data,
+            (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
         );
         phpdbg_print(
             P_NOTICE as ::core::ffi::c_int,
@@ -1125,13 +1125,13 @@ pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
 }
 pub unsafe fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
     let mut s: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if executor_globals.current_execute_data == (*gen).execute_data {
+    if (*executor_globals.as_ptr()).current_execute_data == (*gen).execute_data {
         return;
     }
     phpdbg_restore_frame();
     phpdbg_globals.frame.num = -(1 as ::core::ffi::c_int);
     phpdbg_globals.frame.generator = gen;
-    executor_globals.current_execute_data = (*gen).execute_data
+    (*executor_globals.as_ptr()).current_execute_data = (*gen).execute_data
         as *mut _zend_execute_data;
     if php_zend_type_core::ptr_is_present((*gen).frozen_call_stack.is_null()) {
         zend_generator_restore_call_stack(gen);
@@ -1140,7 +1140,7 @@ pub unsafe fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
         zend_execute_data,
     >();
     s = phpdbg_compile_stackframe(
-        executor_globals.current_execute_data as *mut zend_execute_data,
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
     );
     phpdbg_print(
         P_NOTICE as ::core::ffi::c_int,

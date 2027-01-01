@@ -792,7 +792,7 @@ pub unsafe fn zim_Random_Engine_Mt19937_generate(
     }
     let mut generated: php_random_result =
         (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     bytes = zend_string_alloc(generated.size, false_0 != 0) as *mut zend_string;
@@ -974,7 +974,7 @@ pub unsafe fn zim_Random_Engine_Mt19937___unserialize(
         return;
     }
     object_properties_load(&raw mut (*engine).std, (*t).value.arr as *mut HashTable);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zend_throw_exception_ex(
             ::core::ptr::null_mut::<zend_class_entry>(),
             0 as zend_long,

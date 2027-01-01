@@ -1208,10 +1208,10 @@ unsafe fn spl_filesystem_dir_open(
         (*intern).path = zend_string_copy(path as *mut zend_string) as *mut zend_string;
     }
     (*intern).u.dir.index = 0 as ::core::ffi::c_int;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) || php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) || php_zend_type_core::ptr_is_absent((*intern).u.dir.dirp.is_null()) {
         (*intern).u.dir.entry.d_name[0 as ::core::ffi::c_int as usize] =
             '\0' as i32 as ::core::ffi::c_char;
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_UnexpectedValueException,
                 0 as zend_long,
@@ -1284,7 +1284,7 @@ unsafe fn spl_filesystem_file_open(
         (*intern).u.file.context,
     );
     if (*(*intern).file_name).len == 0 || php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_exception_ex(
                 spl_ce_RuntimeException.get(),
                 0 as zend_long,
@@ -5169,7 +5169,7 @@ unsafe fn spl_csv_enclosure_param_handling(
                 b"the $escape parameter must be provided, as its default value will change, either explicitly or via SplFileObject::setCsvControl()\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return PHP_CSV_ESCAPE_ERROR;
             }

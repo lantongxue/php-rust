@@ -4454,9 +4454,9 @@ unsafe fn phpdbg_watchpoint_parse_symtables(
         ) == 0
     {
         zend_hash_add(
-            (*executor_globals.current_execute_data).symbol_table as *mut HashTable,
+            (*(*executor_globals.as_ptr()).current_execute_data).symbol_table as *mut HashTable,
             *zend_known_strings.wrapping_offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
-            &raw mut (*executor_globals.current_execute_data).This,
+            &raw mut (*(*executor_globals.as_ptr()).current_execute_data).This,
         );
     }
     if callback
@@ -4480,7 +4480,7 @@ unsafe fn phpdbg_watchpoint_parse_symtables(
         && phpdbg_watchpoint_parse_input(
             input,
             len,
-            &raw mut executor_globals.symbol_table,
+            &raw mut (*executor_globals.as_ptr()).symbol_table,
             0 as size_t,
             &raw mut info,
             true,
@@ -4492,7 +4492,7 @@ unsafe fn phpdbg_watchpoint_parse_symtables(
     ret = phpdbg_parse_variable_with_arg(
         input,
         len,
-        (*executor_globals.current_execute_data).symbol_table as *mut HashTable,
+        (*(*executor_globals.as_ptr()).current_execute_data).symbol_table as *mut HashTable,
         0 as size_t,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn7<*mut ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char, size_t, *mut HashTable, *mut zval, *mut phpdbg_watch_parse_struct, ::core::ffi::c_int>,

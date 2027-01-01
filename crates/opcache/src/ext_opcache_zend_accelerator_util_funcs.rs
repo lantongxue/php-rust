@@ -1197,20 +1197,20 @@ unsafe fn zend_accel_do_delayed_early_binding(
         let mut early_binding: *mut zend_early_binding =
             (*persistent_script).early_bindings.offset(i as isize) as *mut zend_early_binding;
         let mut ce: *mut zend_class_entry = zend_hash_find_ex_ptr(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             (*early_binding).lcname as *mut zend_string,
             true,
         ) as *mut zend_class_entry;
         if php_zend_type_core::ptr_is_absent(ce.is_null()) {
             let mut zv: *mut zval =
-                zend_hash_find_known_hash(executor_globals.class_table, (*early_binding).rtd_key)
+                zend_hash_find_known_hash((*executor_globals.as_ptr()).class_table, (*early_binding).rtd_key)
                     as *mut zval;
             if php_zend_type_core::ptr_is_present(zv.is_null()) {
                 let mut orig_ce: *mut zend_class_entry = (*zv).value.ce as *mut zend_class_entry;
                 let mut parent_ce: *mut zend_class_entry =
                     (if php_zend_type_core::flags_are_clear((*orig_ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
                         zend_hash_find_ex_ptr(
-                            executor_globals.class_table,
+                            (*executor_globals.as_ptr()).class_table,
                             (*early_binding).lc_parent_name as *mut zend_string,
                             true,
                         )
@@ -1361,7 +1361,7 @@ pub unsafe fn zend_accel_load_script(
                 (*(*persistent_script).script.filename).len,
                 false,
             );
-            if !zend_hash_exists(executor_globals.zend_constants, name as *mut zend_string) {
+            if !zend_hash_exists((*executor_globals.as_ptr()).zend_constants, name as *mut zend_string) {
                 zend_register_long_constant(
                     &raw mut (*name).val as *mut ::core::ffi::c_char,
                     (*name).len,

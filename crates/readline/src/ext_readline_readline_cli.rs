@@ -652,13 +652,13 @@ unsafe fn cli_get_prompt(
                         - 1 as ::core::ffi::c_long) as size_t,
                 );
                 (*cli_readline_globals.as_ptr()).prompt_str = &raw mut retval;
-                let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+                let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                 let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                     __jmpbuf: [0; 8],
                     __mask_was_saved: 0,
                     __saved_mask: __sigset_t { __val: [0; 16] },
                 }; 1];
-                executor_globals.bailout = &raw mut __bailout;
+                (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                 if __sigsetjmp(
                     &raw mut __bailout as *mut __jmp_buf_tag,
                     0 as ::core::ffi::c_int,
@@ -672,7 +672,7 @@ unsafe fn cli_get_prompt(
                         b"php prompt code\0" as *const u8 as *const ::core::ffi::c_char,
                     );
                 }
-                executor_globals.bailout = __orig_bailout;
+                (*executor_globals.as_ptr()).bailout = __orig_bailout;
                 (*cli_readline_globals.as_ptr()).prompt_str = ::core::ptr::null_mut::<smart_str>();
                 _efree(code as *mut ::core::ffi::c_void);
                 prompt_spec = prompt_end;
@@ -774,7 +774,7 @@ unsafe fn cli_completion_generator_var(
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut symbol_table: *mut zend_array = &raw mut executor_globals.symbol_table;
+    let mut symbol_table: *mut zend_array = &raw mut (*executor_globals.as_ptr()).symbol_table;
     retval = cli_completion_generator_ht(
         text.offset(1 as ::core::ffi::c_int as isize),
         textlen.wrapping_sub(1 as size_t),
@@ -811,7 +811,7 @@ unsafe fn cli_completion_generator_ini(
         text.offset(1 as ::core::ffi::c_int as isize),
         textlen.wrapping_sub(1 as size_t),
         state,
-        executor_globals.ini_directives,
+        (*executor_globals.as_ptr()).ini_directives,
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
     );
     tmp = retval;
@@ -860,7 +860,7 @@ unsafe fn cli_completion_generator_class(
         text,
         textlen,
         state,
-        executor_globals.class_table,
+        (*executor_globals.as_ptr()).class_table,
         &raw mut ce as *mut *mut ::core::ffi::c_void,
     );
     if php_zend_type_core::ptr_is_present(retval.is_null()) {
@@ -971,7 +971,7 @@ unsafe extern "C" fn cli_completion_generator(
                     if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         &raw mut (*ce).function_table
                     } else {
-                        executor_globals.function_table
+                        (*executor_globals.as_ptr()).function_table
                     },
                 );
                 if php_zend_type_core::ptr_is_present(retval.is_null()) {
@@ -999,7 +999,7 @@ unsafe extern "C" fn cli_completion_generator(
                     if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         &raw mut (*ce).constants_table
                     } else {
-                        executor_globals.zend_constants
+                        (*executor_globals.as_ptr()).zend_constants
                     },
                 );
                 if php_zend_type_core::ptr_is_present(retval.is_null()) || php_zend_type_core::ptr_is_present(ce.is_null()) {
@@ -1200,7 +1200,7 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
     }
     rl_special_prefixes = b"$\0" as *const u8 as *const ::core::ffi::c_char;
     read_history(history_file);
-    executor_globals.exit_status = 0 as ::core::ffi::c_int;
+    (*executor_globals.as_ptr()).exit_status = 0 as ::core::ffi::c_int;
     loop {
         line = readline(&raw mut (*prompt).val as *mut ::core::ffi::c_char);
         if php_zend_type_core::ptr_is_absent(line.is_null()) {
@@ -1300,13 +1300,13 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
                 append_history(history_lines_to_write, history_file);
                 history_lines_to_write = 0 as ::core::ffi::c_int;
             }
-            let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+            let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
             let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                 __jmpbuf: [0; 8],
                 __mask_was_saved: 0,
                 __saved_mask: __sigset_t { __val: [0; 16] },
             }; 1];
-            executor_globals.bailout = &raw mut __bailout;
+            (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
             if __sigsetjmp(
                 &raw mut __bailout as *mut __jmp_buf_tag,
                 0 as ::core::ffi::c_int,
@@ -1319,7 +1319,7 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
                     b"php shell code\0" as *const u8 as *const ::core::ffi::c_char,
                 );
             }
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
             pos = 0 as size_t;
             if php_zend_type_core::ptr_is_absent((*pager_pipe.as_ptr()).is_null()) && php_last_char as ::core::ffi::c_int != '\0' as i32
                 && php_last_char as ::core::ffi::c_int != '\n' as i32
@@ -1330,8 +1330,8 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
                     1 as size_t,
                 );
             }
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                zend_exception_error(executor_globals.exception, E_WARNING);
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+                zend_exception_error((*executor_globals.as_ptr()).exception, E_WARNING);
             }
             if php_zend_type_core::ptr_is_present((*pager_pipe.as_ptr()).is_null()) {
                 pclose(pager_pipe.get());
@@ -1343,7 +1343,7 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
     _efree(history_file as *mut ::core::ffi::c_void);
     _efree(code as *mut ::core::ffi::c_void);
     zend_string_release_ex(prompt as *mut zend_string, false);
-    return executor_globals.exit_status;
+    return (*executor_globals.as_ptr()).exit_status;
 }
 pub unsafe fn zm_startup_cli_readline(
     mut type_0: ::core::ffi::c_int,

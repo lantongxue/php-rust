@@ -583,11 +583,11 @@ pub unsafe fn phpdbg_do_print_opline(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(phpdbg_globals.in_execution as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+        && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
     {
         phpdbg_print_opline(
             phpdbg_user_execute_data(
-                executor_globals.current_execute_data as *mut zend_execute_data,
+                (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
             ),
             true,
         );
@@ -689,11 +689,11 @@ pub unsafe fn phpdbg_do_print_stack(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(phpdbg_globals.in_execution as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+        && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
     {
         let mut ops: *mut zend_op_array = &raw mut (*(*(phpdbg_user_execute_data
            )(
-            executor_globals.current_execute_data as *mut zend_execute_data,
+            (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
         ))
             .func)
             .op_array;
@@ -882,7 +882,7 @@ pub unsafe fn phpdbg_do_print_method(
 pub unsafe fn phpdbg_do_print_func(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
-    let mut func_table: *mut HashTable = executor_globals.function_table;
+    let mut func_table: *mut HashTable = (*executor_globals.as_ptr()).function_table;
     let mut fbc: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut func_name: *const ::core::ffi::c_char = (*param).str_0;
     let mut func_name_len: size_t = (*param).len;
@@ -903,7 +903,7 @@ pub unsafe fn phpdbg_do_print_func(
             );
             return SUCCESS as ::core::ffi::c_int;
         }
-    } else if php_zend_type_core::ptr_is_absent(executor_globals.function_table.is_null()) {
+    } else if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).function_table.is_null()) {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -911,7 +911,7 @@ pub unsafe fn phpdbg_do_print_func(
         );
         return SUCCESS as ::core::ffi::c_int;
     } else {
-        func_table = executor_globals.function_table;
+        func_table = (*executor_globals.as_ptr()).function_table;
     }
     lcname = zend_string_alloc(func_name_len, false)
         as *mut zend_string;
@@ -987,7 +987,7 @@ pub unsafe fn phpdbg_print_opcodes_function(
     mut len: size_t,
 ) {
     let mut func: *mut zend_function = zend_hash_str_find_ptr(
-        executor_globals.function_table,
+        (*executor_globals.as_ptr()).function_table,
         function,
         len,
     ) as *mut zend_function;
@@ -1183,7 +1183,7 @@ pub unsafe fn phpdbg_print_opcodes(mut function: *const ::core::ffi::c_char) {
         let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
         let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
         phpdbg_print_opcodes_main();
-        let mut __ht: *const HashTable = executor_globals.function_table;
+        let mut __ht: *const HashTable = (*executor_globals.as_ptr()).function_table;
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
@@ -1212,7 +1212,7 @@ pub unsafe fn phpdbg_print_opcodes(mut function: *const ::core::ffi::c_char) {
             }
             _p = _p.wrapping_offset(1);
         }
-        let mut __ht_0: *const HashTable = executor_globals.class_table;
+        let mut __ht_0: *const HashTable = (*executor_globals.as_ptr()).class_table;
         let mut _p_0: *mut Bucket = (*__ht_0)
             .c2rust_unnamed
             .arData

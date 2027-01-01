@@ -1450,7 +1450,7 @@ unsafe fn zm_activate_phpdbg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    executor_globals.symtable_cache_limit = &raw mut executor_globals.symtable_cache
+    (*executor_globals.as_ptr()).symtable_cache_limit = &raw mut (*executor_globals.as_ptr()).symtable_cache
         as *mut *mut zend_array;
     if zend_vm_kind() != ZEND_VM_KIND_HYBRID {
         let mut key: *mut zend_string = zend_string_init(
@@ -1581,7 +1581,7 @@ pub unsafe fn zif_phpdbg_break_next(
     {
         return;
     }
-    ex = executor_globals.current_execute_data as *mut zend_execute_data;
+    ex = (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
     while php_zend_type_core::ptr_is_present(ex.is_null()) && php_zend_type_core::ptr_is_present((*ex).func.is_null())
         && !((*(*ex).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
     {
@@ -2116,7 +2116,7 @@ pub unsafe fn zif_phpdbg_get_executable(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __ht_0: *const HashTable = executor_globals.function_table;
+    let mut __ht_0: *const HashTable = (*executor_globals.as_ptr()).function_table;
     let mut _p: *mut Bucket = (*__ht_0)
         .c2rust_unnamed
         .arData
@@ -2158,7 +2158,7 @@ pub unsafe fn zif_phpdbg_get_executable(
         }
         _p = _p.offset(1);
     }
-    let mut __ht_1: *const HashTable = executor_globals.class_table;
+    let mut __ht_1: *const HashTable = (*executor_globals.as_ptr()).class_table;
     let mut _p_0: *mut Bucket = (*__ht_1)
         .c2rust_unnamed
         .arData
@@ -2952,7 +2952,7 @@ pub unsafe fn phpdbg_register_file_handles() {
             .wrapping_sub(1 as size_t),
         false,
     ) as *mut zend_string;
-    zend_hash_del(executor_globals.zend_constants, ic.name as *mut zend_string);
+    zend_hash_del((*executor_globals.as_ptr()).zend_constants, ic.name as *mut zend_string);
     zend_register_constant(&raw mut ic);
     oc.value = zout as zval;
     oc.value.u2.constant_flags = 0 as uint32_t;
@@ -2962,7 +2962,7 @@ pub unsafe fn phpdbg_register_file_handles() {
             .wrapping_sub(1 as size_t),
         false,
     ) as *mut zend_string;
-    zend_hash_del(executor_globals.zend_constants, oc.name as *mut zend_string);
+    zend_hash_del((*executor_globals.as_ptr()).zend_constants, oc.name as *mut zend_string);
     zend_register_constant(&raw mut oc);
     ec.value = zerr as zval;
     ec.value.u2.constant_flags = 0 as uint32_t;
@@ -2972,7 +2972,7 @@ pub unsafe fn phpdbg_register_file_handles() {
             .wrapping_sub(1 as size_t),
         false,
     ) as *mut zend_string;
-    zend_hash_del(executor_globals.zend_constants, ec.name as *mut zend_string);
+    zend_hash_del((*executor_globals.as_ptr()).zend_constants, ec.name as *mut zend_string);
     zend_register_constant(&raw mut ec);
 }
 static phpdbg_sapi_module: php_zend_helpers::SyncCell<sapi_module_struct> = php_zend_helpers::SyncCell::new({
@@ -3196,10 +3196,10 @@ unsafe fn phpdbg_welcome(mut cleaning: bool) {
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Classes              %d\nFunctions            %d\nConstants            %d\nIncludes             %d\n\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            zend_hash_num_elements(&*(executor_globals.class_table)),
-            zend_hash_num_elements(&*(executor_globals.function_table)),
-            zend_hash_num_elements(&*(executor_globals.zend_constants)),
-            zend_hash_num_elements(&executor_globals.included_files),
+            zend_hash_num_elements(&*((*executor_globals.as_ptr()).class_table)),
+            zend_hash_num_elements(&*((*executor_globals.as_ptr()).function_table)),
+            zend_hash_num_elements(&*((*executor_globals.as_ptr()).zend_constants)),
+            zend_hash_num_elements(&(*executor_globals.as_ptr()).included_files),
         );
     }
 }
@@ -3209,13 +3209,13 @@ unsafe fn phpdbg_sigint_handler(mut signo: ::core::ffi::c_int) {
         if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_SIGNALED) {
             let mut mem: [::core::ffi::c_char; 4194305] = [0; 4194305];
             phpdbg_set_sigsafe_mem(&raw mut mem as *mut ::core::ffi::c_char);
-            let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+            let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
             let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                 __jmpbuf: [0; 8],
                 __mask_was_saved: 0,
                 __saved_mask: __sigset_t { __val: [0; 16] },
             }; 1];
-            executor_globals.bailout = &raw mut __bailout;
+            (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
             if __sigsetjmp(
                 &raw mut __bailout as *mut __jmp_buf_tag,
                 0 as ::core::ffi::c_int,
@@ -3223,7 +3223,7 @@ unsafe fn phpdbg_sigint_handler(mut signo: ::core::ffi::c_int) {
             {
                 phpdbg_force_interruption();
             }
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
             phpdbg_clear_sigsafe_mem();
             phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
                 & !PHPDBG_IS_SIGNALED) as uint64_t;
@@ -3681,13 +3681,13 @@ unsafe fn main_0(
                 }
                 current_block = 10964768122987845850;
             } else {
-                let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+                let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                 let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                     __jmpbuf: [0; 8],
                     __mask_was_saved: 0,
                     __saved_mask: __sigset_t { __val: [0; 16] },
                 }; 1];
-                executor_globals.bailout = &raw mut __bailout;
+                (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                 if __sigsetjmp(
                     &raw mut __bailout as *mut __jmp_buf_tag,
                     0 as ::core::ffi::c_int,
@@ -3695,7 +3695,7 @@ unsafe fn main_0(
                 {
                     zend_signal_activate();
                 }
-                executor_globals.bailout = __orig_bailout;
+                (*executor_globals.as_ptr()).bailout = __orig_bailout;
                 zend_signal(
                     SIGHUP,
                     ::core::mem::transmute::<
@@ -4007,14 +4007,14 @@ unsafe fn main_0(
                     php_output_write(__str, strlen(__str));
                 } else {
                     if php_zend_type_core::value_is_zero(phpdbg_globals.watch_userfaultfd) {
-                        let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals
+                        let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals.get()
                             .bailout;
                         let mut __bailout_0: sigjmp_buf = [__jmp_buf_tag {
                             __jmpbuf: [0; 8],
                             __mask_was_saved: 0,
                             __saved_mask: __sigset_t { __val: [0; 16] },
                         }; 1];
-                        executor_globals.bailout = &raw mut __bailout_0;
+                        (*executor_globals.as_ptr()).bailout = &raw mut __bailout_0;
                         if __sigsetjmp(
                             &raw mut __bailout_0 as *mut __jmp_buf_tag,
                             0 as ::core::ffi::c_int,
@@ -4026,15 +4026,15 @@ unsafe fn main_0(
                                 &raw mut phpdbg_globals.old_sigsegv_signal as *mut _,
                             );
                         }
-                        executor_globals.bailout = __orig_bailout_0;
-                        let mut __orig_bailout_1: *mut sigjmp_buf = executor_globals
+                        (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
+                        let mut __orig_bailout_1: *mut sigjmp_buf = executor_globals.get()
                             .bailout;
                         let mut __bailout_1: sigjmp_buf = [__jmp_buf_tag {
                             __jmpbuf: [0; 8],
                             __mask_was_saved: 0,
                             __saved_mask: __sigset_t { __val: [0; 16] },
                         }; 1];
-                        executor_globals.bailout = &raw mut __bailout_1;
+                        (*executor_globals.as_ptr()).bailout = &raw mut __bailout_1;
                         if __sigsetjmp(
                             &raw mut __bailout_1 as *mut __jmp_buf_tag,
                             0 as ::core::ffi::c_int,
@@ -4046,15 +4046,15 @@ unsafe fn main_0(
                                 &raw mut phpdbg_globals.old_sigsegv_signal as *mut _,
                             );
                         }
-                        executor_globals.bailout = __orig_bailout_1;
+                        (*executor_globals.as_ptr()).bailout = __orig_bailout_1;
                     }
-                    let mut __orig_bailout_2: *mut sigjmp_buf = executor_globals.bailout;
+                    let mut __orig_bailout_2: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                     let mut __bailout_2: sigjmp_buf = [__jmp_buf_tag {
                         __jmpbuf: [0; 8],
                         __mask_was_saved: 0,
                         __saved_mask: __sigset_t { __val: [0; 16] },
                     }; 1];
-                    executor_globals.bailout = &raw mut __bailout_2;
+                    (*executor_globals.as_ptr()).bailout = &raw mut __bailout_2;
                     if __sigsetjmp(
                         &raw mut __bailout_2 as *mut __jmp_buf_tag,
                         0 as ::core::ffi::c_int,
@@ -4068,7 +4068,7 @@ unsafe fn main_0(
                             ),
                         );
                     }
-                    executor_globals.bailout = __orig_bailout_2;
+                    (*executor_globals.as_ptr()).bailout = __orig_bailout_2;
                     phpdbg_globals.io[PHPDBG_STDIN as usize].fd = fileno(stdin);
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd = fileno(stdout);
                     phpdbg_globals.io[PHPDBG_STDERR as usize].fd = fileno(stderr);
@@ -4117,13 +4117,13 @@ unsafe fn main_0(
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong | PHPDBG_IS_INITIALIZING)
                         as uint64_t;
-                    let mut __orig_bailout_3: *mut sigjmp_buf = executor_globals.bailout;
+                    let mut __orig_bailout_3: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                     let mut __bailout_3: sigjmp_buf = [__jmp_buf_tag {
                         __jmpbuf: [0; 8],
                         __mask_was_saved: 0,
                         __saved_mask: __sigset_t { __val: [0; 16] },
                     }; 1];
-                    executor_globals.bailout = &raw mut __bailout_3;
+                    (*executor_globals.as_ptr()).bailout = &raw mut __bailout_3;
                     if __sigsetjmp(
                         &raw mut __bailout_3 as *mut __jmp_buf_tag,
                         0 as ::core::ffi::c_int,
@@ -4131,7 +4131,7 @@ unsafe fn main_0(
                     {
                         phpdbg_init(init_file, init_file_len, init_file_default);
                     }
-                    executor_globals.bailout = __orig_bailout_3;
+                    (*executor_globals.as_ptr()).bailout = __orig_bailout_3;
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong & !PHPDBG_IS_INITIALIZING)
                         as uint64_t;
@@ -4178,14 +4178,14 @@ unsafe fn main_0(
                                             as ::core::ffi::c_ulonglong | PHPDBG_DISCARD_OUTPUT)
                                             as uint64_t;
                                     }
-                                    let mut __orig_bailout_4: *mut sigjmp_buf = executor_globals
+                                    let mut __orig_bailout_4: *mut sigjmp_buf = executor_globals.get()
                                         .bailout;
                                     let mut __bailout_4: sigjmp_buf = [__jmp_buf_tag {
                                         __jmpbuf: [0; 8],
                                         __mask_was_saved: 0,
                                         __saved_mask: __sigset_t { __val: [0; 16] },
                                     }; 1];
-                                    executor_globals.bailout = &raw mut __bailout_4;
+                                    (*executor_globals.as_ptr()).bailout = &raw mut __bailout_4;
                                     if __sigsetjmp(
                                         &raw mut __bailout_4 as *mut __jmp_buf_tag,
                                         0 as ::core::ffi::c_int,
@@ -4212,7 +4212,7 @@ unsafe fn main_0(
                                         cmd.len = strlen(read_from_stdin);
                                         phpdbg_do_stdin(&raw mut cmd);
                                     }
-                                    executor_globals.bailout = __orig_bailout_4;
+                                    (*executor_globals.as_ptr()).bailout = __orig_bailout_4;
                                     phpdbg_globals.flags = (phpdbg_globals.flags
                                         as ::core::ffi::c_ulonglong & !PHPDBG_DISCARD_OUTPUT)
                                         as uint64_t;
@@ -4228,14 +4228,14 @@ unsafe fn main_0(
                                         as ::core::ffi::c_ulonglong | PHPDBG_DISCARD_OUTPUT)
                                         as uint64_t;
                                 }
-                                let mut __orig_bailout_5: *mut sigjmp_buf = executor_globals
+                                let mut __orig_bailout_5: *mut sigjmp_buf = executor_globals.get()
                                     .bailout;
                                 let mut __bailout_5: sigjmp_buf = [__jmp_buf_tag {
                                     __jmpbuf: [0; 8],
                                     __mask_was_saved: 0,
                                     __saved_mask: __sigset_t { __val: [0; 16] },
                                 }; 1];
-                                executor_globals.bailout = &raw mut __bailout_5;
+                                (*executor_globals.as_ptr()).bailout = &raw mut __bailout_5;
                                 if __sigsetjmp(
                                     &raw mut __bailout_5 as *mut __jmp_buf_tag,
                                     0 as ::core::ffi::c_int,
@@ -4247,7 +4247,7 @@ unsafe fn main_0(
                                         phpdbg_compile();
                                     }
                                 }
-                                executor_globals.bailout = __orig_bailout_5;
+                                (*executor_globals.as_ptr()).bailout = __orig_bailout_5;
                                 backup_phpdbg_compile = ::core::ptr::null_mut::<
                                     zend_string,
                                 >();
@@ -4297,14 +4297,14 @@ unsafe fn main_0(
                                         as ::core::ffi::c_int != 0;
                                     phpdbg_fully_started.set(true);
                                     loop {
-                                        let mut __orig_bailout_6: *mut sigjmp_buf = executor_globals
+                                        let mut __orig_bailout_6: *mut sigjmp_buf = executor_globals.get()
                                             .bailout;
                                         let mut __bailout_6: sigjmp_buf = [__jmp_buf_tag {
                                             __jmpbuf: [0; 8],
                                             __mask_was_saved: 0,
                                             __saved_mask: __sigset_t { __val: [0; 16] },
                                         }; 1];
-                                        executor_globals.bailout = &raw mut __bailout_6;
+                                        (*executor_globals.as_ptr()).bailout = &raw mut __bailout_6;
                                         if __sigsetjmp(
                                             &raw mut __bailout_6 as *mut __jmp_buf_tag,
                                             0 as ::core::ffi::c_int,
@@ -4322,14 +4322,14 @@ unsafe fn main_0(
                                                         as ::core::ffi::c_ulonglong | PHPDBG_IS_INTERACTIVE)
                                                         as uint64_t;
                                                 }
-                                                let mut __orig_bailout_7: *mut sigjmp_buf = executor_globals
+                                                let mut __orig_bailout_7: *mut sigjmp_buf = executor_globals.get()
                                                     .bailout;
                                                 let mut __bailout_7: sigjmp_buf = [__jmp_buf_tag {
                                                     __jmpbuf: [0; 8],
                                                     __mask_was_saved: 0,
                                                     __saved_mask: __sigset_t { __val: [0; 16] },
                                                 }; 1];
-                                                executor_globals.bailout = &raw mut __bailout_7;
+                                                (*executor_globals.as_ptr()).bailout = &raw mut __bailout_7;
                                                 if __sigsetjmp(
                                                     &raw mut __bailout_7 as *mut __jmp_buf_tag,
                                                     0 as ::core::ffi::c_int,
@@ -4344,10 +4344,10 @@ unsafe fn main_0(
                                                         phpdbg_do_run(::core::ptr::null::<phpdbg_param_t>());
                                                     }
                                                 }
-                                                executor_globals.bailout = __orig_bailout_7;
+                                                (*executor_globals.as_ptr()).bailout = __orig_bailout_7;
                                                 if quit_immediately {
-                                                    executor_globals.bailout = __orig_bailout_6;
-                                                    exit_status = executor_globals.exit_status;
+                                                    (*executor_globals.as_ptr()).bailout = __orig_bailout_6;
+                                                    exit_status = (*executor_globals.as_ptr()).exit_status;
                                                     break;
                                                 }
                                             }
@@ -4358,7 +4358,7 @@ unsafe fn main_0(
                                                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                                             );
                                         } else {
-                                            executor_globals.bailout = __orig_bailout_6;
+                                            (*executor_globals.as_ptr()).bailout = __orig_bailout_6;
                                             if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_CLEANING)
                                             {
                                                 let mut bp_tmp_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -4380,7 +4380,7 @@ unsafe fn main_0(
                                                 cleaning = 0 as ::core::ffi::c_long;
                                             }
                                         }
-                                        executor_globals.bailout = __orig_bailout_6;
+                                        (*executor_globals.as_ptr()).bailout = __orig_bailout_6;
                                         if !(php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STOPPING))
                                         {
                                             break;
@@ -4430,7 +4430,7 @@ unsafe fn main_0(
                 {
                     php_free_shutdown_functions();
                     zend_objects_store_mark_destructed(
-                        &raw mut executor_globals.objects_store,
+                        &raw mut (*executor_globals.as_ptr()).objects_store,
                     );
                 }
                 if php_zend_type_core::ptr_is_present(phpdbg_globals.exec.is_null())
@@ -4459,13 +4459,13 @@ unsafe fn main_0(
                         (*data).buf,
                     );
                 }
-                let mut __orig_bailout_8: *mut sigjmp_buf = executor_globals.bailout;
+                let mut __orig_bailout_8: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                 let mut __bailout_8: sigjmp_buf = [__jmp_buf_tag {
                     __jmpbuf: [0; 8],
                     __mask_was_saved: 0,
                     __saved_mask: __sigset_t { __val: [0; 16] },
                 }; 1];
-                executor_globals.bailout = &raw mut __bailout_8;
+                (*executor_globals.as_ptr()).bailout = &raw mut __bailout_8;
                 if __sigsetjmp(
                     &raw mut __bailout_8 as *mut __jmp_buf_tag,
                     0 as ::core::ffi::c_int,
@@ -4473,7 +4473,7 @@ unsafe fn main_0(
                 {
                     php_request_shutdown(NULL_1);
                 }
-                executor_globals.bailout = __orig_bailout_8;
+                (*executor_globals.as_ptr()).bailout = __orig_bailout_8;
                 if cleaning > 0 as ::core::ffi::c_long && !quit_immediately {
                     settings = calloc(
                         1 as size_t,
@@ -4529,7 +4529,7 @@ unsafe fn main_0(
                     }
                 }
                 if exit_status == 0 as ::core::ffi::c_int {
-                    exit_status = executor_globals.exit_status;
+                    exit_status = (*executor_globals.as_ptr()).exit_status;
                 }
                 php_output_deactivate();
                 if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUITTING)

@@ -2222,7 +2222,7 @@ unsafe fn redis_bless_scan_throw_last_error(mut scan: *mut redisBlessScan) {
         0 as uint32_t,
         ::core::ptr::null_mut::<zval>(),
     );
-    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         redis_bless_scan_throw(
             scan,
             if zval_get_type(&raw mut error) as ::core::ffi::c_int == IS_STRING
@@ -2307,7 +2307,7 @@ unsafe fn redis_bless_scan_fetch(mut scan: *mut redisBlessScan) -> zend_bool {
         (*scan).argc,
         (*scan).argv,
     );
-    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         if zval_get_type(&raw mut reply) as ::core::ffi::c_int == IS_FALSE {
             redis_bless_scan_throw_last_error(scan);
         } else if !redis_bless_scan_parse_reply(
@@ -3545,7 +3545,7 @@ unsafe fn redis_process_cmd(
     }
     cmd = cmd_cb
         .expect("non-null function pointer")(execute_data, return_value, redis_sock);
-    if (php_zend_type_core::ptr_is_absent(cmd.is_null()) || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())) as ::core::ffi::c_int
+    if (php_zend_type_core::ptr_is_absent(cmd.is_null()) || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         redis_cmd_free_ex(cmd, 1 as ::core::ffi::c_int);
@@ -3672,7 +3672,7 @@ pub unsafe fn redis_process_kw_cmd(
         .expect(
             "non-null function pointer",
         )(execute_data, return_value, redis_sock, kw, kw_len);
-    if (php_zend_type_core::ptr_is_absent(cmd.is_null()) || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())) as ::core::ffi::c_int
+    if (php_zend_type_core::ptr_is_absent(cmd.is_null()) || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         redis_cmd_free_ex(cmd, 1 as ::core::ffi::c_int);
@@ -3821,7 +3821,7 @@ pub unsafe fn zim_Redis_reconnect(
         return;
     }
     if redis_sock_reconnect(redis_sock) != SUCCESS as ::core::ffi::c_int {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_exception(
                 redis_exception_ce.get(),
                 if php_zend_type_core::ptr_is_present((*redis_sock).err.is_null()) {
@@ -6357,7 +6357,7 @@ pub unsafe fn generic_scan_cmd(
         return;
     }
     cursor = redisGetScanCursor(z_cursor, &raw mut completed);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) || php_zend_type_core::value_is_nonzero(completed as ::core::ffi::c_int) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) || php_zend_type_core::value_is_nonzero(completed as ::core::ffi::c_int) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

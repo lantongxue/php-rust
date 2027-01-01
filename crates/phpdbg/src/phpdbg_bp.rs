@@ -3211,10 +3211,10 @@ pub unsafe fn phpdbg_resolve_op_array_breaks(
 pub unsafe fn phpdbg_resolve_opline_break(
     mut new_break: *mut phpdbg_breakopline_t,
 ) -> ::core::ffi::c_int {
-    let mut func_table: *mut HashTable = executor_globals.function_table;
+    let mut func_table: *mut HashTable = (*executor_globals.as_ptr()).function_table;
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if php_zend_type_core::ptr_is_absent((*new_break).func_name.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null()) {
             if php_zend_type_core::ptr_is_present(phpdbg_globals.ops.is_null())
                 && memcmp(
                     (*phpdbg_globals.ops).filename as *const ::core::ffi::c_void,
@@ -3232,7 +3232,7 @@ pub unsafe fn phpdbg_resolve_opline_break(
             }
             return FAILURE as ::core::ffi::c_int;
         } else {
-            let mut execute_data: *mut zend_execute_data = executor_globals
+            let mut execute_data: *mut zend_execute_data = executor_globals.get()
                 .current_execute_data as *mut zend_execute_data;
             loop {
                 if (*(*execute_data).func).common.type_0 as ::core::ffi::c_int
@@ -3270,7 +3270,7 @@ pub unsafe fn phpdbg_resolve_opline_break(
     if php_zend_type_core::ptr_is_present((*new_break).class_name.is_null()) {
         let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
         ce = zend_hash_str_find_ptr_lc(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             (*new_break).class_name,
             (*new_break).class_len,
         ) as *mut zend_class_entry;
@@ -4182,11 +4182,11 @@ unsafe fn phpdbg_find_breakpoint_file(
     if php_zend_type_core::ptr_is_absent(breaks.is_null()) {
         return ::core::ptr::null_mut::<phpdbg_breakbase_t>();
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
         && {
             brake = zend_hash_index_find_ptr(
                 breaks,
-                (*(*executor_globals.current_execute_data).opline).lineno as zend_ulong,
+                (*(*(*executor_globals.as_ptr()).current_execute_data).opline).lineno as zend_ulong,
             ) as *mut phpdbg_breakbase_t;
             php_zend_type_core::ptr_is_present(brake.is_null())
         }
@@ -4421,13 +4421,13 @@ unsafe fn phpdbg_find_conditional_breakpoint(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            let mut orig_opline: *const zend_op = (*executor_globals
+            let mut orig_opline: *const zend_op = (*executor_globals.get()
                 .current_execute_data)
                 .opline;
-            let mut orig_func: *mut zend_function = (*executor_globals
+            let mut orig_func: *mut zend_function = (*executor_globals.get()
                 .current_execute_data)
                 .func;
-            let mut orig_retval: *mut zval = (*executor_globals.current_execute_data)
+            let mut orig_retval: *mut zval = (*(*executor_globals.as_ptr()).current_execute_data)
                 .return_value as *mut zval;
             if !(*(bp as *mut phpdbg_breakbase_t)).disabled {
                 if (*bp).paramed {
@@ -4445,16 +4445,16 @@ unsafe fn phpdbg_find_conditional_breakpoint(
                 match current_block_24 {
                     17778012151635330486 => {}
                     _ => {
-                        executor_globals.no_extensions = true;
+                        (*executor_globals.as_ptr()).no_extensions = true;
                         zend_rebuild_symbol_table();
-                        let mut __orig_bailout: *mut sigjmp_buf = executor_globals
+                        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.get()
                             .bailout;
                         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                             __jmpbuf: [0; 8],
                             __mask_was_saved: 0,
                             __saved_mask: __sigset_t { __val: [0; 16] },
                         }; 1];
-                        executor_globals.bailout = &raw mut __bailout;
+                        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                         if __sigsetjmp(
                             &raw mut __bailout as *mut __jmp_buf_tag,
                             0 as ::core::ffi::c_int,
@@ -4468,11 +4468,11 @@ unsafe fn phpdbg_find_conditional_breakpoint(
                                 breakpoint = SUCCESS as ::core::ffi::c_int;
                             }
                         }
-                        executor_globals.bailout = __orig_bailout;
-                        executor_globals.no_extensions = true;
-                        (*executor_globals.current_execute_data).opline = orig_opline;
-                        (*executor_globals.current_execute_data).func = orig_func;
-                        (*executor_globals.current_execute_data).return_value = orig_retval
+                        (*executor_globals.as_ptr()).bailout = __orig_bailout;
+                        (*executor_globals.as_ptr()).no_extensions = true;
+                        (*(*executor_globals.as_ptr()).current_execute_data).opline = orig_opline;
+                        (*(*executor_globals.as_ptr()).current_execute_data).func = orig_func;
+                        (*(*executor_globals.as_ptr()).current_execute_data).return_value = orig_retval
                             as *mut zval;
                         phpdbg_globals.flags = (phpdbg_globals.flags
                             as ::core::ffi::c_ulonglong & !PHPDBG_IN_COND_BP)

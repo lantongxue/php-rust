@@ -409,9 +409,9 @@ unsafe fn zend_mm_mem_alloc(
                 .wrapping_sub(1 as size_t),
         ) as ssize_t;
     });
-    if !(&raw mut *executor_globals.bailout as *mut __jmp_buf_tag).is_null() {
+    if !(&raw mut *(*executor_globals.as_ptr()).bailout as *mut __jmp_buf_tag).is_null() {
         siglongjmp(
-            &raw mut *executor_globals.bailout as *mut __jmp_buf_tag,
+            &raw mut *(*executor_globals.as_ptr()).bailout as *mut __jmp_buf_tag,
             FAILURE as ::core::ffi::c_int,
         );
     }

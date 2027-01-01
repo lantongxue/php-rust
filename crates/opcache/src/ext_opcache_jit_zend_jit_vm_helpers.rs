@@ -167,10 +167,10 @@ pub struct VmRegs {
 // ---- raw field access at measured offsets ----
 
 pub(crate) unsafe fn eg_read_ptr(offset: usize) -> *mut c_void {
-    *((&raw const executor_globals as *const u8).add(offset) as *const *mut c_void)
+    *(((executor_globals.as_ptr() as *const _) as *const u8).add(offset) as *const *mut c_void)
 }
 pub(crate) unsafe fn eg_write_ptr(offset: usize, value: *mut c_void) {
-    *((&raw mut executor_globals as *mut u8).add(offset) as *mut *mut c_void) = value;
+    *((executor_globals.as_ptr() as *mut u8).add(offset) as *mut *mut c_void) = value;
 }
 pub(crate) unsafe fn ex_read_ptr(mut execute_data: *mut zend_execute_data, offset: usize) -> *mut c_void {
     *((execute_data as *const u8).wrapping_add(offset) as *const *mut c_void)
@@ -939,7 +939,7 @@ pub unsafe fn zend_quick_get_constant_impl(
     // Null/true/false are resolved during compilation,
     // so don't check for them here. (upstream comment)
     // EG(zend_constants) is the HashTable* at
-    // executor_globals + 472; Z_STR_P(key) is
+    // executor_globals.get() + 472; Z_STR_P(key) is
     // key->value.ptr.
     let zend_constants = eg_read_ptr(EG_ZEND_CONSTANTS_OFFSET) as *const HashTable;
     let mut zv = zend_hash_find_known_hash(zend_constants, (*key).value.ptr as *const zend_string);
@@ -1596,7 +1596,7 @@ unsafe fn vmh_ex_run_time_cache(
 // EG(current_execute_data)
 unsafe fn vmh_eg_current_execute_data(
 ) -> *mut zend_execute_data {
-    *((&raw const executor_globals as *const u8)
+    *(((executor_globals.as_ptr() as *const _) as *const u8)
         .add(EG_CURRENT_EXECUTE_DATA_OFFSET)
         as *const *mut zend_execute_data)
 }

@@ -6120,7 +6120,7 @@ pub unsafe fn php_snmp_read_property(
         if ret == SUCCESS as ::core::ffi::c_int {
             retval = rv;
         } else {
-            retval = &raw mut executor_globals.uninitialized_zval;
+            retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
     } else {
         retval = zend_std_read_property(
@@ -6153,7 +6153,7 @@ pub unsafe fn php_snmp_write_property(
                 &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
                 &raw mut (*name).val as *mut ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.error_zval;
+            return &raw mut (*executor_globals.as_ptr()).error_zval;
         }
         let mut prop: *mut zend_property_info = zend_get_property_info(
             (*object).ce,
@@ -6180,10 +6180,10 @@ pub unsafe fn php_snmp_write_property(
             if !zend_verify_property_type(
                 prop,
                 &raw mut tmp,
-                php_zend_type_core::flags_any_set((*(*executor_globals.current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
+                php_zend_type_core::flags_any_set((*(*(*executor_globals.as_ptr()).current_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
             ) {
                 zval_ptr_dtor(&raw mut tmp);
-                return &raw mut executor_globals.error_zval;
+                return &raw mut (*executor_globals.as_ptr()).error_zval;
             }
             (*hnd).write_func.expect("non-null function pointer")(obj, &raw mut tmp);
             zval_ptr_dtor(&raw mut tmp);
@@ -6225,7 +6225,7 @@ unsafe fn php_snmp_has_property(
                     cache_slot,
                     &raw mut rv,
                 );
-                if value != &raw mut executor_globals.uninitialized_zval {
+                if value != &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
                     ret = if zval_get_type(value) as ::core::ffi::c_int != IS_NULL {
                         1 as ::core::ffi::c_int
                     } else {
@@ -6242,7 +6242,7 @@ unsafe fn php_snmp_has_property(
                     cache_slot,
                     &raw mut rv,
                 );
-                if value_0 != &raw mut executor_globals.uninitialized_zval {
+                if value_0 != &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
                     convert_to_boolean(value_0 as *mut zval);
                     ret = if zval_get_type(value_0) as ::core::ffi::c_int == IS_TRUE {
                         1 as ::core::ffi::c_int

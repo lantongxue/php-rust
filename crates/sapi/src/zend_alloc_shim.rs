@@ -1249,7 +1249,7 @@ pub unsafe fn sapi_register_default_post_reader(
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started
-        && !crate::zend_execute_API::executor_globals
+        && !crate::zend_execute_API::executor_globals.get()
             .current_execute_data
             .is_null()
     {
@@ -1266,7 +1266,7 @@ pub unsafe fn sapi_register_treat_data(
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started
-        && !crate::zend_execute_API::executor_globals
+        && !crate::zend_execute_API::executor_globals.get()
             .current_execute_data
             .is_null()
     {
@@ -1284,7 +1284,7 @@ pub unsafe fn sapi_register_input_filter(
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started
-        && !crate::zend_execute_API::executor_globals
+        && !crate::zend_execute_API::executor_globals.get()
             .current_execute_data
             .is_null()
     {
@@ -1328,7 +1328,7 @@ pub unsafe extern "C" fn sapi_handle_post(arg: *mut ::core::ffi::c_void) {
             (*sg).request_info.content_type_dup as *mut ::core::ffi::c_void,
         );
         (*sg).request_info.content_type_dup = ::core::ptr::null_mut();
-        if crate::zend_execute_API::executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if (*crate::zend_execute_API::executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != crate::zend_alloc::ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             crate::zend_alloc::zend_handle_delayed_oom();
@@ -1425,7 +1425,7 @@ pub unsafe extern "C" fn sapi_unregister_post_entry(
 ) {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started
-        && !crate::zend_execute_API::executor_globals
+        && !crate::zend_execute_API::executor_globals.get()
             .current_execute_data
             .is_null()
     {

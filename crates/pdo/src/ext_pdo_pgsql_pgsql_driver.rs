@@ -2392,7 +2392,7 @@ pub unsafe fn pgsqlCopyFromArray_internal(
                 {
                     tmp = _z;
                     if !_pdo_pgsql_send_copy_data(H, tmp) {
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             return;
                         }
                         _pdo_pgsql_error(
@@ -2430,7 +2430,7 @@ pub unsafe fn pgsqlCopyFromArray_internal(
                 pg_rows as *mut zval,
                 0 as ::core::ffi::c_int,
             ) as *mut zend_object_iterator;
-            if php_zend_type_core::ptr_is_absent(iter.is_null()) || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent(iter.is_null()) || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return;
             }
             if (*(*iter).funcs).rewind.is_some() {
@@ -2439,7 +2439,7 @@ pub unsafe fn pgsqlCopyFromArray_internal(
                     .expect(
                         "non-null function pointer",
                     )(iter as *mut zend_object_iterator);
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return;
                 }
             }
@@ -2447,7 +2447,7 @@ pub unsafe fn pgsqlCopyFromArray_internal(
                 .valid
                 .expect("non-null function pointer")(iter as *mut zend_object_iterator)
                 as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
-                && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+                && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
             {
                 tmp = (*(*iter).funcs)
                     .get_current_data
@@ -2456,7 +2456,7 @@ pub unsafe fn pgsqlCopyFromArray_internal(
                     )(iter as *mut zend_object_iterator) as *mut zval;
                 if !_pdo_pgsql_send_copy_data(H, tmp) {
                     zend_iterator_dtor(iter as *mut zend_object_iterator);
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         return;
                     }
                     _pdo_pgsql_error(

@@ -2769,7 +2769,7 @@ pub unsafe fn zif_openssl_spki_new(
         1 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(pkey.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5242,7 +5242,7 @@ pub unsafe fn zif_openssl_pkcs12_export_to_file(
         3 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(priv_key.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5598,7 +5598,7 @@ pub unsafe fn zif_openssl_pkcs12_export(
         3 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(priv_key.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -6763,7 +6763,7 @@ pub unsafe fn zif_openssl_csr_sign(
                 3 as uint32_t,
             );
             if php_zend_type_core::ptr_is_absent(priv_key.is_null()) {
-                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -7756,7 +7756,7 @@ pub unsafe fn zif_openssl_pkey_export_to_file(
         1 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(key.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -7879,7 +7879,7 @@ pub unsafe fn zif_openssl_pkey_export(
         1 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(key.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -8207,7 +8207,7 @@ pub unsafe fn zif_openssl_pkey_derive(
             b"the $key_length parameter is deprecated as it is either ignored or truncates the key\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             return;
@@ -9413,7 +9413,7 @@ pub unsafe fn zif_openssl_pkcs7_sign(
                 4 as uint32_t,
             );
             if php_zend_type_core::ptr_is_absent(privkey.is_null()) {
-                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -9812,7 +9812,7 @@ pub unsafe fn zif_openssl_pkcs7_decrypt(
             4 as uint32_t,
         );
         if php_zend_type_core::ptr_is_absent(key.is_null()) {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -11369,7 +11369,7 @@ pub unsafe fn zif_openssl_cms_sign(
                 4 as uint32_t,
             );
             if php_zend_type_core::ptr_is_absent(privkey.is_null()) {
-                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -11922,7 +11922,7 @@ pub unsafe fn zif_openssl_cms_decrypt(
             }) as uint32_t,
         );
         if php_zend_type_core::ptr_is_absent(key.is_null()) {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -12066,7 +12066,7 @@ pub unsafe fn zif_openssl_private_encrypt(
         3 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(pkey.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -12185,7 +12185,7 @@ pub unsafe fn zif_openssl_private_decrypt(
         3 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(pkey.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -12310,7 +12310,7 @@ pub unsafe fn zif_openssl_public_encrypt(
         3 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(pkey.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -12423,7 +12423,7 @@ pub unsafe fn zif_openssl_public_decrypt(
         3 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(pkey.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -12813,7 +12813,7 @@ pub unsafe fn zif_openssl_sign(
         3 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(pkey.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -13182,7 +13182,7 @@ pub unsafe fn zif_openssl_verify(
         3 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(pkey.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -13376,7 +13376,7 @@ pub unsafe fn zif_openssl_seal(
                 4 as uint32_t,
             );
             if (*pkeys.offset(i as isize)).is_null() {
-                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -13971,7 +13971,7 @@ pub unsafe fn zif_openssl_open(
         4 as uint32_t,
     );
     if php_zend_type_core::ptr_is_absent(pkey.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,

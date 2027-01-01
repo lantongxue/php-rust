@@ -1298,7 +1298,7 @@ unsafe fn do_callback(
             zend_gc_set_refcount(&mut (*_ref).gc, 1 as uint32_t);
             (*_ref).gc.u.type_info = GC_REFERENCE as uint32_t;
             let mut _z1: *mut zval = &raw mut (*_ref).val;
-            let mut _z2: *const zval = &raw mut executor_globals.uninitialized_zval;
+            let mut _z2: *const zval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;

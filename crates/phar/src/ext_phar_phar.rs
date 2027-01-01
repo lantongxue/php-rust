@@ -975,7 +975,7 @@ unsafe fn phar_split_cache_list() {
     tmp = _estrdup(phar_globals.cache_list);
     phar_globals.request_init = true;
     zend_init_rsrc_list();
-    executor_globals.regular_list.nNextFreeElement = 1 as zend_long;
+    (*executor_globals.as_ptr()).regular_list.nNextFreeElement = 1 as zend_long;
     phar_globals.has_bz2 = zend_hash_str_exists(
         &raw mut module_registry,
         b"bz2\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1049,9 +1049,9 @@ unsafe fn phar_split_cache_list() {
             phar_globals.phar_alias_map.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
             zend_hash_destroy(cached_phars.as_ptr());
             zend_hash_destroy(cached_alias.as_ptr());
-            zend_hash_graceful_reverse_destroy(&raw mut executor_globals.regular_list);
+            zend_hash_graceful_reverse_destroy(&raw mut (*executor_globals.as_ptr()).regular_list);
             memset(
-                &raw mut executor_globals.regular_list as *mut ::core::ffi::c_void,
+                &raw mut (*executor_globals.as_ptr()).regular_list as *mut ::core::ffi::c_void,
                 0 as ::core::ffi::c_int,
                 ::core::mem::size_of::<HashTable>() as size_t,
             );
@@ -1072,9 +1072,9 @@ unsafe fn phar_split_cache_list() {
     cached_alias.set(phar_globals.phar_alias_map);
     phar_globals.phar_fname_map.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
     phar_globals.phar_alias_map.u.flags = HASH_FLAG_UNINITIALIZED as uint32_t;
-    zend_hash_graceful_reverse_destroy(&raw mut executor_globals.regular_list);
+    zend_hash_graceful_reverse_destroy(&raw mut (*executor_globals.as_ptr()).regular_list);
     memset(
-        &raw mut executor_globals.regular_list as *mut ::core::ffi::c_void,
+        &raw mut (*executor_globals.as_ptr()).regular_list as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<HashTable>() as size_t,
     );
@@ -1400,7 +1400,7 @@ pub unsafe fn phar_archive_delref(mut phar: *mut phar_archive_data) -> bool {
 unsafe fn destroy_phar_data_only(mut zv: *mut zval) {
     let mut phar_data: *mut phar_archive_data = (*zv).value.ptr
         as *mut phar_archive_data;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
         || {
             (*phar_data).refcount -= 1;
             (*phar_data).refcount < 0 as ::core::ffi::c_int
@@ -1793,7 +1793,7 @@ pub unsafe fn phar_metadata_tracker_unserialize_or_copy(
     if zval_get_type(&raw mut (*tracker).val) as ::core::ffi::c_int == IS_UNDEF
         || has_unserialize_options as ::core::ffi::c_int != 0
     {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return FAILURE;
         }
         let mut start: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -1808,7 +1808,7 @@ pub unsafe fn phar_metadata_tracker_unserialize_or_copy(
             unserialize_options,
             method_name,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             zval_ptr_dtor(metadata as *mut zval);
             (*metadata).u1.type_info = IS_UNDEF as uint32_t;
             return FAILURE;
@@ -7435,13 +7435,13 @@ pub unsafe fn phar_compile_file(
             }
         }
     }
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -7450,11 +7450,11 @@ pub unsafe fn phar_compile_file(
         res = phar_orig_compile_file.get()
             .expect("non-null function pointer")(file_handle, type_0);
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         failed = 1 as ::core::ffi::c_int;
         res = ::core::ptr::null_mut::<zend_op_array>();
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     if php_zend_type_core::ptr_is_present(name.is_null()) {
         zend_string_release(name as *mut zend_string);
     }

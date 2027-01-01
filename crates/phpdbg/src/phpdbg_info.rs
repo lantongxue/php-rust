@@ -707,7 +707,7 @@ pub unsafe fn phpdbg_do_info_files(
             P_NOTICE as ::core::ffi::c_int,
             phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
             b"Included files: %d\0" as *const u8 as *const ::core::ffi::c_char,
-            zend_hash_num_elements(&executor_globals.included_files),
+            zend_hash_num_elements(&(*executor_globals.as_ptr()).included_files),
         );
     } else {
         phpdbg_globals.sigsegv_bailout = __orig_bailout;
@@ -730,7 +730,7 @@ pub unsafe fn phpdbg_do_info_files(
     if __sigsetjmp(&raw mut __bailout_0 as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
-        let mut __ht: *const HashTable = &raw mut executor_globals.included_files;
+        let mut __ht: *const HashTable = &raw mut (*executor_globals.as_ptr()).included_files;
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
@@ -841,7 +841,7 @@ pub unsafe fn phpdbg_do_info_constants(
     };
     let mut data: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     _zend_hash_init(&raw mut consts, 8 as uint32_t, None, false);
-    if php_zend_type_core::ptr_is_present(executor_globals.zend_constants.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).zend_constants.is_null()) {
         let mut __orig_bailout: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
@@ -852,7 +852,7 @@ pub unsafe fn phpdbg_do_info_constants(
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
-            let mut __ht: *const HashTable = executor_globals.zend_constants;
+            let mut __ht: *const HashTable = (*executor_globals.as_ptr()).zend_constants;
             let mut _p: *mut Bucket = (*__ht)
                 .c2rust_unnamed
                 .arData
@@ -1160,8 +1160,8 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
     let mut symtable: *mut zend_array = ::core::ptr::null_mut::<zend_array>();
     let mut var: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
-    if php_zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null())
-        || php_zend_type_core::ptr_is_absent((*executor_globals.current_execute_data).func.is_null())
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null())
+        || php_zend_type_core::ptr_is_absent((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
     {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
@@ -1183,7 +1183,7 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
                 ),
             ),
         );
-        symtable = &raw mut executor_globals.symbol_table;
+        symtable = &raw mut (*executor_globals.as_ptr()).symbol_table;
     } else {
         symtable = zend_rebuild_symbol_table();
         if php_zend_type_core::ptr_is_absent(symtable.is_null()) {
@@ -1256,7 +1256,7 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
             zend_hash_num_elements(&vars),
         );
     } else {
-        let mut ops: *mut zend_op_array = &raw mut (*(*executor_globals
+        let mut ops: *mut zend_op_array = &raw mut (*(*executor_globals.get()
             .current_execute_data)
             .func)
             .op_array;
@@ -1704,11 +1704,11 @@ pub unsafe fn phpdbg_do_info_literal(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut in_executor: bool = php_zend_type_core::value_is_nonzero(phpdbg_globals.in_execution as ::core::ffi::c_int)
-        && php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-        && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null());
+        && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+        && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null());
     if in_executor as ::core::ffi::c_int != 0 || php_zend_type_core::ptr_is_present(phpdbg_globals.ops.is_null()) {
         let mut ops: *mut zend_op_array = if php_zend_type_core::value_is_nonzero(in_executor as ::core::ffi::c_int) {
-            &raw mut (*(*executor_globals.current_execute_data).func).op_array
+            &raw mut (*(*(*executor_globals.as_ptr()).current_execute_data).func).op_array
         } else {
             phpdbg_globals.ops
         };
@@ -1932,7 +1932,7 @@ pub unsafe fn phpdbg_do_info_classes(
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
-        let mut __ht: *const HashTable = executor_globals.class_table;
+        let mut __ht: *const HashTable = (*executor_globals.as_ptr()).class_table;
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
@@ -2088,7 +2088,7 @@ pub unsafe fn phpdbg_do_info_funcs(
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
-        let mut __ht: *const HashTable = executor_globals.function_table;
+        let mut __ht: *const HashTable = (*executor_globals.as_ptr()).function_table;
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData

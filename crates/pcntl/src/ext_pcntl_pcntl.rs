@@ -5285,7 +5285,7 @@ unsafe extern "C" fn pcntl_signal_handler(
         true_0 != 0,
     );
     if (*pcntl_globals.as_ptr()).async_signals {
-        zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
+        zend_atomic_bool_store_ex(&raw mut (*executor_globals.as_ptr()).vm_interrupt, true_0 != 0);
     }
 }
 unsafe fn pcntl_signal_dispatch() {
@@ -5327,13 +5327,13 @@ unsafe fn pcntl_signal_dispatch() {
     queue = (*pcntl_globals.as_ptr()).head;
     (*pcntl_globals.as_ptr()).head = ::core::ptr::null_mut::<php_pcntl_pending_signal>();
     (*pcntl_globals.as_ptr()).tail = ::core::ptr::null_mut::<php_pcntl_pending_signal>();
-    old_exception = executor_globals.exception;
+    old_exception = (*executor_globals.as_ptr()).exception;
     if php_zend_type_core::ptr_is_present(old_exception.is_null()) {
-        if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
-            old_opline = (*executor_globals.current_execute_data).opline;
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
+            old_opline = (*(*executor_globals.as_ptr()).current_execute_data).opline;
         }
-        old_opline_before_exception = executor_globals.opline_before_exception;
-        executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+        old_opline_before_exception = (*executor_globals.as_ptr()).opline_before_exception;
+        (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
     }
     while php_zend_type_core::ptr_is_present(queue.is_null()) {
         let mut handler_threw: bool = false_0 != 0;
@@ -5379,7 +5379,7 @@ unsafe fn pcntl_signal_dispatch() {
                     (&raw mut params as *mut zval)
                         .offset(1 as ::core::ffi::c_int as isize) as *mut zval,
                 );
-                handler_threw = php_zend_type_core::ptr_is_present(executor_globals.exception.is_null());
+                handler_threw = php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null());
             }
         }
         next = (*queue).next;
@@ -5391,14 +5391,14 @@ unsafe fn pcntl_signal_dispatch() {
         }
     }
     if php_zend_type_core::ptr_is_present(old_exception.is_null()) {
-        if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
-            (*executor_globals.current_execute_data).opline = old_opline;
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
+            (*(*executor_globals.as_ptr()).current_execute_data).opline = old_opline;
         }
-        executor_globals.opline_before_exception = old_opline_before_exception;
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-            zend_exception_set_previous(executor_globals.exception, old_exception);
+        (*executor_globals.as_ptr()).opline_before_exception = old_opline_before_exception;
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+            zend_exception_set_previous((*executor_globals.as_ptr()).exception, old_exception);
         } else {
-            executor_globals.exception = old_exception;
+            (*executor_globals.as_ptr()).exception = old_exception;
         }
     }
     if php_zend_type_core::ptr_is_present(queue.is_null()) {
@@ -5410,7 +5410,7 @@ unsafe fn pcntl_signal_dispatch() {
         (*pcntl_globals.as_ptr()).tail = next;
         if (*pcntl_globals.as_ptr()).async_signals {
             zend_atomic_bool_store_ex(
-                &raw mut executor_globals.vm_interrupt,
+                &raw mut (*executor_globals.as_ptr()).vm_interrupt,
                 true_0 != 0,
             );
         }

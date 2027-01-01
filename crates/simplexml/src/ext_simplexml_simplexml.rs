@@ -970,7 +970,7 @@ unsafe fn sxe_prop_dim_read(
                 b"Cannot create unnamed attribute\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
         current_block_23 = 7842051104268766466;
     } else {
@@ -992,7 +992,7 @@ unsafe fn sxe_prop_dim_read(
                     member as *mut zval,
                 );
                 if php_zend_type_core::ptr_is_absent(str.is_null()) {
-                    return &raw mut executor_globals.uninitialized_zval;
+                    return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
                 }
                 let mut __z: *mut zval = &raw mut tmp_zv;
                 let mut __s: *mut zend_string = str;
@@ -1058,7 +1058,7 @@ unsafe fn sxe_prop_dim_read(
                 b"Cannot create unnamed attribute\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
     }
     (*rv).u1.type_info = IS_NULL as uint32_t;
@@ -1319,7 +1319,7 @@ unsafe fn sxe_prop_dim_write(
                 b"Cannot append to an attribute list\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.error_zval;
+            return &raw mut (*executor_globals.as_ptr()).error_zval;
         }
         current_block_30 = 1749766547355696898;
     } else {
@@ -1339,7 +1339,7 @@ unsafe fn sxe_prop_dim_write(
             if zval_get_type(member) as ::core::ffi::c_int != IS_STRING {
                 trim_str = zval_try_get_string_func(member as *mut zval);
                 if php_zend_type_core::ptr_is_absent(trim_str.is_null()) {
-                    return &raw mut executor_globals.error_zval;
+                    return &raw mut (*executor_globals.as_ptr()).error_zval;
                 }
                 let mut __z: *mut zval = &raw mut tmp_zv;
                 let mut __s: *mut zend_string = php_trim(
@@ -1377,7 +1377,7 @@ unsafe fn sxe_prop_dim_write(
                 if member == &raw mut tmp_zv {
                     zval_ptr_dtor_str(&raw mut tmp_zv);
                 }
-                return &raw mut executor_globals.error_zval;
+                return &raw mut (*executor_globals.as_ptr()).error_zval;
             }
             current_block_30 = 9853141518545631134;
         }
@@ -1423,7 +1423,7 @@ unsafe fn sxe_prop_dim_write(
                 b"Cannot append to an attribute list\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-            return &raw mut executor_globals.error_zval;
+            return &raw mut (*executor_globals.as_ptr()).error_zval;
         }
         if access_mode as ::core::ffi::c_uint
             == SXE_ACCESS_ATTRIBS as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1493,7 +1493,7 @@ unsafe fn sxe_prop_dim_write(
                     },
                     zend_zval_value_name(value),
                 );
-                return &raw mut executor_globals.error_zval;
+                return &raw mut (*executor_globals.as_ptr()).error_zval;
             }
         }
     }
@@ -1565,7 +1565,7 @@ unsafe fn sxe_prop_dim_write(
                     b"Cannot create duplicate attribute\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                value = &raw mut executor_globals.error_zval;
+                value = &raw mut (*executor_globals.as_ptr()).error_zval;
                 current_block = 13043983697957787696;
             } else if (*sxe).iter.type_0 as ::core::ffi::c_uint
                 == SXE_ITER_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1579,7 +1579,7 @@ unsafe fn sxe_prop_dim_write(
                         (*mynode).name,
                         (*member).value.lval,
                     );
-                    value = &raw mut executor_globals.error_zval;
+                    value = &raw mut (*executor_globals.as_ptr()).error_zval;
                     current_block = 13043983697957787696;
                 } else {
                     newnode = node;
@@ -1646,7 +1646,7 @@ unsafe fn sxe_prop_dim_write(
                         b"Cannot assign to an array of nodes (duplicate subnodes or attr detected)\0"
                             as *const u8 as *const ::core::ffi::c_char,
                     );
-                    value = &raw mut executor_globals.error_zval;
+                    value = &raw mut (*executor_globals.as_ptr()).error_zval;
                 } else if access_mode as ::core::ffi::c_uint
                     == SXE_ACCESS_ELEMENTS as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
@@ -1697,7 +1697,7 @@ unsafe fn sxe_prop_dim_write(
                             );
                         }
                         if php_zend_type_core::ptr_is_present(member.is_null()) && php_zend_type_core::value_is_negative((*member).value.lval) {
-                            value = &raw mut executor_globals.error_zval;
+                            value = &raw mut (*executor_globals.as_ptr()).error_zval;
                         } else {
                             newnode = xmlNewTextChild(
                                 (*mynode).parent as xmlNodePtr,
@@ -1775,8 +1775,8 @@ unsafe fn sxe_property_write(
         SXE_ACCESS_ELEMENTS,
         ::core::ptr::null_mut::<xmlNodePtr>(),
     );
-    return if retval == &raw mut executor_globals.error_zval {
-        &raw mut executor_globals.uninitialized_zval
+    return if retval == &raw mut (*executor_globals.as_ptr()).error_zval {
+        &raw mut (*executor_globals.as_ptr()).uninitialized_zval
     } else {
         retval
     };
@@ -1836,7 +1836,7 @@ unsafe fn sxe_property_get_adr(
         );
     }
     if php_zend_type_core::ptr_is_absent(node.is_null()) {
-        return &raw mut executor_globals.error_zval;
+        return &raw mut (*executor_globals.as_ptr()).error_zval;
     }
     name = &raw mut (*zname).val as *mut ::core::ffi::c_char;
     node = sxe_get_element_by_name(sxe, node, name, &raw mut type_0);
@@ -1858,9 +1858,9 @@ unsafe fn sxe_property_get_adr(
         ::core::ptr::null_mut::<zval>(),
         SXE_ACCESS_ELEMENTS,
         &raw mut node,
-    ) == &raw mut executor_globals.error_zval
+    ) == &raw mut (*executor_globals.as_ptr()).error_zval
     {
-        return &raw mut executor_globals.error_zval;
+        return &raw mut (*executor_globals.as_ptr()).error_zval;
     }
     type_0 = SXE_ITER_NONE;
     node_as_zval(
@@ -2719,7 +2719,7 @@ unsafe fn sxe_get_prop_hash(
                         namelen as size_t,
                         &raw mut value,
                     );
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                             as ::core::ffi::c_uint) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
@@ -2852,7 +2852,7 @@ unsafe fn sxe_get_prop_hash(
                                         IS_STRING_EX
                                     }) as uint32_t;
                                     zend_hash_next_index_insert(rv, &raw mut value);
-                                    if (executor_globals.delayed_oom.state
+                                    if ((*executor_globals.as_ptr()).delayed_oom.state
                                         as ::core::ffi::c_uint
                                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                             as ::core::ffi::c_uint) as ::core::ffi::c_int
@@ -2898,7 +2898,7 @@ unsafe fn sxe_get_prop_hash(
                                             } else {
                                                 sxe_properties_add(rv, name, namelen, &raw mut value);
                                             }
-                                            if (executor_globals.delayed_oom.state
+                                            if ((*executor_globals.as_ptr()).delayed_oom.state
                                                 as ::core::ffi::c_uint
                                                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                                     as ::core::ffi::c_uint) as ::core::ffi::c_int
@@ -3188,7 +3188,7 @@ pub unsafe fn zim_SimpleXMLElement_xpath(
                         );
                     }
                     add_next_index_zval(return_value, &raw mut value);
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                             as ::core::ffi::c_uint) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0

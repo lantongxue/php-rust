@@ -546,7 +546,7 @@ pub unsafe fn zim_Random_Randomizer___construct(
         &raw mut engine,
     );
     zend_object_release(engine.value.obj as *mut zend_object);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     randomizer_common_init(randomizer, engine.value.obj as *mut zend_object);
@@ -574,7 +574,7 @@ pub unsafe fn zim_Random_Randomizer_nextFloat(
             (*engine.algo).generate.expect("non-null function pointer")(engine.state);
         result = result | r.result << total_size.wrapping_mul(8 as size_t);
         total_size = total_size.wrapping_add(r.size);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
         if !(total_size < ::core::mem::size_of::<uint64_t>() as usize) {
@@ -863,7 +863,7 @@ pub unsafe fn zim_Random_Randomizer_nextInt(
     }
     let mut result: php_random_result =
         (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if result.size > ::core::mem::size_of::<zend_long>() as usize {
@@ -1013,7 +1013,7 @@ pub unsafe fn zim_Random_Randomizer_getInt(
         result = (*engine.algo).range.expect("non-null function pointer")(engine.state, min, max)
             as uint64_t;
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     let mut __z_1: *mut zval = return_value;
@@ -1110,7 +1110,7 @@ pub unsafe fn zim_Random_Randomizer_getBytes(
             break;
         }
         result = (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             zend_string_efree(retval as *mut zend_string);
             return;
         }
@@ -1148,7 +1148,7 @@ pub unsafe fn zim_Random_Randomizer_getBytes(
                     break;
                 }
                 result = (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     zend_string_efree(retval as *mut zend_string);
                     return;
                 }
@@ -1600,7 +1600,7 @@ pub unsafe fn zim_Random_Randomizer_getBytesFromString(
                 0 as zend_long,
                 max_offset as zend_long,
             ) as uint64_t;
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 zend_string_efree(retval as *mut zend_string);
                 return;
             }
@@ -1619,7 +1619,7 @@ pub unsafe fn zim_Random_Randomizer_getBytesFromString(
         while total_size < length {
             let mut result: php_random_result =
                 (*engine.algo).generate.expect("non-null function pointer")(engine.state);
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 zend_string_efree(retval as *mut zend_string);
                 return;
             }
@@ -1795,7 +1795,7 @@ pub unsafe fn zim_Random_Randomizer___unserialize(
         &raw mut (*randomizer).std,
         (*members_zv).value.arr as *mut HashTable,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zend_throw_exception(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"Invalid serialization data for Random\\Randomizer object\0" as *const u8

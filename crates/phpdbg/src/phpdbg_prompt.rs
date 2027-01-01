@@ -1698,13 +1698,13 @@ unsafe fn phpdbg_line_init(
             }
             return;
         }
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
@@ -1776,7 +1776,7 @@ unsafe fn phpdbg_line_init(
             phpdbg_stack_free(&raw mut stack);
             phpdbg_destroy_input(&raw mut input);
         } else {
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
             phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
                 & !(PHPDBG_IS_RUNNING | PHPDBG_IS_CLEANING)) as uint64_t;
             if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_QUITTING)
@@ -1788,7 +1788,7 @@ unsafe fn phpdbg_line_init(
                 );
             }
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
 }
 pub unsafe fn phpdbg_string_init(mut buffer: *mut ::core::ffi::c_char) {
@@ -2217,7 +2217,7 @@ pub unsafe fn phpdbg_do_stdin(
     }
     smart_str_0(&raw mut code);
     if phpdbg_compile_stdin(code.s) == FAILURE as ::core::ffi::c_int {
-        zend_exception_error(executor_globals.exception, E_ERROR);
+        zend_exception_error((*executor_globals.as_ptr()).exception, E_ERROR);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/sapi/phpdbg/phpdbg_prompt.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2238,7 +2238,7 @@ pub unsafe fn phpdbg_compile_stdin(
         ZEND_COMPILE_POSITION_AFTER_OPEN_TAG,
     );
     zend_string_release(code as *mut zend_string);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     if php_zend_type_core::ptr_is_present(phpdbg_globals.exec.is_null()) {
@@ -2330,8 +2330,8 @@ pub unsafe fn phpdbg_compile() -> ::core::ffi::c_int {
         phpdbg_globals.ops = zend_compile_file
             .expect("non-null function pointer")(&raw mut fh, ZEND_INCLUDE);
         zend_destroy_file_handle((&raw mut fh) as *mut _);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-            zend_exception_error(executor_globals.exception, E_ERROR);
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+            zend_exception_error((*executor_globals.as_ptr()).exception, E_ERROR);
             _zend_bailout(
                 b"/home/hatch/workspace/php-src/sapi/phpdbg/phpdbg_prompt.c\0"
                     as *const u8 as *const ::core::ffi::c_char,
@@ -2372,7 +2372,7 @@ pub fn phpdbg_do_continue(
 }
 pub unsafe fn phpdbg_skip_line_helper() -> ::core::ffi::c_int {
     let mut ex: *mut zend_execute_data = phpdbg_user_execute_data(
-        executor_globals.current_execute_data as *mut zend_execute_data,
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
     );
     let mut op_array: *const zend_op_array = &raw mut (*(*ex).func).op_array;
     let mut opline: *const zend_op = (*op_array).opcodes;
@@ -2432,7 +2432,7 @@ pub unsafe fn phpdbg_do_next(
 }
 unsafe fn phpdbg_seek_to_end() {
     let mut ex: *mut zend_execute_data = phpdbg_user_execute_data(
-        executor_globals.current_execute_data as *mut zend_execute_data,
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
     );
     let mut op_array: *const zend_op_array = &raw mut (*(*ex).func).op_array;
     let mut opline: *const zend_op = (*op_array).opcodes;
@@ -2475,7 +2475,7 @@ pub unsafe fn phpdbg_do_finish(
     if zend_hash_index_exists(
         &raw mut phpdbg_globals.seek,
         (*phpdbg_user_execute_data(
-            executor_globals.current_execute_data as *mut zend_execute_data,
+            (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
         ))
             .opline as zend_ulong,
     ) {
@@ -2501,7 +2501,7 @@ pub unsafe fn phpdbg_do_leave(
     if zend_hash_index_exists(
         &raw mut phpdbg_globals.seek,
         (*phpdbg_user_execute_data(
-            executor_globals.current_execute_data as *mut zend_execute_data,
+            (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
         ))
             .opline as zend_ulong,
     ) {
@@ -2536,7 +2536,7 @@ pub unsafe fn phpdbg_do_frame(
 }
 #[inline]
 unsafe fn phpdbg_handle_exception() {
-    let mut ex: *mut zend_object = executor_globals.exception;
+    let mut ex: *mut zend_object = (*executor_globals.as_ptr()).exception;
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut file: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut line: zend_long = 0;
@@ -2550,7 +2550,7 @@ unsafe fn phpdbg_handle_exception() {
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+    (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
     zend_call_known_instance_method_with_0_params(
         (*(*ex).ce).__tostring as *mut zend_function,
         ex,
@@ -2576,8 +2576,8 @@ unsafe fn phpdbg_handle_exception() {
             &raw mut rv,
         ),
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-        executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+        (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
         msg = zend_empty_string as *mut zend_string;
     } else {
         if (zval_get_type(&raw mut tmp) as ::core::ffi::c_int
@@ -2622,13 +2622,13 @@ unsafe fn phpdbg_handle_exception() {
         &raw mut (*msg).val as *mut ::core::ffi::c_char,
     );
     zend_string_release(msg as *mut zend_string);
-    if php_zend_type_core::ptr_is_present(executor_globals.prev_exception.is_null()) {
-        zend_object_release(executor_globals.prev_exception);
-        executor_globals.prev_exception = ::core::ptr::null_mut::<zend_object>();
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).prev_exception.is_null()) {
+        zend_object_release((*executor_globals.as_ptr()).prev_exception);
+        (*executor_globals.as_ptr()).prev_exception = ::core::ptr::null_mut::<zend_object>();
     }
     zend_object_release(ex);
-    executor_globals.opline_before_exception = ::core::ptr::null::<zend_op>();
-    executor_globals.exit_status = 255 as ::core::ffi::c_int;
+    (*executor_globals.as_ptr()).opline_before_exception = ::core::ptr::null::<zend_op>();
+    (*executor_globals.as_ptr()).exit_status = 255 as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub unsafe fn phpdbg_do_run(
@@ -2636,7 +2636,7 @@ pub unsafe fn phpdbg_do_run(
 ) -> ::core::ffi::c_int {
     let mut current_block: u64;
     if php_zend_type_core::ptr_is_present(phpdbg_globals.ops.is_null()) || php_zend_type_core::ptr_is_present(phpdbg_globals.exec.is_null()) {
-        let mut ex: *mut zend_execute_data = executor_globals.current_execute_data
+        let mut ex: *mut zend_execute_data = (*executor_globals.as_ptr()).current_execute_data
             as *mut zend_execute_data;
         let mut restore: bool = true;
         if phpdbg_globals.in_execution {
@@ -2659,7 +2659,7 @@ pub unsafe fn phpdbg_do_run(
                         as *const ::core::ffi::c_char,
                     phpdbg_globals.exec,
                 );
-                executor_globals.exit_status = FAILURE as ::core::ffi::c_int;
+                (*executor_globals.as_ptr()).exit_status = FAILURE as ::core::ffi::c_int;
                 current_block = 17568351531268050917;
             } else {
                 current_block = 13109137661213826276;
@@ -3249,13 +3249,13 @@ pub unsafe fn phpdbg_do_run(
                     & !PHPDBG_SEEK_MASK) as uint64_t;
                 zend_hash_clean(&raw mut phpdbg_globals.seek);
                 phpdbg_reset_breakpoints();
-                let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+                let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                 let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                     __jmpbuf: [0; 8],
                     __mask_was_saved: 0,
                     __saved_mask: __sigset_t { __val: [0; 16] },
                 }; 1];
-                executor_globals.bailout = &raw mut __bailout;
+                (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                 if __sigsetjmp(
                     &raw mut __bailout as *mut __jmp_buf_tag,
                     0 as ::core::ffi::c_int,
@@ -3269,7 +3269,7 @@ pub unsafe fn phpdbg_do_run(
                     phpdbg_globals.flags = (phpdbg_globals.flags
                         as ::core::ffi::c_ulonglong ^ PHPDBG_IS_INTERACTIVE) as uint64_t;
                 } else {
-                    executor_globals.bailout = __orig_bailout;
+                    (*executor_globals.as_ptr()).bailout = __orig_bailout;
                     phpdbg_globals.in_execution = false;
                     if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STOPPING)
                     {
@@ -3282,32 +3282,32 @@ pub unsafe fn phpdbg_do_run(
                         );
                     }
                 }
-                executor_globals.bailout = __orig_bailout;
+                (*executor_globals.as_ptr()).bailout = __orig_bailout;
                 if restore {
                     zend_exception_restore();
-                    let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals.bailout;
+                    let mut __orig_bailout_0: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                     let mut __bailout_0: sigjmp_buf = [__jmp_buf_tag {
                         __jmpbuf: [0; 8],
                         __mask_was_saved: 0,
                         __saved_mask: __sigset_t { __val: [0; 16] },
                     }; 1];
-                    executor_globals.bailout = &raw mut __bailout_0;
+                    (*executor_globals.as_ptr()).bailout = &raw mut __bailout_0;
                     if __sigsetjmp(
                         &raw mut __bailout_0 as *mut __jmp_buf_tag,
                         0 as ::core::ffi::c_int,
                     ) == 0 as ::core::ffi::c_int
                     {
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                             as ::core::ffi::c_long != 0
                         {
-                            if zval_get_type(&raw mut executor_globals.user_exception_handler) as ::core::ffi::c_int != IS_UNDEF
+                            if zval_get_type(&raw mut (*executor_globals.as_ptr()).user_exception_handler) as ::core::ffi::c_int != IS_UNDEF
                             {
                                 zend_user_exception_handler();
                             }
                         }
                         phpdbg_globals.in_execution = true;
                     } else {
-                        executor_globals.bailout = __orig_bailout_0;
+                        (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
                         phpdbg_globals.in_execution = false;
                         if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STOPPING)
                         {
@@ -3318,9 +3318,9 @@ pub unsafe fn phpdbg_do_run(
                             );
                         }
                     }
-                    executor_globals.bailout = __orig_bailout_0;
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
-                        && !zend_is_unwind_exit(executor_globals.exception)
+                    (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
+                        && !zend_is_unwind_exit((*executor_globals.as_ptr()).exception)
                     {
                         phpdbg_handle_exception();
                     }
@@ -3375,9 +3375,9 @@ pub unsafe fn phpdbg_do_ev(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    let mut original_execute_data: *mut zend_execute_data = executor_globals
+    let mut original_execute_data: *mut zend_execute_data = executor_globals.get()
         .current_execute_data as *mut zend_execute_data;
-    let mut original_stack: zend_vm_stack = executor_globals.vm_stack;
+    let mut original_stack: zend_vm_stack = (*executor_globals.as_ptr()).vm_stack;
     let mut ex: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut output_globals_ptr: *mut zend_output_globals = ::core::ptr::null_mut::<
         zend_output_globals,
@@ -3404,7 +3404,7 @@ pub unsafe fn phpdbg_do_ev(
         ::core::mem::size_of::<zend_output_globals>() as size_t,
     );
     php_output_activate();
-    (*original_stack).top = executor_globals.vm_stack_top;
+    (*original_stack).top = (*executor_globals.as_ptr()).vm_stack_top;
     if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IN_SIGNAL_HANDLER) {
         let mut __orig_bailout: *mut sigjmp_buf = phpdbg_globals.sigsegv_bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -3419,7 +3419,7 @@ pub unsafe fn phpdbg_do_ev(
             phpdbg_parse_variable(
                 (*param).str_0,
                 (*param).len,
-                &raw mut executor_globals.symbol_table,
+                &raw mut (*executor_globals.as_ptr()).symbol_table,
                 0 as size_t,
                 Some(
                     phpdbg_output_ev_variable
@@ -3447,13 +3447,13 @@ pub unsafe fn phpdbg_do_ev(
     }
     phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
         | PHPDBG_IN_EVAL) as uint64_t;
-    let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout_0: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout_0: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout_0;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout_0;
     if __sigsetjmp(&raw mut __bailout_0 as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -3464,9 +3464,9 @@ pub unsafe fn phpdbg_do_ev(
             b"eval()'d code\0" as *const u8 as *const ::core::ffi::c_char,
         ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
         {
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                ex = executor_globals.exception;
-                zend_exception_error(executor_globals.exception, E_ERROR);
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+                ex = (*executor_globals.as_ptr()).exception;
+                zend_exception_error((*executor_globals.as_ptr()).exception, E_ERROR);
             } else {
                 zend_print_zval_r(&raw mut retval, 0 as ::core::ffi::c_int);
                 phpdbg_out_internal(
@@ -3477,19 +3477,19 @@ pub unsafe fn phpdbg_do_ev(
             }
         }
     } else {
-        executor_globals.bailout = __orig_bailout_0;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
         phpdbg_globals.unclean_eval = true;
         if php_zend_type_core::ptr_is_present(ex.is_null()) {
             zend_object_release(ex);
         }
-        executor_globals.current_execute_data = original_execute_data
+        (*executor_globals.as_ptr()).current_execute_data = original_execute_data
             as *mut _zend_execute_data;
-        executor_globals.vm_stack_top = (*original_stack).top;
-        executor_globals.vm_stack_end = (*original_stack).end;
-        executor_globals.vm_stack = original_stack;
-        executor_globals.exit_status = 0 as ::core::ffi::c_int;
+        (*executor_globals.as_ptr()).vm_stack_top = (*original_stack).top;
+        (*executor_globals.as_ptr()).vm_stack_end = (*original_stack).end;
+        (*executor_globals.as_ptr()).vm_stack = original_stack;
+        (*executor_globals.as_ptr()).exit_status = 0 as ::core::ffi::c_int;
     }
-    executor_globals.bailout = __orig_bailout_0;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
     phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
         & !PHPDBG_IN_EVAL) as uint64_t;
     if php_zend_type_core::value_is_nonzero(stepping as ::core::ffi::c_int)
@@ -3535,11 +3535,11 @@ pub unsafe fn phpdbg_do_generator(
     }
     if php_zend_type_core::ptr_is_present(param.is_null()) {
         i = (*param).num as ::core::ffi::c_int;
-        let mut obj: *mut *mut zend_object = executor_globals
+        let mut obj: *mut *mut zend_object = executor_globals.get()
             .objects_store
             .object_buckets
             .offset(i as isize);
-        if (i as uint32_t) < executor_globals.objects_store.top && php_zend_type_core::ptr_is_present((*obj).is_null())
+        if (i as uint32_t) < (*executor_globals.as_ptr()).objects_store.top && php_zend_type_core::ptr_is_present((*obj).is_null())
             && php_zend_type_core::flags_are_clear(*obj as uintptr_t, OBJ_BUCKET_INVALID as uintptr_t)
             && (**obj).ce == zend_ce_generator.get()
         {
@@ -3573,8 +3573,8 @@ pub unsafe fn phpdbg_do_generator(
         }
     } else {
         i = 0 as ::core::ffi::c_int;
-        while (i as uint32_t) < executor_globals.objects_store.top {
-            let mut obj_0: *mut zend_object = *executor_globals
+        while (i as uint32_t) < (*executor_globals.as_ptr()).objects_store.top {
+            let mut obj_0: *mut zend_object = *executor_globals.get()
                 .objects_store
                 .object_buckets
                 .offset(i as isize);
@@ -3739,25 +3739,25 @@ pub unsafe fn phpdbg_do_info(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Classes    %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&*(executor_globals.class_table)),
+        zend_hash_num_elements(&*((*executor_globals.as_ptr()).class_table)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Functions  %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&*(executor_globals.function_table)),
+        zend_hash_num_elements(&*((*executor_globals.as_ptr()).function_table)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Constants  %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&*(executor_globals.zend_constants)),
+        zend_hash_num_elements(&*((*executor_globals.as_ptr()).zend_constants)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Included   %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&executor_globals.included_files),
+        zend_hash_num_elements(&(*executor_globals.as_ptr()).included_files),
     );
     return SUCCESS as ::core::ffi::c_int;
 }
@@ -3958,7 +3958,7 @@ pub unsafe fn phpdbg_do_register(
     let mut lcname_len: size_t = (*param).len;
     if !zend_hash_str_exists(&raw mut phpdbg_globals.registered, lcname, lcname_len) {
         function = zend_hash_str_find_ptr(
-            executor_globals.function_table,
+            (*executor_globals.as_ptr()).function_table,
             lcname,
             lcname_len,
         ) as *mut zend_function;
@@ -4025,25 +4025,25 @@ pub unsafe fn phpdbg_do_clean(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Classes    %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&*(executor_globals.class_table)),
+        zend_hash_num_elements(&*((*executor_globals.as_ptr()).class_table)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Functions  %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&*(executor_globals.function_table)),
+        zend_hash_num_elements(&*((*executor_globals.as_ptr()).function_table)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Constants  %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&*(executor_globals.zend_constants)),
+        zend_hash_num_elements(&*((*executor_globals.as_ptr()).zend_constants)),
     );
     phpdbg_print(
         P_WRITELN as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
         b"Includes   %d\0" as *const u8 as *const ::core::ffi::c_char,
-        zend_hash_num_elements(&executor_globals.included_files),
+        zend_hash_num_elements(&(*executor_globals.as_ptr()).included_files),
     );
     phpdbg_clean(true, false);
     return SUCCESS as ::core::ffi::c_int;
@@ -4220,13 +4220,13 @@ pub unsafe extern "C" fn phpdbg_interactive(
         stack.top = ::core::ptr::null_mut::<phpdbg_param_t>();
         if phpdbg_do_parse(&raw mut stack, input) <= 0 as ::core::ffi::c_int {
             phpdbg_activate_err_buf(true);
-            let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+            let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
             let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                 __jmpbuf: [0; 8],
                 __mask_was_saved: 0,
                 __saved_mask: __sigset_t { __val: [0; 16] },
             }; 1];
-            executor_globals.bailout = &raw mut __bailout;
+            (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
             if __sigsetjmp(
                 &raw mut __bailout as *mut __jmp_buf_tag,
                 0 as ::core::ffi::c_int,
@@ -4234,7 +4234,7 @@ pub unsafe extern "C" fn phpdbg_interactive(
             {
                 ret = phpdbg_stack_execute(&raw mut stack, allow_async_unsafe);
             } else {
-                executor_globals.bailout = __orig_bailout;
+                (*executor_globals.as_ptr()).bailout = __orig_bailout;
                 phpdbg_stack_free(&raw mut stack);
                 phpdbg_destroy_input(&raw mut input);
                 _zend_bailout(
@@ -4243,7 +4243,7 @@ pub unsafe extern "C" fn phpdbg_interactive(
                     1533 as uint32_t,
                 );
             }
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
             match ret {
                 -1 => {
                     if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_STOPPING)
@@ -4328,14 +4328,14 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
         );
     }
     phpdbg_globals.in_execution = true;
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
         zend_call_stack_size_error();
-        executor_globals.opline_before_exception = ::core::ptr::null::<zend_op>();
+        (*executor_globals.as_ptr()).opline_before_exception = ::core::ptr::null::<zend_op>();
     }
     loop {
-        let mut exception: *mut zend_object = executor_globals.exception;
+        let mut exception: *mut zend_object = (*executor_globals.as_ptr()).exception;
         if php_zend_type_core::flags_any_set(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_BP_RESOLVE_MASK)
         {
             phpdbg_resolve_op_array_breaks(&raw mut (*(*execute_data).func).op_array);
@@ -4435,18 +4435,18 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                         zend_string_release(msg as *mut zend_string);
                         zend_string_release(file as *mut zend_string);
                         if php_zend_type_core::ptr_is_present(exception.is_null()) {
-                            let mut before_ex: *const zend_op = executor_globals
+                            let mut before_ex: *const zend_op = executor_globals.get()
                                 .opline_before_exception as *const zend_op;
                             let mut backup_opline: *const zend_op = ::core::ptr::null::<
                                 zend_op,
                             >();
-                            if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-                                && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-                                && (*(*executor_globals.current_execute_data).func)
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+                                && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+                                && (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                                     .common
                                     .type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
                             {
-                                backup_opline = (*executor_globals.current_execute_data)
+                                backup_opline = (*(*executor_globals.as_ptr()).current_execute_data)
                                     .opline as *const zend_op;
                             }
                             zend_gc_addref(&mut (*exception).gc);
@@ -4466,13 +4466,13 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                             || (*backup_opline).opcode as ::core::ffi::c_int
                                                 == ZEND_CATCH)
                                     {
-                                        (*executor_globals.current_execute_data).opline = backup_opline
+                                        (*(*executor_globals.as_ptr()).current_execute_data).opline = backup_opline
                                             as *const zend_op;
-                                        executor_globals.exception = exception;
+                                        (*executor_globals.as_ptr()).exception = exception;
                                     } else {
                                         zend_throw_exception_internal(exception);
                                     }
-                                    executor_globals.opline_before_exception = before_ex
+                                    (*executor_globals.as_ptr()).opline_before_exception = before_ex
                                         as *const zend_op;
                                 }
                                 _ => {}
@@ -4571,18 +4571,18 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                                     zend_get_executed_lineno(),
                                                 );
                                                 if php_zend_type_core::ptr_is_present(exception.is_null()) {
-                                                    let mut before_ex_0: *const zend_op = executor_globals
+                                                    let mut before_ex_0: *const zend_op = executor_globals.get()
                                                         .opline_before_exception as *const zend_op;
                                                     let mut backup_opline_0: *const zend_op = ::core::ptr::null::<
                                                         zend_op,
                                                     >();
-                                                    if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-                                                        && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-                                                        && (*(*executor_globals.current_execute_data).func)
+                                                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+                                                        && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+                                                        && (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                                                             .common
                                                             .type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
                                                     {
-                                                        backup_opline_0 = (*executor_globals.current_execute_data)
+                                                        backup_opline_0 = (*(*executor_globals.as_ptr()).current_execute_data)
                                                             .opline as *const zend_op;
                                                     }
                                                     zend_gc_addref(&mut (*exception).gc);
@@ -4602,13 +4602,13 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                                                     || (*backup_opline_0).opcode as ::core::ffi::c_int
                                                                         == ZEND_CATCH)
                                                             {
-                                                                (*executor_globals.current_execute_data).opline = backup_opline_0
+                                                                (*(*executor_globals.as_ptr()).current_execute_data).opline = backup_opline_0
                                                                     as *const zend_op;
-                                                                executor_globals.exception = exception;
+                                                                (*executor_globals.as_ptr()).exception = exception;
                                                             } else {
                                                                 zend_throw_exception_internal(exception);
                                                             }
-                                                            executor_globals.opline_before_exception = before_ex_0
+                                                            (*executor_globals.as_ptr()).opline_before_exception = before_ex_0
                                                                 as *const zend_op;
                                                         }
                                                         _ => {}
@@ -4649,18 +4649,18 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                                 == SUCCESS as ::core::ffi::c_int
                                             {
                                                 if php_zend_type_core::ptr_is_present(exception.is_null()) {
-                                                    let mut before_ex_2: *const zend_op = executor_globals
+                                                    let mut before_ex_2: *const zend_op = executor_globals.get()
                                                         .opline_before_exception as *const zend_op;
                                                     let mut backup_opline_2: *const zend_op = ::core::ptr::null::<
                                                         zend_op,
                                                     >();
-                                                    if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-                                                        && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-                                                        && (*(*executor_globals.current_execute_data).func)
+                                                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+                                                        && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+                                                        && (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                                                             .common
                                                             .type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
                                                     {
-                                                        backup_opline_2 = (*executor_globals.current_execute_data)
+                                                        backup_opline_2 = (*(*executor_globals.as_ptr()).current_execute_data)
                                                             .opline as *const zend_op;
                                                     }
                                                     zend_gc_addref(&mut (*exception).gc);
@@ -4680,13 +4680,13 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                                                     || (*backup_opline_2).opcode as ::core::ffi::c_int
                                                                         == ZEND_CATCH)
                                                             {
-                                                                (*executor_globals.current_execute_data).opline = backup_opline_2
+                                                                (*(*executor_globals.as_ptr()).current_execute_data).opline = backup_opline_2
                                                                     as *const zend_op;
-                                                                executor_globals.exception = exception;
+                                                                (*executor_globals.as_ptr()).exception = exception;
                                                             } else {
                                                                 zend_throw_exception_internal(exception);
                                                             }
-                                                            executor_globals.opline_before_exception = before_ex_2
+                                                            (*executor_globals.as_ptr()).opline_before_exception = before_ex_2
                                                                 as *const zend_op;
                                                         }
                                                         _ => {}
@@ -4714,18 +4714,18 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                                 {
                                                     phpdbg_hit_breakpoint(brake, true);
                                                     if php_zend_type_core::ptr_is_present(exception.is_null()) {
-                                                        let mut before_ex_3: *const zend_op = executor_globals
+                                                        let mut before_ex_3: *const zend_op = executor_globals.get()
                                                             .opline_before_exception as *const zend_op;
                                                         let mut backup_opline_3: *const zend_op = ::core::ptr::null::<
                                                             zend_op,
                                                         >();
-                                                        if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-                                                            && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-                                                            && (*(*executor_globals.current_execute_data).func)
+                                                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+                                                            && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+                                                            && (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                                                                 .common
                                                                 .type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
                                                         {
-                                                            backup_opline_3 = (*executor_globals.current_execute_data)
+                                                            backup_opline_3 = (*(*executor_globals.as_ptr()).current_execute_data)
                                                                 .opline as *const zend_op;
                                                         }
                                                         zend_gc_addref(&mut (*exception).gc);
@@ -4745,13 +4745,13 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                                                         || (*backup_opline_3).opcode as ::core::ffi::c_int
                                                                             == ZEND_CATCH)
                                                                 {
-                                                                    (*executor_globals.current_execute_data).opline = backup_opline_3
+                                                                    (*(*executor_globals.as_ptr()).current_execute_data).opline = backup_opline_3
                                                                         as *const zend_op;
-                                                                    executor_globals.exception = exception;
+                                                                    (*executor_globals.as_ptr()).exception = exception;
                                                                 } else {
                                                                     zend_throw_exception_internal(exception);
                                                                 }
-                                                                executor_globals.opline_before_exception = before_ex_3
+                                                                (*executor_globals.as_ptr()).opline_before_exception = before_ex_3
                                                                     as *const zend_op;
                                                             }
                                                             _ => {}
@@ -4779,18 +4779,18 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                                             as *const ::core::ffi::c_char,
                                                     );
                                                     if php_zend_type_core::ptr_is_present(exception.is_null()) {
-                                                        let mut before_ex_4: *const zend_op = executor_globals
+                                                        let mut before_ex_4: *const zend_op = executor_globals.get()
                                                             .opline_before_exception as *const zend_op;
                                                         let mut backup_opline_4: *const zend_op = ::core::ptr::null::<
                                                             zend_op,
                                                         >();
-                                                        if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-                                                            && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-                                                            && (*(*executor_globals.current_execute_data).func)
+                                                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+                                                            && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+                                                            && (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                                                                 .common
                                                                 .type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
                                                         {
-                                                            backup_opline_4 = (*executor_globals.current_execute_data)
+                                                            backup_opline_4 = (*(*executor_globals.as_ptr()).current_execute_data)
                                                                 .opline as *const zend_op;
                                                         }
                                                         zend_gc_addref(&mut (*exception).gc);
@@ -4810,13 +4810,13 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                                                         || (*backup_opline_4).opcode as ::core::ffi::c_int
                                                                             == ZEND_CATCH)
                                                                 {
-                                                                    (*executor_globals.current_execute_data).opline = backup_opline_4
+                                                                    (*(*executor_globals.as_ptr()).current_execute_data).opline = backup_opline_4
                                                                         as *const zend_op;
-                                                                    executor_globals.exception = exception;
+                                                                    (*executor_globals.as_ptr()).exception = exception;
                                                                 } else {
                                                                     zend_throw_exception_internal(exception);
                                                                 }
-                                                                executor_globals.opline_before_exception = before_ex_4
+                                                                (*executor_globals.as_ptr()).opline_before_exception = before_ex_4
                                                                     as *const zend_op;
                                                             }
                                                             _ => {}
@@ -4842,18 +4842,18 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                             as ::core::ffi::c_ulonglong & !PHPDBG_IS_STEPPING)
                                             as uint64_t;
                                         if php_zend_type_core::ptr_is_present(exception.is_null()) {
-                                            let mut before_ex_1: *const zend_op = executor_globals
+                                            let mut before_ex_1: *const zend_op = executor_globals.get()
                                                 .opline_before_exception as *const zend_op;
                                             let mut backup_opline_1: *const zend_op = ::core::ptr::null::<
                                                 zend_op,
                                             >();
-                                            if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-                                                && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-                                                && (*(*executor_globals.current_execute_data).func)
+                                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+                                                && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+                                                && (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                                                     .common
                                                     .type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
                                             {
-                                                backup_opline_1 = (*executor_globals.current_execute_data)
+                                                backup_opline_1 = (*(*executor_globals.as_ptr()).current_execute_data)
                                                     .opline as *const zend_op;
                                             }
                                             zend_gc_addref(&mut (*exception).gc);
@@ -4873,13 +4873,13 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                                                             || (*backup_opline_1).opcode as ::core::ffi::c_int
                                                                 == ZEND_CATCH)
                                                     {
-                                                        (*executor_globals.current_execute_data).opline = backup_opline_1
+                                                        (*(*executor_globals.as_ptr()).current_execute_data).opline = backup_opline_1
                                                             as *const zend_op;
-                                                        executor_globals.exception = exception;
+                                                        (*executor_globals.as_ptr()).exception = exception;
                                                     } else {
                                                         zend_throw_exception_internal(exception);
                                                     }
-                                                    executor_globals.opline_before_exception = before_ex_1
+                                                    (*executor_globals.as_ptr()).opline_before_exception = before_ex_1
                                                         as *const zend_op;
                                                 }
                                                 _ => {}
@@ -4918,15 +4918,15 @@ pub unsafe fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {
                 phpdbg_globals.in_execution = original_in_execution;
                 return;
             } else {
-                execute_data = executor_globals.current_execute_data
+                execute_data = (*executor_globals.as_ptr()).current_execute_data
                     as *mut zend_execute_data;
             }
         }
     };
 }
 pub unsafe fn phpdbg_force_interruption() {
-    let mut exception: *mut zend_object = executor_globals.exception;
-    let mut data: *mut zend_execute_data = executor_globals.current_execute_data
+    let mut exception: *mut zend_object = (*executor_globals.as_ptr()).exception;
+    let mut data: *mut zend_execute_data = (*executor_globals.as_ptr()).current_execute_data
         as *mut zend_execute_data;
     phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
         | PHPDBG_IN_SIGNAL_HANDLER) as uint64_t;
@@ -4980,15 +4980,15 @@ pub unsafe fn phpdbg_force_interruption() {
         );
     }
     if php_zend_type_core::ptr_is_present(exception.is_null()) {
-        let mut before_ex: *const zend_op = executor_globals.opline_before_exception
+        let mut before_ex: *const zend_op = (*executor_globals.as_ptr()).opline_before_exception
             as *const zend_op;
         let mut backup_opline: *const zend_op = ::core::ptr::null::<zend_op>();
-        if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-            && php_zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
-            && (*(*executor_globals.current_execute_data).func).common.type_0
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+            && php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
+            && (*(*(*executor_globals.as_ptr()).current_execute_data).func).common.type_0
                 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
         {
-            backup_opline = (*executor_globals.current_execute_data).opline
+            backup_opline = (*(*executor_globals.as_ptr()).current_execute_data).opline
                 as *const zend_op;
         }
         zend_gc_addref(&mut (*exception).gc);
@@ -5004,13 +5004,13 @@ pub unsafe fn phpdbg_force_interruption() {
                         == ZEND_HANDLE_EXCEPTION
                         || (*backup_opline).opcode as ::core::ffi::c_int == ZEND_CATCH)
                 {
-                    (*executor_globals.current_execute_data).opline = backup_opline
+                    (*(*executor_globals.as_ptr()).current_execute_data).opline = backup_opline
                         as *const zend_op;
-                    executor_globals.exception = exception;
+                    (*executor_globals.as_ptr()).exception = exception;
                 } else {
                     zend_throw_exception_internal(exception);
                 }
-                executor_globals.opline_before_exception = before_ex as *const zend_op;
+                (*executor_globals.as_ptr()).opline_before_exception = before_ex as *const zend_op;
             }
             _ => {}
         }

@@ -938,7 +938,7 @@ pub unsafe fn phpdbg_get_function(
         }
     } else {
         func = zend_hash_find_ptr(
-            executor_globals.function_table,
+            (*executor_globals.as_ptr()).function_table,
             lfname as *mut zend_string,
         ) as *mut zend_function;
     }
@@ -1077,8 +1077,8 @@ pub unsafe fn phpdbg_get_prompt() -> *const ::core::ffi::c_char {
     return phpdbg_globals.prompt[1 as ::core::ffi::c_int as usize];
 }
 pub unsafe fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null())
-        || php_zend_type_core::ptr_is_absent((*executor_globals.current_execute_data).func.is_null())
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null())
+        || php_zend_type_core::ptr_is_absent((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
     {
         phpdbg_print(
             P_ERROR as ::core::ffi::c_int,
@@ -1158,7 +1158,7 @@ pub unsafe fn phpdbg_safe_class_lookup(
             == 0 as ::core::ffi::c_int
         {
             *ce = zend_hash_str_find_ptr_lc(
-                executor_globals.class_table,
+                (*executor_globals.as_ptr()).class_table,
                 name,
                 name_length as size_t,
             ) as *mut zend_class_entry;
@@ -1870,13 +1870,13 @@ pub unsafe fn phpdbg_check_caught_ex(
     let mut i: uint32_t = 0;
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
     if (*execute_data).opline
-        >= &raw mut executor_globals.exception_op as *mut zend_op as *const zend_op
+        >= &raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op as *const zend_op
         && (*execute_data).opline
-            < (&raw mut executor_globals.exception_op as *mut zend_op)
+            < (&raw mut (*executor_globals.as_ptr()).exception_op as *mut zend_op)
                 .offset(3 as ::core::ffi::c_int as isize) as *const zend_op
-        && php_zend_type_core::ptr_is_present(executor_globals.opline_before_exception.is_null())
+        && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).opline_before_exception.is_null())
     {
-        op = executor_globals.opline_before_exception;
+        op = (*executor_globals.as_ptr()).opline_before_exception;
     } else {
         op = (*execute_data).opline;
     }

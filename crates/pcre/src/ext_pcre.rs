@@ -2270,7 +2270,7 @@ unsafe fn add_offset_pair(
             if zval_get_type(&raw mut (*pcre_globals.as_ptr()).unmatched_null_pair) as ::core::ffi::c_int
                 == IS_UNDEF
             {
-                if (executor_globals.flags as ::core::ffi::c_int
+                if ((*executor_globals.as_ptr()).flags as ::core::ffi::c_int
                     & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
                     != 0)
                 {
@@ -2302,7 +2302,7 @@ unsafe fn add_offset_pair(
             if zval_get_type(&raw mut (*pcre_globals.as_ptr()).unmatched_empty_pair) as ::core::ffi::c_int
                 == IS_UNDEF
             {
-                if (executor_globals.flags as ::core::ffi::c_int
+                if ((*executor_globals.as_ptr()).flags as ::core::ffi::c_int
                     & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
                     != 0)
                 {
@@ -2392,7 +2392,7 @@ unsafe fn populate_subpat_array(
                     *subpat_names.offset(i as isize),
                     unmatched_as_null,
                 );
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     return FAILURE;
@@ -2410,7 +2410,7 @@ unsafe fn populate_subpat_array(
                         *subpat_names.offset(i as isize),
                         1 as zend_long,
                     );
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                     {
                         return FAILURE;
@@ -2438,7 +2438,7 @@ unsafe fn populate_subpat_array(
                     );
                 }
                 zend_hash_next_index_insert_new(subpats_ht, &raw mut val);
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     return FAILURE;
@@ -2457,7 +2457,7 @@ unsafe fn populate_subpat_array(
                         );
                     }
                     zend_hash_next_index_insert_new(subpats_ht, &raw mut val);
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                     {
                         return FAILURE;
@@ -2477,7 +2477,7 @@ unsafe fn populate_subpat_array(
                 ::core::ptr::null_mut::<zend_string>(),
                 unmatched_as_null,
             );
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 return FAILURE;
@@ -2495,7 +2495,7 @@ unsafe fn populate_subpat_array(
                     ::core::ptr::null_mut::<zend_string>(),
                     1 as zend_long,
                 );
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     return FAILURE;
@@ -2514,7 +2514,7 @@ unsafe fn populate_subpat_array(
                 php_zend_type_core::value_is_nonzero(unmatched_as_null),
             );
             zend_hash_next_index_insert_new(subpats_ht, &raw mut val);
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 return FAILURE;
@@ -2526,7 +2526,7 @@ unsafe fn populate_subpat_array(
             i = count;
             while (i as uint32_t) < num_subpats {
                 zend_hash_next_index_insert_new(subpats_ht, &raw mut val);
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     return FAILURE;
@@ -2550,7 +2550,7 @@ unsafe fn populate_subpat_array(
             &raw mut val,
         );
     }
-    return (if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    return (if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         FAILURE as ::core::ffi::c_int
@@ -2974,7 +2974,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
         );
     }
     's_384: loop {
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             current_block = 9222318796790462976;
@@ -3036,7 +3036,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
                                         ::core::ptr::null_mut::<zend_string>(),
                                         unmatched_as_null,
                                     );
-                                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                             as ::core::ffi::c_uint)
                                         as ::core::ffi::c_int
@@ -3070,7 +3070,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
                                         *match_sets.offset(i as isize),
                                         &raw mut val,
                                     );
-                                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                             as ::core::ffi::c_uint)
                                         as ::core::ffi::c_int
@@ -3156,7 +3156,7 @@ pub unsafe extern "C" fn php_pcre_match_impl(
                                             &raw mut tmp_1,
                                         );
                                     }
-                                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                             as ::core::ffi::c_uint)
                                         as ::core::ffi::c_int
@@ -3709,7 +3709,7 @@ pub unsafe fn php_pcre_replace(
 ) -> *mut zend_string {
     let mut pce: *mut pcre_cache_entry = ::core::ptr::null_mut::<pcre_cache_entry>();
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     pce = pcre_get_compiled_regex_cache(regex);
@@ -6083,7 +6083,7 @@ pub unsafe fn zif_preg_replace_callback_array(
                             unreachable!();
                         }
                     }
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         current_block = 651697475994141967;
                         break;
                     }
@@ -6455,7 +6455,7 @@ pub unsafe extern "C" fn php_pcre_split_impl(
             }
             let mut current_block_73: u64;
             's_183: loop {
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     (*pcre_globals.as_ptr()).error_code = PHP_PCRE_INTERNAL_ERROR;

@@ -2342,7 +2342,7 @@ pub unsafe fn zm_deactivate_pgsql(
     zend_hash_destroy(&raw mut (*pgsql_globals.as_ptr()).field_oids);
     zend_hash_destroy(&raw mut (*pgsql_globals.as_ptr()).table_oids);
     zend_hash_apply(
-        &raw mut executor_globals.persistent_list,
+        &raw mut (*executor_globals.as_ptr()).persistent_list,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zval, ::core::ffi::c_int>,
             apply_func_t,
@@ -2534,7 +2534,7 @@ unsafe fn php_pgsql_do_connect(
     if php_zend_type_core::value_is_nonzero(persistent) && php_zend_type_core::value_is_nonzero((*pgsql_globals.as_ptr()).allow_persistent as ::core::ffi::c_int) {
         let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
         le = zend_hash_find_ptr(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             str.s as *mut zend_string,
         ) as *mut zend_resource;
         if php_zend_type_core::ptr_is_absent(le.is_null()) {
@@ -2638,7 +2638,7 @@ unsafe fn php_pgsql_do_connect(
                             as *const ::core::ffi::c_char,
                     );
                     zend_hash_del(
-                        &raw mut executor_globals.persistent_list,
+                        &raw mut (*executor_globals.as_ptr()).persistent_list,
                         str.s as *mut zend_string,
                     );
                     current_block = 18237837126532952187;
@@ -6638,7 +6638,7 @@ pub unsafe fn zif_pg_fetch_result(
                 b"Calling pg_fetch_result() with 2 arguments is deprecated, use the 3-parameter signature with a null $row parameter instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 return;
@@ -6835,7 +6835,7 @@ pub unsafe fn zif_pg_fetch_result(
                         }
                     } else {
                         if zend_string_equals_cstr(
-                            (*(*executor_globals.current_execute_data).func)
+                            (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                                 .common
                                 .function_name,
                             b"pg_result\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8120,7 +8120,7 @@ unsafe fn php_pgsql_data_info(
                 &raw mut (*(*(*execute_data).func).common.function_name).val
                     as *mut ::core::ffi::c_char,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 return;
@@ -13013,7 +13013,7 @@ pub unsafe fn zif_pg_copy_from(
                         pg_rows as *mut zval,
                         0 as ::core::ffi::c_int,
                     ) as *mut zend_object_iterator;
-                    if (php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) || php_zend_type_core::ptr_is_absent(iter.is_null()))
+                    if (php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) || php_zend_type_core::ptr_is_absent(iter.is_null()))
                     {
                         return;
                     }
@@ -13030,7 +13030,7 @@ pub unsafe fn zif_pg_copy_from(
                             "non-null function pointer",
                         )(iter as *mut zend_object_iterator) as ::core::ffi::c_int
                         == SUCCESS as ::core::ffi::c_int
-                        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+                        && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
                     {
                         let mut value_0: *mut zval = (*(*iter).funcs)
                             .get_current_data
@@ -22733,7 +22733,7 @@ pub unsafe fn zif_pg_socket_poll(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {

@@ -916,7 +916,7 @@ pub unsafe fn pdo_throw_exception(
 }
 pub unsafe fn php_pdo_stmt_valid_db_obj_handle(mut stmt: *const pdo_stmt_t) -> bool {
     return php_zend_type_core::ptr_is_present((*stmt).database_object_handle.is_null())
-        && *executor_globals.objects_store.object_buckets.offset((*(*stmt).database_object_handle).handle as isize) as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0
+        && *(*executor_globals.as_ptr()).objects_store.object_buckets.offset((*(*stmt).database_object_handle).handle as isize) as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0
         && php_zend_type_core::flags_are_clear(zval_gc_flags((*(*stmt).database_object_handle).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t);
 }
 #[no_mangle]
@@ -1107,7 +1107,7 @@ pub unsafe extern "C" fn pdo_handle_error(mut dbh: *mut pdo_dbh_t, mut stmt: *mu
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*message).val as *mut ::core::ffi::c_char,
         );
-    } else if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    } else if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         let mut ex: zval = _zval_struct {
             value: _zend_value { lval: 0 },
             u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1557,7 +1557,7 @@ pub unsafe fn php_pdo_internal_construct_driver(
             b"Looking up the DSN from a URI is deprecated due to possible security concerns with DSNs coming from remote URIs\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
         data_source = dsn_from_uri(
@@ -1668,7 +1668,7 @@ pub unsafe fn php_pdo_internal_construct_driver(
         }
         if is_persistent {
             le = zend_hash_find_ptr(
-                &raw mut executor_globals.persistent_list,
+                &raw mut (*executor_globals.as_ptr()).persistent_list,
                 hash_key as *mut zend_string,
             ) as *mut zend_resource;
             if php_zend_type_core::ptr_is_present(le.is_null()) {
@@ -1687,7 +1687,7 @@ pub unsafe fn php_pdo_internal_construct_driver(
                             zend_list_close(le);
                         } else {
                             zend_hash_del(
-                                &raw mut executor_globals.persistent_list,
+                                &raw mut (*executor_globals.as_ptr()).persistent_list,
                                 hash_key as *mut zend_string,
                             );
                         }
@@ -1886,7 +1886,7 @@ pub unsafe fn php_pdo_internal_construct_driver(
                 (*dbh).refcount = (*dbh).refcount.wrapping_sub(1);
             }
             zend_restore_error_handling(&raw mut zeh);
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 zend_throw_exception(
                     pdo_exception_ce.get(),
                     b"Constructor failed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1992,7 +1992,7 @@ unsafe fn pdo_stmt_instantiate(
     }
     if (object_init_ex(object, dbstmt_ce) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
     {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Cannot instantiate user-supplied statement class\0" as *const u8

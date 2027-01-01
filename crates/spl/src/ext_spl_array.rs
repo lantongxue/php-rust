@@ -811,7 +811,7 @@ unsafe fn spl_array_create_ht_iter(
     (*intern).ht_iter = zend_hash_iterator_add(ht, zend_hash_get_current_pos(ht));
     zend_hash_internal_pointer_reset_ex(
         ht,
-        &raw mut (*executor_globals
+        &raw mut (*executor_globals.get()
             .ht_iterators
             .offset((*intern).ht_iter as isize))
         .pos,
@@ -829,7 +829,7 @@ unsafe fn spl_array_get_pos_ptr(
     {
         spl_array_create_ht_iter(ht, intern);
     }
-    return &raw mut (*executor_globals
+    return &raw mut (*executor_globals.get()
         .ht_iterators
         .offset((*intern).ht_iter as isize))
     .pos;
@@ -1085,7 +1085,7 @@ unsafe fn spl_array_get_dimension_ptr(
     };
     let mut ht: *mut HashTable = spl_array_get_hash_table(intern);
     if php_zend_type_core::ptr_is_absent(offset.is_null()) || zval_get_type(offset) as ::core::ffi::c_int == IS_UNDEF || php_zend_type_core::ptr_is_absent(ht.is_null()) {
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     if (type_0 == BP_VAR_W || type_0 == BP_VAR_RW)
         && php_zend_type_core::value_is_positive((*intern).nApplyCount as ::core::ffi::c_int)
@@ -1095,16 +1095,16 @@ unsafe fn spl_array_get_dimension_ptr(
             b"Modification of ArrayObject during sorting is prohibited\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.error_zval;
+        return &raw mut (*executor_globals.as_ptr()).error_zval;
     }
     if get_hash_key(&raw mut key, intern, offset) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
         zend_illegal_container_offset(ce_name, offset, type_0);
         return if type_0 == BP_VAR_W || type_0 == BP_VAR_RW {
-            &raw mut executor_globals.error_zval
+            &raw mut (*executor_globals.as_ptr()).error_zval
         } else {
-            &raw mut executor_globals.uninitialized_zval
+            &raw mut (*executor_globals.as_ptr()).uninitialized_zval
         };
     }
     if php_zend_type_core::ptr_is_present(key.key.is_null()) {
@@ -1145,7 +1145,7 @@ unsafe fn spl_array_get_dimension_ptr(
                     }
                     match current_block_21 {
                         8258953353913269391 => {
-                            retval = &raw mut executor_globals.uninitialized_zval;
+                            retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
                         }
                         17552212840123890858 => {
                             (*retval).u1.type_info = IS_NULL as uint32_t;
@@ -1185,7 +1185,7 @@ unsafe fn spl_array_get_dimension_ptr(
             }
             match current_block_37 {
                 2631513590570245474 => {
-                    retval = &raw mut executor_globals.uninitialized_zval;
+                    retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
                 }
                 1241722358243264700 => {
                     let mut value: zval = _zval_struct {
@@ -1234,7 +1234,7 @@ unsafe fn spl_array_get_dimension_ptr(
             }
             match current_block_52 {
                 16127093818789298834 => {
-                    retval = &raw mut executor_globals.uninitialized_zval;
+                    retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
                 }
                 7049669475520415862 => {
                     let mut value_0: zval = _zval_struct {
@@ -1266,7 +1266,7 @@ unsafe fn spl_array_read_dimension_ex(
     {
         if type_0 == BP_VAR_IS {
             if spl_array_has_dimension(object, offset, 0 as ::core::ffi::c_int) == 0 {
-                return &raw mut executor_globals.uninitialized_zval;
+                return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
             }
         }
         if php_zend_type_core::ptr_is_present((*intern).fptr_offset_get.is_null()) {
@@ -1290,7 +1290,7 @@ unsafe fn spl_array_read_dimension_ex(
             if !(zval_get_type(rv) as ::core::ffi::c_int == IS_UNDEF) {
                 return rv;
             }
-            return &raw mut executor_globals.uninitialized_zval;
+            return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         }
     }
     ret = spl_array_get_dimension_ptr(
@@ -1302,7 +1302,7 @@ unsafe fn spl_array_read_dimension_ex(
     );
     if (type_0 == BP_VAR_W || type_0 == BP_VAR_RW || type_0 == BP_VAR_UNSET)
         && !(zval_get_type(ret) as ::core::ffi::c_int == IS_REFERENCE)
-        && (ret != &raw mut executor_globals.uninitialized_zval) as ::core::ffi::c_int
+        && (ret != &raw mut (*executor_globals.as_ptr()).uninitialized_zval) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
     {
@@ -2231,7 +2231,7 @@ unsafe fn spl_array_set_array(
                 b"ArrayObject\0" as *const u8 as *const ::core::ffi::c_char
             },
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
         if (*(*array).value.obj).handlers
@@ -2711,7 +2711,7 @@ unsafe fn spl_array_method(
     }; 2];
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut fn_0: *mut zend_function =
-        zend_hash_str_find_ptr(executor_globals.function_table, fname, fname_len)
+        zend_hash_str_find_ptr((*executor_globals.as_ptr()).function_table, fname, fname_len)
             as *mut zend_function;
     if php_zend_type_core::ptr_is_absent(fn_0.is_null()) {
         zend_throw_error(
@@ -3367,7 +3367,7 @@ pub unsafe fn zim_ArrayObject___unserialize(
         &raw mut (*intern).std,
         (*members_zv).value.arr as *mut HashTable,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if php_zend_type_core::ptr_is_present(iterator_class_zv.is_null())

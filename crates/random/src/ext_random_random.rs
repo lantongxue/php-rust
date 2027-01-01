@@ -778,7 +778,7 @@ pub unsafe fn php_random_range32(
         let mut r: php_random_result = (*algo).generate.expect("non-null function pointer")(state);
         result = result | (r.result as uint32_t) << total_size.wrapping_mul(8 as size_t);
         total_size = total_size.wrapping_add(r.size);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return 0 as uint32_t;
         }
         if !(total_size < ::core::mem::size_of::<uint32_t>() as usize) {
@@ -814,7 +814,7 @@ pub unsafe fn php_random_range32(
                 (*algo).generate.expect("non-null function pointer")(state);
             result = result | (r_0.result as uint32_t) << total_size.wrapping_mul(8 as size_t);
             total_size = total_size.wrapping_add(r_0.size);
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return 0 as uint32_t;
             }
             if !(total_size < ::core::mem::size_of::<uint32_t>() as usize) {
@@ -838,7 +838,7 @@ pub unsafe fn php_random_range64(
         let mut r: php_random_result = (*algo).generate.expect("non-null function pointer")(state);
         result = result | r.result << total_size.wrapping_mul(8 as size_t);
         total_size = total_size.wrapping_add(r.size);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return 0 as uint64_t;
         }
         if !(total_size < ::core::mem::size_of::<uint64_t>() as usize) {
@@ -875,7 +875,7 @@ pub unsafe fn php_random_range64(
                 (*algo).generate.expect("non-null function pointer")(state);
             result = result | r_0.result << total_size.wrapping_mul(8 as size_t);
             total_size = total_size.wrapping_add(r_0.size);
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return 0 as uint64_t;
             }
             if !(total_size < ::core::mem::size_of::<uint64_t>() as usize) {

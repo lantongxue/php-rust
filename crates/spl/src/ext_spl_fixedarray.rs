@@ -2354,7 +2354,7 @@ unsafe fn spl_fixedarray_object_read_dimension_helper(
         return ::core::ptr::null_mut::<zval>();
     }
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return ::core::ptr::null_mut::<zval>();
     }
     if (index >= (*intern).array.size as zend_ulong)
@@ -2378,7 +2378,7 @@ unsafe fn spl_fixedarray_object_read_dimension(
     if type_0 == BP_VAR_IS
         && spl_fixedarray_object_has_dimension(object, offset, 0 as ::core::ffi::c_int) == 0
     {
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     if ((*object).ce != spl_ce_SplFixedArray.get()
         && (*(*(*(*object).ce).arrayaccess_funcs_ptr).zf_offsetget)
@@ -2404,7 +2404,7 @@ unsafe fn spl_fixedarray_object_read_dimension(
         if !(zval_get_type(rv) as ::core::ffi::c_int == IS_UNDEF) {
             return rv;
         }
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(&mut *(object));
     return spl_fixedarray_object_read_dimension_helper(intern, offset);
@@ -2423,7 +2423,7 @@ unsafe fn spl_fixedarray_object_write_dimension_helper(
         return;
     }
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if (index >= (*intern).array.size as zend_ulong)
@@ -2479,7 +2479,7 @@ unsafe fn spl_fixedarray_object_unset_dimension_helper(
     mut offset: *mut zval,
 ) {
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if (index >= (*intern).array.size as zend_ulong)
@@ -2531,7 +2531,7 @@ unsafe fn spl_fixedarray_object_has_dimension_helper(
     mut check_empty: bool,
 ) -> bool {
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return false_0 != 0;
     }
     if index >= (*intern).array.size as zend_ulong {
@@ -3435,7 +3435,7 @@ unsafe fn spl_fixedarray_it_get_current_data(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     data = spl_fixedarray_object_read_dimension_helper(object, &raw mut zindex);
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        data = &raw mut executor_globals.uninitialized_zval;
+        data = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     return data;
 }

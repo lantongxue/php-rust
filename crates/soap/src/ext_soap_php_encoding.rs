@@ -2947,7 +2947,7 @@ pub unsafe fn to_zval_user(
                 b"SOAP-ERROR: Encoding: Error calling from_xml callback\0" as *const u8
                     as *const ::core::ffi::c_char,
             );
-        } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        } else if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             (*ret).u1.type_info = IS_NULL as uint32_t;
         }
         zval_ptr_dtor(&raw mut data);
@@ -4149,8 +4149,8 @@ unsafe fn to_xml_double(
     (*__z).value.dval = zval_get_double(data);
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     str = _safe_emalloc(
-        (if php_zend_type_core::value_is_nonnegative(executor_globals.precision) {
-            executor_globals.precision
+        (if php_zend_type_core::value_is_nonnegative((*executor_globals.as_ptr()).precision) {
+            (*executor_globals.as_ptr()).precision
         } else {
             17 as zend_long
         }) as size_t,
@@ -4159,7 +4159,7 @@ unsafe fn to_xml_double(
     ) as *mut ::core::ffi::c_char;
     zend_gcvt(
         tmp.value.dval,
-        executor_globals.precision as ::core::ffi::c_int,
+        (*executor_globals.as_ptr()).precision as ::core::ffi::c_int,
         '.' as i32 as ::core::ffi::c_char,
         'E' as i32 as ::core::ffi::c_char,
         str,
@@ -4322,7 +4322,7 @@ unsafe fn get_zval_property(
             true,
             rv,
         );
-        if data == &raw mut executor_globals.uninitialized_zval {
+        if data == &raw mut (*executor_globals.as_ptr()).uninitialized_zval {
             return ::core::ptr::null_mut::<zval>();
         }
         if (zval_get_type(data) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -5138,7 +5138,7 @@ unsafe fn to_zval_object_ex(
                             text = xmlNewText(str_val as *mut xmlChar);
                             xmlAddChild(dummy, text);
                             data_0.u1.type_info = IS_NULL as uint32_t;
-                            let mut __orig_bailout: *mut sigjmp_buf = executor_globals
+                            let mut __orig_bailout: *mut sigjmp_buf = executor_globals.get()
                                 .bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
                             let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -5146,7 +5146,7 @@ unsafe fn to_zval_object_ex(
                                 __mask_was_saved: 0,
                                 __saved_mask: __sigset_t { __val: [0; 16] },
                             }; 1];
-                            executor_globals.bailout = &raw mut __bailout;
+                            (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                             if __sigsetjmp(
                                 &raw mut __bailout as *mut __jmp_buf_tag,
                                 0 as ::core::ffi::c_int,
@@ -5154,7 +5154,7 @@ unsafe fn to_zval_object_ex(
                             {
                                 master_to_zval(&raw mut data_0, (*attr).encode, dummy);
                             } else {
-                                executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+                                (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
                                 xmlFreeNode(dummy);
                                 _zend_bailout(
                                     b"/home/hatch/workspace/php-src/ext/soap/php_encoding.c\0"
@@ -5162,7 +5162,7 @@ unsafe fn to_zval_object_ex(
                                     1564 as uint32_t,
                                 );
                             }
-                            executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+                            (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
                             xmlFreeNode(dummy);
                             set_zval_property(ret, (*attr).name, &raw mut data_0);
                         }
@@ -6659,7 +6659,7 @@ unsafe fn to_xml_array(
                     .expect(
                         "non-null function pointer",
                     )(iter as *mut zend_object_iterator);
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     current_block = 10669906021408635846;
                 } else {
                     current_block = 15345278821338558188;
@@ -6684,7 +6684,7 @@ unsafe fn to_xml_array(
                             current_block = 10669906021408635846;
                             continue;
                         }
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             current_block = 10669906021408635846;
                             continue;
                         }
@@ -6693,7 +6693,7 @@ unsafe fn to_xml_array(
                             .expect(
                                 "non-null function pointer",
                             )(iter as *mut zend_object_iterator) as *mut zval;
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             current_block = 10669906021408635846;
                             continue;
                         }
@@ -6708,7 +6708,7 @@ unsafe fn to_xml_array(
                                 .expect(
                                     "non-null function pointer",
                                 )(iter as *mut zend_object_iterator, &raw mut key);
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                 current_block = 10669906021408635846;
                                 continue;
                             }
@@ -6738,7 +6738,7 @@ unsafe fn to_xml_array(
                             .expect(
                                 "non-null function pointer",
                             )(iter as *mut zend_object_iterator);
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             current_block = 10669906021408635846;
                         } else {
                             current_block = 15345278821338558188;
@@ -6747,7 +6747,7 @@ unsafe fn to_xml_array(
                 }
             }
         }
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             zval_ptr_dtor(&raw mut array_copy);
             array_copy.u1.type_info = IS_UNDEF as uint32_t;
         } else {
@@ -8263,7 +8263,7 @@ unsafe fn to_zval_array(
                     ) as *mut zval;
                 }
                 i += 1;
-                if !((executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if !(((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint))
                 {
                     continue;

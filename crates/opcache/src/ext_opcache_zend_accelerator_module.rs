@@ -4428,19 +4428,19 @@ pub unsafe fn zif_opcache_compile_file(
         return;
     }
     zend_stream_init_filename_ex((&raw mut handle) as *mut _, script_name as *mut zend_string);
-    orig_execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
+    orig_execute_data = (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
     orig_compiler_options = (*compiler_globals.as_ptr()).compiler_options as uint32_t;
     (*compiler_globals.as_ptr()).compiler_options |= ZEND_COMPILE_WITHOUT_EXECUTION as uint32_t;
     if php_zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
         op_array = persistent_compile_file(&raw mut handle, ZEND_INCLUDE);
     } else {
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(
             &raw mut __bailout as *mut __jmp_buf_tag,
             0 as ::core::ffi::c_int,
@@ -4448,8 +4448,8 @@ pub unsafe fn zif_opcache_compile_file(
         {
             op_array = persistent_compile_file(&raw mut handle, ZEND_INCLUDE);
         } else {
-            executor_globals.bailout = __orig_bailout;
-            executor_globals.current_execute_data = orig_execute_data as *mut _zend_execute_data;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).current_execute_data = orig_execute_data as *mut _zend_execute_data;
             zend_error(
                 E_WARNING,
                 b"Zend OPcache could not compile file %s\0" as *const u8
@@ -4457,7 +4457,7 @@ pub unsafe fn zif_opcache_compile_file(
                 &raw mut (*handle.filename).val as *mut ::core::ffi::c_char,
             );
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
     (*compiler_globals.as_ptr()).compiler_options = orig_compiler_options as uint32_t;
     if php_zend_type_core::ptr_is_present(op_array.is_null()) {

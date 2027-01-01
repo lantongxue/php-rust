@@ -54,7 +54,7 @@ use php_c2rust_standard::ext_standard_php_fopen_wrapper as fw;
 // Round 18: the fatal-error bailout. Each module declares the libc
 // setjmp entry itself (same pattern as the opcache translation);
 // the buf types are zend_execute_API's copies (the module that owns
-// executor_globals — each module's struct copies are distinct
+// executor_globals.get() — each module's struct copies are distinct
 // types, so the bailout buf and the objects-store pointer must use
 // ea:: types, not zend.rs's). zend_objects_store_mark_destructed is
 // likewise declared here with ea::_zend_objects_store, the way
@@ -946,7 +946,7 @@ unsafe fn registry_add(name: &str, module: *mut c::_zend_module_entry) {
 }
 
 unsafe fn set_current_module(module: *mut c::_zend_module_entry) {
-    ea::executor_globals.current_module = std::mem::transmute::<
+    (*ea::executor_globals.as_ptr()).current_module = std::mem::transmute::<
         *mut c::_zend_module_entry,
         *mut ea::_zend_module_entry,
     >(module);
@@ -1049,7 +1049,7 @@ unsafe fn set_ini_base_value(name: &str, value: &str) {
     // codebase-wide idiom — see print_ini_diff's zstr_bytes calls).
     let entry = h::zend_hash_str_find_ptr(
         std::mem::transmute::<*mut ea::HashTable, *const h::HashTable>(
-            ea::executor_globals.ini_directives,
+            (*ea::executor_globals.as_ptr()).ini_directives,
         ),
         name.as_ptr() as *const c_char,
         name.len(),
@@ -1626,7 +1626,7 @@ unsafe fn destroy_user_entries_above_snapshot() {
     };
     // Constants (reverse, like C): non-persistent only.
     {
-        let ht = ea::executor_globals.zend_constants as *mut h::HashTable;
+        let ht = (*ea::executor_globals.as_ptr()).zend_constants as *mut h::HashTable;
         if !ht.is_null() && !(*ht).c2rust_unnamed.arData.is_null() {
             let mut idx = (*ht).nNumUsed;
             while idx > const_used {
@@ -1857,7 +1857,7 @@ unsafe fn capture_registration_snapshot() {
             (*c::compiler_globals.as_ptr()).class_table as *mut h::HashTable,
         ),
         constants: snapshot_table(
-            ea::executor_globals.zend_constants as *mut h::HashTable,
+            (*ea::executor_globals.as_ptr()).zend_constants as *mut h::HashTable,
         ),
         auto_globals: snapshot_table(
             (*c::compiler_globals.as_ptr()).auto_globals as *mut h::HashTable,
@@ -1887,7 +1887,7 @@ unsafe fn restore_registration_snapshot() -> bool {
         snap.class_table.table as *mut c::_zend_array;
     (*c::compiler_globals.as_ptr()).auto_globals =
         snap.auto_globals.table as *mut c::_zend_array;
-    ea::executor_globals.zend_constants =
+    (*ea::executor_globals.as_ptr()).zend_constants =
         snap.constants.table as *mut ea::HashTable;
     FAST_REGISTRATION.store(true, std::sync::atomic::Ordering::Relaxed);
     true
@@ -2104,7 +2104,7 @@ pub unsafe fn request_startup() {
     // exit(3) in one request leaked its status into the next
     // request's die()/exit() (which never sets it — it stays 0
     // unless exit(N) sets it).
-    ea::executor_globals.exit_status = 0;
+    (*ea::executor_globals.as_ptr()).exit_status = 0;
     // Round 516: reset PG(connection_status) per request
     // (php_request_startup, main/main.c:1927:
     // PG(connection_status) = PHP_CONNECTION_NORMAL). Without
@@ -2480,7 +2480,7 @@ pub unsafe fn request_startup() {
         // zend_register_standard_ini_entries). The Round 17
         // per-request reset below still governs runtime values;
         // this only covers the registration window, like C.
-        ea::executor_globals.error_reporting = z::E_ALL & !z::E_NOTICE;
+        (*ea::executor_globals.as_ptr()).error_reporting = z::E_ALL & !z::E_NOTICE;
         // Round 526 (H10): gc_globals_ctor (main/main.c:2266,
         // php_module_startup, before zend_startup and any ini
         // registration). The harness never called it, so the
@@ -3133,7 +3133,7 @@ pub unsafe fn request_startup() {
         15,
         0,
     );
-    ea::executor_globals.error_reporting =
+    (*ea::executor_globals.as_ptr()).error_reporting =
         if crate::zend_type_core::ptr_is_absent(er.is_null()) || *er == 0 { z::E_ALL } else { libc::atoi(er) };
     // Round 18: url_rewriter RINIT (basic_functions.c:501,
     // zm_activate_basic calls zm_activate_url_scanner_ex, which
@@ -6664,7 +6664,7 @@ pub unsafe fn request_startup() {
         // resource registration. Re-init it here when the
         // cache_list path zeroed it (arData NULL); without a
         // cache_list the table is untouched and this is a no-op.
-        if crate::zend_type_core::ptr_is_absent(ea::executor_globals.regular_list.c2rust_unnamed.arData.is_null()) {
+        if crate::zend_type_core::ptr_is_absent((*ea::executor_globals.as_ptr()).regular_list.c2rust_unnamed.arData.is_null()) {
             zl::zend_init_rsrc_list();
         }
     });
@@ -7595,10 +7595,10 @@ pub unsafe fn request_startup() {
         // warning here: the per-request disable in
         // run_script_inner emits it once, as C's single
         // module-startup call does (disabling_exit.phpt).
-        let saved_error_reporting = ea::executor_globals.error_reporting;
-        ea::executor_globals.error_reporting = 0;
+        let saved_error_reporting = (*ea::executor_globals.as_ptr()).error_reporting;
+        (*ea::executor_globals.as_ptr()).error_reporting = 0;
         api::zend_disable_functions(df);
-        ea::executor_globals.error_reporting = saved_error_reporting;
+        (*ea::executor_globals.as_ptr()).error_reporting = saved_error_reporting;
         crate::zend_system_id::zend_finalize_system_id();
         // Round 557: preloading runs for real. The translated
         // accel_post_startup (zend_post_startup_cb below) calls
@@ -7723,9 +7723,9 @@ pub unsafe fn request_startup() {
                 // accel_finish_startup; restore the EG table
                 // alias the harness's init_executor established
                 // (see the preloading arm above).
-                ea::executor_globals.function_table =
+                (*ea::executor_globals.as_ptr()).function_table =
                     std::mem::transmute((*c::compiler_globals.as_ptr()).function_table);
-                ea::executor_globals.class_table =
+                (*ea::executor_globals.as_ptr()).class_table =
                     std::mem::transmute((*c::compiler_globals.as_ptr()).class_table);
             }
         }
@@ -7980,7 +7980,7 @@ pub unsafe fn request_startup() {
     }
     zsig::zend_signal_activate();
     if mm::core_globals.max_input_time == -(1 as ::core::ffi::c_int) as z::zend_long {
-        ea::zend_set_timeout(ea::executor_globals.timeout_seconds, true);
+        ea::zend_set_timeout((*ea::executor_globals.as_ptr()).timeout_seconds, true);
     } else {
         ea::zend_set_timeout(mm::core_globals.max_input_time, true);
     }
@@ -8380,7 +8380,7 @@ pub unsafe fn process_stdin(
 fn print_ini_diff_inner() {
     let mut entries: Vec<(Vec<u8>, Option<Vec<u8>>, Option<Vec<u8>>)> = Vec::new();
     unsafe {
-        let ht: *mut ea::HashTable = ea::executor_globals.ini_directives;
+        let ht: *mut ea::HashTable = (*ea::executor_globals.as_ptr()).ini_directives;
         if crate::zend_type_core::ptr_is_present(ht.is_null()) {
             let mut p = (*ht).c2rust_unnamed.arData;
             let end = (*ht).c2rust_unnamed.arData.offset((*ht).nNumUsed as isize);
@@ -8583,18 +8583,18 @@ unsafe fn cli_error_cb(
     // file", while the oracle only throws the RuntimeException
     // whose message IS the warning text (bug55701).
     let type_ = type_0 & z::E_ALL;
-    if ea::executor_globals.error_handling == z::EH_THROW {
+    if (*ea::executor_globals.as_ptr()).error_handling == z::EH_THROW {
         match type_ {
             t if t == z::E_WARNING
                 || t == z::E_CORE_WARNING
                 || t == z::E_COMPILE_WARNING
                 || t == z::E_USER_WARNING =>
             {
-                if crate::zend_type_core::ptr_is_absent(ea::executor_globals.exception.is_null()) {
+                if crate::zend_type_core::ptr_is_absent((*ea::executor_globals.as_ptr()).exception.is_null()) {
                     // Per-module struct copies: the pointers need a
                     // transmute (same pattern as the printf wiring).
                     ex::zend_throw_error_exception(
-                        std::mem::transmute(ea::executor_globals.exception_class),
+                        std::mem::transmute((*ea::executor_globals.as_ptr()).exception_class),
                         std::mem::transmute(message),
                         0,
                         type_,
@@ -8702,7 +8702,7 @@ unsafe fn cli_error_cb(
     // to xdebug's zend_first_try catch (Xdebug bug02381, the last
     // 895-suite difference). Gate the log and show blocks on
     // `reported` instead; the fatal tail below runs regardless.
-    let reported = (ea::executor_globals.error_reporting & type_) != 0
+    let reported = ((*ea::executor_globals.as_ptr()).error_reporting & type_) != 0
         || (type_ & (z::E_CORE_ERROR | z::E_CORE_WARNING)) != 0;
     // Round 17: the other half of php_error_cb's gate (main/main.c
     // 1366-1545): display only when display_errors is on, and log to
@@ -8780,14 +8780,14 @@ unsafe fn cli_error_cb(
     // frame yet, so it swallowed the "#0 {main}" the oracle prints
     // for that fatal.
     let backtrace = if !SUPPRESS_FATAL_BACKTRACE.load(std::sync::atomic::Ordering::SeqCst)
-        && ea::executor_globals.active
-        && ea::executor_globals
+        && (*ea::executor_globals.as_ptr()).active
+        && ea::executor_globals.get()
             .last_fatal_error_backtrace
             .u1
             .type_info
             != z::IS_UNDEF as u32
     {
-        let arr = ea::executor_globals.last_fatal_error_backtrace.value.arr;
+        let arr = (*ea::executor_globals.as_ptr()).last_fatal_error_backtrace.value.arr;
         let s = ex::zend_trace_to_string(
             std::mem::transmute::<*mut ea::HashTable, *const ex::HashTable>(arr),
             true,
@@ -9141,7 +9141,7 @@ unsafe fn cli_error_cb(
         if type_ == z::E_CORE_ERROR && !mm::php_get_module_initialized() {
             std::process::exit(-2);
         }
-        ea::executor_globals.exit_status = 255;
+        (*ea::executor_globals.as_ptr()).exit_status = 255;
         // Round 73: see the comment above — the 500 branch runs
         // before (and regardless of) the E_DONT_BAIL bailout
         // check below, exactly like C's tail.
@@ -9165,11 +9165,11 @@ unsafe fn cli_error_cb(
         }
         if mm::php_get_module_initialized()
             && type_0 & z::E_DONT_BAIL == 0
-            && crate::zend_type_core::ptr_is_present(ea::executor_globals.bailout.is_null())
+            && crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).bailout.is_null())
         {
             crate::zend_alloc::zend_set_memory_limit(mm::core_globals.memory_limit as usize);
             zend_objects_store_mark_destructed(
-                &raw mut ea::executor_globals.objects_store,
+                &raw mut (*ea::executor_globals.as_ptr()).objects_store,
             );
             if (*c::compiler_globals.as_ptr()).in_compilation
                 && (type_ == z::E_COMPILE_ERROR || type_ == z::E_PARSE)
@@ -10417,7 +10417,7 @@ unsafe fn register_primary_included_file(filename: &str) {
     if let Some(path) = expand_path(filename) {
         let zstr = zend_string_init(path.as_ptr() as *const c_char, path.len(), false);
         let added = h::zend_hash_add_empty_element(
-            std::mem::transmute(&raw mut ea::executor_globals.included_files),
+            std::mem::transmute(&raw mut (*ea::executor_globals.as_ptr()).included_files),
             std::mem::transmute(zstr),
         );
         if crate::zend_type_core::ptr_is_absent(added.is_null()) {
@@ -10781,8 +10781,8 @@ unsafe fn eval_code_unit_full(
             // printing; the caller prints it via zend_exception_error
             // (like zend_eval_stringl does). Without this the CLI
             // exits 255 with no message at all.
-            if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
-                let ex_obj = ea::executor_globals.exception;
+            if crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).exception.is_null()) {
+                let ex_obj = (*ea::executor_globals.as_ptr()).exception;
                 ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
             }
             return (Some(255), true, false);
@@ -10818,7 +10818,7 @@ unsafe fn eval_code_unit_full(
         if let Some(path) = &resolved {
             let zstr = zend_string_init(path.as_ptr() as *const c_char, path.len(), false);
             let added = h::zend_hash_add_empty_element(
-                std::mem::transmute(&raw mut ea::executor_globals.included_files),
+                std::mem::transmute(&raw mut (*ea::executor_globals.as_ptr()).included_files),
                 std::mem::transmute(zstr),
             );
             if crate::zend_type_core::ptr_is_absent(added.is_null()) {
@@ -10868,7 +10868,7 @@ unsafe fn eval_code_unit_full(
     // leaves an unwind-exit exception, which the cli_mode branch
     // below must report as the fatal it is (exit 255), not as a
     // plain exit() — track that it fired.
-    let delayed_oom_fired = ea::executor_globals.delayed_oom.state as u32 != 0;
+    let delayed_oom_fired = (*ea::executor_globals.as_ptr()).delayed_oom.state as u32 != 0;
     if delayed_oom_fired {
         crate::zend_alloc::zend_handle_delayed_oom();
     }
@@ -10880,7 +10880,7 @@ unsafe fn eval_code_unit_full(
     if crate::zend_type_core::ptr_is_present(src.is_null()) {
         zend_string_release(src);
     }
-    if cli_mode && crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
+    if cli_mode && crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).exception.is_null()) {
         // Round 17: exit()/die() throws an unwind-exit exception
         // (zend_ce_unwind_exit, via zend_throw_unwind_exit from
         // zif_exit). C's php_execute_simple_script returns
@@ -10893,9 +10893,9 @@ unsafe fn eval_code_unit_full(
         // immediately and the -E code never runs (probed: exit(3)
         // in -R still runs -E, while the throw path — which clears
         // via zend_exception_error — already did).
-        let ex_obj = ea::executor_globals.exception;
+        let ex_obj = (*ea::executor_globals.as_ptr()).exception;
         if ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
-            ea::executor_globals.exception = std::ptr::null_mut();
+            (*ea::executor_globals.as_ptr()).exception = std::ptr::null_mut();
             // Round 506: an unwind-exit left by the delayed-OOM
             // delivery above is a fatal (zend_exception_error
             // returns FAILURE for it and do_cli exits 255), not an
@@ -10932,13 +10932,13 @@ unsafe fn eval_code_unit_full(
         // (-r/-B/-R/-E, eval'd code) go through
         // zend_eval_stringl_ex, which never calls the handler.
         if file_compiled
-            && ea::executor_globals.user_exception_handler.u1.type_info
+            && (*ea::executor_globals.as_ptr()).user_exception_handler.u1.type_info
                 != z::IS_UNDEF as u32
         {
             z::zend_user_exception_handler();
         }
-        if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
-            let ex_obj = ea::executor_globals.exception;
+        if crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).exception.is_null()) {
+            let ex_obj = (*ea::executor_globals.as_ptr()).exception;
             ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
             return (Some(255), true, retval_is_false);
         }
@@ -10981,7 +10981,7 @@ unsafe fn set_argn_argi(line: &[u8], index: i64) {
     argn.value.str_0 = std::mem::transmute(zstr);
     argn.u1.type_info = z::IS_STRING_EX as u32;
     h::zend_hash_str_update(
-        std::mem::transmute(&raw mut ea::executor_globals.symbol_table),
+        std::mem::transmute(&raw mut (*ea::executor_globals.as_ptr()).symbol_table),
         b"argn\0".as_ptr() as *const c_char,
         4,
         &raw mut argn,
@@ -10994,7 +10994,7 @@ unsafe fn set_argn_argi(line: &[u8], index: i64) {
     argi.value.lval = index;
     argi.u1.type_info = z::IS_LONG as u32;
     h::zend_hash_str_update(
-        std::mem::transmute(&raw mut ea::executor_globals.symbol_table),
+        std::mem::transmute(&raw mut (*ea::executor_globals.as_ptr()).symbol_table),
         b"argi\0".as_ptr() as *const c_char,
         4,
         &raw mut argi,
@@ -11247,12 +11247,12 @@ unsafe fn run_script_inner(
         __mask_was_saved: 0,
         __saved_mask: ea::__sigset_t { __val: [0; 16] },
     }; 1];
-    let __orig_bailout = ea::executor_globals.bailout;
-    ea::executor_globals.bailout = &raw mut __bailout;
+    let __orig_bailout = (*ea::executor_globals.as_ptr()).bailout;
+    (*ea::executor_globals.as_ptr()).bailout = &raw mut __bailout;
     TAIL_ENTERED.store(false, std::sync::atomic::Ordering::SeqCst);
     if __sigsetjmp(&raw mut __bailout as *mut ea::__jmp_buf_tag, 0) != 0 {
         // Bailed out from a fatal error.
-        ea::executor_globals.bailout = __orig_bailout;
+        (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
         request_tail();
         drop(_mm);
         // Round 43: a bailout during the startup sequence is a
@@ -11261,7 +11261,7 @@ unsafe fn run_script_inner(
         let rc = if STARTUP_PHASE.load(std::sync::atomic::Ordering::SeqCst) {
             1
         } else {
-            ea::executor_globals.exit_status
+            (*ea::executor_globals.as_ptr()).exit_status
         };
         return (OUTPUT.lock().unwrap().clone(), rc);
     }
@@ -11610,17 +11610,17 @@ unsafe fn run_script_inner(
         > = Mutex::new(None);
         let key = (
             std::thread::current().id(),
-            ea::executor_globals.max_allowed_stack_size,
-            ea::executor_globals.reserved_stack_size,
+            (*ea::executor_globals.as_ptr()).max_allowed_stack_size,
+            (*ea::executor_globals.as_ptr()).reserved_stack_size,
         );
         let mut cache = CALL_STACK_CACHE.lock().unwrap();
         match *cache {
             Some((tid, max_allowed, reserved, base, limit))
                 if (tid, max_allowed, reserved) == key =>
             {
-                ea::executor_globals.stack_base =
+                (*ea::executor_globals.as_ptr()).stack_base =
                     base as *mut std::ffi::c_void;
-                ea::executor_globals.stack_limit =
+                (*ea::executor_globals.as_ptr()).stack_limit =
                     limit as *mut std::ffi::c_void;
             }
             _ => {
@@ -11629,8 +11629,8 @@ unsafe fn run_script_inner(
                     key.0,
                     key.1,
                     key.2,
-                    ea::executor_globals.stack_base as usize,
-                    ea::executor_globals.stack_limit as usize,
+                    (*ea::executor_globals.as_ptr()).stack_base as usize,
+                    (*ea::executor_globals.as_ptr()).stack_limit as usize,
                 ));
             }
         }
@@ -11936,8 +11936,8 @@ unsafe fn run_script_inner(
                         let op_array =
                             compile_bytes_via_file(code, compile_filename);
                         if crate::zend_type_core::ptr_is_absent(op_array.is_null()) {
-                            if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
-                                let ex_obj = ea::executor_globals.exception;
+                            if crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).exception.is_null()) {
+                                let ex_obj = (*ea::executor_globals.as_ptr()).exception;
                                 ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_PARSE);
                             }
                             output_write(format!("Errors parsing {display}\n").as_bytes());
@@ -11951,19 +11951,19 @@ unsafe fn run_script_inner(
                 }
             }
             request_tail();
-            ea::executor_globals.bailout = __orig_bailout;
+            (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
             return (OUTPUT.lock().unwrap().clone(), lint_rc);
         }
         CliRunMode::IniDiff => {
             print_ini_diff_inner();
             request_tail();
-            ea::executor_globals.bailout = __orig_bailout;
+            (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
             return (OUTPUT.lock().unwrap().clone(), 0);
         }
         CliRunMode::DisplayIniMain => {
             ini::display_ini_entries(std::ptr::null_mut());
             request_tail();
-            ea::executor_globals.bailout = __orig_bailout;
+            (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
             return (OUTPUT.lock().unwrap().clone(), 0);
         }
         CliRunMode::ProcessStdin { begin, run, file, end } => {
@@ -11992,17 +11992,17 @@ unsafe fn run_script_inner(
                 if let Some(forced) =
                     eval_code_unit(b, "Command line begin code", true, false, None, true)
                 {
-                    ea::executor_globals.exit_status = forced;
+                    (*ea::executor_globals.as_ptr()).exit_status = forced;
                 }
             }
-            if ea::executor_globals.exit_status == 0 {
+            if (*ea::executor_globals.as_ptr()).exit_status == 0 {
                 use std::io::BufRead;
                 let stdin = std::io::stdin();
                 let mut lines = stdin.lock();
                 let mut index: i64 = 0;
                 let mut buf: Vec<u8> = Vec::new();
                 loop {
-                    if ea::executor_globals.exit_status != 0 {
+                    if (*ea::executor_globals.as_ptr()).exit_status != 0 {
                         break;
                     }
                     buf.clear();
@@ -12045,7 +12045,7 @@ unsafe fn run_script_inner(
                         if let Some(forced) =
                             eval_code_unit(r, "Command line run code", true, false, None, true)
                         {
-                            ea::executor_globals.exit_status = forced;
+                            (*ea::executor_globals.as_ptr()).exit_status = forced;
                         }
                     } else if let Some((path, contents)) = &file {
                         // Round 33: the -F file is a real file C
@@ -12069,19 +12069,19 @@ unsafe fn run_script_inner(
                         )
                         .0
                         {
-                            ea::executor_globals.exit_status = forced;
+                            (*ea::executor_globals.as_ptr()).exit_status = forced;
                         }
                     }
                 }
             }
             if let Some(e) = &end {
                 if let Some(forced) = eval_code_unit(e, "Command line end code", true, false, None, true) {
-                    ea::executor_globals.exit_status = forced;
+                    (*ea::executor_globals.as_ptr()).exit_status = forced;
                 }
             }
             request_tail();
-            ea::executor_globals.bailout = __orig_bailout;
-            return (OUTPUT.lock().unwrap().clone(), ea::executor_globals.exit_status);
+            (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
+            return (OUTPUT.lock().unwrap().clone(), (*ea::executor_globals.as_ptr()).exit_status);
         }
         CliRunMode::Interactive => {
             // C prints the banner in do_cli after the param check
@@ -12099,7 +12099,7 @@ unsafe fn run_script_inner(
                 None => 1,
             };
             request_tail();
-            ea::executor_globals.bailout = __orig_bailout;
+            (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
             return (OUTPUT.lock().unwrap().clone(), rc);
         }
         CliRunMode::Execute => {}
@@ -12195,12 +12195,12 @@ unsafe fn run_script_inner(
     // whatever the tail set, so the process exited 255 where
     // the oracle exits 2.
     if let Some(forced) = forced {
-        ea::executor_globals.exit_status = forced;
+        (*ea::executor_globals.as_ptr()).exit_status = forced;
     }
     request_tail();
     // Round 18: restore EG(bailout) (stack slot, see above).
-    ea::executor_globals.bailout = __orig_bailout;
-    let rc = ea::executor_globals.exit_status;
+    (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
+    let rc = (*ea::executor_globals.as_ptr()).exit_status;
     (OUTPUT.lock().unwrap().clone(), rc)
 }
 
@@ -12242,7 +12242,7 @@ unsafe fn request_tail() {
     // EG_FLAGS_IN_SHUTDOWN at entry (main/main.c); error origin
     // then reads "PHP Request Shutdown" instead of "Unknown"
     // (ext/session's RSHUTDOWN flush warnings exposed it).
-    ea::executor_globals.flags |= mm::EG_FLAGS_IN_SHUTDOWN as u8;
+    (*ea::executor_globals.as_ptr()).flags |= mm::EG_FLAGS_IN_SHUTDOWN as u8;
     // Round 506: php_request_shutdown resets EG(delayed_oom).state
     // to NONE at entry (main/main.c:1992) and again at the end
     // (main.c:2087, after shutdown_memory_manager). The harness
@@ -12250,7 +12250,7 @@ unsafe fn request_tail() {
     // leaked into the next request in the same process (the -S
     // server: the next request's first zend_call_function saw
     // ZEND_HAS_OOM and unwound — oom_shutdown_function_next_request).
-    ea::executor_globals.delayed_oom.state = ea::ZEND_OOM_STATE_NONE;
+    (*ea::executor_globals.as_ptr()).delayed_oom.state = ea::ZEND_OOM_STATE_NONE;
     // Round 18: putenv_ht RSHUTDOWN (ext/standard/
     // basic_functions.c, PHP_RSHUTDOWN_FUNCTION(basic):
     // zend_hash_destroy(&BG(putenv_ht))) — the pair of the RINIT
@@ -12276,7 +12276,7 @@ unsafe fn request_tail() {
     // after fatals. EG(current_execute_data) is nulled first,
     // like C (it points into the bailed-out stack).
     if ob::zend_observer_fcall_op_array_extension != -1 {
-        ea::executor_globals.current_execute_data = std::ptr::null_mut();
+        (*ea::executor_globals.as_ptr()).current_execute_data = std::ptr::null_mut();
         ob::zend_observer_fcall_end_all();
     }
     bf::php_call_shutdown_functions();
@@ -12290,13 +12290,13 @@ unsafe fn request_tail() {
     // unwind-exit (exit()/die() inside a shutdown function) is not
     // printed: it only carries the exit code, which is already in
     // EG(exit_status).
-    if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
-        let ex_obj = ea::executor_globals.exception;
+    if crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).exception.is_null()) {
+        let ex_obj = (*ea::executor_globals.as_ptr()).exception;
         if !ex::zend_is_unwind_exit(std::mem::transmute(ex_obj)) {
             ex::zend_exception_error(std::mem::transmute(ex_obj), z::E_ERROR);
-            ea::executor_globals.exit_status = 255;
+            (*ea::executor_globals.as_ptr()).exit_status = 255;
         }
-        ea::executor_globals.exception = std::ptr::null_mut();
+        (*ea::executor_globals.as_ptr()).exception = std::ptr::null_mut();
     }
     z::zend_call_destructors();
     // Round 17: zend_ini_deactivate (Zend/zend_ini.c, called from
@@ -12364,7 +12364,7 @@ unsafe fn request_tail() {
     // -T requests and the second used to fail "already
     // loaded" because neither this nor the post-deactivate
     // tail cleanup below ever ran.
-    if ea::executor_globals.full_tables_cleanup {
+    if (*ea::executor_globals.as_ptr()).full_tables_cleanup {
         api::zend_deactivate_temporary_modules();
     }
     sess::zm_deactivate_session(0, 0);
@@ -12490,9 +12490,9 @@ unsafe fn request_tail() {
     // flush, also stops a later throw during the resource destroy
     // from printing this exception via zend_throw_exception_internal's
     // already-pending branch.
-    if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
-        ea::executor_globals.exception = std::ptr::null_mut();
-        ea::executor_globals.exit_status = 255;
+    if crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).exception.is_null()) {
+        (*ea::executor_globals.as_ptr()).exception = std::ptr::null_mut();
+        (*ea::executor_globals.as_ptr()).exit_status = 255;
     }
     // Round 18: send headers at request end (php_request_shutdown
     // step 6, main/main.c:2032: php_output_deactivate sends them).
@@ -12568,17 +12568,17 @@ unsafe fn request_tail() {
     // across requests (gh24777).
     if (SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
         || FCGI_MODE.load(std::sync::atomic::Ordering::SeqCst))
-        && !ea::executor_globals.symbol_table.c2rust_unnamed.arData.is_null()
+        && !(*ea::executor_globals.as_ptr()).symbol_table.c2rust_unnamed.arData.is_null()
     {
         // Round 552: a FastCGI request is the same real request
         // boundary as a served -S request; without the destroy,
         // user variables leak across accept-loop requests.
         crate::zend_hash::zend_hash_graceful_reverse_destroy(std::mem::transmute(
-            &raw mut ea::executor_globals.symbol_table,
+            &raw mut (*ea::executor_globals.as_ptr()).symbol_table,
         ));
-        std::ptr::write_bytes(&raw mut ea::executor_globals.symbol_table, 0, 1);
+        std::ptr::write_bytes(&raw mut (*ea::executor_globals.as_ptr()).symbol_table, 0, 1);
     }
-    zend_close_rsrc_list(&raw mut ea::executor_globals.regular_list);
+    zend_close_rsrc_list(&raw mut (*ea::executor_globals.as_ptr()).regular_list);
     // Round 625: destroy user entries + main op_array(s) here,
     // mirroring C order (zend_shutdown_executor_values: symbol
     // table, close_rsrc_list, constants/functions/classes;
@@ -12590,7 +12590,7 @@ unsafe fn request_tail() {
     // arena free, after those destroys.
     destroy_user_entries_above_snapshot();
     destroy_main_op_arrays();
-    zend_destroy_rsrc_list(&raw mut ea::executor_globals.regular_list);
+    zend_destroy_rsrc_list(&raw mut (*ea::executor_globals.as_ptr()).regular_list);
     // Round 625: collect reference cycles left by the symbol /
     // static / constant destroys above. Release C reclaims
     // them with the MM heap shutdown the harness cannot run;
@@ -12611,7 +12611,7 @@ unsafe fn request_tail() {
     // temporary tail modules, so the next request in this
     // process can dl() the same extension again (C:
     // php_request_shutdown step 11).
-    if ea::executor_globals.full_tables_cleanup {
+    if (*ea::executor_globals.as_ptr()).full_tables_cleanup {
         api::zend_post_deactivate_modules();
     } else {
         lx::php_libxml_post_deactivate();
@@ -12642,9 +12642,9 @@ unsafe fn request_tail() {
     // them in zend_try and clears the pending exception in
     // shutdown_executor, exiting 255. Never let a pending exception
     // escape the tail — the next request would trip over it.
-    if crate::zend_type_core::ptr_is_present(ea::executor_globals.exception.is_null()) {
-        ea::executor_globals.exception = std::ptr::null_mut();
-        ea::executor_globals.exit_status = 255;
+    if crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).exception.is_null()) {
+        (*ea::executor_globals.as_ptr()).exception = std::ptr::null_mut();
+        (*ea::executor_globals.as_ptr()).exit_status = 255;
     }
     // Round 48: disarm the execution timer and deactivate Zend
     // signals (php_request_shutdown steps 4 and 16,
@@ -12697,65 +12697,65 @@ unsafe fn request_tail() {
         // next request's init_executor/init_compiler re-create
         // every one of these.
         crate::zend_execute::zend_vm_stack_destroy();
-        while ea::executor_globals.symtable_cache_ptr
-            > &raw mut ea::executor_globals.symtable_cache
+        while (*ea::executor_globals.as_ptr()).symtable_cache_ptr
+            > &raw mut (*ea::executor_globals.as_ptr()).symtable_cache
                 as *mut *mut ea::zend_array
         {
-            ea::executor_globals.symtable_cache_ptr =
-                ea::executor_globals.symtable_cache_ptr.sub(1);
-            let cached = *ea::executor_globals.symtable_cache_ptr;
+            (*ea::executor_globals.as_ptr()).symtable_cache_ptr =
+                (*ea::executor_globals.as_ptr()).symtable_cache_ptr.sub(1);
+            let cached = *(*ea::executor_globals.as_ptr()).symtable_cache_ptr;
             if crate::zend_type_core::ptr_is_present(cached.is_null()) {
                 zend_hash_destroy(std::mem::transmute(cached));
                 crate::zend_alloc::_efree(cached as *mut std::ffi::c_void);
             }
         }
-        if crate::zend_type_core::ptr_is_present(ea::executor_globals.included_files.c2rust_unnamed.arData.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).included_files.c2rust_unnamed.arData.is_null()) {
             zend_hash_destroy(std::mem::transmute(
-                &raw mut ea::executor_globals.included_files,
+                &raw mut (*ea::executor_globals.as_ptr()).included_files,
             ));
-            std::ptr::write_bytes(&raw mut ea::executor_globals.included_files, 0, 1);
+            std::ptr::write_bytes(&raw mut (*ea::executor_globals.as_ptr()).included_files, 0, 1);
         }
         crate::zend_stack::zend_stack_destroy(std::mem::transmute(
-            &raw mut ea::executor_globals.user_error_handlers_error_reporting,
+            &raw mut (*ea::executor_globals.as_ptr()).user_error_handlers_error_reporting,
         ));
         crate::zend_stack::zend_stack_destroy(std::mem::transmute(
-            &raw mut ea::executor_globals.user_error_handlers,
+            &raw mut (*ea::executor_globals.as_ptr()).user_error_handlers,
         ));
         crate::zend_stack::zend_stack_destroy(std::mem::transmute(
-            &raw mut ea::executor_globals.user_exception_handlers,
+            &raw mut (*ea::executor_globals.as_ptr()).user_exception_handlers,
         ));
         crate::zend_lazy_objects::zend_lazy_objects_destroy(std::mem::transmute(
-            &raw mut ea::executor_globals.lazy_objects_store,
+            &raw mut (*ea::executor_globals.as_ptr()).lazy_objects_store,
         ));
         crate::zend_objects_API::zend_objects_store_destroy(std::mem::transmute(
-            &raw mut ea::executor_globals.objects_store,
+            &raw mut (*ea::executor_globals.as_ptr()).objects_store,
         ));
-        if crate::zend_type_core::ptr_is_present(ea::executor_globals.in_autoload.is_null()) {
-            zend_hash_destroy(std::mem::transmute(ea::executor_globals.in_autoload));
+        if crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).in_autoload.is_null()) {
+            zend_hash_destroy(std::mem::transmute((*ea::executor_globals.as_ptr()).in_autoload));
             crate::zend_alloc::_efree(
-                ea::executor_globals.in_autoload as *mut std::ffi::c_void,
+                (*ea::executor_globals.as_ptr()).in_autoload as *mut std::ffi::c_void,
             );
-            ea::executor_globals.in_autoload = std::ptr::null_mut();
+            (*ea::executor_globals.as_ptr()).in_autoload = std::ptr::null_mut();
         }
-        if ea::executor_globals.ht_iterators
-            != &raw mut ea::executor_globals.ht_iterators_slots
+        if (*ea::executor_globals.as_ptr()).ht_iterators
+            != &raw mut (*ea::executor_globals.as_ptr()).ht_iterators_slots
                 as *mut ea::HashTableIterator
         {
             crate::zend_alloc::_efree(
-                ea::executor_globals.ht_iterators as *mut std::ffi::c_void,
+                (*ea::executor_globals.as_ptr()).ht_iterators as *mut std::ffi::c_void,
             );
-            ea::executor_globals.ht_iterators =
-                &raw mut ea::executor_globals.ht_iterators_slots
+            (*ea::executor_globals.as_ptr()).ht_iterators =
+                &raw mut (*ea::executor_globals.as_ptr()).ht_iterators_slots
                     as *mut ea::HashTableIterator;
         }
-        ea::executor_globals.ht_iterators_used = 0;
-        if crate::zend_type_core::ptr_is_present(ea::executor_globals.get_gc_buffer.start.is_null()) {
+        (*ea::executor_globals.as_ptr()).ht_iterators_used = 0;
+        if crate::zend_type_core::ptr_is_present((*ea::executor_globals.as_ptr()).get_gc_buffer.start.is_null()) {
             crate::zend_alloc::_efree(
-                ea::executor_globals.get_gc_buffer.start as *mut std::ffi::c_void,
+                (*ea::executor_globals.as_ptr()).get_gc_buffer.start as *mut std::ffi::c_void,
             );
-            ea::executor_globals.get_gc_buffer.start = std::ptr::null_mut();
-            ea::executor_globals.get_gc_buffer.cur = std::ptr::null_mut();
-            ea::executor_globals.get_gc_buffer.end = std::ptr::null_mut();
+            (*ea::executor_globals.as_ptr()).get_gc_buffer.start = std::ptr::null_mut();
+            (*ea::executor_globals.as_ptr()).get_gc_buffer.cur = std::ptr::null_mut();
+            (*ea::executor_globals.as_ptr()).get_gc_buffer.end = std::ptr::null_mut();
         }
         crate::zend_weakrefs::zend_weakrefs_shutdown();
         crate::zend_fibers::zend_fiber_shutdown();
@@ -12817,7 +12817,7 @@ unsafe fn request_tail() {
     destroy_main_op_arrays();
     // Round 506: end-of-shutdown delayed-OOM reset (see the entry
     // reset above; main/main.c:2087).
-    ea::executor_globals.delayed_oom.state = ea::ZEND_OOM_STATE_NONE;
+    (*ea::executor_globals.as_ptr()).delayed_oom.state = ea::ZEND_OOM_STATE_NONE;
 }
 // ---------------------------------------------------------------------------
 // Built-in server support (round 19, -S; src/cli_server.rs).
@@ -12981,15 +12981,15 @@ pub unsafe fn module_startup_only() {
         __mask_was_saved: 0,
         __saved_mask: ea::__sigset_t { __val: [0; 16] },
     }; 1];
-    let __orig_bailout = ea::executor_globals.bailout;
-    ea::executor_globals.bailout = &raw mut __bailout;
+    let __orig_bailout = (*ea::executor_globals.as_ptr()).bailout;
+    (*ea::executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut ea::__jmp_buf_tag, 0) != 0 {
         // Fatal during module startup (removed directive): exit 1 like C.
         std::process::exit(1);
     }
     MODULE_STARTUP_ONLY.store(true, std::sync::atomic::Ordering::SeqCst);
     request_startup();
-    ea::executor_globals.bailout = __orig_bailout;
+    (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
     MODULE_STARTUP_ONLY.store(false, std::sync::atomic::Ordering::SeqCst);
     SUPPRESS_FATAL_BACKTRACE.store(false, std::sync::atomic::Ordering::SeqCst);
 }

@@ -2451,7 +2451,7 @@ pub unsafe fn zif_odbc_close_all(
     }
     zend_hash_clean(&raw mut (*odbc_globals.as_ptr()).connections);
     zend_hash_apply(
-        &raw mut executor_globals.persistent_list,
+        &raw mut (*executor_globals.as_ptr()).persistent_list,
         Some(_close_pconn),
     );
 }
@@ -5931,7 +5931,7 @@ pub unsafe fn odbc_do_connect(
         if php_zend_type_core::value_is_nonzero(persistent) {
             le = ::core::ptr::null_mut::<zend_resource>();
             le = zend_hash_str_find_ptr(
-                &raw mut executor_globals.persistent_list,
+                &raw mut (*executor_globals.as_ptr()).persistent_list,
                 hashed_details,
                 hashed_details_len,
             ) as *mut zend_resource;
@@ -6027,7 +6027,7 @@ pub unsafe fn odbc_do_connect(
                     && dead as ::core::ffi::c_long == SQL_CD_TRUE
                 {
                     zend_hash_str_del(
-                        &raw mut executor_globals.persistent_list,
+                        &raw mut (*executor_globals.as_ptr()).persistent_list,
                         hashed_details,
                         hashed_details_len,
                     );
@@ -6046,7 +6046,7 @@ pub unsafe fn odbc_do_connect(
                         break;
                     }
                     zend_hash_str_del(
-                        &raw mut executor_globals.persistent_list,
+                        &raw mut (*executor_globals.as_ptr()).persistent_list,
                         hashed_details,
                         hashed_details_len,
                     );
@@ -6178,7 +6178,7 @@ pub unsafe fn zif_odbc_close(
     odbc_link_free(link);
     if (*link).persistent {
         zend_hash_apply_with_argument(
-            &raw mut executor_globals.persistent_list,
+            &raw mut (*executor_globals.as_ptr()).persistent_list,
             Some(
                 _close_pconn_with_res
                    ,

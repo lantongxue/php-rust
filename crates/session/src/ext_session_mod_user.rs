@@ -372,7 +372,7 @@ unsafe fn verify_bool_return_type_userland_calls(
     if zval_get_type(value) as ::core::ffi::c_int == IS_LONG
         && (*value).value.lval == -(1 as ::core::ffi::c_int) as zend_long
     {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_DEPRECATED,
@@ -386,7 +386,7 @@ unsafe fn verify_bool_return_type_userland_calls(
     if zval_get_type(value) as ::core::ffi::c_int == IS_LONG
         && php_zend_type_core::value_is_zero((*value).value.lval)
     {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_DEPRECATED,
@@ -397,7 +397,7 @@ unsafe fn verify_bool_return_type_userland_calls(
         }
         return SUCCESS;
     }
-    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         zend_type_error(
             b"Session callback must have a return value of type bool, %s returned\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -442,13 +442,13 @@ pub unsafe fn ps_open_user(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -459,7 +459,7 @@ pub unsafe fn ps_open_user(
             &raw mut retval,
         );
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         (*ps_globals.as_ptr()).session_status = php_session_none;
         if !(zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF) {
             zval_ptr_dtor(&raw mut retval);
@@ -470,7 +470,7 @@ pub unsafe fn ps_open_user(
             100 as uint32_t,
         );
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     (*ps_globals.as_ptr()).mod_user_implemented = true;
     ret = verify_bool_return_type_userland_calls(&raw mut retval);
     zval_ptr_dtor(&raw mut retval);
@@ -489,13 +489,13 @@ pub unsafe fn ps_close_user(
     if !(*ps_globals.as_ptr()).mod_user_implemented {
         return SUCCESS;
     }
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -506,10 +506,10 @@ pub unsafe fn ps_close_user(
             &raw mut retval,
         );
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         bailout = true;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     (*ps_globals.as_ptr()).mod_user_implemented = false;
     if bailout {
         if !(zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF) {
@@ -710,7 +710,7 @@ pub unsafe fn ps_create_sid_user(
             }
             zval_ptr_dtor(&raw mut retval);
         } else {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"No session id returned by function\0" as *const u8
@@ -720,7 +720,7 @@ pub unsafe fn ps_create_sid_user(
             return ::core::ptr::null_mut::<zend_string>();
         }
         if php_zend_type_core::ptr_is_absent(id.is_null()) {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 zend_throw_error(
                     ::core::ptr::null_mut::<zend_class_entry>(),
                     b"Session id must be a string\0" as *const u8

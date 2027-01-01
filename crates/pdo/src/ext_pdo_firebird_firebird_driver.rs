@@ -3144,7 +3144,7 @@ unsafe fn pdo_firebird_handle_factory(
         .wrapping_sub(1 as size_t);
     let mut dpb_value_len: size_t = 0;
     let mut dpb_len: ::core::ffi::c_int = 0;
-    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         dpb = (&raw mut dpb_buffer as *mut ::core::ffi::c_char)
             .offset(1 as ::core::ffi::c_int as isize);
         i = 0 as ::core::ffi::c_int;
@@ -3176,7 +3176,7 @@ unsafe fn pdo_firebird_handle_factory(
             }
             i += 1;
         }
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             (*H)
                 .set_sql_dialect(
                     PDO_FB_DIALECT as ::core::ffi::c_uint as ::core::ffi::c_uint,
@@ -3215,7 +3215,7 @@ unsafe fn pdo_firebird_handle_factory(
         }
         i += 1;
     }
-    if php_zend_type_core::ptr_is_absent((*dbh).methods.is_null()) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*dbh).methods.is_null()) && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         let mut errmsg: [::core::ffi::c_char; 512] = [0; 512];
         let mut s: *const ISC_STATUS = &raw mut (*H).isc_status as *mut ISC_STATUS;
         fb_interpret(

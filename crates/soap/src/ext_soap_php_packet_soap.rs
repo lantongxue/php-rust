@@ -445,23 +445,23 @@ unsafe fn master_to_zval_with_doc_cleanup(
 ) {
     let mut bailout: bool = false_0 != 0;
     (*ret).u1.type_info = IS_UNDEF as uint32_t;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
         master_to_zval(ret, encode, data);
     } else {
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         bailout = true_0 != 0;
     }
-    executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
     if bailout {
         if !(zval_get_type(ret) as ::core::ffi::c_int == IS_UNDEF) {
             zval_ptr_dtor(ret as *mut zval);

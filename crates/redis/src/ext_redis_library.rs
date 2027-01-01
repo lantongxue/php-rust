@@ -878,7 +878,7 @@ unsafe fn redis_sock_get_connection_pool(
         ),
     );
     le = zend_hash_find_ptr(
-        &raw mut executor_globals.persistent_list,
+        &raw mut (*executor_globals.as_ptr()).persistent_list,
         persistent_id as *mut zend_string,
     ) as *const zend_resource;
     if php_zend_type_core::ptr_is_present(le.is_null()) {
@@ -12401,7 +12401,7 @@ unsafe fn redis_zval_long_long(
 unsafe fn redis_sock_read_failed(
     mut redis_sock: *const RedisSock,
 ) -> zend_bool {
-    return php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) || php_zend_type_core::ptr_is_absent((*redis_sock).stream.is_null())
+    return php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) || php_zend_type_core::ptr_is_absent((*redis_sock).stream.is_null())
         || (*redis_sock).status as ::core::ffi::c_int
             == REDIS_SOCK_STATUS_FAILED as ::core::ffi::c_int;
 }

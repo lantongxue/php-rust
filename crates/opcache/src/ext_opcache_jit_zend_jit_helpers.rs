@@ -702,7 +702,7 @@ pub unsafe fn zend_jit_invalid_method_call(mut object: *mut zval) {
         if helpa_eg_exception() {
             return;
         }
-        object = (&raw mut executor_globals as *mut u8).add(EG_UNINITIALIZED_ZVAL_OFFSET)
+        object = (executor_globals.as_ptr() as *mut u8).add(EG_UNINITIALIZED_ZVAL_OFFSET)
             as *mut zval;
     }
     zend_throw_error(
@@ -2504,9 +2504,9 @@ pub const HELPC_GC_STRING: u32 = IS_STRING as u32 | (1 << 4);
 
 // ---- raw field access at measured offsets ----
 
-/// EG(current_execute_data): executor_globals + 512.
+/// EG(current_execute_data): executor_globals.get() + 512.
 unsafe fn helpc_eg_current_execute_data() -> *mut c_void {
-    *((&raw const executor_globals as *const u8).add(EG_CURRENT_EXECUTE_DATA_OFFSET)
+    *(((executor_globals.as_ptr() as *const _) as *const u8).add(EG_CURRENT_EXECUTE_DATA_OFFSET)
         as *const *mut c_void)
 }
 
@@ -2516,15 +2516,15 @@ unsafe fn helpc_eg_opline() -> *const zend_op {
     *(helpc_eg_current_execute_data() as *const *const zend_op)
 }
 
-/// EG(exception): executor_globals + 960.
+/// EG(exception): executor_globals.get() + 960.
 unsafe fn helpc_eg_exception() -> *mut c_void {
-    *((&raw const executor_globals as *const u8).add(EG_EXCEPTION_OFFSET)
+    *(((executor_globals.as_ptr() as *const _) as *const u8).add(EG_EXCEPTION_OFFSET)
         as *const *mut c_void)
 }
 
-/// &EG(uninitialized_zval): executor_globals + 0.
+/// &EG(uninitialized_zval): executor_globals.get() + 0.
 unsafe fn helpc_eg_uninitialized_zval() -> *mut zval {
-    (&raw mut executor_globals as *mut u8).add(EG_UNINITIALIZED_ZVAL_OFFSET) as *mut zval
+    (executor_globals.as_ptr() as *mut u8).add(EG_UNINITIALIZED_ZVAL_OFFSET) as *mut zval
 }
 
 /// GC_REFCOUNT(p): refcount@0 of the GC header.
@@ -3591,7 +3591,7 @@ pub unsafe fn zend_jit_fetch_dim_obj_rw_helper(
 //   BUCKET_H_OFFSET, BUCKET_KEY_OFFSET,
 //   ZEND_FETCH_OBJ_FLAGS, IS_REFERENCE_EX, SUCCESS.
 // Everything else used below is already imported by the
-// R602 header (executor_globals, EG_CURRENT_EXECUTE_DATA_
+// R602 header (executor_globals.get(), EG_CURRENT_EXECUTE_DATA_
 // OFFSET, EG_EXCEPTION_OFFSET, EG_OPLINE_BEFORE_EXCEPTION_
 // OFFSET, EG_UNINITIALIZED_ZVAL_OFFSET, EG_VM_STACK_TOP_
 // OFFSET, EG_VM_STACK_END_OFFSET, EX_FUNC_OFFSET,
@@ -3633,7 +3633,7 @@ pub const HELP603A_OBJ_HANDLERS_OFFSET: usize = 24;
 pub const HELP603A_OBJ_PROPERTIES_OFFSET: usize = 32;
 // offsetof(zend_executor_globals, vm_stack) (measured;
 // the R602 part A copy is EG_VM_STACK_OFFSET in this
-// module, zend_globals.h executor_globals layout).
+// module, zend_globals.h executor_globals.get() layout).
 pub const HELP603A_EG_VM_STACK_OFFSET: usize = 496;
 // offsetof(zend_arg_info, type) (measured;
 // zend_compile.h:498-502 name/type/default_value, so
@@ -3732,7 +3732,7 @@ use self::helpc_eg_uninitialized_zval as help603a_eg_uninitialized_zval;
 /// &EG(symbol_table) (symbol_table is an embedded
 /// HashTable, not a pointer).
 unsafe fn help603a_eg_symbol_table() -> *mut HashTable {
-    (&raw mut executor_globals as *mut u8).add(EG_SYMBOL_TABLE_OFFSET) as *mut HashTable
+    (executor_globals.as_ptr() as *mut u8).add(EG_SYMBOL_TABLE_OFFSET) as *mut HashTable
 }
 
 use self::helpb_ex_opline as help603a_ex_opline;
@@ -4679,19 +4679,19 @@ pub unsafe fn zend_jit_free_call_frame(call: *mut zend_execute_data) {
         );
         // EG(vm_stack_top) = prev->top;
         // EG(vm_stack_end) = prev->end; EG(vm_stack) = prev;
-        *((&raw mut executor_globals as *mut u8).add(EG_VM_STACK_TOP_OFFSET)
+        *((executor_globals.as_ptr() as *mut u8).add(EG_VM_STACK_TOP_OFFSET)
             as *mut *mut c_void) =
             *((prev).add(HELP603A_VM_STACK_TOP_OFFSET) as *const *mut c_void);
-        *((&raw mut executor_globals as *mut u8).add(EG_VM_STACK_END_OFFSET)
+        *((executor_globals.as_ptr() as *mut u8).add(EG_VM_STACK_END_OFFSET)
             as *mut *mut c_void) =
             *((prev).add(HELP603A_VM_STACK_END_OFFSET) as *const *mut c_void);
-        *((&raw mut executor_globals as *mut u8).add(HELP603A_EG_VM_STACK_OFFSET)
+        *((executor_globals.as_ptr() as *mut u8).add(HELP603A_EG_VM_STACK_OFFSET)
             as *mut *mut c_void) = prev as *mut c_void;
         // efree(p)
         _efree(p as *mut c_void);
     } else {
         // EG(vm_stack_top) = (zval*)call;
-        *((&raw mut executor_globals as *mut u8).add(EG_VM_STACK_TOP_OFFSET)
+        *((executor_globals.as_ptr() as *mut u8).add(EG_VM_STACK_TOP_OFFSET)
             as *mut *mut c_void) = call as *mut c_void;
     }
 }
@@ -6774,7 +6774,7 @@ pub unsafe fn zend_jit_pre_dec(var_ptr: *mut zval, ret: *mut zval) {
 pub unsafe fn _zend_hash_iterators_remove(ht: *mut HashTable) {
     let mut iter = help603b_eg_ptr(HELP603B_EG_HT_ITERATORS_OFFSET)
         as *mut help603b_hash_table_iterator;
-    let used = *((&raw const executor_globals as *const u8)
+    let used = *(((executor_globals.as_ptr() as *const _) as *const u8)
         .add(HELP603B_EG_HT_ITERATORS_USED_OFFSET) as *const u32);
     let end = iter.add(used as usize);
     while iter != end {
@@ -7137,15 +7137,15 @@ extern "C" {
 
 // ---- local macro expansions (help603c_ prefix) ----
 
-/// EG(current_execute_data): executor_globals + 512.
+/// EG(current_execute_data): executor_globals.get() + 512.
 unsafe fn help603c_eg_current_execute_data() -> *mut zend_execute_data {
-    *((&raw const executor_globals as *const u8).add(EG_CURRENT_EXECUTE_DATA_OFFSET)
+    *(((executor_globals.as_ptr() as *const _) as *const u8).add(EG_CURRENT_EXECUTE_DATA_OFFSET)
         as *const *mut zend_execute_data)
 }
 
-/// EG(exception) != NULL: executor_globals + 960.
+/// EG(exception) != NULL: executor_globals.get() + 960.
 unsafe fn help603c_eg_exception() -> bool {
-    !(*((&raw const executor_globals as *const u8).add(EG_EXCEPTION_OFFSET)
+    !(*(((executor_globals.as_ptr() as *const _) as *const u8).add(EG_EXCEPTION_OFFSET)
         as *const *mut c_void))
         .is_null()
 }
@@ -8166,7 +8166,7 @@ pub unsafe fn zend_jit_free_trampoline_helper(
     let function_name = *((func as *const u8).add(FUNC_FUNCTION_NAME_OFFSET)
         as *const *mut zend_string);
     helpc_zend_string_release_ex(function_name, false);
-    let trampoline = (&raw mut executor_globals as *mut u8)
+    let trampoline = (executor_globals.as_ptr() as *mut u8)
         .add(HELP603C_EG_TRAMPOLINE_OFFSET) as *mut zend_function;
     if func == trampoline {
         *((func as *mut u8).add(HELP603C_FUNC_ATTRIBUTES_OFFSET)
@@ -8189,7 +8189,7 @@ pub unsafe fn zend_jit_exception_in_interrupt_handler_helper() {
     if help603c_eg_exception() {
         // We have to UNDEF result, because
         // ZEND_HANDLE_EXCEPTION is going to free it
-        let throw_op = *((&raw const executor_globals as *const u8)
+        let throw_op = *(((executor_globals.as_ptr() as *const _) as *const u8)
             .add(EG_OPLINE_BEFORE_EXCEPTION_OFFSET)
             as *const *const zend_op);
 

@@ -4164,14 +4164,14 @@ pub unsafe fn zim_SoapServer___construct(
         _zend_new_array(0 as uint32_t)
     };
     if php_zend_type_core::ptr_is_present(wsdl.is_null()) {
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
@@ -4181,7 +4181,7 @@ pub unsafe fn zim_SoapServer___construct(
                 cache_wsdl,
             );
         } else {
-            executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+            (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
             xmlCharEncCloseFunc((*service).encoding as *mut xmlCharEncodingHandler);
             (*service).encoding = ::core::ptr::null_mut::<xmlCharEncodingHandler>();
             _zend_bailout(
@@ -4190,7 +4190,7 @@ pub unsafe fn zim_SoapServer___construct(
                 1024 as uint32_t,
             );
         }
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         if php_zend_type_core::ptr_is_absent((*service).uri.is_null()) {
             if !(*(*service).sdl).target_ns.is_null() {
                 (*service).uri = _estrdup((*(*service).sdl).target_ns);
@@ -4401,7 +4401,7 @@ pub unsafe fn zim_SoapServer_getFunctions(
     } else if (*service).type_0 == SOAP_CLASS {
         ft = &raw mut (*(*service).soap_class.ce).function_table;
     } else if (*service).soap_functions.functions_all == TRUE {
-        ft = executor_globals.function_table;
+        ft = (*executor_globals.as_ptr()).function_table;
     } else if php_zend_type_core::ptr_is_present((*service).soap_functions.ft.is_null()) {
         let mut name: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut __ht: *const HashTable = (*service).soap_functions.ft;
@@ -4549,7 +4549,7 @@ pub unsafe fn zim_SoapServer_addFunction(
                         (*tmp_function).value.str_0 as *mut zend_string,
                     );
                     f = zend_hash_find_ptr(
-                        executor_globals.function_table,
+                        (*executor_globals.as_ptr()).function_table,
                         key as *mut zend_string,
                     ) as *mut zend_function;
                     if php_zend_type_core::ptr_is_absent(f.is_null()) {
@@ -4592,7 +4592,7 @@ pub unsafe fn zim_SoapServer_addFunction(
         let mut f_0: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
         key_0 = zend_string_tolower((*function_name).value.str_0 as *mut zend_string);
         f_0 = zend_hash_find_ptr(
-            executor_globals.function_table,
+            (*executor_globals.as_ptr()).function_table,
             key_0 as *mut zend_string,
         ) as *mut zend_function;
         if php_zend_type_core::ptr_is_absent(f_0.is_null()) {
@@ -4640,7 +4640,7 @@ pub unsafe fn zim_SoapServer_addFunction(
                 b"Enabling all functions via SOAP_FUNCTIONS_ALL is deprecated since 8.4, due to possible security concerns. If all PHP functions should be enabled, the flattened return value of get_defined_functions() can be used\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 return;
@@ -4678,7 +4678,7 @@ unsafe fn _soap_server_exception(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut exception_object;
-    (*__z).value.obj = executor_globals.exception as *mut zend_object;
+    (*__z).value.obj = (*executor_globals.as_ptr()).exception as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     if instanceof_function((*exception_object.value.obj).ce, soap_fault_class_entry.get()) {
         soap_server_fault_ex(
@@ -4942,7 +4942,7 @@ pub unsafe fn zim_SoapServer_handle(
                 as *mut zend_string;
             zend_is_auto_global(server);
             server_vars = zend_hash_find(
-                &raw mut executor_globals.symbol_table,
+                &raw mut (*executor_globals.as_ptr()).symbol_table,
                 server as *mut zend_string,
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(server_vars.is_null())
@@ -5131,14 +5131,14 @@ pub unsafe fn zim_SoapServer_handle(
     old_features = (*soap_globals.as_ptr()).features;
     (*soap_globals.as_ptr()).features = (*service).features;
     old_soap_version = (*soap_globals.as_ptr()).soap_version;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -5154,7 +5154,7 @@ pub unsafe fn zim_SoapServer_handle(
             &raw mut soap_headers,
         );
     } else {
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         xmlFreeDoc(doc_request);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/soap.c\0" as *const u8
@@ -5162,11 +5162,11 @@ pub unsafe fn zim_SoapServer_handle(
             1449 as uint32_t,
         );
     }
-    executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
     xmlFreeDoc(doc_request);
     retval.u1.type_info = IS_NULL as uint32_t;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-        if !zend_is_unwind_exit(executor_globals.exception) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+        if !zend_is_unwind_exit((*executor_globals.as_ptr()).exception) {
             php_output_discard();
             _soap_server_exception(service, function, &raw mut (*execute_data).This);
         }
@@ -5234,7 +5234,7 @@ pub unsafe fn zim_SoapServer_handle(
                             (*service).soap_class.argc,
                             (*service).soap_class.argv,
                         );
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             php_output_discard();
                             _soap_server_exception(
                                 service,
@@ -5298,7 +5298,7 @@ pub unsafe fn zim_SoapServer_handle(
             }
         } else {
             if (*service).soap_functions.functions_all == TRUE {
-                function_table = executor_globals.function_table;
+                function_table = (*executor_globals.as_ptr()).function_table;
             } else {
                 function_table = (*service).soap_functions.ft;
             }
@@ -5382,7 +5382,7 @@ pub unsafe fn zim_SoapServer_handle(
                                 current_block = 8602268569422259942;
                                 break;
                             } else {
-                                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                     continue;
                                 }
                                 php_output_discard();
@@ -5472,8 +5472,8 @@ pub unsafe fn zim_SoapServer_handle(
                                     as *mut ::core::ffi::c_char,
                             );
                         }
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-                            if !zend_is_unwind_exit(executor_globals.exception) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+                            if !zend_is_unwind_exit((*executor_globals.as_ptr()).exception) {
                                 php_output_discard();
                                 _soap_server_exception(
                                     service,
@@ -5780,7 +5780,7 @@ pub unsafe fn zim_SoapServer_handle(
                                 if !has_response_name {
                                     _efree(response_name as *mut ::core::ffi::c_void);
                                 }
-                                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                     php_output_discard();
                                     _soap_server_exception(
                                         service,
@@ -6291,7 +6291,7 @@ unsafe fn soap_server_fault_ex(
     php_write(buf as *mut ::core::ffi::c_void, size as size_t);
     xmlFreeDoc(doc_return);
     xmlFree.expect("non-null function pointer")(buf as *mut ::core::ffi::c_void);
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
     {
         zend_clear_exception();
@@ -6359,7 +6359,7 @@ unsafe fn soap_real_error_handler(
         ::core::ffi::c_char,
     >();
     _old_in_compilation = (*compiler_globals.as_ptr()).in_compilation;
-    _old_current_execute_data = executor_globals.current_execute_data
+    _old_current_execute_data = (*executor_globals.as_ptr()).current_execute_data
         as *mut zend_execute_data;
     _old_http_response_code = sapi_globals.sapi_headers.http_response_code;
     _old_http_status_line = sapi_globals.sapi_headers.http_status_line;
@@ -6372,7 +6372,7 @@ unsafe fn soap_real_error_handler(
         let mut use_exceptions: bool = zval_get_type((&raw mut (*(*soap_globals.as_ptr()).error_object.value.obj).properties_table
                 as *mut zval)
                 .offset(18 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int != IS_FALSE;
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             old_error_handler
@@ -6494,14 +6494,14 @@ unsafe fn soap_real_error_handler(
         sapi_globals.sapi_headers.http_status_line = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
             == 0 as ::core::ffi::c_int
         {
@@ -6515,9 +6515,9 @@ unsafe fn soap_real_error_handler(
                 _efree(_old_http_status_line as *mut ::core::ffi::c_void);
             }
         } else {
-            executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+            (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
             (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
-            executor_globals.current_execute_data = _old_current_execute_data
+            (*executor_globals.as_ptr()).current_execute_data = _old_current_execute_data
                 as *mut _zend_execute_data;
             if php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.http_status_line.is_null()) {
                 _efree(
@@ -6528,7 +6528,7 @@ unsafe fn soap_real_error_handler(
             sapi_globals.sapi_headers.http_status_line = _old_http_status_line;
             sapi_globals.sapi_headers.http_response_code = _old_http_response_code;
         }
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         core_globals.display_errors = old as uint8_t;
         if php_zend_type_core::value_is_nonzero(fault_0) {
             soap_server_fault_ex(
@@ -6635,10 +6635,10 @@ pub unsafe fn zim_SoapClient___construct(
     let _old_soap_version_ptr = &raw mut _old_soap_version;
     let mut _old_in_compilation: bool = (*compiler_globals.as_ptr()).in_compilation;
     let _old_in_compilation_ptr = &raw mut _old_in_compilation;
-    let mut _old_current_execute_data: *mut zend_execute_data = executor_globals
+    let mut _old_current_execute_data: *mut zend_execute_data = executor_globals.get()
         .current_execute_data as *mut zend_execute_data;
     let _old_current_execute_data_ptr = &raw mut _old_current_execute_data;
-    let mut _old_stack_top: *mut zval = executor_globals.vm_stack_top;
+    let mut _old_stack_top: *mut zval = (*executor_globals.as_ptr()).vm_stack_top;
     let _old_stack_top_ptr = &raw mut _old_stack_top;
     let mut _bailout: bool = false_0 != 0;
     let _bailout_ptr = &raw mut _bailout;
@@ -6646,14 +6646,14 @@ pub unsafe fn zim_SoapClient___construct(
     (*soap_globals.as_ptr()).error_code = b"Client\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char;
     (*soap_globals.as_ptr()).error_object.value.obj = (*execute_data).This.value.obj;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -7019,31 +7019,31 @@ pub unsafe fn zim_SoapClient___construct(
             ) as *mut zval;
             if php_zend_type_core::ptr_is_present(tmp.is_null()) && zval_get_type(tmp) as ::core::ffi::c_int == IS_LONG
                 && zend_hash_str_exists(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     b"gzinflate\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as ::core::ffi::c_int != 0
                 && zend_hash_str_exists(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     b"gzdeflate\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as ::core::ffi::c_int != 0
                 && zend_hash_str_exists(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     b"gzuncompress\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as ::core::ffi::c_int != 0
                 && zend_hash_str_exists(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     b"gzcompress\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as ::core::ffi::c_int != 0
                 && zend_hash_str_exists(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     b"gzencode\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                         .wrapping_sub(1 as size_t),
@@ -7279,34 +7279,34 @@ pub unsafe fn zim_SoapClient___construct(
             }
         }
     } else {
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
-        executor_globals.current_execute_data = _old_current_execute_data
+        (*executor_globals.as_ptr()).current_execute_data = _old_current_execute_data
             as *mut _zend_execute_data;
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
             || !instanceof_function(
-                (*executor_globals.exception).ce,
+                (*(*executor_globals.as_ptr()).exception).ce,
                 soap_fault_class_entry.get(),
             )
         {
             ::core::ptr::write_volatile(_bailout_ptr, true_0 != 0);
         }
-        if ::core::ptr::read_volatile(_old_stack_top_ptr) != executor_globals.vm_stack_top {
-            while php_zend_type_core::ptr_is_present((*executor_globals.vm_stack).prev.is_null())
+        if ::core::ptr::read_volatile(_old_stack_top_ptr) != (*executor_globals.as_ptr()).vm_stack_top {
+            while php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).vm_stack).prev.is_null())
                 && ((::core::ptr::read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char)
-                    < executor_globals.vm_stack as *mut ::core::ffi::c_char
+                    < (*executor_globals.as_ptr()).vm_stack as *mut ::core::ffi::c_char
                     || ::core::ptr::read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char
-                        > (*executor_globals.vm_stack).end as *mut ::core::ffi::c_char)
+                        > (*(*executor_globals.as_ptr()).vm_stack).end as *mut ::core::ffi::c_char)
             {
-                let mut tmp_0: zend_vm_stack = (*executor_globals.vm_stack).prev;
-                _efree(executor_globals.vm_stack as *mut ::core::ffi::c_void);
-                executor_globals.vm_stack = tmp_0;
-                executor_globals.vm_stack_end = (*tmp_0).end;
+                let mut tmp_0: zend_vm_stack = (*(*executor_globals.as_ptr()).vm_stack).prev;
+                _efree((*executor_globals.as_ptr()).vm_stack as *mut ::core::ffi::c_void);
+                (*executor_globals.as_ptr()).vm_stack = tmp_0;
+                (*executor_globals.as_ptr()).vm_stack_end = (*tmp_0).end;
             }
-            (*executor_globals.vm_stack).top = ::core::ptr::read_volatile(_old_stack_top_ptr);
+            (*(*executor_globals.as_ptr()).vm_stack).top = ::core::ptr::read_volatile(_old_stack_top_ptr);
         }
     }
-    executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
     (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
     (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
     (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
@@ -7361,14 +7361,14 @@ unsafe fn do_request(
     params[0 as ::core::ffi::c_int as usize].u1.type_info = IS_UNDEF as uint32_t;
     params[1 as ::core::ffi::c_int as usize].u1.type_info = IS_UNDEF as uint32_t;
     params[2 as ::core::ffi::c_int as usize].u1.type_info = IS_UNDEF as uint32_t;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -7455,8 +7455,8 @@ unsafe fn do_request(
             &raw mut params as *mut zval,
         );
         if zval_get_type(response) as ::core::ffi::c_int != IS_STRING {
-            if !(php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
-                && instanceof_function((*executor_globals.exception).ce, zend_ce_error)
+            if !(php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
+                && instanceof_function((*(*executor_globals.as_ptr()).exception).ce, zend_ce_error)
                     as ::core::ffi::c_int != 0)
             {
                 if zval_get_type((&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
@@ -7495,10 +7495,10 @@ unsafe fn do_request(
             }
         }
     } else {
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         _bailout = true_0 != 0;
     }
-    executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
     zval_ptr_dtor(
         (&raw mut params as *mut zval).offset(2 as ::core::ffi::c_int as isize)
             as *mut zval,
@@ -7574,10 +7574,10 @@ unsafe fn do_soap_call(
     let _old_soap_version_ptr = &raw mut _old_soap_version;
     let mut _old_in_compilation: bool = (*compiler_globals.as_ptr()).in_compilation;
     let _old_in_compilation_ptr = &raw mut _old_in_compilation;
-    let mut _old_current_execute_data: *mut zend_execute_data = executor_globals
+    let mut _old_current_execute_data: *mut zend_execute_data = executor_globals.get()
         .current_execute_data as *mut zend_execute_data;
     let _old_current_execute_data_ptr = &raw mut _old_current_execute_data;
-    let mut _old_stack_top: *mut zval = executor_globals.vm_stack_top;
+    let mut _old_stack_top: *mut zval = (*executor_globals.as_ptr()).vm_stack_top;
     let _old_stack_top_ptr = &raw mut _old_stack_top;
     let mut _bailout: bool = false_0 != 0;
     let _bailout_ptr = &raw mut _bailout;
@@ -7585,14 +7585,14 @@ unsafe fn do_soap_call(
     (*soap_globals.as_ptr()).error_code = b"Client\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char;
     (*soap_globals.as_ptr()).error_object.value.obj = (*execute_data).This.value.obj;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -7668,13 +7668,13 @@ unsafe fn do_soap_call(
         } else {
             (*soap_globals.as_ptr()).features = 0 as ::core::ffi::c_int;
         }
-        let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout_0: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout_0: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout_0;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout_0;
         if __sigsetjmp(
             &raw mut __bailout_0 as *mut __jmp_buf_tag,
             0 as ::core::ffi::c_int,
@@ -7756,14 +7756,14 @@ unsafe fn do_soap_call(
                     {
                         let mut parse_bailout: bool = false_0 != 0;
                         encode_reset_ns();
-                        let mut __orig_bailout_1: *mut sigjmp_buf = executor_globals
+                        let mut __orig_bailout_1: *mut sigjmp_buf = executor_globals.get()
                             .bailout;
                         let mut __bailout_1: sigjmp_buf = [__jmp_buf_tag {
                             __jmpbuf: [0; 8],
                             __mask_was_saved: 0,
                             __saved_mask: __sigset_t { __val: [0; 16] },
                         }; 1];
-                        executor_globals.bailout = &raw mut __bailout_1;
+                        (*executor_globals.as_ptr()).bailout = &raw mut __bailout_1;
                         if __sigsetjmp(
                             &raw mut __bailout_1 as *mut __jmp_buf_tag,
                             0 as ::core::ffi::c_int,
@@ -7780,10 +7780,10 @@ unsafe fn do_soap_call(
                                 output_headers,
                             );
                         } else {
-                            executor_globals.bailout = __orig_bailout_1;
+                            (*executor_globals.as_ptr()).bailout = __orig_bailout_1;
                             parse_bailout = true_0 != 0;
                         }
-                        executor_globals.bailout = __orig_bailout_1;
+                        (*executor_globals.as_ptr()).bailout = __orig_bailout_1;
                         encode_finish();
                         if parse_bailout {
                             zval_ptr_dtor(&raw mut response);
@@ -7888,14 +7888,14 @@ unsafe fn do_soap_call(
                     {
                         let mut parse_bailout_0: bool = false_0 != 0;
                         encode_reset_ns();
-                        let mut __orig_bailout_2: *mut sigjmp_buf = executor_globals
+                        let mut __orig_bailout_2: *mut sigjmp_buf = executor_globals.get()
                             .bailout;
                         let mut __bailout_2: sigjmp_buf = [__jmp_buf_tag {
                             __jmpbuf: [0; 8],
                             __mask_was_saved: 0,
                             __saved_mask: __sigset_t { __val: [0; 16] },
                         }; 1];
-                        executor_globals.bailout = &raw mut __bailout_2;
+                        (*executor_globals.as_ptr()).bailout = &raw mut __bailout_2;
                         if __sigsetjmp(
                             &raw mut __bailout_2 as *mut __jmp_buf_tag,
                             0 as ::core::ffi::c_int,
@@ -7912,10 +7912,10 @@ unsafe fn do_soap_call(
                                 output_headers,
                             );
                         } else {
-                            executor_globals.bailout = __orig_bailout_2;
+                            (*executor_globals.as_ptr()).bailout = __orig_bailout_2;
                             parse_bailout_0 = true_0 != 0;
                         }
-                        executor_globals.bailout = __orig_bailout_2;
+                        (*executor_globals.as_ptr()).bailout = __orig_bailout_2;
                         encode_finish();
                         if parse_bailout_0 {
                             zval_ptr_dtor(&raw mut response);
@@ -7967,7 +7967,7 @@ unsafe fn do_soap_call(
                     zend_gc_addref(&mut (*_gc_0).gc);
                 }
             }
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
                 && zval_get_type(return_value) as ::core::ffi::c_int == IS_OBJECT
                 && instanceof_function(
                     (*(*return_value).value.obj).ce,
@@ -7980,10 +7980,10 @@ unsafe fn do_soap_call(
                 zend_throw_exception_object(return_value);
             }
         } else {
-            executor_globals.bailout = __orig_bailout_0;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
             bailout = 1 as ::core::ffi::c_int;
         }
-        executor_globals.bailout = __orig_bailout_0;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
         if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).encoding.is_null()) {
             xmlCharEncCloseFunc((*soap_globals.as_ptr()).encoding as *mut xmlCharEncodingHandler);
         }
@@ -8004,34 +8004,34 @@ unsafe fn do_soap_call(
             );
         }
     } else {
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
-        executor_globals.current_execute_data = _old_current_execute_data
+        (*executor_globals.as_ptr()).current_execute_data = _old_current_execute_data
             as *mut _zend_execute_data;
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
             || !instanceof_function(
-                (*executor_globals.exception).ce,
+                (*(*executor_globals.as_ptr()).exception).ce,
                 soap_fault_class_entry.get(),
             )
         {
             ::core::ptr::write_volatile(_bailout_ptr, true_0 != 0);
         }
-        if ::core::ptr::read_volatile(_old_stack_top_ptr) != executor_globals.vm_stack_top {
-            while php_zend_type_core::ptr_is_present((*executor_globals.vm_stack).prev.is_null())
+        if ::core::ptr::read_volatile(_old_stack_top_ptr) != (*executor_globals.as_ptr()).vm_stack_top {
+            while php_zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).vm_stack).prev.is_null())
                 && ((::core::ptr::read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char)
-                    < executor_globals.vm_stack as *mut ::core::ffi::c_char
+                    < (*executor_globals.as_ptr()).vm_stack as *mut ::core::ffi::c_char
                     || ::core::ptr::read_volatile(_old_stack_top_ptr) as *mut ::core::ffi::c_char
-                        > (*executor_globals.vm_stack).end as *mut ::core::ffi::c_char)
+                        > (*(*executor_globals.as_ptr()).vm_stack).end as *mut ::core::ffi::c_char)
             {
-                let mut tmp_0: zend_vm_stack = (*executor_globals.vm_stack).prev;
-                _efree(executor_globals.vm_stack as *mut ::core::ffi::c_void);
-                executor_globals.vm_stack = tmp_0;
-                executor_globals.vm_stack_end = (*tmp_0).end;
+                let mut tmp_0: zend_vm_stack = (*(*executor_globals.as_ptr()).vm_stack).prev;
+                _efree((*executor_globals.as_ptr()).vm_stack as *mut ::core::ffi::c_void);
+                (*executor_globals.as_ptr()).vm_stack = tmp_0;
+                (*executor_globals.as_ptr()).vm_stack_end = (*tmp_0).end;
             }
-            (*executor_globals.vm_stack).top = ::core::ptr::read_volatile(_old_stack_top_ptr);
+            (*(*executor_globals.as_ptr()).vm_stack).top = ::core::ptr::read_volatile(_old_stack_top_ptr);
         }
     }
-    executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
     (*soap_globals.as_ptr()).use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
     (*soap_globals.as_ptr()).error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
     (*soap_globals.as_ptr()).error_object.value.obj = ::core::ptr::read_volatile(_old_error_object_ptr) as *mut zend_object;
@@ -9489,7 +9489,7 @@ unsafe fn deserialize_parameters(
                         trav,
                     );
                     cur_param = cur_param.wrapping_add(1);
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                             as ::core::ffi::c_uint) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
@@ -10568,7 +10568,7 @@ unsafe fn deserialize_function_call(
             }
             match current_block {
                 15893259297948756593 => {
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                             as ::core::ffi::c_uint) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0
@@ -10964,14 +10964,14 @@ unsafe fn serialize_response_call(
     let mut head: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     encode_reset_ns();
     doc = xmlNewDoc(b"1.0\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar);
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -11786,7 +11786,7 @@ unsafe fn serialize_response_call(
         }
         encode_finish();
     } else {
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         xmlFreeDoc(doc);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/soap.c\0" as *const u8
@@ -11794,7 +11794,7 @@ unsafe fn serialize_response_call(
             4018 as uint32_t,
         );
     }
-    executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
     if php_zend_type_core::ptr_is_present(function.is_null()) && php_zend_type_core::ptr_is_absent((*function).responseName.is_null())
         && php_zend_type_core::ptr_is_absent((*body).children.is_null()) && php_zend_type_core::ptr_is_absent(head.is_null())
     {
@@ -11828,14 +11828,14 @@ unsafe fn serialize_function_call(
     encode_reset_ns();
     doc = xmlNewDoc(b"1.0\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar)
         as *mut xmlDoc;
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let __orig_bailout_ptr = &raw mut __orig_bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -12222,7 +12222,7 @@ unsafe fn serialize_function_call(
         }
         encode_finish();
     } else {
-        executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+        (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
         xmlFreeDoc(doc as xmlDocPtr);
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/soap/soap.c\0" as *const u8
@@ -12230,7 +12230,7 @@ unsafe fn serialize_function_call(
             4224 as uint32_t,
         );
     }
-    executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
     return doc as xmlDocPtr;
 }
 unsafe fn serialize_parameter(

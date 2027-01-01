@@ -996,8 +996,8 @@ unsafe fn spl_recursive_it_get_current_key(
 }
 unsafe fn spl_can_catch_exception(mut flags: zend_long) -> bool {
     return crate::spl_core::cit_catch_get_child(flags)
-        && !zend_is_unwind_exit(executor_globals.exception)
-        && !zend_is_graceful_exit(executor_globals.exception);
+        && !zend_is_unwind_exit((*executor_globals.as_ptr()).exception)
+        && !zend_is_graceful_exit((*executor_globals.as_ptr()).exception);
 }
 unsafe fn spl_recursive_it_move_forward_ex(
     mut object: *mut spl_recursive_it_object,
@@ -1030,7 +1030,7 @@ unsafe fn spl_recursive_it_move_forward_ex(
         return;
     }
     iterator = (*(*object).iterators.offset((*object).level as isize)).iterator;
-    while php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    while php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         loop {
             iterator = (*(*object).iterators.offset((*object).level as isize)).iterator;
             match (*(*object).iterators.offset((*object).level as isize)).state
@@ -1042,7 +1042,7 @@ unsafe fn spl_recursive_it_move_forward_ex(
                         .expect("non-null function pointer")(
                         iterator as *mut zend_object_iterator
                     );
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         if !spl_can_catch_exception((*object).flags as zend_long) {
                             return;
                         } else {
@@ -1110,7 +1110,7 @@ unsafe fn spl_recursive_it_move_forward_ex(
                             &raw mut child,
                         );
                     }
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         if !spl_can_catch_exception((*object).flags as zend_long) {
                             return;
                         } else {
@@ -1215,7 +1215,7 @@ unsafe fn spl_recursive_it_move_forward_ex(
                                 b"beginchildren\0" as *const u8 as *const ::core::ffi::c_char,
                                 ::core::ptr::null_mut::<zval>(),
                             );
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                 if !spl_can_catch_exception((*object).flags as zend_long) {
                                     return;
                                 } else {
@@ -1285,7 +1285,7 @@ unsafe fn spl_recursive_it_move_forward_ex(
                     &raw mut retval,
                 );
             }
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 if !spl_can_catch_exception((*object).flags as zend_long) {
                     (*(*object).iterators.offset((*object).level as isize)).state = RS_NEXT;
                     return;
@@ -1339,7 +1339,7 @@ unsafe fn spl_recursive_it_move_forward_ex(
                             b"endchildren\0" as *const u8 as *const ::core::ffi::c_char,
                             ::core::ptr::null_mut::<zval>(),
                         );
-                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                             if !spl_can_catch_exception((*object).flags as zend_long) {
                                 return;
                             } else {
@@ -1387,7 +1387,7 @@ unsafe fn spl_recursive_it_move_forward_ex(
                     );
                 }
                 (*(*object).iterators.offset((*object).level as isize)).state = RS_NEXT;
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     if !spl_can_catch_exception((*object).flags as zend_long) {
                         return;
                     } else {
@@ -1419,7 +1419,7 @@ unsafe fn spl_recursive_it_rewind_ex(
         let fresh4 = (*object).level;
         (*object).level = (*object).level - 1;
         zval_ptr_dtor(&raw mut (*(*object).iterators.offset(fresh4 as isize)).zobject);
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
             && (php_zend_type_core::ptr_is_absent((*object).endChildren.is_null())
                 || (*(*object).endChildren).common.scope != spl_ce_RecursiveIteratorIterator.get())
         {
@@ -1443,7 +1443,7 @@ unsafe fn spl_recursive_it_rewind_ex(
             .rewind
             .expect("non-null function pointer")(sub_iter as *mut zend_object_iterator);
     }
-    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
         && php_zend_type_core::ptr_is_present((*object).beginIteration.is_null())
         && !(*object).in_iteration
     {
@@ -1614,7 +1614,7 @@ unsafe fn spl_get_iterator_from_aggregate(
         b"getiterator\0" as *const u8 as *const ::core::ffi::c_char,
         retval,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return FAILURE;
     }
     if zval_get_type(retval) as ::core::ffi::c_int != IS_OBJECT
@@ -1934,7 +1934,7 @@ unsafe fn spl_recursive_it_it_construct(
     let ref mut fresh3 =
         (*(*intern).iterators.offset(0 as ::core::ffi::c_int as isize)).getchildren;
     *fresh3 = ::core::ptr::null_mut::<zend_function>();
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         spl_RecursiveIteratorIterator_free_iterators(intern);
     }
 }
@@ -3448,7 +3448,7 @@ unsafe fn spl_dual_it_fetch(
                 (*intern).inner.iterator as *mut zend_object_iterator,
                 &raw mut (*intern).current.key,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 zval_ptr_dtor(&raw mut (*intern).current.key);
                 (*intern).current.key.u1.type_info = IS_UNDEF as uint32_t;
             }
@@ -3457,7 +3457,7 @@ unsafe fn spl_dual_it_fetch(
             (*__z).value.lval = (*intern).current.pos;
             (*__z).u1.type_info = IS_LONG as uint32_t;
         }
-        return (if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        return (if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             FAILURE as ::core::ffi::c_int
         } else {
             SUCCESS as ::core::ffi::c_int
@@ -3698,7 +3698,7 @@ unsafe fn spl_filter_it_fetch(
             }
             zval_ptr_dtor(&raw mut retval);
         }
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
         (*(*(*intern).inner.iterator).funcs)
@@ -4084,7 +4084,7 @@ pub unsafe fn zim_RegexIterator_accept(
         }
         subject = zval_get_string(&raw mut (*intern).current.data);
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     match (*intern).u.regex.mode as ::core::ffi::c_uint {
@@ -4469,7 +4469,7 @@ pub unsafe fn zim_RecursiveRegexIterator_getChildren(
         b"getchildren\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut retval,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zval_ptr_dtor(&raw mut retval);
         return;
     }
@@ -4725,7 +4725,7 @@ unsafe fn spl_limit_it_seek(mut intern: *mut spl_dual_it_object, mut pos: zend_l
             ::core::ptr::null_mut::<zval>(),
             &raw mut zpos,
         );
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             (*intern).current.pos = pos;
             if spl_limit_it_valid(intern) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int {
                 spl_dual_it_fetch(intern, 0 as ::core::ffi::c_int);
@@ -4955,7 +4955,7 @@ unsafe fn spl_caching_it_next(mut intern: *mut spl_dual_it_object) {
                 b"haschildren\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut retval,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 zval_ptr_dtor(&raw mut retval);
                 if spl_can_catch_exception((*intern).u.caching.flags) {
                     zend_clear_exception();
@@ -4979,7 +4979,7 @@ unsafe fn spl_caching_it_next(mut intern: *mut spl_dual_it_object) {
                         (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize)
                             as *mut zval,
                     );
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         zval_ptr_dtor(
                             (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize)
                                 as *mut zval,
@@ -6430,13 +6430,13 @@ pub unsafe fn spl_iterator_apply(
         obj as *mut zval,
         0 as ::core::ffi::c_int,
     ) as *mut zend_object_iterator;
-    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         (*iter).index = 0 as zend_ulong;
         if (*(*iter).funcs).rewind.is_some() {
             (*(*iter).funcs).rewind.expect("non-null function pointer")(
                 iter as *mut zend_object_iterator,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 current_block = 17768322259915944770;
             } else {
                 current_block = 4906268039856690917;
@@ -6452,12 +6452,12 @@ pub unsafe fn spl_iterator_apply(
                 ) as ::core::ffi::c_int
                     == SUCCESS as ::core::ffi::c_int
                 {
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         break;
                     }
                     if apply_func.expect("non-null function pointer")(iter, puser)
                         == ZEND_HASH_APPLY_STOP
-                        || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                        || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                     {
                         break;
                     }
@@ -6467,7 +6467,7 @@ pub unsafe fn spl_iterator_apply(
                         .expect("non-null function pointer")(
                         iter as *mut zend_object_iterator
                     );
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         break;
                     }
                 }
@@ -6477,7 +6477,7 @@ pub unsafe fn spl_iterator_apply(
     if php_zend_type_core::ptr_is_present(iter.is_null()) {
         zend_iterator_dtor(iter as *mut zend_object_iterator);
     }
-    return (if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    return (if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         FAILURE as ::core::ffi::c_int
     } else {
         SUCCESS as ::core::ffi::c_int
@@ -6493,7 +6493,7 @@ unsafe fn spl_iterator_to_array_apply(
         .get_current_data
         .expect("non-null function pointer")(iter as *mut zend_object_iterator)
         as *mut zval;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return ZEND_HASH_APPLY_STOP;
     }
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
@@ -6510,7 +6510,7 @@ unsafe fn spl_iterator_to_array_apply(
             .expect("non-null function pointer")(
             iter as *mut zend_object_iterator, &raw mut key
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return ZEND_HASH_APPLY_STOP;
         }
         array_set_zval_key(
@@ -6538,7 +6538,7 @@ unsafe fn spl_iterator_to_values_apply(
         .get_current_data
         .expect("non-null function pointer")(iter as *mut zend_object_iterator)
         as *mut zval;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return ZEND_HASH_APPLY_STOP;
     }
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
