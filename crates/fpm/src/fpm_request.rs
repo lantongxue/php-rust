@@ -132,12 +132,15 @@ static requests_stages: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char
     b"Finishing\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
 #[no_mangle]
-pub unsafe extern "C" fn fpm_request_get_stage_name(
+pub extern "C" fn fpm_request_get_stage_name(
     mut stage: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     return requests_stages[stage as usize];
+    }
 }
-pub unsafe fn fpm_request_accepting() {
+pub fn fpm_request_accepting() {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -174,6 +177,7 @@ pub unsafe fn fpm_request_accepting() {
         FPM_SCOREBOARD_ACTION_INC,
         ::core::ptr::null_mut::<fpm_scoreboard_s>(),
     );
+    }
 }
 pub fn fpm_request_reading_headers() {
     unsafe {
@@ -431,13 +435,14 @@ pub fn fpm_request_finished() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_request_check_timed_out(
+pub extern "C" fn fpm_request_check_timed_out(
     mut child: *mut fpm_child_s,
     mut now: *mut timeval,
     mut terminate_timeout: ::core::ffi::c_int,
     mut slowlog_timeout: ::core::ffi::c_int,
     mut track_finished: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut proc_0: fpm_scoreboard_proc_s = fpm_scoreboard_proc_s {
         c2rust_unnamed: C2RustUnnamed { lock: 0 },
         used: 0,
@@ -582,11 +587,13 @@ pub unsafe extern "C" fn fpm_request_check_timed_out(
             );
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_request_is_idle(
+pub extern "C" fn fpm_request_is_idle(
     mut child: *mut fpm_child_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -597,12 +604,14 @@ pub unsafe extern "C" fn fpm_request_is_idle(
     return ((*proc_0).request_stage as ::core::ffi::c_uint
         == FPM_REQUEST_ACCEPTING as ::core::ffi::c_int as ::core::ffi::c_uint)
         as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_request_last_activity(
+pub extern "C" fn fpm_request_last_activity(
     mut child: *mut fpm_child_s,
     mut tv: *mut timeval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -615,6 +624,7 @@ pub unsafe extern "C" fn fpm_request_last_activity(
     }
     *tv = (*proc_0).tv;
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

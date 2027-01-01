@@ -61,7 +61,8 @@ pub const ZLOG_NOTICE: C2RustUnnamed = 2;
 pub const ZLOG_DEBUG: C2RustUnnamed = 1;
 static traced_pid: php_zend_helpers::SyncCell<pid_t> = php_zend_helpers::SyncCell::new(0);
 #[no_mangle]
-pub unsafe fn fpm_trace_signal(mut pid: pid_t) -> ::core::ffi::c_int {
+pub fn fpm_trace_signal(mut pid: pid_t) -> ::core::ffi::c_int {
+    unsafe {
     if 0 as ::core::ffi::c_long
         > ptrace(PTRACE_ATTACH, pid, 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int)
     {
@@ -76,6 +77,7 @@ pub unsafe fn fpm_trace_signal(mut pid: pid_t) -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_trace_ready(mut pid: pid_t) -> ::core::ffi::c_int {
     traced_pid.set(pid);

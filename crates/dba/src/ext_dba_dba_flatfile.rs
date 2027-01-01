@@ -406,11 +406,12 @@ pub fn dba_close_flatfile(mut info: *mut dba_info) {
     }
 }
 #[no_mangle]
-pub unsafe fn dba_fetch_flatfile(
+pub fn dba_fetch_flatfile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
     let mut gval: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -430,14 +431,16 @@ pub unsafe fn dba_fetch_flatfile(
         _efree(gval.dptr as *mut ::core::ffi::c_void);
     }
     return fetched_val;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_update_flatfile(
+pub fn dba_update_flatfile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
     let mut gval: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -476,12 +479,14 @@ pub unsafe fn dba_update_flatfile(
             return FAILURE;
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_exists_flatfile(
+pub fn dba_exists_flatfile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
     let mut gval: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -499,12 +504,14 @@ pub unsafe fn dba_exists_flatfile(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_delete_flatfile(
+pub fn dba_delete_flatfile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
     let mut gkey: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -517,11 +524,13 @@ pub unsafe fn dba_delete_flatfile(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_firstkey_flatfile(
+pub fn dba_firstkey_flatfile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
     if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         _efree((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
@@ -532,11 +541,13 @@ pub unsafe fn dba_firstkey_flatfile(
             as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_nextkey_flatfile(
+pub fn dba_nextkey_flatfile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
     if php_zend_type_core::ptr_is_absent((*dba).nextkey.dptr.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
@@ -550,6 +561,7 @@ pub unsafe fn dba_nextkey_flatfile(
             as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
 pub fn dba_optimize_flatfile(mut info: *mut dba_info) -> zend_result {
@@ -560,11 +572,13 @@ pub fn dba_sync_flatfile(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe fn dba_info_flatfile(
+pub fn dba_info_flatfile(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return _estrdup(flatfile_version());
+    }
 }
 pub const FLATFILE_INSERT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FLATFILE_REPLACE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

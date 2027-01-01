@@ -404,9 +404,10 @@ fn fpm_event_queue_destroy(mut queue: *mut *mut fpm_event_queue_s) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_event_pre_init(
+pub extern "C" fn fpm_event_pre_init(
     mut mechanism: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     module = fpm_event_kqueue_module();
     if php_zend_type_core::ptr_is_present(module.is_null()) {
         if php_zend_type_core::ptr_is_absent(mechanism.is_null())
@@ -466,24 +467,30 @@ pub unsafe extern "C" fn fpm_event_pre_init(
         );
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char {
+pub extern "C" fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char {
+    unsafe {
     return if php_zend_type_core::ptr_is_present(module.is_null()) {
         (*module).name
     } else {
         ::core::ptr::null::<::core::ffi::c_char>()
     };
+    }
 }
-pub unsafe fn fpm_event_support_edge_trigger() -> ::core::ffi::c_int {
+pub fn fpm_event_support_edge_trigger() -> ::core::ffi::c_int {
+    unsafe {
     return if php_zend_type_core::ptr_is_present(module.is_null()) {
         (*module).support_edge_trigger
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_event_init_main() -> ::core::ffi::c_int {
+pub extern "C" fn fpm_event_init_main() -> ::core::ffi::c_int {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut max: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent(module.is_null()) {
@@ -551,6 +558,7 @@ pub unsafe extern "C" fn fpm_event_init_main() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_event_loop(mut err: ::core::ffi::c_int) {
     unsafe {

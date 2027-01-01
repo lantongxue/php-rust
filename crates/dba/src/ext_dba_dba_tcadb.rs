@@ -765,11 +765,12 @@ pub fn dba_close_tcadb(mut info: *mut dba_info) {
     }
 }
 #[no_mangle]
-pub unsafe fn dba_fetch_tcadb(
+pub fn dba_fetch_tcadb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -788,14 +789,16 @@ pub unsafe fn dba_fetch_tcadb(
         tcfree(value as *mut ::core::ffi::c_void);
     }
     return fetched_val;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_update_tcadb(
+pub fn dba_update_tcadb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     let mut result: ::core::ffi::c_int = 0;
     if mode == 1 as ::core::ffi::c_int {
@@ -825,12 +828,14 @@ pub unsafe fn dba_update_tcadb(
         b"Error updating data\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return FAILURE;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_exists_tcadb(
+pub fn dba_exists_tcadb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -847,12 +852,14 @@ pub unsafe fn dba_exists_tcadb(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_delete_tcadb(
+pub fn dba_delete_tcadb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     return (if tcadbout(
         (*dba).tcadb,
@@ -864,11 +871,13 @@ pub unsafe fn dba_delete_tcadb(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_firstkey_tcadb(
+pub fn dba_firstkey_tcadb(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     let mut value_size: ::core::ffi::c_int = 0;
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -883,9 +892,11 @@ pub unsafe fn dba_firstkey_tcadb(
         tcfree(value as *mut ::core::ffi::c_void);
     }
     return key;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_nextkey_tcadb(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_nextkey_tcadb(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     let mut value_size: ::core::ffi::c_int = 0;
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -899,9 +910,11 @@ pub unsafe fn dba_nextkey_tcadb(mut info: *mut dba_info) -> *mut zend_string {
         tcfree(value as *mut ::core::ffi::c_void);
     }
     return key;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_optimize_tcadb(mut info: *mut dba_info) -> zend_result {
+pub fn dba_optimize_tcadb(mut info: *mut dba_info) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     return (if tcadboptimize((*dba).tcadb, ::core::ptr::null::<::core::ffi::c_char>())
         as ::core::ffi::c_int != 0
@@ -910,22 +923,27 @@ pub unsafe fn dba_optimize_tcadb(mut info: *mut dba_info) -> zend_result {
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_sync_tcadb(mut info: *mut dba_info) -> zend_result {
+pub fn dba_sync_tcadb(mut info: *mut dba_info) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     return (if php_zend_type_core::value_is_nonzero(tcadbsync((*dba).tcadb) as ::core::ffi::c_int) {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_info_tcadb(
+pub fn dba_info_tcadb(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return _estrdup(tcversion);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -456,11 +456,12 @@ pub fn dba_close_gdbm(mut info: *mut dba_info) {
     }
 }
 #[no_mangle]
-pub unsafe fn dba_fetch_gdbm(
+pub fn dba_fetch_gdbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     let mut gval: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -480,14 +481,16 @@ pub unsafe fn dba_fetch_gdbm(
         free(gval.dptr as *mut ::core::ffi::c_void);
     }
     return fetched_val;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_update_gdbm(
+pub fn dba_update_gdbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     let mut gval: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -527,12 +530,14 @@ pub unsafe fn dba_update_gdbm(
             return FAILURE;
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_exists_gdbm(
+pub fn dba_exists_gdbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     let mut gkey: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -545,12 +550,14 @@ pub unsafe fn dba_exists_gdbm(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_delete_gdbm(
+pub fn dba_delete_gdbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     let mut gkey: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -563,9 +570,11 @@ pub unsafe fn dba_delete_gdbm(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_firstkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_firstkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     let mut gkey: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -584,9 +593,11 @@ pub unsafe fn dba_firstkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
         (*dba).nextkey.dptr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return key;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_nextkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_nextkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut gkey: datum = datum {
@@ -606,25 +617,32 @@ pub unsafe fn dba_nextkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
         (*dba).nextkey.dptr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return key;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_optimize_gdbm(mut info: *mut dba_info) -> zend_result {
+pub fn dba_optimize_gdbm(mut info: *mut dba_info) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     gdbm_reorganize((*dba).dbf);
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_sync_gdbm(mut info: *mut dba_info) -> zend_result {
+pub fn dba_sync_gdbm(mut info: *mut dba_info) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     gdbm_sync((*dba).dbf);
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_info_gdbm(
+pub fn dba_info_gdbm(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return _estrdup(gdbm_version);
+    }
 }
 pub const GDBM_READER: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GDBM_WRITER: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

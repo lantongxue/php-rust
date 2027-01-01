@@ -184,9 +184,10 @@ pub fn fpm_init(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_run(
+pub extern "C" fn fpm_run(
     mut max_requests: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     wp = fpm_worker_all_pools.get();
@@ -219,4 +220,5 @@ pub unsafe extern "C" fn fpm_run(
     fpm_cleanups_run(FPM_CLEANUP_CHILD as ::core::ffi::c_int);
     *max_requests = (*fpm_globals.as_ptr()).max_requests;
     return (*fpm_globals.as_ptr()).listening_socket;
+    }
 }

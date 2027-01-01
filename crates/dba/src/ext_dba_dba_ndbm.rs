@@ -317,11 +317,12 @@ pub fn dba_close_ndbm(mut info: *mut dba_info) {
     }
 }
 #[no_mangle]
-pub unsafe fn dba_fetch_ndbm(
+pub fn dba_fetch_ndbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut gval: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0,
@@ -338,14 +339,16 @@ pub unsafe fn dba_fetch_ndbm(
             as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_update_ndbm(
+pub fn dba_update_ndbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut gval: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0,
@@ -368,12 +371,14 @@ pub unsafe fn dba_update_ndbm(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_exists_ndbm(
+pub fn dba_exists_ndbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut gval: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0,
@@ -389,12 +394,14 @@ pub unsafe fn dba_exists_ndbm(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_delete_ndbm(
+pub fn dba_delete_ndbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut gkey: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0,
@@ -406,9 +413,11 @@ pub unsafe fn dba_delete_ndbm(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_firstkey_ndbm(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_firstkey_ndbm(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut gkey: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0,
@@ -419,9 +428,11 @@ pub unsafe fn dba_firstkey_ndbm(mut info: *mut dba_info) -> *mut zend_string {
             as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_nextkey_ndbm(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_nextkey_ndbm(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut gkey: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0,
@@ -432,6 +443,7 @@ pub unsafe fn dba_nextkey_ndbm(mut info: *mut dba_info) -> *mut zend_string {
             as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
 pub fn dba_optimize_ndbm(mut info: *mut dba_info) -> zend_result {
@@ -442,11 +454,13 @@ pub fn dba_sync_ndbm(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe fn dba_info_ndbm(
+pub fn dba_info_ndbm(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return _estrdup(b"NDBM\0" as *const u8 as *const ::core::ffi::c_char);
+    }
 }
 pub const O_RDONLY: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const O_RDWR: ::core::ffi::c_int = 0o2 as ::core::ffi::c_int;

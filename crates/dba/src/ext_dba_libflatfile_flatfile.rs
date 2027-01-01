@@ -283,12 +283,13 @@ pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const FLATFILE_INSERT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FLATFILE_BLOCK_SIZE: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn flatfile_store(
+pub extern "C" fn flatfile_store(
     mut dba: *mut flatfile,
     mut key_datum: datum,
     mut value_datum: datum,
     mut mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if mode == FLATFILE_INSERT {
         if flatfile_findkey(dba, key_datum) != 0 {
             return 1 as ::core::ffi::c_int;
@@ -342,12 +343,14 @@ pub unsafe extern "C" fn flatfile_store(
     }
     _php_stream_flush((*dba).fp, 0 as ::core::ffi::c_int);
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn flatfile_fetch(
+pub extern "C" fn flatfile_fetch(
     mut dba: *mut flatfile,
     mut key_datum: datum,
 ) -> datum {
+    unsafe {
     let mut value_datum: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0 as size_t,
@@ -376,12 +379,14 @@ pub unsafe extern "C" fn flatfile_fetch(
         }
     }
     return value_datum;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn flatfile_delete(
+pub extern "C" fn flatfile_delete(
     mut dba: *mut flatfile,
     mut key_datum: datum,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut key: *mut ::core::ffi::c_char = key_datum.dptr;
     let mut size: size_t = key_datum.dsize;
     let mut buf_size: size_t = FLATFILE_BLOCK_SIZE as size_t;
@@ -522,6 +527,7 @@ pub unsafe extern "C" fn flatfile_delete(
     }
     _efree(buf as *mut ::core::ffi::c_void);
     return FAILURE as ::core::ffi::c_int;
+    }
 }
 pub fn flatfile_findkey(
     mut dba: *mut flatfile,
@@ -662,7 +668,8 @@ pub fn flatfile_findkey(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn flatfile_firstkey(mut dba: *mut flatfile) -> datum {
+pub extern "C" fn flatfile_firstkey(mut dba: *mut flatfile) -> datum {
+    unsafe {
     let mut res: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0,
@@ -797,9 +804,11 @@ pub unsafe extern "C" fn flatfile_firstkey(mut dba: *mut flatfile) -> datum {
     res.dptr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     res.dsize = 0 as size_t;
     return res;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn flatfile_nextkey(mut dba: *mut flatfile) -> datum {
+pub extern "C" fn flatfile_nextkey(mut dba: *mut flatfile) -> datum {
+    unsafe {
     let mut res: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         dsize: 0,
@@ -938,6 +947,7 @@ pub unsafe extern "C" fn flatfile_nextkey(mut dba: *mut flatfile) -> datum {
     res.dptr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     res.dsize = 0 as size_t;
     return res;
+    }
 }
 pub fn flatfile_version() -> *const ::core::ffi::c_char {
     return b"1.0, $Id: a68fed7e38c4318d938b19f5644d9962fe0beb49 $\0" as *const u8

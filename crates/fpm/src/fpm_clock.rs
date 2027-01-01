@@ -31,7 +31,8 @@ pub fn fpm_clock_init() -> ::core::ffi::c_int {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_clock_get(mut tv: *mut timeval) -> ::core::ffi::c_int {
+pub extern "C" fn fpm_clock_get(mut tv: *mut timeval) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(monotonic_works.get()) {
         let mut ts: timespec = timespec { tv_sec: 0, tv_nsec: 0 };
         if 0 as ::core::ffi::c_int > clock_gettime(CLOCK_MONOTONIC, &raw mut ts) {
@@ -48,4 +49,5 @@ pub unsafe extern "C" fn fpm_clock_get(mut tv: *mut timeval) -> ::core::ffi::c_i
         return 0 as ::core::ffi::c_int;
     }
     return gettimeofday(tv, ::core::ptr::null_mut::<::core::ffi::c_void>());
+    }
 }

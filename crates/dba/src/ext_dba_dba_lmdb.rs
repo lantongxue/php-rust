@@ -395,10 +395,11 @@ pub const MDB_NOOVERWRITE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const MDB_KEYEXIST: ::core::ffi::c_int = -(30799 as ::core::ffi::c_int);
 pub const MDB_NOTFOUND: ::core::ffi::c_int = -(30798 as ::core::ffi::c_int);
 #[no_mangle]
-pub unsafe fn dba_open_lmdb(
+pub fn dba_open_lmdb(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut env: *mut MDB_env = ::core::ptr::null_mut::<MDB_env>();
     let mut txn: *mut MDB_txn = ::core::ptr::null_mut::<MDB_txn>();
     let mut rc: ::core::ffi::c_int = 0;
@@ -564,6 +565,7 @@ pub unsafe fn dba_open_lmdb(
     *fresh1 = txn;
     mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
     return SUCCESS;
+    }
 }
 pub fn dba_close_lmdb(mut info: *mut dba_info) {
     unsafe {
@@ -580,11 +582,12 @@ pub fn dba_close_lmdb(mut info: *mut dba_info) {
     }
 }
 #[no_mangle]
-pub unsafe fn dba_fetch_lmdb(
+pub fn dba_fetch_lmdb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut rc: ::core::ffi::c_int = 0;
     let mut k: MDB_val = MDB_val {
         mv_size: 0,
@@ -648,14 +651,16 @@ pub unsafe fn dba_fetch_lmdb(
         mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
     }
     return ret;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_update_lmdb(
+pub fn dba_update_lmdb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut rc: ::core::ffi::c_int = 0;
     let mut k: MDB_val = MDB_val {
         mv_size: 0,
@@ -721,12 +726,14 @@ pub unsafe fn dba_update_lmdb(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_exists_lmdb(
+pub fn dba_exists_lmdb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut rc: ::core::ffi::c_int = 0;
     let mut k: MDB_val = MDB_val {
         mv_size: 0,
@@ -782,12 +789,14 @@ pub unsafe fn dba_exists_lmdb(
         mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_delete_lmdb(
+pub fn dba_delete_lmdb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut rc: ::core::ffi::c_int = 0;
     let mut k: MDB_val = MDB_val {
         mv_size: 0,
@@ -839,9 +848,11 @@ pub unsafe fn dba_delete_lmdb(
     );
     mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
     return FAILURE;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_firstkey_lmdb(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_firstkey_lmdb(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut rc: ::core::ffi::c_int = 0;
     let mut k: MDB_val = MDB_val {
         mv_size: 0,
@@ -912,9 +923,11 @@ pub unsafe fn dba_firstkey_lmdb(mut info: *mut dba_info) -> *mut zend_string {
     }
     mdb_txn_reset((*((*info).dbf as *mut php_lmdb_info)).txn);
     return ret;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_nextkey_lmdb(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_nextkey_lmdb(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut rc: ::core::ffi::c_int = 0;
     let mut k: MDB_val = MDB_val {
         mv_size: 0,
@@ -965,13 +978,15 @@ pub unsafe fn dba_nextkey_lmdb(mut info: *mut dba_info) -> *mut zend_string {
     }
     mdb_txn_reset((*((*info).dbf as *mut php_lmdb_info)).txn);
     return ret;
+    }
 }
 #[no_mangle]
 pub fn dba_optimize_lmdb(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe fn dba_sync_lmdb(mut info: *mut dba_info) -> zend_result {
+pub fn dba_sync_lmdb(mut info: *mut dba_info) -> zend_result {
+    unsafe {
     let mut rc: ::core::ffi::c_int = 0;
     rc = mdb_env_sync(
         (*((*info).dbf as *mut php_lmdb_info)).env,
@@ -987,15 +1002,18 @@ pub unsafe fn dba_sync_lmdb(mut info: *mut dba_info) -> zend_result {
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_info_lmdb(
+pub fn dba_info_lmdb(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return _estrdup(
         b"LMDB 0.9.31: (July 10, 2023)\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

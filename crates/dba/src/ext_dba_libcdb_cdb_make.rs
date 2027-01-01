@@ -315,10 +315,11 @@ fn cdb_posplus(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdb_make_start(
+pub extern "C" fn cdb_make_start(
     mut c: *mut cdb_make,
     mut f: *mut php_stream,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*c).head = ::core::ptr::null_mut::<cdb_hplist>();
     (*c).split = ::core::ptr::null_mut::<cdb_hp>();
     (*c).hash = ::core::ptr::null_mut::<cdb_hp>();
@@ -336,6 +337,7 @@ pub unsafe extern "C" fn cdb_make_start(
         return -(1 as ::core::ffi::c_int);
     }
     return _php_stream_tell((*c).fp) as ::core::ffi::c_int;
+    }
 }
 pub fn cdb_make_addend(
     mut c: *mut cdb_make,
@@ -471,13 +473,14 @@ pub fn cdb_make_addbegin(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdb_make_add(
+pub extern "C" fn cdb_make_add(
     mut c: *mut cdb_make,
     mut key: *mut ::core::ffi::c_char,
     mut keylen: ::core::ffi::c_uint,
     mut data: *mut ::core::ffi::c_char,
     mut datalen: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if cdb_make_addbegin(c, keylen, datalen) == -(1 as ::core::ffi::c_int) {
         return -(1 as ::core::ffi::c_int);
     }
@@ -488,9 +491,11 @@ pub unsafe extern "C" fn cdb_make_add(
         return -(1 as ::core::ffi::c_int);
     }
     return cdb_make_addend(c, keylen, datalen, cdb_hash(key, keylen));
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c_int {
+pub extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 8] = [0; 8];
     let mut i: ::core::ffi::c_int = 0;
     let mut len: uint32 = 0;
@@ -660,6 +665,7 @@ pub unsafe extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c
         return -(1 as ::core::ffi::c_int);
     }
     return _php_stream_flush((*c).fp, 0 as ::core::ffi::c_int);
+    }
 }
 pub fn cdb_make_version() -> *const ::core::ffi::c_char {
     return b"0.75, $Id: 570e3625b0cea5c29455cecf40fdfd491c0eb3c6 $\0" as *const u8

@@ -316,7 +316,8 @@ fn fpm_unix_check_group(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_unix_test_config(mut wp: *mut fpm_worker_pool_s) -> bool {
+pub extern "C" fn fpm_unix_test_config(mut wp: *mut fpm_worker_pool_s) -> bool {
+    unsafe {
     let mut config: *mut fpm_worker_pool_config_s = (*wp).config;
     return fpm_unix_check_passwd(wp, (*config).user, ZLOG_ERROR as ::core::ffi::c_int)
         as ::core::ffi::c_int != 0
@@ -337,11 +338,13 @@ pub unsafe extern "C" fn fpm_unix_test_config(mut wp: *mut fpm_worker_pool_s) ->
             (*config).listen_group,
             ZLOG_ERROR as ::core::ffi::c_int | ZLOG_HAVE_ERRNO,
         ) as ::core::ffi::c_int != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_unix_resolve_socket_permissions(
+pub extern "C" fn fpm_unix_resolve_socket_permissions(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c: *mut fpm_worker_pool_config_s = (*wp).config;
     (*wp).socket_uid = -(1 as ::core::ffi::c_int) as uid_t;
     (*wp).socket_gid = -(1 as ::core::ffi::c_int) as gid_t;
@@ -394,12 +397,14 @@ pub unsafe extern "C" fn fpm_unix_resolve_socket_permissions(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_unix_set_socket_permissions(
+pub extern "C" fn fpm_unix_set_socket_permissions(
     mut wp: *mut fpm_worker_pool_s,
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*wp).socket_uid != -(1 as ::core::ffi::c_int) as uid_t
         || (*wp).socket_gid != -(1 as ::core::ffi::c_int) as gid_t
     {
@@ -420,6 +425,7 @@ pub unsafe extern "C" fn fpm_unix_set_socket_permissions(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub extern "C" fn fpm_unix_free_socket_permissions(
@@ -427,9 +433,10 @@ pub extern "C" fn fpm_unix_free_socket_permissions(
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn fpm_unix_conf_wp(
+fn fpm_unix_conf_wp(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pwd: *mut passwd = ::core::ptr::null_mut::<passwd>();
     let mut is_root: ::core::ffi::c_int = (geteuid() == 0) as ::core::ffi::c_int;
     if php_zend_type_core::value_is_nonzero(is_root) {
@@ -556,11 +563,13 @@ unsafe fn fpm_unix_conf_wp(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_unix_init_child(
+pub extern "C" fn fpm_unix_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut is_root: ::core::ffi::c_int = (geteuid() == 0) as ::core::ffi::c_int;
     let mut made_chroot: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*(*wp).config).rlimit_files != 0 {
@@ -738,9 +747,11 @@ pub unsafe extern "C" fn fpm_unix_init_child(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
+pub extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut is_root: ::core::ffi::c_int = (geteuid() == 0) as ::core::ffi::c_int;
     if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).rlimit_files) {
@@ -958,6 +969,7 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
         wp = (*wp).next;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const ZLOG_HAVE_ERRNO: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

@@ -526,37 +526,51 @@ fn fpm_php_set_allowed_clients(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_php_script_filename() -> *mut ::core::ffi::c_char {
+pub extern "C" fn fpm_php_script_filename() -> *mut ::core::ffi::c_char {
+    unsafe {
     return (*sapi_globals.as_ptr()).request_info.path_translated;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_php_request_uri() -> *mut ::core::ffi::c_char {
+pub extern "C" fn fpm_php_request_uri() -> *mut ::core::ffi::c_char {
+    unsafe {
     return (*sapi_globals.as_ptr()).request_info.request_uri;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_php_request_method() -> *mut ::core::ffi::c_char {
+pub extern "C" fn fpm_php_request_method() -> *mut ::core::ffi::c_char {
+    unsafe {
     return (*sapi_globals.as_ptr()).request_info.request_method as *mut ::core::ffi::c_char;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_php_query_string() -> *mut ::core::ffi::c_char {
+pub extern "C" fn fpm_php_query_string() -> *mut ::core::ffi::c_char {
+    unsafe {
     return (*sapi_globals.as_ptr()).request_info.query_string;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_php_auth_user() -> *mut ::core::ffi::c_char {
+pub extern "C" fn fpm_php_auth_user() -> *mut ::core::ffi::c_char {
+    unsafe {
     return (*sapi_globals.as_ptr()).request_info.auth_user;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_php_content_length() -> size_t {
+pub extern "C" fn fpm_php_content_length() -> size_t {
+    unsafe {
     return (*sapi_globals.as_ptr()).request_info.content_length as size_t;
+    }
 }
-unsafe fn fpm_php_cleanup(
+fn fpm_php_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     php_module_shutdown();
     sapi_shutdown();
     if php_zend_type_core::ptr_is_present((*limit_extensions.as_ptr()).is_null()) {
         fpm_worker_pool_free_limit_extensions(limit_extensions.get());
+    }
     }
 }
 pub fn fpm_php_soft_quit() {
@@ -578,9 +592,10 @@ pub fn fpm_php_init_main() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
     }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_php_init_child(
+pub extern "C" fn fpm_php_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if 0 as ::core::ffi::c_int > fpm_php_apply_defines(wp)
         || 0 as ::core::ffi::c_int > fpm_php_set_allowed_clients(wp)
     {
@@ -592,6 +607,7 @@ pub unsafe extern "C" fn fpm_php_init_child(
     }
     php_child_init();
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_php_limit_extensions(
     mut path: *mut ::core::ffi::c_char,
@@ -630,11 +646,12 @@ pub fn fpm_php_limit_extensions(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_php_is_key_in_table(
+pub extern "C" fn fpm_php_is_key_in_table(
     mut table: *mut zend_string,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
 ) -> bool {
+    unsafe {
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     zend_is_auto_global(table);
@@ -692,6 +709,7 @@ pub unsafe extern "C" fn fpm_php_is_key_in_table(
         _count = _count.wrapping_sub(1);
     }
     return false_0 != 0;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

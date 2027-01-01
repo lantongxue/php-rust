@@ -136,9 +136,10 @@ fn lxb_html_encoding_tag_end(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_encoding_init(
+pub extern "C" fn lxb_html_encoding_init(
     mut em: *mut lxb_html_encoding_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     if php_zend_type_core::ptr_is_absent(em.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
@@ -156,12 +157,14 @@ pub unsafe extern "C" fn lxb_html_encoding_init(
         12 as size_t,
         ::core::mem::size_of::<lxb_html_encoding_entry_t>() as size_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_encoding_destroy(
+pub extern "C" fn lxb_html_encoding_destroy(
     mut em: *mut lxb_html_encoding_t,
     mut self_destroy: bool,
 ) -> *mut lxb_html_encoding_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(em.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_encoding_t>();
     }
@@ -171,14 +174,16 @@ pub unsafe extern "C" fn lxb_html_encoding_destroy(
         return lexbor_free(em as *mut ::core::ffi::c_void) as *mut lxb_html_encoding_t;
     }
     return em;
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_encoding_determine(
+pub extern "C" fn lxb_html_encoding_determine(
     mut em: *mut lxb_html_encoding_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut name: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut name_end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut value: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -289,6 +294,7 @@ pub unsafe extern "C" fn lxb_html_encoding_determine(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 fn lxb_html_encoding_meta(
     mut em: *mut lxb_html_encoding_t,

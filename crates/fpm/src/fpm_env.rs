@@ -74,9 +74,10 @@ pub fn fpm_env_setproctitle(mut title: *mut ::core::ffi::c_char) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_env_init_child(
+pub extern "C" fn fpm_env_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut kv: *mut key_value_s = ::core::ptr::null_mut::<key_value_s>();
     let mut title: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -112,6 +113,7 @@ pub unsafe extern "C" fn fpm_env_init_child(
         );
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn fpm_env_conf_wp(
     mut wp: *mut fpm_worker_pool_s,
@@ -162,7 +164,8 @@ fn fpm_env_cleanup(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
+pub extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut title: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -263,6 +266,7 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
     fpm_env_setproctitle(title);
     _efree(title as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const SETPROCTITLE_PREFIX: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"php-fpm: \0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

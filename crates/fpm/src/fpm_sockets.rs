@@ -1145,11 +1145,12 @@ pub fn fpm_sockets_init_main() -> ::core::ffi::c_int {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_socket_get_listening_queue(
+pub extern "C" fn fpm_socket_get_listening_queue(
     mut sock: ::core::ffi::c_int,
     mut cur_lq: *mut ::core::ffi::c_uint,
     mut max_lq: *mut ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut info: tcp_info = tcp_info {
         tcpi_state: 0,
         tcpi_ca_state: 0,
@@ -1214,6 +1215,7 @@ pub unsafe extern "C" fn fpm_socket_get_listening_queue(
         *max_lq = info.tcpi_sacked as ::core::ffi::c_uint;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_socket_unix_test_connect(
     mut sock: *mut sockaddr_un,

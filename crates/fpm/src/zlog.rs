@@ -935,10 +935,11 @@ pub fn zlog_stream_set_decorating(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zlog_stream_set_wrapping(
+pub extern "C" fn zlog_stream_set_wrapping(
     mut stream: *mut zlog_stream,
     mut wrap: zlog_bool,
 ) {
+    unsafe {
     (*stream)
         .set_wrap(
             (if php_zend_type_core::value_is_nonzero(wrap as ::core::ffi::c_int) {
@@ -947,6 +948,7 @@ pub unsafe extern "C" fn zlog_stream_set_wrapping(
                 0 as ::core::ffi::c_int
             }) as ::core::ffi::c_uint as ::core::ffi::c_uint,
         );
+    }
 }
 pub fn zlog_stream_set_is_stdout(
     mut stream: *mut zlog_stream,

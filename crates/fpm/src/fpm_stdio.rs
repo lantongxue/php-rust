@@ -226,9 +226,10 @@ pub fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi::c_int 
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_stdio_init_child(
+pub extern "C" fn fpm_stdio_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*fpm_globals.as_ptr()).error_log_fd == ZLOG_SYSLOG {
         php_closelog();
     } else if (*fpm_globals.as_ptr()).error_log_fd > 0 as ::core::ffi::c_int {
@@ -237,6 +238,7 @@ pub unsafe extern "C" fn fpm_stdio_init_child(
     (*fpm_globals.as_ptr()).error_log_fd = -(1 as ::core::ffi::c_int);
     zlog_set_fd(-(1 as ::core::ffi::c_int), 0 as zlog_bool);
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const FPM_STDIO_CMD_FLUSH: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"\0fscf\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub fn fpm_stdio_flush_child() -> ::core::ffi::c_int {
@@ -477,9 +479,10 @@ fn fpm_stdio_child_said(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_stdio_prepare_pipes(
+pub extern "C" fn fpm_stdio_prepare_pipes(
     mut child: *mut fpm_child_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if 0 as ::core::ffi::c_int == (*(*(*child).wp).config).catch_workers_output {
         return 0 as ::core::ffi::c_int;
     }
@@ -529,11 +532,13 @@ pub unsafe extern "C" fn fpm_stdio_prepare_pipes(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_stdio_parent_use_pipes(
+pub extern "C" fn fpm_stdio_parent_use_pipes(
     mut child: *mut fpm_child_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if 0 as ::core::ffi::c_int == (*(*(*child).wp).config).catch_workers_output {
         return 0 as ::core::ffi::c_int;
     }
@@ -564,11 +569,13 @@ pub unsafe extern "C" fn fpm_stdio_parent_use_pipes(
     );
     fpm_event_add(&raw mut (*child).ev_stderr, 0 as ::core::ffi::c_ulong);
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_stdio_discard_pipes(
+pub extern "C" fn fpm_stdio_discard_pipes(
     mut child: *mut fpm_child_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if 0 as ::core::ffi::c_int == (*(*(*child).wp).config).catch_workers_output {
         return 0 as ::core::ffi::c_int;
     }
@@ -577,9 +584,11 @@ pub unsafe extern "C" fn fpm_stdio_discard_pipes(
     close((*fd_stdout.as_ptr())[0 as ::core::ffi::c_int as usize]);
     close((*fd_stderr.as_ptr())[0 as ::core::ffi::c_int as usize]);
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_stdio_child_use_pipes(mut child: *mut fpm_child_s) {
+pub extern "C" fn fpm_stdio_child_use_pipes(mut child: *mut fpm_child_s) {
+    unsafe {
     if (*(*(*child).wp).config).catch_workers_output != 0 {
         dup2((*fd_stdout.as_ptr())[1 as ::core::ffi::c_int as usize], STDOUT_FILENO);
         dup2((*fd_stderr.as_ptr())[1 as ::core::ffi::c_int as usize], STDERR_FILENO);
@@ -590,11 +599,13 @@ pub unsafe extern "C" fn fpm_stdio_child_use_pipes(mut child: *mut fpm_child_s) 
     } else {
         dup2(STDOUT_FILENO, STDERR_FILENO);
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_stdio_open_error_log(
+pub extern "C" fn fpm_stdio_open_error_log(
     mut reopen: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fd: ::core::ffi::c_int = 0;
     if strcasecmp(
         (*fpm_global_config.as_ptr()).error_log,
@@ -656,6 +667,7 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
         );
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const STREAM_SET_MSG_PREFIX_FMT: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"[pool %s] child %d said into %s: \0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

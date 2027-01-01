@@ -389,7 +389,8 @@ pub fn fpm_signals_init_main() -> ::core::ffi::c_int {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_signals_init_child() -> ::core::ffi::c_int {
+pub extern "C" fn fpm_signals_init_child() -> ::core::ffi::c_int {
+    unsafe {
     let mut act: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 {
             sa_handler: None,
@@ -450,6 +451,7 @@ pub unsafe extern "C" fn fpm_signals_init_child() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_signals_get_fd() -> ::core::ffi::c_int {
     unsafe {

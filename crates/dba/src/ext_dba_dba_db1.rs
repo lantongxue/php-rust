@@ -442,11 +442,12 @@ pub fn dba_close_db1(mut info: *mut dba_info) {
     }
 }
 #[no_mangle]
-pub unsafe fn dba_fetch_db1(
+pub fn dba_fetch_db1(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_db1_data = (*info).dbf as *mut dba_db1_data;
     let mut gval: DBT = DBT {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -477,14 +478,16 @@ pub unsafe fn dba_fetch_db1(
         ) as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_update_db1(
+pub fn dba_update_db1(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_db1_data = (*info).dbf as *mut dba_db1_data;
     let mut gval: DBT = DBT {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -519,12 +522,14 @@ pub unsafe fn dba_update_db1(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_exists_db1(
+pub fn dba_exists_db1(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_db1_data = (*info).dbf as *mut dba_db1_data;
     let mut gval: DBT = DBT {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -547,12 +552,14 @@ pub unsafe fn dba_exists_db1(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_delete_db1(
+pub fn dba_delete_db1(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_db1_data = (*info).dbf as *mut dba_db1_data;
     let mut gkey: DBT = DBT {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -570,9 +577,11 @@ pub unsafe fn dba_delete_db1(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_firstkey_db1(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_firstkey_db1(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_db1_data = (*info).dbf as *mut dba_db1_data;
     let mut gkey: DBT = DBT {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -605,9 +614,11 @@ pub unsafe fn dba_firstkey_db1(mut info: *mut dba_info) -> *mut zend_string {
         ) as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_nextkey_db1(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_nextkey_db1(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_db1_data = (*info).dbf as *mut dba_db1_data;
     let mut gkey: DBT = DBT {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -640,6 +651,7 @@ pub unsafe fn dba_nextkey_db1(mut info: *mut dba_info) -> *mut zend_string {
         ) as *mut zend_string;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
 pub fn dba_optimize_db1(mut info: *mut dba_info) -> zend_result {
@@ -650,13 +662,15 @@ pub fn dba_sync_db1(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe fn dba_info_db1(
+pub fn dba_info_db1(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return _estrdup(
         b"Berkeley DB 1.85 emulation in DB4\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
 pub const RET_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const R_FIRST: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

@@ -352,7 +352,8 @@ static fpm_scoreboard: php_zend_helpers::SyncCell<*mut fpm_scoreboard_s> = php_z
 static fpm_scoreboard_i: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 static fpm_scoreboard_tick: php_zend_helpers::SyncCell<::core::ffi::c_float> = php_zend_helpers::SyncCell::new(0.);
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
+pub extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     fpm_scoreboard_tick.set(sysconf(_SC_CLK_TCK as ::core::ffi::c_int)
         as ::core::ffi::c_float);
@@ -418,6 +419,7 @@ pub unsafe extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
         wp = (*wp).next;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline]
 fn fpm_scoreboard_readers_decrement(
@@ -457,9 +459,10 @@ fn fpm_scoreboard_get_for_update(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_update_begin(
+pub extern "C" fn fpm_scoreboard_update_begin(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
+    unsafe {
     scoreboard = fpm_scoreboard_get_for_update(scoreboard);
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;
@@ -512,9 +515,10 @@ pub unsafe extern "C" fn fpm_scoreboard_update_begin(
             sched_yield();
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_update_commit(
+pub extern "C" fn fpm_scoreboard_update_commit(
     mut idle: ::core::ffi::c_int,
     mut active: ::core::ffi::c_int,
     mut lq: ::core::ffi::c_int,
@@ -526,6 +530,7 @@ pub unsafe extern "C" fn fpm_scoreboard_update_commit(
     mut action: ::core::ffi::c_int,
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
+    unsafe {
     scoreboard = fpm_scoreboard_get_for_update(scoreboard);
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;
@@ -607,9 +612,10 @@ pub unsafe extern "C" fn fpm_scoreboard_update_commit(
         &mut (*scoreboard).writer_active as *mut atomic_t,
         0 as ::core::ffi::c_ulong as atomic_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_update(
+pub extern "C" fn fpm_scoreboard_update(
     mut idle: ::core::ffi::c_int,
     mut active: ::core::ffi::c_int,
     mut lq: ::core::ffi::c_int,
@@ -621,6 +627,7 @@ pub unsafe extern "C" fn fpm_scoreboard_update(
     mut action: ::core::ffi::c_int,
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
+    unsafe {
     fpm_scoreboard_update_begin(scoreboard);
     fpm_scoreboard_update_commit(
         idle,
@@ -634,17 +641,21 @@ pub unsafe extern "C" fn fpm_scoreboard_update(
         action,
         scoreboard,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s {
+pub extern "C" fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s {
+    unsafe {
     return fpm_scoreboard.get();
+    }
 }
 #[inline]
-unsafe fn fpm_scoreboard_proc_get_ex(
+fn fpm_scoreboard_proc_get_ex(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut child_index: ::core::ffi::c_int,
     mut nprocs: ::core::ffi::c_uint,
 ) -> *mut fpm_scoreboard_proc_s {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return ::core::ptr::null_mut::<fpm_scoreboard_proc_s>();
     }
@@ -655,6 +666,7 @@ unsafe fn fpm_scoreboard_proc_get_ex(
     }
     return (&raw mut (*scoreboard).procs as *mut fpm_scoreboard_proc_s)
         .offset(child_index as isize) as *mut fpm_scoreboard_proc_s;
+    }
 }
 pub fn fpm_scoreboard_proc_get(
     mut scoreboard: *mut fpm_scoreboard_s,
@@ -671,9 +683,10 @@ pub fn fpm_scoreboard_proc_get(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_proc_get_from_child(
+pub extern "C" fn fpm_scoreboard_proc_get_from_child(
     mut child: *mut fpm_child_s,
 ) -> *mut fpm_scoreboard_proc_s {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = (*child).wp;
     let mut nprocs: ::core::ffi::c_uint = (*(*wp).config).pm_max_children
         as ::core::ffi::c_uint;
@@ -681,6 +694,7 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_get_from_child(
         as *mut fpm_scoreboard_s;
     let mut child_index: ::core::ffi::c_int = (*child).scoreboard_i;
     return fpm_scoreboard_proc_get_ex(scoreboard, child_index, nprocs);
+    }
 }
 pub fn fpm_scoreboard_acquire(
     mut scoreboard: *mut fpm_scoreboard_s,
@@ -736,10 +750,11 @@ pub fn fpm_scoreboard_release(mut scoreboard: *mut fpm_scoreboard_s) {
     fpm_scoreboard_readers_decrement(scoreboard);
     }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_copy(
+pub extern "C" fn fpm_scoreboard_copy(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut copy_procs: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_s {
+    unsafe {
     let mut scoreboard_copy: *mut fpm_scoreboard_s = ::core::ptr::null_mut::<
         fpm_scoreboard_s,
     >();
@@ -809,19 +824,23 @@ pub unsafe extern "C" fn fpm_scoreboard_copy(
     }
     fpm_scoreboard_release(scoreboard);
     return scoreboard_copy;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_free_copy(
+pub extern "C" fn fpm_scoreboard_free_copy(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) {
+    unsafe {
     free(scoreboard as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_proc_acquire(
+pub extern "C" fn fpm_scoreboard_proc_acquire(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut child_index: ::core::ffi::c_int,
     mut nohang: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_proc_s {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -833,11 +852,13 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_acquire(
         return ::core::ptr::null_mut::<fpm_scoreboard_proc_s>();
     }
     return proc_0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_proc_release(
+pub extern "C" fn fpm_scoreboard_proc_release(
     mut proc_0: *mut fpm_scoreboard_proc_s,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return;
     }
@@ -845,9 +866,11 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_release(
         &mut (*proc_0).c2rust_unnamed.lock as *mut atomic_t,
         0 as ::core::ffi::c_ulong as atomic_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_free(mut wp: *mut fpm_worker_pool_s) {
+pub extern "C" fn fpm_scoreboard_free(mut wp: *mut fpm_worker_pool_s) {
+    unsafe {
     let mut scoreboard_procs_size: size_t = 0;
     let mut scoreboard: *mut fpm_scoreboard_s = (*wp).scoreboard
         as *mut fpm_scoreboard_s;
@@ -867,12 +890,14 @@ pub unsafe extern "C" fn fpm_scoreboard_free(mut wp: *mut fpm_worker_pool_s) {
         (::core::mem::size_of::<fpm_scoreboard_s>() as size_t)
             .wrapping_add(scoreboard_procs_size),
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_child_use(
+pub extern "C" fn fpm_scoreboard_child_use(
     mut child: *mut fpm_child_s,
     mut pid: pid_t,
 ) {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -884,9 +909,11 @@ pub unsafe extern "C" fn fpm_scoreboard_child_use(
     }
     (*proc_0).pid = pid;
     (*proc_0).start_epoch = time(::core::ptr::null_mut::<time_t>());
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_proc_free(mut child: *mut fpm_child_s) {
+pub extern "C" fn fpm_scoreboard_proc_free(mut child: *mut fpm_child_s) {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = (*child).wp;
     let mut scoreboard: *mut fpm_scoreboard_s = (*wp).scoreboard
         as *mut fpm_scoreboard_s;
@@ -912,11 +939,13 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_free(mut child: *mut fpm_child_s) {
         );
     }
     (*scoreboard).free_proc = child_index;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_scoreboard_proc_alloc(
+pub extern "C" fn fpm_scoreboard_proc_alloc(
     mut child: *mut fpm_child_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut wp: *mut fpm_worker_pool_s = (*child).wp;
     let mut scoreboard: *mut fpm_scoreboard_s = (*wp).scoreboard
@@ -975,6 +1004,7 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_alloc(
         (*scoreboard).free_proc = i + 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_scoreboard_get_tick() -> ::core::ffi::c_float {
     return fpm_scoreboard_tick.get();

@@ -77,7 +77,8 @@ pub fn fpm_worker_pool_free_limit_extensions(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_worker_pool_free(mut wp: *mut fpm_worker_pool_s) {
+pub extern "C" fn fpm_worker_pool_free(mut wp: *mut fpm_worker_pool_s) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*wp).config.is_null()) {
         free((*wp).config as *mut ::core::ffi::c_void);
     }
@@ -95,6 +96,7 @@ pub unsafe extern "C" fn fpm_worker_pool_free(mut wp: *mut fpm_worker_pool_s) {
     }
     fpm_unix_free_socket_permissions(wp);
     free(wp as *mut ::core::ffi::c_void);
+    }
 }
 fn fpm_worker_pool_cleanup(
     mut which: ::core::ffi::c_int,
@@ -122,7 +124,8 @@ fn fpm_worker_pool_cleanup(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s {
+pub extern "C" fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s {
+    unsafe {
     let mut ret: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     ret = malloc(::core::mem::size_of::<fpm_worker_pool_s>() as size_t)
         as *mut fpm_worker_pool_s;
@@ -137,6 +140,7 @@ pub unsafe extern "C" fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s {
     (*ret).idle_spawn_rate = 1 as ::core::ffi::c_int;
     (*ret).log_fd = -(1 as ::core::ffi::c_int);
     return ret;
+    }
 }
 pub fn fpm_worker_pool_init_main() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int

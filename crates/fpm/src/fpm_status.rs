@@ -370,9 +370,10 @@ static fpm_status_ping_response: php_zend_helpers::SyncCell<*mut ::core::ffi::c_
     ::core::ffi::c_char,
 >() as *mut ::core::ffi::c_char);
 #[no_mangle]
-pub unsafe extern "C" fn fpm_status_init_child(
+pub extern "C" fn fpm_status_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(wp.is_null()) || php_zend_type_core::ptr_is_absent((*wp).config.is_null()) {
         zlog_ex(
             b"fpm_status_init_child\0" as *const u8 as *const ::core::ffi::c_char,
@@ -403,6 +404,7 @@ pub unsafe extern "C" fn fpm_status_init_child(
         fpm_status_ping_response.set(strdup((*(*wp).config).ping_response));
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn fpm_status_escape(
     mut str: *const ::core::ffi::c_char,
@@ -745,7 +747,8 @@ pub fn fpm_status_export_to_zval(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
+pub extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
+    unsafe {
     let mut scoreboard_p: *mut fpm_scoreboard_s = ::core::ptr::null_mut::<
         fpm_scoreboard_s,
     >();
@@ -1400,6 +1403,7 @@ pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const ENT_HTML_QUOTE_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ENT_HTML_DOC_XML1: ::core::ffi::c_int = 16 as ::core::ffi::c_int;

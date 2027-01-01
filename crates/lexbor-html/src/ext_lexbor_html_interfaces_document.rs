@@ -552,9 +552,10 @@ fn lxb_html_document_interface_create_handler(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_interface_create(
+pub extern "C" fn lxb_html_document_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_document_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     if php_zend_type_core::ptr_is_present(document.is_null()) {
@@ -594,11 +595,13 @@ pub unsafe extern "C" fn lxb_html_document_interface_create(
         return ::core::ptr::null_mut::<lxb_html_document_t>();
     }
     return doc as *mut lxb_html_document_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_interface_destroy(
+pub extern "C" fn lxb_html_document_interface_destroy(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_document_t {
+    unsafe {
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     if php_zend_type_core::ptr_is_absent(document.is_null()) {
         return ::core::ptr::null_mut::<lxb_html_document_t>();
@@ -609,33 +612,41 @@ pub unsafe extern "C" fn lxb_html_document_interface_destroy(
     }
     lxb_dom_document_destroy(doc);
     return ::core::ptr::null_mut::<lxb_html_document_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_create() -> *mut lxb_html_document_t {
+pub extern "C" fn lxb_html_document_create() -> *mut lxb_html_document_t {
+    unsafe {
     return lxb_html_document_interface_create(
         ::core::ptr::null_mut::<lxb_html_document_t>(),
     );
+    }
 }
-pub unsafe fn lxb_html_document_clean(
+pub fn lxb_html_document_clean(
     mut document: *mut lxb_html_document_t,
 ) {
+    unsafe {
     (*document).body = ::core::ptr::null_mut::<lxb_html_body_element_t>();
     (*document).head = ::core::ptr::null_mut::<lxb_html_head_element_t>();
     (*document).iframe_srcdoc = NULL;
     (*document).ready_state = LXB_HTML_DOCUMENT_READY_STATE_UNDEF;
     lxb_dom_document_clean(document as *mut lxb_dom_document_t);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_destroy(
+pub extern "C" fn lxb_html_document_destroy(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_document_t {
+    unsafe {
     return lxb_html_document_interface_destroy(document);
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_parse_chunk_begin(
+pub extern "C" fn lxb_html_document_parse_chunk_begin(
     mut document: *mut lxb_html_document_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*document).ready_state as ::core::ffi::c_uint
         != LXB_HTML_DOCUMENT_READY_STATE_UNDEF as ::core::ffi::c_int
             as ::core::ffi::c_uint
@@ -653,34 +664,40 @@ pub unsafe extern "C" fn lxb_html_document_parse_chunk_begin(
         (*document).dom_document.parser as *mut lxb_html_parser_t,
         document,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_parse_chunk(
+pub extern "C" fn lxb_html_document_parse_chunk(
     mut document: *mut lxb_html_document_t,
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_html_parse_chunk_process(
         (*document).dom_document.parser as *mut lxb_html_parser_t,
         html,
         size,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_parse_chunk_end(
+pub extern "C" fn lxb_html_document_parse_chunk_end(
     mut document: *mut lxb_html_document_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_html_parse_chunk_end(
         (*document).dom_document.parser as *mut lxb_html_parser_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_parse_fragment(
+pub extern "C" fn lxb_html_document_parse_fragment(
     mut document: *mut lxb_html_document_t,
     mut element: *mut lxb_dom_element_t,
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut parser: *mut lxb_html_parser_t = ::core::ptr::null_mut::<
         lxb_html_parser_t,
@@ -705,12 +722,14 @@ pub unsafe extern "C" fn lxb_html_document_parse_fragment(
     }
     (*document).opt = opt;
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_parse_fragment_chunk_begin(
+pub extern "C" fn lxb_html_document_parse_fragment_chunk_begin(
     mut document: *mut lxb_html_document_t,
     mut element: *mut lxb_dom_element_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut parser: *mut lxb_html_parser_t = ::core::ptr::null_mut::<
         lxb_html_parser_t,
@@ -726,31 +745,37 @@ pub unsafe extern "C" fn lxb_html_document_parse_fragment_chunk_begin(
         (*element).node.local_name as lxb_tag_id_t,
         (*element).node.ns as lxb_ns_id_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_parse_fragment_chunk(
+pub extern "C" fn lxb_html_document_parse_fragment_chunk(
     mut document: *mut lxb_html_document_t,
     mut html: *const lxb_char_t,
     mut size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_html_parse_fragment_chunk_process(
         (*document).dom_document.parser as *mut lxb_html_parser_t,
         html,
         size,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_document_parse_fragment_chunk_end(
+pub extern "C" fn lxb_html_document_parse_fragment_chunk_end(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     return lxb_html_parse_fragment_chunk_end(
         (*document).dom_document.parser as *mut lxb_html_parser_t,
     );
+    }
 }
 #[inline]
-unsafe fn lxb_html_document_parser_prepare(
+fn lxb_html_document_parser_prepare(
     mut document: *mut lxb_html_document_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     let mut parser: *mut lxb_html_parser_t = ::core::ptr::null_mut::<
@@ -774,6 +799,7 @@ unsafe fn lxb_html_document_parser_prepare(
         lxb_html_parser_clean((*doc).parser as *mut lxb_html_parser_t);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 

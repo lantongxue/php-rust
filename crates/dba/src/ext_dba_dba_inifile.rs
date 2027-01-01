@@ -304,10 +304,11 @@ use php_zend_helpers::zend_string_init;
 
 pub const DBA_PERSISTENT: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe fn dba_open_inifile(
+pub fn dba_open_inifile(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     (*info).dbf = inifile_alloc(
         (*info).fp,
         ((*info).mode as ::core::ffi::c_uint
@@ -320,6 +321,7 @@ pub unsafe fn dba_open_inifile(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 pub fn dba_close_inifile(mut info: *mut dba_info) {
     unsafe {
@@ -328,11 +330,12 @@ pub fn dba_close_inifile(mut info: *mut dba_info) {
     }
 }
 #[no_mangle]
-pub unsafe fn dba_fetch_inifile(
+pub fn dba_fetch_inifile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut inifile = (*info).dbf as *mut inifile;
     let mut ini_val: val_type = val_type {
         value: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -362,14 +365,16 @@ pub unsafe fn dba_fetch_inifile(
         inifile_val_free(&raw mut ini_val);
     }
     return fetched_val;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_update_inifile(
+pub fn dba_update_inifile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut inifile = (*info).dbf as *mut inifile;
     let mut ini_val: val_type = val_type {
         value: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -407,12 +412,14 @@ pub unsafe fn dba_update_inifile(
         1 => return FAILURE,
         0 | _ => return SUCCESS,
     };
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_exists_inifile(
+pub fn dba_exists_inifile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut inifile = (*info).dbf as *mut inifile;
     let mut ini_val: val_type = val_type {
         value: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -437,12 +444,14 @@ pub unsafe fn dba_exists_inifile(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_delete_inifile(
+pub fn dba_delete_inifile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut inifile = (*info).dbf as *mut inifile;
     let mut res: ::core::ffi::c_int = 0;
     let mut found: bool = false;
@@ -466,11 +475,13 @@ pub unsafe fn dba_delete_inifile(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_firstkey_inifile(
+pub fn dba_firstkey_inifile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut inifile = (*info).dbf as *mut inifile;
     if inifile_firstkey(dba) != 0 {
         let mut result: *mut ::core::ffi::c_char = inifile_key_string(
@@ -486,11 +497,13 @@ pub unsafe fn dba_firstkey_inifile(
     } else {
         return ::core::ptr::null_mut::<zend_string>()
     };
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_nextkey_inifile(
+pub fn dba_nextkey_inifile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut inifile = (*info).dbf as *mut inifile;
     if php_zend_type_core::ptr_is_absent((*dba).curr.key.group.is_null()) && php_zend_type_core::ptr_is_absent((*dba).curr.key.name.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
@@ -509,6 +522,7 @@ pub unsafe fn dba_nextkey_inifile(
     } else {
         return ::core::ptr::null_mut::<zend_string>()
     };
+    }
 }
 #[no_mangle]
 pub fn dba_optimize_inifile(mut info: *mut dba_info) -> zend_result {
@@ -519,11 +533,13 @@ pub fn dba_sync_inifile(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe fn dba_info_inifile(
+pub fn dba_info_inifile(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return _estrdup(inifile_version());
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

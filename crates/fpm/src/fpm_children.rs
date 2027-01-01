@@ -322,9 +322,10 @@ fn fpm_child_init(mut wp: *mut fpm_worker_pool_s) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_children_free(
+pub extern "C" fn fpm_children_free(
     mut child: *mut fpm_child_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut next: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     while php_zend_type_core::ptr_is_present(child.is_null()) {
         next = (*child).next;
@@ -332,6 +333,7 @@ pub unsafe extern "C" fn fpm_children_free(
         child = next;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn fpm_children_bury() {
     unsafe {
@@ -589,12 +591,13 @@ fn fpm_parent_resources_use(mut child: *mut fpm_child_s) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_children_make(
+pub extern "C" fn fpm_children_make(
     mut wp: *mut fpm_worker_pool_s,
     mut in_event_loop: ::core::ffi::c_int,
     mut nb_to_spawn: ::core::ffi::c_int,
     mut is_debug: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pid: pid_t = 0;
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     let mut max: ::core::ffi::c_int = 0;
@@ -706,11 +709,13 @@ pub unsafe extern "C" fn fpm_children_make(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_children_create_initial(
+pub extern "C" fn fpm_children_create_initial(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*(*wp).config).pm == PM_STYLE_ONDEMAND as ::core::ffi::c_int {
         (*wp).ondemand_event = malloc(::core::mem::size_of::<fpm_event_s>() as size_t)
             as *mut fpm_event_s as *mut fpm_event_s;
@@ -754,6 +759,7 @@ pub unsafe extern "C" fn fpm_children_create_initial(
         0 as ::core::ffi::c_int,
         1 as ::core::ffi::c_int,
     );
+    }
 }
 pub fn fpm_children_init_main() -> ::core::ffi::c_int {
     unsafe {

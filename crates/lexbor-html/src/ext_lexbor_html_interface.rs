@@ -6730,11 +6730,12 @@ static lxb_html_interface_res_destructor: php_zend_helpers::SyncStatic<[[lxb_dom
     ]
 });
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_interface_create(
+pub extern "C" fn lxb_html_interface_create(
     mut document: *mut lxb_html_document_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut domel: *mut lxb_dom_element_t = ::core::ptr::null_mut::<lxb_dom_element_t>();
     let mut unel: *mut lxb_html_unknown_element_t = ::core::ptr::null_mut::<
@@ -6765,6 +6766,7 @@ pub unsafe extern "C" fn lxb_html_interface_create(
     (*node).local_name = tag_id as uintptr_t;
     (*node).ns = ns as uintptr_t;
     return node as *mut ::core::ffi::c_void;
+    }
 }
 pub fn lxb_html_interface_clone(
     mut document: *mut lxb_dom_document_t,

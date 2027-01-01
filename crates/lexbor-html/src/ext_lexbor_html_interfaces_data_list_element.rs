@@ -142,9 +142,11 @@ pub fn lxb_html_data_list_element_interface_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_data_list_element_interface_destroy(
+pub extern "C" fn lxb_html_data_list_element_interface_destroy(
     mut data_list_element: *mut lxb_html_data_list_element_t,
 ) -> *mut lxb_html_data_list_element_t {
+    unsafe {
     lxb_dom_node_interface_destroy(data_list_element as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_html_data_list_element_t>();
+    }
 }

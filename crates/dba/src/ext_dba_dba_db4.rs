@@ -1608,10 +1608,11 @@ fn php_dba_db4_errcall_fcn(
     }
 }
 #[no_mangle]
-pub unsafe fn dba_open_db4(
+pub fn dba_open_db4(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut dbp: *mut DB = ::core::ptr::null_mut::<DB>();
     let mut type_0: DBTYPE = 0 as DBTYPE;
     let mut gmode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1830,6 +1831,7 @@ pub unsafe fn dba_open_db4(
         *error = db_strerror(err);
     }
     return FAILURE;
+    }
 }
 pub fn dba_close_db4(mut info: *mut dba_info) {
     unsafe {
@@ -1846,11 +1848,12 @@ pub fn dba_close_db4(mut info: *mut dba_info) {
     }
 }
 #[no_mangle]
-pub unsafe fn dba_fetch_db4(
+pub fn dba_fetch_db4(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
     let mut gval: DBT = __db_dbt {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -1909,14 +1912,16 @@ pub unsafe fn dba_fetch_db4(
         }
     }
     return fetched_value;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_update_db4(
+pub fn dba_update_db4(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
     let mut gval: DBT = __db_dbt {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -1971,12 +1976,14 @@ pub unsafe fn dba_update_db4(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_exists_db4(
+pub fn dba_exists_db4(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
     let mut gval: DBT = __db_dbt {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -2030,12 +2037,14 @@ pub unsafe fn dba_exists_db4(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_delete_db4(
+pub fn dba_delete_db4(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
     let mut gkey: DBT = __db_dbt {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -2065,9 +2074,11 @@ pub unsafe fn dba_delete_db4(
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_firstkey_db4(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_firstkey_db4(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
     if php_zend_type_core::ptr_is_present((*dba).cursor.is_null()) {
         (*(*dba).cursor).c_close.expect("non-null function pointer")((*dba).cursor);
@@ -2087,9 +2098,11 @@ pub unsafe fn dba_firstkey_db4(mut info: *mut dba_info) -> *mut zend_string {
         return ::core::ptr::null_mut::<zend_string>();
     }
     return dba_nextkey_db4(info);
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_nextkey_db4(mut info: *mut dba_info) -> *mut zend_string {
+pub fn dba_nextkey_db4(mut info: *mut dba_info) -> *mut zend_string {
+    unsafe {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
     let mut gkey: DBT = __db_dbt {
         data: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -2149,13 +2162,15 @@ pub unsafe fn dba_nextkey_db4(mut info: *mut dba_info) -> *mut zend_string {
         }
     }
     return key;
+    }
 }
 #[no_mangle]
 pub fn dba_optimize_db4(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe fn dba_sync_db4(mut info: *mut dba_info) -> zend_result {
+pub fn dba_sync_db4(mut info: *mut dba_info) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
     return (if (*(*dba).dbp)
         .sync
@@ -2165,16 +2180,19 @@ pub unsafe fn dba_sync_db4(mut info: *mut dba_info) -> zend_result {
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe fn dba_info_db4(
+pub fn dba_info_db4(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return _estrdup(
         b"Berkeley DB 5.3.28: (September  9, 2013)\0" as *const u8
             as *const ::core::ffi::c_char,
     );
+    }
 }
 pub const DB_DBT_MALLOC: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const DB_NEXT: ::core::ffi::c_int = 16 as ::core::ffi::c_int;

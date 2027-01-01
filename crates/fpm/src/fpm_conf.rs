@@ -1786,9 +1786,10 @@ fn fpm_worker_pool_config_alloc() -> *mut ::core::ffi::c_void {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_worker_pool_config_free(
+pub extern "C" fn fpm_worker_pool_config_free(
     mut wpc: *mut fpm_worker_pool_config_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut kv: *mut key_value_s = ::core::ptr::null_mut::<key_value_s>();
     let mut kv_next: *mut key_value_s = ::core::ptr::null_mut::<key_value_s>();
     free((*wpc).name as *mut ::core::ffi::c_void);
@@ -1841,6 +1842,7 @@ pub unsafe extern "C" fn fpm_worker_pool_config_free(
         kv = kv_next;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn fpm_conf_apply_kv_array_to_kv_array(
     mut src: *mut key_value_s,
@@ -4442,10 +4444,11 @@ fn fpm_conf_dump() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_conf_init_main(
+pub extern "C" fn fpm_conf_init_main(
     mut test_conf: ::core::ffi::c_int,
     mut force_daemon: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present((*fpm_globals.as_ptr()).prefix.is_null()) && php_zend_type_core::value_is_nonzero(*(*fpm_globals.as_ptr()).prefix as ::core::ffi::c_int) {
         if fpm_conf_is_dir((*fpm_globals.as_ptr()).prefix) == 0 {
@@ -4562,6 +4565,7 @@ pub unsafe extern "C" fn fpm_conf_init_main(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 use php_zend_helpers::zend_string_falloc;
 

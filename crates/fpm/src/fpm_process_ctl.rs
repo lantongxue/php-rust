@@ -449,10 +449,11 @@ fn fpm_pctl_action_last() {
     };
     }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_pctl_kill(
+pub extern "C" fn fpm_pctl_kill(
     mut pid: pid_t,
     mut how: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     match how {
         0 => {
@@ -473,6 +474,7 @@ pub unsafe extern "C" fn fpm_pctl_kill(
         _ => {}
     }
     return kill(pid as __pid_t, s);
+    }
 }
 pub fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
     unsafe {

@@ -308,7 +308,8 @@ pub fn inifile_version() -> *const ::core::ffi::c_char {
         as *const ::core::ffi::c_char;
 }
 #[no_mangle]
-pub unsafe extern "C" fn inifile_key_free(mut key: *mut key_type) {
+pub extern "C" fn inifile_key_free(mut key: *mut key_type) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*key).group.is_null()) {
         _efree((*key).group as *mut ::core::ffi::c_void);
     }
@@ -320,9 +321,11 @@ pub unsafe extern "C" fn inifile_key_free(mut key: *mut key_type) {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<key_type>() as size_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn inifile_val_free(mut val: *mut val_type) {
+pub extern "C" fn inifile_val_free(mut val: *mut val_type) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*val).value.is_null()) {
         _efree((*val).value as *mut ::core::ffi::c_void);
     }
@@ -331,6 +334,7 @@ pub unsafe extern "C" fn inifile_val_free(mut val: *mut val_type) {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<val_type>() as size_t,
     );
+    }
 }
 pub fn inifile_line_free(mut ln: *mut line_type) {
     unsafe {
@@ -450,10 +454,11 @@ pub fn inifile_alloc(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn inifile_free(
+pub extern "C" fn inifile_free(
     mut dba: *mut inifile,
     mut persistent: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(dba.is_null()) {
         inifile_line_free(&raw mut (*dba).curr);
         inifile_line_free(&raw mut (*dba).next);
@@ -463,11 +468,13 @@ pub unsafe extern "C" fn inifile_free(
             _efree(dba as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn inifile_key_split(
+pub extern "C" fn inifile_key_split(
     mut group_name: *const ::core::ffi::c_char,
 ) -> key_type {
+    unsafe {
     let mut key: key_type = key_type {
         group: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         name: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -493,11 +500,13 @@ pub unsafe extern "C" fn inifile_key_split(
         key.name = _estrdup(group_name);
     }
     return key;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn inifile_key_string(
+pub extern "C" fn inifile_key_string(
     mut key: *const key_type,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*key).group.is_null()) && *(*key).group as ::core::ffi::c_int != 0 {
         let mut result: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
@@ -519,6 +528,7 @@ pub unsafe extern "C" fn inifile_key_string(
     } else {
         return ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
+    }
 }
 fn etrim(
     mut str: *const ::core::ffi::c_char,
@@ -639,11 +649,12 @@ fn inifile_key_cmp(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn inifile_fetch(
+pub extern "C" fn inifile_fetch(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut skip: ::core::ffi::c_int,
 ) -> val_type {
+    unsafe {
     let mut ln: line_type = line_type {
         key: key_type {
             group: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -702,15 +713,19 @@ pub unsafe extern "C" fn inifile_fetch(
     inifile_line_free(&raw mut ln);
     (*dba).next.pos = _php_stream_tell((*dba).fp) as size_t;
     return ln.val;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn inifile_firstkey(mut dba: *mut inifile) -> ::core::ffi::c_int {
+pub extern "C" fn inifile_firstkey(mut dba: *mut inifile) -> ::core::ffi::c_int {
+    unsafe {
     inifile_line_free(&raw mut (*dba).curr);
     (*dba).curr.pos = 0 as size_t;
     return inifile_nextkey(dba);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn inifile_nextkey(mut dba: *mut inifile) -> ::core::ffi::c_int {
+pub extern "C" fn inifile_nextkey(mut dba: *mut inifile) -> ::core::ffi::c_int {
+    unsafe {
     let mut ln: line_type = line_type {
         key: key_type {
             group: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -733,6 +748,7 @@ pub unsafe extern "C" fn inifile_nextkey(mut dba: *mut inifile) -> ::core::ffi::
     inifile_line_free(&raw mut (*dba).curr);
     (*dba).curr = ln;
     return (php_zend_type_core::ptr_is_present(ln.key.group.is_null()) || php_zend_type_core::ptr_is_present(ln.key.name.is_null())) as ::core::ffi::c_int;
+    }
 }
 fn inifile_truncate(
     mut dba: *mut inifile,
@@ -1104,11 +1120,12 @@ fn inifile_delete_replace_append(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn inifile_delete_ex(
+pub extern "C" fn inifile_delete_ex(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut found: *mut bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return inifile_delete_replace_append(
         dba,
         key,
@@ -1116,13 +1133,15 @@ pub unsafe extern "C" fn inifile_delete_ex(
         0 as ::core::ffi::c_int,
         found,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn inifile_replace(
+pub extern "C" fn inifile_replace(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut value: *const val_type,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return inifile_delete_replace_append(
         dba,
         key,
@@ -1130,14 +1149,16 @@ pub unsafe extern "C" fn inifile_replace(
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<bool>(),
     );
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn inifile_append(
+pub extern "C" fn inifile_append(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut value: *const val_type,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return inifile_delete_replace_append(
         dba,
         key,
@@ -1145,6 +1166,7 @@ pub unsafe extern "C" fn inifile_append(
         1 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<bool>(),
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

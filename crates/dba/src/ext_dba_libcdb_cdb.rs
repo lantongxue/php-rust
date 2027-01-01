@@ -281,22 +281,27 @@ pub fn cdb_hash(
 }
 #[no_mangle]
 pub extern "C" fn cdb_free(mut c: *mut cdb) {}
-pub unsafe fn cdb_findstart(mut c: *mut cdb) {
+pub fn cdb_findstart(mut c: *mut cdb) {
+    unsafe {
     (*c).loop_0 = 0 as uint32;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdb_init(mut c: *mut cdb, mut fp: *mut php_stream) {
+pub extern "C" fn cdb_init(mut c: *mut cdb, mut fp: *mut php_stream) {
+    unsafe {
     cdb_free(c);
     cdb_findstart(c);
     (*c).fp = fp;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdb_read(
+pub extern "C" fn cdb_read(
     mut c: *mut cdb,
     mut buf: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
     mut pos: uint32,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if _php_stream_seek((*c).fp, pos as zend_off_t, 0 as ::core::ffi::c_int)
         == -(1 as ::core::ffi::c_int)
     {
@@ -322,13 +327,15 @@ pub unsafe extern "C" fn cdb_read(
         len = len.wrapping_sub(r as ::core::ffi::c_uint);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdb_findnext(
+pub extern "C" fn cdb_findnext(
     mut c: *mut cdb,
     mut key: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 8] = [0; 8];
     let mut pos: uint32 = 0;
     let mut u: uint32 = 0;
@@ -413,15 +420,18 @@ pub unsafe extern "C" fn cdb_findnext(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdb_find(
+pub extern "C" fn cdb_find(
     mut c: *mut cdb,
     mut key: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     cdb_findstart(c);
     return cdb_findnext(c, key, len);
+    }
 }
 pub fn cdb_version() -> *const ::core::ffi::c_char {
     return b"0.75, $Id: e694d6a6eb12f2bbad27f8ec7ebf3788257532d9 $\0" as *const u8

@@ -346,9 +346,10 @@ static fpm_log_stream: php_zend_helpers::SyncCell<zlog_stream> = php_zend_helper
     msg_final_suffix_len: 0,
 });
 #[no_mangle]
-pub unsafe extern "C" fn fpm_log_open(
+pub extern "C" fn fpm_log_open(
     mut reopen: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut ret: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut fd: ::core::ffi::c_int = 0;
@@ -403,11 +404,13 @@ pub unsafe extern "C" fn fpm_log_open(
         wp = (*wp).next;
     }
     return ret;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_log_init_child(
+pub extern "C" fn fpm_log_init_child(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(wp.is_null()) || php_zend_type_core::ptr_is_absent((*wp).config.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
@@ -453,11 +456,13 @@ pub unsafe extern "C" fn fpm_log_init_child(
         wp = (*wp).next;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fpm_log_write(
+pub extern "C" fn fpm_log_write(
     mut log_format: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut test: bool = false;
     let mut token: bool = false_0 != 0;
@@ -1175,6 +1180,7 @@ pub unsafe extern "C" fn fpm_log_write(
         zlog_stream_finish(stream);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn fpm_access_log_suppress(
     mut proc_0: *mut fpm_scoreboard_proc_s,
