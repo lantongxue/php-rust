@@ -7592,3 +7592,44 @@ NominalZifHandler 525；static mut 剩余以 extern 声明 434、
 Rust 化、module_entry 上移 sapi 评估；standard offset 320 起。
 可并行分片：dl 登记表、handler 按扩展、static mut 按 crate；
 应用验证推送单线。php-test 不刷新。
+
+## 第 200 轮（2027-01-01，module_entry 上移 sapi + globals SyncCell）
+b1 php_register_internal_extensions 上移 sapi 新模块
+internal_extensions（sapi 在所有扩展之上，67 表直引
+module_entry，删 main_sapi 57 处 extern static 声明；
+main 留 SyncCell hook，phpdbg/fpm 入口设置）09ccacec6
+offset320 双边同 39 过/1 跳。首验脚本正则误取 raw 留存。
+b2 module_entry 58 定义剥 no_mangle + SyncCell 化
+c893a02e7 offset360 双边同 40 过。
+b3 ansi_formats/maker_note_array 手工 SyncCell（DEF NO END
+尾巴清零）090af78ca offset400 双边同 39 过/1 跳；clean
+unsafe 剥离 10 全为已登记恢复面（opcache eg/hash SIMD/
+mbstring/zlib）首验失败留存净 0。
+b4 compiler_globals SyncCell（84 文件，锚点 ini_parser/
+jit [u8]/zend-helpers 保留 extern 声明+no_mangle，
+SyncCell 透明布局同符号）dbeb77395 offset440 双边同
+40 过；首验 ini_parser 锚点变体 10 错恢复留存。
+b5 executor_globals SyncCell（210 文件，锚点
+zend_execute/fibers/strtod/reflection/intl [u8]/jit_ir/
+zend-helpers 保留）7e66269bc offset480 双边同 39 过/1 跳；
+首验 zend-core 89 错+reflection 锚点逐波恢复留存；
+服务重启丢锁一次树完好重获 HELD 只续 b5。
+各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,165 持平（SyncCell 化不消
+unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
+static mut 690→568（-122）；no_mangle 2,663→2,606；
+extern "C" 2,962→2,961；transmute 1,908、
+transmute_const 975、export_name 83、*mut 241,570 持平；
+forbid 15+64、crate 98；VPS 剩 11G/target 2.0G。
+尚未真正纯 Rust。
+登记：dl 217 不变（静态 199/不做 6/评估 12），get_module
+仅 dl_test/skeleton；handler OptRustFn 2,475/
+NominalZifHandler 525；extern static 声明余约 309 处/
+180 名，globals SyncCell 法可续（basic_globals/
+zend_known_strings/fpm_worker_all_pools 等，锚点文件
+保留声明+no_mangle）。
+下一轮 dl 集成、handler 引用化、剩余 extern 值使用
+回调型 Rust 化、globals SyncCell 续；standard offset
+520 起。可并行分片：dl 登记表、handler 按扩展、
+globals 按名；应用验证推送单线。php-test 不刷新。
