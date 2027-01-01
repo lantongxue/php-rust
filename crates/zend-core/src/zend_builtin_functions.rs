@@ -13365,7 +13365,7 @@ pub unsafe fn register_class_stdClass() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"stdClass\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stdClass\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -13378,7 +13378,7 @@ pub unsafe fn register_class_stdClass() -> *mut zend_class_entry {
         ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES as uint32_t,
     );
     let mut attribute_name_AllowDynamicProperties_class_stdClass_0: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"AllowDynamicProperties\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
                 .wrapping_sub(1 as size_t),

@@ -3031,7 +3031,7 @@ pub unsafe extern "C" fn zend_call_function(
                     &raw mut (*func).op_array,
                     (*fci).retval,
                 );
-                if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
+                if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
                     zend_observer_fcall_begin(call);
                 }
                 (*zend_execute_ex.as_ptr()).expect("non-null function pointer")(call);
@@ -3041,7 +3041,7 @@ pub unsafe extern "C" fn zend_call_function(
                 (*call).prev_execute_data =
                     (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
                 (*executor_globals.as_ptr()).current_execute_data = call as *mut _zend_execute_data;
-                if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
+                if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
                     zend_observer_fcall_begin(call);
                 }
                 if (*zend_execute_internal.as_ptr()).is_none()
@@ -3056,7 +3056,7 @@ pub unsafe extern "C" fn zend_call_function(
                 } else {
                     (*zend_execute_internal.as_ptr()).expect("non-null function pointer")(call, (*fci).retval);
                 }
-                if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
+                if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
                     zend_observer_fcall_end(call, (*fci).retval);
                 }
                 (*executor_globals.as_ptr()).current_execute_data =

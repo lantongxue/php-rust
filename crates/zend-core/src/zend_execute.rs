@@ -1,3 +1,5 @@
+use crate::zend_observer::zend_observer_fcall_internal_function_extension;
+use crate::zend_observer::zend_observer_fcall_op_array_extension;
 use crate::zend_string::zend_one_char_string;
 use crate::zend_exceptions::zend_ce_error;
 use crate::zend_closures::zend_ce_closure;
@@ -293,8 +295,6 @@ extern "C" {
         lc_parent_name: *mut zend_string,
         key: *const zend_string,
     ) -> *mut zend_class_entry;
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-    static mut zend_observer_fcall_internal_function_extension: ::core::ffi::c_int;
     static zend_empty_array: HashTable;
 }
 pub type size_t = usize;
@@ -4060,9 +4060,9 @@ pub unsafe extern "C" fn zend_frameless_observed_call(mut execute_data: *mut zen
         }) as *mut *mut ::core::ffi::c_void)
             .offset(
                 (if crate::zend_type_core::value_is_not_one((*fbc).type_0 as ::core::ffi::c_int) {
-                    zend_observer_fcall_op_array_extension
+                    zend_observer_fcall_op_array_extension.get()
                 } else {
-                    zend_observer_fcall_internal_function_extension
+                    zend_observer_fcall_internal_function_extension.get()
                 }) as isize,
             ) as *mut *mut ::core::ffi::c_void as *mut zend_observer_fcall_begin_handler as *mut _,
     );
@@ -18412,7 +18412,7 @@ unsafe fn zend_dispatch_try_catch_finally_helper_SPEC(
             try_catch_offset = try_catch_offset.wrapping_sub(1);
         }
     }
-    if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
+    if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
         zend_observer_fcall_end(execute_data, ::core::ptr::null_mut::<zval>());
     }
     cleanup_live_vars(execute_data, op_num, 0 as uint32_t);
@@ -19321,9 +19321,9 @@ unsafe fn ZEND_FRAMELESS_ICALL_2_SPEC_OBSERVER_HANDLER(
                         as ::core::ffi::c_int
                         != 1 as ::core::ffi::c_int
                     {
-                        zend_observer_fcall_op_array_extension
+                        zend_observer_fcall_op_array_extension.get()
                     } else {
-                        zend_observer_fcall_internal_function_extension
+                        zend_observer_fcall_internal_function_extension.get()
                     }) as isize,
                 ) as *mut *mut ::core::ffi::c_void
                 as *mut zend_observer_fcall_begin_handler,
@@ -19551,9 +19551,9 @@ unsafe fn ZEND_FRAMELESS_ICALL_3_SPEC_OBSERVER_HANDLER(
                         as ::core::ffi::c_int
                         != 1 as ::core::ffi::c_int
                     {
-                        zend_observer_fcall_op_array_extension
+                        zend_observer_fcall_op_array_extension.get()
                     } else {
-                        zend_observer_fcall_internal_function_extension
+                        zend_observer_fcall_internal_function_extension.get()
                     }) as isize,
                 ) as *mut *mut ::core::ffi::c_void
                 as *mut zend_observer_fcall_begin_handler,
@@ -20521,9 +20521,9 @@ unsafe fn ZEND_FRAMELESS_ICALL_1_SPEC_OBSERVER_HANDLER(
                         as ::core::ffi::c_int
                         != 1 as ::core::ffi::c_int
                     {
-                        zend_observer_fcall_op_array_extension
+                        zend_observer_fcall_op_array_extension.get()
                     } else {
-                        zend_observer_fcall_internal_function_extension
+                        zend_observer_fcall_internal_function_extension.get()
                     }) as isize,
                 ) as *mut *mut ::core::ffi::c_void
                 as *mut zend_observer_fcall_begin_handler,
@@ -114773,9 +114773,9 @@ unsafe fn ZEND_FRAMELESS_ICALL_0_SPEC_OBSERVER_HANDLER(
                         as ::core::ffi::c_int
                         != 1 as ::core::ffi::c_int
                     {
-                        zend_observer_fcall_op_array_extension
+                        zend_observer_fcall_op_array_extension.get()
                     } else {
-                        zend_observer_fcall_internal_function_extension
+                        zend_observer_fcall_internal_function_extension.get()
                     }) as isize,
                 ) as *mut *mut ::core::ffi::c_void
                 as *mut zend_observer_fcall_begin_handler,
@@ -162175,7 +162175,7 @@ pub unsafe extern "C" fn zend_execute(
         executor_globals.current_execute_data as *mut zend_execute_data;
     i_init_code_execute_data(execute_data, op_array, return_value);
     if crate::zend_type_core::observer_extension_active(
-        zend_observer_fcall_op_array_extension,
+        zend_observer_fcall_op_array_extension.get(),
     ) {
         zend_observer_fcall_begin(execute_data as *mut _);
     }
@@ -176568,7 +176568,7 @@ unsafe fn zend_vm_get_opcode_handler_idx(
                     as uint32_t,
             );
             if crate::zend_type_core::flags_any_set(spec, SPEC_RULE_OBSERVER as uint32_t)
-                && zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)
+                && zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int)
             {
                 offset = offset.wrapping_add(2 as uint32_t);
             }
@@ -176595,7 +176595,7 @@ unsafe fn zend_vm_get_opcode_handler_idx(
             }
         } else if crate::zend_type_core::flags_any_set(spec, SPEC_RULE_OBSERVER as uint32_t) {
             offset = offset.wrapping_mul(2 as uint32_t);
-            if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
+            if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
                 offset = offset.wrapping_add(1 as uint32_t);
             }
         }
@@ -177223,9 +177223,9 @@ unsafe fn zend_observer_fcall_has_no_observers(
     }) as *mut zend_observer_fcall_begin_handler)
         .offset(
             (if (*function).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
-                zend_observer_fcall_op_array_extension
+                zend_observer_fcall_op_array_extension.get()
             } else {
-                zend_observer_fcall_internal_function_extension
+                zend_observer_fcall_internal_function_extension.get()
             }) as isize,
         );
     return zend_observer_handler_is_unobserved(*handler);

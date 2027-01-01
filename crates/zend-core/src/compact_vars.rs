@@ -740,7 +740,7 @@ pub unsafe fn zend_optimizer_compact_vars(mut op_array: *mut zend_op_array) {
         (*op_array).last_var = num_cvs as ::core::ffi::c_int;
     }
     (*op_array).T = num_tmps.wrapping_add(
-        (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int
+        (zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as uint32_t,
     );
     if use_heap2 {

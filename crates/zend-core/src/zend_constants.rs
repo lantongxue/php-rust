@@ -615,7 +615,7 @@ pub unsafe fn zend_register_null_constant(
     c.value.u1.type_info = IS_NULL as uint32_t;
     c.value.u2.constant_flags =
         crate::zend_type_core::const_flags_pack(flags, module_number);
-    c.name = zend_string_init_interned.expect("non-null function pointer")(
+    c.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         name,
         name_len,
         crate::zend_type_core::const_flags_persistent_arg(flags),
@@ -673,7 +673,7 @@ pub unsafe fn zend_register_bool_constant(
     c.value.u1.type_info = crate::zend_type_core::const_bool_type(bval) as uint32_t;
     c.value.u2.constant_flags =
         crate::zend_type_core::const_flags_pack(flags, module_number);
-    c.name = zend_string_init_interned.expect("non-null function pointer")(
+    c.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         name,
         name_len,
         crate::zend_type_core::const_flags_persistent_arg(flags),
@@ -706,7 +706,7 @@ pub unsafe extern "C" fn zend_register_long_constant(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     c.value.u2.constant_flags =
         crate::zend_type_core::const_flags_pack(flags, module_number);
-    c.name = zend_string_init_interned.expect("non-null function pointer")(
+    c.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         name,
         name_len,
         crate::zend_type_core::const_flags_persistent_arg(flags),
@@ -738,7 +738,7 @@ pub unsafe fn zend_register_double_constant(
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     c.value.u2.constant_flags =
         crate::zend_type_core::const_flags_pack(flags, module_number);
-    c.name = zend_string_init_interned.expect("non-null function pointer")(
+    c.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         name,
         name_len,
         crate::zend_type_core::const_flags_persistent_arg(flags),
@@ -767,7 +767,7 @@ pub unsafe fn zend_register_stringl_constant(
         attributes: ::core::ptr::null_mut::<HashTable>(),
     };
     let mut __z: *mut zval = &raw mut c.value;
-    let mut __s: *mut zend_string = zend_string_init_interned.expect("non-null function pointer")(
+    let mut __s: *mut zend_string = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         strval,
         strlen_0,
         crate::zend_type_core::const_flags_persistent_arg(flags),
@@ -777,7 +777,7 @@ pub unsafe fn zend_register_stringl_constant(
         crate::zend_type_core::const_string_type_info(zval_gc_flags((*__s).gc.u.type_info));
     c.value.u2.constant_flags =
         crate::zend_type_core::const_flags_pack(flags, module_number);
-    c.name = zend_string_init_interned.expect("non-null function pointer")(
+    c.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         name,
         name_len,
         crate::zend_type_core::const_flags_persistent_arg(flags),
@@ -1225,7 +1225,7 @@ pub unsafe fn zend_get_constant_ex(
             const_name_len,
             false,
         ) as *mut zend_string;
-        let mut class_name: *mut zend_string = zend_string_init_interned
+        let mut class_name: *mut zend_string = zend_string_init_interned.get()
             .expect("non-null function pointer")(
             name,
             class_name_len as size_t,

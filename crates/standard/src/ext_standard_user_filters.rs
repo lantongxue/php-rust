@@ -2528,7 +2528,7 @@ unsafe fn register_class_php_user_filter() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"php_user_filter\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"php_user_filter\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -2768,7 +2768,7 @@ unsafe fn register_class_StreamBucket() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"StreamBucket\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"StreamBucket\0" as *const u8 as *const ::core::ffi::c_char),
         true,

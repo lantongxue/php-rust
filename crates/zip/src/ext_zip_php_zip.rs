@@ -2284,7 +2284,7 @@ unsafe fn php_zip_register_prop_handler(
     hnd.read_const_char_func = read_char_func;
     hnd.read_int_func = read_int_func;
     hnd.type_0 = rettype;
-    str = zend_string_init_interned
+    str = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(name, strlen(name), true) as *mut zend_string;
@@ -16414,7 +16414,7 @@ unsafe fn register_class_ZipArchive(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16439,7 +16439,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z: *mut zval = &raw mut const_CREATE_value;
     (*__z).value.lval = 1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16468,7 +16468,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_0: *mut zval = &raw mut const_EXCL_value;
     (*__z_0).value.lval = 2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXCL_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXCL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16497,7 +16497,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_1: *mut zval = &raw mut const_CHECKCONS_value;
     (*__z_1).value.lval = 4 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CHECKCONS_name: *mut zend_string = zend_string_init_interned
+    let mut const_CHECKCONS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16526,7 +16526,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_2: *mut zval = &raw mut const_OVERWRITE_value;
     (*__z_2).value.lval = 8 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OVERWRITE_name: *mut zend_string = zend_string_init_interned
+    let mut const_OVERWRITE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16555,7 +16555,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_3: *mut zval = &raw mut const_RDONLY_value;
     (*__z_3).value.lval = 16 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_RDONLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_RDONLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16584,7 +16584,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_4: *mut zval = &raw mut const_FL_NOCASE_value;
     (*__z_4).value.lval = 1 as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_NOCASE_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_NOCASE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16613,7 +16613,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_5: *mut zval = &raw mut const_FL_NODIR_value;
     (*__z_5).value.lval = 2 as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_NODIR_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_NODIR_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16642,7 +16642,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_6: *mut zval = &raw mut const_FL_COMPRESSED_value;
     (*__z_6).value.lval = 4 as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_COMPRESSED_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_COMPRESSED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16671,7 +16671,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_7: *mut zval = &raw mut const_FL_UNCHANGED_value;
     (*__z_7).value.lval = 8 as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_UNCHANGED_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_UNCHANGED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16700,7 +16700,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_8: *mut zval = &raw mut const_FL_RECOMPRESS_value;
     (*__z_8).value.lval = 16 as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_RECOMPRESS_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_RECOMPRESS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16729,7 +16729,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_9: *mut zval = &raw mut const_FL_ENCRYPTED_value;
     (*__z_9).value.lval = 32 as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_ENCRYPTED_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_ENCRYPTED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16758,7 +16758,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_10: *mut zval = &raw mut const_FL_OVERWRITE_value;
     (*__z_10).value.lval = 8192 as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_OVERWRITE_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_OVERWRITE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16787,7 +16787,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_11: *mut zval = &raw mut const_FL_LOCAL_value;
     (*__z_11).value.lval = 256 as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_LOCAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_LOCAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16816,7 +16816,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_12: *mut zval = &raw mut const_FL_CENTRAL_value;
     (*__z_12).value.lval = 512 as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_CENTRAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_CENTRAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16845,7 +16845,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_13: *mut zval = &raw mut const_FL_ENC_GUESS_value;
     (*__z_13).value.lval = 0 as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_ENC_GUESS_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_ENC_GUESS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16874,7 +16874,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_14: *mut zval = &raw mut const_FL_ENC_RAW_value;
     (*__z_14).value.lval = 64 as zend_long;
     (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_ENC_RAW_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_ENC_RAW_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16903,7 +16903,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_15: *mut zval = &raw mut const_FL_ENC_STRICT_value;
     (*__z_15).value.lval = 128 as zend_long;
     (*__z_15).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_ENC_STRICT_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_ENC_STRICT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16932,7 +16932,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_16: *mut zval = &raw mut const_FL_ENC_UTF_8_value;
     (*__z_16).value.lval = 2048 as zend_long;
     (*__z_16).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_ENC_UTF_8_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_ENC_UTF_8_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16961,7 +16961,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_17: *mut zval = &raw mut const_FL_ENC_CP437_value;
     (*__z_17).value.lval = 4096 as zend_long;
     (*__z_17).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_ENC_CP437_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_ENC_CP437_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16991,7 +16991,7 @@ unsafe fn register_class_ZipArchive(
     (*__z_18).value.lval = ((1 as ::core::ffi::c_uint) << 30 as ::core::ffi::c_int)
         as zend_long;
     (*__z_18).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FL_OPEN_FILE_NOW_name: *mut zend_string = zend_string_init_interned
+    let mut const_FL_OPEN_FILE_NOW_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17020,7 +17020,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_19: *mut zval = &raw mut const_CM_DEFAULT_value;
     (*__z_19).value.lval = -(1 as ::core::ffi::c_int) as zend_long;
     (*__z_19).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_DEFAULT_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_DEFAULT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17049,7 +17049,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_20: *mut zval = &raw mut const_CM_STORE_value;
     (*__z_20).value.lval = 0 as zend_long;
     (*__z_20).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_STORE_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_STORE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17078,7 +17078,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_21: *mut zval = &raw mut const_CM_SHRINK_value;
     (*__z_21).value.lval = 1 as zend_long;
     (*__z_21).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_SHRINK_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_SHRINK_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17107,7 +17107,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_22: *mut zval = &raw mut const_CM_REDUCE_1_value;
     (*__z_22).value.lval = 2 as zend_long;
     (*__z_22).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_REDUCE_1_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_REDUCE_1_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17136,7 +17136,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_23: *mut zval = &raw mut const_CM_REDUCE_2_value;
     (*__z_23).value.lval = 3 as zend_long;
     (*__z_23).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_REDUCE_2_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_REDUCE_2_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17165,7 +17165,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_24: *mut zval = &raw mut const_CM_REDUCE_3_value;
     (*__z_24).value.lval = 4 as zend_long;
     (*__z_24).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_REDUCE_3_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_REDUCE_3_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17194,7 +17194,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_25: *mut zval = &raw mut const_CM_REDUCE_4_value;
     (*__z_25).value.lval = 5 as zend_long;
     (*__z_25).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_REDUCE_4_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_REDUCE_4_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17223,7 +17223,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_26: *mut zval = &raw mut const_CM_IMPLODE_value;
     (*__z_26).value.lval = 6 as zend_long;
     (*__z_26).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_IMPLODE_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_IMPLODE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17252,7 +17252,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_27: *mut zval = &raw mut const_CM_DEFLATE_value;
     (*__z_27).value.lval = 8 as zend_long;
     (*__z_27).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_DEFLATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_DEFLATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17281,7 +17281,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_28: *mut zval = &raw mut const_CM_DEFLATE64_value;
     (*__z_28).value.lval = 9 as zend_long;
     (*__z_28).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_DEFLATE64_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_DEFLATE64_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17310,7 +17310,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_29: *mut zval = &raw mut const_CM_PKWARE_IMPLODE_value;
     (*__z_29).value.lval = 10 as zend_long;
     (*__z_29).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_PKWARE_IMPLODE_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_PKWARE_IMPLODE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17339,7 +17339,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_30: *mut zval = &raw mut const_CM_BZIP2_value;
     (*__z_30).value.lval = 12 as zend_long;
     (*__z_30).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_BZIP2_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_BZIP2_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17368,7 +17368,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_31: *mut zval = &raw mut const_CM_LZMA_value;
     (*__z_31).value.lval = 14 as zend_long;
     (*__z_31).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_LZMA_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_LZMA_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17397,7 +17397,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_32: *mut zval = &raw mut const_CM_LZMA2_value;
     (*__z_32).value.lval = 33 as zend_long;
     (*__z_32).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_LZMA2_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_LZMA2_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17426,7 +17426,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_33: *mut zval = &raw mut const_CM_XZ_value;
     (*__z_33).value.lval = 95 as zend_long;
     (*__z_33).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_XZ_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_XZ_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17455,7 +17455,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_34: *mut zval = &raw mut const_CM_TERSE_value;
     (*__z_34).value.lval = 18 as zend_long;
     (*__z_34).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_TERSE_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_TERSE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17484,7 +17484,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_35: *mut zval = &raw mut const_CM_LZ77_value;
     (*__z_35).value.lval = 19 as zend_long;
     (*__z_35).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_LZ77_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_LZ77_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17513,7 +17513,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_36: *mut zval = &raw mut const_CM_WAVPACK_value;
     (*__z_36).value.lval = 97 as zend_long;
     (*__z_36).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_WAVPACK_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_WAVPACK_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17542,7 +17542,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_37: *mut zval = &raw mut const_CM_PPMD_value;
     (*__z_37).value.lval = 98 as zend_long;
     (*__z_37).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CM_PPMD_name: *mut zend_string = zend_string_init_interned
+    let mut const_CM_PPMD_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17571,7 +17571,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_38: *mut zval = &raw mut const_ER_OK_value;
     (*__z_38).value.lval = 0 as zend_long;
     (*__z_38).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_OK_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_OK_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17600,7 +17600,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_39: *mut zval = &raw mut const_ER_MULTIDISK_value;
     (*__z_39).value.lval = 1 as zend_long;
     (*__z_39).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_MULTIDISK_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_MULTIDISK_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17629,7 +17629,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_40: *mut zval = &raw mut const_ER_RENAME_value;
     (*__z_40).value.lval = 2 as zend_long;
     (*__z_40).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_RENAME_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_RENAME_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17658,7 +17658,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_41: *mut zval = &raw mut const_ER_CLOSE_value;
     (*__z_41).value.lval = 3 as zend_long;
     (*__z_41).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_CLOSE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_CLOSE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17687,7 +17687,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_42: *mut zval = &raw mut const_ER_SEEK_value;
     (*__z_42).value.lval = 4 as zend_long;
     (*__z_42).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_SEEK_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_SEEK_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17716,7 +17716,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_43: *mut zval = &raw mut const_ER_READ_value;
     (*__z_43).value.lval = 5 as zend_long;
     (*__z_43).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_READ_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_READ_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17745,7 +17745,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_44: *mut zval = &raw mut const_ER_WRITE_value;
     (*__z_44).value.lval = 6 as zend_long;
     (*__z_44).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_WRITE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_WRITE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17774,7 +17774,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_45: *mut zval = &raw mut const_ER_CRC_value;
     (*__z_45).value.lval = 7 as zend_long;
     (*__z_45).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_CRC_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_CRC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17803,7 +17803,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_46: *mut zval = &raw mut const_ER_ZIPCLOSED_value;
     (*__z_46).value.lval = 8 as zend_long;
     (*__z_46).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_ZIPCLOSED_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_ZIPCLOSED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17832,7 +17832,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_47: *mut zval = &raw mut const_ER_NOENT_value;
     (*__z_47).value.lval = 9 as zend_long;
     (*__z_47).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_NOENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_NOENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17861,7 +17861,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_48: *mut zval = &raw mut const_ER_EXISTS_value;
     (*__z_48).value.lval = 10 as zend_long;
     (*__z_48).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_EXISTS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_EXISTS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17890,7 +17890,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_49: *mut zval = &raw mut const_ER_OPEN_value;
     (*__z_49).value.lval = 11 as zend_long;
     (*__z_49).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_OPEN_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_OPEN_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17919,7 +17919,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_50: *mut zval = &raw mut const_ER_TMPOPEN_value;
     (*__z_50).value.lval = 12 as zend_long;
     (*__z_50).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_TMPOPEN_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_TMPOPEN_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17948,7 +17948,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_51: *mut zval = &raw mut const_ER_ZLIB_value;
     (*__z_51).value.lval = 13 as zend_long;
     (*__z_51).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_ZLIB_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_ZLIB_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17977,7 +17977,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_52: *mut zval = &raw mut const_ER_MEMORY_value;
     (*__z_52).value.lval = 14 as zend_long;
     (*__z_52).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_MEMORY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_MEMORY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18006,7 +18006,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_53: *mut zval = &raw mut const_ER_CHANGED_value;
     (*__z_53).value.lval = 15 as zend_long;
     (*__z_53).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_CHANGED_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_CHANGED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18035,7 +18035,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_54: *mut zval = &raw mut const_ER_COMPNOTSUPP_value;
     (*__z_54).value.lval = 16 as zend_long;
     (*__z_54).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_COMPNOTSUPP_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_COMPNOTSUPP_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18064,7 +18064,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_55: *mut zval = &raw mut const_ER_EOF_value;
     (*__z_55).value.lval = 17 as zend_long;
     (*__z_55).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_EOF_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_EOF_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18093,7 +18093,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_56: *mut zval = &raw mut const_ER_INVAL_value;
     (*__z_56).value.lval = 18 as zend_long;
     (*__z_56).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_INVAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_INVAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18122,7 +18122,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_57: *mut zval = &raw mut const_ER_NOZIP_value;
     (*__z_57).value.lval = 19 as zend_long;
     (*__z_57).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_NOZIP_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_NOZIP_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18151,7 +18151,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_58: *mut zval = &raw mut const_ER_INTERNAL_value;
     (*__z_58).value.lval = 20 as zend_long;
     (*__z_58).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_INTERNAL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_INTERNAL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18180,7 +18180,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_59: *mut zval = &raw mut const_ER_INCONS_value;
     (*__z_59).value.lval = 21 as zend_long;
     (*__z_59).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_INCONS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_INCONS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18209,7 +18209,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_60: *mut zval = &raw mut const_ER_REMOVE_value;
     (*__z_60).value.lval = 22 as zend_long;
     (*__z_60).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_REMOVE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_REMOVE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18238,7 +18238,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_61: *mut zval = &raw mut const_ER_DELETED_value;
     (*__z_61).value.lval = 23 as zend_long;
     (*__z_61).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_DELETED_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_DELETED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18267,7 +18267,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_62: *mut zval = &raw mut const_ER_ENCRNOTSUPP_value;
     (*__z_62).value.lval = 24 as zend_long;
     (*__z_62).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_ENCRNOTSUPP_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_ENCRNOTSUPP_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18296,7 +18296,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_63: *mut zval = &raw mut const_ER_RDONLY_value;
     (*__z_63).value.lval = 25 as zend_long;
     (*__z_63).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_RDONLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_RDONLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18325,7 +18325,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_64: *mut zval = &raw mut const_ER_NOPASSWD_value;
     (*__z_64).value.lval = 26 as zend_long;
     (*__z_64).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_NOPASSWD_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_NOPASSWD_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18354,7 +18354,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_65: *mut zval = &raw mut const_ER_WRONGPASSWD_value;
     (*__z_65).value.lval = 27 as zend_long;
     (*__z_65).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_WRONGPASSWD_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_WRONGPASSWD_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18383,7 +18383,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_66: *mut zval = &raw mut const_ER_OPNOTSUPP_value;
     (*__z_66).value.lval = 28 as zend_long;
     (*__z_66).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_OPNOTSUPP_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_OPNOTSUPP_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18412,7 +18412,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_67: *mut zval = &raw mut const_ER_INUSE_value;
     (*__z_67).value.lval = 29 as zend_long;
     (*__z_67).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_INUSE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_INUSE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18441,7 +18441,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_68: *mut zval = &raw mut const_ER_TELL_value;
     (*__z_68).value.lval = 30 as zend_long;
     (*__z_68).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_TELL_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_TELL_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18470,7 +18470,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_69: *mut zval = &raw mut const_ER_COMPRESSED_DATA_value;
     (*__z_69).value.lval = 31 as zend_long;
     (*__z_69).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_COMPRESSED_DATA_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_COMPRESSED_DATA_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18499,7 +18499,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_70: *mut zval = &raw mut const_ER_CANCELLED_value;
     (*__z_70).value.lval = 32 as zend_long;
     (*__z_70).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ER_CANCELLED_name: *mut zend_string = zend_string_init_interned
+    let mut const_ER_CANCELLED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18528,7 +18528,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_71: *mut zval = &raw mut const_AFL_RDONLY_value;
     (*__z_71).value.lval = 2 as zend_long;
     (*__z_71).u1.type_info = IS_LONG as uint32_t;
-    let mut const_AFL_RDONLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_AFL_RDONLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18557,7 +18557,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_72: *mut zval = &raw mut const_OPSYS_DOS_value;
     (*__z_72).value.lval = 0 as zend_long;
     (*__z_72).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_DOS_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_DOS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18586,7 +18586,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_73: *mut zval = &raw mut const_OPSYS_AMIGA_value;
     (*__z_73).value.lval = 0x1 as zend_long;
     (*__z_73).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_AMIGA_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_AMIGA_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18615,7 +18615,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_74: *mut zval = &raw mut const_OPSYS_OPENVMS_value;
     (*__z_74).value.lval = 0x2 as zend_long;
     (*__z_74).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_OPENVMS_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_OPENVMS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18644,7 +18644,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_75: *mut zval = &raw mut const_OPSYS_UNIX_value;
     (*__z_75).value.lval = 0x3 as zend_long;
     (*__z_75).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_UNIX_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_UNIX_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18673,7 +18673,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_76: *mut zval = &raw mut const_OPSYS_VM_CMS_value;
     (*__z_76).value.lval = 0x4 as zend_long;
     (*__z_76).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_VM_CMS_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_VM_CMS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18702,7 +18702,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_77: *mut zval = &raw mut const_OPSYS_ATARI_ST_value;
     (*__z_77).value.lval = 0x5 as zend_long;
     (*__z_77).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_ATARI_ST_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_ATARI_ST_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18731,7 +18731,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_78: *mut zval = &raw mut const_OPSYS_OS_2_value;
     (*__z_78).value.lval = 0x6 as zend_long;
     (*__z_78).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_OS_2_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_OS_2_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18760,7 +18760,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_79: *mut zval = &raw mut const_OPSYS_MACINTOSH_value;
     (*__z_79).value.lval = 0x7 as zend_long;
     (*__z_79).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_MACINTOSH_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_MACINTOSH_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18789,7 +18789,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_80: *mut zval = &raw mut const_OPSYS_Z_SYSTEM_value;
     (*__z_80).value.lval = 0x8 as zend_long;
     (*__z_80).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_Z_SYSTEM_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_Z_SYSTEM_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18818,7 +18818,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_81: *mut zval = &raw mut const_OPSYS_CPM_value;
     (*__z_81).value.lval = 0x9 as zend_long;
     (*__z_81).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_CPM_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_CPM_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18847,7 +18847,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_82: *mut zval = &raw mut const_OPSYS_WINDOWS_NTFS_value;
     (*__z_82).value.lval = 0xa as zend_long;
     (*__z_82).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_WINDOWS_NTFS_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_WINDOWS_NTFS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18876,7 +18876,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_83: *mut zval = &raw mut const_OPSYS_MVS_value;
     (*__z_83).value.lval = 0xb as zend_long;
     (*__z_83).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_MVS_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_MVS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18905,7 +18905,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_84: *mut zval = &raw mut const_OPSYS_VSE_value;
     (*__z_84).value.lval = 0xc as zend_long;
     (*__z_84).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_VSE_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_VSE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18934,7 +18934,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_85: *mut zval = &raw mut const_OPSYS_ACORN_RISC_value;
     (*__z_85).value.lval = 0xd as zend_long;
     (*__z_85).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_ACORN_RISC_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_ACORN_RISC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18963,7 +18963,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_86: *mut zval = &raw mut const_OPSYS_VFAT_value;
     (*__z_86).value.lval = 0xe as zend_long;
     (*__z_86).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_VFAT_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_VFAT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18992,7 +18992,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_87: *mut zval = &raw mut const_OPSYS_ALTERNATE_MVS_value;
     (*__z_87).value.lval = 0xf as zend_long;
     (*__z_87).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_ALTERNATE_MVS_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_ALTERNATE_MVS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19021,7 +19021,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_88: *mut zval = &raw mut const_OPSYS_BEOS_value;
     (*__z_88).value.lval = 0x10 as zend_long;
     (*__z_88).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_BEOS_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_BEOS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19050,7 +19050,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_89: *mut zval = &raw mut const_OPSYS_TANDEM_value;
     (*__z_89).value.lval = 0x11 as zend_long;
     (*__z_89).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_TANDEM_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_TANDEM_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19079,7 +19079,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_90: *mut zval = &raw mut const_OPSYS_OS_400_value;
     (*__z_90).value.lval = 0x12 as zend_long;
     (*__z_90).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_OS_400_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_OS_400_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19108,7 +19108,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_91: *mut zval = &raw mut const_OPSYS_OS_X_value;
     (*__z_91).value.lval = 0x13 as zend_long;
     (*__z_91).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_OS_X_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_OS_X_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19137,7 +19137,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_92: *mut zval = &raw mut const_OPSYS_DEFAULT_value;
     (*__z_92).value.lval = 0x3 as zend_long;
     (*__z_92).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPSYS_DEFAULT_name: *mut zend_string = zend_string_init_interned
+    let mut const_OPSYS_DEFAULT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19166,7 +19166,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_93: *mut zval = &raw mut const_EM_NONE_value;
     (*__z_93).value.lval = 0 as zend_long;
     (*__z_93).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EM_NONE_name: *mut zend_string = zend_string_init_interned
+    let mut const_EM_NONE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19195,7 +19195,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_94: *mut zval = &raw mut const_EM_TRAD_PKWARE_value;
     (*__z_94).value.lval = 1 as zend_long;
     (*__z_94).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EM_TRAD_PKWARE_name: *mut zend_string = zend_string_init_interned
+    let mut const_EM_TRAD_PKWARE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19224,7 +19224,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_95: *mut zval = &raw mut const_EM_AES_128_value;
     (*__z_95).value.lval = 0x101 as zend_long;
     (*__z_95).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EM_AES_128_name: *mut zend_string = zend_string_init_interned
+    let mut const_EM_AES_128_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19253,7 +19253,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_96: *mut zval = &raw mut const_EM_AES_192_value;
     (*__z_96).value.lval = 0x102 as zend_long;
     (*__z_96).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EM_AES_192_name: *mut zend_string = zend_string_init_interned
+    let mut const_EM_AES_192_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19282,7 +19282,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_97: *mut zval = &raw mut const_EM_AES_256_value;
     (*__z_97).value.lval = 0x103 as zend_long;
     (*__z_97).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EM_AES_256_name: *mut zend_string = zend_string_init_interned
+    let mut const_EM_AES_256_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19311,7 +19311,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_98: *mut zval = &raw mut const_EM_UNKNOWN_value;
     (*__z_98).value.lval = 0xffff as zend_long;
     (*__z_98).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EM_UNKNOWN_name: *mut zend_string = zend_string_init_interned
+    let mut const_EM_UNKNOWN_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19351,7 +19351,7 @@ unsafe fn register_class_ZipArchive(
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    let mut const_LIBZIP_VERSION_name: *mut zend_string = zend_string_init_interned
+    let mut const_LIBZIP_VERSION_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19380,7 +19380,7 @@ unsafe fn register_class_ZipArchive(
     let mut __z_100: *mut zval = &raw mut const_LENGTH_TO_END_value;
     (*__z_100).value.lval = 0 as zend_long;
     (*__z_100).u1.type_info = IS_LONG as uint32_t;
-    let mut const_LENGTH_TO_END_name: *mut zend_string = zend_string_init_interned
+    let mut const_LENGTH_TO_END_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

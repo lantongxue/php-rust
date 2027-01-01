@@ -322,7 +322,7 @@ unsafe fn register_class_LogicException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"LogicException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"LogicException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -475,7 +475,7 @@ unsafe fn register_class_BadFunctionCallException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"BadFunctionCallException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"BadFunctionCallException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -631,7 +631,7 @@ unsafe fn register_class_BadMethodCallException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"BadMethodCallException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"BadMethodCallException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -787,7 +787,7 @@ unsafe fn register_class_DomainException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DomainException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DomainException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -943,7 +943,7 @@ unsafe fn register_class_InvalidArgumentException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"InvalidArgumentException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"InvalidArgumentException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -1099,7 +1099,7 @@ unsafe fn register_class_LengthException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"LengthException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"LengthException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -1255,7 +1255,7 @@ unsafe fn register_class_OutOfRangeException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"OutOfRangeException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"OutOfRangeException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -1411,7 +1411,7 @@ unsafe fn register_class_RuntimeException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RuntimeException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RuntimeException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -1564,7 +1564,7 @@ unsafe fn register_class_OutOfBoundsException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"OutOfBoundsException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"OutOfBoundsException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -1720,7 +1720,7 @@ unsafe fn register_class_OverflowException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"OverflowException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"OverflowException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -1876,7 +1876,7 @@ unsafe fn register_class_RangeException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RangeException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RangeException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -2032,7 +2032,7 @@ unsafe fn register_class_UnderflowException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"UnderflowException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"UnderflowException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -2188,7 +2188,7 @@ unsafe fn register_class_UnexpectedValueException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"UnexpectedValueException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"UnexpectedValueException\0" as *const u8 as *const ::core::ffi::c_char),
         true,

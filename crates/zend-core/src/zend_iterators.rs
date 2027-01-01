@@ -355,7 +355,7 @@ pub unsafe fn zend_register_iterator_wrapper() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    (*zend_iterator_class_entry.as_ptr()).name = zend_string_init_interned.expect("non-null function pointer")(
+    (*zend_iterator_class_entry.as_ptr()).name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"__iterator_wrapper\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"__iterator_wrapper\0" as *const u8 as *const ::core::ffi::c_char),
         true,

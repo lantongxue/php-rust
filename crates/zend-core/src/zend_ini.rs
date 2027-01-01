@@ -690,7 +690,7 @@ pub unsafe fn zend_register_ini_entries_ex(
             _emalloc(::core::mem::size_of::<zend_ini_entry>() as size_t)
         }) as *mut zend_ini_entry;
         (*p).def = ini_entry;
-        (*p).name = zend_string_init_interned.expect("non-null function pointer")(
+        (*p).name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             (*ini_entry).name,
             (*ini_entry).name_length as size_t,
             true,
@@ -744,7 +744,7 @@ pub unsafe fn zend_register_ini_entries_ex(
             }
         } else {
             (*p).value = (if crate::zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
-                zend_string_init_interned.expect("non-null function pointer")(
+                (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
                     (*ini_entry).value,
                     (*ini_entry).value_length as size_t,
                     true,

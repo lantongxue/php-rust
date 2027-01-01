@@ -418,7 +418,7 @@ pub unsafe fn zend_optimize_temporary_variables(
     zend_arena_release(&raw mut (*ctx).arena, checkpoint);
     (*op_array).T = (max
         + 1 as ::core::ffi::c_int
-        + (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int))
+        + (zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int))
             as ::core::ffi::c_int) as uint32_t;
 }
 pub const ZEND_MM_CHUNK_SIZE: size_t =

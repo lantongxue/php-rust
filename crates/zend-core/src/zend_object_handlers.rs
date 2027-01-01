@@ -3755,7 +3755,7 @@ pub unsafe fn zend_get_call_trampoline_func(
     (*func).scope = (*fbc).common.scope;
     (*func).last_var = 0 as ::core::ffi::c_int;
     let mut min_T: uint32_t = (2 as ::core::ffi::c_int
-        + (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int))
+        + (zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int))
             as ::core::ffi::c_int) as uint32_t;
     (*func).T = if (*fbc).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
         if ((*fbc).op_array.last_var as uint32_t).wrapping_add((*fbc).op_array.T) > min_T {

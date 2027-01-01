@@ -3140,7 +3140,7 @@ static mut gc_destructor_fiber: zend_internal_function = {
     }
 };
 pub unsafe fn gc_init() {
-    gc_destructor_fiber.function_name = zend_string_init_interned
+    gc_destructor_fiber.function_name = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"gc_destructor_fiber\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"gc_destructor_fiber\0" as *const u8 as *const ::core::ffi::c_char),

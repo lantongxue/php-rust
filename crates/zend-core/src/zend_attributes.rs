@@ -3225,7 +3225,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Attribute\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Attribute\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -3247,7 +3247,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_TARGET_CLASS_value;
     (*__z).value.lval = ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TARGET_CLASS_name: *mut zend_string = zend_string_init_interned
+    let mut const_TARGET_CLASS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TARGET_CLASS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -3273,7 +3273,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_TARGET_FUNCTION_value;
     (*__z_0).value.lval = ((1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TARGET_FUNCTION_name: *mut zend_string = zend_string_init_interned
+    let mut const_TARGET_FUNCTION_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TARGET_FUNCTION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -3299,7 +3299,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_TARGET_METHOD_value;
     (*__z_1).value.lval = ((1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TARGET_METHOD_name: *mut zend_string = zend_string_init_interned
+    let mut const_TARGET_METHOD_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TARGET_METHOD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -3325,7 +3325,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_TARGET_PROPERTY_value;
     (*__z_2).value.lval = ((1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int) as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TARGET_PROPERTY_name: *mut zend_string = zend_string_init_interned
+    let mut const_TARGET_PROPERTY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TARGET_PROPERTY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -3351,7 +3351,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_TARGET_CLASS_CONSTANT_value;
     (*__z_3).value.lval = ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TARGET_CLASS_CONSTANT_name: *mut zend_string = zend_string_init_interned
+    let mut const_TARGET_CLASS_CONSTANT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TARGET_CLASS_CONSTANT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t).wrapping_sub(1 as size_t),
@@ -3377,7 +3377,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     let mut __z_4: *mut zval = &raw mut const_TARGET_PARAMETER_value;
     (*__z_4).value.lval = ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TARGET_PARAMETER_name: *mut zend_string = zend_string_init_interned
+    let mut const_TARGET_PARAMETER_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TARGET_PARAMETER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -3403,7 +3403,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     let mut __z_5: *mut zval = &raw mut const_TARGET_CONSTANT_value;
     (*__z_5).value.lval = ((1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int) as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TARGET_CONSTANT_name: *mut zend_string = zend_string_init_interned
+    let mut const_TARGET_CONSTANT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TARGET_CONSTANT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -3430,7 +3430,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     (*__z_6).value.lval = (((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int)
         - 1 as ::core::ffi::c_int) as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TARGET_ALL_name: *mut zend_string = zend_string_init_interned
+    let mut const_TARGET_ALL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TARGET_ALL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -3456,7 +3456,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
     let mut __z_7: *mut zval = &raw mut const_IS_REPEATABLE_value;
     (*__z_7).value.lval = ((1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int) as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IS_REPEATABLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_IS_REPEATABLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IS_REPEATABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -3497,7 +3497,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
         },
     );
     zend_string_release(property_flags_name as *mut zend_string);
-    let mut attribute_name_Attribute_class_Attribute_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Attribute_class_Attribute_0: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"Attribute\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -3658,7 +3658,7 @@ unsafe fn register_class_ReturnTypeWillChange() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ReturnTypeWillChange\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ReturnTypeWillChange\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -3673,7 +3673,7 @@ unsafe fn register_class_ReturnTypeWillChange() -> *mut zend_class_entry {
         ZEND_ACC_FINAL as uint32_t,
     );
     let mut attribute_name_Attribute_class_ReturnTypeWillChange_0: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"Attribute\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -3835,7 +3835,7 @@ unsafe fn register_class_AllowDynamicProperties() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"AllowDynamicProperties\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"AllowDynamicProperties\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -3850,7 +3850,7 @@ unsafe fn register_class_AllowDynamicProperties() -> *mut zend_class_entry {
         ZEND_ACC_FINAL as uint32_t,
     );
     let mut attribute_name_Attribute_class_AllowDynamicProperties_0: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"Attribute\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -4014,7 +4014,7 @@ unsafe fn register_class_SensitiveParameter() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4029,7 +4029,7 @@ unsafe fn register_class_SensitiveParameter() -> *mut zend_class_entry {
         (ZEND_ACC_FINAL | ZEND_ACC_NO_DYNAMIC_PROPERTIES) as uint32_t,
     );
     let mut attribute_name_Attribute_class_SensitiveParameter_0: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"Attribute\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -4191,7 +4191,7 @@ unsafe fn register_class_SensitiveParameterValue() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SensitiveParameterValue\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SensitiveParameterValue\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4374,7 +4374,7 @@ unsafe fn register_class_Override() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Override\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Override\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4388,7 +4388,7 @@ unsafe fn register_class_Override() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zend_class_entry>(),
         (ZEND_ACC_FINAL | ZEND_ACC_NO_DYNAMIC_PROPERTIES) as uint32_t,
     );
-    let mut attribute_name_Attribute_class_Override_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Attribute_class_Override_0: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"Attribute\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -4550,7 +4550,7 @@ unsafe fn register_class_Deprecated() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Deprecated\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Deprecated\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4605,7 +4605,7 @@ unsafe fn register_class_Deprecated() -> *mut zend_class_entry {
         },
     );
     let mut attribute_name_Attribute_class_Deprecated_0: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"Attribute\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -4770,7 +4770,7 @@ unsafe fn register_class_NoDiscard() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4804,7 +4804,7 @@ unsafe fn register_class_NoDiscard() -> *mut zend_class_entry {
                 as uint32_t,
         },
     );
-    let mut attribute_name_Attribute_class_NoDiscard_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Attribute_class_NoDiscard_0: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"Attribute\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -4967,7 +4967,7 @@ unsafe fn register_class_DelayedTargetValidation() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DelayedTargetValidation\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DelayedTargetValidation\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4980,7 +4980,7 @@ unsafe fn register_class_DelayedTargetValidation() -> *mut zend_class_entry {
         (ZEND_ACC_FINAL | ZEND_ACC_NO_DYNAMIC_PROPERTIES) as uint32_t,
     );
     let mut attribute_name_Attribute_class_DelayedTargetValidation_0: *mut zend_string =
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"Attribute\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),

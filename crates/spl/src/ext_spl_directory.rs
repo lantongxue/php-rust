@@ -11231,7 +11231,7 @@ unsafe fn register_class_SplFileInfo(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplFileInfo\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplFileInfo\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -11425,7 +11425,7 @@ unsafe fn register_class_DirectoryIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DirectoryIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DirectoryIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -11588,7 +11588,7 @@ unsafe fn register_class_FilesystemIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"FilesystemIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"FilesystemIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -11610,7 +11610,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z: *mut zval = &raw mut const_CURRENT_MODE_MASK_value;
     (*__z).value.lval = 0xf0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CURRENT_MODE_MASK_name: *mut zend_string = zend_string_init_interned
+    let mut const_CURRENT_MODE_MASK_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CURRENT_MODE_MASK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -11636,7 +11636,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_0: *mut zval = &raw mut const_CURRENT_AS_PATHNAME_value;
     (*__z_0).value.lval = 0x20 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CURRENT_AS_PATHNAME_name: *mut zend_string = zend_string_init_interned
+    let mut const_CURRENT_AS_PATHNAME_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CURRENT_AS_PATHNAME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -11662,7 +11662,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_1: *mut zval = &raw mut const_CURRENT_AS_FILEINFO_value;
     (*__z_1).value.lval = 0 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CURRENT_AS_FILEINFO_name: *mut zend_string = zend_string_init_interned
+    let mut const_CURRENT_AS_FILEINFO_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CURRENT_AS_FILEINFO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -11688,7 +11688,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_2: *mut zval = &raw mut const_CURRENT_AS_SELF_value;
     (*__z_2).value.lval = 0x10 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CURRENT_AS_SELF_name: *mut zend_string = zend_string_init_interned
+    let mut const_CURRENT_AS_SELF_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CURRENT_AS_SELF\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -11714,7 +11714,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_3: *mut zval = &raw mut const_KEY_MODE_MASK_value;
     (*__z_3).value.lval = 0xf00 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_KEY_MODE_MASK_name: *mut zend_string = zend_string_init_interned
+    let mut const_KEY_MODE_MASK_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"KEY_MODE_MASK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -11740,7 +11740,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_4: *mut zval = &raw mut const_KEY_AS_PATHNAME_value;
     (*__z_4).value.lval = 0 as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_KEY_AS_PATHNAME_name: *mut zend_string = zend_string_init_interned
+    let mut const_KEY_AS_PATHNAME_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"KEY_AS_PATHNAME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -11766,7 +11766,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_5: *mut zval = &raw mut const_FOLLOW_SYMLINKS_value;
     (*__z_5).value.lval = 0x4000 as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FOLLOW_SYMLINKS_name: *mut zend_string = zend_string_init_interned
+    let mut const_FOLLOW_SYMLINKS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FOLLOW_SYMLINKS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -11792,7 +11792,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_6: *mut zval = &raw mut const_KEY_AS_FILENAME_value;
     (*__z_6).value.lval = 0x100 as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_KEY_AS_FILENAME_name: *mut zend_string = zend_string_init_interned
+    let mut const_KEY_AS_FILENAME_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"KEY_AS_FILENAME\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -11818,7 +11818,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_7: *mut zval = &raw mut const_NEW_CURRENT_AND_KEY_value;
     (*__z_7).value.lval = (0x100 as ::core::ffi::c_int | 0 as ::core::ffi::c_int) as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_NEW_CURRENT_AND_KEY_name: *mut zend_string = zend_string_init_interned
+    let mut const_NEW_CURRENT_AND_KEY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"NEW_CURRENT_AND_KEY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -11844,7 +11844,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_8: *mut zval = &raw mut const_OTHER_MODE_MASK_value;
     (*__z_8).value.lval = 0x7000 as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OTHER_MODE_MASK_name: *mut zend_string = zend_string_init_interned
+    let mut const_OTHER_MODE_MASK_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"OTHER_MODE_MASK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -11870,7 +11870,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_9: *mut zval = &raw mut const_SKIP_DOTS_value;
     (*__z_9).value.lval = 0x1000 as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SKIP_DOTS_name: *mut zend_string = zend_string_init_interned
+    let mut const_SKIP_DOTS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"SKIP_DOTS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -11896,7 +11896,7 @@ unsafe fn register_class_FilesystemIterator(
     let mut __z_10: *mut zval = &raw mut const_UNIX_PATHS_value;
     (*__z_10).value.lval = 0x2000 as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_UNIX_PATHS_name: *mut zend_string = zend_string_init_interned
+    let mut const_UNIX_PATHS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"UNIX_PATHS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -12059,7 +12059,7 @@ unsafe fn register_class_RecursiveDirectoryIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RecursiveDirectoryIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RecursiveDirectoryIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -12223,7 +12223,7 @@ unsafe fn register_class_GlobIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"GlobIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"GlobIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -12384,7 +12384,7 @@ unsafe fn register_class_SplFileObject(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplFileObject\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplFileObject\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -12412,7 +12412,7 @@ unsafe fn register_class_SplFileObject(
     let mut __z: *mut zval = &raw mut const_DROP_NEW_LINE_value;
     (*__z).value.lval = 0x1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_NEW_LINE_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_NEW_LINE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_NEW_LINE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -12438,7 +12438,7 @@ unsafe fn register_class_SplFileObject(
     let mut __z_0: *mut zval = &raw mut const_READ_AHEAD_value;
     (*__z_0).value.lval = 0x2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_READ_AHEAD_name: *mut zend_string = zend_string_init_interned
+    let mut const_READ_AHEAD_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"READ_AHEAD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -12464,7 +12464,7 @@ unsafe fn register_class_SplFileObject(
     let mut __z_1: *mut zval = &raw mut const_SKIP_EMPTY_value;
     (*__z_1).value.lval = 0x4 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SKIP_EMPTY_name: *mut zend_string = zend_string_init_interned
+    let mut const_SKIP_EMPTY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"SKIP_EMPTY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -12490,7 +12490,7 @@ unsafe fn register_class_SplFileObject(
     let mut __z_2: *mut zval = &raw mut const_READ_CSV_value;
     (*__z_2).value.lval = 0x8 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_READ_CSV_name: *mut zend_string = zend_string_init_interned
+    let mut const_READ_CSV_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"READ_CSV\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
@@ -12652,7 +12652,7 @@ unsafe fn register_class_SplTempFileObject(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplTempFileObject\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplTempFileObject\0" as *const u8 as *const ::core::ffi::c_char),
         true,

@@ -1117,7 +1117,7 @@ unsafe fn register_class_UnitEnum() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"UnitEnum\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"UnitEnum\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -1271,7 +1271,7 @@ unsafe fn register_class_BackedEnum(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"BackedEnum\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"BackedEnum\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -2228,7 +2228,7 @@ unsafe fn zend_enum_register_func(
     (*zif).type_0 = ZEND_INTERNAL_FUNCTION as uint8_t;
     (*zif).module = (*executor_globals.as_ptr()).current_module;
     (*zif).scope = ce;
-    (*zif).T = (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int))
+    (*zif).T = (zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int))
         as ::core::ffi::c_int as uint32_t;
     if (*executor_globals.as_ptr()).active {
         if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
@@ -2646,7 +2646,7 @@ pub unsafe fn zend_register_internal_enum(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    tmp_ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    tmp_ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         name,
         strlen(name),
         true,
@@ -2980,7 +2980,7 @@ pub unsafe fn zend_enum_add_case_cstr(
     mut name: *const ::core::ffi::c_char,
     mut value: *mut zval,
 ) {
-    let mut name_str: *mut zend_string = zend_string_init_interned
+    let mut name_str: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         name, strlen(name), true
     ) as *mut zend_string;

@@ -4299,7 +4299,7 @@ unsafe fn register_class_SplDoublyLinkedList(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplDoublyLinkedList\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplDoublyLinkedList\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4329,7 +4329,7 @@ unsafe fn register_class_SplDoublyLinkedList(
     let mut __z: *mut zval = &raw mut const_IT_MODE_LIFO_value;
     (*__z).value.lval = 0x2 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IT_MODE_LIFO_name: *mut zend_string = zend_string_init_interned
+    let mut const_IT_MODE_LIFO_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IT_MODE_LIFO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -4355,7 +4355,7 @@ unsafe fn register_class_SplDoublyLinkedList(
     let mut __z_0: *mut zval = &raw mut const_IT_MODE_FIFO_value;
     (*__z_0).value.lval = 0 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IT_MODE_FIFO_name: *mut zend_string = zend_string_init_interned
+    let mut const_IT_MODE_FIFO_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IT_MODE_FIFO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -4381,7 +4381,7 @@ unsafe fn register_class_SplDoublyLinkedList(
     let mut __z_1: *mut zval = &raw mut const_IT_MODE_DELETE_value;
     (*__z_1).value.lval = 0x1 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IT_MODE_DELETE_name: *mut zend_string = zend_string_init_interned
+    let mut const_IT_MODE_DELETE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IT_MODE_DELETE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -4407,7 +4407,7 @@ unsafe fn register_class_SplDoublyLinkedList(
     let mut __z_2: *mut zval = &raw mut const_IT_MODE_KEEP_value;
     (*__z_2).value.lval = 0 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IT_MODE_KEEP_name: *mut zend_string = zend_string_init_interned
+    let mut const_IT_MODE_KEEP_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IT_MODE_KEEP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -4569,7 +4569,7 @@ unsafe fn register_class_SplQueue(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplQueue\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplQueue\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4727,7 +4727,7 @@ unsafe fn register_class_SplStack(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplStack\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplStack\0" as *const u8 as *const ::core::ffi::c_char),
         true,

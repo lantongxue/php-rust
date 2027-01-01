@@ -2835,7 +2835,7 @@ unsafe fn register_class_Fiber() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Fiber\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Fiber\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -2992,7 +2992,7 @@ unsafe fn register_class_FiberError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"FiberError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"FiberError\0" as *const u8 as *const ::core::ffi::c_char),
         true,

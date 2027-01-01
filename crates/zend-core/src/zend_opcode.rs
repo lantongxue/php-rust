@@ -2516,7 +2516,7 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
     (*compiler_globals.as_ptr()).context.opcodes_size = (*op_array).last;
     (*compiler_globals.as_ptr()).context.literals_size = (*op_array).last_literal;
     (*op_array).T = (*op_array).T.wrapping_add(
-        (zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int
+        (zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int
             as uint32_t,
     );
     (*op_array).fn_flags |= ZEND_ACC_DONE_PASS_TWO as uint32_t;

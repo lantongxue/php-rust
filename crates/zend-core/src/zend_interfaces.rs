@@ -3322,7 +3322,7 @@ unsafe fn register_class_Traversable() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Traversable\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Traversable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -3474,7 +3474,7 @@ unsafe fn register_class_IteratorAggregate(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"IteratorAggregate\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"IteratorAggregate\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -3633,7 +3633,7 @@ unsafe fn register_class_Iterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Iterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Iterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -3790,7 +3790,7 @@ unsafe fn register_class_ArrayAccess() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ArrayAccess\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ArrayAccess\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -3942,7 +3942,7 @@ unsafe fn register_class_Serializable() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Serializable\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Serializable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4094,7 +4094,7 @@ unsafe fn register_class_Countable() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Countable\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Countable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4246,7 +4246,7 @@ unsafe fn register_class_Stringable() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Stringable\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Stringable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4400,7 +4400,7 @@ unsafe fn register_class_InternalIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"InternalIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"InternalIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,

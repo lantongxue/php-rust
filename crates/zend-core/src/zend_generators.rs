@@ -1832,7 +1832,7 @@ pub unsafe fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
             zend_generator_restore_call_stack(generator);
         }
         (*(*generator).execute_data).opline = (*(*generator).execute_data).opline.offset(1);
-        if !(zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)) {
+        if !(zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int)) {
             (*zend_execute_ex.as_ptr()).expect("non-null function pointer")((*generator).execute_data);
         } else {
             zend_observer_generator_resume((*generator).execute_data);
@@ -3287,7 +3287,7 @@ unsafe fn register_class_Generator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Generator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Generator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -3446,7 +3446,7 @@ unsafe fn register_class_ClosedGeneratorException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ClosedGeneratorException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ClosedGeneratorException\0" as *const u8 as *const ::core::ffi::c_char),
         true,

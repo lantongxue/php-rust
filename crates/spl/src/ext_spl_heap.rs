@@ -5006,7 +5006,7 @@ unsafe fn register_class_SplPriorityQueue(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplPriorityQueue\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplPriorityQueue\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5034,7 +5034,7 @@ unsafe fn register_class_SplPriorityQueue(
     let mut __z: *mut zval = &raw mut const_EXTR_BOTH_value;
     (*__z).value.lval = 0x3 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXTR_BOTH_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXTR_BOTH_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXTR_BOTH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -5060,7 +5060,7 @@ unsafe fn register_class_SplPriorityQueue(
     let mut __z_0: *mut zval = &raw mut const_EXTR_PRIORITY_value;
     (*__z_0).value.lval = 0x2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXTR_PRIORITY_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXTR_PRIORITY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXTR_PRIORITY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -5086,7 +5086,7 @@ unsafe fn register_class_SplPriorityQueue(
     let mut __z_1: *mut zval = &raw mut const_EXTR_DATA_value;
     (*__z_1).value.lval = 0x1 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXTR_DATA_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXTR_DATA_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXTR_DATA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -5249,7 +5249,7 @@ unsafe fn register_class_SplHeap(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplHeap\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplHeap\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5413,7 +5413,7 @@ unsafe fn register_class_SplMinHeap(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplMinHeap\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplMinHeap\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5568,7 +5568,7 @@ unsafe fn register_class_SplMaxHeap(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplMaxHeap\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplMaxHeap\0" as *const u8 as *const ::core::ffi::c_char),
         true,

@@ -3562,7 +3562,7 @@ pub unsafe fn php_uri_object_handler_clone(
 pub unsafe fn php_uri_parser_register(
     mut uri_parser: *const php_uri_parser,
 ) -> zend_result {
-    let mut key: *mut zend_string = zend_string_init_interned.expect("non-null function pointer")(
+    let mut key: *mut zend_string = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         (*uri_parser).name,
         strlen((*uri_parser).name),
         true_0 != 0,
@@ -7225,7 +7225,7 @@ unsafe fn register_class_Uri_UriException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Uri\\UriException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Uri\\UriException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7381,7 +7381,7 @@ unsafe fn register_class_Uri_UriError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Uri\\UriError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Uri\\UriError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7537,7 +7537,7 @@ unsafe fn register_class_Uri_InvalidUriException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Uri\\InvalidUriException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Uri\\InvalidUriException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7709,7 +7709,7 @@ unsafe fn register_class_Uri_Rfc3986_Uri() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Uri\\Rfc3986\\Uri\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Uri\\Rfc3986\\Uri\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7879,7 +7879,7 @@ unsafe fn register_class_Uri_WhatWg_InvalidUrlException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Uri\\WhatWg\\InvalidUrlException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Uri\\WhatWg\\InvalidUrlException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -8211,7 +8211,7 @@ unsafe fn register_class_Uri_WhatWg_UrlValidationError() -> *mut zend_class_entr
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Uri\\WhatWg\\UrlValidationError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Uri\\WhatWg\\UrlValidationError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -8446,7 +8446,7 @@ unsafe fn register_class_Uri_WhatWg_Url() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Uri\\WhatWg\\Url\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Uri\\WhatWg\\Url\0" as *const u8 as *const ::core::ffi::c_char),
         true,

@@ -448,7 +448,7 @@ pub unsafe fn php_password_algo_register(
     mut ident: *const ::core::ffi::c_char,
     mut algo: *const php_password_algo,
 ) -> ::core::ffi::c_int {
-    let mut key: *mut zend_string = zend_string_init_interned
+    let mut key: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(ident, strlen(ident), true) as *mut zend_string;

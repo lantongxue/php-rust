@@ -378,7 +378,7 @@ pub unsafe fn zend_inline_hash_func(
 }
 pub static zend_new_interned_string: php_zend_helpers::SyncCell<zend_new_interned_string_func_t> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
-pub static mut zend_string_init_interned: zend_string_init_interned_func_t = None;
+pub static zend_string_init_interned: php_zend_helpers::SyncCell<zend_string_init_interned_func_t> = php_zend_helpers::SyncCell::new(None);
 pub static mut zend_string_init_existing_interned: zend_string_init_existing_interned_func_t = None;
 static mut interned_strings_permanent: HashTable = _zend_array {
     gc: _zend_refcounted_h {
@@ -582,10 +582,10 @@ pub unsafe fn zend_interned_strings_init() {
         zend_new_interned_string_permanent
            ,
     ));
-    zend_string_init_interned = Some(
+    zend_string_init_interned.set(Some(
         zend_string_init_interned_permanent
            ,
-    );
+    ));
     zend_string_init_existing_interned = Some(
         zend_string_init_existing_interned_permanent
            ,
@@ -1161,17 +1161,17 @@ pub unsafe fn zend_interned_strings_set_request_storage_handlers(
 pub unsafe fn zend_interned_strings_switch_storage(mut request: bool) {
     if request {
         zend_new_interned_string.set(interned_string_request_handler.get());
-        zend_string_init_interned = interned_string_init_request_handler.get();
+        zend_string_init_interned.set(interned_string_init_request_handler.get());
         zend_string_init_existing_interned = interned_string_init_existing_request_handler;
     } else {
         zend_new_interned_string.set(Some(
             zend_new_interned_string_permanent
                ,
         ));
-        zend_string_init_interned = Some(
+        zend_string_init_interned.set(Some(
             zend_string_init_interned_permanent
                ,
-        );
+        ));
         zend_string_init_existing_interned = Some(
             zend_string_init_existing_interned_permanent
                ,

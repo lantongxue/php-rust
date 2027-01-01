@@ -7018,7 +7018,7 @@ unsafe fn register_class_ArrayObject(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ArrayObject\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ArrayObject\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7048,7 +7048,7 @@ unsafe fn register_class_ArrayObject(
     let mut __z: *mut zval = &raw mut const_STD_PROP_LIST_value;
     (*__z).value.lval = 0x1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_STD_PROP_LIST_name: *mut zend_string = zend_string_init_interned
+    let mut const_STD_PROP_LIST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"STD_PROP_LIST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -7074,7 +7074,7 @@ unsafe fn register_class_ArrayObject(
     let mut __z_0: *mut zval = &raw mut const_ARRAY_AS_PROPS_value;
     (*__z_0).value.lval = 0x2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ARRAY_AS_PROPS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ARRAY_AS_PROPS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ARRAY_AS_PROPS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -7239,7 +7239,7 @@ unsafe fn register_class_ArrayIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ArrayIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ArrayIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7269,7 +7269,7 @@ unsafe fn register_class_ArrayIterator(
     let mut __z: *mut zval = &raw mut const_STD_PROP_LIST_value;
     (*__z).value.lval = 0x1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_STD_PROP_LIST_name: *mut zend_string = zend_string_init_interned
+    let mut const_STD_PROP_LIST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"STD_PROP_LIST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -7295,7 +7295,7 @@ unsafe fn register_class_ArrayIterator(
     let mut __z_0: *mut zval = &raw mut const_ARRAY_AS_PROPS_value;
     (*__z_0).value.lval = 0x2 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ARRAY_AS_PROPS_name: *mut zend_string = zend_string_init_interned
+    let mut const_ARRAY_AS_PROPS_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ARRAY_AS_PROPS\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -7458,7 +7458,7 @@ unsafe fn register_class_RecursiveArrayIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RecursiveArrayIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RecursiveArrayIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7485,7 +7485,7 @@ unsafe fn register_class_RecursiveArrayIterator(
     let mut __z: *mut zval = &raw mut const_CHILD_ARRAYS_ONLY_value;
     (*__z).value.lval = 0x4 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CHILD_ARRAYS_ONLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_CHILD_ARRAYS_ONLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CHILD_ARRAYS_ONLY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),

@@ -786,8 +786,7 @@ static zend_ce_graceful_exit: php_zend_helpers::SyncCell<zend_class_entry> = php
     },
 });
 #[no_mangle]
-pub static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()> =
-    None;
+pub static zend_throw_exception_hook: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_object, ()>> = php_zend_helpers::SyncCell::new(None);
 static mut default_exception_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1076,8 +1075,8 @@ pub unsafe fn zend_throw_exception_internal(mut exception: *mut zend_object) {
             crate::zend_type_core::throw_no_stack_frame_literal().as_ptr() as *const ::core::ffi::c_char,
         );
     }
-    if zend_throw_exception_hook.is_some() {
-        zend_throw_exception_hook.expect("non-null function pointer")(exception);
+    if (*zend_throw_exception_hook.as_ptr()).is_some() {
+        (*zend_throw_exception_hook.as_ptr()).expect("non-null function pointer")(exception);
     }
     if is_handle_exception_set() {
         return;
@@ -2430,7 +2429,7 @@ pub unsafe fn zend_register_default_exception() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    zend_ce_unwind_exit.name = zend_string_init_interned.expect("non-null function pointer")(
+    zend_ce_unwind_exit.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         crate::zend_type_core::unwind_exit_name().as_ptr() as *const ::core::ffi::c_char,
         strlen(crate::zend_type_core::unwind_exit_name().as_ptr() as *const ::core::ffi::c_char),
         true,
@@ -2443,7 +2442,7 @@ pub unsafe fn zend_register_default_exception() {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    (*zend_ce_graceful_exit.as_ptr()).name = zend_string_init_interned.expect("non-null function pointer")(
+    (*zend_ce_graceful_exit.as_ptr()).name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         crate::zend_type_core::graceful_exit_name().as_ptr() as *const ::core::ffi::c_char,
         strlen(crate::zend_type_core::graceful_exit_name().as_ptr() as *const ::core::ffi::c_char),
         true,
@@ -4252,7 +4251,7 @@ unsafe fn register_class_Throwable(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Throwable\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Throwable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4413,7 +4412,7 @@ unsafe fn register_class_Exception(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Exception\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Exception\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4730,7 +4729,7 @@ unsafe fn register_class_ErrorException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ErrorException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ErrorException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -4911,7 +4910,7 @@ unsafe fn register_class_Error(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Error\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"Error\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5225,7 +5224,7 @@ unsafe fn register_class_CompileError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"CompileError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"CompileError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5384,7 +5383,7 @@ unsafe fn register_class_ParseError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ParseError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ParseError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5546,7 +5545,7 @@ unsafe fn register_class_TypeError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"TypeError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"TypeError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5705,7 +5704,7 @@ unsafe fn register_class_ArgumentCountError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ArgumentCountError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ArgumentCountError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -5864,7 +5863,7 @@ unsafe fn register_class_ValueError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ValueError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ValueError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -6023,7 +6022,7 @@ unsafe fn register_class_ArithmeticError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ArithmeticError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ArithmeticError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -6182,7 +6181,7 @@ unsafe fn register_class_DivisionByZeroError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"DivisionByZeroError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"DivisionByZeroError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -6344,7 +6343,7 @@ unsafe fn register_class_UnhandledMatchError(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"UnhandledMatchError\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"UnhandledMatchError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -6503,7 +6502,7 @@ unsafe fn register_class_RequestParseBodyException(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RequestParseBodyException\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RequestParseBodyException\0" as *const u8 as *const ::core::ffi::c_char),
         true,

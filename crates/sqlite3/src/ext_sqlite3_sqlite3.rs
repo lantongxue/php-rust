@@ -10248,7 +10248,7 @@ unsafe fn register_class_SQLite3Exception(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SQLite3Exception\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SQLite3Exception\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -10402,7 +10402,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SQLite3\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SQLite3\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -10424,7 +10424,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_OK_value;
     (*__z).value.lval = 0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OK_name: *mut zend_string = zend_string_init_interned
+    let mut const_OK_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"OK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t).wrapping_sub(1 as size_t),
@@ -10450,7 +10450,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_DENY_value;
     (*__z_0).value.lval = 1 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DENY_name: *mut zend_string = zend_string_init_interned
+    let mut const_DENY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DENY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
@@ -10476,7 +10476,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_IGNORE_value;
     (*__z_1).value.lval = 2 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_IGNORE_name: *mut zend_string = zend_string_init_interned
+    let mut const_IGNORE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"IGNORE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -10502,7 +10502,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_CREATE_INDEX_value;
     (*__z_2).value.lval = 1 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_INDEX_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_INDEX_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CREATE_INDEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -10528,7 +10528,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_CREATE_TABLE_value;
     (*__z_3).value.lval = 2 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_TABLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_TABLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CREATE_TABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -10554,7 +10554,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_4: *mut zval = &raw mut const_CREATE_TEMP_INDEX_value;
     (*__z_4).value.lval = 3 as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_TEMP_INDEX_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_TEMP_INDEX_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CREATE_TEMP_INDEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -10580,7 +10580,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_5: *mut zval = &raw mut const_CREATE_TEMP_TABLE_value;
     (*__z_5).value.lval = 4 as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_TEMP_TABLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_TEMP_TABLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CREATE_TEMP_TABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -10606,7 +10606,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_6: *mut zval = &raw mut const_CREATE_TEMP_TRIGGER_value;
     (*__z_6).value.lval = 5 as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_TEMP_TRIGGER_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_TEMP_TRIGGER_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CREATE_TEMP_TRIGGER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -10632,7 +10632,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_7: *mut zval = &raw mut const_CREATE_TEMP_VIEW_value;
     (*__z_7).value.lval = 6 as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_TEMP_VIEW_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_TEMP_VIEW_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CREATE_TEMP_VIEW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -10658,7 +10658,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_8: *mut zval = &raw mut const_CREATE_TRIGGER_value;
     (*__z_8).value.lval = 7 as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_TRIGGER_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_TRIGGER_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CREATE_TRIGGER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -10684,7 +10684,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_9: *mut zval = &raw mut const_CREATE_VIEW_value;
     (*__z_9).value.lval = 8 as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_VIEW_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_VIEW_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CREATE_VIEW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -10710,7 +10710,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_10: *mut zval = &raw mut const_DELETE_value;
     (*__z_10).value.lval = 9 as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DELETE_name: *mut zend_string = zend_string_init_interned
+    let mut const_DELETE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DELETE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -10736,7 +10736,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_11: *mut zval = &raw mut const_DROP_INDEX_value;
     (*__z_11).value.lval = 10 as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_INDEX_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_INDEX_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_INDEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -10762,7 +10762,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_12: *mut zval = &raw mut const_DROP_TABLE_value;
     (*__z_12).value.lval = 11 as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_TABLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_TABLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_TABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -10788,7 +10788,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_13: *mut zval = &raw mut const_DROP_TEMP_INDEX_value;
     (*__z_13).value.lval = 12 as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_TEMP_INDEX_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_TEMP_INDEX_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_TEMP_INDEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -10814,7 +10814,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_14: *mut zval = &raw mut const_DROP_TEMP_TABLE_value;
     (*__z_14).value.lval = 13 as zend_long;
     (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_TEMP_TABLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_TEMP_TABLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_TEMP_TABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -10840,7 +10840,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_15: *mut zval = &raw mut const_DROP_TEMP_TRIGGER_value;
     (*__z_15).value.lval = 14 as zend_long;
     (*__z_15).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_TEMP_TRIGGER_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_TEMP_TRIGGER_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_TEMP_TRIGGER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t).wrapping_sub(1 as size_t),
@@ -10866,7 +10866,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_16: *mut zval = &raw mut const_DROP_TEMP_VIEW_value;
     (*__z_16).value.lval = 15 as zend_long;
     (*__z_16).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_TEMP_VIEW_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_TEMP_VIEW_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_TEMP_VIEW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -10892,7 +10892,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_17: *mut zval = &raw mut const_DROP_TRIGGER_value;
     (*__z_17).value.lval = 16 as zend_long;
     (*__z_17).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_TRIGGER_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_TRIGGER_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_TRIGGER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -10918,7 +10918,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_18: *mut zval = &raw mut const_DROP_VIEW_value;
     (*__z_18).value.lval = 17 as zend_long;
     (*__z_18).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_VIEW_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_VIEW_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_VIEW\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -10944,7 +10944,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_19: *mut zval = &raw mut const_INSERT_value;
     (*__z_19).value.lval = 18 as zend_long;
     (*__z_19).u1.type_info = IS_LONG as uint32_t;
-    let mut const_INSERT_name: *mut zend_string = zend_string_init_interned
+    let mut const_INSERT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"INSERT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -10970,7 +10970,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_20: *mut zval = &raw mut const_PRAGMA_value;
     (*__z_20).value.lval = 19 as zend_long;
     (*__z_20).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PRAGMA_name: *mut zend_string = zend_string_init_interned
+    let mut const_PRAGMA_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PRAGMA\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -10996,7 +10996,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_21: *mut zval = &raw mut const_READ_value;
     (*__z_21).value.lval = 20 as zend_long;
     (*__z_21).u1.type_info = IS_LONG as uint32_t;
-    let mut const_READ_name: *mut zend_string = zend_string_init_interned
+    let mut const_READ_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"READ\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
@@ -11022,7 +11022,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_22: *mut zval = &raw mut const_SELECT_value;
     (*__z_22).value.lval = 21 as zend_long;
     (*__z_22).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SELECT_name: *mut zend_string = zend_string_init_interned
+    let mut const_SELECT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"SELECT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -11048,7 +11048,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_23: *mut zval = &raw mut const_TRANSACTION_value;
     (*__z_23).value.lval = 22 as zend_long;
     (*__z_23).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TRANSACTION_name: *mut zend_string = zend_string_init_interned
+    let mut const_TRANSACTION_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TRANSACTION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -11074,7 +11074,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_24: *mut zval = &raw mut const_UPDATE_value;
     (*__z_24).value.lval = 23 as zend_long;
     (*__z_24).u1.type_info = IS_LONG as uint32_t;
-    let mut const_UPDATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_UPDATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"UPDATE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -11100,7 +11100,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_25: *mut zval = &raw mut const_ATTACH_value;
     (*__z_25).value.lval = 24 as zend_long;
     (*__z_25).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTACH_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTACH_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ATTACH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -11126,7 +11126,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_26: *mut zval = &raw mut const_DETACH_value;
     (*__z_26).value.lval = 25 as zend_long;
     (*__z_26).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DETACH_name: *mut zend_string = zend_string_init_interned
+    let mut const_DETACH_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DETACH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t).wrapping_sub(1 as size_t),
@@ -11152,7 +11152,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_27: *mut zval = &raw mut const_ALTER_TABLE_value;
     (*__z_27).value.lval = 26 as zend_long;
     (*__z_27).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ALTER_TABLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ALTER_TABLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ALTER_TABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -11178,7 +11178,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_28: *mut zval = &raw mut const_REINDEX_value;
     (*__z_28).value.lval = 27 as zend_long;
     (*__z_28).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REINDEX_name: *mut zend_string = zend_string_init_interned
+    let mut const_REINDEX_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"REINDEX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -11204,7 +11204,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_29: *mut zval = &raw mut const_ANALYZE_value;
     (*__z_29).value.lval = 28 as zend_long;
     (*__z_29).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ANALYZE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ANALYZE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ANALYZE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -11230,7 +11230,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_30: *mut zval = &raw mut const_CREATE_VTABLE_value;
     (*__z_30).value.lval = 29 as zend_long;
     (*__z_30).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CREATE_VTABLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_CREATE_VTABLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CREATE_VTABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -11256,7 +11256,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_31: *mut zval = &raw mut const_DROP_VTABLE_value;
     (*__z_31).value.lval = 30 as zend_long;
     (*__z_31).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DROP_VTABLE_name: *mut zend_string = zend_string_init_interned
+    let mut const_DROP_VTABLE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"DROP_VTABLE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -11282,7 +11282,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_32: *mut zval = &raw mut const_FUNCTION_value;
     (*__z_32).value.lval = 31 as zend_long;
     (*__z_32).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FUNCTION_name: *mut zend_string = zend_string_init_interned
+    let mut const_FUNCTION_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FUNCTION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
@@ -11308,7 +11308,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_33: *mut zval = &raw mut const_SAVEPOINT_value;
     (*__z_33).value.lval = 32 as zend_long;
     (*__z_33).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SAVEPOINT_name: *mut zend_string = zend_string_init_interned
+    let mut const_SAVEPOINT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"SAVEPOINT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -11334,7 +11334,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_34: *mut zval = &raw mut const_COPY_value;
     (*__z_34).value.lval = 0 as zend_long;
     (*__z_34).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COPY_name: *mut zend_string = zend_string_init_interned
+    let mut const_COPY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"COPY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
@@ -11360,7 +11360,7 @@ unsafe fn register_class_SQLite3() -> *mut zend_class_entry {
     let mut __z_35: *mut zval = &raw mut const_RECURSIVE_value;
     (*__z_35).value.lval = 33 as zend_long;
     (*__z_35).u1.type_info = IS_LONG as uint32_t;
-    let mut const_RECURSIVE_name: *mut zend_string = zend_string_init_interned
+    let mut const_RECURSIVE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"RECURSIVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -11520,7 +11520,7 @@ unsafe fn register_class_SQLite3Stmt() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SQLite3Stmt\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SQLite3Stmt\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -11542,7 +11542,7 @@ unsafe fn register_class_SQLite3Stmt() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_EXPLAIN_MODE_PREPARED_value;
     (*__z).value.lval = 0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXPLAIN_MODE_PREPARED_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXPLAIN_MODE_PREPARED_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXPLAIN_MODE_PREPARED\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t).wrapping_sub(1 as size_t),
@@ -11568,7 +11568,7 @@ unsafe fn register_class_SQLite3Stmt() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_EXPLAIN_MODE_EXPLAIN_value;
     (*__z_0).value.lval = 1 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXPLAIN_MODE_EXPLAIN_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXPLAIN_MODE_EXPLAIN_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXPLAIN_MODE_EXPLAIN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
@@ -11594,7 +11594,7 @@ unsafe fn register_class_SQLite3Stmt() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_EXPLAIN_MODE_EXPLAIN_QUERY_PLAN_value;
     (*__z_1).value.lval = 2 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_EXPLAIN_MODE_EXPLAIN_QUERY_PLAN_name: *mut zend_string = zend_string_init_interned
+    let mut const_EXPLAIN_MODE_EXPLAIN_QUERY_PLAN_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"EXPLAIN_MODE_EXPLAIN_QUERY_PLAN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t).wrapping_sub(1 as size_t),
@@ -11755,7 +11755,7 @@ unsafe fn register_class_SQLite3Result() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SQLite3Result\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SQLite3Result\0" as *const u8 as *const ::core::ffi::c_char),
         true,

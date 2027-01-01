@@ -1715,7 +1715,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
                         &raw mut tmp_prop_name,
                         &raw mut tmp_prop_name_len,
                     );
-                    unmangled = zend_string_init_interned
+                    unmangled = zend_string_init_interned.get()
                         .expect("non-null function pointer")(
                         tmp_prop_name,
                         tmp_prop_name_len,

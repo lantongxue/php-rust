@@ -5659,7 +5659,7 @@ pub unsafe extern "C" fn zend_register_functions(
     (*internal_function).type_0 = ZEND_INTERNAL_FUNCTION as uint8_t;
     (*internal_function).module = (*executor_globals.as_ptr()).current_module;
     if crate::zend_type_core::value_is_nonzero((*executor_globals.as_ptr()).active as ::core::ffi::c_int)
-        && zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)
+        && zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int)
     {
         (*internal_function).T = 1 as uint32_t;
     } else {
@@ -5676,7 +5676,7 @@ pub unsafe extern "C" fn zend_register_functions(
         fname_len = strlen((*ptr).fname);
         (*internal_function).handler = (*ptr).handler;
         (*internal_function).doc_comment = (if crate::zend_type_core::ptr_is_present((*ptr).doc_comment.is_null()) {
-            zend_string_init_interned.expect("non-null function pointer")(
+            (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
                 (*ptr).doc_comment,
                 strlen((*ptr).doc_comment),
                 true,
@@ -5684,7 +5684,7 @@ pub unsafe extern "C" fn zend_register_functions(
         } else {
             ::core::ptr::null_mut::<zend_string>()
         }) as *mut zend_string;
-        (*internal_function).function_name = zend_string_init_interned
+        (*internal_function).function_name = zend_string_init_interned.get()
             .expect("non-null function pointer")(
             (*ptr).fname,
             fname_len,
@@ -6012,7 +6012,7 @@ pub unsafe extern "C" fn zend_register_functions(
                         }
                         if crate::zend_type_core::value_is_one(num_types) {
                             let mut str: *mut zend_string =
-                                zend_string_init_interned.expect("non-null function pointer")(
+                                (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
                                     class_name,
                                     strlen(class_name),
                                     true,
@@ -6055,7 +6055,7 @@ pub unsafe extern "C" fn zend_register_functions(
                             loop {
                                 let mut end: *const ::core::ffi::c_char = strchr(start, '|' as i32);
                                 let mut str_0: *mut zend_string =
-                                    zend_string_init_interned.expect("non-null function pointer")(
+                                    (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
                                         start,
                                         if crate::zend_type_core::ptr_is_present(end.is_null()) {
                                             end.offset_from(start) as ::core::ffi::c_long as size_t
@@ -8179,7 +8179,7 @@ unsafe fn zend_is_callable_check_func(
         } else {
             scope = get_scope(frame);
         }
-        cname = zend_string_init_interned.expect("non-null function pointer")(
+        cname = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             &raw mut (*(*callable).value.str_0).val as *mut ::core::ffi::c_char,
             clen,
             false,
@@ -9715,7 +9715,7 @@ pub unsafe fn zend_declare_class_constant(
     }
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
-        key = zend_string_init_interned.expect("non-null function pointer")(
+        key = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             name,
             name_length,
             true,

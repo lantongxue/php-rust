@@ -1,3 +1,4 @@
+use php_zend_core::zend_exceptions::zend_throw_exception_hook;
 use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_closures::zend_ce_closure;
 use php_zend_core::zend_compile::executor_globals;
@@ -129,7 +130,6 @@ extern "C" {
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     static zend_pass_function: zend_internal_function;
-    static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2671,9 +2671,9 @@ unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
     }
 }
 pub unsafe fn xdebug_base_use_xdebug_throw_exception_hook() {
-    zend_throw_exception_hook = Some(
+    zend_throw_exception_hook.set(Some(
         xdebug_throw_exception_hook,
-    );
+    ));
 }
 pub unsafe fn zif_xdebug_set_time_limit(
     mut execute_data: *mut zend_execute_data,

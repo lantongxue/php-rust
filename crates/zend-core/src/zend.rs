@@ -1,3 +1,5 @@
+use crate::zend_exceptions::zend_throw_exception_hook;
+use crate::zend_string::zend_string_init_interned;
 use crate::zend_execute_API::zend_execute_internal;
 use crate::zend_execute_API::zend_execute_ex;
 use crate::zend_compile::zend_compile_string;
@@ -212,9 +214,7 @@ extern "C" {
     fn zend_is_executing() -> bool;
     static mut zend_ce_type_error: *mut zend_class_entry;
     static mut zend_ce_value_error: *mut zend_class_entry;
-    static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -2189,7 +2189,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
            ,
     )
        );
-    zend_throw_exception_hook = None;
+    zend_throw_exception_hook.set(None);
     gc_collect_cycles = Some(zend_gc_collect_cycles)
        ;
     zend_vm_init();
@@ -2255,7 +2255,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_startup_builtin_functions();
     zend_register_standard_constants();
     zend_register_auto_global(
-        zend_string_init_interned.expect("non-null function pointer")(
+        (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
             b"GLOBALS\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),

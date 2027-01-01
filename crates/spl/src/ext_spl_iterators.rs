@@ -12046,7 +12046,7 @@ unsafe fn register_class_EmptyIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"EmptyIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"EmptyIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -12205,7 +12205,7 @@ unsafe fn register_class_CallbackFilterIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"CallbackFilterIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"CallbackFilterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -12364,7 +12364,7 @@ unsafe fn register_class_RecursiveCallbackFilterIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RecursiveCallbackFilterIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RecursiveCallbackFilterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -12527,7 +12527,7 @@ unsafe fn register_class_RecursiveIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -12682,7 +12682,7 @@ unsafe fn register_class_RecursiveIteratorIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RecursiveIteratorIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RecursiveIteratorIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -12709,7 +12709,7 @@ unsafe fn register_class_RecursiveIteratorIterator(
     let mut __z: *mut zval = &raw mut const_LEAVES_ONLY_value;
     (*__z).value.lval = RIT_LEAVES_ONLY as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_LEAVES_ONLY_name: *mut zend_string = zend_string_init_interned
+    let mut const_LEAVES_ONLY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"LEAVES_ONLY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -12735,7 +12735,7 @@ unsafe fn register_class_RecursiveIteratorIterator(
     let mut __z_0: *mut zval = &raw mut const_SELF_FIRST_value;
     (*__z_0).value.lval = RIT_SELF_FIRST as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SELF_FIRST_name: *mut zend_string = zend_string_init_interned
+    let mut const_SELF_FIRST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"SELF_FIRST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -12761,7 +12761,7 @@ unsafe fn register_class_RecursiveIteratorIterator(
     let mut __z_1: *mut zval = &raw mut const_CHILD_FIRST_value;
     (*__z_1).value.lval = RIT_CHILD_FIRST as ::core::ffi::c_int as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CHILD_FIRST_name: *mut zend_string = zend_string_init_interned
+    let mut const_CHILD_FIRST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CHILD_FIRST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -12787,7 +12787,7 @@ unsafe fn register_class_RecursiveIteratorIterator(
     let mut __z_2: *mut zval = &raw mut const_CATCH_GET_CHILD_value;
     (*__z_2).value.lval = CIT_CATCH_GET_CHILD as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CATCH_GET_CHILD_name: *mut zend_string = zend_string_init_interned
+    let mut const_CATCH_GET_CHILD_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CATCH_GET_CHILD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -12949,7 +12949,7 @@ unsafe fn register_class_OuterIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"OuterIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"OuterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -13104,7 +13104,7 @@ unsafe fn register_class_IteratorIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"IteratorIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"IteratorIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -13267,7 +13267,7 @@ unsafe fn register_class_FilterIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"FilterIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"FilterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -13426,7 +13426,7 @@ unsafe fn register_class_RecursiveFilterIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RecursiveFilterIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RecursiveFilterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -13589,7 +13589,7 @@ unsafe fn register_class_ParentIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"ParentIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"ParentIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -13747,7 +13747,7 @@ unsafe fn register_class_SeekableIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SeekableIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SeekableIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -13902,7 +13902,7 @@ unsafe fn register_class_LimitIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"LimitIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"LimitIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -14063,7 +14063,7 @@ unsafe fn register_class_CachingIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"CachingIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"CachingIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -14092,7 +14092,7 @@ unsafe fn register_class_CachingIterator(
     let mut __z: *mut zval = &raw mut const_CALL_TOSTRING_value;
     (*__z).value.lval = CIT_CALL_TOSTRING as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CALL_TOSTRING_name: *mut zend_string = zend_string_init_interned
+    let mut const_CALL_TOSTRING_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CALL_TOSTRING\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t).wrapping_sub(1 as size_t),
@@ -14118,7 +14118,7 @@ unsafe fn register_class_CachingIterator(
     let mut __z_0: *mut zval = &raw mut const_CATCH_GET_CHILD_value;
     (*__z_0).value.lval = CIT_CATCH_GET_CHILD as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CATCH_GET_CHILD_name: *mut zend_string = zend_string_init_interned
+    let mut const_CATCH_GET_CHILD_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"CATCH_GET_CHILD\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -14144,7 +14144,7 @@ unsafe fn register_class_CachingIterator(
     let mut __z_1: *mut zval = &raw mut const_TOSTRING_USE_KEY_value;
     (*__z_1).value.lval = CIT_TOSTRING_USE_KEY as ::core::ffi::c_int as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TOSTRING_USE_KEY_name: *mut zend_string = zend_string_init_interned
+    let mut const_TOSTRING_USE_KEY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TOSTRING_USE_KEY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -14170,7 +14170,7 @@ unsafe fn register_class_CachingIterator(
     let mut __z_2: *mut zval = &raw mut const_TOSTRING_USE_CURRENT_value;
     (*__z_2).value.lval = CIT_TOSTRING_USE_CURRENT as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TOSTRING_USE_CURRENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_TOSTRING_USE_CURRENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TOSTRING_USE_CURRENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
@@ -14196,7 +14196,7 @@ unsafe fn register_class_CachingIterator(
     let mut __z_3: *mut zval = &raw mut const_TOSTRING_USE_INNER_value;
     (*__z_3).value.lval = CIT_TOSTRING_USE_INNER as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TOSTRING_USE_INNER_name: *mut zend_string = zend_string_init_interned
+    let mut const_TOSTRING_USE_INNER_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"TOSTRING_USE_INNER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t).wrapping_sub(1 as size_t),
@@ -14222,7 +14222,7 @@ unsafe fn register_class_CachingIterator(
     let mut __z_4: *mut zval = &raw mut const_FULL_CACHE_value;
     (*__z_4).value.lval = CIT_FULL_CACHE as ::core::ffi::c_int as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_FULL_CACHE_name: *mut zend_string = zend_string_init_interned
+    let mut const_FULL_CACHE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"FULL_CACHE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -14385,7 +14385,7 @@ unsafe fn register_class_RecursiveCachingIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RecursiveCachingIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RecursiveCachingIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -14548,7 +14548,7 @@ unsafe fn register_class_NoRewindIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"NoRewindIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"NoRewindIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -14706,7 +14706,7 @@ unsafe fn register_class_AppendIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"AppendIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"AppendIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -14864,7 +14864,7 @@ unsafe fn register_class_InfiniteIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"InfiniteIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"InfiniteIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -15022,7 +15022,7 @@ unsafe fn register_class_RegexIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RegexIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RegexIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -15044,7 +15044,7 @@ unsafe fn register_class_RegexIterator(
     let mut __z: *mut zval = &raw mut const_USE_KEY_value;
     (*__z).value.lval = REGIT_USE_KEY as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_USE_KEY_name: *mut zend_string = zend_string_init_interned
+    let mut const_USE_KEY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"USE_KEY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -15070,7 +15070,7 @@ unsafe fn register_class_RegexIterator(
     let mut __z_0: *mut zval = &raw mut const_INVERT_MATCH_value;
     (*__z_0).value.lval = REGIT_INVERTED as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_INVERT_MATCH_name: *mut zend_string = zend_string_init_interned
+    let mut const_INVERT_MATCH_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"INVERT_MATCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -15096,7 +15096,7 @@ unsafe fn register_class_RegexIterator(
     let mut __z_1: *mut zval = &raw mut const_MATCH_value;
     (*__z_1).value.lval = REGIT_MODE_MATCH as ::core::ffi::c_int as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_MATCH_name: *mut zend_string = zend_string_init_interned
+    let mut const_MATCH_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"MATCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
@@ -15122,7 +15122,7 @@ unsafe fn register_class_RegexIterator(
     let mut __z_2: *mut zval = &raw mut const_GET_MATCH_value;
     (*__z_2).value.lval = REGIT_MODE_GET_MATCH as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_GET_MATCH_name: *mut zend_string = zend_string_init_interned
+    let mut const_GET_MATCH_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"GET_MATCH\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -15148,7 +15148,7 @@ unsafe fn register_class_RegexIterator(
     let mut __z_3: *mut zval = &raw mut const_ALL_MATCHES_value;
     (*__z_3).value.lval = REGIT_MODE_ALL_MATCHES as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ALL_MATCHES_name: *mut zend_string = zend_string_init_interned
+    let mut const_ALL_MATCHES_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"ALL_MATCHES\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -15174,7 +15174,7 @@ unsafe fn register_class_RegexIterator(
     let mut __z_4: *mut zval = &raw mut const_SPLIT_value;
     (*__z_4).value.lval = REGIT_MODE_SPLIT as ::core::ffi::c_int as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SPLIT_name: *mut zend_string = zend_string_init_interned
+    let mut const_SPLIT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"SPLIT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
@@ -15200,7 +15200,7 @@ unsafe fn register_class_RegexIterator(
     let mut __z_5: *mut zval = &raw mut const_REPLACE_value;
     (*__z_5).value.lval = REGIT_MODE_REPLACE as ::core::ffi::c_int as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REPLACE_name: *mut zend_string = zend_string_init_interned
+    let mut const_REPLACE_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"REPLACE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -15388,7 +15388,7 @@ unsafe fn register_class_RecursiveRegexIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RecursiveRegexIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RecursiveRegexIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -15551,7 +15551,7 @@ unsafe fn register_class_RecursiveTreeIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"RecursiveTreeIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"RecursiveTreeIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -15573,7 +15573,7 @@ unsafe fn register_class_RecursiveTreeIterator(
     let mut __z: *mut zval = &raw mut const_BYPASS_CURRENT_value;
     (*__z).value.lval = RTIT_BYPASS_CURRENT as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BYPASS_CURRENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_BYPASS_CURRENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"BYPASS_CURRENT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -15599,7 +15599,7 @@ unsafe fn register_class_RecursiveTreeIterator(
     let mut __z_0: *mut zval = &raw mut const_BYPASS_KEY_value;
     (*__z_0).value.lval = RTIT_BYPASS_KEY as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BYPASS_KEY_name: *mut zend_string = zend_string_init_interned
+    let mut const_BYPASS_KEY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"BYPASS_KEY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t).wrapping_sub(1 as size_t),
@@ -15625,7 +15625,7 @@ unsafe fn register_class_RecursiveTreeIterator(
     let mut __z_1: *mut zval = &raw mut const_PREFIX_LEFT_value;
     (*__z_1).value.lval = 0 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PREFIX_LEFT_name: *mut zend_string = zend_string_init_interned
+    let mut const_PREFIX_LEFT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PREFIX_LEFT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t).wrapping_sub(1 as size_t),
@@ -15651,7 +15651,7 @@ unsafe fn register_class_RecursiveTreeIterator(
     let mut __z_2: *mut zval = &raw mut const_PREFIX_MID_HAS_NEXT_value;
     (*__z_2).value.lval = 1 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PREFIX_MID_HAS_NEXT_name: *mut zend_string = zend_string_init_interned
+    let mut const_PREFIX_MID_HAS_NEXT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PREFIX_MID_HAS_NEXT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -15677,7 +15677,7 @@ unsafe fn register_class_RecursiveTreeIterator(
     let mut __z_3: *mut zval = &raw mut const_PREFIX_MID_LAST_value;
     (*__z_3).value.lval = 2 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PREFIX_MID_LAST_name: *mut zend_string = zend_string_init_interned
+    let mut const_PREFIX_MID_LAST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PREFIX_MID_LAST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -15703,7 +15703,7 @@ unsafe fn register_class_RecursiveTreeIterator(
     let mut __z_4: *mut zval = &raw mut const_PREFIX_END_HAS_NEXT_value;
     (*__z_4).value.lval = 3 as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PREFIX_END_HAS_NEXT_name: *mut zend_string = zend_string_init_interned
+    let mut const_PREFIX_END_HAS_NEXT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PREFIX_END_HAS_NEXT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
@@ -15729,7 +15729,7 @@ unsafe fn register_class_RecursiveTreeIterator(
     let mut __z_5: *mut zval = &raw mut const_PREFIX_END_LAST_value;
     (*__z_5).value.lval = 4 as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PREFIX_END_LAST_name: *mut zend_string = zend_string_init_interned
+    let mut const_PREFIX_END_LAST_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PREFIX_END_LAST\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -15755,7 +15755,7 @@ unsafe fn register_class_RecursiveTreeIterator(
     let mut __z_6: *mut zval = &raw mut const_PREFIX_RIGHT_value;
     (*__z_6).value.lval = 5 as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PREFIX_RIGHT_name: *mut zend_string = zend_string_init_interned
+    let mut const_PREFIX_RIGHT_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"PREFIX_RIGHT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),

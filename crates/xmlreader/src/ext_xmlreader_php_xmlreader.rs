@@ -1007,7 +1007,7 @@ unsafe fn xmlreader_register_prop_handler(
     mut name_len: size_t,
     mut hnd: *const xmlreader_prop_handler,
 ) {
-    let mut str: *mut zend_string = zend_string_init_interned
+    let mut str: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(name, name_len, true_0 != 0)
         as *mut zend_string;
     zend_hash_add_new_ptr(
@@ -3010,7 +3010,7 @@ pub unsafe fn zim_XMLReader_expand(
 }
 static mut prev_zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
 pub unsafe fn xmlreader_fixup_temporaries() -> zend_result {
-    if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
+    if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
         (*xmlreader_open_fn.as_ptr()).T = (*xmlreader_open_fn.as_ptr()).T.wrapping_add(1);
         (*xmlreader_xml_fn.as_ptr()).T = (*xmlreader_xml_fn.as_ptr()).T.wrapping_add(1);
     }
@@ -6472,7 +6472,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6496,7 +6496,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_NONE_value;
     (*__z).value.lval = XML_READER_TYPE_NONE as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_NONE_name: *mut zend_string = zend_string_init_interned
+    let mut const_NONE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6525,7 +6525,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_0: *mut zval = &raw mut const_ELEMENT_value;
     (*__z_0).value.lval = XML_READER_TYPE_ELEMENT as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ELEMENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_ELEMENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6554,7 +6554,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_1: *mut zval = &raw mut const_ATTRIBUTE_value;
     (*__z_1).value.lval = XML_READER_TYPE_ATTRIBUTE as ::core::ffi::c_int as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATTRIBUTE_name: *mut zend_string = zend_string_init_interned
+    let mut const_ATTRIBUTE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6583,7 +6583,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_2: *mut zval = &raw mut const_TEXT_value;
     (*__z_2).value.lval = XML_READER_TYPE_TEXT as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TEXT_name: *mut zend_string = zend_string_init_interned
+    let mut const_TEXT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6612,7 +6612,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_3: *mut zval = &raw mut const_CDATA_value;
     (*__z_3).value.lval = XML_READER_TYPE_CDATA as ::core::ffi::c_int as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_CDATA_name: *mut zend_string = zend_string_init_interned
+    let mut const_CDATA_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6642,7 +6642,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     (*__z_4).value.lval = XML_READER_TYPE_ENTITY_REFERENCE as ::core::ffi::c_int
         as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ENTITY_REF_name: *mut zend_string = zend_string_init_interned
+    let mut const_ENTITY_REF_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6671,7 +6671,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_5: *mut zval = &raw mut const_ENTITY_value;
     (*__z_5).value.lval = XML_READER_TYPE_ENTITY as ::core::ffi::c_int as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ENTITY_name: *mut zend_string = zend_string_init_interned
+    let mut const_ENTITY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6701,7 +6701,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     (*__z_6).value.lval = XML_READER_TYPE_PROCESSING_INSTRUCTION as ::core::ffi::c_int
         as zend_long;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PI_name: *mut zend_string = zend_string_init_interned
+    let mut const_PI_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6730,7 +6730,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_7: *mut zval = &raw mut const_COMMENT_value;
     (*__z_7).value.lval = XML_READER_TYPE_COMMENT as ::core::ffi::c_int as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMMENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_COMMENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6759,7 +6759,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_8: *mut zval = &raw mut const_DOC_value;
     (*__z_8).value.lval = XML_READER_TYPE_DOCUMENT as ::core::ffi::c_int as zend_long;
     (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOC_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOC_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6789,7 +6789,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     (*__z_9).value.lval = XML_READER_TYPE_DOCUMENT_TYPE as ::core::ffi::c_int
         as zend_long;
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOC_TYPE_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOC_TYPE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6819,7 +6819,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     (*__z_10).value.lval = XML_READER_TYPE_DOCUMENT_FRAGMENT as ::core::ffi::c_int
         as zend_long;
     (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DOC_FRAGMENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_DOC_FRAGMENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6848,7 +6848,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_11: *mut zval = &raw mut const_NOTATION_value;
     (*__z_11).value.lval = XML_READER_TYPE_NOTATION as ::core::ffi::c_int as zend_long;
     (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_NOTATION_name: *mut zend_string = zend_string_init_interned
+    let mut const_NOTATION_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6877,7 +6877,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_12: *mut zval = &raw mut const_WHITESPACE_value;
     (*__z_12).value.lval = XML_READER_TYPE_WHITESPACE as ::core::ffi::c_int as zend_long;
     (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_WHITESPACE_name: *mut zend_string = zend_string_init_interned
+    let mut const_WHITESPACE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6907,7 +6907,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     (*__z_13).value.lval = XML_READER_TYPE_SIGNIFICANT_WHITESPACE as ::core::ffi::c_int
         as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SIGNIFICANT_WHITESPACE_name: *mut zend_string = zend_string_init_interned
+    let mut const_SIGNIFICANT_WHITESPACE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6937,7 +6937,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     (*__z_14).value.lval = XML_READER_TYPE_END_ELEMENT as ::core::ffi::c_int
         as zend_long;
     (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_END_ELEMENT_name: *mut zend_string = zend_string_init_interned
+    let mut const_END_ELEMENT_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6966,7 +6966,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_15: *mut zval = &raw mut const_END_ENTITY_value;
     (*__z_15).value.lval = XML_READER_TYPE_END_ENTITY as ::core::ffi::c_int as zend_long;
     (*__z_15).u1.type_info = IS_LONG as uint32_t;
-    let mut const_END_ENTITY_name: *mut zend_string = zend_string_init_interned
+    let mut const_END_ENTITY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -6996,7 +6996,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     (*__z_16).value.lval = XML_READER_TYPE_XML_DECLARATION as ::core::ffi::c_int
         as zend_long;
     (*__z_16).u1.type_info = IS_LONG as uint32_t;
-    let mut const_XML_DECLARATION_name: *mut zend_string = zend_string_init_interned
+    let mut const_XML_DECLARATION_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7025,7 +7025,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_17: *mut zval = &raw mut const_LOADDTD_value;
     (*__z_17).value.lval = XML_PARSER_LOADDTD as ::core::ffi::c_int as zend_long;
     (*__z_17).u1.type_info = IS_LONG as uint32_t;
-    let mut const_LOADDTD_name: *mut zend_string = zend_string_init_interned
+    let mut const_LOADDTD_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7054,7 +7054,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_18: *mut zval = &raw mut const_DEFAULTATTRS_value;
     (*__z_18).value.lval = XML_PARSER_DEFAULTATTRS as ::core::ffi::c_int as zend_long;
     (*__z_18).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DEFAULTATTRS_name: *mut zend_string = zend_string_init_interned
+    let mut const_DEFAULTATTRS_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7083,7 +7083,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_19: *mut zval = &raw mut const_VALIDATE_value;
     (*__z_19).value.lval = XML_PARSER_VALIDATE as ::core::ffi::c_int as zend_long;
     (*__z_19).u1.type_info = IS_LONG as uint32_t;
-    let mut const_VALIDATE_name: *mut zend_string = zend_string_init_interned
+    let mut const_VALIDATE_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7112,7 +7112,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut __z_20: *mut zval = &raw mut const_SUBST_ENTITIES_value;
     (*__z_20).value.lval = XML_PARSER_SUBST_ENTITIES as ::core::ffi::c_int as zend_long;
     (*__z_20).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SUBST_ENTITIES_name: *mut zend_string = zend_string_init_interned
+    let mut const_SUBST_ENTITIES_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

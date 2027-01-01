@@ -7972,7 +7972,7 @@ unsafe fn zim__ZendTestClass_takesUnionType(
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
 unsafe fn create_test_dnf_type() -> zend_type {
-    let mut class_Iterator: *mut zend_string = zend_string_init_interned
+    let mut class_Iterator: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -7984,7 +7984,7 @@ unsafe fn create_test_dnf_type() -> zend_type {
     zend_alloc_ce_cache(class_Iterator as *mut zend_string);
     let mut class_Traversable: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_TRAVERSABLE as ::core::ffi::c_int as isize) as *mut zend_string;
-    let mut class_Countable: *mut zend_string = zend_string_init_interned
+    let mut class_Countable: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -8053,7 +8053,7 @@ unsafe fn create_test_dnf_type() -> zend_type {
     };
 }
 unsafe fn register_ZendTestClass_dnf_property(mut ce: *mut zend_class_entry) {
-    let mut prop_name: *mut zend_string = zend_string_init_interned
+    let mut prop_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -15836,7 +15836,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
-    let mut attribute_name_Deprecated_func_zend_test_deprecated_attr_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Deprecated_func_zend_test_deprecated_attr_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -15881,7 +15881,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_NoDiscard_func_zend_test_nodiscard_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_NoDiscard_func_zend_test_nodiscard_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -15921,7 +15921,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_Deprecated_func_zend_test_deprecated_nodiscard_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Deprecated_func_zend_test_deprecated_nodiscard_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -15963,7 +15963,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_NoDiscard_func_zend_test_deprecated_nodiscard_1: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_NoDiscard_func_zend_test_deprecated_nodiscard_1: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16010,7 +16010,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
-    let mut attribute_name_ZendTestParameterAttribute_func_zend_test_parameter_with_attribute_arg0_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestParameterAttribute_func_zend_test_parameter_with_attribute_arg0_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16052,7 +16052,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    let mut attribute_name_ZendTestAttributeWithArguments_func_zend_test_attribute_with_named_argument_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestAttributeWithArguments_func_zend_test_attribute_with_named_argument_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16097,7 +16097,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh4 = zend_string_init_interned
+    *fresh4 = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16308,7 +16308,7 @@ unsafe fn register_class__ZendTestInterface() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16327,7 +16327,7 @@ unsafe fn register_class__ZendTestInterface() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_DUMMY_value;
     (*__z).value.lval = 0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_DUMMY_name: *mut zend_string = zend_string_init_interned
+    let mut const_DUMMY_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16336,7 +16336,7 @@ unsafe fn register_class__ZendTestInterface() -> *mut zend_class_entry {
             .wrapping_sub(1 as size_t),
         true,
     ) as *mut zend_string;
-    let mut const_DUMMY_comment: *mut zend_string = zend_string_init_interned
+    let mut const_DUMMY_comment: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16499,7 +16499,7 @@ unsafe fn register_class__ZendTestClass(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16532,7 +16532,7 @@ unsafe fn register_class__ZendTestClass(
     let mut __z: *mut zval = &raw mut const_TYPED_CLASS_CONST1_value;
     (*__z).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY as uint32_t;
-    let mut const_TYPED_CLASS_CONST1_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPED_CLASS_CONST1_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16569,7 +16569,7 @@ unsafe fn register_class__ZendTestClass(
     let mut __z_0: *mut zval = &raw mut const_TYPED_CLASS_CONST2_value;
     (*__z_0).value.lval = 42 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPED_CLASS_CONST2_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPED_CLASS_CONST2_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16599,7 +16599,7 @@ unsafe fn register_class__ZendTestClass(
     let mut __z_1: *mut zval = &raw mut const_TYPED_CLASS_CONST3_value;
     (*__z_1).value.lval = 1 as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TYPED_CLASS_CONST3_name: *mut zend_string = zend_string_init_interned
+    let mut const_TYPED_CLASS_CONST3_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16629,7 +16629,7 @@ unsafe fn register_class__ZendTestClass(
     let mut __z_2: *mut zval = &raw mut const_ZEND_TEST_DEPRECATED_value;
     (*__z_2).value.lval = 42 as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ZEND_TEST_DEPRECATED_name: *mut zend_string = zend_string_init_interned
+    let mut const_ZEND_TEST_DEPRECATED_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16658,7 +16658,7 @@ unsafe fn register_class__ZendTestClass(
     let mut __z_3: *mut zval = &raw mut const_ZEND_TEST_DEPRECATED_ATTR_value;
     (*__z_3).value.lval = 42 as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ZEND_TEST_DEPRECATED_ATTR_name: *mut zend_string = zend_string_init_interned
+    let mut const_ZEND_TEST_DEPRECATED_ATTR_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -16971,7 +16971,7 @@ unsafe fn register_class__ZendTestClass(
         },
     );
     zend_string_release(property_finalProp_name as *mut zend_string);
-    let mut attribute_name_Deprecated_const_ZEND_TEST_DEPRECATED_ATTR_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Deprecated_const_ZEND_TEST_DEPRECATED_ATTR_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17156,7 +17156,7 @@ unsafe fn register_class__ZendTestMagicCall() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17316,7 +17316,7 @@ unsafe fn register_class__ZendTestMagicCallForward() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17480,7 +17480,7 @@ unsafe fn register_class__ZendTestChildClass(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17640,7 +17640,7 @@ unsafe fn register_class_ZendTestGenStubFlagCompatibilityTest() -> *mut zend_cla
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17803,7 +17803,7 @@ unsafe fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17827,7 +17827,7 @@ unsafe fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
     let mut __z: *mut zval = &raw mut const_TEST_CONST_value;
     (*__z).value.lval = 1 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_TEST_CONST_name: *mut zend_string = zend_string_init_interned
+    let mut const_TEST_CONST_name: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17868,7 +17868,7 @@ unsafe fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
         },
     );
     zend_string_release(property_testProp_name as *mut zend_string);
-    let mut attribute_name_ZendTestRepeatableAttribute_const_TEST_CONST_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestRepeatableAttribute_const_TEST_CONST_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17886,7 +17886,7 @@ unsafe fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
     zend_string_release(
         attribute_name_ZendTestRepeatableAttribute_const_TEST_CONST_0 as *mut zend_string,
     );
-    let mut attribute_name_ZendTestRepeatableAttribute_const_TEST_CONST_1: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestRepeatableAttribute_const_TEST_CONST_1: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17904,7 +17904,7 @@ unsafe fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
     zend_string_release(
         attribute_name_ZendTestRepeatableAttribute_const_TEST_CONST_1 as *mut zend_string,
     );
-    let mut attribute_name_ZendTestRepeatableAttribute_property_testProp_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestRepeatableAttribute_property_testProp_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17923,7 +17923,7 @@ unsafe fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
         attribute_name_ZendTestRepeatableAttribute_property_testProp_0
             as *mut zend_string,
     );
-    let mut attribute_name_ZendTestPropertyAttribute_property_testProp_1: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestPropertyAttribute_property_testProp_1: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -17958,7 +17958,7 @@ unsafe fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    let mut attribute_name_ZendTestAttribute_func_testmethod_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestAttribute_func_testmethod_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18124,7 +18124,7 @@ unsafe fn register_class__ZendTestTrait() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18374,7 +18374,7 @@ unsafe fn register_class_ZendTestAttribute() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18389,7 +18389,7 @@ unsafe fn register_class_ZendTestAttribute() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zend_class_entry>(),
         ZEND_ACC_FINAL as uint32_t,
     );
-    let mut attribute_name_Attribute_class_ZendTestAttribute_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Attribute_class_ZendTestAttribute_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18557,7 +18557,7 @@ unsafe fn register_class_ZendTestAttributeWithArguments() -> *mut zend_class_ent
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18608,7 +18608,7 @@ unsafe fn register_class_ZendTestAttributeWithArguments() -> *mut zend_class_ent
         },
     );
     zend_string_release(property_arg_name as *mut zend_string);
-    let mut attribute_name_Attribute_class_ZendTestAttributeWithArguments_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Attribute_class_ZendTestAttributeWithArguments_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18777,7 +18777,7 @@ unsafe fn register_class_ZendTestRepeatableAttribute() -> *mut zend_class_entry 
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18794,7 +18794,7 @@ unsafe fn register_class_ZendTestRepeatableAttribute() -> *mut zend_class_entry 
         ::core::ptr::null_mut::<zend_class_entry>(),
         ZEND_ACC_FINAL as uint32_t,
     );
-    let mut attribute_name_Attribute_class_ZendTestRepeatableAttribute_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Attribute_class_ZendTestRepeatableAttribute_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -18963,7 +18963,7 @@ unsafe fn register_class_ZendTestParameterAttribute() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19005,7 +19005,7 @@ unsafe fn register_class_ZendTestParameterAttribute() -> *mut zend_class_entry {
         },
     );
     zend_string_release(property_parameter_name as *mut zend_string);
-    let mut attribute_name_Attribute_class_ZendTestParameterAttribute_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Attribute_class_ZendTestParameterAttribute_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19173,7 +19173,7 @@ unsafe fn register_class_ZendTestPropertyAttribute() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19191,7 +19191,7 @@ unsafe fn register_class_ZendTestPropertyAttribute() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zend_class_entry>(),
         ZEND_ACC_FINAL as uint32_t,
     );
-    (*class_entry).doc_comment = zend_string_init_interned
+    (*class_entry).doc_comment = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19212,7 +19212,7 @@ unsafe fn register_class_ZendTestPropertyAttribute() -> *mut zend_class_entry {
             .wrapping_sub(1 as size_t),
         true,
     ) as *mut zend_string;
-    let mut property_parameter_comment: *mut zend_string = zend_string_init_interned
+    let mut property_parameter_comment: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19233,7 +19233,7 @@ unsafe fn register_class_ZendTestPropertyAttribute() -> *mut zend_class_entry {
         },
     );
     zend_string_release(property_parameter_name as *mut zend_string);
-    let mut attribute_name_Attribute_class_ZendTestPropertyAttribute_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_Attribute_class_ZendTestPropertyAttribute_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19401,7 +19401,7 @@ unsafe fn register_class_ZendTestClassWithMethodWithParameterAttribute() -> *mut
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19421,7 +19421,7 @@ unsafe fn register_class_ZendTestClassWithMethodWithParameterAttribute() -> *mut
         ::core::ptr::null_mut::<zend_class_entry>(),
         0 as uint32_t,
     );
-    let mut attribute_name_ZendTestParameterAttribute_func_no_override_arg0_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestParameterAttribute_func_no_override_arg0_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19462,7 +19462,7 @@ unsafe fn register_class_ZendTestClassWithMethodWithParameterAttribute() -> *mut
     } else {
         IS_STRING_EX
     }) as uint32_t;
-    let mut attribute_name_ZendTestParameterAttribute_func_override_arg0_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestParameterAttribute_func_override_arg0_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19649,7 +19649,7 @@ unsafe fn register_class_ZendTestChildClassWithMethodWithParameterAttribute(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19669,7 +19669,7 @@ unsafe fn register_class_ZendTestChildClassWithMethodWithParameterAttribute(
         class_entry_ZendTestClassWithMethodWithParameterAttribute,
         0 as uint32_t,
     );
-    let mut attribute_name_ZendTestParameterAttribute_func_override_arg0_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestParameterAttribute_func_override_arg0_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19854,7 +19854,7 @@ unsafe fn register_class_ZendTestClassWithPropertyAttribute() -> *mut zend_class
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -19897,7 +19897,7 @@ unsafe fn register_class_ZendTestClassWithPropertyAttribute() -> *mut zend_class
         },
     );
     zend_string_release(property_attributed_name as *mut zend_string);
-    let mut attribute_name_ZendTestAttribute_property_attributed_0: *mut zend_string = zend_string_init_interned
+    let mut attribute_name_ZendTestAttribute_property_attributed_0: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20059,7 +20059,7 @@ unsafe fn register_class_ZendTestForbidDynamicCall() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20415,7 +20415,7 @@ unsafe fn register_class_ZendTestNS_Foo() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20575,7 +20575,7 @@ unsafe fn register_class_ZendTestNS_Bar() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20730,7 +20730,7 @@ unsafe fn register_class_ZendTestNS_UnlikelyCompileError() -> *mut zend_class_en
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -20893,7 +20893,7 @@ unsafe fn register_class_ZendTestNS_NotUnlikelyCompileError() -> *mut zend_class
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -21057,7 +21057,7 @@ unsafe fn register_class_ZendTestNS2_Foo() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(
@@ -21387,7 +21387,7 @@ unsafe fn register_class_ZendTestNS2_ZendSubNS_Foo() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned
+    ce.name = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
         )(

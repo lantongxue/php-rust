@@ -6691,7 +6691,7 @@ unsafe fn register_class_SplObserver() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplObserver\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplObserver\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -6843,7 +6843,7 @@ unsafe fn register_class_SplSubject() -> *mut zend_class_entry {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplSubject\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplSubject\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7000,7 +7000,7 @@ unsafe fn register_class_SplObjectStorage(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"SplObjectStorage\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"SplObjectStorage\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7343,7 +7343,7 @@ unsafe fn register_class_MultipleIterator(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_class_entry>() as size_t,
     );
-    ce.name = zend_string_init_interned.expect("non-null function pointer")(
+    ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"MultipleIterator\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"MultipleIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
@@ -7366,7 +7366,7 @@ unsafe fn register_class_MultipleIterator(
     let mut __z: *mut zval = &raw mut const_MIT_NEED_ANY_value;
     (*__z).value.lval = MIT_NEED_ANY as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_MIT_NEED_ANY_name: *mut zend_string = zend_string_init_interned
+    let mut const_MIT_NEED_ANY_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"MIT_NEED_ANY\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -7392,7 +7392,7 @@ unsafe fn register_class_MultipleIterator(
     let mut __z_0: *mut zval = &raw mut const_MIT_NEED_ALL_value;
     (*__z_0).value.lval = MIT_NEED_ALL as ::core::ffi::c_int as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_MIT_NEED_ALL_name: *mut zend_string = zend_string_init_interned
+    let mut const_MIT_NEED_ALL_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"MIT_NEED_ALL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -7418,7 +7418,7 @@ unsafe fn register_class_MultipleIterator(
     let mut __z_1: *mut zval = &raw mut const_MIT_KEYS_NUMERIC_value;
     (*__z_1).value.lval = MIT_KEYS_NUMERIC as ::core::ffi::c_int as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_MIT_KEYS_NUMERIC_name: *mut zend_string = zend_string_init_interned
+    let mut const_MIT_KEYS_NUMERIC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"MIT_KEYS_NUMERIC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t).wrapping_sub(1 as size_t),
@@ -7444,7 +7444,7 @@ unsafe fn register_class_MultipleIterator(
     let mut __z_2: *mut zval = &raw mut const_MIT_KEYS_ASSOC_value;
     (*__z_2).value.lval = MIT_KEYS_ASSOC as ::core::ffi::c_int as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_MIT_KEYS_ASSOC_name: *mut zend_string = zend_string_init_interned
+    let mut const_MIT_KEYS_ASSOC_name: *mut zend_string = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"MIT_KEYS_ASSOC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
