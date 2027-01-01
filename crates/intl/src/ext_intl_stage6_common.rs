@@ -489,7 +489,7 @@ pub unsafe fn declare_double_const(ce: *mut zend_class_entry, name: &[u8], value
 /// INTL_G(use_exceptions)=true, error_level=0 guard for ctors;
 /// returns (old_use_exceptions, old_error_level).
 pub unsafe fn ctor_exceptions_on() -> (bool, i64) {
-    let globals = &raw mut intl_globals as *mut u8;
+    let globals = intl_globals.as_ptr() as *mut u8;
     let old_use = *(globals.add(56) as *const bool);
     let old_level = *(globals.add(48) as *const i64);
     *(globals.add(56) as *mut bool) = true;
@@ -497,7 +497,7 @@ pub unsafe fn ctor_exceptions_on() -> (bool, i64) {
     (old_use, old_level)
 }
 pub unsafe fn ctor_exceptions_restore(old: (bool, i64)) {
-    let globals = &raw mut intl_globals as *mut u8;
+    let globals = intl_globals.as_ptr() as *mut u8;
     *(globals.add(56) as *mut bool) = old.0;
     *(globals.add(48) as *mut i64) = old.1;
 }

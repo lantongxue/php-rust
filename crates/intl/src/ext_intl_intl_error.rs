@@ -423,7 +423,7 @@ pub static IntlException_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entr
     zend_class_entry,
 >() as *mut zend_class_entry);
 unsafe fn intl_g_error_get() -> *mut intl_error {
-    return &raw mut intl_globals.g_error;
+    return &raw mut (*intl_globals.as_ptr()).g_error;
 }
 unsafe fn intl_free_custom_error_msg(mut err: *mut intl_error) {
     if php_zend_type_core::ptr_is_absent(err.is_null())
@@ -495,15 +495,15 @@ pub unsafe extern "C" fn intl_error_set_custom_msg(
             as *mut zend_string;
     }
     if php_zend_type_core::ptr_is_absent(err.is_null()) {
-        if php_zend_type_core::value_is_nonzero(intl_globals.error_level) {
+        if php_zend_type_core::value_is_nonzero((*intl_globals.as_ptr()).error_level) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
-                intl_globals.error_level as ::core::ffi::c_int,
+                (*intl_globals.as_ptr()).error_level as ::core::ffi::c_int,
                 b"%s\0" as *const u8 as *const ::core::ffi::c_char,
                 msg,
             );
         }
-        if intl_globals.use_exceptions {
+        if (*intl_globals.as_ptr()).use_exceptions {
             zend_throw_error_exception(
                 IntlException_ce_ptr.get(),
                 prefixed_message,

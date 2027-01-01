@@ -2537,7 +2537,7 @@ pub unsafe fn request_startup() {
         lx::zm_globals_ctor_libxml(lx::libxml_globals.as_ptr());
         // Round 492: xml GINIT (default_encoding = "UTF-8"), same rule.
         xm::zm_globals_ctor_xml(xm::xml_globals.as_ptr());
-        mb::zm_globals_ctor_mbstring(&raw mut mb::mbstring_globals);
+        mb::zm_globals_ctor_mbstring(mb::mbstring_globals.as_ptr());
         // Round 496: openssl GINIT, same round-33 rule (creates the
         // custom libctx; openssl.libctx on_modify reads it).
         ossl::zm_globals_ctor_openssl(ossl::openssl_globals.as_ptr());
@@ -2571,7 +2571,7 @@ pub unsafe fn request_startup() {
         // same round-33 rule — before ini registration, whose
         // on_modify handlers write default_locale/error_level/
         // use_exceptions.
-        intl::zm_globals_ctor_intl(&raw mut intl::intl_globals);
+        intl::zm_globals_ctor_intl(intl::intl_globals.as_ptr());
         // Round 525: json GINIT (zm_globals_ctor_json), same
         // round-33 rule. It was never called before: json_encode()
         // passes its depth explicitly, so encode_max_depth
@@ -2624,7 +2624,7 @@ pub unsafe fn request_startup() {
         // registration, whose OnUpdateFFIEnable/OnUpdateString
         // write restriction/preload. Once only: re-running it
         // would re-init the types hash.
-        ffi::zm_globals_ctor_ffi(&raw mut ffi::ffi_globals);
+        ffi::zm_globals_ctor_ffi(ffi::ffi_globals.as_ptr());
         // Round 536: odbc GINIT (num_persistent = 0, persistent
         // connections hash), same round-33 rule — before ini
         // registration, whose OnUpdateBool/OnUpdateLong write
@@ -2690,7 +2690,7 @@ pub unsafe fn request_startup() {
         // + zend_jit_init, so the on_modify handlers write into
         // freshly-constructed globals and read php.ini/-d values
         // from (*configuration_hash.as_ptr()). Registering it here (round 15)
-        // left accel_globals zeroed-but-written and, worse, the
+        // left accel_globals.get() zeroed-but-written and, worse, the
         // accelerator itself never started: opcache.enable_cli=1
         // still reported "has not been properly started" (ecosystem
         // sweep H1, Twig). The OPCACHE_STARTUP Once below runs the
@@ -7611,8 +7611,8 @@ pub unsafe fn request_startup() {
         // a warning because that cycle segfaulted over the
         // harness lifecycle; the state save/restore around the
         // cb below is what makes the cycle survivable now.
-        let preloading = crate::zend_type_core::ptr_is_present(accel::accel_globals.accel_directives.preload.is_null())
-            && *accel::accel_globals.accel_directives.preload != 0;
+        let preloading = crate::zend_type_core::ptr_is_present((*accel::accel_globals.as_ptr()).accel_directives.preload.is_null())
+            && *(*accel::accel_globals.as_ptr()).accel_directives.preload != 0;
         if preloading {
             // Round 557: php_module_startup collects the module
             // RINIT/RSHUTDOWN handler arrays after the MINITs

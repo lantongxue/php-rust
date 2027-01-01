@@ -408,8 +408,8 @@ unsafe fn zend_hash_persist_calc(mut ht: *mut HashTable) {
         return;
     }
     if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 (((*ht).nTableMask.wrapping_neg() as size_t)
                     .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t)
                     .wrapping_add(
@@ -439,8 +439,8 @@ unsafe fn zend_hash_persist_calc(mut ht: *mut HashTable) {
         while hash_size >> 2 as ::core::ffi::c_int > (*ht).nNumUsed {
             hash_size >>= 1 as ::core::ffi::c_int;
         }
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((hash_size as usize)
                     .wrapping_mul(::core::mem::size_of::<uint32_t>() as usize)
                     .wrapping_add(
@@ -463,8 +463,8 @@ unsafe fn zend_hash_persist_calc(mut ht: *mut HashTable) {
                     .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
             ) as size_t as size_t;
     } else {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 (((*ht).nTableMask.wrapping_neg() as size_t)
                     .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t)
                     .wrapping_add(
@@ -493,8 +493,8 @@ unsafe fn zend_persist_ast_calc(mut ast: *mut zend_ast) {
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
         || (*ast).kind as ::core::ffi::c_int == ZEND_AST_CONSTANT as ::core::ffi::c_int
     {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_ast_zval>() as usize).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as usize
@@ -512,8 +512,8 @@ unsafe fn zend_persist_ast_calc(mut ast: *mut zend_ast) {
         zend_persist_zval_calc(&raw mut (*(ast as *mut zend_ast_zval)).val);
     } else if zend_ast_is_list(&*(ast)) {
         let mut list: *mut zend_ast_list = zend_ast_get_list(ast);
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_ast_list>() as usize)
                     .wrapping_sub(::core::mem::size_of::<*mut zend_ast>() as usize)
                     .wrapping_add(
@@ -545,8 +545,8 @@ unsafe fn zend_persist_ast_calc(mut ast: *mut zend_ast) {
             i = i.wrapping_add(1);
         }
     } else if (*ast).kind as ::core::ffi::c_int == ZEND_AST_OP_ARRAY as ::core::ffi::c_int {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_ast_op_array>() as usize).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as usize
@@ -570,8 +570,8 @@ unsafe fn zend_persist_ast_calc(mut ast: *mut zend_ast) {
         z.u1.type_info = IS_PTR as uint32_t;
         zend_persist_op_array_calc(&raw mut z);
     } else if (*ast).kind as ::core::ffi::c_int == ZEND_AST_CALLABLE_CONVERT as ::core::ffi::c_int {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_ast_fcc>() as usize).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as usize
@@ -590,8 +590,8 @@ unsafe fn zend_persist_ast_calc(mut ast: *mut zend_ast) {
         unreachable!();
     } else {
         let mut children: uint32_t = zend_ast_get_num_children(&*(ast));
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 (zend_ast_size(children).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as size_t
@@ -621,8 +621,8 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
     let mut size: uint32_t = 0;
     match zval_get_type(z) as ::core::ffi::c_int {
         IS_STRING => {
-            if (*accel_globals.current_persistent_script).corrupted {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+            if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -641,7 +641,7 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
                 if tmp != (*z).value.str_0 {
                     (*z).value.str_0 = tmp as *mut zend_string;
                 } else {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -658,7 +658,7 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
             }
         }
         IS_ARRAY => {
-            if !(*accel_globals.current_persistent_script).corrupted
+            if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                 && zend_accel_in_shm((*z).value.arr as *mut ::core::ffi::c_void)
                     as ::core::ffi::c_int
                     != 0
@@ -671,8 +671,8 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
             ) as uint32_t;
             if php_zend_type_core::value_is_nonzero(size) {
                 let mut ht: *mut HashTable = (*z).value.arr as *mut HashTable;
-                (*accel_globals.current_persistent_script).size =
-                    ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+                (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                    ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                         .wrapping_add(
                             ((size as usize).wrapping_add(
                                 (if ::core::mem::align_of::<align_test>() < 8 as usize {
@@ -739,9 +739,9 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
                         {
                             p = _p;
                             if php_zend_type_core::ptr_is_present((*p).key.is_null()) {
-                                if (*accel_globals.current_persistent_script).corrupted {
-                                    (*accel_globals.current_persistent_script).size =
-                                        (*accel_globals.current_persistent_script)
+                                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                                    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                                        (*(*accel_globals.as_ptr()).current_persistent_script)
                                             .size
                                             .wrapping_add(zend_shared_memdup_size(
                                                 (*p).key as *mut ::core::ffi::c_void,
@@ -762,8 +762,8 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
                                     if tmp_0 != (*p).key {
                                         (*p).key = tmp_0 as *mut zend_string;
                                     } else {
-                                        (*accel_globals.current_persistent_script).size =
-                                            (*accel_globals.current_persistent_script)
+                                        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                                            (*(*accel_globals.as_ptr()).current_persistent_script)
                                                 .size
                                                 .wrapping_add(zend_shared_memdup_size(
                                                     (*p).key as *mut ::core::ffi::c_void,
@@ -783,7 +783,7 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
             }
         }
         IS_CONSTANT_AST => {
-            if php_zend_type_core::value_is_nonzero((*accel_globals.current_persistent_script).corrupted as ::core::ffi::c_int)
+            if php_zend_type_core::value_is_nonzero((*(*accel_globals.as_ptr()).current_persistent_script).corrupted as ::core::ffi::c_int)
                 || !zend_accel_in_shm((*z).value.ast as *mut ::core::ffi::c_void)
             {
                 size = zend_shared_memdup_size(
@@ -791,8 +791,8 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
                     ::core::mem::size_of::<zend_ast_ref>() as size_t,
                 ) as uint32_t;
                 if php_zend_type_core::value_is_nonzero(size) {
-                    (*accel_globals.current_persistent_script).size =
-                        ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                        ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                             .wrapping_add(
                                 ((size as usize).wrapping_add(
                                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
@@ -825,7 +825,7 @@ unsafe fn zend_persist_zval_calc(mut z: *mut zval) {
 }
 unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
     if zend_shared_alloc_get_xlat_entry(attributes as *const ::core::ffi::c_void).is_null()
-        && (php_zend_type_core::value_is_nonzero((*accel_globals.current_persistent_script).corrupted as ::core::ffi::c_int)
+        && (php_zend_type_core::value_is_nonzero((*(*accel_globals.as_ptr()).current_persistent_script).corrupted as ::core::ffi::c_int)
             || !zend_accel_in_shm(attributes as *mut ::core::ffi::c_void))
     {
         let mut attr: *mut zend_attribute = ::core::ptr::null_mut::<zend_attribute>();
@@ -834,8 +834,8 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
             attributes as *const ::core::ffi::c_void,
             attributes as *const ::core::ffi::c_void,
         );
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<HashTable>() as usize).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as usize
@@ -865,8 +865,8 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
             if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 attr = (*_z).value.ptr as *mut zend_attribute;
-                (*accel_globals.current_persistent_script).size =
-                    ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+                (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                    ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                         .wrapping_add(
                             ((::core::mem::size_of::<zend_attribute>() as usize)
                                 .wrapping_add(
@@ -890,8 +890,8 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                                 .wrapping_sub(1 as usize))
                                 as ::core::ffi::c_ulong,
                         ) as size_t as size_t;
-                if (*accel_globals.current_persistent_script).corrupted {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -909,7 +909,7 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                     if tmp != (*attr).name {
                         (*attr).name = tmp;
                     } else {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -920,8 +920,8 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                             ) as size_t);
                     }
                 }
-                if (*accel_globals.current_persistent_script).corrupted {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -939,7 +939,7 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                     if tmp_0 != (*attr).lcname {
                         (*attr).lcname = tmp_0;
                     } else {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -951,8 +951,8 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                     }
                 }
                 if php_zend_type_core::ptr_is_present((*attr).validation_error.is_null()) {
-                    if (*accel_globals.current_persistent_script).corrupted {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                    if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -973,7 +973,7 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                         if tmp_1 != (*attr).validation_error {
                             (*attr).validation_error = tmp_1;
                         } else {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -991,8 +991,8 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                         .name
                         .is_null()
                     {
-                        if (*accel_globals.current_persistent_script).corrupted {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                        if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -1037,7 +1037,7 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
                                 .name;
                                 *fresh2 = tmp_2;
                             } else {
-                                (*accel_globals.current_persistent_script).size = (*accel_globals
+                                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                     .current_persistent_script)
                                     .size
                                     .wrapping_add(zend_shared_memdup_size(
@@ -1073,8 +1073,8 @@ unsafe fn zend_persist_attributes_calc(mut attributes: *mut HashTable) {
 }
 unsafe fn zend_persist_type_calc(mut type_0: *mut zend_type) {
     if (*type_0).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_type_list>() as usize)
                     .wrapping_add(
                         ((*((*type_0).ptr as *mut zend_type_list))
@@ -1115,8 +1115,8 @@ unsafe fn zend_persist_type_calc(mut type_0: *mut zend_type) {
             zend_persist_type_calc(single_type);
         } else if (*single_type).type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
             let mut type_name: *mut zend_string = (*single_type).ptr as *mut zend_string;
-            if (*accel_globals.current_persistent_script).corrupted {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+            if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -1134,7 +1134,7 @@ unsafe fn zend_persist_type_calc(mut type_0: *mut zend_type) {
                 if tmp != type_name {
                     type_name = tmp;
                 } else {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -1156,8 +1156,8 @@ unsafe fn zend_persist_type_calc(mut type_0: *mut zend_type) {
 unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
     if php_zend_type_core::ptr_is_present((*op_array).function_name.is_null()) {
         let mut old_name: *mut zend_string = (*op_array).function_name;
-        if (*accel_globals.current_persistent_script).corrupted {
-            (*accel_globals.current_persistent_script).size = (*accel_globals
+        if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                 .current_persistent_script)
                 .size
                 .wrapping_add(zend_shared_memdup_size(
@@ -1175,7 +1175,7 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
             if tmp != (*op_array).function_name {
                 (*op_array).function_name = tmp;
             } else {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -1202,8 +1202,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
         if !zend_shared_alloc_get_xlat_entry((*op_array).opcodes as *const ::core::ffi::c_void)
             .is_null()
         {
-            (*accel_globals.current_persistent_script).size =
-                ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+            (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                     .wrapping_add(
                         ((zend_extensions_op_array_persist_calc(op_array).wrapping_add(
                             (if ::core::mem::align_of::<align_test>() < 8 as usize {
@@ -1254,8 +1254,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                 (*op_array).static_variables as *const ::core::ffi::c_void,
                 (*op_array).static_variables as *const ::core::ffi::c_void,
             );
-            (*accel_globals.current_persistent_script).size =
-                ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+            (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                     .wrapping_add(
                         ((::core::mem::size_of::<HashTable>() as usize).wrapping_add(
                             (if ::core::mem::align_of::<align_test>() < 8 as usize {
@@ -1291,8 +1291,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                 if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
                 {
                     p = _p;
-                    if (*accel_globals.current_persistent_script).corrupted {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                    if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -1313,7 +1313,7 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                         if tmp_0 != (*p).key {
                             (*p).key = tmp_0 as *mut zend_string;
                         } else {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -1333,8 +1333,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
     if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
         let mut p_0: *mut zval = (*op_array).literals;
         let mut end: *mut zval = p_0.offset((*op_array).last_literal as isize);
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zval>() as usize)
                     .wrapping_mul((*op_array).last_literal as usize)
                     .wrapping_add(
@@ -1361,8 +1361,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
         (*op_array).opcodes as *const ::core::ffi::c_void,
         (*op_array).opcodes as *const ::core::ffi::c_void,
     );
-    (*accel_globals.current_persistent_script).size =
-        ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+        ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
             ((::core::mem::size_of::<zend_op>() as usize)
                 .wrapping_mul((*op_array).last as usize)
                 .wrapping_add(
@@ -1401,7 +1401,7 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
         }
     }
     if php_zend_type_core::ptr_is_present((*op_array).filename.is_null()) {
-        (*accel_globals.current_persistent_script).size = (*accel_globals
+        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
             .current_persistent_script)
             .size
             .wrapping_add(zend_shared_memdup_size(
@@ -1422,8 +1422,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
             arg_info = arg_info.offset(-1);
             num_args = num_args.wrapping_add(1);
         }
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_arg_info>() as usize)
                     .wrapping_mul(num_args as usize)
                     .wrapping_add(
@@ -1444,8 +1444,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
         i = 0 as uint32_t;
         while i < num_args {
             if !(*arg_info.offset(i as isize)).name.is_null() {
-                if (*accel_globals.current_persistent_script).corrupted {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -1465,7 +1465,7 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                         let ref mut fresh0 = (*arg_info.offset(i as isize)).name;
                         *fresh0 = tmp_1;
                     } else {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -1482,8 +1482,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
         }
     }
     if php_zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_live_range>() as usize)
                     .wrapping_mul((*op_array).last_live_range as usize)
                     .wrapping_add(
@@ -1502,10 +1502,10 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                     .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
             ) as size_t as size_t;
     }
-    if php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.save_comments as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.save_comments as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present((*op_array).doc_comment.is_null())
     {
-        (*accel_globals.current_persistent_script).size = (*accel_globals
+        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
             .current_persistent_script)
             .size
             .wrapping_add(zend_shared_memdup_size(
@@ -1519,8 +1519,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
         zend_persist_attributes_calc((*op_array).attributes);
     }
     if php_zend_type_core::ptr_is_present((*op_array).try_catch_array.is_null()) {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_try_catch_element>() as usize)
                     .wrapping_mul((*op_array).last_try_catch as usize)
                     .wrapping_add(
@@ -1541,8 +1541,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
     }
     if php_zend_type_core::ptr_is_present((*op_array).vars.is_null()) {
         let mut i_0: ::core::ffi::c_int = 0;
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<*mut zend_string>() as usize)
                     .wrapping_mul((*op_array).last_var as usize)
                     .wrapping_add(
@@ -1562,8 +1562,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
             ) as size_t as size_t;
         i_0 = 0 as ::core::ffi::c_int;
         while i_0 < (*op_array).last_var {
-            if (*accel_globals.current_persistent_script).corrupted {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+            if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -1583,7 +1583,7 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
                     let ref mut fresh1 = *(*op_array).vars.offset(i_0 as isize);
                     *fresh1 = tmp_2;
                 } else {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -1598,8 +1598,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
         }
     }
     if php_zend_type_core::value_is_nonzero((*op_array).num_dynamic_func_defs) {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                     .wrapping_mul((*op_array).num_dynamic_func_defs as usize)
                     .wrapping_add(
@@ -1631,8 +1631,8 @@ unsafe fn zend_persist_op_array_calc_ex(mut op_array: *mut zend_op_array) {
             i_1 = i_1.wrapping_add(1);
         }
     }
-    (*accel_globals.current_persistent_script).size =
-        ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+        ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
             ((zend_extensions_op_array_persist_calc(op_array).wrapping_add(
                 (if ::core::mem::align_of::<align_test>() < 8 as usize {
                     8 as size_t
@@ -1668,8 +1668,8 @@ unsafe fn zend_persist_op_array_calc(mut zv: *mut zval) {
             op_array as *const ::core::ffi::c_void,
             op_array as *const ::core::ffi::c_void,
         );
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_op_array>() as usize).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as usize
@@ -1694,7 +1694,7 @@ unsafe fn zend_persist_class_method_calc(mut op_array: *mut zend_op_array) {
             old_op_array = zend_shared_alloc_get_xlat_entry(op_array as *const ::core::ffi::c_void)
                 as *mut zend_op_array;
             if php_zend_type_core::ptr_is_absent(old_op_array.is_null()) {
-                (*accel_globals.current_persistent_script).size = ((*accel_globals
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = ((*accel_globals.get()
                     .current_persistent_script)
                     .size
                     as ::core::ffi::c_ulong)
@@ -1723,7 +1723,7 @@ unsafe fn zend_persist_class_method_calc(mut op_array: *mut zend_op_array) {
         return;
     }
     if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_IMMUTABLE as uint32_t)
-        && !(*accel_globals.current_persistent_script).corrupted
+        && !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
         && php_zend_type_core::value_is_nonzero(zend_accel_in_shm(op_array as *mut ::core::ffi::c_void) as ::core::ffi::c_int)
     {
         zend_shared_alloc_register_xlat_entry(
@@ -1735,8 +1735,8 @@ unsafe fn zend_persist_class_method_calc(mut op_array: *mut zend_op_array) {
     old_op_array = zend_shared_alloc_get_xlat_entry(op_array as *const ::core::ffi::c_void)
         as *mut zend_op_array;
     if php_zend_type_core::ptr_is_absent(old_op_array.is_null()) {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_op_array>() as usize).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as usize
@@ -1769,8 +1769,8 @@ unsafe fn zend_persist_class_method_calc(mut op_array: *mut zend_op_array) {
     };
 }
 unsafe fn zend_persist_property_info_calc(mut prop: *mut zend_property_info) {
-    (*accel_globals.current_persistent_script).size =
-        ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+        ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
             ((::core::mem::size_of::<zend_property_info>() as usize).wrapping_add(
                 (if ::core::mem::align_of::<align_test>() < 8 as usize {
                     8 as usize
@@ -1785,8 +1785,8 @@ unsafe fn zend_persist_property_info_calc(mut prop: *mut zend_property_info) {
             })
             .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
         ) as size_t as size_t;
-    if (*accel_globals.current_persistent_script).corrupted {
-        (*accel_globals.current_persistent_script).size = (*accel_globals
+    if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
             .current_persistent_script)
             .size
             .wrapping_add(zend_shared_memdup_size(
@@ -1804,7 +1804,7 @@ unsafe fn zend_persist_property_info_calc(mut prop: *mut zend_property_info) {
         if tmp != (*prop).name {
             (*prop).name = tmp;
         } else {
-            (*accel_globals.current_persistent_script).size = (*accel_globals
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                 .current_persistent_script)
                 .size
                 .wrapping_add(zend_shared_memdup_size(
@@ -1816,10 +1816,10 @@ unsafe fn zend_persist_property_info_calc(mut prop: *mut zend_property_info) {
         }
     }
     zend_persist_type_calc(&raw mut (*prop).type_0);
-    if php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.save_comments as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.save_comments as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null())
     {
-        (*accel_globals.current_persistent_script).size = (*accel_globals
+        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
             .current_persistent_script)
             .size
             .wrapping_add(zend_shared_memdup_size(
@@ -1833,8 +1833,8 @@ unsafe fn zend_persist_property_info_calc(mut prop: *mut zend_property_info) {
         zend_persist_attributes_calc((*prop).attributes);
     }
     if php_zend_type_core::ptr_is_present((*prop).hooks.is_null()) {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<*mut zend_function>() as usize)
                     .wrapping_mul(2 as usize)
                     .wrapping_add(
@@ -1872,7 +1872,7 @@ unsafe fn zend_persist_class_constant_calc(mut zv: *mut zval) {
         {
             return;
         }
-        if !(*accel_globals.current_persistent_script).corrupted
+        if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
             && php_zend_type_core::value_is_nonzero(zend_accel_in_shm((*zv).value.ptr) as ::core::ffi::c_int)
         {
             return;
@@ -1881,8 +1881,8 @@ unsafe fn zend_persist_class_constant_calc(mut zv: *mut zval) {
             c as *const ::core::ffi::c_void,
             c as *const ::core::ffi::c_void,
         );
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_class_constant>() as usize).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as usize
@@ -1898,10 +1898,10 @@ unsafe fn zend_persist_class_constant_calc(mut zv: *mut zval) {
                 .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
             ) as size_t as size_t;
         zend_persist_zval_calc(&raw mut (*c).value);
-        if php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.save_comments as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.save_comments as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*c).doc_comment.is_null())
         {
-            (*accel_globals.current_persistent_script).size = (*accel_globals
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                 .current_persistent_script)
                 .size
                 .wrapping_add(zend_shared_memdup_size(
@@ -1927,8 +1927,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
             ce as *const ::core::ffi::c_void,
             ce as *const ::core::ffi::c_void,
         );
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_class_entry>() as usize).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as usize
@@ -1944,8 +1944,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                 .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
             ) as size_t as size_t;
         if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_CACHED as uint32_t) {
-            if (*accel_globals.current_persistent_script).corrupted {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+            if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -1963,7 +1963,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                 if tmp != (*ce).name {
                     (*ce).name = tmp;
                 } else {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -1977,8 +1977,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
             if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null())
                 && php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t)
             {
-                if (*accel_globals.current_persistent_script).corrupted {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -1997,7 +1997,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     if tmp_0 != (*ce).c2rust_unnamed.parent_name {
                         (*ce).c2rust_unnamed.parent_name = tmp_0;
                     } else {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2030,8 +2030,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
             if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
             {
                 p = _p;
-                if (*accel_globals.current_persistent_script).corrupted {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -2050,7 +2050,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     if tmp_1 != (*p).key {
                         (*p).key = tmp_1 as *mut zend_string;
                     } else {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2067,8 +2067,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
         }
         if php_zend_type_core::ptr_is_present((*ce).default_properties_table.is_null()) {
             let mut i: ::core::ffi::c_int = 0;
-            (*accel_globals.current_persistent_script).size =
-                ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+            (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                     .wrapping_add(
                         ((::core::mem::size_of::<zval>() as usize)
                             .wrapping_mul((*ce).default_properties_count as usize)
@@ -2098,8 +2098,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
         }
         if php_zend_type_core::ptr_is_present((*ce).default_static_members_table.is_null()) {
             let mut i_0: ::core::ffi::c_int = 0;
-            (*accel_globals.current_persistent_script).size =
-                ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+            (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                     .wrapping_add(
                         ((::core::mem::size_of::<zval>() as usize)
                             .wrapping_mul((*ce).default_static_members_count as usize)
@@ -2151,8 +2151,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
             if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
             {
                 p = _p_0;
-                if (*accel_globals.current_persistent_script).corrupted {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -2171,7 +2171,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     if tmp_2 != (*p).key {
                         (*p).key = tmp_2 as *mut zend_string;
                     } else {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2208,8 +2208,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                 p = _p_1;
                 let mut prop: *mut zend_property_info =
                     (*p).val.value.ptr as *mut zend_property_info;
-                if (*accel_globals.current_persistent_script).corrupted {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -2228,7 +2228,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     if tmp_3 != (*p).key {
                         (*p).key = tmp_3 as *mut zend_string;
                     } else {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2246,8 +2246,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
             _p_1 = _p_1.offset(1);
         }
         if php_zend_type_core::ptr_is_present((*ce).properties_info_table.is_null()) {
-            (*accel_globals.current_persistent_script).size =
-                ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+            (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                     .wrapping_add(
                         ((::core::mem::size_of::<*mut zend_property_info>() as usize)
                             .wrapping_mul((*ce).default_properties_count as usize)
@@ -2269,8 +2269,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     ) as size_t as size_t;
         }
         if php_zend_type_core::value_is_nonzero((*ce).num_interfaces) && php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
-            (*accel_globals.current_persistent_script).size =
-                ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+            (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                     .wrapping_add(
                         ((::core::mem::size_of::<*mut zend_class_entry>() as usize)
                             .wrapping_mul((*ce).num_interfaces as usize)
@@ -2292,7 +2292,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     ) as size_t as size_t;
         }
         if php_zend_type_core::ptr_is_present((*ce).iterator_funcs_ptr.is_null()) {
-            (*accel_globals.current_persistent_script).size = ((*accel_globals
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = ((*accel_globals.get()
                 .current_persistent_script)
                 .size
                 as ::core::ffi::c_ulong)
@@ -2313,8 +2313,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                 ) as size_t as size_t;
         }
         if php_zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null()) {
-            (*accel_globals.current_persistent_script).size =
-                ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+            (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                     .wrapping_add(
                         ((::core::mem::size_of::<zend_class_arrayaccess_funcs>() as usize)
                             .wrapping_add(
@@ -2338,7 +2338,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
             return;
         }
         if php_zend_type_core::ptr_is_present((*ce).info.user.filename.is_null()) {
-            (*accel_globals.current_persistent_script).size = (*accel_globals
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                 .current_persistent_script)
                 .size
                 .wrapping_add(zend_shared_memdup_size(
@@ -2348,10 +2348,10 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                         .wrapping_add(1 as size_t),
                 ) as size_t);
         }
-        if php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.save_comments as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.save_comments as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present((*ce).doc_comment.is_null())
         {
-            (*accel_globals.current_persistent_script).size = (*accel_globals
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                 .current_persistent_script)
                 .size
                 .wrapping_add(zend_shared_memdup_size(
@@ -2369,8 +2369,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
             if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
                 i_1 = 0 as uint32_t;
                 while i_1 < (*ce).num_interfaces {
-                    if (*accel_globals.current_persistent_script).corrupted {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                    if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2406,7 +2406,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 (*(*ce).c2rust_unnamed_1.interface_names.offset(i_1 as isize)).name;
                             *fresh3 = tmp_4;
                         } else {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -2426,8 +2426,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 ) as size_t);
                         }
                     }
-                    if (*accel_globals.current_persistent_script).corrupted {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                    if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2466,7 +2466,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                     .lc_name;
                             *fresh4 = tmp_5;
                         } else {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -2488,8 +2488,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     }
                     i_1 = i_1.wrapping_add(1);
                 }
-                (*accel_globals.current_persistent_script).size =
-                    ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+                (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                    ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                         .wrapping_add(
                             ((::core::mem::size_of::<zend_class_name>() as usize)
                                 .wrapping_mul((*ce).num_interfaces as usize)
@@ -2515,8 +2515,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
             let mut i_2: uint32_t = 0;
             i_2 = 0 as uint32_t;
             while i_2 < (*ce).num_traits {
-                if (*accel_globals.current_persistent_script).corrupted {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -2538,7 +2538,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                         let ref mut fresh5 = (*(*ce).trait_names.offset(i_2 as isize)).name;
                         *fresh5 = tmp_6;
                     } else {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2552,8 +2552,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             ) as size_t);
                     }
                 }
-                if (*accel_globals.current_persistent_script).corrupted {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -2579,7 +2579,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                         let ref mut fresh6 = (*(*ce).trait_names.offset(i_2 as isize)).lc_name;
                         *fresh6 = tmp_7;
                     } else {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2595,8 +2595,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                 }
                 i_2 = i_2.wrapping_add(1);
             }
-            (*accel_globals.current_persistent_script).size =
-                ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+            (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                     .wrapping_add(
                         ((::core::mem::size_of::<zend_class_name>() as usize)
                             .wrapping_mul((*ce).num_traits as usize)
@@ -2624,8 +2624,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                         .method_name
                         .is_null()
                     {
-                        if (*accel_globals.current_persistent_script).corrupted {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                        if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -2670,7 +2670,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                     .method_name;
                                 *fresh7 = tmp_8;
                             } else {
-                                (*accel_globals.current_persistent_script).size = (*accel_globals
+                                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                     .current_persistent_script)
                                     .size
                                     .wrapping_add(zend_shared_memdup_size(
@@ -2695,8 +2695,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                         .class_name
                         .is_null()
                     {
-                        if (*accel_globals.current_persistent_script).corrupted {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                        if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -2741,7 +2741,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                     .class_name;
                                 *fresh8 = tmp_9;
                             } else {
-                                (*accel_globals.current_persistent_script).size = (*accel_globals
+                                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                     .current_persistent_script)
                                     .size
                                     .wrapping_add(zend_shared_memdup_size(
@@ -2762,8 +2762,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                         }
                     }
                     if !(**(*ce).trait_aliases.offset(i_2 as isize)).alias.is_null() {
-                        if (*accel_globals.current_persistent_script).corrupted {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                        if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -2793,7 +2793,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                     (**(*ce).trait_aliases.offset(i_2 as isize)).alias;
                                 *fresh9 = tmp_10;
                             } else {
-                                (*accel_globals.current_persistent_script).size = (*accel_globals
+                                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                     .current_persistent_script)
                                     .size
                                     .wrapping_add(zend_shared_memdup_size(
@@ -2810,8 +2810,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             }
                         }
                     }
-                    (*accel_globals.current_persistent_script).size =
-                        ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                        ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                             .wrapping_add(
                                 ((::core::mem::size_of::<zend_trait_alias>() as usize)
                                     .wrapping_add(
@@ -2832,8 +2832,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             ) as size_t as size_t;
                     i_2 = i_2.wrapping_add(1);
                 }
-                (*accel_globals.current_persistent_script).size =
-                    ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+                (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                    ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                         .wrapping_add(
                             ((::core::mem::size_of::<*mut zend_trait_alias>() as usize)
                                 .wrapping_mul(i_2.wrapping_add(1 as uint32_t) as usize)
@@ -2858,8 +2858,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                 let mut j: ::core::ffi::c_int = 0;
                 i_2 = 0 as uint32_t;
                 while !(*(*ce).trait_precedences.offset(i_2 as isize)).is_null() {
-                    if (*accel_globals.current_persistent_script).corrupted {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                    if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2902,7 +2902,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 .method_name;
                             *fresh10 = tmp_11;
                         } else {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -2921,8 +2921,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 ) as size_t);
                         }
                     }
-                    if (*accel_globals.current_persistent_script).corrupted {
-                        (*accel_globals.current_persistent_script).size = (*accel_globals
+                    if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                             .current_persistent_script)
                             .size
                             .wrapping_add(zend_shared_memdup_size(
@@ -2965,7 +2965,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                 .class_name;
                             *fresh11 = tmp_12;
                         } else {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -2988,8 +2988,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                     while (j as uint32_t)
                         < (**(*ce).trait_precedences.offset(i_2 as isize)).num_excludes
                     {
-                        if (*accel_globals.current_persistent_script).corrupted {
-                            (*accel_globals.current_persistent_script).size = (*accel_globals
+                        if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                 .current_persistent_script)
                                 .size
                                 .wrapping_add(zend_shared_memdup_size(
@@ -3044,7 +3044,7 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                                         .offset(j as isize);
                                 *fresh12 = tmp_13;
                             } else {
-                                (*accel_globals.current_persistent_script).size = (*accel_globals
+                                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                                     .current_persistent_script)
                                     .size
                                     .wrapping_add(zend_shared_memdup_size(
@@ -3069,8 +3069,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                         }
                         j += 1;
                     }
-                    (*accel_globals.current_persistent_script).size =
-                        ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                        ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                             .wrapping_add(
                                 ((::core::mem::size_of::<zend_trait_precedence>() as usize)
                                     .wrapping_add(
@@ -3100,8 +3100,8 @@ pub unsafe fn zend_persist_class_entry_calc(mut ce: *mut zend_class_entry) {
                             ) as size_t as size_t;
                     i_2 = i_2.wrapping_add(1);
                 }
-                (*accel_globals.current_persistent_script).size =
-                    ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong)
+                (*(*accel_globals.as_ptr()).current_persistent_script).size =
+                    ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong)
                         .wrapping_add(
                             ((::core::mem::size_of::<*mut zend_trait_precedence>() as usize)
                                 .wrapping_mul(i_2.wrapping_add(1 as uint32_t) as usize)
@@ -3145,8 +3145,8 @@ unsafe fn zend_accel_persist_class_table_calc(mut class_table: *mut HashTable) {
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             p = _p;
-            if (*accel_globals.current_persistent_script).corrupted {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+            if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -3165,7 +3165,7 @@ unsafe fn zend_accel_persist_class_table_calc(mut class_table: *mut HashTable) {
                 if tmp != (*p).key {
                     (*p).key = tmp as *mut zend_string;
                 } else {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -3185,8 +3185,8 @@ pub unsafe fn zend_persist_warnings_calc(
     mut num_warnings: uint32_t,
     mut warnings: *mut *mut zend_error_info,
 ) {
-    (*accel_globals.current_persistent_script).size =
-        ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+        ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
             ((num_warnings as usize)
                 .wrapping_mul(::core::mem::size_of::<*mut zend_error_info>() as usize)
                 .wrapping_add(
@@ -3206,8 +3206,8 @@ pub unsafe fn zend_persist_warnings_calc(
         ) as size_t as size_t;
     let mut i: uint32_t = 0 as uint32_t;
     while i < num_warnings {
-        (*accel_globals.current_persistent_script).size =
-            ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+        (*(*accel_globals.as_ptr()).current_persistent_script).size =
+            ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
                 ((::core::mem::size_of::<zend_error_info>() as usize).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as usize
@@ -3222,7 +3222,7 @@ pub unsafe fn zend_persist_warnings_calc(
                 })
                 .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
             ) as size_t as size_t;
-        (*accel_globals.current_persistent_script).size = (*accel_globals
+        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
             .current_persistent_script)
             .size
             .wrapping_add(zend_shared_memdup_size(
@@ -3231,7 +3231,7 @@ pub unsafe fn zend_persist_warnings_calc(
                     .wrapping_add((*(**warnings.offset(i as isize)).filename).len)
                     .wrapping_add(1 as size_t),
             ) as size_t);
-        (*accel_globals.current_persistent_script).size = (*accel_globals
+        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
             .current_persistent_script)
             .size
             .wrapping_add(zend_shared_memdup_size(
@@ -3247,8 +3247,8 @@ unsafe fn zend_persist_early_bindings_calc(
     mut num_early_bindings: uint32_t,
     mut early_bindings: *mut zend_early_binding,
 ) {
-    (*accel_globals.current_persistent_script).size =
-        ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+        ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
             ((::core::mem::size_of::<zend_early_binding>() as usize)
                 .wrapping_mul(num_early_bindings as usize)
                 .wrapping_add(
@@ -3270,8 +3270,8 @@ unsafe fn zend_persist_early_bindings_calc(
     while i < num_early_bindings {
         let mut early_binding: *mut zend_early_binding =
             early_bindings.offset(i as isize) as *mut zend_early_binding;
-        if (*accel_globals.current_persistent_script).corrupted {
-            (*accel_globals.current_persistent_script).size = (*accel_globals
+        if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                 .current_persistent_script)
                 .size
                 .wrapping_add(zend_shared_memdup_size(
@@ -3289,7 +3289,7 @@ unsafe fn zend_persist_early_bindings_calc(
             if tmp != (*early_binding).lcname {
                 (*early_binding).lcname = tmp;
             } else {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -3300,8 +3300,8 @@ unsafe fn zend_persist_early_bindings_calc(
                     ) as size_t);
             }
         }
-        if (*accel_globals.current_persistent_script).corrupted {
-            (*accel_globals.current_persistent_script).size = (*accel_globals
+        if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                 .current_persistent_script)
                 .size
                 .wrapping_add(zend_shared_memdup_size(
@@ -3319,7 +3319,7 @@ unsafe fn zend_persist_early_bindings_calc(
             if tmp_0 != (*early_binding).rtd_key {
                 (*early_binding).rtd_key = tmp_0;
             } else {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -3330,8 +3330,8 @@ unsafe fn zend_persist_early_bindings_calc(
                     ) as size_t);
             }
         }
-        if (*accel_globals.current_persistent_script).corrupted {
-            (*accel_globals.current_persistent_script).size = (*accel_globals
+        if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                 .current_persistent_script)
                 .size
                 .wrapping_add(zend_shared_memdup_size(
@@ -3350,7 +3350,7 @@ unsafe fn zend_persist_early_bindings_calc(
             if tmp_1 != (*early_binding).lc_parent_name {
                 (*early_binding).lc_parent_name = tmp_1;
             } else {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -3372,12 +3372,12 @@ pub unsafe fn zend_accel_script_persist_calc(
     (*new_persistent_script).mem = NULL;
     (*new_persistent_script).size = 0 as size_t;
     (*new_persistent_script).corrupted = false_0 != 0;
-    accel_globals.current_persistent_script = new_persistent_script;
+    (*accel_globals.as_ptr()).current_persistent_script = new_persistent_script;
     if php_zend_type_core::value_is_zero(for_shm) {
         (*new_persistent_script).corrupted = true_0 != 0;
     }
-    (*accel_globals.current_persistent_script).size =
-        ((*accel_globals.current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
+    (*(*accel_globals.as_ptr()).current_persistent_script).size =
+        ((*(*accel_globals.as_ptr()).current_persistent_script).size as ::core::ffi::c_ulong).wrapping_add(
             ((::core::mem::size_of::<zend_persistent_script>() as usize).wrapping_add(
                 (if ::core::mem::align_of::<align_test>() < 8 as usize {
                     8 as usize
@@ -3392,8 +3392,8 @@ pub unsafe fn zend_accel_script_persist_calc(
             })
             .wrapping_sub(1 as usize)) as ::core::ffi::c_ulong,
         ) as size_t as size_t;
-    if (*accel_globals.current_persistent_script).corrupted {
-        (*accel_globals.current_persistent_script).size = (*accel_globals
+    if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+        (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
             .current_persistent_script)
             .size
             .wrapping_add(zend_shared_memdup_size(
@@ -3412,7 +3412,7 @@ pub unsafe fn zend_accel_script_persist_calc(
         if tmp != (*new_persistent_script).script.filename {
             (*new_persistent_script).script.filename = tmp;
         } else {
-            (*accel_globals.current_persistent_script).size = (*accel_globals
+            (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                 .current_persistent_script)
                 .size
                 .wrapping_add(zend_shared_memdup_size(
@@ -3457,8 +3457,8 @@ pub unsafe fn zend_accel_script_persist_calc(
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             p = _p;
-            if (*accel_globals.current_persistent_script).corrupted {
-                (*accel_globals.current_persistent_script).size = (*accel_globals
+            if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
+                (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                     .current_persistent_script)
                     .size
                     .wrapping_add(zend_shared_memdup_size(
@@ -3477,7 +3477,7 @@ pub unsafe fn zend_accel_script_persist_calc(
                 if tmp_0 != (*p).key {
                     (*p).key = tmp_0 as *mut zend_string;
                 } else {
-                    (*accel_globals.current_persistent_script).size = (*accel_globals
+                    (*(*accel_globals.as_ptr()).current_persistent_script).size = (*accel_globals.get()
                         .current_persistent_script)
                         .size
                         .wrapping_add(zend_shared_memdup_size(
@@ -3502,7 +3502,7 @@ pub unsafe fn zend_accel_script_persist_calc(
         (*new_persistent_script).early_bindings,
     );
     (*new_persistent_script).corrupted = false_0 != 0;
-    accel_globals.current_persistent_script = ::core::ptr::null_mut::<zend_persistent_script>();
+    (*accel_globals.as_ptr()).current_persistent_script = ::core::ptr::null_mut::<zend_persistent_script>();
     return (*new_persistent_script).size as uint32_t;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

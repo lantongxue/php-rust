@@ -446,7 +446,7 @@ pub const PHP_GLOB_MARK: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const PHP_GLOB_NOMATCH: ::core::ffi::c_int = -(3 as ::core::ffi::c_int);
 pub const ZEND_INI_SCANNER_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut fpm_global_config: fpm_global_config_s = fpm_global_config_s {
+pub static fpm_global_config: php_zend_helpers::SyncCell<fpm_global_config_s> = php_zend_helpers::SyncCell::new(fpm_global_config_s {
     pid_file: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     error_log: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     syslog_ident: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
@@ -464,7 +464,7 @@ pub static mut fpm_global_config: fpm_global_config_s = fpm_global_config_s {
     rlimit_core: 0,
     events_mechanism: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
-};
+});
 static current_wp: php_zend_helpers::SyncCell<*mut fpm_worker_pool_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<fpm_worker_pool_s>()
     as *mut fpm_worker_pool_s);
 static ini_recursion: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
@@ -2929,15 +2929,15 @@ unsafe fn fpm_conf_process_all_pools() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 pub unsafe fn fpm_conf_unlink_pid() -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(fpm_global_config.pid_file.is_null()) {
-        if 0 as ::core::ffi::c_int > unlink(fpm_global_config.pid_file) {
+    if php_zend_type_core::ptr_is_present((*fpm_global_config.as_ptr()).pid_file.is_null()) {
+        if 0 as ::core::ffi::c_int > unlink((*fpm_global_config.as_ptr()).pid_file) {
             zlog_ex(
                 b"fpm_conf_unlink_pid\0" as *const u8 as *const ::core::ffi::c_char,
                 1242 as ::core::ffi::c_int,
                 ZLOG_ERROR as ::core::ffi::c_int | 0x100 as ::core::ffi::c_int,
                 b"Unable to remove the PID file (%s).\0" as *const u8
                     as *const ::core::ffi::c_char,
-                fpm_global_config.pid_file,
+                (*fpm_global_config.as_ptr()).pid_file,
             );
             return -(1 as ::core::ffi::c_int);
         }
@@ -2946,12 +2946,12 @@ pub unsafe fn fpm_conf_unlink_pid() -> ::core::ffi::c_int {
 }
 pub unsafe fn fpm_conf_write_pid() -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = 0;
-    if php_zend_type_core::ptr_is_present(fpm_global_config.pid_file.is_null()) {
+    if php_zend_type_core::ptr_is_present((*fpm_global_config.as_ptr()).pid_file.is_null()) {
         let mut buf: [::core::ffi::c_char; 64] = [0; 64];
         let mut len: ::core::ffi::c_int = 0;
-        unlink(fpm_global_config.pid_file);
+        unlink((*fpm_global_config.as_ptr()).pid_file);
         fd = creat(
-            fpm_global_config.pid_file,
+            (*fpm_global_config.as_ptr()).pid_file,
             (S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH) as mode_t,
         );
         if fd < 0 as ::core::ffi::c_int {
@@ -2961,7 +2961,7 @@ pub unsafe fn fpm_conf_write_pid() -> ::core::ffi::c_int {
                 ZLOG_ERROR as ::core::ffi::c_int | 0x100 as ::core::ffi::c_int,
                 b"Unable to create the PID file (%s).\0" as *const u8
                     as *const ::core::ffi::c_char,
-                fpm_global_config.pid_file,
+                (*fpm_global_config.as_ptr()).pid_file,
             );
             return -(1 as ::core::ffi::c_int);
         }
@@ -2996,20 +2996,20 @@ unsafe fn fpm_conf_post_process(
     mut force_daemon: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
-    if php_zend_type_core::ptr_is_present(fpm_global_config.pid_file.is_null()) {
+    if php_zend_type_core::ptr_is_present((*fpm_global_config.as_ptr()).pid_file.is_null()) {
         fpm_evaluate_full_path(
-            &raw mut fpm_global_config.pid_file,
+            &raw mut (*fpm_global_config.as_ptr()).pid_file,
             ::core::ptr::null_mut::<fpm_worker_pool_s>(),
             PHP_LOCALSTATEDIR.as_ptr() as *mut ::core::ffi::c_char,
             0 as ::core::ffi::c_int,
         );
     }
     if force_daemon >= 0 as ::core::ffi::c_int {
-        fpm_global_config.daemonize = force_daemon;
+        (*fpm_global_config.as_ptr()).daemonize = force_daemon;
     }
-    (*fpm_globals.as_ptr()).log_level = fpm_global_config.log_level;
+    (*fpm_globals.as_ptr()).log_level = (*fpm_global_config.as_ptr()).log_level;
     zlog_set_level((*fpm_globals.as_ptr()).log_level);
-    if fpm_global_config.log_limit < ZLOG_MIN_LIMIT {
+    if (*fpm_global_config.as_ptr()).log_limit < ZLOG_MIN_LIMIT {
         zlog_ex(
             b"fpm_conf_post_process\0" as *const u8 as *const ::core::ffi::c_char,
             1293 as ::core::ffi::c_int,
@@ -3020,9 +3020,9 @@ unsafe fn fpm_conf_post_process(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    zlog_set_limit(fpm_global_config.log_limit);
-    zlog_set_buffering(fpm_global_config.log_buffering as zlog_bool);
-    if fpm_global_config.process_max < 0 as ::core::ffi::c_int {
+    zlog_set_limit((*fpm_global_config.as_ptr()).log_limit);
+    zlog_set_buffering((*fpm_global_config.as_ptr()).log_buffering as zlog_bool);
+    if (*fpm_global_config.as_ptr()).process_max < 0 as ::core::ffi::c_int {
         zlog_ex(
             b"fpm_conf_post_process\0" as *const u8 as *const ::core::ffi::c_char,
             1300 as ::core::ffi::c_int,
@@ -3031,9 +3031,9 @@ unsafe fn fpm_conf_post_process(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if fpm_global_config.process_priority != 64 as ::core::ffi::c_int
-        && (fpm_global_config.process_priority < -(19 as ::core::ffi::c_int)
-            || fpm_global_config.process_priority > 20 as ::core::ffi::c_int)
+    if (*fpm_global_config.as_ptr()).process_priority != 64 as ::core::ffi::c_int
+        && ((*fpm_global_config.as_ptr()).process_priority < -(19 as ::core::ffi::c_int)
+            || (*fpm_global_config.as_ptr()).process_priority > 20 as ::core::ffi::c_int)
     {
         zlog_ex(
             b"fpm_conf_post_process\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3044,32 +3044,32 @@ unsafe fn fpm_conf_post_process(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if php_zend_type_core::ptr_is_absent(fpm_global_config.error_log.is_null()) {
-        fpm_global_config.error_log = strdup(
+    if php_zend_type_core::ptr_is_absent((*fpm_global_config.as_ptr()).error_log.is_null()) {
+        (*fpm_global_config.as_ptr()).error_log = strdup(
             b"log/php-fpm.log\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if php_zend_type_core::ptr_is_absent(fpm_global_config.syslog_ident.is_null()) {
-        fpm_global_config.syslog_ident = strdup(
+    if php_zend_type_core::ptr_is_absent((*fpm_global_config.as_ptr()).syslog_ident.is_null()) {
+        (*fpm_global_config.as_ptr()).syslog_ident = strdup(
             b"php-fpm\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if fpm_global_config.syslog_facility < 0 as ::core::ffi::c_int {
-        fpm_global_config.syslog_facility = LOG_DAEMON;
+    if (*fpm_global_config.as_ptr()).syslog_facility < 0 as ::core::ffi::c_int {
+        (*fpm_global_config.as_ptr()).syslog_facility = LOG_DAEMON;
     }
     if strcasecmp(
-        fpm_global_config.error_log,
+        (*fpm_global_config.as_ptr()).error_log,
         b"syslog\0" as *const u8 as *const ::core::ffi::c_char,
     ) != 0 as ::core::ffi::c_int
     {
         fpm_evaluate_full_path(
-            &raw mut fpm_global_config.error_log,
+            &raw mut (*fpm_global_config.as_ptr()).error_log,
             ::core::ptr::null_mut::<fpm_worker_pool_s>(),
             PHP_LOCALSTATEDIR.as_ptr() as *mut ::core::ffi::c_char,
             0 as ::core::ffi::c_int,
         );
     }
-    if php_zend_type_core::value_is_zero(fpm_global_config.daemonize)
+    if php_zend_type_core::value_is_zero((*fpm_global_config.as_ptr()).daemonize)
         && 0 as ::core::ffi::c_int > fpm_stdio_save_original_stderr()
     {
         return -(1 as ::core::ffi::c_int);
@@ -3077,7 +3077,7 @@ unsafe fn fpm_conf_post_process(
     if 0 as ::core::ffi::c_int > fpm_stdio_open_error_log(0 as ::core::ffi::c_int) {
         return -(1 as ::core::ffi::c_int);
     }
-    if 0 as ::core::ffi::c_int > fpm_event_pre_init(fpm_global_config.events_mechanism) {
+    if 0 as ::core::ffi::c_int > fpm_event_pre_init((*fpm_global_config.as_ptr()).events_mechanism) {
         return -(1 as ::core::ffi::c_int);
     }
     if 0 as ::core::ffi::c_int > fpm_conf_process_all_pools() {
@@ -3111,14 +3111,14 @@ unsafe fn fpm_conf_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    free(fpm_global_config.pid_file as *mut ::core::ffi::c_void);
-    free(fpm_global_config.error_log as *mut ::core::ffi::c_void);
-    free(fpm_global_config.events_mechanism as *mut ::core::ffi::c_void);
-    fpm_global_config.pid_file = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    fpm_global_config.error_log = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    fpm_global_config.log_limit = ZLOG_DEFAULT_LIMIT;
-    free(fpm_global_config.syslog_ident as *mut ::core::ffi::c_void);
-    fpm_global_config.syslog_ident = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    free((*fpm_global_config.as_ptr()).pid_file as *mut ::core::ffi::c_void);
+    free((*fpm_global_config.as_ptr()).error_log as *mut ::core::ffi::c_void);
+    free((*fpm_global_config.as_ptr()).events_mechanism as *mut ::core::ffi::c_void);
+    (*fpm_global_config.as_ptr()).pid_file = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*fpm_global_config.as_ptr()).error_log = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*fpm_global_config.as_ptr()).log_limit = ZLOG_DEFAULT_LIMIT;
+    free((*fpm_global_config.as_ptr()).syslog_ident as *mut ::core::ffi::c_void);
+    (*fpm_global_config.as_ptr()).syslog_ident = ::core::ptr::null_mut::<::core::ffi::c_char>();
     free((*fpm_globals.as_ptr()).config as *mut ::core::ffi::c_void);
 }
 unsafe fn fpm_conf_ini_parser_include(
@@ -3332,7 +3332,7 @@ unsafe fn fpm_conf_ini_parser_entry(
     }
     if php_zend_type_core::ptr_is_absent((*current_wp.as_ptr()).is_null()) {
         parser = &raw const ini_fpm_global_options as *const ini_value_parser_s;
-        config = &raw mut fpm_global_config as *mut ::core::ffi::c_void;
+        config = fpm_global_config.as_ptr() as *mut ::core::ffi::c_void;
     } else {
         parser = &raw const ini_fpm_pool_options as *const ini_value_parser_s;
         config = (*current_wp.get()).config as *mut ::core::ffi::c_void;
@@ -3787,8 +3787,8 @@ unsafe fn fpm_conf_dump() {
         1715 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tpid = %s\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present(fpm_global_config.pid_file.is_null()) {
-            fpm_global_config.pid_file as *const ::core::ffi::c_char
+        if php_zend_type_core::ptr_is_present((*fpm_global_config.as_ptr()).pid_file.is_null()) {
+            (*fpm_global_config.as_ptr()).pid_file as *const ::core::ffi::c_char
         } else {
             b"undefined\0" as *const u8 as *const ::core::ffi::c_char
         },
@@ -3798,8 +3798,8 @@ unsafe fn fpm_conf_dump() {
         1716 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\terror_log = %s\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present(fpm_global_config.error_log.is_null()) {
-            fpm_global_config.error_log as *const ::core::ffi::c_char
+        if php_zend_type_core::ptr_is_present((*fpm_global_config.as_ptr()).error_log.is_null()) {
+            (*fpm_global_config.as_ptr()).error_log as *const ::core::ffi::c_char
         } else {
             b"undefined\0" as *const u8 as *const ::core::ffi::c_char
         },
@@ -3809,8 +3809,8 @@ unsafe fn fpm_conf_dump() {
         1718 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tsyslog.ident = %s\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present(fpm_global_config.syslog_ident.is_null()) {
-            fpm_global_config.syslog_ident as *const ::core::ffi::c_char
+        if php_zend_type_core::ptr_is_present((*fpm_global_config.as_ptr()).syslog_ident.is_null()) {
+            (*fpm_global_config.as_ptr()).syslog_ident as *const ::core::ffi::c_char
         } else {
             b"undefined\0" as *const u8 as *const ::core::ffi::c_char
         },
@@ -3820,14 +3820,14 @@ unsafe fn fpm_conf_dump() {
         1719 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tsyslog.facility = %d\0" as *const u8 as *const ::core::ffi::c_char,
-        fpm_global_config.syslog_facility,
+        (*fpm_global_config.as_ptr()).syslog_facility,
     );
     zlog_ex(
         b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
         1721 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tlog_buffering = %s\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::value_is_nonzero(fpm_global_config.log_buffering) {
+        if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).log_buffering) {
             b"yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"no\0" as *const u8 as *const ::core::ffi::c_char
@@ -3845,7 +3845,7 @@ unsafe fn fpm_conf_dump() {
         1723 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tlog_limit = %d\0" as *const u8 as *const ::core::ffi::c_char,
-        fpm_global_config.log_limit,
+        (*fpm_global_config.as_ptr()).log_limit,
     );
     zlog_ex(
         b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3853,7 +3853,7 @@ unsafe fn fpm_conf_dump() {
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\temergency_restart_interval = %ds\0" as *const u8
             as *const ::core::ffi::c_char,
-        fpm_global_config.emergency_restart_interval,
+        (*fpm_global_config.as_ptr()).emergency_restart_interval,
     );
     zlog_ex(
         b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3861,23 +3861,23 @@ unsafe fn fpm_conf_dump() {
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\temergency_restart_threshold = %d\0" as *const u8
             as *const ::core::ffi::c_char,
-        fpm_global_config.emergency_restart_threshold,
+        (*fpm_global_config.as_ptr()).emergency_restart_threshold,
     );
     zlog_ex(
         b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
         1726 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tprocess_control_timeout = %ds\0" as *const u8 as *const ::core::ffi::c_char,
-        fpm_global_config.process_control_timeout,
+        (*fpm_global_config.as_ptr()).process_control_timeout,
     );
     zlog_ex(
         b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
         1727 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tprocess.max = %d\0" as *const u8 as *const ::core::ffi::c_char,
-        fpm_global_config.process_max,
+        (*fpm_global_config.as_ptr()).process_max,
     );
-    if fpm_global_config.process_priority == 64 as ::core::ffi::c_int {
+    if (*fpm_global_config.as_ptr()).process_priority == 64 as ::core::ffi::c_int {
         zlog_ex(
             b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
             1729 as ::core::ffi::c_int,
@@ -3891,7 +3891,7 @@ unsafe fn fpm_conf_dump() {
             1731 as ::core::ffi::c_int,
             ZLOG_NOTICE as ::core::ffi::c_int,
             b"\tprocess.priority = %d\0" as *const u8 as *const ::core::ffi::c_char,
-            fpm_global_config.process_priority,
+            (*fpm_global_config.as_ptr()).process_priority,
         );
     }
     zlog_ex(
@@ -3899,7 +3899,7 @@ unsafe fn fpm_conf_dump() {
         1733 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\tdaemonize = %s\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::value_is_nonzero(fpm_global_config.daemonize) {
+        if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).daemonize) {
             b"yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"no\0" as *const u8 as *const ::core::ffi::c_char
@@ -3910,14 +3910,14 @@ unsafe fn fpm_conf_dump() {
         1734 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\trlimit_files = %d\0" as *const u8 as *const ::core::ffi::c_char,
-        fpm_global_config.rlimit_files,
+        (*fpm_global_config.as_ptr()).rlimit_files,
     );
     zlog_ex(
         b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
         1735 as ::core::ffi::c_int,
         ZLOG_NOTICE as ::core::ffi::c_int,
         b"\trlimit_core = %d\0" as *const u8 as *const ::core::ffi::c_char,
-        fpm_global_config.rlimit_core,
+        (*fpm_global_config.as_ptr()).rlimit_core,
     );
     zlog_ex(
         b"fpm_conf_dump\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4408,7 +4408,7 @@ pub unsafe extern "C" fn fpm_conf_init_main(
         }
     }
     if php_zend_type_core::ptr_is_present((*fpm_globals.as_ptr()).pid.is_null()) && php_zend_type_core::value_is_nonzero(*(*fpm_globals.as_ptr()).pid as ::core::ffi::c_int) {
-        fpm_global_config.pid_file = strdup((*fpm_globals.as_ptr()).pid);
+        (*fpm_global_config.as_ptr()).pid_file = strdup((*fpm_globals.as_ptr()).pid);
     }
     if php_zend_type_core::ptr_is_absent((*fpm_globals.as_ptr()).config.is_null()) {
         let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

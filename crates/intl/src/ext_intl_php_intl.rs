@@ -781,7 +781,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 
 pub const U_UNICODE_VERSION: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"15.1\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub static mut intl_globals: zend_intl_globals = _zend_intl_globals {
+pub static intl_globals: php_zend_helpers::SyncCell<zend_intl_globals> = php_zend_helpers::SyncCell::new(_zend_intl_globals {
     current_collator: ::core::ptr::null::<UCollator>() as *mut UCollator,
     default_locale: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
@@ -793,13 +793,13 @@ pub static mut intl_globals: zend_intl_globals = _zend_intl_globals {
     },
     error_level: 0,
     use_exceptions: false,
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn intl_locale_get_default() -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_absent(intl_globals.default_locale.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*intl_globals.as_ptr()).default_locale.is_null()) {
         return uloc_getDefault_74();
     }
-    return intl_globals.default_locale;
+    return (*intl_globals.as_ptr()).default_locale;
 }
 #[no_mangle]
 pub unsafe extern "C" fn canonicalize_locale_string(
@@ -850,7 +850,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut intl_globals as *mut ::core::ffi::c_void,
+            mh_arg2: intl_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -869,7 +869,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
                    ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut intl_globals as *mut ::core::ffi::c_void,
+            mh_arg2: intl_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -888,7 +888,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut intl_globals as *mut ::core::ffi::c_void,
+            mh_arg2: intl_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -947,7 +947,7 @@ pub static intl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
         ),
         version: PHP_INTL_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_intl_globals>() as size_t,
-        globals_ptr: &raw const intl_globals as *mut zend_intl_globals
+        globals_ptr: (intl_globals.as_ptr() as *const _) as *mut zend_intl_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_intl_globals, ()>,
@@ -984,7 +984,7 @@ pub unsafe fn zm_startup_intl(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_intl(&raw mut intl_globals);
+        zm_globals_ctor_intl(intl_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -1050,10 +1050,10 @@ pub unsafe fn zm_deactivate_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    intl_globals.current_collator = ::core::ptr::null_mut::<UCollator>();
-    if php_zend_type_core::ptr_is_present(intl_globals.grapheme_iterator.is_null()) {
+    (*intl_globals.as_ptr()).current_collator = ::core::ptr::null_mut::<UCollator>();
+    if php_zend_type_core::ptr_is_present((*intl_globals.as_ptr()).grapheme_iterator.is_null()) {
         grapheme_close_global_iterator();
-        intl_globals.grapheme_iterator = ::core::ptr::null_mut::<UBreakIterator>();
+        (*intl_globals.as_ptr()).grapheme_iterator = ::core::ptr::null_mut::<UBreakIterator>();
     }
     intl_error_reset(::core::ptr::null_mut::<intl_error>());
     return SUCCESS;

@@ -687,7 +687,7 @@ unsafe fn zend_file_cache_serialize_interned(
         & ZEND_MM_ALIGNMENT_MASK;
     ret = ((*info).str_size | 1 as size_t) as *mut ::core::ffi::c_void;
     zend_shared_alloc_register_xlat_entry(str as *const ::core::ffi::c_void, ret);
-    let mut s: *mut zend_string = accel_globals.mem as *mut zend_string;
+    let mut s: *mut zend_string = (*accel_globals.as_ptr()).mem as *mut zend_string;
     if (*info).str_size.wrapping_add(len) > (*s).len {
         let mut new_len: size_t = (*info).str_size.wrapping_add(len);
         s = zend_string_realloc(
@@ -700,7 +700,7 @@ unsafe fn zend_file_cache_serialize_interned(
                 .wrapping_sub((_ZSTR_HEADER_SIZE as size_t).wrapping_add(1 as size_t)),
             false,
         ) as *mut zend_string;
-        accel_globals.mem = s as *mut ::core::ffi::c_void;
+        (*accel_globals.as_ptr()).mem = s as *mut ::core::ffi::c_void;
     }
     let mut new_str: *mut zend_string = (&raw mut (*s).val as *mut ::core::ffi::c_char)
         .offset((*info).str_size as isize)
@@ -719,7 +719,7 @@ unsafe fn zend_file_cache_unserialize_interned(
     mut str: *mut zend_string,
     mut in_shm: bool,
 ) -> *mut ::core::ffi::c_void {
-    str = (accel_globals.mem as *mut ::core::ffi::c_char)
+    str = ((*accel_globals.as_ptr()).mem as *mut ::core::ffi::c_char)
         .offset((str as size_t & !(1 as size_t)) as isize) as *mut zend_string;
     if !in_shm {
         return str as *mut ::core::ffi::c_void;
@@ -2904,7 +2904,7 @@ unsafe fn zend_file_cache_get_bin_file_path(
 ) -> *mut ::core::ffi::c_char {
     let mut len: size_t = 0;
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    len = strlen(accel_globals.accel_directives.file_cache);
+    len = strlen((*accel_globals.as_ptr()).accel_directives.file_cache);
     filename = (if false {
         if len
             .wrapping_add(33 as size_t)
@@ -3143,7 +3143,7 @@ unsafe fn zend_file_cache_get_bin_file_path(
     }) as *mut ::core::ffi::c_char;
     memcpy(
         filename as *mut ::core::ffi::c_void,
-        accel_globals.accel_directives.file_cache as *const ::core::ffi::c_void,
+        (*accel_globals.as_ptr()).accel_directives.file_cache as *const ::core::ffi::c_void,
         len,
     );
     *filename.offset(len as isize) = '/' as i32 as ::core::ffi::c_char;
@@ -3229,14 +3229,14 @@ pub unsafe fn zend_file_cache_script_store(
     };
     let mut mem: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut buf: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    if jit_globals.on {
+    if (*jit_globals.as_ptr()).on {
         return FAILURE as ::core::ffi::c_int;
     }
-    if accel_globals.accel_directives.file_cache_read_only {
+    if (*accel_globals.as_ptr()).accel_directives.file_cache_read_only {
         return FAILURE as ::core::ffi::c_int;
     }
     filename = zend_file_cache_get_bin_file_path((*script).script.filename);
-    if zend_file_cache_mkdir(filename, strlen(accel_globals.accel_directives.file_cache))
+    if zend_file_cache_mkdir(filename, strlen((*accel_globals.as_ptr()).accel_directives.file_cache))
         != SUCCESS as ::core::ffi::c_int
     {
         zend_accel_error(
@@ -3343,7 +3343,7 @@ pub unsafe fn zend_file_cache_script_store(
     };
     buf = ((mem as uintptr_t).wrapping_add(63 as ::core::ffi::c_long as uintptr_t)
         & !(63 as ::core::ffi::c_long) as uintptr_t) as *mut ::core::ffi::c_void;
-    accel_globals.mem = zend_string_alloc(
+    (*accel_globals.as_ptr()).mem = zend_string_alloc(
         (4096 as size_t).wrapping_sub((_ZSTR_HEADER_SIZE as size_t).wrapping_add(1 as size_t)),
         false,
     ) as *mut ::core::ffi::c_void;
@@ -3356,7 +3356,7 @@ pub unsafe fn zend_file_cache_script_store(
         (*script).corrupted = false_0 != 0;
     }
     zend_shared_alloc_destroy_xlat_table();
-    let s: *mut zend_string = accel_globals.mem as *mut zend_string;
+    let s: *mut zend_string = (*accel_globals.as_ptr()).mem as *mut zend_string;
     __msan_unpoison(
         &raw mut info as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_file_cache_metainfo>() as size_t,
@@ -5938,7 +5938,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
         );
         flock(fd, LOCK_UN);
         close(fd);
-        if !accel_globals.accel_directives.file_cache_read_only {
+        if !(*accel_globals.as_ptr()).accel_directives.file_cache_read_only {
             unlink(filename);
         }
         _efree(filename as *mut ::core::ffi::c_void);
@@ -5958,7 +5958,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
         );
         flock(fd, LOCK_UN);
         close(fd);
-        if !accel_globals.accel_directives.file_cache_read_only {
+        if !(*accel_globals.as_ptr()).accel_directives.file_cache_read_only {
             unlink(filename);
         }
         _efree(filename as *mut ::core::ffi::c_void);
@@ -5978,13 +5978,13 @@ pub unsafe fn zend_file_cache_script_load_ex(
         );
         flock(fd, LOCK_UN);
         close(fd);
-        if !accel_globals.accel_directives.file_cache_read_only {
+        if !(*accel_globals.as_ptr()).accel_directives.file_cache_read_only {
             unlink(filename);
         }
         _efree(filename as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<zend_persistent_script>();
     }
-    if php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.validate_timestamps as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.validate_timestamps as ::core::ffi::c_int)
         && zend_get_file_handle_timestamp(file_handle, ::core::ptr::null_mut::<size_t>())
             != info.timestamp
     {
@@ -5996,7 +5996,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
             );
         }
         close(fd);
-        if !accel_globals.accel_directives.file_cache_read_only {
+        if !(*accel_globals.as_ptr()).accel_directives.file_cache_read_only {
             unlink(filename);
         }
         _efree(filename as *mut ::core::ffi::c_void);
@@ -6034,7 +6034,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
         );
         flock(fd, LOCK_UN);
         close(fd);
-        if !accel_globals.accel_directives.file_cache_read_only {
+        if !(*accel_globals.as_ptr()).accel_directives.file_cache_read_only {
             unlink(filename);
         }
         zend_arena_release(&raw mut (*compiler_globals.as_ptr()).arena, checkpoint);
@@ -6049,7 +6049,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
         );
     }
     close(fd);
-    if php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.file_cache_consistency_checks as ::core::ffi::c_int) && {
+    if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.file_cache_consistency_checks as ::core::ffi::c_int) && {
         actual_checksum = zend_adler32(
             ADLER32_INIT as ::core::ffi::c_uint,
             mem as *mut ::core::ffi::c_uchar,
@@ -6065,7 +6065,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
             info.checksum,
             actual_checksum,
         );
-        if !accel_globals.accel_directives.file_cache_read_only {
+        if !(*accel_globals.as_ptr()).accel_directives.file_cache_read_only {
             unlink(filename);
         }
         zend_arena_release(&raw mut (*compiler_globals.as_ptr()).arena, checkpoint);
@@ -6123,7 +6123,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
                 current_block = 8062065914618164218;
             }
             _ => {
-                accel_globals.mem = (mem as *mut ::core::ffi::c_char).offset(info.mem_size as isize)
+                (*accel_globals.as_ptr()).mem = (mem as *mut ::core::ffi::c_char).offset(info.mem_size as isize)
                     as *mut ::core::ffi::c_void;
                 script = (buf as *mut ::core::ffi::c_char).offset(info.script_offset as isize)
                     as *mut zend_persistent_script;
@@ -6163,7 +6163,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
                     if cache_it {
                         (*accel_shared_globals.get()).map_ptr_last = (*compiler_globals.as_ptr()).map_ptr_last;
                         zend_accel_pending_ce_cache_commit();
-                        (*script).dynamic_members.last_used = accel_globals.request_time;
+                        (*script).dynamic_members.last_used = (*accel_globals.as_ptr()).request_time;
                         zend_accel_hash_update(
                             &raw mut (*accel_shared_globals.get()).hash,
                             (*script).script.filename,
@@ -6187,7 +6187,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
     }
 }
 pub unsafe fn zend_file_cache_invalidate(mut full_path: *mut zend_string) {
-    if accel_globals.accel_directives.file_cache_read_only {
+    if (*accel_globals.as_ptr()).accel_directives.file_cache_read_only {
         return;
     }
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();

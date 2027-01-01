@@ -697,7 +697,7 @@ unsafe fn zend_hash_persist(mut ht: *mut HashTable) {
     (*ht).pDestructor = None;
     (*ht).nInternalPointer = 0 as uint32_t;
     if php_zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
-        if !(*accel_globals.current_persistent_script).corrupted as ::core::ffi::c_int
+        if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -727,7 +727,7 @@ unsafe fn zend_hash_persist(mut ht: *mut HashTable) {
             ) as *mut ::core::ffi::c_void,
         );
         (*ht).nTableMask = HT_MIN_MASK;
-        if !(*accel_globals.current_persistent_script).corrupted as ::core::ffi::c_int
+        if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -797,11 +797,11 @@ unsafe fn zend_hash_persist(mut ht: *mut HashTable) {
             hash_size >>= 1 as ::core::ffi::c_int;
         }
         (*ht).nTableMask = -(hash_size as int32_t) as uint32_t;
-        (*ht).c2rust_unnamed.arData = (accel_globals.mem as *mut ::core::ffi::c_char).offset(
+        (*ht).c2rust_unnamed.arData = ((*accel_globals.as_ptr()).mem as *mut ::core::ffi::c_char).offset(
             ((*ht).nTableMask.wrapping_neg() as size_t)
                 .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t) as isize,
         ) as *mut Bucket;
-        accel_globals.mem = (accel_globals.mem as *mut ::core::ffi::c_char).offset(
+        (*accel_globals.as_ptr()).mem = ((*accel_globals.as_ptr()).mem as *mut ::core::ffi::c_char).offset(
             ((hash_size as usize)
                 .wrapping_mul(::core::mem::size_of::<uint32_t>() as usize)
                 .wrapping_add(
@@ -886,14 +886,14 @@ unsafe fn zend_hash_persist(mut ht: *mut HashTable) {
             idx = idx.wrapping_add(1);
         }
     } else {
-        let mut data_0: *mut ::core::ffi::c_void = accel_globals.mem;
+        let mut data_0: *mut ::core::ffi::c_void = (*accel_globals.as_ptr()).mem;
         let mut old_data_0: *mut ::core::ffi::c_void =
             ((*ht).c2rust_unnamed.arData as *mut ::core::ffi::c_char).offset(
                 -(((*ht).nTableMask.wrapping_neg() as size_t)
                     .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t)
                     as isize),
             ) as *mut ::core::ffi::c_void;
-        accel_globals.mem = (data_0 as *mut ::core::ffi::c_char).offset(
+        (*accel_globals.as_ptr()).mem = (data_0 as *mut ::core::ffi::c_char).offset(
             (((*ht).nTableMask.wrapping_neg() as size_t)
                 .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t)
                 .wrapping_add(
@@ -989,7 +989,7 @@ unsafe fn zend_persist_ast(mut ast: *mut zend_ast) -> *mut zend_ast {
             ast as *mut ::core::ffi::c_void,
             ::core::mem::size_of::<zend_ast_fcc>() as size_t,
         ) as *mut zend_ast_fcc;
-        if !(*accel_globals.current_persistent_script).corrupted {
+        if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
             (*copy_2).fptr__ptr = zend_map_ptr_new() as *mut zend_function;
         }
         node = copy_2 as *mut zend_ast;
@@ -1053,8 +1053,8 @@ unsafe fn zend_persist_zval(mut z: *mut zval) {
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -1076,7 +1076,7 @@ unsafe fn zend_persist_zval(mut z: *mut zval) {
             if php_zend_type_core::ptr_is_present(new_ptr.is_null()) {
                 (*z).value.arr = new_ptr as *mut zend_array;
                 (*z).u1.v.type_flags = 0 as uint8_t;
-            } else if !(!(*accel_globals.current_persistent_script).corrupted
+            } else if !(!(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                 && zend_accel_in_shm((*z).value.arr as *mut ::core::ffi::c_void)
                     as ::core::ffi::c_int
                     != 0)
@@ -1190,8 +1190,8 @@ unsafe fn zend_persist_zval(mut z: *mut zval) {
                                             }))
                                             as uint32_t;
                                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                                && (*accel_globals.current_persistent_script)
+                                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                                && (*(*accel_globals.as_ptr()).current_persistent_script)
                                                     .corrupted
                                                     as ::core::ffi::c_int
                                                     != 0
@@ -1226,7 +1226,7 @@ unsafe fn zend_persist_zval(mut z: *mut zval) {
             if php_zend_type_core::ptr_is_present(new_ptr.is_null()) {
                 (*z).value.ast = new_ptr as *mut zend_ast_ref;
                 (*z).u1.v.type_flags = 0 as uint8_t;
-            } else if (*accel_globals.current_persistent_script).corrupted as ::core::ffi::c_int
+            } else if (*(*accel_globals.as_ptr()).current_persistent_script).corrupted as ::core::ffi::c_int
                 != 0
                 || !zend_accel_in_shm((*z).value.ast as *mut ::core::ffi::c_void)
             {
@@ -1252,7 +1252,7 @@ unsafe fn zend_persist_zval(mut z: *mut zval) {
 unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTable {
     let mut i: uint32_t = 0;
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
-    if !(*accel_globals.current_persistent_script).corrupted
+    if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
         && php_zend_type_core::value_is_nonzero(zend_accel_in_shm(attributes as *mut ::core::ffi::c_void) as ::core::ffi::c_int)
     {
         return attributes;
@@ -1324,8 +1324,8 @@ unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTa
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -1375,8 +1375,8 @@ unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTa
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -1427,8 +1427,8 @@ unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTa
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -1525,8 +1525,8 @@ unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTa
                                 }))
                                 as uint32_t;
                             if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                                || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                    && (*accel_globals.current_persistent_script).corrupted
+                                || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                    && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                         as ::core::ffi::c_int
                                         != 0
                             {
@@ -1575,7 +1575,7 @@ unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTa
 }
 pub unsafe fn zend_accel_pending_ce_cache_begin() {
     zend_accel_pending_ce_cache_discard();
-    accel_globals.pending_ce_cache = (if false {
+    (*accel_globals.as_ptr()).pending_ce_cache = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
         } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -1645,17 +1645,17 @@ pub unsafe fn zend_accel_pending_ce_cache_begin() {
         _emalloc(::core::mem::size_of::<HashTable>() as size_t)
     }) as *mut HashTable;
     _zend_hash_init(
-        accel_globals.pending_ce_cache,
+        (*accel_globals.as_ptr()).pending_ce_cache,
         8 as uint32_t,
         None,
         false,
     );
 }
 pub unsafe fn zend_accel_pending_ce_cache_discard() {
-    if php_zend_type_core::ptr_is_present(accel_globals.pending_ce_cache.is_null()) {
-        zend_hash_destroy(accel_globals.pending_ce_cache);
-        _efree(accel_globals.pending_ce_cache as *mut ::core::ffi::c_void);
-        accel_globals.pending_ce_cache = ::core::ptr::null_mut::<HashTable>();
+    if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).pending_ce_cache.is_null()) {
+        zend_hash_destroy((*accel_globals.as_ptr()).pending_ce_cache);
+        _efree((*accel_globals.as_ptr()).pending_ce_cache as *mut ::core::ffi::c_void);
+        (*accel_globals.as_ptr()).pending_ce_cache = ::core::ptr::null_mut::<HashTable>();
     }
 }
 pub unsafe fn zend_accel_get_class_name_map_ptr(mut type_name: *mut zend_string) {
@@ -1690,7 +1690,7 @@ pub unsafe fn zend_accel_get_class_name_map_ptr(mut type_name: *mut zend_string)
         && php_zend_type_core::flags_any_set(zval_gc_flags((*type_name).gc.u.type_info), IS_STR_PERMANENT as uint32_t)
     {
         slot = zend_hash_index_lookup(
-            accel_globals.pending_ce_cache,
+            (*accel_globals.as_ptr()).pending_ce_cache,
             type_name as uintptr_t as zend_ulong,
         ) as *mut zval;
         if zval_get_type(slot) as ::core::ffi::c_int != IS_NULL {
@@ -1786,8 +1786,8 @@ unsafe fn zend_persist_type(mut type_0: *mut zend_type) {
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -1802,7 +1802,7 @@ unsafe fn zend_persist_type(mut type_0: *mut zend_type) {
                 }
             }
             (*single_type).ptr = type_name as *mut ::core::ffi::c_void;
-            if !(*accel_globals.current_persistent_script).corrupted {
+            if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
                 zend_accel_get_class_name_map_ptr(type_name);
             }
         }
@@ -1900,8 +1900,8 @@ unsafe fn zend_persist_op_array_ex(
                         0 as ::core::ffi::c_int
                     })) as uint32_t;
                 if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                    || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                        && (*accel_globals.current_persistent_script).corrupted
+                    || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                        && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                             as ::core::ffi::c_int
                             != 0
                 {
@@ -1979,7 +1979,7 @@ unsafe fn zend_persist_op_array_ex(
                 ) as *mut zend_live_range;
             }
             if php_zend_type_core::ptr_is_present((*op_array).doc_comment.is_null()) {
-                if accel_globals.accel_directives.save_comments {
+                if (*accel_globals.as_ptr()).accel_directives.save_comments {
                     (*op_array).doc_comment = zend_shared_alloc_get_xlat_entry(
                         (*op_array).doc_comment as *const ::core::ffi::c_void,
                     ) as *mut zend_string;
@@ -2007,8 +2007,8 @@ unsafe fn zend_persist_op_array_ex(
                     (*op_array).dynamic_func_defs as *const ::core::ffi::c_void,
                 ) as *mut *mut zend_op_array;
             }
-            accel_globals.mem = (accel_globals.mem as *mut ::core::ffi::c_char).offset(
-                (zend_extensions_op_array_persist(op_array, accel_globals.mem).wrapping_add(
+            (*accel_globals.as_ptr()).mem = ((*accel_globals.as_ptr()).mem as *mut ::core::ffi::c_char).offset(
+                (zend_extensions_op_array_persist(op_array, (*accel_globals.as_ptr()).mem).wrapping_add(
                     (if ::core::mem::align_of::<align_test>() < 8 as usize {
                         8 as size_t
                     } else {
@@ -2093,8 +2093,8 @@ unsafe fn zend_persist_op_array_ex(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -2223,8 +2223,8 @@ unsafe fn zend_persist_op_array_ex(
                     0 as ::core::ffi::c_int
                 })) as uint32_t;
             if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                    && (*accel_globals.current_persistent_script).corrupted as ::core::ffi::c_int
+                || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                    && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted as ::core::ffi::c_int
                         != 0
             {
                 (*(*op_array).filename).gc.u.type_info =
@@ -2296,8 +2296,8 @@ unsafe fn zend_persist_op_array_ex(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -2328,7 +2328,7 @@ unsafe fn zend_persist_op_array_ex(
         ) as *mut zend_live_range;
     }
     if php_zend_type_core::ptr_is_present((*op_array).doc_comment.is_null()) {
-        if accel_globals.accel_directives.save_comments {
+        if (*accel_globals.as_ptr()).accel_directives.save_comments {
             if !((*op_array).doc_comment as *mut ::core::ffi::c_char
                 >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*op_array).doc_comment as *mut ::core::ffi::c_char)
@@ -2365,8 +2365,8 @@ unsafe fn zend_persist_op_array_ex(
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -2447,8 +2447,8 @@ unsafe fn zend_persist_op_array_ex(
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -2487,8 +2487,8 @@ unsafe fn zend_persist_op_array_ex(
             i_1 = i_1.wrapping_add(1);
         }
     }
-    accel_globals.mem = (accel_globals.mem as *mut ::core::ffi::c_char).offset(
-        (zend_extensions_op_array_persist(op_array, accel_globals.mem).wrapping_add(
+    (*accel_globals.as_ptr()).mem = ((*accel_globals.as_ptr()).mem as *mut ::core::ffi::c_char).offset(
+        (zend_extensions_op_array_persist(op_array, (*accel_globals.as_ptr()).mem).wrapping_add(
             (if ::core::mem::align_of::<align_test>() < 8 as usize {
                 8 as size_t
             } else {
@@ -2515,22 +2515,22 @@ unsafe fn zend_persist_op_array(mut zv: *mut zval) {
         );
         op_array = (*zv).value.ptr as *mut zend_op_array;
         zend_persist_op_array_ex(op_array, ::core::ptr::null_mut::<zend_persistent_script>());
-        if !(*accel_globals.current_persistent_script).corrupted {
+        if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted {
             (*op_array).fn_flags |= ZEND_ACC_IMMUTABLE as uint32_t;
             (*op_array).run_time_cache__ptr = zend_map_ptr_new() as *mut *mut ::core::ffi::c_void;
             if php_zend_type_core::ptr_is_present((*op_array).static_variables.is_null()) {
                 (*op_array).static_variables_ptr__ptr = zend_map_ptr_new() as *mut HashTable;
             }
         }
-        if php_zend_type_core::value_is_nonzero(jit_globals.on as ::core::ffi::c_int)
-            && jit_globals.opt_level as ::core::ffi::c_int <= ZEND_JIT_LEVEL_OPT_FUNCS
-            && (php_zend_type_core::ptr_is_absent(accel_globals.current_persistent_script.is_null())
-                || !(*accel_globals.current_persistent_script).corrupted)
+        if php_zend_type_core::value_is_nonzero((*jit_globals.as_ptr()).on as ::core::ffi::c_int)
+            && (*jit_globals.as_ptr()).opt_level as ::core::ffi::c_int <= ZEND_JIT_LEVEL_OPT_FUNCS
+            && (php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                || !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted)
         {
             zend_jit_op_array(
                 op_array,
-                if php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null()) {
-                    &raw mut (*accel_globals.current_persistent_script).script
+                if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null()) {
+                    &raw mut (*(*accel_globals.as_ptr()).current_persistent_script).script
                 } else {
                     ::core::ptr::null_mut::<zend_script>()
                 },
@@ -2591,7 +2591,7 @@ unsafe fn zend_persist_class_method(
         return op_array;
     }
     if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_IMMUTABLE as uint32_t)
-        && !(*accel_globals.current_persistent_script).corrupted
+        && !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
         && php_zend_type_core::value_is_nonzero(zend_accel_in_shm(op_array as *mut ::core::ffi::c_void) as ::core::ffi::c_int)
     {
         zend_shared_alloc_register_xlat_entry(
@@ -2688,8 +2688,8 @@ unsafe fn zend_persist_property_info(
                     0 as ::core::ffi::c_int
                 })) as uint32_t;
             if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                    && (*accel_globals.current_persistent_script).corrupted as ::core::ffi::c_int
+                || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                    && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted as ::core::ffi::c_int
                         != 0
             {
                 (*(*prop).name).gc.u.type_info =
@@ -2702,7 +2702,7 @@ unsafe fn zend_persist_property_info(
         }
     }
     if php_zend_type_core::ptr_is_present((*prop).doc_comment.is_null()) {
-        if accel_globals.accel_directives.save_comments {
+        if (*accel_globals.as_ptr()).accel_directives.save_comments {
             if !((*prop).doc_comment as *mut ::core::ffi::c_char
                 >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                 && ((*prop).doc_comment as *mut ::core::ffi::c_char)
@@ -2739,8 +2739,8 @@ unsafe fn zend_persist_property_info(
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -2793,18 +2793,18 @@ unsafe fn zend_persist_property_info(
                     &raw mut (**(*prop).hooks.offset(i as isize)).op_array,
                     ce,
                 );
-                if php_zend_type_core::value_is_nonzero(jit_globals.on as ::core::ffi::c_int)
-                    && jit_globals.opt_level as ::core::ffi::c_int <= ZEND_JIT_LEVEL_OPT_FUNCS
-                    && (php_zend_type_core::ptr_is_absent(accel_globals.current_persistent_script.is_null())
-                        || !(*accel_globals.current_persistent_script).corrupted)
+                if php_zend_type_core::value_is_nonzero((*jit_globals.as_ptr()).on as ::core::ffi::c_int)
+                    && (*jit_globals.as_ptr()).opt_level as ::core::ffi::c_int <= ZEND_JIT_LEVEL_OPT_FUNCS
+                    && (php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                        || !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted)
                 {
                     if (*hook).scope == ce
                         && php_zend_type_core::flags_are_clear((*hook).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t)
                     {
                         zend_jit_op_array(
                             hook,
-                            if php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null()) {
-                                &raw mut (*accel_globals.current_persistent_script).script
+                            if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null()) {
+                                &raw mut (*(*accel_globals.as_ptr()).current_persistent_script).script
                             } else {
                                 ::core::ptr::null_mut::<zend_script>()
                             },
@@ -2841,7 +2841,7 @@ unsafe fn zend_persist_class_constant(mut zv: *mut zval) {
         || (*(*orig_c).ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
     {
         return;
-    } else if !(*accel_globals.current_persistent_script).corrupted
+    } else if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
         && php_zend_type_core::value_is_nonzero(zend_accel_in_shm((*zv).value.ptr) as ::core::ffi::c_int)
     {
         return;
@@ -2858,7 +2858,7 @@ unsafe fn zend_persist_class_constant(mut zv: *mut zval) {
         (*c).ce = ce;
     }
     if php_zend_type_core::ptr_is_present((*c).doc_comment.is_null()) {
-        if accel_globals.accel_directives.save_comments {
+        if (*accel_globals.as_ptr()).accel_directives.save_comments {
             let mut doc_comment: *mut zend_string =
                 zend_shared_alloc_get_xlat_entry((*c).doc_comment as *const ::core::ffi::c_void)
                     as *mut zend_string;
@@ -2900,8 +2900,8 @@ unsafe fn zend_persist_class_constant(mut zv: *mut zval) {
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -2953,7 +2953,7 @@ pub unsafe fn zend_persist_class_entry(
             ce as *mut ::core::ffi::c_void,
             ::core::mem::size_of::<zend_class_entry>() as size_t,
         ) as *mut zend_class_entry;
-        if !(*accel_globals.current_persistent_script).corrupted as ::core::ffi::c_int
+        if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -3021,8 +3021,8 @@ pub unsafe fn zend_persist_class_entry(
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -3037,7 +3037,7 @@ pub unsafe fn zend_persist_class_entry(
                 }
             }
             if php_zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_ANON_CLASS as uint32_t)
-                && !(*accel_globals.current_persistent_script).corrupted
+                && !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
             {
                 zend_accel_get_class_name_map_ptr((*ce).name);
             }
@@ -3080,8 +3080,8 @@ pub unsafe fn zend_persist_class_entry(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -3153,8 +3153,8 @@ pub unsafe fn zend_persist_class_entry(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -3271,8 +3271,8 @@ pub unsafe fn zend_persist_class_entry(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -3350,8 +3350,8 @@ pub unsafe fn zend_persist_class_entry(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -3452,8 +3452,8 @@ pub unsafe fn zend_persist_class_entry(
                         0 as ::core::ffi::c_int
                     })) as uint32_t;
                 if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                    || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                        && (*accel_globals.current_persistent_script).corrupted
+                    || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                        && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                             as ::core::ffi::c_int
                             != 0
                 {
@@ -3467,7 +3467,7 @@ pub unsafe fn zend_persist_class_entry(
             }
         }
         if php_zend_type_core::ptr_is_present((*ce).doc_comment.is_null()) {
-            if accel_globals.accel_directives.save_comments {
+            if (*accel_globals.as_ptr()).accel_directives.save_comments {
                 if !((*ce).doc_comment as *mut ::core::ffi::c_char
                     >= (*accel_shared_globals.get()).interned_strings.start as *mut ::core::ffi::c_char
                     && ((*ce).doc_comment as *mut ::core::ffi::c_char)
@@ -3504,8 +3504,8 @@ pub unsafe fn zend_persist_class_entry(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -3609,8 +3609,8 @@ pub unsafe fn zend_persist_class_entry(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -3698,8 +3698,8 @@ pub unsafe fn zend_persist_class_entry(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -3779,8 +3779,8 @@ pub unsafe fn zend_persist_class_entry(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -3850,8 +3850,8 @@ pub unsafe fn zend_persist_class_entry(
                                 0 as ::core::ffi::c_int
                             })) as uint32_t;
                         if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                            || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                && (*accel_globals.current_persistent_script).corrupted
+                            || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                     as ::core::ffi::c_int
                                     != 0
                         {
@@ -3969,8 +3969,8 @@ pub unsafe fn zend_persist_class_entry(
                                     }))
                                     as uint32_t;
                                 if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                                    || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                        && (*accel_globals.current_persistent_script).corrupted
+                                    || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                        && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                             as ::core::ffi::c_int
                                             != 0
                                 {
@@ -4084,8 +4084,8 @@ pub unsafe fn zend_persist_class_entry(
                                     }))
                                     as uint32_t;
                                 if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                                    || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                        && (*accel_globals.current_persistent_script).corrupted
+                                    || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                        && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                             as ::core::ffi::c_int
                                             != 0
                                 {
@@ -4174,8 +4174,8 @@ pub unsafe fn zend_persist_class_entry(
                                     }))
                                     as uint32_t;
                                 if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                                    || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                        && (*accel_globals.current_persistent_script).corrupted
+                                    || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                        && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                             as ::core::ffi::c_int
                                             != 0
                                 {
@@ -4296,8 +4296,8 @@ pub unsafe fn zend_persist_class_entry(
                                 }))
                                 as uint32_t;
                             if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                                || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                    && (*accel_globals.current_persistent_script).corrupted
+                                || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                    && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                         as ::core::ffi::c_int
                                         != 0
                             {
@@ -4400,8 +4400,8 @@ pub unsafe fn zend_persist_class_entry(
                                 }))
                                 as uint32_t;
                             if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                                || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                    && (*accel_globals.current_persistent_script).corrupted
+                                || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                    && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                         as ::core::ffi::c_int
                                         != 0
                             {
@@ -4531,8 +4531,8 @@ pub unsafe fn zend_persist_class_entry(
                                     }))
                                     as uint32_t;
                                 if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                                    || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                                        && (*accel_globals.current_persistent_script).corrupted
+                                    || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                                        && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                             as ::core::ffi::c_int
                                             != 0
                                 {
@@ -4837,8 +4837,8 @@ unsafe fn zend_accel_persist_jit_op_array(
         {
             zend_jit_op_array(
                 op_array,
-                if php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null()) {
-                    &raw mut (*accel_globals.current_persistent_script).script
+                if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null()) {
+                    &raw mut (*(*accel_globals.as_ptr()).current_persistent_script).script
                 } else {
                     ::core::ptr::null_mut::<zend_script>()
                 },
@@ -4847,8 +4847,8 @@ unsafe fn zend_accel_persist_jit_op_array(
             while i < (*op_array).num_dynamic_func_defs {
                 zend_jit_op_array(
                     *(*op_array).dynamic_func_defs.offset(i as isize),
-                    if php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null()) {
-                        &raw mut (*accel_globals.current_persistent_script).script
+                    if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null()) {
+                        &raw mut (*(*accel_globals.as_ptr()).current_persistent_script).script
                     } else {
                         ::core::ptr::null_mut::<zend_script>()
                     },
@@ -4866,10 +4866,10 @@ unsafe fn zend_accel_persist_link_func_info(
         && php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_ABSTRACT as uint32_t)
     {
         if ((*op_array).scope != ce || php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t))
-            && (jit_globals.trigger as ::core::ffi::c_int == ZEND_JIT_ON_FIRST_EXEC
-                || jit_globals.trigger as ::core::ffi::c_int == ZEND_JIT_ON_PROF_REQUEST
-                || jit_globals.trigger as ::core::ffi::c_int == ZEND_JIT_ON_HOT_COUNTERS
-                || jit_globals.trigger as ::core::ffi::c_int == ZEND_JIT_ON_HOT_TRACE)
+            && ((*jit_globals.as_ptr()).trigger as ::core::ffi::c_int == ZEND_JIT_ON_FIRST_EXEC
+                || (*jit_globals.as_ptr()).trigger as ::core::ffi::c_int == ZEND_JIT_ON_PROF_REQUEST
+                || (*jit_globals.as_ptr()).trigger as ::core::ffi::c_int == ZEND_JIT_ON_HOT_COUNTERS
+                || (*jit_globals.as_ptr()).trigger as ::core::ffi::c_int == ZEND_JIT_ON_HOT_TRACE)
         {
             let mut jit_extension: *mut ::core::ffi::c_void =
                 zend_shared_alloc_get_xlat_entry((*op_array).opcodes as *const ::core::ffi::c_void);
@@ -4887,8 +4887,8 @@ unsafe fn zend_accel_persist_link_func_info(
 unsafe fn zend_accel_persist_class_table(mut class_table: *mut HashTable) {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    let mut orig_jit_on: bool = jit_globals.on;
-    jit_globals.on = false;
+    let mut orig_jit_on: bool = (*jit_globals.as_ptr()).on;
+    (*jit_globals.as_ptr()).on = false;
     zend_hash_persist(class_table);
     let mut __ht: *const HashTable = class_table;
     let mut _p: *mut Bucket = (*__ht)
@@ -4943,8 +4943,8 @@ unsafe fn zend_accel_persist_class_table(mut class_table: *mut HashTable) {
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -4989,10 +4989,10 @@ unsafe fn zend_accel_persist_class_table(mut class_table: *mut HashTable) {
         }
         _p_0 = _p_0.offset(1);
     }
-    jit_globals.on = orig_jit_on;
-    if php_zend_type_core::value_is_nonzero(jit_globals.on as ::core::ffi::c_int)
-        && jit_globals.opt_level as ::core::ffi::c_int <= ZEND_JIT_LEVEL_OPT_FUNCS
-        && !(*accel_globals.current_persistent_script).corrupted
+    (*jit_globals.as_ptr()).on = orig_jit_on;
+    if php_zend_type_core::value_is_nonzero((*jit_globals.as_ptr()).on as ::core::ffi::c_int)
+        && (*jit_globals.as_ptr()).opt_level as ::core::ffi::c_int <= ZEND_JIT_LEVEL_OPT_FUNCS
+        && !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
     {
         let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
         let mut prop: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
@@ -5233,8 +5233,8 @@ pub unsafe fn zend_persist_warnings(
                         0 as ::core::ffi::c_int
                     })) as uint32_t;
                 if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                    || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                        && (*accel_globals.current_persistent_script).corrupted
+                    || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                        && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                             as ::core::ffi::c_int
                             != 0
                 {
@@ -5279,8 +5279,8 @@ pub unsafe fn zend_persist_warnings(
                         0 as ::core::ffi::c_int
                     })) as uint32_t;
                 if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                    || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                        && (*accel_globals.current_persistent_script).corrupted
+                    || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                        && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                             as ::core::ffi::c_int
                             != 0
                 {
@@ -5359,8 +5359,8 @@ unsafe fn zend_persist_early_bindings(
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -5425,8 +5425,8 @@ unsafe fn zend_persist_early_bindings(
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -5496,8 +5496,8 @@ unsafe fn zend_persist_early_bindings(
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -5527,13 +5527,13 @@ pub unsafe fn zend_accel_script_persist(
     mut for_shm: ::core::ffi::c_int,
 ) -> *mut zend_persistent_script {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
-    (*script).mem = accel_globals.mem;
+    (*script).mem = (*accel_globals.as_ptr()).mem;
     script = zend_shared_memdup_free(
         script as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<zend_persistent_script>() as size_t,
     ) as *mut zend_persistent_script;
     (*script).corrupted = false_0 != 0;
-    accel_globals.current_persistent_script = script;
+    (*accel_globals.as_ptr()).current_persistent_script = script;
     if php_zend_type_core::value_is_zero(for_shm) {
         (*script).corrupted = true_0 != 0;
     }
@@ -5573,8 +5573,8 @@ pub unsafe fn zend_accel_script_persist(
                     0 as ::core::ffi::c_int
                 })) as uint32_t;
             if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                    && (*accel_globals.current_persistent_script).corrupted as ::core::ffi::c_int
+                || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                    && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted as ::core::ffi::c_int
                         != 0
             {
                 (*(*script).script.filename).gc.u.type_info =
@@ -5586,10 +5586,10 @@ pub unsafe fn zend_accel_script_persist(
             (*(*script).script.filename).gc.u.type_info = flags;
         }
     }
-    accel_globals.mem =
-        ((accel_globals.mem as uintptr_t).wrapping_add(63 as ::core::ffi::c_long as uintptr_t)
+    (*accel_globals.as_ptr()).mem =
+        (((*accel_globals.as_ptr()).mem as uintptr_t).wrapping_add(63 as ::core::ffi::c_long as uintptr_t)
             & !(63 as ::core::ffi::c_long) as uintptr_t) as *mut ::core::ffi::c_void;
-    if php_zend_type_core::value_is_nonzero(jit_globals.on as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(for_shm) {
+    if php_zend_type_core::value_is_nonzero((*jit_globals.as_ptr()).on as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(for_shm) {
         zend_jit_unprotect();
     }
     zend_map_ptr_extend((*accel_shared_globals.get()).map_ptr_last);
@@ -5651,8 +5651,8 @@ pub unsafe fn zend_accel_script_persist(
                             0 as ::core::ffi::c_int
                         })) as uint32_t;
                     if php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
-                        || php_zend_type_core::ptr_is_present(accel_globals.current_persistent_script.is_null())
-                            && (*accel_globals.current_persistent_script).corrupted
+                        || php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).current_persistent_script.is_null())
+                            && (*(*accel_globals.as_ptr()).current_persistent_script).corrupted
                                 as ::core::ffi::c_int
                                 != 0
                     {
@@ -5678,8 +5678,8 @@ pub unsafe fn zend_accel_script_persist(
             (*script).script.main_op_array.static_variables_ptr__ptr =
                 zend_map_ptr_new() as *mut HashTable;
         }
-        if php_zend_type_core::value_is_nonzero(jit_globals.on as ::core::ffi::c_int)
-            && jit_globals.opt_level as ::core::ffi::c_int <= ZEND_JIT_LEVEL_OPT_FUNCS
+        if php_zend_type_core::value_is_nonzero((*jit_globals.as_ptr()).on as ::core::ffi::c_int)
+            && (*jit_globals.as_ptr()).opt_level as ::core::ffi::c_int <= ZEND_JIT_LEVEL_OPT_FUNCS
         {
             zend_jit_op_array(
                 &raw mut (*script).script.main_op_array,
@@ -5695,14 +5695,14 @@ pub unsafe fn zend_accel_script_persist(
         (*accel_shared_globals.get()).map_ptr_static_last = zend_map_ptr_static_last.get();
         zend_accel_pending_ce_cache_commit();
     }
-    if php_zend_type_core::value_is_nonzero(jit_globals.on as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(for_shm) {
-        if jit_globals.opt_level as ::core::ffi::c_int >= ZEND_JIT_LEVEL_OPT_SCRIPT {
+    if php_zend_type_core::value_is_nonzero((*jit_globals.as_ptr()).on as ::core::ffi::c_int) && php_zend_type_core::value_is_nonzero(for_shm) {
+        if (*jit_globals.as_ptr()).opt_level as ::core::ffi::c_int >= ZEND_JIT_LEVEL_OPT_SCRIPT {
             zend_jit_script(&raw mut (*script).script);
         }
         zend_jit_protect();
     }
     (*script).corrupted = false_0 != 0;
-    accel_globals.current_persistent_script = ::core::ptr::null_mut::<zend_persistent_script>();
+    (*accel_globals.as_ptr()).current_persistent_script = ::core::ptr::null_mut::<zend_persistent_script>();
     return script;
 }
 pub const ZEND_JIT_LEVEL_OPT_FUNCS: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
@@ -5801,7 +5801,7 @@ pub unsafe fn zend_accel_pending_ce_cache_commit() {
     // ZEND_HASH_FOREACH_NUM_KEY_VAL(ZCG(pending_ce_cache), h, zv):
     // the numeric key is the type_name pointer, the value's lval is
     // the map_ptr slot to publish.
-    let mut __ht: *const HashTable = accel_globals.pending_ce_cache;
+    let mut __ht: *const HashTable = (*accel_globals.as_ptr()).pending_ce_cache;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

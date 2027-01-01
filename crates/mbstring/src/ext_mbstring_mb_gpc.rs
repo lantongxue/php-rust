@@ -493,7 +493,7 @@ pub unsafe fn mbstr_treat_data(
         data_type: 0,
         report_errors: false,
     };
-    if !mbstring_globals.encoding_translation {
+    if !(*mbstring_globals.as_ptr()).encoding_translation {
         php_default_treat_data(arg, str, destArray);
         return;
     }
@@ -597,41 +597,41 @@ pub unsafe fn mbstr_treat_data(
     }
     match arg {
         PARSE_POST => {
-            mbstring_globals.http_input_identify_post = ::core::ptr::null::<mbfl_encoding>();
+            (*mbstring_globals.as_ptr()).http_input_identify_post = ::core::ptr::null::<mbfl_encoding>();
         }
         PARSE_GET => {
-            mbstring_globals.http_input_identify_get = ::core::ptr::null::<mbfl_encoding>();
+            (*mbstring_globals.as_ptr()).http_input_identify_get = ::core::ptr::null::<mbfl_encoding>();
         }
         PARSE_COOKIE => {
-            mbstring_globals.http_input_identify_cookie = ::core::ptr::null::<mbfl_encoding>();
+            (*mbstring_globals.as_ptr()).http_input_identify_cookie = ::core::ptr::null::<mbfl_encoding>();
         }
         PARSE_STRING => {
-            mbstring_globals.http_input_identify_string = ::core::ptr::null::<mbfl_encoding>();
+            (*mbstring_globals.as_ptr()).http_input_identify_string = ::core::ptr::null::<mbfl_encoding>();
         }
         _ => {}
     }
     info.data_type = arg;
     info.separator = separator;
     info.report_errors = php_zend_type_core::value_is_nonzero(false_0);
-    info.to_encoding = mbstring_globals.internal_encoding;
-    info.from_encodings = mbstring_globals.http_input_list;
-    info.num_from_encodings = mbstring_globals.http_input_list_size;
-    mbstring_globals.illegalchars = 0 as size_t;
+    info.to_encoding = (*mbstring_globals.as_ptr()).internal_encoding;
+    info.from_encodings = (*mbstring_globals.as_ptr()).http_input_list;
+    info.num_from_encodings = (*mbstring_globals.as_ptr()).http_input_list_size;
+    (*mbstring_globals.as_ptr()).illegalchars = 0 as size_t;
     detected = _php_mb_encoding_handler_ex(&raw mut info, &raw mut v_array, res);
-    mbstring_globals.http_input_identify = detected;
+    (*mbstring_globals.as_ptr()).http_input_identify = detected;
     if php_zend_type_core::ptr_is_present(detected.is_null()) {
         match arg {
             PARSE_POST => {
-                mbstring_globals.http_input_identify_post = detected;
+                (*mbstring_globals.as_ptr()).http_input_identify_post = detected;
             }
             PARSE_GET => {
-                mbstring_globals.http_input_identify_get = detected;
+                (*mbstring_globals.as_ptr()).http_input_identify_get = detected;
             }
             PARSE_COOKIE => {
-                mbstring_globals.http_input_identify_cookie = detected;
+                (*mbstring_globals.as_ptr()).http_input_identify_cookie = detected;
             }
             PARSE_STRING => {
-                mbstring_globals.http_input_identify_string = detected;
+                (*mbstring_globals.as_ptr()).http_input_identify_string = detected;
             }
             _ => {}
         }
@@ -762,7 +762,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                             num,
                             (*info).from_encodings,
                             (*info).num_from_encodings as ::core::ffi::c_uint,
-                            mbstring_globals.strict_detection,
+                            (*mbstring_globals.as_ptr()).strict_detection,
                             php_zend_type_core::value_is_nonzero(false_0),
                         );
                         if php_zend_type_core::ptr_is_absent(from_encoding.is_null()) {
@@ -788,11 +788,11 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                                 *len_list.offset(n as isize),
                                 from_encoding,
                                 (*info).to_encoding,
-                                mbstring_globals.current_filter_illegal_substchar,
-                                mbstring_globals.current_filter_illegal_mode as ::core::ffi::c_uint,
+                                (*mbstring_globals.as_ptr()).current_filter_illegal_substchar,
+                                (*mbstring_globals.as_ptr()).current_filter_illegal_mode as ::core::ffi::c_uint,
                                 &raw mut num_errors,
                             );
-                            mbstring_globals.illegalchars = mbstring_globals
+                            (*mbstring_globals.as_ptr()).illegalchars = mbstring_globals.get()
                                 .illegalchars
                                 .wrapping_add(num_errors as size_t);
                             n = n.wrapping_add(1);
@@ -802,11 +802,11 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
                                 *len_list.offset(n as isize),
                                 from_encoding,
                                 (*info).to_encoding,
-                                mbstring_globals.current_filter_illegal_substchar,
-                                mbstring_globals.current_filter_illegal_mode as ::core::ffi::c_uint,
+                                (*mbstring_globals.as_ptr()).current_filter_illegal_substchar,
+                                (*mbstring_globals.as_ptr()).current_filter_illegal_mode as ::core::ffi::c_uint,
                                 &raw mut num_errors,
                             );
-                            mbstring_globals.illegalchars = mbstring_globals
+                            (*mbstring_globals.as_ptr()).illegalchars = mbstring_globals.get()
                                 .illegalchars
                                 .wrapping_add(num_errors as size_t);
                             n = n.wrapping_add(1);
@@ -889,13 +889,13 @@ pub unsafe fn php_mb_post_handler(
         report_errors: false,
     };
     let mut post_data_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    mbstring_globals.http_input_identify_post = ::core::ptr::null::<mbfl_encoding>();
+    (*mbstring_globals.as_ptr()).http_input_identify_post = ::core::ptr::null::<mbfl_encoding>();
     info.data_type = PARSE_POST;
     info.separator = b"&\0" as *const u8 as *const ::core::ffi::c_char;
     info.report_errors = php_zend_type_core::value_is_nonzero(false_0);
-    info.to_encoding = mbstring_globals.internal_encoding;
-    info.from_encodings = mbstring_globals.http_input_list;
-    info.num_from_encodings = mbstring_globals.http_input_list_size;
+    info.to_encoding = (*mbstring_globals.as_ptr()).internal_encoding;
+    info.from_encodings = (*mbstring_globals.as_ptr()).http_input_list;
+    info.num_from_encodings = (*mbstring_globals.as_ptr()).http_input_list_size;
     _php_stream_seek(
         sapi_globals.request_info.request_body as *mut php_stream,
         0 as zend_off_t,
@@ -921,9 +921,9 @@ pub unsafe fn php_mb_post_handler(
             false,
         );
     }
-    mbstring_globals.http_input_identify = detected;
+    (*mbstring_globals.as_ptr()).http_input_identify = detected;
     if php_zend_type_core::ptr_is_present(detected.is_null()) {
-        mbstring_globals.http_input_identify_post = detected;
+        (*mbstring_globals.as_ptr()).http_input_identify_post = detected;
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

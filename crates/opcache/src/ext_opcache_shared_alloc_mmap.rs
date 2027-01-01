@@ -173,7 +173,7 @@ pub type zend_shared_memory_handlers = php_zend_layout::ZendSharedMemoryHandlers
 pub type zend_jit_globals = _zend_jit_globals;
 pub type _zend_jit_globals = php_zend_layout::ZendJitGlobals<zend_sym_node, zend_jit_trace_rec, zend_jit_trace_stack_frame, zend_op>;
 #[no_mangle]
-pub static mut jit_globals: zend_jit_globals = unsafe { ::core::mem::zeroed() };
+pub static jit_globals: php_zend_helpers::SyncCell<zend_jit_globals> = php_zend_helpers::SyncCell::new(unsafe { ::core::mem::zeroed() });
 pub type zend_jit_trace_stack_frame = _zend_jit_trace_stack_frame;
 pub type zend_jit_trace_rec = _zend_jit_trace_rec;
 pub type zend_sym_node = _sym_node;
@@ -306,8 +306,8 @@ unsafe fn create_segments(
     let mut fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut p: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut hint: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    if php_zend_type_core::value_is_nonzero(jit_globals.enabled as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(jit_globals.buffer_size)
+    if php_zend_type_core::value_is_nonzero((*jit_globals.as_ptr()).enabled as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero((*jit_globals.as_ptr()).buffer_size)
         && zend_jit_check_support() == SUCCESS as ::core::ffi::c_int
     {
         hint = find_preferred_mmap_base(requested_size);

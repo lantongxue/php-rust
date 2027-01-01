@@ -2441,7 +2441,7 @@ pub unsafe fn zim_IntlGregorianCalendar___construct(
     return_value: *mut zval,
 ) {
     // INTL_G(use_exceptions)=true, error_level=0 during ctor.
-    let globals = &raw mut crate::ext_intl_stage3_common::intl_globals as *mut u8;
+    let globals = crate::ext_intl_stage3_common::intl_globals.as_ptr() as *mut u8;
     let old_use_exceptions = *(globals.add(56) as *const bool);
     let old_error_level = *(globals.add(48) as *const i64);
     *(globals.add(56) as *mut bool) = true;

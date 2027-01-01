@@ -727,9 +727,9 @@ pub unsafe extern "C" fn fpm_unix_init_child(
 pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut is_root: ::core::ffi::c_int = (geteuid() == 0) as ::core::ffi::c_int;
-    if php_zend_type_core::value_is_nonzero(fpm_global_config.rlimit_files) {
+    if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).rlimit_files) {
         let mut r: rlimit = rlimit { rlim_cur: 0, rlim_max: 0 };
-        r.rlim_cur = fpm_global_config.rlimit_files as rlim_t;
+        r.rlim_cur = (*fpm_global_config.as_ptr()).rlimit_files as rlim_t;
         r.rlim_max = r.rlim_cur;
         if 0 as ::core::ffi::c_int > setrlimit(RLIMIT_NOFILE, &raw mut r) {
             zlog_ex(
@@ -738,17 +738,17 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
                 ZLOG_ERROR as ::core::ffi::c_int | 0x100 as ::core::ffi::c_int,
                 b"failed to set rlimit_files for this pool. Please check your system limits or decrease rlimit_files. setrlimit(RLIMIT_NOFILE, %d)\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                fpm_global_config.rlimit_files,
+                (*fpm_global_config.as_ptr()).rlimit_files,
             );
             return -(1 as ::core::ffi::c_int);
         }
     }
-    if php_zend_type_core::value_is_nonzero(fpm_global_config.rlimit_core) {
+    if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).rlimit_core) {
         let mut r_0: rlimit = rlimit { rlim_cur: 0, rlim_max: 0 };
-        r_0.rlim_cur = if fpm_global_config.rlimit_core == -(1 as ::core::ffi::c_int) {
+        r_0.rlim_cur = if (*fpm_global_config.as_ptr()).rlimit_core == -(1 as ::core::ffi::c_int) {
             RLIM_INFINITY
         } else {
-            fpm_global_config.rlimit_core as rlim_t
+            (*fpm_global_config.as_ptr()).rlimit_core as rlim_t
         };
         r_0.rlim_max = r_0.rlim_cur;
         if 0 as ::core::ffi::c_int > setrlimit(RLIMIT_CORE, &raw mut r_0) {
@@ -758,13 +758,13 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
                 ZLOG_ERROR as ::core::ffi::c_int | 0x100 as ::core::ffi::c_int,
                 b"failed to set rlimit_core for this pool. Please check your system limits or decrease rlimit_core. setrlimit(RLIMIT_CORE, %d)\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                fpm_global_config.rlimit_core,
+                (*fpm_global_config.as_ptr()).rlimit_core,
             );
             return -(1 as ::core::ffi::c_int);
         }
     }
     fpm_pagesize.set(getpagesize() as size_t);
-    if php_zend_type_core::value_is_nonzero(fpm_global_config.daemonize) {
+    if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).daemonize) {
         let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
         let mut rfds: fd_set = fd_set { fds_bits: [0; 16] };
         let mut ret: ::core::ffi::c_int = 0;
@@ -909,9 +909,9 @@ pub unsafe extern "C" fn fpm_unix_init_main() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int > fpm_clock_init() {
         return -(1 as ::core::ffi::c_int);
     }
-    if fpm_global_config.process_priority != 64 as ::core::ffi::c_int {
+    if (*fpm_global_config.as_ptr()).process_priority != 64 as ::core::ffi::c_int {
         if php_zend_type_core::value_is_nonzero(is_root) {
-            if setpriority(PRIO_PROCESS, 0 as id_t, fpm_global_config.process_priority)
+            if setpriority(PRIO_PROCESS, 0 as id_t, (*fpm_global_config.as_ptr()).process_priority)
                 < 0 as ::core::ffi::c_int
             {
                 zlog_ex(

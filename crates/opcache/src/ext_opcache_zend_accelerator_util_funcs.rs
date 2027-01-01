@@ -770,7 +770,7 @@ unsafe fn _zend_accel_class_hash_copy(
                     as ::core::ffi::c_long
                     != 0)
             {
-                if !accel_globals.accel_directives.ignore_dups as ::core::ffi::c_int
+                if !(*accel_globals.as_ptr()).accel_directives.ignore_dups as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {

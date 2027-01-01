@@ -319,7 +319,7 @@ pub unsafe fn zend_accel_hash_update(
         }
     }
     hash_value = zend_string_hash_val(key as *mut zend_string);
-    hash_value ^= accel_globals.root_hash;
+    hash_value ^= (*accel_globals.as_ptr()).root_hash;
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
     /* try to see if the element already exists in the hash */
     entry = zend_accel_hash_load_entry((*accel_hash).hash_table.wrapping_offset(index as isize));
@@ -385,7 +385,7 @@ unsafe fn zend_accel_hash_find_ex(
     let mut entry: *mut zend_accel_hash_entry = ::core::ptr::null_mut::<zend_accel_hash_entry>();
     let mut hash_value: zend_ulong = 0;
     hash_value = zend_string_hash_val(key as *mut zend_string);
-    hash_value ^= accel_globals.root_hash;
+    hash_value ^= (*accel_globals.as_ptr()).root_hash;
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
     entry = zend_accel_hash_load_entry((*accel_hash).hash_table.wrapping_offset(index as isize));
     while php_zend_type_core::ptr_is_present(entry.is_null()) {

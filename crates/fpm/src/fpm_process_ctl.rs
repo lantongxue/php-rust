@@ -1,3 +1,4 @@
+use crate::fpm_conf::fpm_global_config;
 use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
@@ -58,7 +59,6 @@ extern "C" {
         slowlog_timeout: ::core::ffi::c_int,
         track_finished: ::core::ffi::c_int,
     );
-    static mut fpm_global_config: fpm_global_config_s;
     fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
     fn fpm_children_make(
         wp: *mut fpm_worker_pool_s,
@@ -519,7 +519,7 @@ unsafe fn fpm_pctl_action_next() {
         } else {
             sig = SIGQUIT;
         }
-        timeout = fpm_global_config.process_control_timeout;
+        timeout = (*fpm_global_config.as_ptr()).process_control_timeout;
     } else {
         if fpm_signal_sent.get() == SIGQUIT {
             sig = SIGTERM;

@@ -206,21 +206,21 @@ unsafe fn zend_accel_error_va_args(
     let mut timestamp: time_t = 0;
     let mut time_string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut fLog: *mut FILE = ::core::ptr::null_mut::<FILE>();
-    if type_0 as zend_long <= accel_globals.accel_directives.log_verbosity_level {
+    if type_0 as zend_long <= (*accel_globals.as_ptr()).accel_directives.log_verbosity_level {
         timestamp = time(::core::ptr::null_mut::<time_t>());
         time_string = asctime(localtime(&raw mut timestamp));
         *time_string.offset(24 as ::core::ffi::c_int as isize) = 0 as ::core::ffi::c_char;
-        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.error_log.is_null())
-            || *accel_globals.accel_directives.error_log == 0
+        if php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).accel_directives.error_log.is_null())
+            || *(*accel_globals.as_ptr()).accel_directives.error_log == 0
             || strcmp(
-                accel_globals.accel_directives.error_log,
+                (*accel_globals.as_ptr()).accel_directives.error_log,
                 b"stderr\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int
         {
             fLog = stderr;
         } else {
             fLog = fopen(
-                accel_globals.accel_directives.error_log,
+                (*accel_globals.as_ptr()).accel_directives.error_log,
                 b"a\0" as *const u8 as *const ::core::ffi::c_char,
             ) as *mut FILE;
             if php_zend_type_core::ptr_is_absent(fLog.is_null()) {

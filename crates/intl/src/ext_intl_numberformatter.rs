@@ -347,7 +347,7 @@ pub unsafe fn zim_NumberFormatter___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
-    let globals = &raw mut intl_globals as *mut u8;
+    let globals = intl_globals.as_ptr() as *mut u8;
     let old_use_exception = *globals.add(56);
     let old_error_level = *(globals.add(48) as *const i64);
     *globals.add(56) = 1;

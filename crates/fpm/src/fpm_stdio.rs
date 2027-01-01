@@ -120,7 +120,7 @@ pub unsafe fn fpm_stdio_init_main() -> ::core::ffi::c_int {
 }
 #[inline]
 unsafe fn fpm_use_error_log() -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(fpm_global_config.daemonize)
+    if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).daemonize)
         || isatty(STDERR_FILENO) == 0 && php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).force_stderr)
     {
         return 1 as ::core::ffi::c_int;
@@ -581,14 +581,14 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
 ) -> ::core::ffi::c_int {
     let mut fd: ::core::ffi::c_int = 0;
     if strcasecmp(
-        fpm_global_config.error_log,
+        (*fpm_global_config.as_ptr()).error_log,
         b"syslog\0" as *const u8 as *const ::core::ffi::c_char,
     ) == 0
     {
         php_openlog(
-            fpm_global_config.syslog_ident,
+            (*fpm_global_config.as_ptr()).syslog_ident,
             LOG_PID | LOG_CONS,
-            fpm_global_config.syslog_facility,
+            (*fpm_global_config.as_ptr()).syslog_facility,
         );
         (*fpm_globals.as_ptr()).error_log_fd = ZLOG_SYSLOG;
         if fpm_use_error_log() != 0 {
@@ -597,7 +597,7 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
         return 0 as ::core::ffi::c_int;
     }
     fd = open(
-        fpm_global_config.error_log,
+        (*fpm_global_config.as_ptr()).error_log,
         O_WRONLY | O_APPEND | O_CREAT,
         S_IRUSR | S_IWUSR,
     );
@@ -608,7 +608,7 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
             ZLOG_ERROR as ::core::ffi::c_int | 0x100 as ::core::ffi::c_int,
             b"failed to open error_log (%s)\0" as *const u8
                 as *const ::core::ffi::c_char,
-            fpm_global_config.error_log,
+            (*fpm_global_config.as_ptr()).error_log,
         );
         return -(1 as ::core::ffi::c_int);
     }
@@ -620,11 +620,11 @@ pub unsafe extern "C" fn fpm_stdio_open_error_log(
         (*fpm_globals.as_ptr()).error_log_fd = fd;
         if fpm_use_error_log() != 0 {
             let mut is_stderr: bool = strcmp(
-                fpm_global_config.error_log,
+                (*fpm_global_config.as_ptr()).error_log,
                 b"/dev/stderr\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int
                 || strcmp(
-                    fpm_global_config.error_log,
+                    (*fpm_global_config.as_ptr()).error_log,
                     b"/proc/self/fd/2\0" as *const u8 as *const ::core::ffi::c_char,
                 ) == 0 as ::core::ffi::c_int;
             zlog_set_fd((*fpm_globals.as_ptr()).error_log_fd, is_stderr as zlog_bool);

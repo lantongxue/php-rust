@@ -1,3 +1,4 @@
+use crate::ext_ffi_ffi::ffi_globals;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -157,7 +158,6 @@ extern "C" {
         struct_dcl: *mut zend_ffi_dcl,
         field_dcl: *mut zend_ffi_dcl,
     );
-    static mut ffi_globals: zend_ffi_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -823,10 +823,10 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
     let mut accept_pos: *const ::core::ffi::c_uchar = ::core::ptr::null::<
         ::core::ffi::c_uchar,
     >();
-    let mut cpos: *const ::core::ffi::c_uchar = ffi_globals.pos;
-    let mut cend: *const ::core::ffi::c_uchar = ffi_globals.end;
+    let mut cpos: *const ::core::ffi::c_uchar = (*ffi_globals.as_ptr()).pos;
+    let mut cend: *const ::core::ffi::c_uchar = (*ffi_globals.as_ptr()).end;
     '__yy_state_start: loop {
-        ffi_globals.text = cpos;
+        (*ffi_globals.as_ptr()).text = cpos;
         ch = *cpos as ::core::ffi::c_int;
         match ch {
             95 => {
@@ -1064,7 +1064,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                 cpos = cpos.offset(1);
                 ch = *cpos as ::core::ffi::c_int;
                 accept = YY__POINT;
-                accept_pos = ffi_globals.pos;
+                accept_pos = (*ffi_globals.as_ptr()).pos;
                 if ch >= '0' as i32 && ch <= '9' as i32 {
                     current_block = 9058751897459963551;
                 } else {
@@ -1113,7 +1113,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                 if ch != 'X' as i32 && ch != 'x' as i32 {
                     loop {
                         accept = YY_OCTNUMBER;
-                        accept_pos = ffi_globals.pos;
+                        accept_pos = (*ffi_globals.as_ptr()).pos;
                         match ch {
                             48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 => {
                                 cpos = cpos.offset(1);
@@ -1134,7 +1134,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                                 cpos = cpos.offset(1);
                                 ch = *cpos as ::core::ffi::c_int;
                                 accept = YY_OCTNUMBER;
-                                accept_pos = ffi_globals.pos;
+                                accept_pos = (*ffi_globals.as_ptr()).pos;
                                 if ch == 'L' as i32 {
                                     current_block = 441440222150737592;
                                     break;
@@ -1147,7 +1147,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                                 cpos = cpos.offset(1);
                                 ch = *cpos as ::core::ffi::c_int;
                                 accept = YY_OCTNUMBER;
-                                accept_pos = ffi_globals.pos;
+                                accept_pos = (*ffi_globals.as_ptr()).pos;
                                 if ch == 'l' as i32 {
                                     current_block = 441440222150737592;
                                     break;
@@ -1253,7 +1253,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                                 cpos = cpos.offset(1);
                                 ch = *cpos as ::core::ffi::c_int;
                                 accept = YY_HEXNUMBER;
-                                accept_pos = ffi_globals.pos;
+                                accept_pos = (*ffi_globals.as_ptr()).pos;
                                 if ch == 'L' as i32 {
                                     current_block = 13110039385961575625;
                                     break;
@@ -1265,7 +1265,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                                 cpos = cpos.offset(1);
                                 ch = *cpos as ::core::ffi::c_int;
                                 accept = YY_HEXNUMBER;
-                                accept_pos = ffi_globals.pos;
+                                accept_pos = (*ffi_globals.as_ptr()).pos;
                                 if ch == 'U' as i32 || ch == 'u' as i32 {
                                     current_block = 8304823042312378449;
                                     break;
@@ -1330,7 +1330,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                     cpos = cpos.offset(1);
                     ch = *cpos as ::core::ffi::c_int;
                     accept = YY_DECNUMBER;
-                    accept_pos = ffi_globals.pos;
+                    accept_pos = (*ffi_globals.as_ptr()).pos;
                     match ch {
                         85 | 117 => {
                             cpos = cpos.offset(1);
@@ -1347,7 +1347,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                             cpos = cpos.offset(1);
                             ch = *cpos as ::core::ffi::c_int;
                             accept = YY_DECNUMBER;
-                            accept_pos = ffi_globals.pos;
+                            accept_pos = (*ffi_globals.as_ptr()).pos;
                             if ch == 'L' as i32 {
                                 current_block = 499234538636009653;
                                 break;
@@ -1360,7 +1360,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                             cpos = cpos.offset(1);
                             ch = *cpos as ::core::ffi::c_int;
                             accept = YY_DECNUMBER;
-                            accept_pos = ffi_globals.pos;
+                            accept_pos = (*ffi_globals.as_ptr()).pos;
                             if ch == 'U' as i32 || ch == 'u' as i32 {
                                 current_block = 7398609934970550617;
                                 break;
@@ -1471,7 +1471,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                 cpos = cpos.offset(1);
                 ch = *cpos as ::core::ffi::c_int;
                 accept = YY__SLASH;
-                accept_pos = ffi_globals.pos;
+                accept_pos = (*ffi_globals.as_ptr()).pos;
                 if ch == '*' as i32 {
                     '__yy_state_99: loop {
                         cpos = cpos.offset(1);
@@ -1493,7 +1493,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                                     break '__yy_state_99;
                                 }
                                 if ch == '\n' as i32 {
-                                    ffi_globals.line += 1;
+                                    (*ffi_globals.as_ptr()).line += 1;
                                 }
                                 break;
                             }
@@ -1606,7 +1606,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                 }
             }
             10 => {
-                ffi_globals.line += 1;
+                (*ffi_globals.as_ptr()).line += 1;
                 cpos = cpos.offset(1);
                 ret = YY_EOL;
                 current_block = 13442532450017959393;
@@ -1668,7 +1668,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                             break '__yy_state_start;
                         }
                     } else if ch == '\n' as i32 {
-                        ffi_globals.line += 1;
+                        (*ffi_globals.as_ptr()).line += 1;
                         cpos = cpos.offset(1);
                         ret = YY_ONE_LINE_COMMENT;
                         current_block = 13442532450017959393;
@@ -1693,7 +1693,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                             continue;
                         }
                         if ch == '\n' as i32 {
-                            ffi_globals.line += 1;
+                            (*ffi_globals.as_ptr()).line += 1;
                         }
                         current_block = 16114557797368817740;
                     } else if ch == '\'' as i32 {
@@ -1710,7 +1710,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                             continue;
                         }
                         if ch == '\n' as i32 {
-                            ffi_globals.line += 1;
+                            (*ffi_globals.as_ptr()).line += 1;
                         }
                         current_block = 16114557797368817740;
                     }
@@ -1726,7 +1726,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                             continue;
                         }
                         if ch == '\n' as i32 {
-                            ffi_globals.line += 1;
+                            (*ffi_globals.as_ptr()).line += 1;
                         }
                         current_block = 13302657175993872795;
                     } else if ch == '"' as i32 {
@@ -1743,14 +1743,14 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                             continue;
                         }
                         if ch == '\n' as i32 {
-                            ffi_globals.line += 1;
+                            (*ffi_globals.as_ptr()).line += 1;
                         }
                         current_block = 13302657175993872795;
                     }
                 }
                 5013499047718005009 => {
                     if accept >= 0 as ::core::ffi::c_int {
-                        ffi_globals.pos = accept_pos;
+                        (*ffi_globals.as_ptr()).pos = accept_pos;
                         return accept;
                     }
                     if cpos >= cend {
@@ -1758,7 +1758,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                             b"unexpected <EOF>\0" as *const u8
                                 as *const ::core::ffi::c_char,
                         );
-                    } else if cpos == ffi_globals.text {
+                    } else if cpos == (*ffi_globals.as_ptr()).text {
                         yy_error_str(
                             b"unexpected character\0" as *const u8
                                 as *const ::core::ffi::c_char,
@@ -1775,10 +1775,10 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                                 &raw mut buf as *mut ::core::ffi::c_char,
                                 ::core::mem::size_of::<[::core::ffi::c_char; 64]>()
                                     as size_t,
-                                ffi_globals.text,
+                                (*ffi_globals.as_ptr()).text,
                                 cpos
                                     .offset(1 as ::core::ffi::c_int as isize)
-                                    .offset_from(ffi_globals.text) as ::core::ffi::c_long
+                                    .offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
                                     as size_t,
                             ),
                         );
@@ -1790,7 +1790,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
                     cpos = cpos.offset(1);
                     ch = *cpos as ::core::ffi::c_int;
                     accept = YY_FLOATNUMBER;
-                    accept_pos = ffi_globals.pos;
+                    accept_pos = (*ffi_globals.as_ptr()).pos;
                     if ch >= '0' as i32 && ch <= '9' as i32 {
                         current_block = 9058751897459963551;
                         continue;
@@ -1856,7 +1856,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
             current_block = 13442532450017959393;
         }
         8500432430644993475 => {
-            ffi_globals.line += 1;
+            (*ffi_globals.as_ptr()).line += 1;
             cpos = cpos.offset(1);
             ret = YY_EOL;
             current_block = 13442532450017959393;
@@ -1953,7 +1953,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
             current_block = 13442532450017959393;
         }
         3801414657306456432 => {
-            ffi_globals.line += 1;
+            (*ffi_globals.as_ptr()).line += 1;
             cpos = cpos.offset(1);
             ret = YY_ONE_LINE_COMMENT;
             current_block = 13442532450017959393;
@@ -9952,7 +9952,7 @@ unsafe fn get_skip_sym() -> ::core::ffi::c_int {
     loop {
         match current_block {
             13442532450017959393 => {
-                ffi_globals.pos = cpos;
+                (*ffi_globals.as_ptr()).pos = cpos;
                 break;
             }
             18160436822054611470 => {
@@ -10045,8 +10045,8 @@ unsafe fn check_nested_declarator_start(
     sym = get_sym();
     if sym == YY_ID
         && !zend_ffi_is_typedef_name(
-            ffi_globals.text as *const ::core::ffi::c_char,
-            ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long
+            (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
+            (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
                 as size_t,
         )
     {
@@ -10084,8 +10084,8 @@ unsafe fn check_type_name_start(
 ) -> ::core::ffi::c_int {
     if sym == YY_ID
         && zend_ffi_is_typedef_name(
-            ffi_globals.text as *const ::core::ffi::c_char,
-            ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long
+            (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
+            (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
                 as size_t,
         ) as ::core::ffi::c_int != 0
     {
@@ -10206,14 +10206,14 @@ unsafe fn synpred_1(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = ffi_globals.pos;
-    save_text = ffi_globals.text;
-    save_line = ffi_globals.line;
+    save_pos = (*ffi_globals.as_ptr()).pos;
+    save_text = (*ffi_globals.as_ptr()).text;
+    save_line = (*ffi_globals.as_ptr()).line;
     ret = (check_type_name_start(sym) != -(1 as ::core::ffi::c_int))
         as ::core::ffi::c_int;
-    ffi_globals.pos = save_pos;
-    ffi_globals.text = save_text;
-    ffi_globals.line = save_line;
+    (*ffi_globals.as_ptr()).pos = save_pos;
+    (*ffi_globals.as_ptr()).text = save_text;
+    (*ffi_globals.as_ptr()).line = save_line;
     return ret;
 }
 unsafe fn synpred_2(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
@@ -10225,14 +10225,14 @@ unsafe fn synpred_2(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = ffi_globals.pos;
-    save_text = ffi_globals.text;
-    save_line = ffi_globals.line;
+    save_pos = (*ffi_globals.as_ptr()).pos;
+    save_text = (*ffi_globals.as_ptr()).text;
+    save_line = (*ffi_globals.as_ptr()).line;
     ret = (check_nested_declarator_start(sym) != -(1 as ::core::ffi::c_int))
         as ::core::ffi::c_int;
-    ffi_globals.pos = save_pos;
-    ffi_globals.text = save_text;
-    ffi_globals.line = save_line;
+    (*ffi_globals.as_ptr()).pos = save_pos;
+    (*ffi_globals.as_ptr()).text = save_text;
+    (*ffi_globals.as_ptr()).line = save_line;
     return ret;
 }
 use self::synpred_2 as synpred_3;
@@ -10256,13 +10256,13 @@ unsafe fn synpred_4(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = ffi_globals.pos;
-    save_text = ffi_globals.text;
-    save_line = ffi_globals.line;
+    save_pos = (*ffi_globals.as_ptr()).pos;
+    save_text = (*ffi_globals.as_ptr()).text;
+    save_line = (*ffi_globals.as_ptr()).line;
     ret = (_synpred_4(sym) != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int;
-    ffi_globals.pos = save_pos;
-    ffi_globals.text = save_text;
-    ffi_globals.line = save_line;
+    (*ffi_globals.as_ptr()).pos = save_pos;
+    (*ffi_globals.as_ptr()).text = save_text;
+    (*ffi_globals.as_ptr()).line = save_line;
     return ret;
 }
 use self::_synpred_4 as _synpred_5;
@@ -10275,13 +10275,13 @@ unsafe fn synpred_5(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = ffi_globals.pos;
-    save_text = ffi_globals.text;
-    save_line = ffi_globals.line;
+    save_pos = (*ffi_globals.as_ptr()).pos;
+    save_text = (*ffi_globals.as_ptr()).text;
+    save_line = (*ffi_globals.as_ptr()).line;
     ret = (_synpred_5(sym) != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int;
-    ffi_globals.pos = save_pos;
-    ffi_globals.text = save_text;
-    ffi_globals.line = save_line;
+    (*ffi_globals.as_ptr()).pos = save_pos;
+    (*ffi_globals.as_ptr()).text = save_text;
+    (*ffi_globals.as_ptr()).line = save_line;
     return ret;
 }
 use self::_synpred_4 as _synpred_6;
@@ -10294,13 +10294,13 @@ unsafe fn synpred_6(mut sym: ::core::ffi::c_int) -> ::core::ffi::c_int {
         ::core::ffi::c_uchar,
     >();
     let mut save_line: ::core::ffi::c_int = 0;
-    save_pos = ffi_globals.pos;
-    save_text = ffi_globals.text;
-    save_line = ffi_globals.line;
+    save_pos = (*ffi_globals.as_ptr()).pos;
+    save_text = (*ffi_globals.as_ptr()).text;
+    save_line = (*ffi_globals.as_ptr()).line;
     ret = (_synpred_6(sym) != -(1 as ::core::ffi::c_int)) as ::core::ffi::c_int;
-    ffi_globals.pos = save_pos;
-    ffi_globals.text = save_text;
-    ffi_globals.line = save_line;
+    (*ffi_globals.as_ptr()).pos = save_pos;
+    (*ffi_globals.as_ptr()).text = save_text;
+    (*ffi_globals.as_ptr()).line = save_line;
     return ret;
 }
 unsafe fn parse_declarations(
@@ -10614,8 +10614,8 @@ unsafe fn parse_specifier_qualifier_list(
             & (1 as ::core::ffi::c_int) << (sym & 0x7 as ::core::ffi::c_int) != 0
             && (sym != YY_ID
                 || zend_ffi_is_typedef_name(
-                    ffi_globals.text as *const ::core::ffi::c_char,
-                    ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long
+                    (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
+                    (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
                         as size_t,
                 ) as ::core::ffi::c_int != 0
                 || php_zend_type_core::flags_are_clear((*dcl).flags, ZEND_FFI_DCL_TYPE_SPECIFIERS as uint32_t)))
@@ -10946,9 +10946,9 @@ unsafe fn parse_struct_contents(
     {
         sym = parse_struct_declaration(sym, dcl);
         loop {
-            save_pos = ffi_globals.pos;
-            save_text = ffi_globals.text;
-            save_line = ffi_globals.line;
+            save_pos = (*ffi_globals.as_ptr()).pos;
+            save_text = (*ffi_globals.as_ptr()).text;
+            save_line = (*ffi_globals.as_ptr()).line;
             alt2 = -(2 as ::core::ffi::c_int);
             sym2 = sym;
             if sym2 == YY__SEMICOLON {
@@ -10982,9 +10982,9 @@ unsafe fn parse_struct_contents(
                 }
                 _ => {}
             }
-            ffi_globals.pos = save_pos;
-            ffi_globals.text = save_text;
-            ffi_globals.line = save_line;
+            (*ffi_globals.as_ptr()).pos = save_pos;
+            (*ffi_globals.as_ptr()).text = save_text;
+            (*ffi_globals.as_ptr()).line = save_line;
             if alt2 != 3 as ::core::ffi::c_int {
                 break;
             }
@@ -11194,9 +11194,9 @@ unsafe fn parse_enumerator_list(
     let mut last: int64_t = -(1 as ::core::ffi::c_int) as int64_t;
     sym = parse_enumerator(sym, enum_dcl, &raw mut min, &raw mut max, &raw mut last);
     loop {
-        save_pos = ffi_globals.pos;
-        save_text = ffi_globals.text;
-        save_line = ffi_globals.line;
+        save_pos = (*ffi_globals.as_ptr()).pos;
+        save_text = (*ffi_globals.as_ptr()).text;
+        save_line = (*ffi_globals.as_ptr()).line;
         alt250 = -(2 as ::core::ffi::c_int);
         sym2 = sym;
         if sym2 == YY__COMMA {
@@ -11227,9 +11227,9 @@ unsafe fn parse_enumerator_list(
             }
             _ => {}
         }
-        ffi_globals.pos = save_pos;
-        ffi_globals.text = save_text;
-        ffi_globals.line = save_line;
+        (*ffi_globals.as_ptr()).pos = save_pos;
+        (*ffi_globals.as_ptr()).text = save_text;
+        (*ffi_globals.as_ptr()).line = save_line;
         if alt250 != 251 as ::core::ffi::c_int {
             break;
         }
@@ -11454,9 +11454,9 @@ unsafe fn parse_array_or_function_declarators(
     let mut attr: uint32_t = 0 as uint32_t;
     if sym == YY__LBRACK {
         sym = get_sym();
-        save_pos = ffi_globals.pos;
-        save_text = ffi_globals.text;
-        save_line = ffi_globals.line;
+        save_pos = (*ffi_globals.as_ptr()).pos;
+        save_text = (*ffi_globals.as_ptr()).text;
+        save_line = (*ffi_globals.as_ptr()).line;
         alt105 = -(2 as ::core::ffi::c_int);
         sym2 = sym;
         if sym2 == YY_STATIC {
@@ -11503,9 +11503,9 @@ unsafe fn parse_array_or_function_declarators(
                 }
             }
         }
-        ffi_globals.pos = save_pos;
-        ffi_globals.text = save_text;
-        ffi_globals.line = save_line;
+        (*ffi_globals.as_ptr()).pos = save_pos;
+        (*ffi_globals.as_ptr()).text = save_text;
+        (*ffi_globals.as_ptr()).line = save_line;
         if alt105 == 106 as ::core::ffi::c_int {
             sym = get_sym();
             if { const __S: &[u8; 14] = b"\0\0\xFE\x07\0\0\xF0\x0F\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a }[(sym >> 3 as ::core::ffi::c_int) as usize] as ::core::ffi::c_int
@@ -11516,9 +11516,9 @@ unsafe fn parse_array_or_function_declarators(
             sym = parse_assignment_expression(sym, &raw mut len);
         } else if alt105 == 109 as ::core::ffi::c_int {
             sym = parse_type_qualifier_list(sym, &raw mut dummy);
-            save_pos = ffi_globals.pos;
-            save_text = ffi_globals.text;
-            save_line = ffi_globals.line;
+            save_pos = (*ffi_globals.as_ptr()).pos;
+            save_text = (*ffi_globals.as_ptr()).text;
+            save_line = (*ffi_globals.as_ptr()).line;
             alt109 = -(2 as ::core::ffi::c_int);
             sym2 = sym;
             if sym2 == YY_STATIC {
@@ -11563,9 +11563,9 @@ unsafe fn parse_array_or_function_declarators(
                     }
                 }
             }
-            ffi_globals.pos = save_pos;
-            ffi_globals.text = save_text;
-            ffi_globals.line = save_line;
+            (*ffi_globals.as_ptr()).pos = save_pos;
+            (*ffi_globals.as_ptr()).text = save_text;
+            (*ffi_globals.as_ptr()).line = save_line;
             if alt109 == 110 as ::core::ffi::c_int {
                 sym = get_sym();
                 sym = parse_assignment_expression(sym, &raw mut len);
@@ -11621,9 +11621,9 @@ unsafe fn parse_array_or_function_declarators(
             {
                 sym = parse_parameter_declaration(sym, &raw mut args);
                 loop {
-                    save_pos = ffi_globals.pos;
-                    save_text = ffi_globals.text;
-                    save_line = ffi_globals.line;
+                    save_pos = (*ffi_globals.as_ptr()).pos;
+                    save_text = (*ffi_globals.as_ptr()).text;
+                    save_line = (*ffi_globals.as_ptr()).line;
                     alt119 = -(2 as ::core::ffi::c_int);
                     sym2 = sym;
                     if sym2 == YY__COMMA {
@@ -11658,9 +11658,9 @@ unsafe fn parse_array_or_function_declarators(
                         }
                         _ => {}
                     }
-                    ffi_globals.pos = save_pos;
-                    ffi_globals.text = save_text;
-                    ffi_globals.line = save_line;
+                    (*ffi_globals.as_ptr()).pos = save_pos;
+                    (*ffi_globals.as_ptr()).text = save_text;
+                    (*ffi_globals.as_ptr()).line = save_line;
                     if alt119 != 120 as ::core::ffi::c_int {
                         break;
                     }
@@ -11709,8 +11709,8 @@ unsafe fn parse_parameter_declaration(
         ::core::ffi::c_char,
     >();
     let mut name_len: size_t = 0 as size_t;
-    let mut old_allow_vla: bool = ffi_globals.allow_vla;
-    ffi_globals.allow_vla = true;
+    let mut old_allow_vla: bool = (*ffi_globals.as_ptr()).allow_vla;
+    (*ffi_globals.as_ptr()).allow_vla = true;
     let mut param_dcl: zend_ffi_dcl = _zend_ffi_dcl {
         flags: 0 as uint32_t,
         align: 0 as uint32_t,
@@ -11726,7 +11726,7 @@ unsafe fn parse_parameter_declaration(
         &raw mut name_len,
     );
     zend_ffi_add_arg(args, name, name_len, &raw mut param_dcl);
-    ffi_globals.allow_vla = old_allow_vla;
+    (*ffi_globals.as_ptr()).allow_vla = old_allow_vla;
     return sym;
 }
 unsafe fn parse_type_name(
@@ -11890,8 +11890,8 @@ unsafe fn parse_attrib(
                 zend_ffi_add_attribute(dcl, name, name_len);
             } else if sym == YY__LPAREN {
                 sym = get_sym();
-                orig_attribute_parsing = ffi_globals.attribute_parsing;
-                ffi_globals.attribute_parsing = true;
+                orig_attribute_parsing = (*ffi_globals.as_ptr()).attribute_parsing;
+                (*ffi_globals.as_ptr()).attribute_parsing = true;
                 sym = parse_assignment_expression(sym, &raw mut val);
                 zend_ffi_add_attribute_value(
                     dcl,
@@ -11907,7 +11907,7 @@ unsafe fn parse_attrib(
                     n += 1;
                     zend_ffi_add_attribute_value(dcl, name, name_len, n, &raw mut val);
                 }
-                ffi_globals.attribute_parsing = orig_attribute_parsing;
+                (*ffi_globals.as_ptr()).attribute_parsing = orig_attribute_parsing;
                 if sym != YY__RPAREN {
                     yy_error_sym(
                         b"')' expected, got\0" as *const u8
@@ -11967,9 +11967,9 @@ unsafe fn parse_initializer(
         }
         sym = parse_initializer(sym);
         loop {
-            save_pos = ffi_globals.pos;
-            save_text = ffi_globals.text;
-            save_line = ffi_globals.line;
+            save_pos = (*ffi_globals.as_ptr()).pos;
+            save_text = (*ffi_globals.as_ptr()).text;
+            save_line = (*ffi_globals.as_ptr()).line;
             alt343 = -(2 as ::core::ffi::c_int);
             sym2 = sym;
             if sym2 == YY__COMMA {
@@ -12000,9 +12000,9 @@ unsafe fn parse_initializer(
                 }
                 _ => {}
             }
-            ffi_globals.pos = save_pos;
-            ffi_globals.text = save_text;
-            ffi_globals.line = save_line;
+            (*ffi_globals.as_ptr()).pos = save_pos;
+            (*ffi_globals.as_ptr()).text = save_text;
+            (*ffi_globals.as_ptr()).line = save_line;
             if alt343 != 344 as ::core::ffi::c_int {
                 break;
             }
@@ -12595,8 +12595,8 @@ unsafe fn parse_ID(
             sym,
         );
     }
-    *name = ffi_globals.text as *const ::core::ffi::c_char;
-    *name_len = ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long
+    *name = (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char;
+    *name_len = (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
         as size_t;
     sym = get_sym();
     return sym;
@@ -12614,8 +12614,8 @@ unsafe fn parse_OCTNUMBER(
     zend_ffi_val_number(
         val,
         8 as ::core::ffi::c_int,
-        ffi_globals.text as *const ::core::ffi::c_char,
-        ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
+        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;
@@ -12633,8 +12633,8 @@ unsafe fn parse_DECNUMBER(
     zend_ffi_val_number(
         val,
         10 as ::core::ffi::c_int,
-        ffi_globals.text as *const ::core::ffi::c_char,
-        ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
+        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;
@@ -12652,9 +12652,9 @@ unsafe fn parse_HEXNUMBER(
     zend_ffi_val_number(
         val,
         16 as ::core::ffi::c_int,
-        (ffi_globals.text as *const ::core::ffi::c_char)
+        ((*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char)
             .offset(2 as ::core::ffi::c_int as isize),
-        (ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long
+        ((*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long
             - 2 as ::core::ffi::c_long) as size_t,
     );
     sym = get_sym();
@@ -12672,8 +12672,8 @@ unsafe fn parse_FLOATNUMBER(
     }
     zend_ffi_val_float_number(
         val,
-        ffi_globals.text as *const ::core::ffi::c_char,
-        ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
+        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;
@@ -12690,8 +12690,8 @@ unsafe fn parse_STRING(
     }
     zend_ffi_val_string(
         val,
-        ffi_globals.text as *const ::core::ffi::c_char,
-        ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
+        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;
@@ -12708,17 +12708,17 @@ unsafe fn parse_CHARACTER(
     }
     zend_ffi_val_character(
         val,
-        ffi_globals.text as *const ::core::ffi::c_char,
-        ffi_globals.pos.offset_from(ffi_globals.text) as ::core::ffi::c_long as size_t,
+        (*ffi_globals.as_ptr()).text as *const ::core::ffi::c_char,
+        (*ffi_globals.as_ptr()).pos.offset_from((*ffi_globals.as_ptr()).text) as ::core::ffi::c_long as size_t,
     );
     sym = get_sym();
     return sym;
 }
 unsafe fn parse() {
     let mut sym: ::core::ffi::c_int = 0;
-    ffi_globals.text = ffi_globals.buf;
-    ffi_globals.pos = ffi_globals.text;
-    ffi_globals.line = 1 as ::core::ffi::c_int;
+    (*ffi_globals.as_ptr()).text = (*ffi_globals.as_ptr()).buf;
+    (*ffi_globals.as_ptr()).pos = (*ffi_globals.as_ptr()).text;
+    (*ffi_globals.as_ptr()).line = 1 as ::core::ffi::c_int;
     sym = parse_declarations(get_sym());
     if sym != YY_EOF {
         yy_error_sym(
@@ -12732,23 +12732,23 @@ pub unsafe fn zend_ffi_parse_decl(
     mut len: size_t,
 ) -> zend_result {
     if __sigsetjmp(
-        &raw mut ffi_globals.bailout as *mut __jmp_buf_tag,
+        &raw mut (*ffi_globals.as_ptr()).bailout as *mut __jmp_buf_tag,
         0 as ::core::ffi::c_int,
     ) == 0 as ::core::ffi::c_int
     {
-        ffi_globals.allow_vla = false;
-        ffi_globals.attribute_parsing = false;
-        ffi_globals.buf = str as *mut ::core::ffi::c_uchar;
-        ffi_globals.end = ffi_globals.buf.offset(len as isize);
-        ffi_globals.parse_failed = false;
+        (*ffi_globals.as_ptr()).allow_vla = false;
+        (*ffi_globals.as_ptr()).attribute_parsing = false;
+        (*ffi_globals.as_ptr()).buf = str as *mut ::core::ffi::c_uchar;
+        (*ffi_globals.as_ptr()).end = (*ffi_globals.as_ptr()).buf.offset(len as isize);
+        (*ffi_globals.as_ptr()).parse_failed = false;
         parse();
-        if ffi_globals.parse_failed {
-            ffi_globals.parse_failed = false;
+        if (*ffi_globals.as_ptr()).parse_failed {
+            (*ffi_globals.as_ptr()).parse_failed = false;
             return FAILURE;
         }
         return SUCCESS;
     } else {
-        ffi_globals.parse_failed = false;
+        (*ffi_globals.as_ptr()).parse_failed = false;
         return FAILURE;
     };
 }
@@ -12760,18 +12760,18 @@ pub unsafe extern "C" fn zend_ffi_parse_type(
 ) -> zend_result {
     let mut sym: ::core::ffi::c_int = 0;
     if __sigsetjmp(
-        &raw mut ffi_globals.bailout as *mut __jmp_buf_tag,
+        &raw mut (*ffi_globals.as_ptr()).bailout as *mut __jmp_buf_tag,
         0 as ::core::ffi::c_int,
     ) == 0 as ::core::ffi::c_int
     {
-        ffi_globals.allow_vla = false;
-        ffi_globals.attribute_parsing = false;
-        ffi_globals.buf = str as *mut ::core::ffi::c_uchar;
-        ffi_globals.text = ffi_globals.buf;
-        ffi_globals.pos = ffi_globals.text;
-        ffi_globals.end = ffi_globals.buf.offset(len as isize);
-        ffi_globals.line = 1 as ::core::ffi::c_int;
-        ffi_globals.parse_failed = false;
+        (*ffi_globals.as_ptr()).allow_vla = false;
+        (*ffi_globals.as_ptr()).attribute_parsing = false;
+        (*ffi_globals.as_ptr()).buf = str as *mut ::core::ffi::c_uchar;
+        (*ffi_globals.as_ptr()).text = (*ffi_globals.as_ptr()).buf;
+        (*ffi_globals.as_ptr()).pos = (*ffi_globals.as_ptr()).text;
+        (*ffi_globals.as_ptr()).end = (*ffi_globals.as_ptr()).buf.offset(len as isize);
+        (*ffi_globals.as_ptr()).line = 1 as ::core::ffi::c_int;
+        (*ffi_globals.as_ptr()).parse_failed = false;
         sym = parse_type_name(get_sym(), dcl);
         if sym != YY_EOF {
             yy_error_sym(
@@ -12780,13 +12780,13 @@ pub unsafe extern "C" fn zend_ffi_parse_type(
             );
         }
         zend_ffi_validate_type_name(dcl);
-        if ffi_globals.parse_failed {
-            ffi_globals.parse_failed = false;
+        if (*ffi_globals.as_ptr()).parse_failed {
+            (*ffi_globals.as_ptr()).parse_failed = false;
             return FAILURE;
         }
         return SUCCESS;
     } else {
-        ffi_globals.parse_failed = false;
+        (*ffi_globals.as_ptr()).parse_failed = false;
         return FAILURE;
     };
 }
@@ -12794,7 +12794,7 @@ unsafe fn yy_error(mut msg: *const ::core::ffi::c_char) {
     zend_ffi_parser_error(
         b"%s at line %d\0" as *const u8 as *const ::core::ffi::c_char,
         msg,
-        ffi_globals.line,
+        (*ffi_globals.as_ptr()).line,
     );
 }
 unsafe fn yy_error_sym(
@@ -12805,7 +12805,7 @@ unsafe fn yy_error_sym(
         b"%s '%s' at line %d\0" as *const u8 as *const ::core::ffi::c_char,
         msg,
         sym_name[sym as usize],
-        ffi_globals.line,
+        (*ffi_globals.as_ptr()).line,
     );
 }
 unsafe fn yy_error_str(
@@ -12816,7 +12816,7 @@ unsafe fn yy_error_str(
         b"%s '%s' at line %d\n\0" as *const u8 as *const ::core::ffi::c_char,
         msg,
         str,
-        ffi_globals.line,
+        (*ffi_globals.as_ptr()).line,
     );
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

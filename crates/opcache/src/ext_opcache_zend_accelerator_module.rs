@@ -1186,15 +1186,15 @@ static orig_file_exists: php_zend_helpers::SyncCell<zif_handler> = php_zend_help
 static orig_is_file: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
 static orig_is_readable: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
 unsafe fn validate_api_restriction() -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.restrict_api.is_null())
-        && php_zend_type_core::value_is_nonzero(*accel_globals.accel_directives.restrict_api as ::core::ffi::c_int)
+    if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).accel_directives.restrict_api.is_null())
+        && php_zend_type_core::value_is_nonzero(*(*accel_globals.as_ptr()).accel_directives.restrict_api as ::core::ffi::c_int)
     {
-        let mut len: size_t = strlen(accel_globals.accel_directives.restrict_api);
+        let mut len: size_t = strlen((*accel_globals.as_ptr()).accel_directives.restrict_api);
         if php_zend_type_core::ptr_is_absent(sapi_globals.request_info.path_translated.is_null())
             || strlen(sapi_globals.request_info.path_translated) < len
             || memcmp(
                 sapi_globals.request_info.path_translated as *const ::core::ffi::c_void,
-                accel_globals.accel_directives.restrict_api as *const ::core::ffi::c_void,
+                (*accel_globals.as_ptr()).accel_directives.restrict_api as *const ::core::ffi::c_void,
                 len,
             ) != 0 as ::core::ffi::c_int
         {
@@ -1530,7 +1530,7 @@ unsafe fn OnEnable(
             return FAILURE as ::core::ffi::c_int;
         } else {
             *p = false;
-            accel_globals.accelerator_enabled = false;
+            (*accel_globals.as_ptr()).accelerator_enabled = false;
             return SUCCESS as ::core::ffi::c_int;
         }
     };
@@ -1713,7 +1713,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1736,7 +1736,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1756,7 +1756,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 50 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1779,7 +1779,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 57 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1799,7 +1799,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 58 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1819,7 +1819,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 49 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1842,7 +1842,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 51 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1865,7 +1865,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 96 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1882,7 +1882,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"128\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1899,7 +1899,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 128 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"8\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1916,7 +1916,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"10000\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1933,7 +1933,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"5\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1950,7 +1950,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"180\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1967,7 +1967,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"2\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1987,7 +1987,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"2\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2007,7 +2007,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 88 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2024,7 +2024,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2041,7 +2041,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 120 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2058,7 +2058,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 54 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2078,7 +2078,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 52 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2098,7 +2098,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 53 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2118,7 +2118,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 104 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0x7FFEBFFF\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2135,7 +2135,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 112 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2152,7 +2152,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 55 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2172,7 +2172,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2192,7 +2192,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2209,7 +2209,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 136 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2226,7 +2226,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 144 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"/tmp\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2243,7 +2243,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 152 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -2260,7 +2260,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 160 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2280,7 +2280,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 161 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2301,7 +2301,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 162 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2321,7 +2321,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 163 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2341,7 +2341,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 168 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2358,7 +2358,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 176 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut accel_globals as *mut ::core::ffi::c_void,
+            mh_arg2: accel_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2375,7 +2375,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"disable\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2395,7 +2395,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"64M\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2412,7 +2412,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2432,7 +2432,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2452,7 +2452,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0.005\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2472,7 +2472,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1024\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2489,7 +2489,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"128\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2506,7 +2506,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"8192\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2523,7 +2523,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"61\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2540,7 +2540,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"127\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2557,7 +2557,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 88 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"8\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2574,7 +2574,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 96 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"8\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2594,7 +2594,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 104 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"16\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2614,7 +2614,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 112 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"8\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2634,7 +2634,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 120 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"8\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2654,7 +2654,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 128 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"2\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2674,7 +2674,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 136 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"2\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2694,7 +2694,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 144 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"2\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2714,7 +2714,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
                    ,
             ),
             mh_arg1: 152 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut jit_globals as *mut ::core::ffi::c_void,
+            mh_arg2: jit_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1024\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2743,7 +2743,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 55]> =
 unsafe fn filename_is_in_cache(mut filename: *mut zend_string) -> ::core::ffi::c_int {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if !accel_globals.accelerator_enabled
+    if !(*accel_globals.as_ptr()).accelerator_enabled
         || accelerator_shm_read_lock() as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return 0 as ::core::ffi::c_int;
@@ -2754,7 +2754,7 @@ unsafe fn filename_is_in_cache(mut filename: *mut zend_string) -> ::core::ffi::c
             zend_accel_hash_find(&raw mut (*accel_shared_globals.get()).hash, key)
                 as *mut zend_persistent_script;
         if php_zend_type_core::ptr_is_present(persistent_script.is_null()) && !(*persistent_script).corrupted {
-            if accel_globals.accel_directives.validate_timestamps {
+            if (*accel_globals.as_ptr()).accel_directives.validate_timestamps {
                 let mut handle: zend_file_handle = _zend_file_handle {
                     handle: C2RustUnnamed_15 {
                         fp: ::core::ptr::null_mut::<FILE>(),
@@ -2882,9 +2882,9 @@ pub unsafe fn zend_accel_register_ini_entries() {
 }
 pub unsafe fn zend_accel_override_file_functions() {
     let mut old_function: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
-    if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).enabled as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.file_override_enabled as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.file_override_enabled as ::core::ffi::c_int)
     {
         if file_cache_only.get() {
             zend_accel_error(
@@ -2966,7 +2966,7 @@ unsafe fn zm_shutdown_zend_accelerator(
 }
 pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
-    if php_zend_type_core::value_is_nonzero(accel_globals.accelerator_enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accelerator_enabled as ::core::ffi::c_int)
         || php_zend_type_core::value_is_nonzero(file_cache_only.get() as ::core::ffi::c_int)
     {
         php_info_print_table_row(
@@ -2981,9 +2981,9 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
             b"Disabled\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).enabled as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.optimization_level)
+        && php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.optimization_level)
     {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
@@ -3010,7 +3010,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
             b"Disabled\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.file_cache.is_null()) {
+    if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).accel_directives.file_cache.is_null()) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"File Cache\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3023,8 +3023,8 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
             b"Disabled\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if jit_globals.enabled {
-        if jit_globals.on {
+    if (*jit_globals.as_ptr()).enabled {
+        if (*jit_globals.as_ptr()).on {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
                 b"JIT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3058,7 +3058,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
                 b"OK\0" as *const u8 as *const ::core::ffi::c_char,
             );
         }
-    } else if accel_globals.enabled {
+    } else if (*accel_globals.as_ptr()).enabled {
         if !accel_startup_ok.get() || php_zend_type_core::ptr_is_present(zps_api_failure_reason.get().is_null()) {
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
@@ -3117,7 +3117,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
                 &raw mut buf as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
                 b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-                (accel_globals.accel_directives.memory_consumption as size_t)
+                ((*accel_globals.as_ptr()).accel_directives.memory_consumption as size_t)
                     .wrapping_sub(zend_shared_alloc_get_free_memory())
                     .wrapping_sub((*smm_shared_globals.get()).wasted_shared_memory),
             );
@@ -3352,7 +3352,7 @@ unsafe fn accelerator_get_scripts(mut return_value: *mut zval) -> ::core::ffi::c
     let mut cache_entry: *mut zend_accel_hash_entry =
         ::core::ptr::null_mut::<zend_accel_hash_entry>();
     let mut ta: *mut tm = ::core::ptr::null_mut::<tm>();
-    if !accel_globals.accelerator_enabled
+    if !(*accel_globals.as_ptr()).accelerator_enabled
         || accelerator_shm_read_lock() as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return 0 as ::core::ffi::c_int;
@@ -3432,7 +3432,7 @@ unsafe fn accelerator_get_scripts(mut return_value: *mut zval) -> ::core::ffi::c
                     b"last_used_timestamp\0" as *const u8 as *const ::core::ffi::c_char,
                     (*script).dynamic_members.last_used as zend_long,
                 );
-                if accel_globals.accel_directives.validate_timestamps {
+                if (*accel_globals.as_ptr()).accel_directives.validate_timestamps {
                     add_assoc_long(
                         &raw mut persistent_script_report,
                         b"timestamp\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3510,13 +3510,13 @@ pub unsafe fn zif_opcache_get_status(
     add_assoc_bool(
         return_value,
         b"opcache_enabled\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accelerator_enabled,
+        (*accel_globals.as_ptr()).accelerator_enabled,
     );
-    if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.file_cache.is_null()) {
+    if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).accel_directives.file_cache.is_null()) {
         add_assoc_string(
             return_value,
             b"file_cache\0" as *const u8 as *const ::core::ffi::c_char,
-            accel_globals.accel_directives.file_cache,
+            (*accel_globals.as_ptr()).accel_directives.file_cache,
         );
     }
     if file_cache_only.get() {
@@ -3557,7 +3557,7 @@ pub unsafe fn zif_opcache_get_status(
     add_assoc_long(
         &raw mut memory_usage,
         b"used_memory\0" as *const u8 as *const ::core::ffi::c_char,
-        (accel_globals.accel_directives.memory_consumption as size_t)
+        ((*accel_globals.as_ptr()).accel_directives.memory_consumption as size_t)
             .wrapping_sub(zend_shared_alloc_get_free_memory())
             .wrapping_sub((*smm_shared_globals.get()).wasted_shared_memory) as zend_long,
     );
@@ -3575,7 +3575,7 @@ pub unsafe fn zif_opcache_get_status(
         &raw mut memory_usage,
         b"current_wasted_percentage\0" as *const u8 as *const ::core::ffi::c_char,
         (*smm_shared_globals.get()).wasted_shared_memory as ::core::ffi::c_double
-            / accel_globals.accel_directives.memory_consumption as ::core::ffi::c_double
+            / (*accel_globals.as_ptr()).accel_directives.memory_consumption as ::core::ffi::c_double
             * 100.0f64,
     );
     add_assoc_zval(
@@ -3968,153 +3968,153 @@ pub unsafe fn zif_opcache_get_configuration(
     add_assoc_bool(
         &raw mut directives,
         b"opcache.enable\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.enabled,
+        (*accel_globals.as_ptr()).enabled,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.enable_cli\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.enable_cli,
+        (*accel_globals.as_ptr()).accel_directives.enable_cli,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.use_cwd\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.use_cwd,
+        (*accel_globals.as_ptr()).accel_directives.use_cwd,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.validate_timestamps\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.validate_timestamps,
+        (*accel_globals.as_ptr()).accel_directives.validate_timestamps,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.validate_permission\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.validate_permission,
+        (*accel_globals.as_ptr()).accel_directives.validate_permission,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.validate_root\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.validate_root,
+        (*accel_globals.as_ptr()).accel_directives.validate_root,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.dups_fix\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.ignore_dups,
+        (*accel_globals.as_ptr()).accel_directives.ignore_dups,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.revalidate_path\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.revalidate_path,
+        (*accel_globals.as_ptr()).accel_directives.revalidate_path,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.log_verbosity_level\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.log_verbosity_level,
+        (*accel_globals.as_ptr()).accel_directives.log_verbosity_level,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.memory_consumption\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.memory_consumption,
+        (*accel_globals.as_ptr()).accel_directives.memory_consumption,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.interned_strings_buffer\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.interned_strings_buffer,
+        (*accel_globals.as_ptr()).accel_directives.interned_strings_buffer,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.max_accelerated_files\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.max_accelerated_files,
+        (*accel_globals.as_ptr()).accel_directives.max_accelerated_files,
     );
     add_assoc_double(
         &raw mut directives,
         b"opcache.max_wasted_percentage\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.max_wasted_percentage,
+        (*accel_globals.as_ptr()).accel_directives.max_wasted_percentage,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.force_restart_timeout\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.force_restart_timeout,
+        (*accel_globals.as_ptr()).accel_directives.force_restart_timeout,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.revalidate_freq\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.revalidate_freq as zend_long,
+        (*accel_globals.as_ptr()).accel_directives.revalidate_freq as zend_long,
     );
     add_assoc_string(
         &raw mut directives,
         b"opcache.preferred_memory_model\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.memory_model.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).accel_directives.memory_model.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
-            accel_globals.accel_directives.memory_model as *const ::core::ffi::c_char
+            (*accel_globals.as_ptr()).accel_directives.memory_model as *const ::core::ffi::c_char
         },
     );
     add_assoc_string(
         &raw mut directives,
         b"opcache.blacklist_filename\0" as *const u8 as *const ::core::ffi::c_char,
-        if accel_globals
+        if accel_globals.get()
             .accel_directives
             .user_blacklist_filename
             .is_null()
         {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
-            accel_globals.accel_directives.user_blacklist_filename as *const ::core::ffi::c_char
+            (*accel_globals.as_ptr()).accel_directives.user_blacklist_filename as *const ::core::ffi::c_char
         },
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.max_file_size\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.max_file_size,
+        (*accel_globals.as_ptr()).accel_directives.max_file_size,
     );
     add_assoc_string(
         &raw mut directives,
         b"opcache.error_log\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.error_log.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).accel_directives.error_log.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
-            accel_globals.accel_directives.error_log as *const ::core::ffi::c_char
+            (*accel_globals.as_ptr()).accel_directives.error_log as *const ::core::ffi::c_char
         },
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.protect_memory\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.protect_memory,
+        (*accel_globals.as_ptr()).accel_directives.protect_memory,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.save_comments\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.save_comments,
+        (*accel_globals.as_ptr()).accel_directives.save_comments,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.record_warnings\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.record_warnings,
+        (*accel_globals.as_ptr()).accel_directives.record_warnings,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.enable_file_override\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.file_override_enabled,
+        (*accel_globals.as_ptr()).accel_directives.file_override_enabled,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.optimization_level\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.optimization_level,
+        (*accel_globals.as_ptr()).accel_directives.optimization_level,
     );
     add_assoc_string(
         &raw mut directives,
         b"opcache.lockfile_path\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.lockfile_path.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).accel_directives.lockfile_path.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
-            accel_globals.accel_directives.lockfile_path as *const ::core::ffi::c_char
+            (*accel_globals.as_ptr()).accel_directives.lockfile_path as *const ::core::ffi::c_char
         },
     );
     add_assoc_string(
         &raw mut directives,
         b"opcache.file_cache\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.file_cache.is_null()) {
-            accel_globals.accel_directives.file_cache as *const ::core::ffi::c_char
+        if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).accel_directives.file_cache.is_null()) {
+            (*accel_globals.as_ptr()).accel_directives.file_cache as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
@@ -4122,154 +4122,154 @@ pub unsafe fn zif_opcache_get_configuration(
     add_assoc_bool(
         &raw mut directives,
         b"opcache.file_cache_read_only\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.file_cache_read_only,
+        (*accel_globals.as_ptr()).accel_directives.file_cache_read_only,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.file_cache_only\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.file_cache_only,
+        (*accel_globals.as_ptr()).accel_directives.file_cache_only,
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.file_cache_consistency_checks\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.file_cache_consistency_checks,
+        (*accel_globals.as_ptr()).accel_directives.file_cache_consistency_checks,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.file_update_protection\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.file_update_protection as zend_long,
+        (*accel_globals.as_ptr()).accel_directives.file_update_protection as zend_long,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.opt_debug_level\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.opt_debug_level,
+        (*accel_globals.as_ptr()).accel_directives.opt_debug_level,
     );
     add_assoc_string(
         &raw mut directives,
         b"opcache.restrict_api\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.restrict_api.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).accel_directives.restrict_api.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
-            accel_globals.accel_directives.restrict_api as *const ::core::ffi::c_char
+            (*accel_globals.as_ptr()).accel_directives.restrict_api as *const ::core::ffi::c_char
         },
     );
     add_assoc_bool(
         &raw mut directives,
         b"opcache.huge_code_pages\0" as *const u8 as *const ::core::ffi::c_char,
-        accel_globals.accel_directives.huge_code_pages,
+        (*accel_globals.as_ptr()).accel_directives.huge_code_pages,
     );
     add_assoc_string(
         &raw mut directives,
         b"opcache.preload\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.preload.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).accel_directives.preload.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
-            accel_globals.accel_directives.preload as *const ::core::ffi::c_char
+            (*accel_globals.as_ptr()).accel_directives.preload as *const ::core::ffi::c_char
         },
     );
     add_assoc_string(
         &raw mut directives,
         b"opcache.preload_user\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.preload_user.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).accel_directives.preload_user.is_null()) {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
-            accel_globals.accel_directives.preload_user as *const ::core::ffi::c_char
+            (*accel_globals.as_ptr()).accel_directives.preload_user as *const ::core::ffi::c_char
         },
     );
     add_assoc_string(
         &raw mut directives,
         b"opcache.jit\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.options,
+        (*jit_globals.as_ptr()).options,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_buffer_size\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.buffer_size,
+        (*jit_globals.as_ptr()).buffer_size,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_debug\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.debug,
+        (*jit_globals.as_ptr()).debug,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_bisect_limit\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.bisect_limit,
+        (*jit_globals.as_ptr()).bisect_limit,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_blacklist_root_trace\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.blacklist_root_trace,
+        (*jit_globals.as_ptr()).blacklist_root_trace,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_blacklist_side_trace\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.blacklist_side_trace,
+        (*jit_globals.as_ptr()).blacklist_side_trace,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_hot_func\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.hot_func,
+        (*jit_globals.as_ptr()).hot_func,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_hot_loop\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.hot_loop,
+        (*jit_globals.as_ptr()).hot_loop,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_hot_return\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.hot_return,
+        (*jit_globals.as_ptr()).hot_return,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_hot_side_exit\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.hot_side_exit,
+        (*jit_globals.as_ptr()).hot_side_exit,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_max_exit_counters\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.max_exit_counters,
+        (*jit_globals.as_ptr()).max_exit_counters,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_max_loop_unrolls\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.max_loop_unrolls,
+        (*jit_globals.as_ptr()).max_loop_unrolls,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_max_polymorphic_calls\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.max_polymorphic_calls,
+        (*jit_globals.as_ptr()).max_polymorphic_calls,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_max_recursive_calls\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.max_recursive_calls,
+        (*jit_globals.as_ptr()).max_recursive_calls,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_max_recursive_returns\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.max_recursive_returns,
+        (*jit_globals.as_ptr()).max_recursive_returns,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_max_root_traces\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.max_root_traces,
+        (*jit_globals.as_ptr()).max_root_traces,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_max_side_traces\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.max_side_traces,
+        (*jit_globals.as_ptr()).max_side_traces,
     );
     add_assoc_double(
         &raw mut directives,
         b"opcache.jit_prof_threshold\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.prof_threshold,
+        (*jit_globals.as_ptr()).prof_threshold,
     );
     add_assoc_long(
         &raw mut directives,
         b"opcache.jit_max_trace_length\0" as *const u8 as *const ::core::ffi::c_char,
-        jit_globals.max_trace_length,
+        (*jit_globals.as_ptr()).max_trace_length,
     );
     add_assoc_zval(
         return_value,
@@ -4349,7 +4349,7 @@ pub unsafe fn zif_opcache_reset(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !accel_globals.enabled || !accel_startup_ok.get() || !(*accel_shared_globals.get()).accelerator_enabled {
+    if !(*accel_globals.as_ptr()).enabled || !accel_startup_ok.get() || !(*accel_shared_globals.get()).accelerator_enabled {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4540,7 +4540,7 @@ pub unsafe fn zif_opcache_is_script_cached(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !accel_globals.accelerator_enabled {
+    if !(*accel_globals.as_ptr()).accelerator_enabled {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4621,13 +4621,13 @@ pub unsafe fn zif_opcache_is_script_cached_in_file_cache(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if !(php_zend_type_core::value_is_nonzero(accel_globals.accelerator_enabled as ::core::ffi::c_int)
-        || php_zend_type_core::value_is_nonzero(accel_globals.accel_directives.file_cache_only as ::core::ffi::c_int))
+    if !(php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accelerator_enabled as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero((*accel_globals.as_ptr()).accel_directives.file_cache_only as ::core::ffi::c_int))
     {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_absent(accel_globals.accel_directives.file_cache.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*accel_globals.as_ptr()).accel_directives.file_cache.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }

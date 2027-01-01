@@ -1,3 +1,4 @@
+use crate::fpm_conf::fpm_global_config;
 use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
@@ -37,7 +38,6 @@ extern "C" {
     fn fpm_scoreboard_child_use(child: *mut fpm_child_s, pid: pid_t);
     fn fpm_php_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
     fn fpm_log_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
-    static mut fpm_global_config: fpm_global_config_s;
     fn fpm_env_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
     fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
 }
@@ -440,13 +440,13 @@ pub unsafe fn fpm_children_bury() {
                 let fresh0 = fault;
                 fault = fault + 1;
                 *(*last_faults.as_ptr()).offset(fresh0 as isize) = now;
-                if fault == fpm_global_config.emergency_restart_threshold {
+                if fault == (*fpm_global_config.as_ptr()).emergency_restart_threshold {
                     fault = 0 as ::core::ffi::c_int;
                 }
                 i = 0 as ::core::ffi::c_int;
-                while i < fpm_global_config.emergency_restart_threshold {
+                while i < (*fpm_global_config.as_ptr()).emergency_restart_threshold {
                     if now - *(*last_faults.as_ptr()).offset(i as isize)
-                        > fpm_global_config.emergency_restart_interval as time_t
+                        > (*fpm_global_config.as_ptr()).emergency_restart_interval as time_t
                     {
                         restart_condition = 0 as ::core::ffi::c_int;
                         break;
@@ -462,8 +462,8 @@ pub unsafe fn fpm_children_bury() {
                         ZLOG_WARNING as ::core::ffi::c_int,
                         b"failed processes threshold (%d in %d sec) is reached, initiating reload\0"
                             as *const u8 as *const ::core::ffi::c_char,
-                        fpm_global_config.emergency_restart_threshold,
-                        fpm_global_config.emergency_restart_interval,
+                        (*fpm_global_config.as_ptr()).emergency_restart_threshold,
+                        (*fpm_global_config.as_ptr()).emergency_restart_interval,
                     );
                     fpm_pctl(
                         FPM_PCTL_STATE_RELOADING as ::core::ffi::c_int,
@@ -585,8 +585,8 @@ pub unsafe extern "C" fn fpm_children_make(
         max = (*(*wp).config).pm_max_children;
     }
     while fpm_pctl_can_spawn_children() != 0 && (*wp).running_children < max
-        && (fpm_global_config.process_max < 1 as ::core::ffi::c_int
-            || (*fpm_globals.as_ptr()).running_children < fpm_global_config.process_max)
+        && ((*fpm_global_config.as_ptr()).process_max < 1 as ::core::ffi::c_int
+            || (*fpm_globals.as_ptr()).running_children < (*fpm_global_config.as_ptr()).process_max)
     {
         warned = 0 as ::core::ffi::c_int;
         child = fpm_resources_prepare(wp);
@@ -661,8 +661,8 @@ pub unsafe extern "C" fn fpm_children_make(
             }
         }
     }
-    if php_zend_type_core::value_is_zero(warned) && fpm_global_config.process_max > 0 as ::core::ffi::c_int
-        && (*fpm_globals.as_ptr()).running_children >= fpm_global_config.process_max
+    if php_zend_type_core::value_is_zero(warned) && (*fpm_global_config.as_ptr()).process_max > 0 as ::core::ffi::c_int
+        && (*fpm_globals.as_ptr()).running_children >= (*fpm_global_config.as_ptr()).process_max
     {
         if (*wp).running_children < max {
             warned = 1 as ::core::ffi::c_int;
@@ -726,12 +726,12 @@ pub unsafe extern "C" fn fpm_children_create_initial(
     );
 }
 pub unsafe fn fpm_children_init_main() -> ::core::ffi::c_int {
-    if php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_threshold)
-        && php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_interval)
+    if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).emergency_restart_threshold)
+        && php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).emergency_restart_interval)
     {
         last_faults.set(malloc(
             (::core::mem::size_of::<time_t>() as size_t)
-                .wrapping_mul(fpm_global_config.emergency_restart_threshold as size_t),
+                .wrapping_mul((*fpm_global_config.as_ptr()).emergency_restart_threshold as size_t),
         ) as *mut time_t);
         if php_zend_type_core::ptr_is_absent((*last_faults.as_ptr()).is_null()) {
             return -(1 as ::core::ffi::c_int);
@@ -740,7 +740,7 @@ pub unsafe fn fpm_children_init_main() -> ::core::ffi::c_int {
             last_faults.get() as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             (::core::mem::size_of::<time_t>() as size_t)
-                .wrapping_mul(fpm_global_config.emergency_restart_threshold as size_t),
+                .wrapping_mul((*fpm_global_config.as_ptr()).emergency_restart_threshold as size_t),
         );
     }
     if 0 as ::core::ffi::c_int

@@ -414,17 +414,17 @@ pub unsafe fn zend_shared_alloc_startup(
     let mut i: ::core::ffi::c_int = 0;
     smm_shared_globals.set(&raw mut tmp_shared_globals);
     (*smm_shared_globals.get()).shared_free = requested_size.wrapping_sub(reserved_size);
-    zend_shared_alloc_create_lock(accel_globals.accel_directives.lockfile_path);
-    if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.memory_model.is_null())
-        && *accel_globals
+    zend_shared_alloc_create_lock((*accel_globals.as_ptr()).accel_directives.lockfile_path);
+    if php_zend_type_core::ptr_is_present((*accel_globals.as_ptr()).accel_directives.memory_model.is_null())
+        && *accel_globals.get()
             .accel_directives
             .memory_model
             .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != 0
     {
-        let mut model: *const ::core::ffi::c_char = accel_globals.accel_directives.memory_model;
+        let mut model: *const ::core::ffi::c_char = (*accel_globals.as_ptr()).accel_directives.memory_model;
         if strncmp(
-            accel_globals.accel_directives.memory_model,
+            (*accel_globals.as_ptr()).accel_directives.memory_model,
             b"cgi\0" as *const u8 as *const ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t,
         ) == 0 as ::core::ffi::c_int
@@ -492,7 +492,7 @@ pub unsafe fn zend_shared_alloc_startup(
         .wrapping_mul((*g_shared_alloc_handler.get())
             .segment_type_size
             .expect("non-null function pointer")());
-    accel_globals.locked = true;
+    (*accel_globals.as_ptr()).locked = true;
     p_tmp_shared_globals =
         zend_shared_alloc(::core::mem::size_of::<zend_smm_shared_globals>() as size_t)
             as *mut zend_smm_shared_globals;
@@ -572,7 +572,7 @@ pub unsafe fn zend_shared_alloc_startup(
             );
         }
     }
-    accel_globals.locked = false;
+    (*accel_globals.as_ptr()).locked = false;
     return res;
 }
 pub unsafe fn zend_shared_alloc_shutdown() {
@@ -669,7 +669,7 @@ pub unsafe fn zend_shared_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
         ::core::mem::align_of::<align_test>()
     })
     .wrapping_sub(1 as size_t);
-    if !accel_globals.locked {
+    if !(*accel_globals.as_ptr()).locked {
         zend_accel_error_noreturn(
             ACCEL_LOG_ERROR,
             b"Shared memory lock not obtained\0" as *const u8 as *const ::core::ffi::c_char,
@@ -736,11 +736,11 @@ pub unsafe fn zend_shared_memdup_size(
     let mut old_p: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut key: zend_ulong = source as zend_ulong;
     key = zend_rotr3(key);
-    old_p = zend_hash_index_find_ptr(&raw mut accel_globals.xlat_table, key);
+    old_p = zend_hash_index_find_ptr(&raw mut (*accel_globals.as_ptr()).xlat_table, key);
     if php_zend_type_core::ptr_is_present(old_p.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    zend_hash_index_add_new_ptr(&raw mut accel_globals.xlat_table, key, source);
+    zend_hash_index_add_new_ptr(&raw mut (*accel_globals.as_ptr()).xlat_table, key, source);
     return (size.wrapping_add(
         (if ::core::mem::align_of::<align_test>() < 8 as usize {
             8 as size_t
@@ -769,13 +769,13 @@ unsafe fn _zend_shared_memdup(
     if get_xlat {
         key = source as zend_ulong;
         key = zend_rotr3(key);
-        old_p = zend_hash_index_find_ptr(&raw mut accel_globals.xlat_table, key);
+        old_p = zend_hash_index_find_ptr(&raw mut (*accel_globals.as_ptr()).xlat_table, key);
         if php_zend_type_core::ptr_is_present(old_p.is_null()) {
             return old_p;
         }
     }
-    retval = accel_globals.mem;
-    accel_globals.mem = (accel_globals.mem as *mut ::core::ffi::c_char).offset(
+    retval = (*accel_globals.as_ptr()).mem;
+    (*accel_globals.as_ptr()).mem = ((*accel_globals.as_ptr()).mem as *mut ::core::ffi::c_char).offset(
         (size.wrapping_add(
             (if ::core::mem::align_of::<align_test>() < 8 as usize {
                 8 as size_t
@@ -796,7 +796,7 @@ unsafe fn _zend_shared_memdup(
             key = source as zend_ulong;
             key = zend_rotr3(key);
         }
-        zend_hash_index_add_new_ptr(&raw mut accel_globals.xlat_table, key, retval);
+        zend_hash_index_add_new_ptr(&raw mut (*accel_globals.as_ptr()).xlat_table, key, retval);
     }
     if free_source {
         _efree(source);
@@ -830,7 +830,7 @@ pub unsafe fn zend_shared_memdup(
     return _zend_shared_memdup(source, size, false_0 != 0, false_0 != 0, false_0 != 0);
 }
 pub unsafe fn zend_shared_alloc_safe_unlock() {
-    if accel_globals.locked {
+    if (*accel_globals.as_ptr()).locked {
         zend_shared_alloc_unlock();
     }
 }
@@ -857,7 +857,7 @@ pub unsafe fn zend_shared_alloc_lock() {
             *__errno_location(),
         );
     }
-    accel_globals.locked = true;
+    (*accel_globals.as_ptr()).locked = true;
 }
 pub unsafe fn zend_shared_alloc_unlock() {
     let mut mem_write_unlock: flock = flock {
@@ -871,7 +871,7 @@ pub unsafe fn zend_shared_alloc_unlock() {
     mem_write_unlock.l_whence = SEEK_SET as ::core::ffi::c_short;
     mem_write_unlock.l_start = 0 as __off_t;
     mem_write_unlock.l_len = 1 as __off_t;
-    accel_globals.locked = false;
+    (*accel_globals.as_ptr()).locked = false;
     if fcntl(lock_file.get(), F_SETLK, &raw mut mem_write_unlock) == -(1 as ::core::ffi::c_int) {
         zend_accel_error_noreturn(
             ACCEL_LOG_ERROR,
@@ -883,23 +883,23 @@ pub unsafe fn zend_shared_alloc_unlock() {
 }
 pub unsafe fn zend_shared_alloc_init_xlat_table() {
     _zend_hash_init(
-        &raw mut accel_globals.xlat_table,
+        &raw mut (*accel_globals.as_ptr()).xlat_table,
         128 as uint32_t,
         None,
         false,
     );
 }
 pub unsafe fn zend_shared_alloc_destroy_xlat_table() {
-    zend_hash_destroy(&raw mut accel_globals.xlat_table);
+    zend_hash_destroy(&raw mut (*accel_globals.as_ptr()).xlat_table);
 }
 pub unsafe fn zend_shared_alloc_clear_xlat_table() {
-    zend_hash_clean(&raw mut accel_globals.xlat_table);
+    zend_hash_clean(&raw mut (*accel_globals.as_ptr()).xlat_table);
 }
 pub unsafe fn zend_shared_alloc_checkpoint_xlat_table() -> uint32_t {
-    return accel_globals.xlat_table.nNumUsed;
+    return (*accel_globals.as_ptr()).xlat_table.nNumUsed;
 }
 pub unsafe fn zend_shared_alloc_restore_xlat_table(mut checkpoint: uint32_t) {
-    zend_hash_discard(&raw mut accel_globals.xlat_table, checkpoint);
+    zend_hash_discard(&raw mut (*accel_globals.as_ptr()).xlat_table, checkpoint);
 }
 pub unsafe fn zend_shared_alloc_register_xlat_entry(
     mut key_pointer: *const ::core::ffi::c_void,
@@ -908,7 +908,7 @@ pub unsafe fn zend_shared_alloc_register_xlat_entry(
     let mut key: zend_ulong = key_pointer as zend_ulong;
     key = zend_rotr3(key);
     zend_hash_index_add_new_ptr(
-        &raw mut accel_globals.xlat_table,
+        &raw mut (*accel_globals.as_ptr()).xlat_table,
         key,
         value as *mut ::core::ffi::c_void,
     );
@@ -919,7 +919,7 @@ pub unsafe fn zend_shared_alloc_get_xlat_entry(
     let mut retval: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut key: zend_ulong = key_pointer as zend_ulong;
     key = zend_rotr3(key);
-    retval = zend_hash_index_find_ptr(&raw mut accel_globals.xlat_table, key);
+    retval = zend_hash_index_find_ptr(&raw mut (*accel_globals.as_ptr()).xlat_table, key);
     if php_zend_type_core::ptr_is_absent(retval.is_null()) {
         return NULL_0;
     }

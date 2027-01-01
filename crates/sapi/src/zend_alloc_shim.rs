@@ -1888,7 +1888,7 @@ pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_funct
 // call these at ini registration (ZEND_INI_STAGE_STARTUP), so the
 // harness's opcache ini table cannot be registered while they are
 // gen-shim abort stubs. Both functions are small and self-contained:
-// they only parse the setting and write `jit_globals` fields (enabled,
+// they only parse the setting and write `jit_globals.get()` fields (enabled,
 // on, opt_level, trigger, opt_flags) — no JIT compilation runs. The
 // numeric branch of zend_jit_config needs the C-static
 // zend_jit_parse_config_num (zend_jit.c:3659), also hand-written here
@@ -1925,7 +1925,7 @@ unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi
     // JIT_G after every digit checks out, so a rejected number
     // leaves the previous configuration untouched; the earlier
     // hand version wrote each field as it decoded it.
-    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
+    let jg = crate::zend_alloc_shim_generated::jit_globals.as_ptr();
     if crate::zend_type_core::value_is_zero(jit) {
         (*jg).on = false;
         return 0; // SUCCESS
@@ -1967,7 +1967,7 @@ pub unsafe extern "C" fn zend_jit_config(
     mut jit: *mut crate::zend::zend_string,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    let jg = &raw mut crate::zend_alloc_shim_generated::jit_globals;
+    let jg = crate::zend_alloc_shim_generated::jit_globals.as_ptr();
     if stage != crate::zend_ini::ZEND_INI_STAGE_STARTUP && !(*jg).enabled {
         if stage == crate::zend_ini::ZEND_INI_STAGE_RUNTIME {
             crate::zend::zend_error(
@@ -2068,7 +2068,7 @@ pub unsafe extern "C" fn zend_jit_debug_config(
 // The round-22 assessment proved the whole JIT is untranslatable
 // (DynASM Lua DSL + fixed-register ABI) and that all 14 zend_jit_*
 // stubs are unreachable today (the harness never calls
-// zm_startup_opcache; persist paths are guarded by jit_globals.on).
+// zm_startup_opcache; persist paths are guarded by (*jit_globals.as_ptr()).on).
 // These two were still gen-shim abort stubs, so any path that reached
 // them died with exit 134 instead of behaving like a build without
 // JIT support. Downgrade them to what C does on a platform where JIT
@@ -2086,7 +2086,7 @@ pub unsafe extern "C" fn zend_jit_debug_config(
 //   opt_level/opt_flags read from JIT_G plus buffer_size/buffer_free
 //   (0 when dasm_buf.get() is NULL, i.e. JIT never started). The harness
 //   never starts JIT, so the faithful result is the same array read
-//   from the live jit_globals with buffer 0/0. Unreachable today too
+//   from the live jit_globals.get() with buffer 0/0. Unreachable today too
 //   (zif_opcache_get_status returns false early while
 //   !accel_startup_ok.get()); this only removes the abort if the accelerator
 //   ever starts.
@@ -2123,7 +2123,7 @@ pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
 // zend_jit_deactivate from accel_deactivate, zend_jit_restart on a
 // cache restart, zend_jit_shutdown from accel_shutdown, and
 // zend_jit_protect/unprotect around SHM class persistence (guarded by
-// jit_globals.on there). The JIT compiler itself stays untranslated
+// (*jit_globals.as_ptr()).on there). The JIT compiler itself stays untranslated
 // (round-22 assessment: DynASM + fixed-register ABI), and
 // zend_jit_check_support above reports FAILURE, which makes
 // accel_post_startup clear JIT_G(enabled)/JIT_G(on) before any JIT

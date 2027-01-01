@@ -168,7 +168,7 @@ pub type _zend_script = php_zend_layout::ZendScript<zend_string, HashTable, zend
 pub type zend_accel_directives = _zend_accel_directives;
 pub type _zend_accel_directives = php_zend_layout::ZendAccelDirectives;
 pub unsafe fn opcache_preloading() -> bool {
-    return accel_globals.preloading;
+    return (*accel_globals.as_ptr()).preloading;
 }
 
 // Opaque forward declaration (c2rust emitted this as an extern type,

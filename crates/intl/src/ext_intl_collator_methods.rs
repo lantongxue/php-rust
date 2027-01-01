@@ -69,20 +69,20 @@ extern "C" {
     fn u_isspace(c: i32) -> bool;
 }
 
-// intl_globals offsets: current_collator@0, compare_func@16,
+// intl_globals.get() offsets: current_collator@0, compare_func@16,
 // error_level@48, use_exceptions@56.
 pub unsafe fn globals_current_collator() -> *mut UCollator {
-    *(&raw mut intl_globals as *mut u8 as *const *mut UCollator)
+    *(intl_globals.as_ptr() as *mut u8 as *const *mut UCollator)
 }
 unsafe fn set_globals_current_collator(v: *mut UCollator) {
-    *(&raw mut intl_globals as *mut u8 as *mut *mut UCollator) = v;
+    *(intl_globals.as_ptr() as *mut u8 as *mut *mut UCollator) = v;
 }
 type CompareFunc = unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> i32;
 unsafe fn globals_compare_func() -> CompareFunc {
-    *((&raw mut intl_globals as *mut u8).add(16) as *const CompareFunc)
+    *((intl_globals.as_ptr() as *mut u8).add(16) as *const CompareFunc)
 }
 unsafe fn set_globals_compare_func(f: CompareFunc) {
-    *((&raw mut intl_globals as *mut u8).add(16) as *mut CompareFunc) = f;
+    *((intl_globals.as_ptr() as *mut u8).add(16) as *mut CompareFunc) = f;
 }
 
 /// collator_check_initialized()
@@ -177,7 +177,7 @@ pub unsafe fn zim_Collator___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
 ) {
-    let globals = &raw mut intl_globals as *mut u8;
+    let globals = intl_globals.as_ptr() as *mut u8;
     let old_use_exception = *globals.add(56);
     let old_error_level = *(globals.add(48) as *const i64);
     *globals.add(56) = 1;
