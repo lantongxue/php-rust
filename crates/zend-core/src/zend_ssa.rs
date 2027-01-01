@@ -6290,21 +6290,19 @@ pub fn zend_ssa_remove_defs_of_instr(
     mut ssa: *mut zend_ssa,
     mut ssa_op: *mut zend_ssa_op,
 ) {
-    unsafe {
-    if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int {
-        zend_ssa_remove_uses_of_var(ssa, (*ssa_op).op1_def);
+    if php_zend_helpers::ptr_mut(ssa_op).op1_def >= 0 as ::core::ffi::c_int {
+        zend_ssa_remove_uses_of_var(ssa, php_zend_helpers::ptr_mut(ssa_op).op1_def);
         zend_ssa_remove_op1_def(ssa, ssa_op);
     }
-    if (*ssa_op).op2_def >= 0 as ::core::ffi::c_int {
-        zend_ssa_remove_uses_of_var(ssa, (*ssa_op).op2_def);
+    if php_zend_helpers::ptr_mut(ssa_op).op2_def >= 0 as ::core::ffi::c_int {
+        zend_ssa_remove_uses_of_var(ssa, php_zend_helpers::ptr_mut(ssa_op).op2_def);
         zend_ssa_remove_op2_def(ssa, ssa_op);
     }
-    if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
-        zend_ssa_remove_uses_of_var(ssa, (*ssa_op).result_def);
+    if php_zend_helpers::ptr_mut(ssa_op).result_def >= 0 as ::core::ffi::c_int {
+        zend_ssa_remove_uses_of_var(ssa, php_zend_helpers::ptr_mut(ssa_op).result_def);
         zend_ssa_remove_result_def(ssa, ssa_op);
     }
     }
-}
 #[inline]
 fn zend_ssa_remove_phi_source(
     mut ssa: *mut zend_ssa,

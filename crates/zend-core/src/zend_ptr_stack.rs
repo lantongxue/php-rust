@@ -15,14 +15,12 @@ pub fn zend_ptr_stack_init_ex(
     mut stack: *mut zend_ptr_stack,
     mut persistent: bool,
 ) {
-    unsafe {
-    (*stack).elements = ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
-    (*stack).top_element = (*stack).elements;
-    (*stack).max = 0 as ::core::ffi::c_int;
-    (*stack).top = (*stack).max;
-    (*stack).persistent = persistent;
+    php_zend_helpers::ptr_mut(stack).elements = ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
+    php_zend_helpers::ptr_mut(stack).top_element = php_zend_helpers::ptr_mut(stack).elements;
+    php_zend_helpers::ptr_mut(stack).max = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(stack).top = php_zend_helpers::ptr_mut(stack).max;
+    php_zend_helpers::ptr_mut(stack).persistent = persistent;
     }
-}
 pub fn zend_ptr_stack_init(mut stack: *mut zend_ptr_stack) {
     zend_ptr_stack_init_ex(stack, false);
     }

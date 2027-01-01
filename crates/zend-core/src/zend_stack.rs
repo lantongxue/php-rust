@@ -13,13 +13,11 @@ pub const ZEND_STACK_APPLY_BOTTOMUP: zend_stack_apply_direction = 1;
 pub const ZEND_STACK_APPLY_TOPDOWN: zend_stack_apply_direction = 0;
 pub const STACK_BLOCK_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub fn zend_stack_init(mut stack: *mut zend_stack, mut size: ::core::ffi::c_int) {
-    unsafe {
-    (*stack).size = size;
-    (*stack).top = 0 as ::core::ffi::c_int;
-    (*stack).max = 0 as ::core::ffi::c_int;
-    (*stack).elements = NULL;
+    php_zend_helpers::ptr_mut(stack).size = size;
+    php_zend_helpers::ptr_mut(stack).top = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(stack).max = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(stack).elements = NULL;
     }
-}
 pub fn zend_stack_push(
     mut stack: *mut zend_stack,
     mut element: *const ::core::ffi::c_void,
@@ -60,15 +58,13 @@ pub fn zend_stack_del_top(mut stack: *mut zend_stack) {
     php_zend_helpers::ptr_mut(stack).top -= 1;
 }
 pub fn zend_stack_int_top(mut stack: *const zend_stack) -> ::core::ffi::c_int {
-    unsafe {
     let mut e: *mut ::core::ffi::c_int = zend_stack_top(stack) as *mut ::core::ffi::c_int;
     if crate::zend_type_core::ptr_is_present(e.is_null()) {
-        return *e;
+        return php_zend_helpers::ptr_read(e);
     } else {
         return FAILURE as ::core::ffi::c_int;
     };
     }
-}
 pub fn zend_stack_is_empty(mut stack: *const zend_stack) -> bool {
     return php_zend_helpers::ptr_ref(stack).top == 0 as ::core::ffi::c_int;
     }
