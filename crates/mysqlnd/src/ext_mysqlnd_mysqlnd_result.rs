@@ -2727,7 +2727,7 @@ unsafe fn mysqlnd_mysqlnd_res_fetch_row_c_pub(
     return ret;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods = {
+pub static mysqlnd_mysqlnd_res_methods: php_zend_helpers::SyncCell<st_mysqlnd_res_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_res_methods {
         fetch_row: Some(
             mysqlnd_mysqlnd_res_fetch_row_pub
@@ -2818,9 +2818,9 @@ pub static mut mysqlnd_mysqlnd_res_methods: st_mysqlnd_res_methods = {
         unused4: NULL,
         unused5: NULL,
     }
-};
+});
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbuffered_methods = {
+pub static mysqlnd_mysqlnd_result_unbuffered_methods: php_zend_helpers::SyncCell<st_mysqlnd_result_unbuffered_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_result_unbuffered_methods {
         fetch_row: Some(
             mysqlnd_mysqlnd_result_unbuffered_fetch_row_pub
@@ -2840,9 +2840,9 @@ pub static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbu
                ,
         ),
     }
-};
+});
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffered_methods = {
+pub static mysqlnd_mysqlnd_result_buffered_methods: php_zend_helpers::SyncCell<st_mysqlnd_result_buffered_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_result_buffered_methods {
         fetch_row: Some(
             mysqlnd_mysqlnd_result_buffered_fetch_row_pub
@@ -2866,7 +2866,7 @@ pub static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffer
                ,
         ),
     }
-};
+});
 pub unsafe fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -> *mut MYSQLND_RES {
     let alloc_size: size_t = (::core::mem::size_of::<MYSQLND_RES>() as size_t).wrapping_add(
         (mysqlnd_plugin_count() as size_t)

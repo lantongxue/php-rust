@@ -1195,7 +1195,7 @@ unsafe fn mysqlnd_mysqlnd_error_info_set_client_error_pub(
     };
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_error_info_methods: st_mysqlnd_error_info_methods = {
+pub static mysqlnd_mysqlnd_error_info_methods: php_zend_helpers::SyncCell<st_mysqlnd_error_info_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_error_info_methods {
         reset: Some(
             mysqlnd_mysqlnd_error_info_reset_pub
@@ -1206,7 +1206,7 @@ pub static mut mysqlnd_mysqlnd_error_info_methods: st_mysqlnd_error_info_methods
                ,
         ),
     }
-};
+});
 pub unsafe fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool) {
     DBG_ENTER(b"mysqlnd_error_info_init\0" as *const u8 as *const ::core::ffi::c_char);
     (*info).m = mysqlnd_plugin_methods_xetters
@@ -4084,7 +4084,7 @@ pub unsafe fn mysqlnd_mysqlnd_conn_data_stmt_init_pub(
     return ret;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_conn_data_methods: st_mysqlnd_conn_data_methods = {
+pub static mysqlnd_mysqlnd_conn_data_methods: php_zend_helpers::SyncCell<st_mysqlnd_conn_data_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_conn_data_methods {
         connect: Some(
             mysqlnd_mysqlnd_conn_data_connect_pub
@@ -4342,7 +4342,7 @@ pub static mut mysqlnd_mysqlnd_conn_data_methods: st_mysqlnd_conn_data_methods =
                ,
         ),
     }
-};
+});
 unsafe fn mysqlnd_mysqlnd_conn_clone_object_pub(conn: *mut MYSQLND) -> *mut MYSQLND {
     let mut ret: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     DBG_ENTER(b"mysqlnd_conn::get_reference\0" as *const u8 as *const ::core::ffi::c_char);
@@ -4412,7 +4412,7 @@ unsafe fn mysqlnd_mysqlnd_conn_close_pub(
     return ret;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods = {
+pub static mysqlnd_mysqlnd_conn_methods: php_zend_helpers::SyncCell<st_mysqlnd_conn_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_conn_methods {
         connect: Some(
             mysqlnd_mysqlnd_conn_connect_pub
@@ -4428,7 +4428,7 @@ pub static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods = {
                ,
         ),
     }
-};
+});
 pub unsafe fn mysqlnd_stream_array_check_for_readiness(
     mut conn_array: *mut *mut MYSQLND,
 ) -> *mut *mut MYSQLND {

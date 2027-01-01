@@ -681,7 +681,7 @@ pub const DBGP_VERSION: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"1.0
 pub const XDEBUG_DBGP_POST_MORTEM: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut xdebug_handler_dbgp: xdebug_remote_handler = {
+pub static xdebug_handler_dbgp: php_zend_helpers::SyncCell<xdebug_remote_handler> = php_zend_helpers::SyncCell::new({
     _xdebug_remote_handler {
         remote_init: Some(
             xdebug_dbgp_init
@@ -724,7 +724,7 @@ pub static mut xdebug_handler_dbgp: xdebug_remote_handler = {
                ,
         ),
     }
-};
+});
 pub const DBGP_STATUS_STARTING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const DBGP_STATUS_STOPPING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const DBGP_STATUS_STOPPED: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

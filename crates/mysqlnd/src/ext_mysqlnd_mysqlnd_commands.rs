@@ -2019,7 +2019,7 @@ unsafe fn mysqlnd_mysqlnd_command_handshake_pub(
     return FAIL;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_command_methods: st_mysqlnd_command_methods = {
+pub static mysqlnd_mysqlnd_command_methods: php_zend_helpers::SyncCell<st_mysqlnd_command_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_command_methods {
         set_option: Some(
             mysqlnd_mysqlnd_command_set_option_pub
@@ -2098,7 +2098,7 @@ pub static mut mysqlnd_mysqlnd_command_methods: st_mysqlnd_command_methods = {
                ,
         ),
     }
-};
+});
 pub const MYSQLND_UTF8_MB3_DEFAULT_ID: ::core::ffi::c_int = 33 as ::core::ffi::c_int;
 pub const MYSQLND_UTF8_MB4_DEFAULT_ID: ::core::ffi::c_int = 45 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

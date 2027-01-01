@@ -2139,7 +2139,7 @@ unsafe fn mysqlnd_mysqlnd_vio_has_valid_stream_pub(vio: *const MYSQLND_VIO) -> b
     } != 0;
 }
 #[no_mangle]
-pub static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods = {
+pub static mysqlnd_mysqlnd_vio_methods: php_zend_helpers::SyncCell<st_mysqlnd_vio_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_vio_methods {
         init: Some(
             mysqlnd_mysqlnd_vio_init_pub
@@ -2213,7 +2213,7 @@ pub static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods = {
             mysqlnd_mysqlnd_vio_free_contents_pub,
         ),
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_vio_init(
     mut persistent: bool,
