@@ -1237,7 +1237,7 @@ static mut classes: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-static mut mysqli_object_handlers: zend_object_handlers = _zend_object_handlers {
+static mysqli_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1264,8 +1264,8 @@ static mut mysqli_object_handlers: zend_object_handlers = _zend_object_handlers 
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut mysqli_object_driver_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static mysqli_object_driver_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1292,8 +1292,8 @@ static mut mysqli_object_driver_handlers: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut mysqli_object_link_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static mysqli_object_link_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1320,8 +1320,8 @@ static mut mysqli_object_link_handlers: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut mysqli_object_result_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static mysqli_object_result_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1348,8 +1348,8 @@ static mut mysqli_object_result_handlers: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut mysqli_object_stmt_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static mysqli_object_stmt_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1376,8 +1376,8 @@ static mut mysqli_object_stmt_handlers: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut mysqli_object_warning_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static mysqli_object_warning_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1404,7 +1404,7 @@ static mut mysqli_object_warning_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static mut mysqli_driver_properties: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -1916,17 +1916,17 @@ pub unsafe fn mysqli_objects_new(
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
     if instanceof_function(class_type, mysqli_link_class_entry.get()) {
-        handlers = &raw mut mysqli_object_link_handlers;
+        handlers = mysqli_object_link_handlers.as_ptr();
     } else if instanceof_function(class_type, mysqli_driver_class_entry.get()) {
-        handlers = &raw mut mysqli_object_driver_handlers;
+        handlers = mysqli_object_driver_handlers.as_ptr();
     } else if instanceof_function(class_type, mysqli_stmt_class_entry.get()) {
-        handlers = &raw mut mysqli_object_stmt_handlers;
+        handlers = mysqli_object_stmt_handlers.as_ptr();
     } else if instanceof_function(class_type, mysqli_result_class_entry.get()) {
-        handlers = &raw mut mysqli_object_result_handlers;
+        handlers = mysqli_object_result_handlers.as_ptr();
     } else if instanceof_function(class_type, mysqli_warning_class_entry.get()) {
-        handlers = &raw mut mysqli_object_warning_handlers;
+        handlers = mysqli_object_warning_handlers.as_ptr();
     } else {
-        handlers = &raw mut mysqli_object_handlers;
+        handlers = mysqli_object_handlers.as_ptr();
     }
     (*intern).zo.handlers = handlers;
     return &raw mut (*intern).zo;
@@ -2232,64 +2232,64 @@ pub unsafe fn zm_startup_mysqli(
         );
     }
     memcpy(
-        &raw mut mysqli_object_handlers as *mut ::core::ffi::c_void,
+        mysqli_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    mysqli_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    mysqli_object_handlers.free_obj =
+    (*mysqli_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*mysqli_object_handlers.as_ptr()).free_obj =
         Some(mysqli_objects_free_storage);
-    mysqli_object_handlers.clone_obj = None;
-    mysqli_object_handlers.read_property = Some(
+    (*mysqli_object_handlers.as_ptr()).clone_obj = None;
+    (*mysqli_object_handlers.as_ptr()).read_property = Some(
         mysqli_read_property
            ,
     );
-    mysqli_object_handlers.write_property = Some(
+    (*mysqli_object_handlers.as_ptr()).write_property = Some(
         mysqli_write_property
            ,
     );
-    mysqli_object_handlers.has_property = Some(
+    (*mysqli_object_handlers.as_ptr()).has_property = Some(
         mysqli_object_has_property
            ,
     );
-    mysqli_object_handlers.get_debug_info = Some(
+    (*mysqli_object_handlers.as_ptr()).get_debug_info = Some(
         mysqli_object_get_debug_info
            ,
     );
     memcpy(
-        &raw mut mysqli_object_driver_handlers as *mut ::core::ffi::c_void,
-        &raw mut mysqli_object_handlers as *const ::core::ffi::c_void,
+        mysqli_object_driver_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        mysqli_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    mysqli_object_driver_handlers.free_obj =
+    (*mysqli_object_driver_handlers.as_ptr()).free_obj =
         Some(mysqli_driver_free_storage);
     memcpy(
-        &raw mut mysqli_object_link_handlers as *mut ::core::ffi::c_void,
-        &raw mut mysqli_object_handlers as *const ::core::ffi::c_void,
+        mysqli_object_link_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        mysqli_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    mysqli_object_link_handlers.free_obj =
+    (*mysqli_object_link_handlers.as_ptr()).free_obj =
         Some(mysqli_link_free_storage);
     memcpy(
-        &raw mut mysqli_object_result_handlers as *mut ::core::ffi::c_void,
-        &raw mut mysqli_object_handlers as *const ::core::ffi::c_void,
+        mysqli_object_result_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        mysqli_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    mysqli_object_result_handlers.free_obj =
+    (*mysqli_object_result_handlers.as_ptr()).free_obj =
         Some(mysqli_result_free_storage);
     memcpy(
-        &raw mut mysqli_object_stmt_handlers as *mut ::core::ffi::c_void,
-        &raw mut mysqli_object_handlers as *const ::core::ffi::c_void,
+        mysqli_object_stmt_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        mysqli_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    mysqli_object_stmt_handlers.free_obj =
+    (*mysqli_object_stmt_handlers.as_ptr()).free_obj =
         Some(mysqli_stmt_free_storage);
     memcpy(
-        &raw mut mysqli_object_warning_handlers as *mut ::core::ffi::c_void,
-        &raw mut mysqli_object_handlers as *const ::core::ffi::c_void,
+        mysqli_object_warning_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        mysqli_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    mysqli_object_warning_handlers.free_obj =
+    (*mysqli_object_warning_handlers.as_ptr()).free_obj =
         Some(mysqli_warning_free_storage);
     _zend_hash_init(
         &raw mut classes,

@@ -67,14 +67,14 @@ extern "C" {
 }
 
 pub static Transliterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
-pub static mut Transliterator_handlers: zend_object_handlers = zend_object_handlers {
+pub static Transliterator_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
     free_obj: None,
     dtor_obj: None,
     clone_obj: None,
     rest: [::core::ptr::null_mut(); 22],
-};
+});
 
 /// transliterator_object_construct()
 unsafe fn transliterator_object_construct(
@@ -1122,13 +1122,13 @@ pub unsafe fn transliterator_register_Transliterator_class() {
     Transliterator_ce_ptr.set(register_class_transliterator());
     (*Transliterator_ce_ptr.get()).create_object = Some(transliterator_object_create);
     (*Transliterator_ce_ptr.get()).default_object_handlers =
-        &raw const Transliterator_handlers as *const ::core::ffi::c_void;
+        (Transliterator_handlers.as_ptr() as *const _) as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
-        &raw mut Transliterator_handlers,
+        Transliterator_handlers.as_ptr(),
         1,
     );
-    Transliterator_handlers.offset = INTL_OBJECT_ZO_OFFSET as i32;
-    Transliterator_handlers.free_obj = Some(transliterator_objects_free);
-    Transliterator_handlers.clone_obj = Some(transliterator_clone_obj);
+    (*Transliterator_handlers.as_ptr()).offset = INTL_OBJECT_ZO_OFFSET as i32;
+    (*Transliterator_handlers.as_ptr()).free_obj = Some(transliterator_objects_free);
+    (*Transliterator_handlers.as_ptr()).clone_obj = Some(transliterator_clone_obj);
 }

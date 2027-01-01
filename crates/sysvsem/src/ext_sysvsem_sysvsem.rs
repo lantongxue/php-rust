@@ -967,7 +967,7 @@ pub const SYSVSEM_SETVAL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub static sysvsem_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut sysvsem_object_handlers: zend_object_handlers = _zend_object_handlers {
+static sysvsem_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -994,7 +994,7 @@ static mut sysvsem_object_handlers: zend_object_handlers = _zend_object_handlers
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn sysvsem_from_obj(mut obj: *mut zend_object) -> *mut sysvsem_sem {
     return (obj as *mut ::core::ffi::c_char)
@@ -1058,22 +1058,22 @@ pub unsafe fn zm_startup_sysvsem(
         sysvsem_create_object
            ,
     );
-    (*sysvsem_ce.get()).default_object_handlers = &raw mut sysvsem_object_handlers;
+    (*sysvsem_ce.get()).default_object_handlers = sysvsem_object_handlers.as_ptr();
     memcpy(
-        &raw mut sysvsem_object_handlers as *mut ::core::ffi::c_void,
+        sysvsem_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    sysvsem_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    sysvsem_object_handlers.free_obj = Some(
+    (*sysvsem_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*sysvsem_object_handlers.as_ptr()).free_obj = Some(
         sysvsem_free_obj,
     );
-    sysvsem_object_handlers.get_constructor = Some(
+    (*sysvsem_object_handlers.as_ptr()).get_constructor = Some(
         sysvsem_get_constructor
            ,
     );
-    sysvsem_object_handlers.clone_obj = None;
-    sysvsem_object_handlers.compare = Some(
+    (*sysvsem_object_handlers.as_ptr()).clone_obj = None;
+    (*sysvsem_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

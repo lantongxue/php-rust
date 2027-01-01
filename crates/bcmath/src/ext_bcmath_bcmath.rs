@@ -6557,7 +6557,7 @@ pub unsafe fn zif_bcscale(
 static bcmath_number_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut bcmath_number_obj_handlers: zend_object_handlers = _zend_object_handlers {
+static bcmath_number_obj_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -6584,7 +6584,7 @@ static mut bcmath_number_obj_handlers: zend_object_handlers = _zend_object_handl
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline(always)]
 fn get_bcmath_number_from_obj(
     mut obj: *const zend_object,
@@ -6835,52 +6835,52 @@ unsafe fn bcmath_number_register_class() {
         bcmath_number_create
            ,
     );
-    (*bcmath_number_ce.get()).default_object_handlers = &raw mut bcmath_number_obj_handlers;
+    (*bcmath_number_ce.get()).default_object_handlers = bcmath_number_obj_handlers.as_ptr();
     memcpy(
-        &raw mut bcmath_number_obj_handlers as *mut ::core::ffi::c_void,
+        bcmath_number_obj_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    bcmath_number_obj_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    bcmath_number_obj_handlers.free_obj = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*bcmath_number_obj_handlers.as_ptr()).free_obj = Some(
         bcmath_number_free,
     );
-    bcmath_number_obj_handlers.clone_obj = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).clone_obj = Some(
         bcmath_number_clone,
     );
-    bcmath_number_obj_handlers.do_operation = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).do_operation = Some(
         bcmath_number_do_operation
            ,
     );
-    bcmath_number_obj_handlers.compare = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).compare = Some(
         bcmath_number_compare
            ,
     );
-    bcmath_number_obj_handlers.write_property = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).write_property = Some(
         bcmath_number_write_property
            ,
     );
-    bcmath_number_obj_handlers.unset_property = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).unset_property = Some(
         bcmath_number_unset_property
            ,
     );
-    bcmath_number_obj_handlers.has_property = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).has_property = Some(
         bcmath_number_has_property
            ,
     );
-    bcmath_number_obj_handlers.read_property = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).read_property = Some(
         bcmath_number_read_property
            ,
     );
-    bcmath_number_obj_handlers.get_property_ptr_ptr = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).get_property_ptr_ptr = Some(
         bcmath_number_get_property_ptr_ptr
            ,
     );
-    bcmath_number_obj_handlers.get_properties_for = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).get_properties_for = Some(
         bcmath_number_get_properties_for
            ,
     );
-    bcmath_number_obj_handlers.cast_object = Some(
+    (*bcmath_number_obj_handlers.as_ptr()).cast_object = Some(
         bcmath_number_cast_object
            ,
     );

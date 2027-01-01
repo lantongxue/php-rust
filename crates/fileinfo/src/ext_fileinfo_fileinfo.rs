@@ -523,7 +523,7 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_function_attribute;
 
-static mut finfo_object_handlers: zend_object_handlers = _zend_object_handlers {
+static finfo_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -550,7 +550,7 @@ static mut finfo_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub static finfo_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -587,17 +587,17 @@ pub unsafe fn zm_startup_finfo(
         finfo_objects_new
            ,
     );
-    (*finfo_class_entry.get()).default_object_handlers = &raw mut finfo_object_handlers;
+    (*finfo_class_entry.get()).default_object_handlers = finfo_object_handlers.as_ptr();
     memcpy(
-        &raw mut finfo_object_handlers as *mut ::core::ffi::c_void,
+        finfo_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    finfo_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    finfo_object_handlers.free_obj = Some(
+    (*finfo_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*finfo_object_handlers.as_ptr()).free_obj = Some(
         finfo_objects_free,
     );
-    finfo_object_handlers.clone_obj = None;
+    (*finfo_object_handlers.as_ptr()).clone_obj = None;
     register_fileinfo_symbols(module_number);
     return SUCCESS;
 }

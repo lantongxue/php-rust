@@ -55,18 +55,20 @@ pub struct SyncCell<T>(::core::cell::UnsafeCell<T>);
 // SAFETY: same access discipline as the `static mut` globals
 // this replaces; see above.
 unsafe impl<T> Sync for SyncCell<T> {}
-impl<T: Copy> SyncCell<T> {
+impl<T> SyncCell<T> {
     pub const fn new(v: T) -> Self {
         SyncCell(::core::cell::UnsafeCell::new(v))
     }
+    pub fn as_ptr(&self) -> *mut T {
+        self.0.get()
+    }
+}
+impl<T: Copy> SyncCell<T> {
     pub fn get(&self) -> T {
         unsafe { *self.0.get() }
     }
     pub fn set(&self, v: T) {
         unsafe { *self.0.get() = v }
-    }
-    pub fn as_ptr(&self) -> *mut T {
-        self.0.get()
     }
 }
 

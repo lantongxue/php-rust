@@ -4317,7 +4317,7 @@ unsafe fn dbh_get_gc(
     zend_get_gc_buffer_use(gc_buffer, gc_data as *mut *mut zval, gc_count);
     return zend_std_get_properties(object);
 }
-static mut pdo_dbh_object_handlers: zend_object_handlers = _zend_object_handlers {
+static pdo_dbh_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -4344,31 +4344,31 @@ static mut pdo_dbh_object_handlers: zend_object_handlers = _zend_object_handlers
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
     pdo_dbh_ce.set(register_class_PDO());
     (*pdo_dbh_ce.get()).c2rust_unnamed_0.create_object =
         Some(php_zend_helpers::transmute_const(pdo_dbh_new as *const ()))
            ;
-    (*pdo_dbh_ce.get()).default_object_handlers = &raw mut pdo_dbh_object_handlers;
+    (*pdo_dbh_ce.get()).default_object_handlers = pdo_dbh_object_handlers.as_ptr();
     memcpy(
-        &raw mut pdo_dbh_object_handlers as *mut ::core::ffi::c_void,
+        pdo_dbh_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    pdo_dbh_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    pdo_dbh_object_handlers.free_obj =
+    (*pdo_dbh_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*pdo_dbh_object_handlers.as_ptr()).free_obj =
         Some(pdo_dbh_free_storage);
-    pdo_dbh_object_handlers.clone_obj = None;
-    pdo_dbh_object_handlers.get_method = Some(
+    (*pdo_dbh_object_handlers.as_ptr()).clone_obj = None;
+    (*pdo_dbh_object_handlers.as_ptr()).get_method = Some(
         dbh_method_get
            ,
     );
-    pdo_dbh_object_handlers.compare = Some(
+    (*pdo_dbh_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    pdo_dbh_object_handlers.get_gc = Some(
+    (*pdo_dbh_object_handlers.as_ptr()).get_gc = Some(
         dbh_get_gc
            ,
     );

@@ -29,14 +29,14 @@ use crate::ext_intl_stage5_handlers::timezone_object_construct;
 
 pub static IntlDateFormatter_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
-static mut DATEFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {
+static DATEFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
     free_obj: None,
     dtor_obj: None,
     clone_obj: None,
     rest: [::core::ptr::null_mut(); 22],
-};
+});
 
 // ---- object plumbing ----
 
@@ -94,7 +94,7 @@ unsafe fn dateformatter_create_object(
     (*dfo).calendar = -1;
     (*dfo).requested_locale = ::core::ptr::null_mut();
     let zo = obj.add(DATEFORMATTER_ZO_OFFSET);
-    set_handlers(zo, &raw const DATEFORMATTER_HANDLERS);
+    set_handlers(zo, (DATEFORMATTER_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
 }
 
@@ -159,11 +159,11 @@ pub unsafe fn dateformat_register_IntlDateFormatter_class() {
     }
     (*ce).create_object = Some(dateformatter_create_object);
     (*ce).default_object_handlers =
-        &raw const DATEFORMATTER_HANDLERS as *const ::core::ffi::c_void;
+        (DATEFORMATTER_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     // dtor_obj stays std (memcpy'd in init_handlers copy);
     // upstream overrides only offset/clone/free, no debug info.
     init_handlers(
-        &raw mut DATEFORMATTER_HANDLERS,
+        DATEFORMATTER_HANDLERS.as_ptr(),
         DATEFORMATTER_ZO_OFFSET as i32,
         Some(dateformatter_free_obj),
         None,

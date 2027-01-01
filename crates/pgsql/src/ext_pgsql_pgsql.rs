@@ -1375,7 +1375,7 @@ static pgsql_lob_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zen
 static pgsql_result_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut pgsql_lob_object_handlers: zend_object_handlers = _zend_object_handlers {
+static pgsql_lob_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1402,8 +1402,8 @@ static mut pgsql_lob_object_handlers: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut pgsql_result_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static pgsql_result_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1430,8 +1430,8 @@ static mut pgsql_result_object_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut pgsql_link_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static pgsql_link_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1458,7 +1458,7 @@ static mut pgsql_link_object_handlers: zend_object_handlers = _zend_object_handl
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn pgsql_link_from_obj(
     mut obj: *mut zend_object,
@@ -2224,22 +2224,22 @@ pub unsafe fn zm_startup_pgsql(
         pgsql_link_create_object
            ,
     );
-    (*pgsql_link_ce.get()).default_object_handlers = &raw mut pgsql_link_object_handlers;
+    (*pgsql_link_ce.get()).default_object_handlers = pgsql_link_object_handlers.as_ptr();
     memcpy(
-        &raw mut pgsql_link_object_handlers as *mut ::core::ffi::c_void,
+        pgsql_link_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    pgsql_link_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    pgsql_link_object_handlers.free_obj = Some(
+    (*pgsql_link_object_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*pgsql_link_object_handlers.as_ptr()).free_obj = Some(
         pgsql_link_free_obj,
     );
-    pgsql_link_object_handlers.get_constructor = Some(
+    (*pgsql_link_object_handlers.as_ptr()).get_constructor = Some(
         pgsql_link_get_constructor
            ,
     );
-    pgsql_link_object_handlers.clone_obj = None;
-    pgsql_link_object_handlers.compare = Some(
+    (*pgsql_link_object_handlers.as_ptr()).clone_obj = None;
+    (*pgsql_link_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -2248,23 +2248,23 @@ pub unsafe fn zm_startup_pgsql(
         pgsql_result_create_object
            ,
     );
-    (*pgsql_result_ce.get()).default_object_handlers = &raw mut pgsql_result_object_handlers;
+    (*pgsql_result_ce.get()).default_object_handlers = pgsql_result_object_handlers.as_ptr();
     memcpy(
-        &raw mut pgsql_result_object_handlers as *mut ::core::ffi::c_void,
+        pgsql_result_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    pgsql_result_object_handlers.offset = 24 as ::core::ffi::c_ulong
+    (*pgsql_result_object_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    pgsql_result_object_handlers.free_obj = Some(
+    (*pgsql_result_object_handlers.as_ptr()).free_obj = Some(
         pgsql_result_free_obj,
     );
-    pgsql_result_object_handlers.get_constructor = Some(
+    (*pgsql_result_object_handlers.as_ptr()).get_constructor = Some(
         pgsql_result_get_constructor
            ,
     );
-    pgsql_result_object_handlers.clone_obj = None;
-    pgsql_result_object_handlers.compare = Some(
+    (*pgsql_result_object_handlers.as_ptr()).clone_obj = None;
+    (*pgsql_result_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -2273,22 +2273,22 @@ pub unsafe fn zm_startup_pgsql(
         pgsql_lob_create_object
            ,
     );
-    (*pgsql_lob_ce.get()).default_object_handlers = &raw mut pgsql_lob_object_handlers;
+    (*pgsql_lob_ce.get()).default_object_handlers = pgsql_lob_object_handlers.as_ptr();
     memcpy(
-        &raw mut pgsql_lob_object_handlers as *mut ::core::ffi::c_void,
+        pgsql_lob_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    pgsql_lob_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    pgsql_lob_object_handlers.free_obj = Some(
+    (*pgsql_lob_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*pgsql_lob_object_handlers.as_ptr()).free_obj = Some(
         pgsql_lob_free_obj,
     );
-    pgsql_lob_object_handlers.get_constructor = Some(
+    (*pgsql_lob_object_handlers.as_ptr()).get_constructor = Some(
         pgsql_lob_get_constructor
            ,
     );
-    pgsql_lob_object_handlers.clone_obj = None;
-    pgsql_lob_object_handlers.compare = Some(
+    (*pgsql_lob_object_handlers.as_ptr()).clone_obj = None;
+    (*pgsql_lob_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

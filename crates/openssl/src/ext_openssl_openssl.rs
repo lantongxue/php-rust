@@ -1682,7 +1682,7 @@ pub static mut openssl_globals: zend_openssl_globals = _zend_openssl_globals {
 pub static php_openssl_certificate_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut php_openssl_certificate_object_handlers: zend_object_handlers = _zend_object_handlers {
+static php_openssl_certificate_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1709,7 +1709,7 @@ static mut php_openssl_certificate_object_handlers: zend_object_handlers = _zend
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn php_openssl_is_certificate_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_certificate_ce.get();
@@ -1745,7 +1745,7 @@ unsafe fn php_openssl_certificate_free_obj(mut object: *mut zend_object) {
 static php_openssl_request_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut php_openssl_request_object_handlers: zend_object_handlers = _zend_object_handlers {
+static php_openssl_request_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1772,7 +1772,7 @@ static mut php_openssl_request_object_handlers: zend_object_handlers = _zend_obj
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 
 unsafe fn php_openssl_request_create_object(
     mut class_type: *mut zend_class_entry,
@@ -1805,7 +1805,7 @@ unsafe fn php_openssl_request_free_obj(mut object: *mut zend_object) {
 static php_openssl_pkey_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut php_openssl_pkey_object_handlers: zend_object_handlers = _zend_object_handlers {
+static php_openssl_pkey_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1832,7 +1832,7 @@ static mut php_openssl_pkey_object_handlers: zend_object_handlers = _zend_object
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn php_openssl_is_pkey_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_pkey_ce.get();
@@ -2261,23 +2261,23 @@ pub unsafe fn zm_startup_openssl(
         php_openssl_certificate_create_object
            ,
     );
-    (*php_openssl_certificate_ce.get()).default_object_handlers = &raw mut php_openssl_certificate_object_handlers;
+    (*php_openssl_certificate_ce.get()).default_object_handlers = php_openssl_certificate_object_handlers.as_ptr();
     memcpy(
-        &raw mut php_openssl_certificate_object_handlers as *mut ::core::ffi::c_void,
+        php_openssl_certificate_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    php_openssl_certificate_object_handlers.offset = 8 as ::core::ffi::c_ulong
+    (*php_openssl_certificate_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    php_openssl_certificate_object_handlers.free_obj = Some(
+    (*php_openssl_certificate_object_handlers.as_ptr()).free_obj = Some(
         php_openssl_certificate_free_obj,
     );
-    php_openssl_certificate_object_handlers.get_constructor = Some(
+    (*php_openssl_certificate_object_handlers.as_ptr()).get_constructor = Some(
         php_openssl_certificate_get_constructor
            ,
     );
-    php_openssl_certificate_object_handlers.clone_obj = None;
-    php_openssl_certificate_object_handlers.compare = Some(
+    (*php_openssl_certificate_object_handlers.as_ptr()).clone_obj = None;
+    (*php_openssl_certificate_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -2286,23 +2286,23 @@ pub unsafe fn zm_startup_openssl(
         php_openssl_request_create_object
            ,
     );
-    (*php_openssl_request_ce.get()).default_object_handlers = &raw mut php_openssl_request_object_handlers;
+    (*php_openssl_request_ce.get()).default_object_handlers = php_openssl_request_object_handlers.as_ptr();
     memcpy(
-        &raw mut php_openssl_request_object_handlers as *mut ::core::ffi::c_void,
+        php_openssl_request_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    php_openssl_request_object_handlers.offset = 8 as ::core::ffi::c_ulong
+    (*php_openssl_request_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    php_openssl_request_object_handlers.free_obj = Some(
+    (*php_openssl_request_object_handlers.as_ptr()).free_obj = Some(
         php_openssl_request_free_obj,
     );
-    php_openssl_request_object_handlers.get_constructor = Some(
+    (*php_openssl_request_object_handlers.as_ptr()).get_constructor = Some(
         php_openssl_request_get_constructor
            ,
     );
-    php_openssl_request_object_handlers.clone_obj = None;
-    php_openssl_request_object_handlers.compare = Some(
+    (*php_openssl_request_object_handlers.as_ptr()).clone_obj = None;
+    (*php_openssl_request_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -2311,23 +2311,23 @@ pub unsafe fn zm_startup_openssl(
         php_openssl_pkey_create_object
            ,
     );
-    (*php_openssl_pkey_ce.get()).default_object_handlers = &raw mut php_openssl_pkey_object_handlers;
+    (*php_openssl_pkey_ce.get()).default_object_handlers = php_openssl_pkey_object_handlers.as_ptr();
     memcpy(
-        &raw mut php_openssl_pkey_object_handlers as *mut ::core::ffi::c_void,
+        php_openssl_pkey_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    php_openssl_pkey_object_handlers.offset = 16 as ::core::ffi::c_ulong
+    (*php_openssl_pkey_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    php_openssl_pkey_object_handlers.free_obj = Some(
+    (*php_openssl_pkey_object_handlers.as_ptr()).free_obj = Some(
         php_openssl_pkey_free_obj,
     );
-    php_openssl_pkey_object_handlers.get_constructor = Some(
+    (*php_openssl_pkey_object_handlers.as_ptr()).get_constructor = Some(
         php_openssl_pkey_get_constructor
            ,
     );
-    php_openssl_pkey_object_handlers.clone_obj = None;
-    php_openssl_pkey_object_handlers.compare = Some(
+    (*php_openssl_pkey_object_handlers.as_ptr()).clone_obj = None;
+    (*php_openssl_pkey_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

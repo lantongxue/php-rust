@@ -775,7 +775,7 @@ pub static mut sockets_globals: zend_sockets_globals = _zend_sockets_globals {
 };
 pub static mut socket_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
-static mut socket_object_handlers: zend_object_handlers = _zend_object_handlers {
+static socket_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -802,7 +802,7 @@ static mut socket_object_handlers: zend_object_handlers = _zend_object_handlers 
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn socket_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -853,7 +853,7 @@ unsafe fn socket_get_gc(
 pub static address_info_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut address_info_object_handlers: zend_object_handlers = _zend_object_handlers {
+static address_info_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -880,7 +880,7 @@ static mut address_info_object_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn address_info_from_obj(
     mut obj: *mut zend_object,
@@ -1203,26 +1203,26 @@ pub unsafe fn zm_startup_sockets(
         socket_create_object
            ,
     );
-    (*socket_ce).default_object_handlers = &raw mut socket_object_handlers;
+    (*socket_ce).default_object_handlers = socket_object_handlers.as_ptr();
     memcpy(
-        &raw mut socket_object_handlers as *mut ::core::ffi::c_void,
+        socket_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    socket_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    socket_object_handlers.free_obj = Some(
+    (*socket_object_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*socket_object_handlers.as_ptr()).free_obj = Some(
         socket_free_obj,
     );
-    socket_object_handlers.get_constructor = Some(
+    (*socket_object_handlers.as_ptr()).get_constructor = Some(
         socket_get_constructor
            ,
     );
-    socket_object_handlers.clone_obj = None;
-    socket_object_handlers.get_gc = Some(
+    (*socket_object_handlers.as_ptr()).clone_obj = None;
+    (*socket_object_handlers.as_ptr()).get_gc = Some(
         socket_get_gc
            ,
     );
-    socket_object_handlers.compare = Some(
+    (*socket_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -1231,23 +1231,23 @@ pub unsafe fn zm_startup_sockets(
         address_info_create_object
            ,
     );
-    (*address_info_ce.get()).default_object_handlers = &raw mut address_info_object_handlers;
+    (*address_info_ce.get()).default_object_handlers = address_info_object_handlers.as_ptr();
     memcpy(
-        &raw mut address_info_object_handlers as *mut ::core::ffi::c_void,
+        address_info_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    address_info_object_handlers.offset = 48 as ::core::ffi::c_ulong
+    (*address_info_object_handlers.as_ptr()).offset = 48 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    address_info_object_handlers.free_obj = Some(
+    (*address_info_object_handlers.as_ptr()).free_obj = Some(
         address_info_free_obj,
     );
-    address_info_object_handlers.get_constructor = Some(
+    (*address_info_object_handlers.as_ptr()).get_constructor = Some(
         address_info_get_constructor
            ,
     );
-    address_info_object_handlers.clone_obj = None;
-    address_info_object_handlers.compare = Some(
+    (*address_info_object_handlers.as_ptr()).clone_obj = None;
+    (*address_info_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

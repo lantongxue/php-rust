@@ -1154,7 +1154,7 @@ pub unsafe fn curl_share_free_obj(mut object: *mut zend_object) {
     curl_share_cleanup((*sh).share);
     zend_object_std_dtor(&raw mut (*sh).std);
 }
-static mut curl_share_handlers: zend_object_handlers = _zend_object_handlers {
+static curl_share_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1181,33 +1181,33 @@ static mut curl_share_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn curl_share_register_handlers() {
     (*curl_share_ce.get()).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
            ,
     );
-    (*curl_share_ce.get()).default_object_handlers = &raw mut curl_share_handlers;
+    (*curl_share_ce.get()).default_object_handlers = curl_share_handlers.as_ptr();
     memcpy(
-        &raw mut curl_share_handlers as *mut ::core::ffi::c_void,
+        curl_share_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    curl_share_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    curl_share_handlers.free_obj = Some(
+    (*curl_share_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*curl_share_handlers.as_ptr()).free_obj = Some(
         curl_share_free_obj,
     );
-    curl_share_handlers.get_constructor = Some(
+    (*curl_share_handlers.as_ptr()).get_constructor = Some(
         curl_share_get_constructor
            ,
     );
-    curl_share_handlers.clone_obj = None;
-    curl_share_handlers.compare = Some(
+    (*curl_share_handlers.as_ptr()).clone_obj = None;
+    (*curl_share_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
 }
-static mut curl_share_persistent_handlers: zend_object_handlers = _zend_object_handlers {
+static curl_share_persistent_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1234,7 +1234,7 @@ static mut curl_share_persistent_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn curl_share_persistent_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
@@ -1250,20 +1250,20 @@ pub unsafe fn curl_share_persistent_register_handlers() {
         curl_share_create_object
            ,
     );
-    (*curl_share_persistent_ce.get()).default_object_handlers = &raw mut curl_share_persistent_handlers;
+    (*curl_share_persistent_ce.get()).default_object_handlers = curl_share_persistent_handlers.as_ptr();
     memcpy(
-        &raw mut curl_share_persistent_handlers as *mut ::core::ffi::c_void,
+        curl_share_persistent_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    curl_share_persistent_handlers.offset = 16 as ::core::ffi::c_ulong
+    (*curl_share_persistent_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    curl_share_persistent_handlers.get_constructor = Some(
+    (*curl_share_persistent_handlers.as_ptr()).get_constructor = Some(
         curl_share_persistent_get_constructor
            ,
     );
-    curl_share_persistent_handlers.clone_obj = None;
-    curl_share_persistent_handlers.compare = Some(
+    (*curl_share_persistent_handlers.as_ptr()).clone_obj = None;
+    (*curl_share_persistent_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

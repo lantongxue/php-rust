@@ -4527,7 +4527,7 @@ pub unsafe fn zim_SimpleXMLElement_getChildren(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-static mut sxe_object_handlers: zend_object_handlers = _zend_object_handlers {
+static sxe_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -4554,7 +4554,7 @@ static mut sxe_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn sxe_object_clone(mut object: *mut zend_object) -> *mut zend_object {
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(object);
     let mut clone: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
@@ -5501,76 +5501,76 @@ pub unsafe fn zm_startup_simplexml(
     (*ce_SimpleXMLElement.get()).c2rust_unnamed_0.create_object = Some(
         sxe_object_new,
     );
-    (*ce_SimpleXMLElement.get()).default_object_handlers = &raw mut sxe_object_handlers;
+    (*ce_SimpleXMLElement.get()).default_object_handlers = sxe_object_handlers.as_ptr();
     (*ce_SimpleXMLElement.get()).get_iterator = Some(
         php_sxe_get_iterator
            ,
     )
        ;
     memcpy(
-        &raw mut sxe_object_handlers as *mut ::core::ffi::c_void,
+        sxe_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    sxe_object_handlers.offset = 96 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    sxe_object_handlers.free_obj = Some(
+    (*sxe_object_handlers.as_ptr()).offset = 96 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*sxe_object_handlers.as_ptr()).free_obj = Some(
         sxe_object_free_storage,
     );
-    sxe_object_handlers.clone_obj = Some(
+    (*sxe_object_handlers.as_ptr()).clone_obj = Some(
         sxe_object_clone,
     );
-    sxe_object_handlers.read_property = Some(
+    (*sxe_object_handlers.as_ptr()).read_property = Some(
         sxe_property_read
            ,
     );
-    sxe_object_handlers.write_property = Some(
+    (*sxe_object_handlers.as_ptr()).write_property = Some(
         sxe_property_write
            ,
     );
-    sxe_object_handlers.read_dimension = Some(
+    (*sxe_object_handlers.as_ptr()).read_dimension = Some(
         sxe_dimension_read
            ,
     );
-    sxe_object_handlers.write_dimension = Some(
+    (*sxe_object_handlers.as_ptr()).write_dimension = Some(
         sxe_dimension_write
            ,
     );
-    sxe_object_handlers.get_property_ptr_ptr = Some(
+    (*sxe_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         sxe_property_get_adr
            ,
     );
-    sxe_object_handlers.has_property = Some(
+    (*sxe_object_handlers.as_ptr()).has_property = Some(
         sxe_property_exists
            ,
     );
-    sxe_object_handlers.unset_property = Some(
+    (*sxe_object_handlers.as_ptr()).unset_property = Some(
         sxe_property_delete
            ,
     );
-    sxe_object_handlers.has_dimension = Some(
+    (*sxe_object_handlers.as_ptr()).has_dimension = Some(
         sxe_dimension_exists
            ,
     );
-    sxe_object_handlers.unset_dimension = Some(
+    (*sxe_object_handlers.as_ptr()).unset_dimension = Some(
         sxe_dimension_delete,
     );
-    sxe_object_handlers.get_properties = Some(
+    (*sxe_object_handlers.as_ptr()).get_properties = Some(
         sxe_get_properties,
     );
-    sxe_object_handlers.compare = Some(
+    (*sxe_object_handlers.as_ptr()).compare = Some(
         sxe_objects_compare
            ,
     );
-    sxe_object_handlers.cast_object = Some(
+    (*sxe_object_handlers.as_ptr()).cast_object = Some(
         sxe_object_cast
            ,
     );
-    sxe_object_handlers.count_elements = Some(
+    (*sxe_object_handlers.as_ptr()).count_elements = Some(
         sxe_count_elements
            ,
     );
-    sxe_object_handlers.get_closure = None;
-    sxe_object_handlers.get_gc = Some(
+    (*sxe_object_handlers.as_ptr()).get_closure = None;
+    (*sxe_object_handlers.as_ptr()).get_gc = Some(
         sxe_get_gc
            ,
     );

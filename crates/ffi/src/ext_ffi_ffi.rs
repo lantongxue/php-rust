@@ -1300,7 +1300,7 @@ static zend_ffi_cdata_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = ph
 static zend_ffi_ctype_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut zend_ffi_handlers: zend_object_handlers = _zend_object_handlers {
+static zend_ffi_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1327,8 +1327,8 @@ static mut zend_ffi_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut zend_ffi_cdata_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static zend_ffi_cdata_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1355,8 +1355,8 @@ static mut zend_ffi_cdata_handlers: zend_object_handlers = _zend_object_handlers
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut zend_ffi_cdata_value_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static zend_ffi_cdata_value_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1383,8 +1383,8 @@ static mut zend_ffi_cdata_value_handlers: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut zend_ffi_cdata_free_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static zend_ffi_cdata_free_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1411,8 +1411,8 @@ static mut zend_ffi_cdata_free_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut zend_ffi_ctype_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static zend_ffi_ctype_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1439,7 +1439,7 @@ static mut zend_ffi_ctype_handlers: zend_object_handlers = _zend_object_handlers
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static mut zend_ffi_new_fn: zend_internal_function = _zend_internal_function {
     type_0: 0,
     arg_flags: [0; 3],
@@ -2075,9 +2075,9 @@ unsafe fn zend_ffi_cdata_to_zval_slow(
     (*cdata).std.handlers = if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        &raw mut zend_ffi_cdata_value_handlers
+        zend_ffi_cdata_value_handlers.as_ptr()
     } else {
-        &raw mut zend_ffi_cdata_handlers
+        zend_ffi_cdata_handlers.as_ptr()
     };
     (*cdata).type_0 = type_0;
     (*cdata).flags = flags;
@@ -2250,9 +2250,9 @@ unsafe fn zend_ffi_cdata_to_zval_slow_ret(
     (*cdata).std.handlers = if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        &raw mut zend_ffi_cdata_value_handlers
+        zend_ffi_cdata_value_handlers.as_ptr()
     } else {
-        &raw mut zend_ffi_cdata_handlers
+        zend_ffi_cdata_handlers.as_ptr()
     };
     (*cdata).type_0 = type_0;
     (*cdata).flags = flags;
@@ -6178,7 +6178,7 @@ unsafe fn zend_ffi_cdata_clone_obj(
     if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*new_cdata).std.handlers = &raw mut zend_ffi_cdata_value_handlers;
+        (*new_cdata).std.handlers = zend_ffi_cdata_value_handlers.as_ptr();
     }
     (*new_cdata).type_0 = type_0;
     (*new_cdata).ptr = if false {
@@ -11691,7 +11691,7 @@ pub unsafe fn zim_FFI_new(
     if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*cdata).std.handlers = &raw mut zend_ffi_cdata_value_handlers;
+        (*cdata).std.handlers = zend_ffi_cdata_value_handlers.as_ptr();
     }
     (*cdata).type_0 = type_ptr;
     (*cdata).ptr = ptr;
@@ -11858,7 +11858,7 @@ pub unsafe fn zim_FFI_free(
                     | ZEND_FFI_FLAG_PERSISTENT as ::core::ffi::c_int)
                     as ::core::ffi::c_uint,
         );
-        (*cdata).std.handlers = &raw mut zend_ffi_cdata_free_handlers;
+        (*cdata).std.handlers = zend_ffi_cdata_free_handlers.as_ptr();
     } else {
         zend_throw_error(
             zend_ffi_exception_ce.get() as *mut zend_class_entry,
@@ -12090,7 +12090,7 @@ pub unsafe fn zim_FFI_cast(
             && (zval_get_type(zv) as ::core::ffi::c_int) < IS_STRING
         {
             cdata = zend_ffi_cdata_new(zend_ffi_cdata_ce.get()) as *mut zend_ffi_cdata;
-            (*cdata).std.handlers = &raw mut zend_ffi_cdata_value_handlers;
+            (*cdata).std.handlers = zend_ffi_cdata_value_handlers.as_ptr();
             (*cdata).type_0 = type_ptr;
             (*cdata).ptr = if false {
                 if (*type_0).size <= 8 as size_t {
@@ -12239,7 +12239,7 @@ pub unsafe fn zim_FFI_cast(
     if ((*type_0).kind as ::core::ffi::c_uint)
         < ZEND_FFI_TYPE_POINTER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        (*cdata).std.handlers = &raw mut zend_ffi_cdata_value_handlers;
+        (*cdata).std.handlers = zend_ffi_cdata_value_handlers.as_ptr();
     }
     (*cdata).type_0 = type_ptr;
     if (*old_type).kind as ::core::ffi::c_uint
@@ -15913,7 +15913,7 @@ pub unsafe fn zm_startup_ffi(
     (*zend_ffi_ce.get()).c2rust_unnamed_0.create_object = Some(
         zend_ffi_new,
     );
-    (*zend_ffi_ce.get()).default_object_handlers = &raw mut zend_ffi_handlers;
+    (*zend_ffi_ce.get()).default_object_handlers = zend_ffi_handlers.as_ptr();
     memcpy(
         &raw mut zend_ffi_new_fn as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(
@@ -15952,73 +15952,73 @@ pub unsafe fn zm_startup_ffi(
         ffi_fixup_temporaries,
     );
     memcpy(
-        &raw mut zend_ffi_handlers as *mut ::core::ffi::c_void,
+        zend_ffi_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_ffi_handlers.get_constructor = Some(
+    (*zend_ffi_handlers.as_ptr()).get_constructor = Some(
         zend_fake_get_constructor
            ,
     );
-    zend_ffi_handlers.free_obj = Some(
+    (*zend_ffi_handlers.as_ptr()).free_obj = Some(
         zend_ffi_free_obj,
     );
-    zend_ffi_handlers.clone_obj = None;
-    zend_ffi_handlers.read_property = Some(
+    (*zend_ffi_handlers.as_ptr()).clone_obj = None;
+    (*zend_ffi_handlers.as_ptr()).read_property = Some(
         zend_ffi_read_var
            ,
     );
-    zend_ffi_handlers.write_property = Some(
+    (*zend_ffi_handlers.as_ptr()).write_property = Some(
         zend_ffi_write_var
            ,
     );
-    zend_ffi_handlers.read_dimension = Some(
+    (*zend_ffi_handlers.as_ptr()).read_dimension = Some(
         zend_fake_read_dimension
            ,
     );
-    zend_ffi_handlers.write_dimension = Some(
+    (*zend_ffi_handlers.as_ptr()).write_dimension = Some(
         zend_fake_write_dimension
            ,
     );
-    zend_ffi_handlers.get_property_ptr_ptr = Some(
+    (*zend_ffi_handlers.as_ptr()).get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
            ,
     );
-    zend_ffi_handlers.has_property = Some(
+    (*zend_ffi_handlers.as_ptr()).has_property = Some(
         zend_fake_has_property
            ,
     );
-    zend_ffi_handlers.unset_property = Some(
+    (*zend_ffi_handlers.as_ptr()).unset_property = Some(
         zend_fake_unset_property
            ,
     );
-    zend_ffi_handlers.has_dimension = Some(
+    (*zend_ffi_handlers.as_ptr()).has_dimension = Some(
         zend_fake_has_dimension
            ,
     );
-    zend_ffi_handlers.unset_dimension = Some(
+    (*zend_ffi_handlers.as_ptr()).unset_dimension = Some(
         zend_fake_unset_dimension
            ,
     );
-    zend_ffi_handlers.get_method = Some(
+    (*zend_ffi_handlers.as_ptr()).get_method = Some(
         zend_ffi_get_func
            ,
     );
-    zend_ffi_handlers.compare = Some(
+    (*zend_ffi_handlers.as_ptr()).compare = Some(
         zend_fake_compare_objects
            ,
     );
-    zend_ffi_handlers.cast_object = Some(
+    (*zend_ffi_handlers.as_ptr()).cast_object = Some(
         zend_fake_cast_object
            ,
     );
-    zend_ffi_handlers.get_debug_info = None;
-    zend_ffi_handlers.get_closure = None;
-    zend_ffi_handlers.get_properties = Some(
+    (*zend_ffi_handlers.as_ptr()).get_debug_info = None;
+    (*zend_ffi_handlers.as_ptr()).get_closure = None;
+    (*zend_ffi_handlers.as_ptr()).get_properties = Some(
         zend_fake_get_properties
            ,
     );
-    zend_ffi_handlers.get_gc = Some(
+    (*zend_ffi_handlers.as_ptr()).get_gc = Some(
         zend_fake_get_gc
            ,
     );
@@ -16027,265 +16027,265 @@ pub unsafe fn zm_startup_ffi(
         zend_ffi_cdata_new
            ,
     );
-    (*zend_ffi_cdata_ce.get()).default_object_handlers = &raw mut zend_ffi_cdata_handlers;
+    (*zend_ffi_cdata_ce.get()).default_object_handlers = zend_ffi_cdata_handlers.as_ptr();
     (*zend_ffi_cdata_ce.get()).get_iterator = Some(
         zend_ffi_cdata_get_iterator
            ,
     )
        ;
     memcpy(
-        &raw mut zend_ffi_cdata_handlers as *mut ::core::ffi::c_void,
+        zend_ffi_cdata_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_ffi_cdata_handlers.get_constructor = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).get_constructor = Some(
         zend_fake_get_constructor
            ,
     );
-    zend_ffi_cdata_handlers.free_obj = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).free_obj = Some(
         zend_ffi_cdata_free_obj,
     );
-    zend_ffi_cdata_handlers.clone_obj = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).clone_obj = Some(
         zend_ffi_cdata_clone_obj
            ,
     );
-    zend_ffi_cdata_handlers.read_property = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).read_property = Some(
         zend_ffi_cdata_read_field
            ,
     );
-    zend_ffi_cdata_handlers.write_property = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).write_property = Some(
         zend_ffi_cdata_write_field
            ,
     );
-    zend_ffi_cdata_handlers.read_dimension = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).read_dimension = Some(
         zend_ffi_cdata_read_dim
            ,
     );
-    zend_ffi_cdata_handlers.write_dimension = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).write_dimension = Some(
         zend_ffi_cdata_write_dim
            ,
     );
-    zend_ffi_cdata_handlers.get_property_ptr_ptr = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
            ,
     );
-    zend_ffi_cdata_handlers.has_property = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).has_property = Some(
         zend_fake_has_property
            ,
     );
-    zend_ffi_cdata_handlers.unset_property = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).unset_property = Some(
         zend_fake_unset_property
            ,
     );
-    zend_ffi_cdata_handlers.has_dimension = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).has_dimension = Some(
         zend_fake_has_dimension
            ,
     );
-    zend_ffi_cdata_handlers.unset_dimension = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).unset_dimension = Some(
         zend_fake_unset_dimension
            ,
     );
-    zend_ffi_cdata_handlers.get_method = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).get_method = Some(
         zend_fake_get_method
            ,
     );
-    zend_ffi_cdata_handlers.get_class_name = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).get_class_name = Some(
         zend_ffi_cdata_get_class_name
            ,
     );
-    zend_ffi_cdata_handlers.do_operation = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).do_operation = Some(
         zend_ffi_cdata_do_operation
            ,
     );
-    zend_ffi_cdata_handlers.compare = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).compare = Some(
         zend_ffi_cdata_compare_objects
            ,
     );
-    zend_ffi_cdata_handlers.cast_object = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).cast_object = Some(
         zend_ffi_cdata_cast_object
            ,
     );
-    zend_ffi_cdata_handlers.count_elements = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).count_elements = Some(
         zend_ffi_cdata_count_elements
            ,
     );
-    zend_ffi_cdata_handlers.get_debug_info = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).get_debug_info = Some(
         zend_ffi_cdata_get_debug_info
            ,
     );
-    zend_ffi_cdata_handlers.get_closure = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).get_closure = Some(
         zend_ffi_cdata_get_closure
            ,
     );
-    zend_ffi_cdata_handlers.get_properties = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).get_properties = Some(
         zend_fake_get_properties
            ,
     );
-    zend_ffi_cdata_handlers.get_gc = Some(
+    (*zend_ffi_cdata_handlers.as_ptr()).get_gc = Some(
         zend_fake_get_gc
            ,
     );
     memcpy(
-        &raw mut zend_ffi_cdata_value_handlers as *mut ::core::ffi::c_void,
+        zend_ffi_cdata_value_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_ffi_cdata_value_handlers.get_constructor = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).get_constructor = Some(
         zend_fake_get_constructor
            ,
     );
-    zend_ffi_cdata_value_handlers.free_obj = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).free_obj = Some(
         zend_ffi_cdata_free_obj,
     );
-    zend_ffi_cdata_value_handlers.clone_obj = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).clone_obj = Some(
         zend_ffi_cdata_clone_obj
            ,
     );
-    zend_ffi_cdata_value_handlers.read_property = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).read_property = Some(
         zend_ffi_cdata_get
            ,
     );
-    zend_ffi_cdata_value_handlers.write_property = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).write_property = Some(
         zend_ffi_cdata_set
            ,
     );
-    zend_ffi_cdata_value_handlers.read_dimension = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).read_dimension = Some(
         zend_fake_read_dimension
            ,
     );
-    zend_ffi_cdata_value_handlers.write_dimension = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).write_dimension = Some(
         zend_fake_write_dimension
            ,
     );
-    zend_ffi_cdata_value_handlers.get_property_ptr_ptr = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
            ,
     );
-    zend_ffi_cdata_value_handlers.has_property = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).has_property = Some(
         zend_fake_has_property
            ,
     );
-    zend_ffi_cdata_value_handlers.unset_property = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).unset_property = Some(
         zend_fake_unset_property
            ,
     );
-    zend_ffi_cdata_value_handlers.has_dimension = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).has_dimension = Some(
         zend_fake_has_dimension
            ,
     );
-    zend_ffi_cdata_value_handlers.unset_dimension = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).unset_dimension = Some(
         zend_fake_unset_dimension
            ,
     );
-    zend_ffi_cdata_value_handlers.get_method = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).get_method = Some(
         zend_fake_get_method
            ,
     );
-    zend_ffi_cdata_value_handlers.get_class_name = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).get_class_name = Some(
         zend_ffi_cdata_get_class_name
            ,
     );
-    zend_ffi_cdata_value_handlers.compare = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).compare = Some(
         zend_ffi_cdata_compare_objects
            ,
     );
-    zend_ffi_cdata_value_handlers.cast_object = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).cast_object = Some(
         zend_ffi_cdata_cast_object
            ,
     );
-    zend_ffi_cdata_value_handlers.count_elements = None;
-    zend_ffi_cdata_value_handlers.get_debug_info = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).count_elements = None;
+    (*zend_ffi_cdata_value_handlers.as_ptr()).get_debug_info = Some(
         zend_ffi_cdata_get_debug_info
            ,
     );
-    zend_ffi_cdata_value_handlers.get_closure = None;
-    zend_ffi_cdata_value_handlers.get_properties = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).get_closure = None;
+    (*zend_ffi_cdata_value_handlers.as_ptr()).get_properties = Some(
         zend_fake_get_properties
            ,
     );
-    zend_ffi_cdata_value_handlers.get_gc = Some(
+    (*zend_ffi_cdata_value_handlers.as_ptr()).get_gc = Some(
         zend_fake_get_gc
            ,
     );
     memcpy(
-        &raw mut zend_ffi_cdata_free_handlers as *mut ::core::ffi::c_void,
+        zend_ffi_cdata_free_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_ffi_cdata_free_handlers.get_constructor = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).get_constructor = Some(
         zend_fake_get_constructor
            ,
     );
-    zend_ffi_cdata_free_handlers.free_obj = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).free_obj = Some(
         zend_ffi_cdata_free_obj,
     );
-    zend_ffi_cdata_free_handlers.clone_obj = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).clone_obj = Some(
         zend_ffi_free_clone_obj
            ,
     );
-    zend_ffi_cdata_free_handlers.read_property = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).read_property = Some(
         zend_ffi_free_read_property
            ,
     );
-    zend_ffi_cdata_free_handlers.write_property = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).write_property = Some(
         zend_ffi_free_write_property
            ,
     );
-    zend_ffi_cdata_free_handlers.read_dimension = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).read_dimension = Some(
         zend_ffi_free_read_dimension
            ,
     );
-    zend_ffi_cdata_free_handlers.write_dimension = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).write_dimension = Some(
         zend_ffi_free_write_dimension
            ,
     );
-    zend_ffi_cdata_free_handlers.get_property_ptr_ptr = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
            ,
     );
-    zend_ffi_cdata_free_handlers.has_property = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).has_property = Some(
         zend_ffi_free_has_property
            ,
     );
-    zend_ffi_cdata_free_handlers.unset_property = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).unset_property = Some(
         zend_ffi_free_unset_property
            ,
     );
-    zend_ffi_cdata_free_handlers.has_dimension = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).has_dimension = Some(
         zend_ffi_free_has_dimension
            ,
     );
-    zend_ffi_cdata_free_handlers.unset_dimension = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).unset_dimension = Some(
         zend_ffi_free_unset_dimension
            ,
     );
-    zend_ffi_cdata_free_handlers.get_method = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).get_method = Some(
         zend_fake_get_method
            ,
     );
-    zend_ffi_cdata_free_handlers.get_class_name = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).get_class_name = Some(
         zend_ffi_cdata_get_class_name
            ,
     );
-    zend_ffi_cdata_free_handlers.compare = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).compare = Some(
         zend_ffi_cdata_compare_objects
            ,
     );
-    zend_ffi_cdata_free_handlers.cast_object = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).cast_object = Some(
         zend_fake_cast_object
            ,
     );
-    zend_ffi_cdata_free_handlers.count_elements = None;
-    zend_ffi_cdata_free_handlers.get_debug_info = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).count_elements = None;
+    (*zend_ffi_cdata_free_handlers.as_ptr()).get_debug_info = Some(
         zend_ffi_free_get_debug_info
            ,
     );
-    zend_ffi_cdata_free_handlers.get_closure = None;
-    zend_ffi_cdata_free_handlers.get_properties = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).get_closure = None;
+    (*zend_ffi_cdata_free_handlers.as_ptr()).get_properties = Some(
         zend_fake_get_properties
            ,
     );
-    zend_ffi_cdata_free_handlers.get_gc = Some(
+    (*zend_ffi_cdata_free_handlers.as_ptr()).get_gc = Some(
         zend_fake_get_gc
            ,
     );
@@ -16294,79 +16294,79 @@ pub unsafe fn zm_startup_ffi(
         zend_ffi_ctype_new
            ,
     );
-    (*zend_ffi_ctype_ce.get()).default_object_handlers = &raw mut zend_ffi_ctype_handlers;
+    (*zend_ffi_ctype_ce.get()).default_object_handlers = zend_ffi_ctype_handlers.as_ptr();
     memcpy(
-        &raw mut zend_ffi_ctype_handlers as *mut ::core::ffi::c_void,
+        zend_ffi_ctype_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    zend_ffi_ctype_handlers.get_constructor = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).get_constructor = Some(
         zend_fake_get_constructor
            ,
     );
-    zend_ffi_ctype_handlers.free_obj = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).free_obj = Some(
         zend_ffi_ctype_free_obj,
     );
-    zend_ffi_ctype_handlers.clone_obj = None;
-    zend_ffi_ctype_handlers.read_property = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).clone_obj = None;
+    (*zend_ffi_ctype_handlers.as_ptr()).read_property = Some(
         zend_fake_read_property
            ,
     );
-    zend_ffi_ctype_handlers.write_property = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).write_property = Some(
         zend_fake_write_property
            ,
     );
-    zend_ffi_ctype_handlers.read_dimension = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).read_dimension = Some(
         zend_fake_read_dimension
            ,
     );
-    zend_ffi_ctype_handlers.write_dimension = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).write_dimension = Some(
         zend_fake_write_dimension
            ,
     );
-    zend_ffi_ctype_handlers.get_property_ptr_ptr = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).get_property_ptr_ptr = Some(
         zend_fake_get_property_ptr_ptr
            ,
     );
-    zend_ffi_ctype_handlers.has_property = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).has_property = Some(
         zend_fake_has_property
            ,
     );
-    zend_ffi_ctype_handlers.unset_property = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).unset_property = Some(
         zend_fake_unset_property
            ,
     );
-    zend_ffi_ctype_handlers.has_dimension = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).has_dimension = Some(
         zend_fake_has_dimension
            ,
     );
-    zend_ffi_ctype_handlers.unset_dimension = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).unset_dimension = Some(
         zend_fake_unset_dimension
            ,
     );
-    zend_ffi_ctype_handlers.get_class_name = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).get_class_name = Some(
         zend_ffi_ctype_get_class_name
            ,
     );
-    zend_ffi_ctype_handlers.compare = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).compare = Some(
         zend_ffi_ctype_compare_objects
            ,
     );
-    zend_ffi_ctype_handlers.cast_object = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).cast_object = Some(
         zend_fake_cast_object
            ,
     );
-    zend_ffi_ctype_handlers.count_elements = None;
-    zend_ffi_ctype_handlers.get_debug_info = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).count_elements = None;
+    (*zend_ffi_ctype_handlers.as_ptr()).get_debug_info = Some(
         zend_ffi_ctype_get_debug_info
            ,
     );
-    zend_ffi_ctype_handlers.get_closure = None;
-    zend_ffi_ctype_handlers.get_properties = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).get_closure = None;
+    (*zend_ffi_ctype_handlers.as_ptr()).get_properties = Some(
         zend_fake_get_properties
            ,
     );
-    zend_ffi_ctype_handlers.get_gc = Some(
+    (*zend_ffi_ctype_handlers.as_ptr()).get_gc = Some(
         zend_fake_get_gc
            ,
     );

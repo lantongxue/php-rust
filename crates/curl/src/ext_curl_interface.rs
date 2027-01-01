@@ -2041,7 +2041,7 @@ pub static curl_share_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = ph
 pub static curl_share_persistent_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut curl_object_handlers: zend_object_handlers = _zend_object_handlers {
+static curl_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2068,7 +2068,7 @@ static mut curl_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"curl.cainfo\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2367,32 +2367,32 @@ pub unsafe fn zm_startup_curl(
         curl_create_object
            ,
     );
-    (*curl_ce.get()).default_object_handlers = &raw mut curl_object_handlers;
+    (*curl_ce.get()).default_object_handlers = curl_object_handlers.as_ptr();
     memcpy(
-        &raw mut curl_object_handlers as *mut ::core::ffi::c_void,
+        curl_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    curl_object_handlers.offset = 624 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    curl_object_handlers.free_obj = Some(
+    (*curl_object_handlers.as_ptr()).offset = 624 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*curl_object_handlers.as_ptr()).free_obj = Some(
         curl_free_obj,
     );
-    curl_object_handlers.get_gc = Some(
+    (*curl_object_handlers.as_ptr()).get_gc = Some(
         curl_get_gc
            ,
     );
-    curl_object_handlers.get_constructor = Some(
+    (*curl_object_handlers.as_ptr()).get_constructor = Some(
         curl_get_constructor
            ,
     );
-    curl_object_handlers.clone_obj = Some(
+    (*curl_object_handlers.as_ptr()).clone_obj = Some(
         curl_clone_obj,
     );
-    curl_object_handlers.cast_object = Some(
+    (*curl_object_handlers.as_ptr()).cast_object = Some(
         curl_cast_object
            ,
     );
-    curl_object_handlers.compare = Some(
+    (*curl_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

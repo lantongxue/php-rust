@@ -1904,7 +1904,7 @@ unsafe fn register_class_SplFixedArray(
         as *mut zend_string;
     return class_entry;
 }
-static mut spl_handler_SplFixedArray: zend_object_handlers = _zend_object_handlers {
+static spl_handler_SplFixedArray: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1931,7 +1931,7 @@ static mut spl_handler_SplFixedArray: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub static spl_ce_SplFixedArray: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 fn spl_fixed_array_from_obj(
     obj: &mut zend_object,
@@ -3581,50 +3581,50 @@ pub unsafe fn zm_startup_spl_fixedarray(
     (*spl_ce_SplFixedArray.get()).c2rust_unnamed_0.create_object =
         Some(spl_fixedarray_new)
            ;
-    (*spl_ce_SplFixedArray.get()).default_object_handlers = &raw mut spl_handler_SplFixedArray;
+    (*spl_ce_SplFixedArray.get()).default_object_handlers = spl_handler_SplFixedArray.as_ptr();
     (*spl_ce_SplFixedArray.get()).get_iterator = Some(
         spl_fixedarray_get_iterator
            ,
     )
        ;
     memcpy(
-        &raw mut spl_handler_SplFixedArray as *mut ::core::ffi::c_void,
+        spl_handler_SplFixedArray.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_handler_SplFixedArray.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    spl_handler_SplFixedArray.clone_obj = Some(
+    (*spl_handler_SplFixedArray.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*spl_handler_SplFixedArray.as_ptr()).clone_obj = Some(
         spl_fixedarray_object_clone,
     );
-    spl_handler_SplFixedArray.read_dimension = Some(
+    (*spl_handler_SplFixedArray.as_ptr()).read_dimension = Some(
         spl_fixedarray_object_read_dimension
            ,
     );
-    spl_handler_SplFixedArray.write_dimension = Some(
+    (*spl_handler_SplFixedArray.as_ptr()).write_dimension = Some(
         spl_fixedarray_object_write_dimension
            ,
     );
-    spl_handler_SplFixedArray.unset_dimension = Some(
+    (*spl_handler_SplFixedArray.as_ptr()).unset_dimension = Some(
         spl_fixedarray_object_unset_dimension
            ,
     );
-    spl_handler_SplFixedArray.has_dimension = Some(
+    (*spl_handler_SplFixedArray.as_ptr()).has_dimension = Some(
         spl_fixedarray_object_has_dimension
            ,
     );
-    spl_handler_SplFixedArray.count_elements = Some(
+    (*spl_handler_SplFixedArray.as_ptr()).count_elements = Some(
         spl_fixedarray_object_count_elements
            ,
     );
-    spl_handler_SplFixedArray.get_properties_for = Some(
+    (*spl_handler_SplFixedArray.as_ptr()).get_properties_for = Some(
         spl_fixedarray_object_get_properties_for
            ,
     );
-    spl_handler_SplFixedArray.get_gc = Some(
+    (*spl_handler_SplFixedArray.as_ptr()).get_gc = Some(
         spl_fixedarray_object_get_gc
            ,
     );
-    spl_handler_SplFixedArray.free_obj =
+    (*spl_handler_SplFixedArray.as_ptr()).free_obj =
         Some(spl_fixedarray_object_free_storage);
     return SUCCESS;
 }

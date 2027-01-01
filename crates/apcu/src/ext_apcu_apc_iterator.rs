@@ -571,7 +571,7 @@ pub const APC_ITER_ALL: ::core::ffi::c_long = 0xffffffff as ::core::ffi::c_long;
 static apc_iterator_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-pub static mut apc_iterator_object_handlers: zend_object_handlers = _zend_object_handlers {
+pub static apc_iterator_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -598,7 +598,7 @@ pub static mut apc_iterator_object_handlers: zend_object_handlers = _zend_object
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 
 unsafe fn apc_iterator_item_ctor(
     mut iterator: *mut apc_iterator_t,
@@ -893,7 +893,7 @@ pub unsafe fn apc_iterator_create(
     (*iterator).entries = ::core::ptr::null_mut::<apc_stack_t>();
     (*iterator).regex = ::core::ptr::null_mut::<zend_string>();
     (*iterator).search_hash = ::core::ptr::null_mut::<HashTable>();
-    (*iterator).obj.handlers = &raw mut apc_iterator_object_handlers;
+    (*iterator).obj.handlers = apc_iterator_object_handlers.as_ptr();
     return &raw mut (*iterator).obj;
 }
 unsafe fn apc_iterator_search_match(
@@ -2121,15 +2121,15 @@ pub unsafe fn apc_iterator_init(
         module_number,
     );
     memcpy(
-        &raw mut apc_iterator_object_handlers as *mut ::core::ffi::c_void,
+        apc_iterator_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    apc_iterator_object_handlers.clone_obj = None;
-    apc_iterator_object_handlers.free_obj = Some(
+    (*apc_iterator_object_handlers.as_ptr()).clone_obj = None;
+    (*apc_iterator_object_handlers.as_ptr()).free_obj = Some(
         apc_iterator_free,
     );
-    apc_iterator_object_handlers.offset = 136 as ::core::ffi::c_ulong
+    (*apc_iterator_object_handlers.as_ptr()).offset = 136 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
 }

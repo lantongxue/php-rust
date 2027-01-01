@@ -188,14 +188,14 @@ impl FabricatedVaList {
 }
 
 pub static mut MessageFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
-static mut MESSAGEFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {
+static MESSAGEFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
     free_obj: None,
     dtor_obj: None,
     clone_obj: None,
     rest: [::core::ptr::null_mut(); 22],
-};
+});
 
 unsafe fn msg_fetch(object: *mut zval) -> *mut msg_object_layout {
     ((*object).value.ptr as *mut u8).sub(MSG_OBJECT_ZO_OFFSET) as *mut msg_object_layout
@@ -2384,15 +2384,15 @@ pub unsafe fn msgformat_register_class() {
     MessageFormatter_ce_ptr = ce;
     (*ce).create_object = Some(messageformatter_object_create);
     (*ce).default_object_handlers =
-        &raw const MESSAGEFORMATTER_HANDLERS as *const ::core::ffi::c_void;
+        (MESSAGEFORMATTER_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
-        &raw mut MESSAGEFORMATTER_HANDLERS,
+        MESSAGEFORMATTER_HANDLERS.as_ptr(),
         1,
     );
-    MESSAGEFORMATTER_HANDLERS.offset = MSG_OBJECT_ZO_OFFSET as i32;
-    MESSAGEFORMATTER_HANDLERS.clone_obj = Some(messageformatter_object_clone);
-    MESSAGEFORMATTER_HANDLERS.free_obj = Some(messageformatter_object_free);
+    (*MESSAGEFORMATTER_HANDLERS.as_ptr()).offset = MSG_OBJECT_ZO_OFFSET as i32;
+    (*MESSAGEFORMATTER_HANDLERS.as_ptr()).clone_obj = Some(messageformatter_object_clone);
+    (*MESSAGEFORMATTER_HANDLERS.as_ptr()).free_obj = Some(messageformatter_object_free);
 }
 pub static ARGINFO_CLASS_MESSAGEFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),

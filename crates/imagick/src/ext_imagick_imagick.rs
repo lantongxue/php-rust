@@ -968,7 +968,7 @@ pub static php_imagickkernel_sc_entry: php_zend_helpers::SyncCell<*mut zend_clas
 pub static php_imagickkernel_exception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut imagick_object_handlers: zend_object_handlers = _zend_object_handlers {
+static imagick_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -995,8 +995,8 @@ static mut imagick_object_handlers: zend_object_handlers = _zend_object_handlers
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut imagickdraw_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static imagickdraw_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1023,8 +1023,8 @@ static mut imagickdraw_object_handlers: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut imagickpixel_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static imagickpixel_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1051,8 +1051,8 @@ static mut imagickpixel_object_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut imagickpixeliterator_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static imagickpixeliterator_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1079,8 +1079,8 @@ static mut imagickpixeliterator_object_handlers: zend_object_handlers = _zend_ob
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut imagickkernel_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static imagickkernel_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1107,7 +1107,7 @@ static mut imagickkernel_object_handlers: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 
 
 
@@ -1271,7 +1271,7 @@ unsafe fn php_imagickdraw_object_new_ex(
     } else {
         (*intern).drawing_wand = ::core::ptr::null_mut::<DrawingWand>();
     }
-    (*intern).zo.handlers = &raw mut imagickdraw_object_handlers;
+    (*intern).zo.handlers = imagickdraw_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn php_imagickdraw_object_new(
@@ -1891,27 +1891,27 @@ pub unsafe fn zm_startup_imagick(
     };
     // NOTE (round 554): globals init stripped; harness Once in INI_INIT.
     memcpy(
-        &raw mut imagick_object_handlers as *mut ::core::ffi::c_void,
+        imagick_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
     memcpy(
-        &raw mut imagickdraw_object_handlers as *mut ::core::ffi::c_void,
+        imagickdraw_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
     memcpy(
-        &raw mut imagickpixeliterator_object_handlers as *mut ::core::ffi::c_void,
+        imagickpixeliterator_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
     memcpy(
-        &raw mut imagickpixel_object_handlers as *mut ::core::ffi::c_void,
+        imagickpixel_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
     memcpy(
-        &raw mut imagickkernel_object_handlers as *mut ::core::ffi::c_void,
+        imagickkernel_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
@@ -2035,15 +2035,15 @@ pub unsafe fn zm_startup_imagick(
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = *php_imagick_class_methods
         as *const _zend_function_entry;
-    imagick_object_handlers.clone_obj = Some(
+    (*imagick_object_handlers.as_ptr()).clone_obj = Some(
         php_imagick_clone_imagick_object
            ,
     );
-    imagick_object_handlers.read_property = Some(
+    (*imagick_object_handlers.as_ptr()).read_property = Some(
         php_imagick_read_property
            ,
     );
-    imagick_object_handlers.count_elements = ::core::mem::transmute::<
+    (*imagick_object_handlers.as_ptr()).count_elements = ::core::mem::transmute::<
         php_zend_layout::OptRustFn2<*mut zend_object, *mut zend_long, ::core::ffi::c_int>,
         zend_object_count_elements_t,
     >(
@@ -2052,8 +2052,8 @@ pub unsafe fn zm_startup_imagick(
                ,
         ),
     );
-    imagick_object_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    imagick_object_handlers.free_obj = Some(
+    (*imagick_object_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*imagick_object_handlers.as_ptr()).free_obj = Some(
         php_imagick_object_free_storage,
     );
     php_imagick_sc_entry.set(zend_register_internal_class(&raw mut ce));
@@ -2061,7 +2061,7 @@ pub unsafe fn zm_startup_imagick(
         php_imagick_object_new
            ,
     );
-    (*php_imagick_sc_entry.get()).default_object_handlers = &raw mut imagick_object_handlers;
+    (*php_imagick_sc_entry.get()).default_object_handlers = imagick_object_handlers.as_ptr();
     zend_class_implements(
         php_imagick_sc_entry.get(),
         2 as ::core::ffi::c_int,
@@ -2084,12 +2084,12 @@ pub unsafe fn zm_startup_imagick(
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = *php_imagickdraw_class_methods
         as *const _zend_function_entry;
-    imagickdraw_object_handlers.clone_obj = Some(
+    (*imagickdraw_object_handlers.as_ptr()).clone_obj = Some(
         php_imagick_clone_imagickdraw_object
            ,
     );
-    imagickdraw_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    imagickdraw_object_handlers.free_obj = Some(
+    (*imagickdraw_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*imagickdraw_object_handlers.as_ptr()).free_obj = Some(
         php_imagickdraw_object_free_storage
            ,
     );
@@ -2098,7 +2098,7 @@ pub unsafe fn zm_startup_imagick(
         php_imagickdraw_object_new
            ,
     );
-    (*php_imagickdraw_sc_entry.get()).default_object_handlers = &raw mut imagickdraw_object_handlers;
+    (*php_imagickdraw_sc_entry.get()).default_object_handlers = imagickdraw_object_handlers.as_ptr();
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2115,10 +2115,10 @@ pub unsafe fn zm_startup_imagick(
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = *php_imagickpixeliterator_class_methods
         as *const _zend_function_entry;
-    imagickpixeliterator_object_handlers.clone_obj = None;
-    imagickpixeliterator_object_handlers.offset = 16 as ::core::ffi::c_ulong
+    (*imagickpixeliterator_object_handlers.as_ptr()).clone_obj = None;
+    (*imagickpixeliterator_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    imagickpixeliterator_object_handlers.free_obj = Some(
+    (*imagickpixeliterator_object_handlers.as_ptr()).free_obj = Some(
         php_imagickpixeliterator_object_free_storage
            ,
     );
@@ -2127,7 +2127,7 @@ pub unsafe fn zm_startup_imagick(
         php_imagickpixeliterator_object_new
            ,
     );
-    (*php_imagickpixeliterator_sc_entry.get()).default_object_handlers = &raw mut imagickpixeliterator_object_handlers;
+    (*php_imagickpixeliterator_sc_entry.get()).default_object_handlers = imagickpixeliterator_object_handlers.as_ptr();
     zend_class_implements(
         php_imagickpixeliterator_sc_entry.get(),
         1 as ::core::ffi::c_int,
@@ -2149,13 +2149,13 @@ pub unsafe fn zm_startup_imagick(
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = *php_imagickpixel_class_methods
         as *const _zend_function_entry;
-    imagickpixel_object_handlers.clone_obj = Some(
+    (*imagickpixel_object_handlers.as_ptr()).clone_obj = Some(
         php_imagick_clone_imagickpixel_object
            ,
     );
-    imagickpixel_object_handlers.offset = 16 as ::core::ffi::c_ulong
+    (*imagickpixel_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    imagickpixel_object_handlers.free_obj = Some(
+    (*imagickpixel_object_handlers.as_ptr()).free_obj = Some(
         php_imagickpixel_object_free_storage
            ,
     );
@@ -2164,7 +2164,7 @@ pub unsafe fn zm_startup_imagick(
         php_imagickpixel_object_new
            ,
     );
-    (*php_imagickpixel_sc_entry.get()).default_object_handlers = &raw mut imagickpixel_object_handlers;
+    (*php_imagickpixel_sc_entry.get()).default_object_handlers = imagickpixel_object_handlers.as_ptr();
     memset(
         &raw mut ce as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2181,17 +2181,17 @@ pub unsafe fn zm_startup_imagick(
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = *php_imagickkernel_class_methods
         as *const _zend_function_entry;
-    imagickkernel_object_handlers.get_debug_info = Some(
+    (*imagickkernel_object_handlers.as_ptr()).get_debug_info = Some(
         php_imagickkernel_get_debug_info
            ,
     );
-    imagickkernel_object_handlers.clone_obj = Some(
+    (*imagickkernel_object_handlers.as_ptr()).clone_obj = Some(
         php_imagick_clone_imagickkernel_object
            ,
     );
-    imagickkernel_object_handlers.offset = 8 as ::core::ffi::c_ulong
+    (*imagickkernel_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    imagickkernel_object_handlers.free_obj = Some(
+    (*imagickkernel_object_handlers.as_ptr()).free_obj = Some(
         php_imagickkernel_object_free_storage
            ,
     );
@@ -2200,7 +2200,7 @@ pub unsafe fn zm_startup_imagick(
         php_imagickkernel_object_new
            ,
     );
-    (*php_imagickkernel_sc_entry.get()).default_object_handlers = &raw mut imagickkernel_object_handlers;
+    (*php_imagickkernel_sc_entry.get()).default_object_handlers = imagickkernel_object_handlers.as_ptr();
     php_imagick_initialize_constants();
     // NOTE (round 554): REGISTER_INI_ENTRIES stripped; harness Once in INI_INIT.
     if imagick_first_minit && !imagick_globals.skip_version_check {

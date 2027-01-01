@@ -1829,7 +1829,7 @@ pub static mut redis_module_entry: zend_module_entry = {
 pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut redis_module_entry;
 }
-pub static mut redis_object_handlers: zend_object_handlers = _zend_object_handlers {
+pub static redis_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1856,7 +1856,7 @@ pub static mut redis_object_handlers: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn redis_send_discard(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
@@ -1921,7 +1921,7 @@ pub unsafe fn create_redis_object(
     (*redis).sock = ::core::ptr::null_mut::<RedisSock>();
     zend_object_std_init(&raw mut (*redis).std, ce);
     object_properties_init(&raw mut (*redis).std, ce);
-    (*redis).std.handlers = &raw mut redis_object_handlers;
+    (*redis).std.handlers = redis_object_handlers.as_ptr();
     return &raw mut (*redis).std;
 }
 #[inline(always)]
@@ -2107,20 +2107,20 @@ unsafe fn redis_random_hex_bytes(
 }
 unsafe fn redis_init_object_handlers() {
     memcpy(
-        &raw mut redis_object_handlers as *mut ::core::ffi::c_void,
+        redis_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    redis_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    redis_object_handlers.free_obj = Some(
+    (*redis_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*redis_object_handlers.as_ptr()).free_obj = Some(
         free_redis_object,
     );
-    redis_object_handlers.clone_obj = None;
+    (*redis_object_handlers.as_ptr()).clone_obj = None;
 }
 static redis_bless_scan_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut redis_bless_scan_handlers: zend_object_handlers = _zend_object_handlers {
+static redis_bless_scan_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2147,7 +2147,7 @@ static mut redis_bless_scan_handlers: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn redis_bless_scan_throw(
     mut scan: *const redisBlessScan,
     mut msg: *const ::core::ffi::c_char,
@@ -2392,7 +2392,7 @@ unsafe fn redis_bless_scan_create(
     ) as *mut redisBlessScan;
     zend_object_std_init(&raw mut (*scan).std, ce);
     object_properties_init(&raw mut (*scan).std, ce);
-    (*scan).std.handlers = &raw mut redis_bless_scan_handlers;
+    (*scan).std.handlers = redis_bless_scan_handlers.as_ptr();
     return &raw mut (*scan).std;
 }
 unsafe fn redis_bless_scan_free(mut object: *mut zend_object) {
@@ -2440,20 +2440,20 @@ unsafe fn redis_bless_scan_register() {
            ,
     );
     memcpy(
-        &raw mut redis_bless_scan_handlers as *mut ::core::ffi::c_void,
+        redis_bless_scan_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    redis_bless_scan_handlers.offset = 72 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    redis_bless_scan_handlers.free_obj = Some(
+    (*redis_bless_scan_handlers.as_ptr()).offset = 72 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*redis_bless_scan_handlers.as_ptr()).free_obj = Some(
         redis_bless_scan_free,
     );
-    redis_bless_scan_handlers.clone_obj = None;
-    redis_bless_scan_handlers.get_constructor = Some(
+    (*redis_bless_scan_handlers.as_ptr()).clone_obj = None;
+    (*redis_bless_scan_handlers.as_ptr()).get_constructor = Some(
         redis_bless_scan_get_constructor
            ,
     );
-    redis_bless_scan_handlers.get_gc = Some(
+    (*redis_bless_scan_handlers.as_ptr()).get_gc = Some(
         redis_bless_scan_get_gc
            ,
     );

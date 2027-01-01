@@ -831,7 +831,7 @@ pub static mut spl_ce_RegexIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static spl_ce_RecursiveRegexIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_RecursiveTreeIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut spl_handlers_rec_it_it: zend_object_handlers = _zend_object_handlers {
+static spl_handlers_rec_it_it: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -858,8 +858,8 @@ static mut spl_handlers_rec_it_it: zend_object_handlers = _zend_object_handlers 
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut spl_handlers_dual_it: zend_object_handlers = _zend_object_handlers {
+});
+static spl_handlers_dual_it: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -886,7 +886,7 @@ static mut spl_handlers_dual_it: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn spl_recursive_it_from_obj(
     mut obj: *mut zend_object,
@@ -6901,44 +6901,44 @@ pub unsafe fn zm_startup_spl_iterators(
            ,
     )
        ;
-    (*spl_ce_RecursiveIteratorIterator).default_object_handlers = &raw mut spl_handlers_rec_it_it;
+    (*spl_ce_RecursiveIteratorIterator).default_object_handlers = spl_handlers_rec_it_it.as_ptr();
     (*spl_ce_RecursiveIteratorIterator).get_iterator = Some(
         spl_recursive_it_get_iterator
            ,
     )
        ;
     memcpy(
-        &raw mut spl_handlers_rec_it_it as *mut ::core::ffi::c_void,
+        spl_handlers_rec_it_it.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_handlers_rec_it_it.offset = 152 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    spl_handlers_rec_it_it.get_method = Some(
+    (*spl_handlers_rec_it_it.as_ptr()).offset = 152 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*spl_handlers_rec_it_it.as_ptr()).get_method = Some(
         spl_recursive_it_get_method
            ,
     );
-    spl_handlers_rec_it_it.clone_obj = None;
-    spl_handlers_rec_it_it.free_obj = Some(
+    (*spl_handlers_rec_it_it.as_ptr()).clone_obj = None;
+    (*spl_handlers_rec_it_it.as_ptr()).free_obj = Some(
         spl_RecursiveIteratorIterator_free_storage,
     );
-    spl_handlers_rec_it_it.get_gc = Some(
+    (*spl_handlers_rec_it_it.as_ptr()).get_gc = Some(
         spl_RecursiveIteratorIterator_get_gc
            ,
     );
     memcpy(
-        &raw mut spl_handlers_dual_it as *mut ::core::ffi::c_void,
+        spl_handlers_dual_it.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_handlers_dual_it.offset = 136 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    spl_handlers_dual_it.get_method = Some(
+    (*spl_handlers_dual_it.as_ptr()).offset = 136 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*spl_handlers_dual_it.as_ptr()).get_method = Some(
         spl_dual_it_get_method
            ,
     );
-    spl_handlers_dual_it.clone_obj = None;
-    spl_handlers_dual_it.free_obj =
+    (*spl_handlers_dual_it.as_ptr()).clone_obj = None;
+    (*spl_handlers_dual_it.as_ptr()).free_obj =
         Some(spl_dual_it_free_storage);
-    spl_handlers_dual_it.get_gc = Some(
+    (*spl_handlers_dual_it.as_ptr()).get_gc = Some(
         spl_dual_it_get_gc
            ,
     );
@@ -6946,7 +6946,7 @@ pub unsafe fn zm_startup_spl_iterators(
     (*spl_ce_IteratorIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    (*spl_ce_IteratorIterator.get()).default_object_handlers = &raw mut spl_handlers_dual_it;
+    (*spl_ce_IteratorIterator.get()).default_object_handlers = spl_handlers_dual_it.as_ptr();
     spl_ce_FilterIterator.set(register_class_FilterIterator(spl_ce_IteratorIterator.get()));
     (*spl_ce_FilterIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)

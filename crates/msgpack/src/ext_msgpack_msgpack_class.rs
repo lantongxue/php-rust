@@ -1402,7 +1402,7 @@ fn msgpack_unpacker_fetch_object(
 }
 static msgpack_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
-pub static mut msgpack_handlers: zend_object_handlers = _zend_object_handlers {
+pub static msgpack_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1429,7 +1429,7 @@ pub static mut msgpack_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static arginfo_msgpack_base___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1672,7 +1672,7 @@ static mut msgpack_base_methods: [zend_function_entry; 6] = [_zend_function_entr
 static msgpack_unpacker_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-pub static mut msgpack_unpacker_handlers: zend_object_handlers = _zend_object_handlers {
+pub static msgpack_unpacker_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1699,7 +1699,7 @@ pub static mut msgpack_unpacker_handlers: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static arginfo_msgpack_unpacker___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2013,7 +2013,7 @@ pub unsafe fn php_msgpack_base_new(
     ) as *mut php_msgpack_base_t;
     zend_object_std_init(&raw mut (*intern).object, ce);
     object_properties_init(&raw mut (*intern).object, ce);
-    (*intern).object.handlers = &raw mut msgpack_handlers;
+    (*intern).object.handlers = msgpack_handlers.as_ptr();
     return &raw mut (*intern).object;
 }
 unsafe fn php_msgpack_base_free(mut object: *mut zend_object) {
@@ -2033,7 +2033,7 @@ pub unsafe fn php_msgpack_unpacker_new(
     ) as *mut php_msgpack_unpacker_t;
     zend_object_std_init(&raw mut (*intern).object, ce);
     object_properties_init(&raw mut (*intern).object, ce);
-    (*intern).object.handlers = &raw mut msgpack_unpacker_handlers;
+    (*intern).object.handlers = msgpack_unpacker_handlers.as_ptr();
     return &raw mut (*intern).object;
 }
 unsafe fn php_msgpack_unpacker_free(mut object: *mut zend_object) {
@@ -2799,12 +2799,12 @@ pub unsafe fn msgpack_init_class() {
            ,
     );
     memcpy(
-        &raw mut msgpack_handlers as *mut ::core::ffi::c_void,
+        msgpack_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    msgpack_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    msgpack_handlers.free_obj = Some(
+    (*msgpack_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*msgpack_handlers.as_ptr()).free_obj = Some(
         php_msgpack_base_free,
     );
     zend_declare_class_constant_long(
@@ -2850,16 +2850,16 @@ pub unsafe fn msgpack_init_class() {
            ,
     );
     memcpy(
-        &raw mut msgpack_unpacker_handlers as *mut ::core::ffi::c_void,
+        msgpack_unpacker_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    msgpack_unpacker_handlers.offset = 41104 as ::core::ffi::c_ulong
+    (*msgpack_unpacker_handlers.as_ptr()).offset = 41104 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    msgpack_unpacker_handlers.free_obj = Some(
+    (*msgpack_unpacker_handlers.as_ptr()).free_obj = Some(
         php_msgpack_unpacker_free,
     );
-    msgpack_unpacker_handlers.clone_obj = None;
+    (*msgpack_unpacker_handlers.as_ptr()).clone_obj = None;
 }
 pub const MSGPACK_CLASS_OPT_PHPONLY: ::core::ffi::c_int = -(1001 as ::core::ffi::c_int);
 pub const MSGPACK_CLASS_OPT_ASSOC: ::core::ffi::c_int = -(1002 as ::core::ffi::c_int);

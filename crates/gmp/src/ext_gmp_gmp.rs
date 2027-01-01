@@ -733,7 +733,7 @@ pub static mut gmp_module_entry: zend_module_entry = unsafe {
 };
 static gmp_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
-static mut gmp_object_handlers: zend_object_handlers = _zend_object_handlers {
+static gmp_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -760,7 +760,7 @@ static mut gmp_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 
 pub const GMP_MAX_BASE: ::core::ffi::c_int = 62 as ::core::ffi::c_int;
 unsafe fn gmp_zend_parse_arg_into_mpz_ex(
@@ -1559,7 +1559,7 @@ pub unsafe fn zm_startup_gmp(
         gmp_create_object
            ,
     );
-    (*gmp_ce.get()).default_object_handlers = &raw mut gmp_object_handlers;
+    (*gmp_ce.get()).default_object_handlers = gmp_object_handlers.as_ptr();
     (*gmp_ce.get()).serialize = Some(
         gmp_serialize
            ,
@@ -1571,30 +1571,30 @@ pub unsafe fn zm_startup_gmp(
     )
        ;
     memcpy(
-        &raw mut gmp_object_handlers as *mut ::core::ffi::c_void,
+        gmp_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    gmp_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    gmp_object_handlers.free_obj = Some(
+    (*gmp_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*gmp_object_handlers.as_ptr()).free_obj = Some(
         gmp_free_object_storage,
     );
-    gmp_object_handlers.cast_object = Some(
+    (*gmp_object_handlers.as_ptr()).cast_object = Some(
         gmp_cast_object
            ,
     );
-    gmp_object_handlers.get_debug_info = Some(
+    (*gmp_object_handlers.as_ptr()).get_debug_info = Some(
         gmp_get_debug_info
            ,
     );
-    gmp_object_handlers.clone_obj = Some(
+    (*gmp_object_handlers.as_ptr()).clone_obj = Some(
         gmp_clone_obj,
     );
-    gmp_object_handlers.do_operation = Some(
+    (*gmp_object_handlers.as_ptr()).do_operation = Some(
         gmp_do_operation
            ,
     );
-    gmp_object_handlers.compare = Some(
+    (*gmp_object_handlers.as_ptr()).compare = Some(
         gmp_compare,
     );
     register_gmp_symbols(module_number);

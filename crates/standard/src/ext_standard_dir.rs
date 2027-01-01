@@ -610,7 +610,7 @@ pub static mut dir_globals: php_dir_globals = php_dir_globals {
     default_dir: ::core::ptr::null::<zend_resource>() as *mut zend_resource,
 };
 static dir_class_entry_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut dir_class_object_handlers: zend_object_handlers = _zend_object_handlers {
+static dir_class_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -637,7 +637,7 @@ static mut dir_class_object_handlers: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn dir_class_get_constructor(mut object: *mut zend_object) -> *mut zend_function {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
@@ -672,17 +672,17 @@ pub unsafe fn zm_startup_dir(
     pathsep_str[1 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
     register_dir_symbols(module_number);
     dir_class_entry_ptr.set(register_class_Directory());
-    (*dir_class_entry_ptr.get()).default_object_handlers = &raw mut dir_class_object_handlers;
+    (*dir_class_entry_ptr.get()).default_object_handlers = dir_class_object_handlers.as_ptr();
     memcpy(
-        &raw mut dir_class_object_handlers as *mut ::core::ffi::c_void,
+        dir_class_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dir_class_object_handlers.get_constructor = Some(
+    (*dir_class_object_handlers.as_ptr()).get_constructor = Some(
         dir_class_get_constructor,
     );
-    dir_class_object_handlers.clone_obj = None;
-    dir_class_object_handlers.compare = Some(
+    (*dir_class_object_handlers.as_ptr()).clone_obj = None;
+    (*dir_class_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

@@ -1018,7 +1018,7 @@ static objid_mib: php_zend_helpers::SyncStatic<[oid; 6]> = php_zend_helpers::Syn
     2 as ::core::ffi::c_int as oid,
     1 as ::core::ffi::c_int as oid,
 ]);
-static mut php_snmp_object_handlers: zend_object_handlers = _zend_object_handlers {
+static php_snmp_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1045,7 +1045,7 @@ static mut php_snmp_object_handlers: zend_object_handlers = _zend_object_handler
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub static php_snmp_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -6754,31 +6754,31 @@ pub unsafe fn zm_startup_snmp(
         (*logh).pri_max = LOG_ERR;
     }
     memcpy(
-        &raw mut php_snmp_object_handlers as *mut ::core::ffi::c_void,
+        php_snmp_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    php_snmp_object_handlers.read_property = Some(
+    (*php_snmp_object_handlers.as_ptr()).read_property = Some(
         php_snmp_read_property
            ,
     );
-    php_snmp_object_handlers.write_property = Some(
+    (*php_snmp_object_handlers.as_ptr()).write_property = Some(
         php_snmp_write_property
            ,
     );
-    php_snmp_object_handlers.get_property_ptr_ptr = Some(
+    (*php_snmp_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_snmp_get_property_ptr_ptr
            ,
     );
-    php_snmp_object_handlers.has_property = Some(
+    (*php_snmp_object_handlers.as_ptr()).has_property = Some(
         php_snmp_has_property
            ,
     );
-    php_snmp_object_handlers.get_properties = Some(
+    (*php_snmp_object_handlers.as_ptr()).get_properties = Some(
         php_snmp_get_properties
            ,
     );
-    php_snmp_object_handlers.get_gc = Some(
+    (*php_snmp_object_handlers.as_ptr()).get_gc = Some(
         php_snmp_get_gc
            ,
     );
@@ -6787,10 +6787,10 @@ pub unsafe fn zm_startup_snmp(
         php_snmp_object_new
            ,
     );
-    (*php_snmp_ce.get()).default_object_handlers = &raw mut php_snmp_object_handlers;
-    php_snmp_object_handlers.offset = 296 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    php_snmp_object_handlers.clone_obj = None;
-    php_snmp_object_handlers.free_obj = Some(
+    (*php_snmp_ce.get()).default_object_handlers = php_snmp_object_handlers.as_ptr();
+    (*php_snmp_object_handlers.as_ptr()).offset = 296 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*php_snmp_object_handlers.as_ptr()).clone_obj = None;
+    (*php_snmp_object_handlers.as_ptr()).free_obj = Some(
         php_snmp_object_free_storage,
     );
     _zend_hash_init(

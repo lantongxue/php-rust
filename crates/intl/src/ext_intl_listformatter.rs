@@ -40,14 +40,14 @@ extern "C" {
 }
 
 pub static ListFormatter_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
-static mut LISTFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {
+static LISTFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
     free_obj: None,
     dtor_obj: None,
     clone_obj: None,
     rest: [::core::ptr::null_mut(); 22],
-};
+});
 
 unsafe fn listformatter_free_obj(object: *mut ::core::ffi::c_void) {
     let obj = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
@@ -68,7 +68,7 @@ unsafe fn listformatter_create_object(
     object_properties_init(zo_ptr(obj), ce);
     // obj->zo.handlers = &listformatter_handlers (handlers@24)
     *((zo_ptr(obj) as *mut u8).add(24) as *mut *const zend_object_handlers) =
-        &raw const LISTFORMATTER_HANDLERS;
+        (LISTFORMATTER_HANDLERS.as_ptr() as *const _);
     zo_ptr(obj)
 }
 
@@ -371,10 +371,10 @@ pub unsafe fn listformatter_register_class() {
     (*ce).create_object = Some(listformatter_create_object);
     ::core::ptr::copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
-        &raw mut LISTFORMATTER_HANDLERS,
+        LISTFORMATTER_HANDLERS.as_ptr(),
         1,
     );
-    LISTFORMATTER_HANDLERS.offset = INTL_OBJECT_ZO_OFFSET as i32;
-    LISTFORMATTER_HANDLERS.free_obj = Some(listformatter_free_obj);
-    LISTFORMATTER_HANDLERS.clone_obj = None;
+    (*LISTFORMATTER_HANDLERS.as_ptr()).offset = INTL_OBJECT_ZO_OFFSET as i32;
+    (*LISTFORMATTER_HANDLERS.as_ptr()).free_obj = Some(listformatter_free_obj);
+    (*LISTFORMATTER_HANDLERS.as_ptr()).clone_obj = None;
 }

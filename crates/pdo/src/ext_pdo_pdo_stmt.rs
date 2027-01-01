@@ -5438,7 +5438,7 @@ unsafe fn dbstmt_get_gc(
         return zend_std_get_properties(object);
     };
 }
-pub static mut pdo_dbstmt_object_handlers: zend_object_handlers = _zend_object_handlers {
+pub static pdo_dbstmt_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -5465,8 +5465,8 @@ pub static mut pdo_dbstmt_object_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-pub static mut pdo_row_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+pub static pdo_row_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -5493,7 +5493,7 @@ pub static mut pdo_row_object_handlers: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn php_pdo_free_statement(mut stmt: *mut pdo_stmt_t) {
     if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
         zend_hash_destroy((*stmt).bound_params);
@@ -6242,33 +6242,33 @@ pub unsafe fn pdo_stmt_init() {
     (*pdo_dbstmt_ce.get()).c2rust_unnamed_0.create_object =
         Some(pdo_dbstmt_new)
            ;
-    (*pdo_dbstmt_ce.get()).default_object_handlers = &raw mut pdo_dbstmt_object_handlers;
+    (*pdo_dbstmt_ce.get()).default_object_handlers = pdo_dbstmt_object_handlers.as_ptr();
     memcpy(
-        &raw mut pdo_dbstmt_object_handlers as *mut ::core::ffi::c_void,
+        pdo_dbstmt_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    pdo_dbstmt_object_handlers.offset = 160 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    pdo_dbstmt_object_handlers.free_obj =
+    (*pdo_dbstmt_object_handlers.as_ptr()).offset = 160 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*pdo_dbstmt_object_handlers.as_ptr()).free_obj =
         Some(pdo_dbstmt_free_storage);
-    pdo_dbstmt_object_handlers.write_property = Some(
+    (*pdo_dbstmt_object_handlers.as_ptr()).write_property = Some(
         dbstmt_prop_write
            ,
     );
-    pdo_dbstmt_object_handlers.unset_property = Some(
+    (*pdo_dbstmt_object_handlers.as_ptr()).unset_property = Some(
         dbstmt_prop_delete
            ,
     );
-    pdo_dbstmt_object_handlers.get_method = Some(
+    (*pdo_dbstmt_object_handlers.as_ptr()).get_method = Some(
         dbstmt_method_get
            ,
     );
-    pdo_dbstmt_object_handlers.compare = Some(
+    (*pdo_dbstmt_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    pdo_dbstmt_object_handlers.clone_obj = None;
-    pdo_dbstmt_object_handlers.get_gc = Some(
+    (*pdo_dbstmt_object_handlers.as_ptr()).clone_obj = None;
+    (*pdo_dbstmt_object_handlers.as_ptr()).get_gc = Some(
         dbstmt_get_gc
            ,
     );
@@ -6276,55 +6276,55 @@ pub unsafe fn pdo_stmt_init() {
     (*pdo_row_ce.get()).c2rust_unnamed_0.create_object =
         Some(pdo_row_new)
            ;
-    (*pdo_row_ce.get()).default_object_handlers = &raw mut pdo_row_object_handlers;
+    (*pdo_row_ce.get()).default_object_handlers = pdo_row_object_handlers.as_ptr();
     memcpy(
-        &raw mut pdo_row_object_handlers as *mut ::core::ffi::c_void,
+        pdo_row_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    pdo_row_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    pdo_row_object_handlers.free_obj =
+    (*pdo_row_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*pdo_row_object_handlers.as_ptr()).free_obj =
         Some(pdo_row_free_storage);
-    pdo_row_object_handlers.clone_obj = None;
-    pdo_row_object_handlers.get_property_ptr_ptr = Some(
+    (*pdo_row_object_handlers.as_ptr()).clone_obj = None;
+    (*pdo_row_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         pdo_row_get_property_ptr_ptr
            ,
     );
-    pdo_row_object_handlers.read_property = Some(
+    (*pdo_row_object_handlers.as_ptr()).read_property = Some(
         row_prop_read
            ,
     );
-    pdo_row_object_handlers.write_property = Some(
+    (*pdo_row_object_handlers.as_ptr()).write_property = Some(
         row_prop_write
            ,
     );
-    pdo_row_object_handlers.has_property = Some(
+    (*pdo_row_object_handlers.as_ptr()).has_property = Some(
         row_prop_exists
            ,
     );
-    pdo_row_object_handlers.unset_property = Some(
+    (*pdo_row_object_handlers.as_ptr()).unset_property = Some(
         row_prop_delete
            ,
     );
-    pdo_row_object_handlers.read_dimension = Some(
+    (*pdo_row_object_handlers.as_ptr()).read_dimension = Some(
         row_dim_read
            ,
     );
-    pdo_row_object_handlers.write_dimension =
+    (*pdo_row_object_handlers.as_ptr()).write_dimension =
         Some(row_dim_write);
-    pdo_row_object_handlers.has_dimension = Some(
+    (*pdo_row_object_handlers.as_ptr()).has_dimension = Some(
         row_dim_exists
            ,
     );
-    pdo_row_object_handlers.unset_dimension =
+    (*pdo_row_object_handlers.as_ptr()).unset_dimension =
         Some(row_dim_delete);
-    pdo_row_object_handlers.get_properties_for = Some(
+    (*pdo_row_object_handlers.as_ptr()).get_properties_for = Some(
         row_get_properties_for
            ,
     );
-    pdo_row_object_handlers.get_constructor =
+    (*pdo_row_object_handlers.as_ptr()).get_constructor =
         Some(row_get_ctor);
-    pdo_row_object_handlers.compare = Some(
+    (*pdo_row_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

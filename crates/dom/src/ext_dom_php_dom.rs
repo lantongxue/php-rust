@@ -1182,7 +1182,7 @@ pub static dom_adjacent_position_class_entry: php_zend_helpers::SyncCell<*mut ze
 pub static dom_namespace_info_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut dom_object_handlers: zend_object_handlers = _zend_object_handlers {
+static dom_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1209,8 +1209,8 @@ static mut dom_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_nnodemap_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_nnodemap_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1237,8 +1237,8 @@ static mut dom_nnodemap_object_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_nodelist_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_nodelist_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1265,8 +1265,8 @@ static mut dom_nodelist_object_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_unset_children_property_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_unset_children_property_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1293,8 +1293,8 @@ static mut dom_unset_children_property_object_handlers: zend_object_handlers = _
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_modern_nnodemap_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_modern_nnodemap_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1321,8 +1321,8 @@ static mut dom_modern_nnodemap_object_handlers: zend_object_handlers = _zend_obj
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_modern_nodelist_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_modern_nodelist_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1349,8 +1349,8 @@ static mut dom_modern_nodelist_object_handlers: zend_object_handlers = _zend_obj
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_html_collection_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_html_collection_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1377,8 +1377,8 @@ static mut dom_html_collection_object_handlers: zend_object_handlers = _zend_obj
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_object_namespace_node_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_object_namespace_node_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1405,8 +1405,8 @@ static mut dom_object_namespace_node_handlers: zend_object_handlers = _zend_obje
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_modern_domimplementation_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_modern_domimplementation_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1433,8 +1433,8 @@ static mut dom_modern_domimplementation_object_handlers: zend_object_handlers = 
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_modern_element_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_modern_element_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1461,8 +1461,8 @@ static mut dom_modern_element_object_handlers: zend_object_handlers = _zend_obje
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut dom_token_list_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static dom_token_list_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1489,8 +1489,8 @@ static mut dom_token_list_object_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-pub static mut dom_xpath_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+pub static dom_xpath_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1517,7 +1517,7 @@ pub static mut dom_xpath_object_handlers: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static mut classes: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -3319,171 +3319,171 @@ pub unsafe fn zm_startup_dom(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     memcpy(
-        &raw mut dom_object_handlers as *mut ::core::ffi::c_void,
+        dom_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_object_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    dom_object_handlers.free_obj = Some(
+    (*dom_object_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*dom_object_handlers.as_ptr()).free_obj = Some(
         dom_objects_free_storage,
     );
-    dom_object_handlers.read_property = Some(
+    (*dom_object_handlers.as_ptr()).read_property = Some(
         dom_read_property
            ,
     );
-    dom_object_handlers.write_property = Some(
+    (*dom_object_handlers.as_ptr()).write_property = Some(
         dom_write_property
            ,
     );
-    dom_object_handlers.get_property_ptr_ptr = Some(
+    (*dom_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         dom_get_property_ptr_ptr
            ,
     );
-    dom_object_handlers.unset_property = Some(
+    (*dom_object_handlers.as_ptr()).unset_property = Some(
         dom_unset_property
            ,
     );
-    dom_object_handlers.clone_obj = Some(
+    (*dom_object_handlers.as_ptr()).clone_obj = Some(
         dom_objects_store_clone_obj
            ,
     );
-    dom_object_handlers.has_property = Some(
+    (*dom_object_handlers.as_ptr()).has_property = Some(
         dom_property_exists
            ,
     );
-    dom_object_handlers.get_debug_info = Some(
+    (*dom_object_handlers.as_ptr()).get_debug_info = Some(
         dom_get_debug_info
            ,
     );
     memcpy(
-        &raw mut dom_modern_domimplementation_object_handlers
+        dom_modern_domimplementation_object_handlers.as_ptr()
             as *mut ::core::ffi::c_void,
-        &raw mut dom_object_handlers as *const ::core::ffi::c_void,
+        dom_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_modern_domimplementation_object_handlers.clone_obj = None;
+    (*dom_modern_domimplementation_object_handlers.as_ptr()).clone_obj = None;
     memcpy(
-        &raw mut dom_modern_element_object_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_object_handlers as *const ::core::ffi::c_void,
+        dom_modern_element_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_modern_element_object_handlers.clone_obj = Some(
+    (*dom_modern_element_object_handlers.as_ptr()).clone_obj = Some(
         dom_modern_element_clone_obj
            ,
     );
     memcpy(
-        &raw mut dom_unset_children_property_object_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_object_handlers as *const ::core::ffi::c_void,
+        dom_unset_children_property_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_unset_children_property_object_handlers.clone_obj = Some(
+    (*dom_unset_children_property_object_handlers.as_ptr()).clone_obj = Some(
         dom_clone_obj_unset_children_property
            ,
     );
     memcpy(
-        &raw mut dom_nnodemap_object_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_object_handlers as *const ::core::ffi::c_void,
+        dom_nnodemap_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_nnodemap_object_handlers.free_obj = Some(
+    (*dom_nnodemap_object_handlers.as_ptr()).free_obj = Some(
         dom_nnodemap_objects_free_storage,
     );
-    dom_nnodemap_object_handlers.read_dimension = Some(
+    (*dom_nnodemap_object_handlers.as_ptr()).read_dimension = Some(
         dom_nodemap_read_dimension
            ,
     );
-    dom_nnodemap_object_handlers.has_dimension = Some(
+    (*dom_nnodemap_object_handlers.as_ptr()).has_dimension = Some(
         dom_nodemap_has_dimension
            ,
     );
-    dom_nnodemap_object_handlers.clone_obj = None;
+    (*dom_nnodemap_object_handlers.as_ptr()).clone_obj = None;
     memcpy(
-        &raw mut dom_nodelist_object_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_nnodemap_object_handlers as *const ::core::ffi::c_void,
+        dom_nodelist_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_nnodemap_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_nodelist_object_handlers.read_dimension = Some(
+    (*dom_nodelist_object_handlers.as_ptr()).read_dimension = Some(
         dom_nodelist_read_dimension
            ,
     );
-    dom_nodelist_object_handlers.has_dimension = Some(
+    (*dom_nodelist_object_handlers.as_ptr()).has_dimension = Some(
         dom_nodelist_has_dimension
            ,
     );
     memcpy(
-        &raw mut dom_modern_nnodemap_object_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_nnodemap_object_handlers as *const ::core::ffi::c_void,
+        dom_modern_nnodemap_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_nnodemap_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_modern_nnodemap_object_handlers.read_dimension = Some(
+    (*dom_modern_nnodemap_object_handlers.as_ptr()).read_dimension = Some(
         dom_modern_nodemap_read_dimension
            ,
     );
-    dom_modern_nnodemap_object_handlers.has_dimension = Some(
+    (*dom_modern_nnodemap_object_handlers.as_ptr()).has_dimension = Some(
         dom_modern_nodemap_has_dimension
            ,
     );
     memcpy(
-        &raw mut dom_modern_nodelist_object_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_nodelist_object_handlers as *const ::core::ffi::c_void,
+        dom_modern_nodelist_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_nodelist_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_modern_nodelist_object_handlers.read_dimension = Some(
+    (*dom_modern_nodelist_object_handlers.as_ptr()).read_dimension = Some(
         dom_modern_nodelist_read_dimension
            ,
     );
-    dom_modern_nodelist_object_handlers.has_dimension = Some(
+    (*dom_modern_nodelist_object_handlers.as_ptr()).has_dimension = Some(
         dom_modern_nodelist_has_dimension
            ,
     );
     memcpy(
-        &raw mut dom_html_collection_object_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_modern_nodelist_object_handlers as *const ::core::ffi::c_void,
+        dom_html_collection_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_modern_nodelist_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_html_collection_object_handlers.read_dimension = Some(
+    (*dom_html_collection_object_handlers.as_ptr()).read_dimension = Some(
         dom_html_collection_read_dimension
            ,
     );
-    dom_html_collection_object_handlers.has_dimension = Some(
+    (*dom_html_collection_object_handlers.as_ptr()).has_dimension = Some(
         dom_html_collection_has_dimension
            ,
     );
-    dom_html_collection_object_handlers.get_gc = Some(
+    (*dom_html_collection_object_handlers.as_ptr()).get_gc = Some(
         dom_html_collection_get_gc
            ,
     );
     memcpy(
-        &raw mut dom_object_namespace_node_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_object_handlers as *const ::core::ffi::c_void,
+        dom_object_namespace_node_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_object_namespace_node_handlers.offset = 32 as ::core::ffi::c_ulong
+    (*dom_object_namespace_node_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    dom_object_namespace_node_handlers.free_obj = Some(
+    (*dom_object_namespace_node_handlers.as_ptr()).free_obj = Some(
         dom_object_namespace_node_free_storage
            ,
     );
-    dom_object_namespace_node_handlers.clone_obj = Some(
+    (*dom_object_namespace_node_handlers.as_ptr()).clone_obj = Some(
         dom_object_namespace_node_clone_obj
            ,
     );
     memcpy(
-        &raw mut dom_token_list_object_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_object_handlers as *const ::core::ffi::c_void,
+        dom_token_list_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_token_list_object_handlers.offset = 96 as ::core::ffi::c_ulong
+    (*dom_token_list_object_handlers.as_ptr()).offset = 96 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    dom_token_list_object_handlers.free_obj = Some(
+    (*dom_token_list_object_handlers.as_ptr()).free_obj = Some(
         dom_token_list_free_obj,
     );
-    dom_token_list_object_handlers.clone_obj = None;
-    dom_token_list_object_handlers.read_dimension = Some(
+    (*dom_token_list_object_handlers.as_ptr()).clone_obj = None;
+    (*dom_token_list_object_handlers.as_ptr()).read_dimension = Some(
         dom_token_list_read_dimension
            ,
     );
-    dom_token_list_object_handlers.has_dimension = Some(
+    (*dom_token_list_object_handlers.as_ptr()).has_dimension = Some(
         dom_token_list_has_dimension
            ,
     );
@@ -3499,19 +3499,19 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_domimplementation_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_domimplementation_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     dom_modern_domimplementation_class_entry.set(register_class_Dom_Implementation());
     (*dom_modern_domimplementation_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_domimplementation_class_entry.get()).default_object_handlers = &raw mut dom_modern_domimplementation_object_handlers;
+    (*dom_modern_domimplementation_class_entry.get()).default_object_handlers = dom_modern_domimplementation_object_handlers.as_ptr();
     dom_node_class_entry = register_class_DOMNode();
     (*dom_node_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_node_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_node_class_entry).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_node_prop_handlers,
         0 as uint32_t,
@@ -3825,7 +3825,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_node_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_node_class_entry).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_node_prop_handlers,
         0 as uint32_t,
@@ -4066,7 +4066,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_namespace_node_new
            ,
     );
-    (*dom_namespace_node_class_entry.get()).default_object_handlers = &raw mut dom_object_namespace_node_handlers;
+    (*dom_namespace_node_class_entry.get()).default_object_handlers = dom_object_namespace_node_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_namespace_node_prop_handlers,
         0 as uint32_t,
@@ -4247,7 +4247,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_documentfragment_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_documentfragment_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_documentfragment_prop_handlers,
         0 as uint32_t,
@@ -4321,7 +4321,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_documentfragment_class_entry.get()).default_object_handlers = &raw mut dom_unset_children_property_object_handlers;
+    (*dom_modern_documentfragment_class_entry.get()).default_object_handlers = dom_unset_children_property_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_documentfragment_prop_handlers,
         0 as uint32_t,
@@ -4426,7 +4426,7 @@ pub unsafe fn zm_startup_dom(
         dom_modern_node_class_entry,
         dom_modern_parentnode_class_entry.get(),
     ));
-    (*dom_abstract_base_document_class_entry.get()).default_object_handlers = &raw mut dom_unset_children_property_object_handlers;
+    (*dom_abstract_base_document_class_entry.get()).default_object_handlers = dom_unset_children_property_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_abstract_base_document_prop_handlers,
         0 as uint32_t,
@@ -4708,7 +4708,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_document_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_document_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_document_prop_handlers,
         0 as uint32_t,
@@ -5120,7 +5120,7 @@ pub unsafe fn zm_startup_dom(
     dom_html_document_class_entry.set(register_class_Dom_HTMLDocument(
         dom_abstract_base_document_class_entry.get(),
     ));
-    (*dom_html_document_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_html_document_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_html_document_class_entry.get()).name as *mut zend_string,
@@ -5129,7 +5129,7 @@ pub unsafe fn zm_startup_dom(
     dom_xml_document_class_entry.set(register_class_Dom_XMLDocument(
         dom_abstract_base_document_class_entry.get(),
     ));
-    (*dom_xml_document_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_xml_document_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_xml_document_prop_handlers,
         0 as uint32_t,
@@ -5228,7 +5228,7 @@ pub unsafe fn zm_startup_dom(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_nodelist_class_entry.get()).default_object_handlers = &raw mut dom_nodelist_object_handlers;
+    (*dom_nodelist_class_entry.get()).default_object_handlers = dom_nodelist_object_handlers.as_ptr();
     (*dom_nodelist_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
@@ -5269,7 +5269,7 @@ pub unsafe fn zm_startup_dom(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_modern_nodelist_class_entry.get()).default_object_handlers = &raw mut dom_modern_nodelist_object_handlers;
+    (*dom_modern_nodelist_class_entry.get()).default_object_handlers = dom_modern_nodelist_object_handlers.as_ptr();
     (*dom_modern_nodelist_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
@@ -5288,7 +5288,7 @@ pub unsafe fn zm_startup_dom(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_namednodemap_class_entry.get()).default_object_handlers = &raw mut dom_nnodemap_object_handlers;
+    (*dom_namednodemap_class_entry.get()).default_object_handlers = dom_nnodemap_object_handlers.as_ptr();
     (*dom_namednodemap_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
@@ -5329,7 +5329,7 @@ pub unsafe fn zm_startup_dom(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_modern_namednodemap_class_entry.get()).default_object_handlers = &raw mut dom_modern_nnodemap_object_handlers;
+    (*dom_modern_namednodemap_class_entry.get()).default_object_handlers = dom_modern_nnodemap_object_handlers.as_ptr();
     (*dom_modern_namednodemap_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
@@ -5348,7 +5348,7 @@ pub unsafe fn zm_startup_dom(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_modern_dtd_namednodemap_class_entry.get()).default_object_handlers = &raw mut dom_modern_nnodemap_object_handlers;
+    (*dom_modern_dtd_namednodemap_class_entry.get()).default_object_handlers = dom_modern_nnodemap_object_handlers.as_ptr();
     (*dom_modern_dtd_namednodemap_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
@@ -5367,7 +5367,7 @@ pub unsafe fn zm_startup_dom(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_html_collection_class_entry.get()).default_object_handlers = &raw mut dom_html_collection_object_handlers;
+    (*dom_html_collection_class_entry.get()).default_object_handlers = dom_html_collection_object_handlers.as_ptr();
     (*dom_html_collection_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
@@ -5386,7 +5386,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_characterdata_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_characterdata_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_characterdata_prop_handlers,
         0 as uint32_t,
@@ -5479,7 +5479,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_characterdata_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_characterdata_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_characterdata_prop_handlers,
         0 as uint32_t,
@@ -5607,7 +5607,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_attr_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_attr_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_attr_prop_handlers,
         0 as uint32_t,
@@ -5713,7 +5713,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_attr_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_attr_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_attr_prop_handlers,
         0 as uint32_t,
@@ -5893,7 +5893,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_element_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_element_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_element_prop_handlers,
         0 as uint32_t,
@@ -6070,7 +6070,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_element_class_entry.get()).default_object_handlers = &raw mut dom_modern_element_object_handlers;
+    (*dom_modern_element_class_entry.get()).default_object_handlers = dom_modern_element_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_element_prop_handlers,
         0 as uint32_t,
@@ -6401,7 +6401,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_html_element_class_entry.get()).default_object_handlers = &raw mut dom_modern_element_object_handlers;
+    (*dom_html_element_class_entry.get()).default_object_handlers = dom_modern_element_object_handlers.as_ptr();
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_html_element_class_entry.get()).name as *mut zend_string,
@@ -6412,7 +6412,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_text_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_text_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_text_prop_handlers,
         0 as uint32_t,
@@ -6453,7 +6453,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_text_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_text_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_text_prop_handlers,
         0 as uint32_t,
@@ -6492,7 +6492,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_comment_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_comment_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_comment_class_entry.get()).name as *mut zend_string,
@@ -6505,7 +6505,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_comment_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_comment_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_comment_class_entry.get()).name as *mut zend_string,
@@ -6516,7 +6516,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_cdatasection_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_cdatasection_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_cdatasection_class_entry.get()).name as *mut zend_string,
@@ -6529,7 +6529,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_cdatasection_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_cdatasection_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_cdatasection_class_entry.get()).name as *mut zend_string,
@@ -6540,7 +6540,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_documenttype_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_documenttype_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_documenttype_prop_handlers,
         0 as uint32_t,
@@ -6662,7 +6662,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_documenttype_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_documenttype_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_documenttype_prop_handlers,
         0 as uint32_t,
@@ -6781,7 +6781,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_notation_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_notation_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_notation_prop_handlers,
         0 as uint32_t,
@@ -6838,7 +6838,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_notation_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_notation_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_notation_prop_handlers,
         0 as uint32_t,
@@ -6893,7 +6893,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_entity_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_entity_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_entity_prop_handlers,
         0 as uint32_t,
@@ -7014,7 +7014,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_entity_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_entity_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_entity_prop_handlers,
         0 as uint32_t,
@@ -7087,7 +7087,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_entityreference_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_entityreference_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_entity_reference_prop_handlers,
         0 as uint32_t,
@@ -7176,7 +7176,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_entityreference_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_entityreference_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_entity_reference_prop_handlers,
         0 as uint32_t,
@@ -7265,7 +7265,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_processinginstruction_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_processinginstruction_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_processinginstruction_prop_handlers,
         0 as uint32_t,
@@ -7325,7 +7325,7 @@ pub unsafe fn zm_startup_dom(
         dom_objects_new
            ,
     );
-    (*dom_modern_processinginstruction_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_processinginstruction_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_modern_processinginstruction_prop_handlers,
         0 as uint32_t,
@@ -7380,26 +7380,26 @@ pub unsafe fn zm_startup_dom(
             as *mut ::core::ffi::c_void,
     );
     memcpy(
-        &raw mut dom_xpath_object_handlers as *mut ::core::ffi::c_void,
-        &raw mut dom_object_handlers as *const ::core::ffi::c_void,
+        dom_xpath_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        dom_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dom_xpath_object_handlers.offset = (32 as ::core::ffi::c_ulong)
+    (*dom_xpath_object_handlers.as_ptr()).offset = (32 as ::core::ffi::c_ulong)
         .wrapping_add(24 as ::core::ffi::c_ulong) as ::core::ffi::c_int;
-    dom_xpath_object_handlers.free_obj = Some(
+    (*dom_xpath_object_handlers.as_ptr()).free_obj = Some(
         dom_xpath_objects_free_storage,
     );
-    dom_xpath_object_handlers.get_gc = Some(
+    (*dom_xpath_object_handlers.as_ptr()).get_gc = Some(
         dom_xpath_get_gc
            ,
     );
-    dom_xpath_object_handlers.clone_obj = None;
+    (*dom_xpath_object_handlers.as_ptr()).clone_obj = None;
     dom_xpath_class_entry.set(register_class_DOMXPath());
     (*dom_xpath_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_xpath_objects_new
            ,
     );
-    (*dom_xpath_class_entry.get()).default_object_handlers = &raw mut dom_xpath_object_handlers;
+    (*dom_xpath_class_entry.get()).default_object_handlers = dom_xpath_object_handlers.as_ptr();
     _zend_hash_init(
         &raw mut dom_xpath_prop_handlers,
         0 as uint32_t,
@@ -7451,7 +7451,7 @@ pub unsafe fn zm_startup_dom(
         dom_xpath_objects_new
            ,
     );
-    (*dom_modern_xpath_class_entry.get()).default_object_handlers = &raw mut dom_xpath_object_handlers;
+    (*dom_modern_xpath_class_entry.get()).default_object_handlers = dom_xpath_object_handlers.as_ptr();
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_xpath_class_entry.get()).name as *mut zend_string,
@@ -7465,7 +7465,7 @@ pub unsafe fn zm_startup_dom(
         dom_token_list_new
            ,
     );
-    (*dom_token_list_class_entry.get()).default_object_handlers = &raw mut dom_token_list_object_handlers;
+    (*dom_token_list_class_entry.get()).default_object_handlers = dom_token_list_object_handlers.as_ptr();
     (*dom_token_list_class_entry.get()).get_iterator = Some(
         dom_token_list_get_iterator
            ,

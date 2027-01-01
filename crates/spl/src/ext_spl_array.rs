@@ -712,7 +712,7 @@ pub(crate) unsafe fn zend_call_method_with_2_params(
 }
 pub static spl_ce_ArrayIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_RecursiveArrayIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut spl_handler_ArrayObject: zend_object_handlers = _zend_object_handlers {
+static spl_handler_ArrayObject: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -739,7 +739,7 @@ static mut spl_handler_ArrayObject: zend_object_handlers = _zend_object_handlers
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub static spl_ce_ArrayObject: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[inline]
 fn spl_array_from_obj(obj: &mut zend_object) -> *mut spl_array_object {
@@ -2235,7 +2235,7 @@ unsafe fn spl_array_set_array(
             return;
         }
         if (*(*array).value.obj).handlers
-            == &raw mut spl_handler_ArrayObject as *const zend_object_handlers
+            == spl_handler_ArrayObject.as_ptr() as *const zend_object_handlers
         {
             let mut _z1_1: *mut zval = &raw mut garbage;
             let mut _z2_1: *const zval = &raw mut (*intern).array;
@@ -4100,66 +4100,66 @@ pub unsafe fn zm_startup_spl_array(
         spl_array_object_new,
     )
        ;
-    (*spl_ce_ArrayObject.get()).default_object_handlers = &raw mut spl_handler_ArrayObject;
+    (*spl_ce_ArrayObject.get()).default_object_handlers = spl_handler_ArrayObject.as_ptr();
     memcpy(
-        &raw mut spl_handler_ArrayObject as *mut ::core::ffi::c_void,
+        spl_handler_ArrayObject.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_handler_ArrayObject.offset = 88 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    spl_handler_ArrayObject.clone_obj =
+    (*spl_handler_ArrayObject.as_ptr()).offset = 88 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*spl_handler_ArrayObject.as_ptr()).clone_obj =
         Some(spl_array_object_clone);
-    spl_handler_ArrayObject.read_dimension = Some(
+    (*spl_handler_ArrayObject.as_ptr()).read_dimension = Some(
         spl_array_read_dimension
            ,
     );
-    spl_handler_ArrayObject.write_dimension = Some(
+    (*spl_handler_ArrayObject.as_ptr()).write_dimension = Some(
         spl_array_write_dimension
            ,
     );
-    spl_handler_ArrayObject.unset_dimension =
+    (*spl_handler_ArrayObject.as_ptr()).unset_dimension =
         Some(spl_array_unset_dimension);
-    spl_handler_ArrayObject.has_dimension = Some(
+    (*spl_handler_ArrayObject.as_ptr()).has_dimension = Some(
         spl_array_has_dimension
            ,
     );
-    spl_handler_ArrayObject.count_elements = Some(
+    (*spl_handler_ArrayObject.as_ptr()).count_elements = Some(
         spl_array_object_count_elements
            ,
     );
-    spl_handler_ArrayObject.get_properties_for = Some(
+    (*spl_handler_ArrayObject.as_ptr()).get_properties_for = Some(
         spl_array_get_properties_for
            ,
     );
-    spl_handler_ArrayObject.get_gc = Some(
+    (*spl_handler_ArrayObject.as_ptr()).get_gc = Some(
         spl_array_get_gc
            ,
     );
-    spl_handler_ArrayObject.read_property = Some(
+    (*spl_handler_ArrayObject.as_ptr()).read_property = Some(
         spl_array_read_property
            ,
     );
-    spl_handler_ArrayObject.write_property = Some(
+    (*spl_handler_ArrayObject.as_ptr()).write_property = Some(
         spl_array_write_property
            ,
     );
-    spl_handler_ArrayObject.get_property_ptr_ptr = Some(
+    (*spl_handler_ArrayObject.as_ptr()).get_property_ptr_ptr = Some(
         spl_array_get_property_ptr_ptr
            ,
     );
-    spl_handler_ArrayObject.has_property = Some(
+    (*spl_handler_ArrayObject.as_ptr()).has_property = Some(
         spl_array_has_property
            ,
     );
-    spl_handler_ArrayObject.unset_property = Some(
+    (*spl_handler_ArrayObject.as_ptr()).unset_property = Some(
         spl_array_unset_property
            ,
     );
-    spl_handler_ArrayObject.compare = Some(
+    (*spl_handler_ArrayObject.as_ptr()).compare = Some(
         spl_array_compare_objects
            ,
     );
-    spl_handler_ArrayObject.free_obj =
+    (*spl_handler_ArrayObject.as_ptr()).free_obj =
         Some(spl_array_object_free_storage);
     spl_ce_ArrayIterator.set(register_class_ArrayIterator(
         spl_ce_SeekableIterator.get(),
@@ -4171,7 +4171,7 @@ pub unsafe fn zm_startup_spl_array(
         spl_array_object_new,
     )
        ;
-    (*spl_ce_ArrayIterator.get()).default_object_handlers = &raw mut spl_handler_ArrayObject;
+    (*spl_ce_ArrayIterator.get()).default_object_handlers = spl_handler_ArrayObject.as_ptr();
     (*spl_ce_ArrayIterator.get()).get_iterator = Some(
         spl_array_get_iterator
            ,

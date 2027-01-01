@@ -1018,7 +1018,7 @@ static odbc_connection_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = p
 static odbc_result_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut odbc_connection_object_handlers: zend_object_handlers = _zend_object_handlers {
+static odbc_connection_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1045,8 +1045,8 @@ static mut odbc_connection_object_handlers: zend_object_handlers = _zend_object_
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut odbc_result_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static odbc_result_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1073,7 +1073,7 @@ static mut odbc_result_object_handlers: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn odbc_insert_new_result(
     mut connection: *mut odbc_connection,
     mut result: *mut zval,
@@ -1745,27 +1745,27 @@ pub unsafe fn zm_startup_odbc(
         odbc_connection_create_object
            ,
     );
-    (*odbc_connection_ce.get()).default_object_handlers = &raw mut odbc_connection_object_handlers;
+    (*odbc_connection_ce.get()).default_object_handlers = odbc_connection_object_handlers.as_ptr();
     memcpy(
-        &raw mut odbc_connection_object_handlers as *mut ::core::ffi::c_void,
+        odbc_connection_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    odbc_connection_object_handlers.offset = 24 as ::core::ffi::c_ulong
+    (*odbc_connection_object_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    odbc_connection_object_handlers.free_obj = Some(
+    (*odbc_connection_object_handlers.as_ptr()).free_obj = Some(
         odbc_connection_free_obj,
     );
-    odbc_connection_object_handlers.get_constructor = Some(
+    (*odbc_connection_object_handlers.as_ptr()).get_constructor = Some(
         odbc_connection_get_constructor
            ,
     );
-    odbc_connection_object_handlers.clone_obj = None;
-    odbc_connection_object_handlers.cast_object = Some(
+    (*odbc_connection_object_handlers.as_ptr()).clone_obj = None;
+    (*odbc_connection_object_handlers.as_ptr()).cast_object = Some(
         odbc_connection_cast_object
            ,
     );
-    odbc_connection_object_handlers.compare = Some(
+    (*odbc_connection_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -1774,27 +1774,27 @@ pub unsafe fn zm_startup_odbc(
         odbc_result_create_object
            ,
     );
-    (*odbc_result_ce.get()).default_object_handlers = &raw mut odbc_result_object_handlers;
+    (*odbc_result_ce.get()).default_object_handlers = odbc_result_object_handlers.as_ptr();
     memcpy(
-        &raw mut odbc_result_object_handlers as *mut ::core::ffi::c_void,
+        odbc_result_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    odbc_result_object_handlers.offset = 64 as ::core::ffi::c_ulong
+    (*odbc_result_object_handlers.as_ptr()).offset = 64 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    odbc_result_object_handlers.free_obj = Some(
+    (*odbc_result_object_handlers.as_ptr()).free_obj = Some(
         odbc_result_free_obj,
     );
-    odbc_result_object_handlers.get_constructor = Some(
+    (*odbc_result_object_handlers.as_ptr()).get_constructor = Some(
         odbc_result_get_constructor
            ,
     );
-    odbc_result_object_handlers.clone_obj = None;
-    odbc_result_object_handlers.cast_object = Some(
+    (*odbc_result_object_handlers.as_ptr()).clone_obj = None;
+    (*odbc_result_object_handlers.as_ptr()).cast_object = Some(
         odbc_result_cast_object
            ,
     );
-    odbc_result_object_handlers.compare = Some(
+    (*odbc_result_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

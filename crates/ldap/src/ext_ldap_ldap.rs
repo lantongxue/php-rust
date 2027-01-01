@@ -1225,7 +1225,7 @@ static ldap_link_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zen
 static ldap_result_entry_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut ldap_link_object_handlers: zend_object_handlers = _zend_object_handlers {
+static ldap_link_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1252,8 +1252,8 @@ static mut ldap_link_object_handlers: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut ldap_result_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static ldap_result_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1280,8 +1280,8 @@ static mut ldap_result_object_handlers: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut ldap_result_entry_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static ldap_result_entry_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1308,7 +1308,7 @@ static mut ldap_result_entry_object_handlers: zend_object_handlers = _zend_objec
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn ldap_link_from_obj(
     mut obj: *mut zend_object,
@@ -2981,22 +2981,22 @@ pub unsafe fn zm_startup_ldap(
         ldap_link_create_object
            ,
     );
-    (*ldap_link_ce.get()).default_object_handlers = &raw mut ldap_link_object_handlers;
+    (*ldap_link_ce.get()).default_object_handlers = ldap_link_object_handlers.as_ptr();
     memcpy(
-        &raw mut ldap_link_object_handlers as *mut ::core::ffi::c_void,
+        ldap_link_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    ldap_link_object_handlers.offset = 48 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    ldap_link_object_handlers.free_obj = Some(
+    (*ldap_link_object_handlers.as_ptr()).offset = 48 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*ldap_link_object_handlers.as_ptr()).free_obj = Some(
         ldap_link_free_obj,
     );
-    ldap_link_object_handlers.get_constructor = Some(
+    (*ldap_link_object_handlers.as_ptr()).get_constructor = Some(
         ldap_link_get_constructor
            ,
     );
-    ldap_link_object_handlers.clone_obj = None;
-    ldap_link_object_handlers.compare = Some(
+    (*ldap_link_object_handlers.as_ptr()).clone_obj = None;
+    (*ldap_link_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -3005,22 +3005,22 @@ pub unsafe fn zm_startup_ldap(
         ldap_result_create_object
            ,
     );
-    (*ldap_result_ce.get()).default_object_handlers = &raw mut ldap_result_object_handlers;
+    (*ldap_result_ce.get()).default_object_handlers = ldap_result_object_handlers.as_ptr();
     memcpy(
-        &raw mut ldap_result_object_handlers as *mut ::core::ffi::c_void,
+        ldap_result_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    ldap_result_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    ldap_result_object_handlers.free_obj = Some(
+    (*ldap_result_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*ldap_result_object_handlers.as_ptr()).free_obj = Some(
         ldap_result_free_obj,
     );
-    ldap_result_object_handlers.get_constructor = Some(
+    (*ldap_result_object_handlers.as_ptr()).get_constructor = Some(
         ldap_result_get_constructor
            ,
     );
-    ldap_result_object_handlers.clone_obj = None;
-    ldap_result_object_handlers.compare = Some(
+    (*ldap_result_object_handlers.as_ptr()).clone_obj = None;
+    (*ldap_result_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -3029,23 +3029,23 @@ pub unsafe fn zm_startup_ldap(
         ldap_result_entry_create_object
            ,
     );
-    (*ldap_result_entry_ce.get()).default_object_handlers = &raw mut ldap_result_entry_object_handlers;
+    (*ldap_result_entry_ce.get()).default_object_handlers = ldap_result_entry_object_handlers.as_ptr();
     memcpy(
-        &raw mut ldap_result_entry_object_handlers as *mut ::core::ffi::c_void,
+        ldap_result_entry_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    ldap_result_entry_object_handlers.offset = 32 as ::core::ffi::c_ulong
+    (*ldap_result_entry_object_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    ldap_result_entry_object_handlers.free_obj = Some(
+    (*ldap_result_entry_object_handlers.as_ptr()).free_obj = Some(
         ldap_result_entry_free_obj,
     );
-    ldap_result_entry_object_handlers.get_constructor = Some(
+    (*ldap_result_entry_object_handlers.as_ptr()).get_constructor = Some(
         ldap_result_entry_get_constructor
            ,
     );
-    ldap_result_entry_object_handlers.clone_obj = None;
-    ldap_result_entry_object_handlers.compare = Some(
+    (*ldap_result_entry_object_handlers.as_ptr()).clone_obj = None;
+    (*ldap_result_entry_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

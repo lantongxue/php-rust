@@ -507,7 +507,7 @@ use php_zend_helpers::smart_str_appendc_ex;
 
 use php_zend_helpers::smart_str_appendc;
 
-static mut spl_handler_SplDoublyLinkedList: zend_object_handlers = _zend_object_handlers {
+static spl_handler_SplDoublyLinkedList: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -534,7 +534,7 @@ static mut spl_handler_SplDoublyLinkedList: zend_object_handlers = _zend_object_
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub static spl_ce_SplDoublyLinkedList: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_SplQueue: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_SplStack: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -2564,29 +2564,29 @@ pub unsafe fn zm_startup_spl_dllist(
     )
        ;
     (*spl_ce_SplDoublyLinkedList.get()).default_object_handlers =
-        &raw mut spl_handler_SplDoublyLinkedList;
+        spl_handler_SplDoublyLinkedList.as_ptr();
     (*spl_ce_SplDoublyLinkedList.get()).get_iterator = Some(
         spl_dllist_get_iterator
            ,
     )
        ;
     memcpy(
-        &raw mut spl_handler_SplDoublyLinkedList as *mut ::core::ffi::c_void,
+        spl_handler_SplDoublyLinkedList.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_handler_SplDoublyLinkedList.offset = 72 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    spl_handler_SplDoublyLinkedList.clone_obj =
+    (*spl_handler_SplDoublyLinkedList.as_ptr()).offset = 72 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*spl_handler_SplDoublyLinkedList.as_ptr()).clone_obj =
         Some(spl_dllist_object_clone);
-    spl_handler_SplDoublyLinkedList.count_elements = Some(
+    (*spl_handler_SplDoublyLinkedList.as_ptr()).count_elements = Some(
         spl_dllist_object_count_elements
            ,
     );
-    spl_handler_SplDoublyLinkedList.get_gc = Some(
+    (*spl_handler_SplDoublyLinkedList.as_ptr()).get_gc = Some(
         spl_dllist_object_get_gc
            ,
     );
-    spl_handler_SplDoublyLinkedList.free_obj =
+    (*spl_handler_SplDoublyLinkedList.as_ptr()).free_obj =
         Some(spl_dllist_object_free_storage);
     spl_ce_SplQueue.set(register_class_SplQueue(spl_ce_SplDoublyLinkedList.get()));
     (*spl_ce_SplQueue.get()).c2rust_unnamed_0.create_object = Some(

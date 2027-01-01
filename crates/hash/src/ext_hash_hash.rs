@@ -876,7 +876,7 @@ static mut php_hash_hashtable: HashTable = _zend_array {
     pDestructor: None,
 };
 pub static php_hashcontext_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut php_hashcontext_handlers: zend_object_handlers = _zend_object_handlers {
+static php_hashcontext_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -903,7 +903,7 @@ static mut php_hashcontext_handlers: zend_object_handlers = _zend_object_handler
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn php_hash_fetch_ops(mut algo: *mut zend_string) -> *const php_hash_ops {
     let mut lower: *mut zend_string = zend_string_tolower(algo);
@@ -3739,7 +3739,7 @@ unsafe fn php_hashcontext_create(mut ce: *mut zend_class_entry) -> *mut zend_obj
     let mut zobj: *mut zend_object = &raw mut (*objval).std;
     zend_object_std_init(zobj, ce);
     object_properties_init(zobj, ce);
-    (*zobj).handlers = &raw mut php_hashcontext_handlers;
+    (*zobj).handlers = php_hashcontext_handlers.as_ptr();
     return zobj;
 }
 unsafe fn php_hashcontext_dtor(mut obj: *mut zend_object) {
@@ -4323,14 +4323,14 @@ pub unsafe fn hash_register_classes() {
     )
        ;
     memcpy(
-        &raw mut php_hashcontext_handlers as *mut ::core::ffi::c_void,
+        php_hashcontext_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    php_hashcontext_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    php_hashcontext_handlers.free_obj =
+    (*php_hashcontext_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*php_hashcontext_handlers.as_ptr()).free_obj =
         Some(php_hashcontext_free);
-    php_hashcontext_handlers.clone_obj =
+    (*php_hashcontext_handlers.as_ptr()).clone_obj =
         Some(php_hashcontext_clone);
 }
 

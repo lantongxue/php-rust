@@ -514,7 +514,7 @@ use php_zend_helpers::zend_add_global_constant_attribute;
 pub static enchant_broker_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut enchant_broker_handlers: zend_object_handlers = _zend_object_handlers {
+static enchant_broker_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -541,7 +541,7 @@ static mut enchant_broker_handlers: zend_object_handlers = _zend_object_handlers
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn enchant_broker_from_obj(
     mut obj: *mut zend_object,
@@ -563,7 +563,7 @@ unsafe fn enchant_broker_create_object(
 pub static enchant_dict_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut enchant_dict_handlers: zend_object_handlers = _zend_object_handlers {
+static enchant_dict_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -590,7 +590,7 @@ static mut enchant_dict_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn enchant_dict_from_obj(
     mut obj: *mut zend_object,
@@ -788,18 +788,18 @@ pub unsafe fn zm_startup_enchant(
         enchant_broker_create_object
            ,
     );
-    (*enchant_broker_ce.get()).default_object_handlers = &raw mut enchant_broker_handlers;
+    (*enchant_broker_ce.get()).default_object_handlers = enchant_broker_handlers.as_ptr();
     memcpy(
-        &raw mut enchant_broker_handlers as *mut ::core::ffi::c_void,
+        enchant_broker_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    enchant_broker_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    enchant_broker_handlers.free_obj = Some(
+    (*enchant_broker_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*enchant_broker_handlers.as_ptr()).free_obj = Some(
         php_enchant_broker_free,
     );
-    enchant_broker_handlers.clone_obj = None;
-    enchant_broker_handlers.compare = Some(
+    (*enchant_broker_handlers.as_ptr()).clone_obj = None;
+    (*enchant_broker_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -808,18 +808,18 @@ pub unsafe fn zm_startup_enchant(
         enchant_dict_create_object
            ,
     );
-    (*enchant_dict_ce.get()).default_object_handlers = &raw mut enchant_dict_handlers;
+    (*enchant_dict_ce.get()).default_object_handlers = enchant_dict_handlers.as_ptr();
     memcpy(
-        &raw mut enchant_dict_handlers as *mut ::core::ffi::c_void,
+        enchant_dict_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    enchant_dict_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    enchant_dict_handlers.free_obj = Some(
+    (*enchant_dict_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*enchant_dict_handlers.as_ptr()).free_obj = Some(
         php_enchant_dict_free,
     );
-    enchant_dict_handlers.clone_obj = None;
-    enchant_dict_handlers.compare = Some(
+    (*enchant_dict_handlers.as_ptr()).clone_obj = None;
+    (*enchant_dict_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

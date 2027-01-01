@@ -802,7 +802,7 @@ pub const PHP_FTP_TIMEOUT_SEC_MAX: uint64_t = (PHP_TIMEOUT_ULL_MAX
     as ::core::ffi::c_double / 1000000.0f64) as uint64_t;
 static php_ftp_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
-static mut ftp_object_handlers: zend_object_handlers = _zend_object_handlers {
+static ftp_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -829,7 +829,7 @@ static mut ftp_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[no_mangle]
 pub static mut php_ftp_module_entry: zend_module_entry = {
     _zend_module_entry {
@@ -889,7 +889,7 @@ unsafe fn ftp_object_create(
     (*obj).ftp = ::core::ptr::null_mut::<ftpbuf_t>();
     zend_object_std_init(zobj, ce);
     object_properties_init(zobj, ce);
-    (*zobj).handlers = &raw mut ftp_object_handlers;
+    (*zobj).handlers = ftp_object_handlers.as_ptr();
     return zobj;
 }
 unsafe fn ftp_object_get_constructor(
@@ -919,19 +919,19 @@ pub unsafe fn zm_startup_ftp(
            ,
     );
     memcpy(
-        &raw mut ftp_object_handlers as *mut ::core::ffi::c_void,
+        ftp_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    ftp_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    ftp_object_handlers.get_constructor = Some(
+    (*ftp_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*ftp_object_handlers.as_ptr()).get_constructor = Some(
         ftp_object_get_constructor
            ,
     );
-    ftp_object_handlers.free_obj = Some(
+    (*ftp_object_handlers.as_ptr()).free_obj = Some(
         ftp_object_destroy,
     );
-    ftp_object_handlers.clone_obj = None;
+    (*ftp_object_handlers.as_ptr()).clone_obj = None;
     register_ftp_symbols(module_number);
     return SUCCESS;
 }

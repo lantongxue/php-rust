@@ -806,7 +806,7 @@ pub unsafe fn resourcebundle_register_class() {
 // IntlDatePatternGenerator_object { intl_error err;
 // DateTimePatternGenerator *dtpg; zend_object zo; } zo@24.
 pub static IntlDatePatternGenerator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
-static mut DTPG_HANDLERS: zend_object_handlers = handlers_box();
+static DTPG_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(handlers_box());
 
 unsafe fn dtpg_fetch(object: *mut zval) -> *mut intl_object_layout {
     fetch_intl_object(object)
@@ -828,7 +828,7 @@ unsafe fn dtpg_create_object(
     intl_error_init(err_ptr(&mut *(co)));
     (*co).handle = ::core::ptr::null_mut();
     let zo = obj.add(INTL_OBJECT_ZO_OFFSET);
-    set_handlers(zo, &raw const DTPG_HANDLERS);
+    set_handlers(zo, (DTPG_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
 }
 unsafe fn dtpg_clone_obj(
@@ -1027,9 +1027,9 @@ pub unsafe fn dateformat_register_IntlDatePatternGenerator_class() {
     );
     IntlDatePatternGenerator_ce_ptr.set(ce);
     (*ce).create_object = Some(dtpg_create_object);
-    (*ce).default_object_handlers = &raw const DTPG_HANDLERS as *const ::core::ffi::c_void;
+    (*ce).default_object_handlers = (DTPG_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     init_handlers(
-        &raw mut DTPG_HANDLERS,
+        DTPG_HANDLERS.as_ptr(),
         INTL_OBJECT_ZO_OFFSET as i32,
         Some(dtpg_free_obj),
         None,
@@ -1051,7 +1051,7 @@ const SPOOF_ZO_OFFSET: usize = 32;
 const SPOOF_OBJECT_SIZE: usize = 88;
 
 pub static Spoofchecker_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
-static mut SPOOF_HANDLERS: zend_object_handlers = handlers_box();
+static SPOOF_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(handlers_box());
 
 fn spoof_from_zo(zo: &mut ::core::ffi::c_void) -> *mut spoof_layout {
     ((zo as *mut ::core::ffi::c_void) as *mut u8).wrapping_sub(SPOOF_ZO_OFFSET) as *mut spoof_layout
@@ -1099,7 +1099,7 @@ unsafe fn spoof_create_object(
     (*co).uspoof = ::core::ptr::null_mut();
     (*co).uspoofres = ::core::ptr::null_mut();
     let zo = obj.add(SPOOF_ZO_OFFSET);
-    set_handlers(zo, &raw const SPOOF_HANDLERS);
+    set_handlers(zo, (SPOOF_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
 }
 unsafe fn spoof_clone_obj(
@@ -1141,9 +1141,9 @@ pub unsafe fn spoofchecker_register_Spoofchecker_class() {
         declare_long_const(ce, name, *value);
     }
     (*ce).create_object = Some(spoof_create_object);
-    (*ce).default_object_handlers = &raw const SPOOF_HANDLERS as *const ::core::ffi::c_void;
+    (*ce).default_object_handlers = (SPOOF_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     init_handlers(
-        &raw mut SPOOF_HANDLERS,
+        SPOOF_HANDLERS.as_ptr(),
         SPOOF_ZO_OFFSET as i32,
         Some(spoof_free_obj),
         None,

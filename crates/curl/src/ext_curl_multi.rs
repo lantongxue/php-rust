@@ -2449,7 +2449,7 @@ unsafe fn curl_multi_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
 }
-static mut curl_multi_handlers: zend_object_handlers = _zend_object_handlers {
+static curl_multi_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -2476,36 +2476,36 @@ static mut curl_multi_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn curl_multi_register_handlers() {
     (*curl_multi_ce.get()).c2rust_unnamed_0.create_object = Some(
         curl_multi_create_object
            ,
     );
-    (*curl_multi_ce.get()).default_object_handlers = &raw mut curl_multi_handlers;
+    (*curl_multi_ce.get()).default_object_handlers = curl_multi_handlers.as_ptr();
     memcpy(
-        &raw mut curl_multi_handlers as *mut ::core::ffi::c_void,
+        curl_multi_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    curl_multi_handlers.offset = 112 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    curl_multi_handlers.free_obj = Some(
+    (*curl_multi_handlers.as_ptr()).offset = 112 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*curl_multi_handlers.as_ptr()).free_obj = Some(
         curl_multi_free_obj,
     );
-    curl_multi_handlers.get_gc = Some(
+    (*curl_multi_handlers.as_ptr()).get_gc = Some(
         curl_multi_get_gc
            ,
     );
-    curl_multi_handlers.get_constructor = Some(
+    (*curl_multi_handlers.as_ptr()).get_constructor = Some(
         curl_multi_get_constructor
            ,
     );
-    curl_multi_handlers.clone_obj = None;
-    curl_multi_handlers.cast_object = Some(
+    (*curl_multi_handlers.as_ptr()).clone_obj = None;
+    (*curl_multi_handlers.as_ptr()).cast_object = Some(
         curl_cast_object
            ,
     );
-    curl_multi_handlers.compare = Some(
+    (*curl_multi_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

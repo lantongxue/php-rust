@@ -1261,7 +1261,7 @@ pub static soap_url_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entr
 pub static soap_sdl_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut soap_server_object_handlers: zend_object_handlers = _zend_object_handlers {
+static soap_server_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1288,8 +1288,8 @@ static mut soap_server_object_handlers: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut soap_url_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static soap_url_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1316,8 +1316,8 @@ static mut soap_url_object_handlers: zend_object_handlers = _zend_object_handler
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut soap_sdl_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static soap_sdl_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1344,7 +1344,7 @@ static mut soap_sdl_object_handlers: zend_object_handlers = _zend_object_handler
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub static mut soap_lang_en: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
 #[inline]
@@ -2073,17 +2073,17 @@ pub unsafe fn zm_startup_soap(
         soap_server_object_create
            ,
     );
-    (*soap_server_class_entry.get()).default_object_handlers = &raw mut soap_server_object_handlers;
+    (*soap_server_class_entry.get()).default_object_handlers = soap_server_object_handlers.as_ptr();
     memcpy(
-        &raw mut soap_server_object_handlers as *mut ::core::ffi::c_void,
+        soap_server_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    soap_server_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    soap_server_object_handlers.free_obj = Some(
+    (*soap_server_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*soap_server_object_handlers.as_ptr()).free_obj = Some(
         soap_server_object_free,
     );
-    soap_server_object_handlers.clone_obj = None;
+    (*soap_server_object_handlers.as_ptr()).clone_obj = None;
     soap_fault_class_entry.set(register_class_SoapFault(zend_ce_exception));
     soap_param_class_entry.set(register_class_SoapParam());
     soap_header_class_entry.set(register_class_SoapHeader());
@@ -2092,26 +2092,26 @@ pub unsafe fn zm_startup_soap(
         soap_url_object_create
            ,
     );
-    (*soap_url_class_entry.get()).default_object_handlers = &raw mut soap_url_object_handlers;
+    (*soap_url_class_entry.get()).default_object_handlers = soap_url_object_handlers.as_ptr();
     memcpy(
-        &raw mut soap_url_object_handlers as *mut ::core::ffi::c_void,
+        soap_url_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    soap_url_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    soap_url_object_handlers.free_obj = Some(
+    (*soap_url_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*soap_url_object_handlers.as_ptr()).free_obj = Some(
         soap_url_object_free,
     );
-    soap_url_object_handlers.get_constructor = Some(
+    (*soap_url_object_handlers.as_ptr()).get_constructor = Some(
         soap_url_object_get_constructor
            ,
     );
-    soap_url_object_handlers.clone_obj = None;
-    soap_url_object_handlers.cast_object = Some(
+    (*soap_url_object_handlers.as_ptr()).clone_obj = None;
+    (*soap_url_object_handlers.as_ptr()).cast_object = Some(
         soap_url_cast_object
            ,
     );
-    soap_url_object_handlers.compare = Some(
+    (*soap_url_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
@@ -2120,26 +2120,26 @@ pub unsafe fn zm_startup_soap(
         soap_sdl_object_create
            ,
     );
-    (*soap_sdl_class_entry.get()).default_object_handlers = &raw mut soap_sdl_object_handlers;
+    (*soap_sdl_class_entry.get()).default_object_handlers = soap_sdl_object_handlers.as_ptr();
     memcpy(
-        &raw mut soap_sdl_object_handlers as *mut ::core::ffi::c_void,
+        soap_sdl_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    soap_sdl_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    soap_sdl_object_handlers.free_obj = Some(
+    (*soap_sdl_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*soap_sdl_object_handlers.as_ptr()).free_obj = Some(
         soap_sdl_object_free,
     );
-    soap_sdl_object_handlers.get_constructor = Some(
+    (*soap_sdl_object_handlers.as_ptr()).get_constructor = Some(
         soap_sdl_object_get_constructor
            ,
     );
-    soap_sdl_object_handlers.clone_obj = None;
-    soap_url_object_handlers.cast_object = Some(
+    (*soap_sdl_object_handlers.as_ptr()).clone_obj = None;
+    (*soap_url_object_handlers.as_ptr()).cast_object = Some(
         soap_sdl_cast_object
            ,
     );
-    soap_sdl_object_handlers.compare = Some(
+    (*soap_sdl_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

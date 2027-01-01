@@ -320,7 +320,7 @@ use php_zend_helpers::add_next_index_zval;
 
 use php_zend_helpers::zend_object_properties_size;
 
-static mut redis_sentinel_object_handlers: zend_object_handlers = _zend_object_handlers {
+static redis_sentinel_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -347,7 +347,7 @@ static mut redis_sentinel_object_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn free_redis_sentinel_object(mut object: *mut zend_object) {
     let mut obj: *mut redis_sentinel_object = (object as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_sentinel_object;
@@ -363,13 +363,13 @@ unsafe fn free_redis_sentinel_object(mut object: *mut zend_object) {
 }
 pub unsafe fn redis_sentinel_init_object_handlers() {
     memcpy(
-        &raw mut redis_sentinel_object_handlers as *mut ::core::ffi::c_void,
+        redis_sentinel_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    redis_sentinel_object_handlers.offset = 8 as ::core::ffi::c_ulong
+    (*redis_sentinel_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    redis_sentinel_object_handlers.free_obj = Some(
+    (*redis_sentinel_object_handlers.as_ptr()).free_obj = Some(
         free_redis_sentinel_object,
     );
 }
@@ -383,7 +383,7 @@ pub unsafe fn create_sentinel_object(
     ) as *mut redis_sentinel_object;
     zend_object_std_init(&raw mut (*obj).std, ce);
     object_properties_init(&raw mut (*obj).std, ce);
-    (*obj).std.handlers = &raw mut redis_sentinel_object_handlers;
+    (*obj).std.handlers = redis_sentinel_object_handlers.as_ptr();
     return &raw mut (*obj).std;
 }
 pub unsafe fn sentinel_mbulk_reply_zipped_assoc(

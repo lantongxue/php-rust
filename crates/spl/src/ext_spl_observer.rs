@@ -754,7 +754,7 @@ pub static spl_ce_SplObserver: php_zend_helpers::SyncCell<*mut zend_class_entry>
 pub static spl_ce_SplSubject: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_SplObjectStorage: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_MultipleIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut spl_handler_SplObjectStorage: zend_object_handlers = _zend_object_handlers {
+static spl_handler_SplObjectStorage: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -781,8 +781,8 @@ static mut spl_handler_SplObjectStorage: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut spl_handler_MultipleIterator: zend_object_handlers = _zend_object_handlers {
+});
+static spl_handler_MultipleIterator: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -809,7 +809,7 @@ static mut spl_handler_MultipleIterator: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub const SOS_OVERRIDDEN_READ_DIMENSION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SOS_OVERRIDDEN_WRITE_DIMENSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const SOS_OVERRIDDEN_UNSET_DIMENSION: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
@@ -3676,48 +3676,48 @@ pub unsafe fn zm_startup_spl_observer(
         spl_SplObjectStorage_new,
     )
        ;
-    (*spl_ce_SplObjectStorage.get()).default_object_handlers = &raw mut spl_handler_SplObjectStorage;
+    (*spl_ce_SplObjectStorage.get()).default_object_handlers = spl_handler_SplObjectStorage.as_ptr();
     memcpy(
-        &raw mut spl_handler_SplObjectStorage as *mut ::core::ffi::c_void,
+        spl_handler_SplObjectStorage.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_handler_SplObjectStorage.offset = 88 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    spl_handler_SplObjectStorage.compare = Some(
+    (*spl_handler_SplObjectStorage.as_ptr()).offset = 88 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*spl_handler_SplObjectStorage.as_ptr()).compare = Some(
         spl_object_storage_compare_objects
            ,
     );
-    spl_handler_SplObjectStorage.clone_obj = Some(
+    (*spl_handler_SplObjectStorage.as_ptr()).clone_obj = Some(
         spl_object_storage_clone,
     );
-    spl_handler_SplObjectStorage.get_gc = Some(
+    (*spl_handler_SplObjectStorage.as_ptr()).get_gc = Some(
         spl_object_storage_get_gc
            ,
     );
-    spl_handler_SplObjectStorage.free_obj =
+    (*spl_handler_SplObjectStorage.as_ptr()).free_obj =
         Some(spl_SplObjectStorage_free_storage);
-    spl_handler_SplObjectStorage.read_dimension = Some(
+    (*spl_handler_SplObjectStorage.as_ptr()).read_dimension = Some(
         spl_object_storage_read_dimension
            ,
     );
-    spl_handler_SplObjectStorage.write_dimension = Some(
+    (*spl_handler_SplObjectStorage.as_ptr()).write_dimension = Some(
         spl_object_storage_write_dimension
            ,
     );
-    spl_handler_SplObjectStorage.has_dimension = Some(
+    (*spl_handler_SplObjectStorage.as_ptr()).has_dimension = Some(
         spl_object_storage_has_dimension
            ,
     );
-    spl_handler_SplObjectStorage.unset_dimension = Some(
+    (*spl_handler_SplObjectStorage.as_ptr()).unset_dimension = Some(
         spl_object_storage_unset_dimension
            ,
     );
     memcpy(
-        &raw mut spl_handler_MultipleIterator as *mut ::core::ffi::c_void,
-        &raw mut spl_handler_SplObjectStorage as *const ::core::ffi::c_void,
+        spl_handler_MultipleIterator.as_ptr() as *mut ::core::ffi::c_void,
+        spl_handler_SplObjectStorage.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_handler_MultipleIterator.write_dimension = Some(
+    (*spl_handler_MultipleIterator.as_ptr()).write_dimension = Some(
         spl_multiple_iterator_write_dimension
            ,
     );
@@ -3726,7 +3726,7 @@ pub unsafe fn zm_startup_spl_observer(
         spl_SplObjectStorage_new,
     )
        ;
-    (*spl_ce_MultipleIterator.get()).default_object_handlers = &raw mut spl_handler_MultipleIterator;
+    (*spl_ce_MultipleIterator.get()).default_object_handlers = spl_handler_MultipleIterator.as_ptr();
     return SUCCESS;
 }
 static arginfo_class_SplObserver_update: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([

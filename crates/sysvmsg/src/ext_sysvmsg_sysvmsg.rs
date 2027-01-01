@@ -437,7 +437,7 @@ pub static mut sysvmsg_module_entry: zend_module_entry = {
 pub static sysvmsg_queue_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut sysvmsg_queue_object_handlers: zend_object_handlers = _zend_object_handlers {
+static sysvmsg_queue_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -464,7 +464,7 @@ static mut sysvmsg_queue_object_handlers: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn sysvmsg_queue_from_obj(
     mut obj: *mut zend_object,
@@ -506,23 +506,23 @@ pub unsafe fn zm_startup_sysvmsg(
         sysvmsg_queue_create_object
            ,
     );
-    (*sysvmsg_queue_ce.get()).default_object_handlers = &raw mut sysvmsg_queue_object_handlers;
+    (*sysvmsg_queue_ce.get()).default_object_handlers = sysvmsg_queue_object_handlers.as_ptr();
     memcpy(
-        &raw mut sysvmsg_queue_object_handlers as *mut ::core::ffi::c_void,
+        sysvmsg_queue_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    sysvmsg_queue_object_handlers.offset = 16 as ::core::ffi::c_ulong
+    (*sysvmsg_queue_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    sysvmsg_queue_object_handlers.free_obj = Some(
+    (*sysvmsg_queue_object_handlers.as_ptr()).free_obj = Some(
         sysvmsg_queue_free_obj,
     );
-    sysvmsg_queue_object_handlers.get_constructor = Some(
+    (*sysvmsg_queue_object_handlers.as_ptr()).get_constructor = Some(
         sysvmsg_queue_get_constructor
            ,
     );
-    sysvmsg_queue_object_handlers.clone_obj = None;
-    sysvmsg_queue_object_handlers.compare = Some(
+    (*sysvmsg_queue_object_handlers.as_ptr()).clone_obj = None;
+    (*sysvmsg_queue_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

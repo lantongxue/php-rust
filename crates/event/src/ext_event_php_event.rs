@@ -1005,7 +1005,7 @@ static mut event_ssl_context_properties: HashTable = _zend_array {
     pDestructor: None,
 };
 pub static php_event_ssl_data_index: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-static mut event_event_object_handlers: zend_object_handlers = _zend_object_handlers {
+static event_event_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1032,8 +1032,8 @@ static mut event_event_object_handlers: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_base_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_base_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1060,8 +1060,8 @@ static mut event_base_object_handlers: zend_object_handlers = _zend_object_handl
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_config_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_config_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1088,8 +1088,8 @@ static mut event_config_object_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_bevent_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_bevent_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1116,8 +1116,8 @@ static mut event_bevent_object_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_buffer_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_buffer_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1144,8 +1144,8 @@ static mut event_buffer_object_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_util_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_util_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1172,8 +1172,8 @@ static mut event_util_object_handlers: zend_object_handlers = _zend_object_handl
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_dns_base_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_dns_base_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1200,8 +1200,8 @@ static mut event_dns_base_object_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_listener_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_listener_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1228,8 +1228,8 @@ static mut event_listener_object_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_http_conn_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_http_conn_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1256,8 +1256,8 @@ static mut event_http_conn_object_handlers: zend_object_handlers = _zend_object_
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_http_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_http_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1284,8 +1284,8 @@ static mut event_http_object_handlers: zend_object_handlers = _zend_object_handl
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_http_req_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_http_req_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1312,8 +1312,8 @@ static mut event_http_req_object_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut event_ssl_context_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static event_ssl_context_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1340,7 +1340,7 @@ static mut event_ssl_context_object_handlers: zend_object_handlers = _zend_objec
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static event_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"sockets\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1729,7 +1729,7 @@ unsafe fn event_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_event_object_handlers;
+    (*intern).zo.handlers = event_event_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_base_object_create(
@@ -1744,7 +1744,7 @@ unsafe fn event_base_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_base_object_handlers;
+    (*intern).zo.handlers = event_base_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_config_object_create(
@@ -1761,7 +1761,7 @@ unsafe fn event_config_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_config_object_handlers;
+    (*intern).zo.handlers = event_config_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_bevent_object_create(
@@ -1778,7 +1778,7 @@ unsafe fn event_bevent_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_bevent_object_handlers;
+    (*intern).zo.handlers = event_bevent_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_buffer_object_create(
@@ -1795,7 +1795,7 @@ unsafe fn event_buffer_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_buffer_object_handlers;
+    (*intern).zo.handlers = event_buffer_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_ssl_context_object_create(
@@ -1812,7 +1812,7 @@ unsafe fn event_ssl_context_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_ssl_context_object_handlers;
+    (*intern).zo.handlers = event_ssl_context_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_dns_base_object_create(
@@ -1829,7 +1829,7 @@ unsafe fn event_dns_base_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_dns_base_object_handlers;
+    (*intern).zo.handlers = event_dns_base_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_listener_object_create(
@@ -1846,7 +1846,7 @@ unsafe fn event_listener_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_listener_object_handlers;
+    (*intern).zo.handlers = event_listener_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_http_conn_object_create(
@@ -1863,7 +1863,7 @@ unsafe fn event_http_conn_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_http_conn_object_handlers;
+    (*intern).zo.handlers = event_http_conn_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_http_object_create(
@@ -1878,7 +1878,7 @@ unsafe fn event_http_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_http_object_handlers;
+    (*intern).zo.handlers = event_http_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn event_http_req_object_create(
@@ -1895,7 +1895,7 @@ unsafe fn event_http_req_object_create(
     (*intern).prop_handler = find_prop_handler(&raw mut classes, ce);
     zend_object_std_init(&raw mut (*intern).zo, ce);
     object_properties_init(&raw mut (*intern).zo, ce);
-    (*intern).zo.handlers = &raw mut event_http_req_object_handlers;
+    (*intern).zo.handlers = event_http_req_object_handlers.as_ptr();
     return &raw mut (*intern).zo;
 }
 unsafe fn fatal_error_cb(mut err: ::core::ffi::c_int) {
@@ -7650,469 +7650,469 @@ pub unsafe fn zm_startup_event(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     memcpy(
-        &raw mut event_event_object_handlers as *mut ::core::ffi::c_void,
+        event_event_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_event_object_handlers.offset = 104 as ::core::ffi::c_ulong
+    (*event_event_object_handlers.as_ptr()).offset = 104 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_event_object_handlers.get_gc = Some(
+    (*event_event_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_event_object_handlers.clone_obj = None;
-    event_event_object_handlers.free_obj = Some(
+    (*event_event_object_handlers.as_ptr()).clone_obj = None;
+    (*event_event_object_handlers.as_ptr()).free_obj = Some(
         php_event_event_free_obj,
     );
-    event_event_object_handlers.dtor_obj = Some(
+    (*event_event_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_event_dtor_obj,
     );
-    event_event_object_handlers.read_property = Some(
+    (*event_event_object_handlers.as_ptr()).read_property = Some(
         php_event_event_read_property
            ,
     );
-    event_event_object_handlers.write_property = Some(
+    (*event_event_object_handlers.as_ptr()).write_property = Some(
         php_event_event_write_property
            ,
     );
-    event_event_object_handlers.get_property_ptr_ptr = Some(
+    (*event_event_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_event_get_property_ptr_ptr
            ,
     );
-    event_event_object_handlers.has_property = Some(
+    (*event_event_object_handlers.as_ptr()).has_property = Some(
         php_event_event_has_property
            ,
     );
-    event_event_object_handlers.get_debug_info = Some(
+    (*event_event_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_event_get_debug_info
            ,
     );
-    event_event_object_handlers.get_properties = Some(
+    (*event_event_object_handlers.as_ptr()).get_properties = Some(
         php_event_event_get_properties
            ,
     );
     memcpy(
-        &raw mut event_base_object_handlers as *mut ::core::ffi::c_void,
+        event_base_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_base_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    event_base_object_handlers.get_gc = Some(
+    (*event_base_object_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*event_base_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_base_object_handlers.clone_obj = None;
-    event_base_object_handlers.free_obj = Some(
+    (*event_base_object_handlers.as_ptr()).clone_obj = None;
+    (*event_base_object_handlers.as_ptr()).free_obj = Some(
         php_event_base_free_obj,
     );
-    event_base_object_handlers.dtor_obj = Some(
+    (*event_base_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_base_dtor_obj,
     );
-    event_base_object_handlers.read_property = Some(
+    (*event_base_object_handlers.as_ptr()).read_property = Some(
         php_event_base_read_property
            ,
     );
-    event_base_object_handlers.write_property = Some(
+    (*event_base_object_handlers.as_ptr()).write_property = Some(
         php_event_base_write_property
            ,
     );
-    event_base_object_handlers.get_property_ptr_ptr = Some(
+    (*event_base_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_base_get_property_ptr_ptr
            ,
     );
-    event_base_object_handlers.has_property = Some(
+    (*event_base_object_handlers.as_ptr()).has_property = Some(
         php_event_base_has_property
            ,
     );
-    event_base_object_handlers.get_debug_info = Some(
+    (*event_base_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_base_get_debug_info
            ,
     );
-    event_base_object_handlers.get_properties = Some(
+    (*event_base_object_handlers.as_ptr()).get_properties = Some(
         php_event_base_get_properties
            ,
     );
     memcpy(
-        &raw mut event_config_object_handlers as *mut ::core::ffi::c_void,
+        event_config_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_config_object_handlers.offset = 16 as ::core::ffi::c_ulong
+    (*event_config_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_config_object_handlers.get_gc = Some(
+    (*event_config_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_config_object_handlers.clone_obj = None;
-    event_config_object_handlers.free_obj = Some(
+    (*event_config_object_handlers.as_ptr()).clone_obj = None;
+    (*event_config_object_handlers.as_ptr()).free_obj = Some(
         php_event_config_free_obj,
     );
-    event_config_object_handlers.dtor_obj = Some(
+    (*event_config_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_config_dtor_obj,
     );
-    event_config_object_handlers.read_property = Some(
+    (*event_config_object_handlers.as_ptr()).read_property = Some(
         php_event_config_read_property
            ,
     );
-    event_config_object_handlers.write_property = Some(
+    (*event_config_object_handlers.as_ptr()).write_property = Some(
         php_event_config_write_property
            ,
     );
-    event_config_object_handlers.get_property_ptr_ptr = Some(
+    (*event_config_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_config_get_property_ptr_ptr
            ,
     );
-    event_config_object_handlers.has_property = Some(
+    (*event_config_object_handlers.as_ptr()).has_property = Some(
         php_event_config_has_property
            ,
     );
-    event_config_object_handlers.get_debug_info = Some(
+    (*event_config_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_config_get_debug_info
            ,
     );
-    event_config_object_handlers.get_properties = Some(
+    (*event_config_object_handlers.as_ptr()).get_properties = Some(
         php_event_config_get_properties
            ,
     );
     memcpy(
-        &raw mut event_bevent_object_handlers as *mut ::core::ffi::c_void,
+        event_bevent_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_bevent_object_handlers.offset = 272 as ::core::ffi::c_ulong
+    (*event_bevent_object_handlers.as_ptr()).offset = 272 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_bevent_object_handlers.get_gc = Some(
+    (*event_bevent_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_bevent_object_handlers.clone_obj = None;
-    event_bevent_object_handlers.free_obj = Some(
+    (*event_bevent_object_handlers.as_ptr()).clone_obj = None;
+    (*event_bevent_object_handlers.as_ptr()).free_obj = Some(
         php_event_bevent_free_obj,
     );
-    event_bevent_object_handlers.dtor_obj = Some(
+    (*event_bevent_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_bevent_dtor_obj,
     );
-    event_bevent_object_handlers.read_property = Some(
+    (*event_bevent_object_handlers.as_ptr()).read_property = Some(
         php_event_bevent_read_property
            ,
     );
-    event_bevent_object_handlers.write_property = Some(
+    (*event_bevent_object_handlers.as_ptr()).write_property = Some(
         php_event_bevent_write_property
            ,
     );
-    event_bevent_object_handlers.get_property_ptr_ptr = Some(
+    (*event_bevent_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_bevent_get_property_ptr_ptr
            ,
     );
-    event_bevent_object_handlers.has_property = Some(
+    (*event_bevent_object_handlers.as_ptr()).has_property = Some(
         php_event_bevent_has_property
            ,
     );
-    event_bevent_object_handlers.get_debug_info = Some(
+    (*event_bevent_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_bevent_get_debug_info
            ,
     );
-    event_bevent_object_handlers.get_properties = Some(
+    (*event_bevent_object_handlers.as_ptr()).get_properties = Some(
         php_event_bevent_get_properties
            ,
     );
     memcpy(
-        &raw mut event_buffer_object_handlers as *mut ::core::ffi::c_void,
+        event_buffer_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_buffer_object_handlers.offset = 24 as ::core::ffi::c_ulong
+    (*event_buffer_object_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_buffer_object_handlers.get_gc = Some(
+    (*event_buffer_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_buffer_object_handlers.clone_obj = None;
-    event_buffer_object_handlers.free_obj = Some(
+    (*event_buffer_object_handlers.as_ptr()).clone_obj = None;
+    (*event_buffer_object_handlers.as_ptr()).free_obj = Some(
         php_event_buffer_free_obj,
     );
-    event_buffer_object_handlers.dtor_obj = Some(
+    (*event_buffer_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_buffer_dtor_obj,
     );
-    event_buffer_object_handlers.read_property = Some(
+    (*event_buffer_object_handlers.as_ptr()).read_property = Some(
         php_event_buffer_read_property
            ,
     );
-    event_buffer_object_handlers.write_property = Some(
+    (*event_buffer_object_handlers.as_ptr()).write_property = Some(
         php_event_buffer_write_property
            ,
     );
-    event_buffer_object_handlers.get_property_ptr_ptr = Some(
+    (*event_buffer_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_buffer_get_property_ptr_ptr
            ,
     );
-    event_buffer_object_handlers.has_property = Some(
+    (*event_buffer_object_handlers.as_ptr()).has_property = Some(
         php_event_buffer_has_property
            ,
     );
-    event_buffer_object_handlers.get_debug_info = Some(
+    (*event_buffer_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_buffer_get_debug_info
            ,
     );
-    event_buffer_object_handlers.get_properties = Some(
+    (*event_buffer_object_handlers.as_ptr()).get_properties = Some(
         php_event_buffer_get_properties
            ,
     );
     memcpy(
-        &raw mut event_dns_base_object_handlers as *mut ::core::ffi::c_void,
+        event_dns_base_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_dns_base_object_handlers.offset = 24 as ::core::ffi::c_ulong
+    (*event_dns_base_object_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_dns_base_object_handlers.get_gc = Some(
+    (*event_dns_base_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_dns_base_object_handlers.clone_obj = None;
-    event_dns_base_object_handlers.free_obj = Some(
+    (*event_dns_base_object_handlers.as_ptr()).clone_obj = None;
+    (*event_dns_base_object_handlers.as_ptr()).free_obj = Some(
         php_event_dns_base_free_obj,
     );
-    event_dns_base_object_handlers.dtor_obj = Some(
+    (*event_dns_base_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_dns_base_dtor_obj,
     );
-    event_dns_base_object_handlers.read_property = Some(
+    (*event_dns_base_object_handlers.as_ptr()).read_property = Some(
         php_event_dns_base_read_property
            ,
     );
-    event_dns_base_object_handlers.write_property = Some(
+    (*event_dns_base_object_handlers.as_ptr()).write_property = Some(
         php_event_dns_base_write_property
            ,
     );
-    event_dns_base_object_handlers.get_property_ptr_ptr = Some(
+    (*event_dns_base_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_dns_base_get_property_ptr_ptr
            ,
     );
-    event_dns_base_object_handlers.has_property = Some(
+    (*event_dns_base_object_handlers.as_ptr()).has_property = Some(
         php_event_dns_base_has_property
            ,
     );
-    event_dns_base_object_handlers.get_debug_info = Some(
+    (*event_dns_base_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_dns_base_get_debug_info
            ,
     );
-    event_dns_base_object_handlers.get_properties = Some(
+    (*event_dns_base_object_handlers.as_ptr()).get_properties = Some(
         php_event_dns_base_get_properties
            ,
     );
     memcpy(
-        &raw mut event_listener_object_handlers as *mut ::core::ffi::c_void,
+        event_listener_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_listener_object_handlers.offset = 168 as ::core::ffi::c_ulong
+    (*event_listener_object_handlers.as_ptr()).offset = 168 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_listener_object_handlers.get_gc = Some(
+    (*event_listener_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_listener_object_handlers.clone_obj = None;
-    event_listener_object_handlers.free_obj = Some(
+    (*event_listener_object_handlers.as_ptr()).clone_obj = None;
+    (*event_listener_object_handlers.as_ptr()).free_obj = Some(
         php_event_listener_free_obj,
     );
-    event_listener_object_handlers.dtor_obj = Some(
+    (*event_listener_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_listener_dtor_obj,
     );
-    event_listener_object_handlers.read_property = Some(
+    (*event_listener_object_handlers.as_ptr()).read_property = Some(
         php_event_listener_read_property
            ,
     );
-    event_listener_object_handlers.write_property = Some(
+    (*event_listener_object_handlers.as_ptr()).write_property = Some(
         php_event_listener_write_property
            ,
     );
-    event_listener_object_handlers.get_property_ptr_ptr = Some(
+    (*event_listener_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_listener_get_property_ptr_ptr
            ,
     );
-    event_listener_object_handlers.has_property = Some(
+    (*event_listener_object_handlers.as_ptr()).has_property = Some(
         php_event_listener_has_property
            ,
     );
-    event_listener_object_handlers.get_debug_info = Some(
+    (*event_listener_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_listener_get_debug_info
            ,
     );
-    event_listener_object_handlers.get_properties = Some(
+    (*event_listener_object_handlers.as_ptr()).get_properties = Some(
         php_event_listener_get_properties
            ,
     );
     memcpy(
-        &raw mut event_http_conn_object_handlers as *mut ::core::ffi::c_void,
+        event_http_conn_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_http_conn_object_handlers.offset = 144 as ::core::ffi::c_ulong
+    (*event_http_conn_object_handlers.as_ptr()).offset = 144 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_http_conn_object_handlers.get_gc = Some(
+    (*event_http_conn_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_http_conn_object_handlers.clone_obj = None;
-    event_http_conn_object_handlers.free_obj = Some(
+    (*event_http_conn_object_handlers.as_ptr()).clone_obj = None;
+    (*event_http_conn_object_handlers.as_ptr()).free_obj = Some(
         php_event_http_conn_free_obj,
     );
-    event_http_conn_object_handlers.dtor_obj = Some(
+    (*event_http_conn_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_http_conn_dtor_obj,
     );
-    event_http_conn_object_handlers.read_property = Some(
+    (*event_http_conn_object_handlers.as_ptr()).read_property = Some(
         php_event_http_conn_read_property
            ,
     );
-    event_http_conn_object_handlers.write_property = Some(
+    (*event_http_conn_object_handlers.as_ptr()).write_property = Some(
         php_event_http_conn_write_property
            ,
     );
-    event_http_conn_object_handlers.get_property_ptr_ptr = Some(
+    (*event_http_conn_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_http_conn_get_property_ptr_ptr
            ,
     );
-    event_http_conn_object_handlers.has_property = Some(
+    (*event_http_conn_object_handlers.as_ptr()).has_property = Some(
         php_event_http_conn_has_property
            ,
     );
-    event_http_conn_object_handlers.get_debug_info = Some(
+    (*event_http_conn_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_http_conn_get_debug_info
            ,
     );
-    event_http_conn_object_handlers.get_properties = Some(
+    (*event_http_conn_object_handlers.as_ptr()).get_properties = Some(
         php_event_http_conn_get_properties
            ,
     );
     memcpy(
-        &raw mut event_http_object_handlers as *mut ::core::ffi::c_void,
+        event_http_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_http_object_handlers.offset = 112 as ::core::ffi::c_ulong
+    (*event_http_object_handlers.as_ptr()).offset = 112 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_http_object_handlers.get_gc = Some(
+    (*event_http_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_http_object_handlers.clone_obj = None;
-    event_http_object_handlers.free_obj = Some(
+    (*event_http_object_handlers.as_ptr()).clone_obj = None;
+    (*event_http_object_handlers.as_ptr()).free_obj = Some(
         php_event_http_free_obj,
     );
-    event_http_object_handlers.dtor_obj = Some(
+    (*event_http_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_http_dtor_obj,
     );
-    event_http_object_handlers.read_property = Some(
+    (*event_http_object_handlers.as_ptr()).read_property = Some(
         php_event_http_read_property
            ,
     );
-    event_http_object_handlers.write_property = Some(
+    (*event_http_object_handlers.as_ptr()).write_property = Some(
         php_event_http_write_property
            ,
     );
-    event_http_object_handlers.get_property_ptr_ptr = Some(
+    (*event_http_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_http_get_property_ptr_ptr
            ,
     );
-    event_http_object_handlers.has_property = Some(
+    (*event_http_object_handlers.as_ptr()).has_property = Some(
         php_event_http_has_property
            ,
     );
-    event_http_object_handlers.get_debug_info = Some(
+    (*event_http_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_http_get_debug_info
            ,
     );
-    event_http_object_handlers.get_properties = Some(
+    (*event_http_object_handlers.as_ptr()).get_properties = Some(
         php_event_http_get_properties
            ,
     );
     memcpy(
-        &raw mut event_http_req_object_handlers as *mut ::core::ffi::c_void,
+        event_http_req_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_http_req_object_handlers.offset = 112 as ::core::ffi::c_ulong
+    (*event_http_req_object_handlers.as_ptr()).offset = 112 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_http_req_object_handlers.get_gc = Some(
+    (*event_http_req_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_http_req_object_handlers.clone_obj = None;
-    event_http_req_object_handlers.free_obj = Some(
+    (*event_http_req_object_handlers.as_ptr()).clone_obj = None;
+    (*event_http_req_object_handlers.as_ptr()).free_obj = Some(
         php_event_http_req_free_obj,
     );
-    event_http_req_object_handlers.dtor_obj = Some(
+    (*event_http_req_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_http_req_dtor_obj,
     );
-    event_http_req_object_handlers.read_property = Some(
+    (*event_http_req_object_handlers.as_ptr()).read_property = Some(
         php_event_http_req_read_property
            ,
     );
-    event_http_req_object_handlers.write_property = Some(
+    (*event_http_req_object_handlers.as_ptr()).write_property = Some(
         php_event_http_req_write_property
            ,
     );
-    event_http_req_object_handlers.get_property_ptr_ptr = Some(
+    (*event_http_req_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_http_req_get_property_ptr_ptr
            ,
     );
-    event_http_req_object_handlers.has_property = Some(
+    (*event_http_req_object_handlers.as_ptr()).has_property = Some(
         php_event_http_req_has_property
            ,
     );
-    event_http_req_object_handlers.get_debug_info = Some(
+    (*event_http_req_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_http_req_get_debug_info
            ,
     );
-    event_http_req_object_handlers.get_properties = Some(
+    (*event_http_req_object_handlers.as_ptr()).get_properties = Some(
         php_event_http_req_get_properties
            ,
     );
     memcpy(
-        &raw mut event_util_object_handlers as *mut ::core::ffi::c_void,
+        event_util_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_util_object_handlers.clone_obj = None;
+    (*event_util_object_handlers.as_ptr()).clone_obj = None;
     memcpy(
-        &raw mut event_ssl_context_object_handlers as *mut ::core::ffi::c_void,
+        event_ssl_context_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    event_ssl_context_object_handlers.offset = 32 as ::core::ffi::c_ulong
+    (*event_ssl_context_object_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    event_ssl_context_object_handlers.get_gc = Some(
+    (*event_ssl_context_object_handlers.as_ptr()).get_gc = Some(
         get_gc
            ,
     );
-    event_ssl_context_object_handlers.clone_obj = None;
-    event_ssl_context_object_handlers.free_obj = Some(
+    (*event_ssl_context_object_handlers.as_ptr()).clone_obj = None;
+    (*event_ssl_context_object_handlers.as_ptr()).free_obj = Some(
         php_event_ssl_context_free_obj,
     );
-    event_ssl_context_object_handlers.dtor_obj = Some(
+    (*event_ssl_context_object_handlers.as_ptr()).dtor_obj = Some(
         php_event_ssl_context_dtor_obj,
     );
-    event_ssl_context_object_handlers.read_property = Some(
+    (*event_ssl_context_object_handlers.as_ptr()).read_property = Some(
         php_event_ssl_context_read_property
            ,
     );
-    event_ssl_context_object_handlers.write_property = Some(
+    (*event_ssl_context_object_handlers.as_ptr()).write_property = Some(
         php_event_ssl_context_write_property
            ,
     );
-    event_ssl_context_object_handlers.get_property_ptr_ptr = Some(
+    (*event_ssl_context_object_handlers.as_ptr()).get_property_ptr_ptr = Some(
         php_event_ssl_context_get_property_ptr_ptr
            ,
     );
-    event_ssl_context_object_handlers.has_property = Some(
+    (*event_ssl_context_object_handlers.as_ptr()).has_property = Some(
         php_event_ssl_context_has_property
            ,
     );
-    event_ssl_context_object_handlers.get_debug_info = Some(
+    (*event_ssl_context_object_handlers.as_ptr()).get_debug_info = Some(
         php_event_ssl_context_get_debug_info
            ,
     );
-    event_ssl_context_object_handlers.get_properties = Some(
+    (*event_ssl_context_object_handlers.as_ptr()).get_properties = Some(
         php_event_ssl_context_get_properties
            ,
     );

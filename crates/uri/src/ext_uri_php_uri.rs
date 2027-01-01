@@ -633,7 +633,7 @@ pub static php_uri_ce_invalid_uri_exception: php_zend_helpers::SyncCell<*mut zen
 pub static php_uri_ce_whatwg_invalid_url_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static php_uri_ce_whatwg_url_validation_error_type: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static php_uri_ce_whatwg_url_validation_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut object_handlers_rfc3986_uri: zend_object_handlers = _zend_object_handlers {
+static object_handlers_rfc3986_uri: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -660,8 +660,8 @@ static mut object_handlers_rfc3986_uri: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut object_handlers_whatwg_uri: zend_object_handlers = _zend_object_handlers {
+});
+static object_handlers_whatwg_uri: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -688,7 +688,7 @@ static mut object_handlers_whatwg_uri: zend_object_handlers = _zend_object_handl
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 static uri_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"lexbor\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3591,16 +3591,16 @@ pub unsafe fn zm_startup_uri(
            ,
     )
        ;
-    (*php_uri_ce_rfc3986_uri.get()).default_object_handlers = &raw mut object_handlers_rfc3986_uri;
+    (*php_uri_ce_rfc3986_uri.get()).default_object_handlers = object_handlers_rfc3986_uri.as_ptr();
     memcpy(
-        &raw mut object_handlers_rfc3986_uri as *mut ::core::ffi::c_void,
+        object_handlers_rfc3986_uri.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    object_handlers_rfc3986_uri.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    object_handlers_rfc3986_uri.free_obj =
+    (*object_handlers_rfc3986_uri.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*object_handlers_rfc3986_uri.as_ptr()).free_obj =
         Some(php_uri_object_handler_free);
-    object_handlers_rfc3986_uri.clone_obj = Some(
+    (*object_handlers_rfc3986_uri.as_ptr()).clone_obj = Some(
         php_uri_object_handler_clone,
     );
     php_uri_ce_whatwg_url.set(register_class_Uri_WhatWg_Url());
@@ -3609,16 +3609,16 @@ pub unsafe fn zm_startup_uri(
            ,
     )
        ;
-    (*php_uri_ce_whatwg_url.get()).default_object_handlers = &raw mut object_handlers_whatwg_uri;
+    (*php_uri_ce_whatwg_url.get()).default_object_handlers = object_handlers_whatwg_uri.as_ptr();
     memcpy(
-        &raw mut object_handlers_whatwg_uri as *mut ::core::ffi::c_void,
+        object_handlers_whatwg_uri.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    object_handlers_whatwg_uri.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    object_handlers_whatwg_uri.free_obj =
+    (*object_handlers_whatwg_uri.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*object_handlers_whatwg_uri.as_ptr()).free_obj =
         Some(php_uri_object_handler_free);
-    object_handlers_whatwg_uri.clone_obj = Some(
+    (*object_handlers_whatwg_uri.as_ptr()).clone_obj = Some(
         php_uri_object_handler_clone,
     );
     php_uri_ce_comparison_mode.set(register_class_Uri_UriComparisonMode());

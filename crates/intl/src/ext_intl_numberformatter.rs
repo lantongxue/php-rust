@@ -179,14 +179,14 @@ extern "C" {
 }
 
 pub static mut NumberFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
-static mut NUMBERFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {
+static NUMBERFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
     free_obj: None,
     dtor_obj: None,
     clone_obj: None,
     rest: [::core::ptr::null_mut(); 22],
-};
+});
 
 fn unum_of(nfo: &mut intl_object_layout) -> *mut UNumberFormat {
     (*nfo).handle as *mut UNumberFormat
@@ -1122,15 +1122,15 @@ pub unsafe fn formatter_register_class() {
     add_deprecated_since_83(type_currency);
     (*ce).create_object = Some(numberformatter_object_create);
     (*ce).default_object_handlers =
-        &raw const NUMBERFORMATTER_HANDLERS as *const ::core::ffi::c_void;
+        (NUMBERFORMATTER_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
-        &raw mut NUMBERFORMATTER_HANDLERS,
+        NUMBERFORMATTER_HANDLERS.as_ptr(),
         1,
     );
-    NUMBERFORMATTER_HANDLERS.offset = INTL_OBJECT_ZO_OFFSET as i32;
-    NUMBERFORMATTER_HANDLERS.clone_obj = Some(numberformatter_object_clone);
-    NUMBERFORMATTER_HANDLERS.free_obj = Some(numberformatter_object_free);
+    (*NUMBERFORMATTER_HANDLERS.as_ptr()).offset = INTL_OBJECT_ZO_OFFSET as i32;
+    (*NUMBERFORMATTER_HANDLERS.as_ptr()).clone_obj = Some(numberformatter_object_clone);
+    (*NUMBERFORMATTER_HANDLERS.as_ptr()).free_obj = Some(numberformatter_object_free);
 }
 pub static ARGINFO_CLASS_NUMBERFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),

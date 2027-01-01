@@ -19,14 +19,14 @@ use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
 
 pub static Collator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
-static mut COLLATOR_HANDLERS: zend_object_handlers = zend_object_handlers {
+static COLLATOR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
     offset: 0,
     _pad: 0,
     free_obj: None,
     dtor_obj: None,
     clone_obj: None,
     rest: [::core::ptr::null_mut(); 22],
-};
+});
 
 unsafe fn collator_objects_free(object: *mut ::core::ffi::c_void) {
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
@@ -254,14 +254,14 @@ pub unsafe fn collator_register_Collator_symbols(module_number: ::core::ffi::c_i
     Collator_ce_ptr.set(register_class_collator());
     (*Collator_ce_ptr.get()).create_object = Some(collator_object_create);
     (*Collator_ce_ptr.get()).default_object_handlers =
-        &raw const COLLATOR_HANDLERS as *const ::core::ffi::c_void;
+        (COLLATOR_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
         &raw const std_object_handlers as *const _,
-        &raw mut COLLATOR_HANDLERS,
+        COLLATOR_HANDLERS.as_ptr(),
         1,
     );
     // Collator has no usable clone semantics
-    COLLATOR_HANDLERS.offset = INTL_OBJECT_ZO_OFFSET as i32;
-    COLLATOR_HANDLERS.clone_obj = None;
-    COLLATOR_HANDLERS.free_obj = Some(collator_objects_free);
+    (*COLLATOR_HANDLERS.as_ptr()).offset = INTL_OBJECT_ZO_OFFSET as i32;
+    (*COLLATOR_HANDLERS.as_ptr()).clone_obj = None;
+    (*COLLATOR_HANDLERS.as_ptr()).free_obj = Some(collator_objects_free);
 }

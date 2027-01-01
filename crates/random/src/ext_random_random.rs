@@ -624,7 +624,7 @@ pub static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut random_ce_Random_RandomException: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut random_engine_mt19937_object_handlers: zend_object_handlers = _zend_object_handlers {
+static random_engine_mt19937_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -651,9 +651,8 @@ static mut random_engine_mt19937_object_handlers: zend_object_handlers = _zend_o
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut random_engine_pcgoneseq128xslrr64_object_handlers: zend_object_handlers =
-    _zend_object_handlers {
+});
+static random_engine_pcgoneseq128xslrr64_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
         offset: 0,
         free_obj: None,
         dtor_obj: None,
@@ -680,9 +679,8 @@ static mut random_engine_pcgoneseq128xslrr64_object_handlers: zend_object_handle
         do_operation: None,
         compare: None,
         get_properties_for: None,
-    };
-static mut random_engine_xoshiro256starstar_object_handlers: zend_object_handlers =
-    _zend_object_handlers {
+    });
+static random_engine_xoshiro256starstar_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
         offset: 0,
         free_obj: None,
         dtor_obj: None,
@@ -709,8 +707,8 @@ static mut random_engine_xoshiro256starstar_object_handlers: zend_object_handler
         do_operation: None,
         compare: None,
         get_properties_for: None,
-    };
-static mut random_engine_secure_object_handlers: zend_object_handlers = _zend_object_handlers {
+    });
+static random_engine_secure_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -737,8 +735,8 @@ static mut random_engine_secure_object_handlers: zend_object_handlers = _zend_ob
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut random_randomizer_object_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static random_randomizer_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -765,7 +763,7 @@ static mut random_randomizer_object_handlers: zend_object_handlers = _zend_objec
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub unsafe fn php_random_range32(
     mut engine: php_random_algo_with_state,
     mut umax: uint32_t,
@@ -1986,16 +1984,16 @@ pub unsafe fn random_register_classes() {
     )
        ;
     (*random_ce_Random_Engine_Mt19937.get()).default_object_handlers =
-        &raw mut random_engine_mt19937_object_handlers;
+        random_engine_mt19937_object_handlers.as_ptr();
     memcpy(
-        &raw mut random_engine_mt19937_object_handlers as *mut ::core::ffi::c_void,
+        random_engine_mt19937_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    random_engine_mt19937_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    random_engine_mt19937_object_handlers.free_obj =
+    (*random_engine_mt19937_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*random_engine_mt19937_object_handlers.as_ptr()).free_obj =
         Some(php_random_engine_common_free_object);
-    random_engine_mt19937_object_handlers.clone_obj = Some(
+    (*random_engine_mt19937_object_handlers.as_ptr()).clone_obj = Some(
         php_random_engine_common_clone_object
            ,
     );
@@ -2008,17 +2006,17 @@ pub unsafe fn random_register_classes() {
     )
        ;
     (*random_ce_Random_Engine_PcgOneseq128XslRr64.get()).default_object_handlers =
-        &raw mut random_engine_pcgoneseq128xslrr64_object_handlers;
+        random_engine_pcgoneseq128xslrr64_object_handlers.as_ptr();
     memcpy(
-        &raw mut random_engine_pcgoneseq128xslrr64_object_handlers as *mut ::core::ffi::c_void,
+        random_engine_pcgoneseq128xslrr64_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    random_engine_pcgoneseq128xslrr64_object_handlers.offset =
+    (*random_engine_pcgoneseq128xslrr64_object_handlers.as_ptr()).offset =
         16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    random_engine_pcgoneseq128xslrr64_object_handlers.free_obj =
+    (*random_engine_pcgoneseq128xslrr64_object_handlers.as_ptr()).free_obj =
         Some(php_random_engine_common_free_object);
-    random_engine_pcgoneseq128xslrr64_object_handlers.clone_obj = Some(
+    (*random_engine_pcgoneseq128xslrr64_object_handlers.as_ptr()).clone_obj = Some(
         php_random_engine_common_clone_object
            ,
     );
@@ -2031,17 +2029,17 @@ pub unsafe fn random_register_classes() {
     )
        ;
     (*random_ce_Random_Engine_Xoshiro256StarStar.get()).default_object_handlers =
-        &raw mut random_engine_xoshiro256starstar_object_handlers;
+        random_engine_xoshiro256starstar_object_handlers.as_ptr();
     memcpy(
-        &raw mut random_engine_xoshiro256starstar_object_handlers as *mut ::core::ffi::c_void,
+        random_engine_xoshiro256starstar_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    random_engine_xoshiro256starstar_object_handlers.offset =
+    (*random_engine_xoshiro256starstar_object_handlers.as_ptr()).offset =
         16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    random_engine_xoshiro256starstar_object_handlers.free_obj =
+    (*random_engine_xoshiro256starstar_object_handlers.as_ptr()).free_obj =
         Some(php_random_engine_common_free_object);
-    random_engine_xoshiro256starstar_object_handlers.clone_obj = Some(
+    (*random_engine_xoshiro256starstar_object_handlers.as_ptr()).clone_obj = Some(
         php_random_engine_common_clone_object
            ,
     );
@@ -2054,16 +2052,16 @@ pub unsafe fn random_register_classes() {
     )
        ;
     (*random_ce_Random_Engine_Secure.get()).default_object_handlers =
-        &raw mut random_engine_secure_object_handlers;
+        random_engine_secure_object_handlers.as_ptr();
     memcpy(
-        &raw mut random_engine_secure_object_handlers as *mut ::core::ffi::c_void,
+        random_engine_secure_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    random_engine_secure_object_handlers.offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    random_engine_secure_object_handlers.free_obj =
+    (*random_engine_secure_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*random_engine_secure_object_handlers.as_ptr()).free_obj =
         Some(php_random_engine_common_free_object);
-    random_engine_secure_object_handlers.clone_obj = None;
+    (*random_engine_secure_object_handlers.as_ptr()).clone_obj = None;
     random_ce_Random_Randomizer.set(register_class_Random_Randomizer());
     (*random_ce_Random_Randomizer.get())
         .c2rust_unnamed_0
@@ -2073,16 +2071,16 @@ pub unsafe fn random_register_classes() {
     )
        ;
     (*random_ce_Random_Randomizer.get()).default_object_handlers =
-        &raw mut random_randomizer_object_handlers;
+        random_randomizer_object_handlers.as_ptr();
     memcpy(
-        &raw mut random_randomizer_object_handlers as *mut ::core::ffi::c_void,
+        random_randomizer_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    random_randomizer_object_handlers.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    random_randomizer_object_handlers.free_obj =
+    (*random_randomizer_object_handlers.as_ptr()).offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*random_randomizer_object_handlers.as_ptr()).free_obj =
         Some(randomizer_free_obj);
-    random_randomizer_object_handlers.clone_obj = None;
+    (*random_randomizer_object_handlers.as_ptr()).clone_obj = None;
     random_ce_Random_IntervalBoundary.set(register_class_Random_IntervalBoundary());
 }
 

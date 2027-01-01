@@ -1298,7 +1298,7 @@ unsafe fn reflection_object_from_obj(
     return (obj as *mut ::core::ffi::c_char).offset(-(40 as ::core::ffi::c_ulong as isize))
         as *mut reflection_object;
 }
-static mut reflection_object_handlers: zend_object_handlers = _zend_object_handlers {
+static reflection_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1325,7 +1325,7 @@ static mut reflection_object_handlers: zend_object_handlers = _zend_object_handl
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline(always)]
 unsafe fn prop_get_flags(mut ref_0: *const property_reference) -> uint32_t {
     return if php_zend_type_core::ptr_is_present((*ref_0).prop.is_null()) {
@@ -20198,19 +20198,19 @@ pub unsafe fn zm_startup_reflection(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     memcpy(
-        &raw mut reflection_object_handlers as *mut ::core::ffi::c_void,
+        reflection_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    reflection_object_handlers.offset = 40 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    reflection_object_handlers.free_obj =
+    (*reflection_object_handlers.as_ptr()).offset = 40 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*reflection_object_handlers.as_ptr()).free_obj =
         Some(reflection_free_objects_storage);
-    reflection_object_handlers.clone_obj = None;
-    reflection_object_handlers.write_property = Some(
+    (*reflection_object_handlers.as_ptr()).clone_obj = None;
+    (*reflection_object_handlers.as_ptr()).write_property = Some(
         _reflection_write_property
            ,
     );
-    reflection_object_handlers.get_gc = Some(
+    (*reflection_object_handlers.as_ptr()).get_gc = Some(
         reflection_get_gc
            ,
     );
@@ -20219,7 +20219,7 @@ pub unsafe fn zm_startup_reflection(
     reflector_ptr.set(register_class_Reflector(zend_ce_stringable));
     reflection_function_abstract_ptr.set(register_class_ReflectionFunctionAbstract(reflector_ptr.get()));
     (*reflection_function_abstract_ptr.get()).default_object_handlers =
-        &raw mut reflection_object_handlers;
+        reflection_object_handlers.as_ptr();
     (*reflection_function_abstract_ptr.get())
         .c2rust_unnamed_0
         .create_object = Some(
@@ -20231,37 +20231,37 @@ pub unsafe fn zm_startup_reflection(
         reflection_objects_new,
     )
        ;
-    (*reflection_function_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_function_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_generator_ptr.set(register_class_ReflectionGenerator());
     (*reflection_generator_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_generator_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_generator_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_parameter_ptr.set(register_class_ReflectionParameter(reflector_ptr.get()));
     (*reflection_parameter_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_parameter_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_parameter_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_type_ptr.set(register_class_ReflectionType(zend_ce_stringable));
     (*reflection_type_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_type_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_type_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_named_type_ptr.set(register_class_ReflectionNamedType(reflection_type_ptr.get()));
     (*reflection_named_type_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_named_type_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_named_type_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_union_type_ptr.set(register_class_ReflectionUnionType(reflection_type_ptr.get()));
     (*reflection_union_type_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_union_type_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_union_type_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_intersection_type_ptr.set(register_class_ReflectionIntersectionType(reflection_type_ptr.get()));
     (*reflection_intersection_type_ptr.get())
         .c2rust_unnamed_0
@@ -20270,31 +20270,31 @@ pub unsafe fn zm_startup_reflection(
     )
        ;
     (*reflection_intersection_type_ptr.get()).default_object_handlers =
-        &raw mut reflection_object_handlers;
+        reflection_object_handlers.as_ptr();
     reflection_method_ptr.set(register_class_ReflectionMethod(reflection_function_abstract_ptr.get()));
     (*reflection_method_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_method_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_method_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_class_ptr.set(register_class_ReflectionClass(reflector_ptr.get()));
     (*reflection_class_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_class_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_class_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_object_ptr.set(register_class_ReflectionObject(reflection_class_ptr.get()));
     (*reflection_object_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_object_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_object_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_property_ptr.set(register_class_ReflectionProperty(reflector_ptr.get()));
     (*reflection_property_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_property_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_property_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_class_constant_ptr.set(register_class_ReflectionClassConstant(reflector_ptr.get()));
     (*reflection_class_constant_ptr.get())
         .c2rust_unnamed_0
@@ -20302,13 +20302,13 @@ pub unsafe fn zm_startup_reflection(
         reflection_objects_new,
     )
        ;
-    (*reflection_class_constant_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_class_constant_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_extension_ptr.set(register_class_ReflectionExtension(reflector_ptr.get()));
     (*reflection_extension_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_extension_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_extension_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_zend_extension_ptr.set(register_class_ReflectionZendExtension(reflector_ptr.get()));
     (*reflection_zend_extension_ptr.get())
         .c2rust_unnamed_0
@@ -20316,25 +20316,25 @@ pub unsafe fn zm_startup_reflection(
         reflection_objects_new,
     )
        ;
-    (*reflection_zend_extension_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_zend_extension_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_reference_ptr.set(register_class_ReflectionReference());
     (*reflection_reference_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_reference_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_reference_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_attribute_ptr.set(register_class_ReflectionAttribute(reflector_ptr.get()));
     (*reflection_attribute_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_attribute_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_attribute_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_enum_ptr.set(register_class_ReflectionEnum(reflection_class_ptr.get()));
     (*reflection_enum_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_enum_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_enum_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_enum_unit_case_ptr.set(register_class_ReflectionEnumUnitCase(reflection_class_constant_ptr.get()));
     (*reflection_enum_unit_case_ptr.get())
         .c2rust_unnamed_0
@@ -20342,7 +20342,7 @@ pub unsafe fn zm_startup_reflection(
         reflection_objects_new,
     )
        ;
-    (*reflection_enum_unit_case_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_enum_unit_case_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_enum_backed_case_ptr.set(register_class_ReflectionEnumBackedCase(reflection_enum_unit_case_ptr.get()));
     (*reflection_enum_backed_case_ptr.get())
         .c2rust_unnamed_0
@@ -20351,19 +20351,19 @@ pub unsafe fn zm_startup_reflection(
     )
        ;
     (*reflection_enum_backed_case_ptr.get()).default_object_handlers =
-        &raw mut reflection_object_handlers;
+        reflection_object_handlers.as_ptr();
     reflection_fiber_ptr.set(register_class_ReflectionFiber());
     (*reflection_fiber_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_fiber_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_fiber_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_constant_ptr.set(register_class_ReflectionConstant(reflector_ptr.get()));
     (*reflection_constant_ptr.get()).c2rust_unnamed_0.create_object = Some(
         reflection_objects_new,
     )
        ;
-    (*reflection_constant_ptr.get()).default_object_handlers = &raw mut reflection_object_handlers;
+    (*reflection_constant_ptr.get()).default_object_handlers = reflection_object_handlers.as_ptr();
     reflection_property_hook_type_ptr.set(register_class_PropertyHookType());
     reflection_globals.key_initialized = false;
     return SUCCESS;

@@ -31,7 +31,7 @@ const CONV_ZO_OFFSET: usize = 120;
 const CONV_OBJECT_SIZE: usize = 176;
 
 static UConverter_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
-static mut CONV_HANDLERS: zend_object_handlers = handlers_box();
+static CONV_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(handlers_box());
 
 fn conv_from_zo(zo: *mut ::core::ffi::c_void) -> *mut converter_layout {
     (zo as *mut u8).wrapping_sub(CONV_ZO_OFFSET) as *mut converter_layout
@@ -1235,7 +1235,7 @@ unsafe fn conv_create_object(
     let objval = obj as *mut converter_layout;
     intl_error_init(conv_err(objval));
     let zo = obj.add(CONV_ZO_OFFSET);
-    set_handlers(zo, &raw const CONV_HANDLERS);
+    set_handlers(zo, (CONV_HANDLERS.as_ptr() as *const _));
     resolve_callback(
         &raw mut (*objval).to_cache,
         zo as *mut ::core::ffi::c_void,
@@ -1289,9 +1289,9 @@ pub unsafe fn php_converter_minit(
         declare_long_const(ce, name, *value);
     }
     (*ce).create_object = Some(conv_create_object);
-    (*ce).default_object_handlers = &raw const CONV_HANDLERS as *const ::core::ffi::c_void;
+    (*ce).default_object_handlers = (CONV_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     init_handlers(
-        &raw mut CONV_HANDLERS,
+        CONV_HANDLERS.as_ptr(),
         CONV_ZO_OFFSET as i32,
         Some(conv_free_obj),
         None,

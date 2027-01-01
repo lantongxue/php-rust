@@ -1137,7 +1137,7 @@ static tidy_ce_node: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zen
     as *mut zend_class_entry);
 static tidy_ce_doc: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
-static mut tidy_object_handlers_doc: zend_object_handlers = _zend_object_handlers {
+static tidy_object_handlers_doc: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1164,8 +1164,8 @@ static mut tidy_object_handlers_doc: zend_object_handlers = _zend_object_handler
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut tidy_object_handlers_node: zend_object_handlers = _zend_object_handlers {
+});
+static tidy_object_handlers_node: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1192,7 +1192,7 @@ static mut tidy_object_handlers_node: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[no_mangle]
 pub static mut tidy_module_entry: zend_module_entry = {
     _zend_module_entry {
@@ -2198,12 +2198,12 @@ unsafe fn tidy_object_new(
 unsafe fn tidy_object_new_node(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    return tidy_object_new(class_type, &raw mut tidy_object_handlers_node, is_node);
+    return tidy_object_new(class_type, tidy_object_handlers_node.as_ptr(), is_node);
 }
 unsafe fn tidy_object_new_doc(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
-    return tidy_object_new(class_type, &raw mut tidy_object_handlers_doc, is_doc);
+    return tidy_object_new(class_type, tidy_object_handlers_doc.as_ptr(), is_doc);
 }
 unsafe fn tidy_doc_cast_handler(
     mut in_0: *mut zend_object,
@@ -2883,36 +2883,36 @@ pub unsafe fn zm_startup_tidy(
            ,
     );
     memcpy(
-        &raw mut tidy_object_handlers_doc as *mut ::core::ffi::c_void,
+        tidy_object_handlers_doc.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    tidy_object_handlers_doc.clone_obj = None;
+    (*tidy_object_handlers_doc.as_ptr()).clone_obj = None;
     tidy_ce_node.set(register_class_tidyNode());
     (*tidy_ce_node.get()).c2rust_unnamed_0.create_object = Some(
         tidy_object_new_node
            ,
     );
     memcpy(
-        &raw mut tidy_object_handlers_node as *mut ::core::ffi::c_void,
+        tidy_object_handlers_node.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    tidy_object_handlers_node.clone_obj = None;
-    tidy_object_handlers_doc.cast_object = Some(
+    (*tidy_object_handlers_node.as_ptr()).clone_obj = None;
+    (*tidy_object_handlers_doc.as_ptr()).cast_object = Some(
         tidy_doc_cast_handler
            ,
     );
-    tidy_object_handlers_node.cast_object = Some(
+    (*tidy_object_handlers_node.as_ptr()).cast_object = Some(
         tidy_node_cast_handler
            ,
     );
-    tidy_object_handlers_doc.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    tidy_object_handlers_node.offset = tidy_object_handlers_doc.offset;
-    tidy_object_handlers_doc.free_obj = Some(
+    (*tidy_object_handlers_doc.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*tidy_object_handlers_node.as_ptr()).offset = (*tidy_object_handlers_doc.as_ptr()).offset;
+    (*tidy_object_handlers_doc.as_ptr()).free_obj = Some(
         tidy_object_free_storage,
     );
-    tidy_object_handlers_node.free_obj = tidy_object_handlers_doc.free_obj;
+    (*tidy_object_handlers_node.as_ptr()).free_obj = (*tidy_object_handlers_doc.as_ptr()).free_obj;
     register_tidy_symbols(module_number);
     php_output_handler_alias_register(
         b"ob_tidyhandler\0" as *const u8 as *const ::core::ffi::c_char,

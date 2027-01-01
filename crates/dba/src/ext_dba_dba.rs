@@ -1275,7 +1275,7 @@ static le_pdb: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers
 static dba_connection_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut dba_connection_object_handlers: zend_object_handlers = _zend_object_handlers {
+static dba_connection_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1302,7 +1302,7 @@ static mut dba_connection_object_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn dba_close_info(mut info: *mut dba_info) {
     if php_zend_type_core::ptr_is_present((*info).hnd.is_null()) {
         (*(*info).hnd).close.expect("non-null function pointer")(info);
@@ -1577,27 +1577,27 @@ pub unsafe fn zm_startup_dba(
         dba_connection_create_object
            ,
     );
-    (*dba_connection_ce.get()).default_object_handlers = &raw mut dba_connection_object_handlers;
+    (*dba_connection_ce.get()).default_object_handlers = dba_connection_object_handlers.as_ptr();
     memcpy(
-        &raw mut dba_connection_object_handlers as *mut ::core::ffi::c_void,
+        dba_connection_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    dba_connection_object_handlers.offset = 16 as ::core::ffi::c_ulong
+    (*dba_connection_object_handlers.as_ptr()).offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
-    dba_connection_object_handlers.free_obj = Some(
+    (*dba_connection_object_handlers.as_ptr()).free_obj = Some(
         dba_connection_free_obj,
     );
-    dba_connection_object_handlers.get_constructor = Some(
+    (*dba_connection_object_handlers.as_ptr()).get_constructor = Some(
         dba_connection_get_constructor
            ,
     );
-    dba_connection_object_handlers.clone_obj = None;
-    dba_connection_object_handlers.cast_object = Some(
+    (*dba_connection_object_handlers.as_ptr()).clone_obj = None;
+    (*dba_connection_object_handlers.as_ptr()).cast_object = Some(
         dba_connection_cast_object
            ,
     );
-    dba_connection_object_handlers.compare = Some(
+    (*dba_connection_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

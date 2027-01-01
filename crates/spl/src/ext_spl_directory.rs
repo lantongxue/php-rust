@@ -733,7 +733,7 @@ use php_zend_helpers::zend_call_method_with_0_params;
 use php_zend_helpers::zend_call_method_with_1_params;
 
 use crate::ext_spl_array::zend_call_method_with_2_params as zend_call_method_with_2_params;
-static mut spl_filesystem_object_handlers: zend_object_handlers = _zend_object_handlers {
+static spl_filesystem_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -760,8 +760,8 @@ static mut spl_filesystem_object_handlers: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut spl_filesystem_object_check_handlers: zend_object_handlers = _zend_object_handlers {
+});
+static spl_filesystem_object_check_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -788,7 +788,7 @@ static mut spl_filesystem_object_check_handlers: zend_object_handlers = _zend_ob
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub static mut spl_ce_SplFileInfo: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static spl_ce_DirectoryIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -6075,19 +6075,19 @@ pub unsafe fn zm_startup_spl_directory(
            ,
     )
        ;
-    (*spl_ce_SplFileInfo).default_object_handlers = &raw mut spl_filesystem_object_handlers;
+    (*spl_ce_SplFileInfo).default_object_handlers = spl_filesystem_object_handlers.as_ptr();
     memcpy(
-        &raw mut spl_filesystem_object_handlers as *mut ::core::ffi::c_void,
+        spl_filesystem_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_filesystem_object_handlers.offset = 4224 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    spl_filesystem_object_handlers.clone_obj = Some(
+    (*spl_filesystem_object_handlers.as_ptr()).offset = 4224 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*spl_filesystem_object_handlers.as_ptr()).clone_obj = Some(
         spl_filesystem_object_clone,
     );
-    spl_filesystem_object_handlers.dtor_obj =
+    (*spl_filesystem_object_handlers.as_ptr()).dtor_obj =
         Some(spl_filesystem_object_destroy_object);
-    spl_filesystem_object_handlers.free_obj =
+    (*spl_filesystem_object_handlers.as_ptr()).free_obj =
         Some(spl_filesystem_object_free_storage);
     spl_ce_DirectoryIterator.set(register_class_DirectoryIterator(spl_ce_SplFileInfo, spl_ce_SeekableIterator.get()));
     (*spl_ce_DirectoryIterator.get()).c2rust_unnamed_0.create_object = Some(
@@ -6123,12 +6123,12 @@ pub unsafe fn zm_startup_spl_directory(
     )
        ;
     memcpy(
-        &raw mut spl_filesystem_object_check_handlers as *mut ::core::ffi::c_void,
-        &raw mut spl_filesystem_object_handlers as *const ::core::ffi::c_void,
+        spl_filesystem_object_check_handlers.as_ptr() as *mut ::core::ffi::c_void,
+        spl_filesystem_object_handlers.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_filesystem_object_check_handlers.clone_obj = None;
-    spl_filesystem_object_check_handlers.get_method = Some(
+    (*spl_filesystem_object_check_handlers.as_ptr()).clone_obj = None;
+    (*spl_filesystem_object_check_handlers.as_ptr()).get_method = Some(
         spl_filesystem_object_get_method_check
            ,
     );
@@ -6138,13 +6138,13 @@ pub unsafe fn zm_startup_spl_directory(
            ,
     )
        ;
-    (*spl_ce_GlobIterator.get()).default_object_handlers = &raw mut spl_filesystem_object_check_handlers;
+    (*spl_ce_GlobIterator.get()).default_object_handlers = spl_filesystem_object_check_handlers.as_ptr();
     spl_ce_SplFileObject.set(register_class_SplFileObject(
         spl_ce_SplFileInfo,
         spl_ce_RecursiveIterator,
         spl_ce_SeekableIterator.get(),
     ));
-    (*spl_ce_SplFileObject.get()).default_object_handlers = &raw mut spl_filesystem_object_check_handlers;
+    (*spl_ce_SplFileObject.get()).default_object_handlers = spl_filesystem_object_check_handlers.as_ptr();
     (*spl_ce_SplFileObject.get()).c2rust_unnamed_0.create_object = Some(
         spl_filesystem_object_new
            ,

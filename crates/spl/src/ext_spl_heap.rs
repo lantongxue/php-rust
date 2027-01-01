@@ -560,7 +560,7 @@ use crate::ext_spl_array::zend_call_method_with_2_params as zend_call_method_wit
 pub const PTR_HEAP_BLOCK_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const SPL_HEAP_CORRUPTED: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const SPL_HEAP_WRITE_LOCKED: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-static mut spl_handler_SplHeap: zend_object_handlers = _zend_object_handlers {
+static spl_handler_SplHeap: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -587,8 +587,8 @@ static mut spl_handler_SplHeap: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut spl_handler_SplPriorityQueue: zend_object_handlers = _zend_object_handlers {
+});
+static spl_handler_SplPriorityQueue: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -615,7 +615,7 @@ static mut spl_handler_SplPriorityQueue: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 pub static spl_ce_SplHeap: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_SplMaxHeap: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static spl_ce_SplMinHeap: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -3251,29 +3251,29 @@ pub unsafe fn zm_startup_spl_heap(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplHeap.get()).default_object_handlers = &raw mut spl_handler_SplHeap;
+    (*spl_ce_SplHeap.get()).default_object_handlers = spl_handler_SplHeap.as_ptr();
     (*spl_ce_SplHeap.get()).get_iterator = Some(
         spl_heap_get_iterator
            ,
     )
        ;
     memcpy(
-        &raw mut spl_handler_SplHeap as *mut ::core::ffi::c_void,
+        spl_handler_SplHeap.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_handler_SplHeap.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    spl_handler_SplHeap.clone_obj =
+    (*spl_handler_SplHeap.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*spl_handler_SplHeap.as_ptr()).clone_obj =
         Some(spl_heap_object_clone);
-    spl_handler_SplHeap.count_elements = Some(
+    (*spl_handler_SplHeap.as_ptr()).count_elements = Some(
         spl_heap_object_count_elements
            ,
     );
-    spl_handler_SplHeap.get_gc = Some(
+    (*spl_handler_SplHeap.as_ptr()).get_gc = Some(
         spl_heap_object_get_gc
            ,
     );
-    spl_handler_SplHeap.free_obj =
+    (*spl_handler_SplHeap.as_ptr()).free_obj =
         Some(spl_heap_object_free_storage);
     spl_ce_SplMinHeap.set(register_class_SplMinHeap(spl_ce_SplHeap.get()));
     (*spl_ce_SplMinHeap.get()).c2rust_unnamed_0.create_object = Some(
@@ -3300,29 +3300,29 @@ pub unsafe fn zm_startup_spl_heap(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplPriorityQueue.get()).default_object_handlers = &raw mut spl_handler_SplPriorityQueue;
+    (*spl_ce_SplPriorityQueue.get()).default_object_handlers = spl_handler_SplPriorityQueue.as_ptr();
     (*spl_ce_SplPriorityQueue.get()).get_iterator = Some(
         spl_pqueue_get_iterator
            ,
     )
        ;
     memcpy(
-        &raw mut spl_handler_SplPriorityQueue as *mut ::core::ffi::c_void,
+        spl_handler_SplPriorityQueue.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    spl_handler_SplPriorityQueue.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    spl_handler_SplPriorityQueue.clone_obj =
+    (*spl_handler_SplPriorityQueue.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*spl_handler_SplPriorityQueue.as_ptr()).clone_obj =
         Some(spl_heap_object_clone);
-    spl_handler_SplPriorityQueue.count_elements = Some(
+    (*spl_handler_SplPriorityQueue.as_ptr()).count_elements = Some(
         spl_heap_object_count_elements
            ,
     );
-    spl_handler_SplPriorityQueue.get_gc = Some(
+    (*spl_handler_SplPriorityQueue.as_ptr()).get_gc = Some(
         spl_pqueue_object_get_gc
            ,
     );
-    spl_handler_SplPriorityQueue.free_obj =
+    (*spl_handler_SplPriorityQueue.as_ptr()).free_obj =
         Some(spl_heap_object_free_storage);
     return SUCCESS;
 }

@@ -1197,7 +1197,7 @@ pub unsafe extern "C" fn php_date_get_timezone_ce() -> *mut zend_class_entry {
 }
 
 
-static mut date_object_handlers_date: zend_object_handlers = _zend_object_handlers {
+static date_object_handlers_date: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1224,8 +1224,8 @@ static mut date_object_handlers_date: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut date_object_handlers_immutable: zend_object_handlers = _zend_object_handlers {
+});
+static date_object_handlers_immutable: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1252,8 +1252,8 @@ static mut date_object_handlers_immutable: zend_object_handlers = _zend_object_h
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut date_object_handlers_timezone: zend_object_handlers = _zend_object_handlers {
+});
+static date_object_handlers_timezone: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1280,8 +1280,8 @@ static mut date_object_handlers_timezone: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut date_object_handlers_interval: zend_object_handlers = _zend_object_handlers {
+});
+static date_object_handlers_interval: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1308,8 +1308,8 @@ static mut date_object_handlers_interval: zend_object_handlers = _zend_object_ha
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
-static mut date_object_handlers_period: zend_object_handlers = _zend_object_handlers {
+});
+static date_object_handlers_period: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1336,7 +1336,7 @@ static mut date_object_handlers_period: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn date_throw_uninitialized_error(mut ce: *mut zend_class_entry) {
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
         zend_throw_error(
@@ -4783,26 +4783,26 @@ pub unsafe fn date_register_classes() {
         date_object_new_date,
     )
        ;
-    (*date_ce_date.get()).default_object_handlers = &raw mut date_object_handlers_date;
+    (*date_ce_date.get()).default_object_handlers = date_object_handlers_date.as_ptr();
     memcpy(
-        &raw mut date_object_handlers_date as *mut ::core::ffi::c_void,
+        date_object_handlers_date.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    date_object_handlers_date.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    date_object_handlers_date.free_obj =
+    (*date_object_handlers_date.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*date_object_handlers_date.as_ptr()).free_obj =
         Some(date_object_free_storage_date);
-    date_object_handlers_date.clone_obj =
+    (*date_object_handlers_date.as_ptr()).clone_obj =
         Some(date_object_clone_date);
-    date_object_handlers_date.compare = Some(
+    (*date_object_handlers_date.as_ptr()).compare = Some(
         date_object_compare_date
            ,
     );
-    date_object_handlers_date.get_properties_for = Some(
+    (*date_object_handlers_date.as_ptr()).get_properties_for = Some(
         date_object_get_properties_for
            ,
     );
-    date_object_handlers_date.get_gc = Some(
+    (*date_object_handlers_date.as_ptr()).get_gc = Some(
         date_object_get_gc
            ,
     );
@@ -4811,23 +4811,23 @@ pub unsafe fn date_register_classes() {
         date_object_new_date,
     )
        ;
-    (*date_ce_immutable.get()).default_object_handlers = &raw mut date_object_handlers_date;
+    (*date_ce_immutable.get()).default_object_handlers = date_object_handlers_date.as_ptr();
     memcpy(
-        &raw mut date_object_handlers_immutable as *mut ::core::ffi::c_void,
+        date_object_handlers_immutable.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    date_object_handlers_immutable.clone_obj =
+    (*date_object_handlers_immutable.as_ptr()).clone_obj =
         Some(date_object_clone_date);
-    date_object_handlers_immutable.compare = Some(
+    (*date_object_handlers_immutable.as_ptr()).compare = Some(
         date_object_compare_date
            ,
     );
-    date_object_handlers_immutable.get_properties_for = Some(
+    (*date_object_handlers_immutable.as_ptr()).get_properties_for = Some(
         date_object_get_properties_for
            ,
     );
-    date_object_handlers_immutable.get_gc = Some(
+    (*date_object_handlers_immutable.as_ptr()).get_gc = Some(
         date_object_get_gc
            ,
     );
@@ -4836,31 +4836,31 @@ pub unsafe fn date_register_classes() {
         date_object_new_timezone,
     )
        ;
-    (*date_ce_timezone).default_object_handlers = &raw mut date_object_handlers_timezone;
+    (*date_ce_timezone).default_object_handlers = date_object_handlers_timezone.as_ptr();
     memcpy(
-        &raw mut date_object_handlers_timezone as *mut ::core::ffi::c_void,
+        date_object_handlers_timezone.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    date_object_handlers_timezone.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    date_object_handlers_timezone.free_obj =
+    (*date_object_handlers_timezone.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*date_object_handlers_timezone.as_ptr()).free_obj =
         Some(date_object_free_storage_timezone);
-    date_object_handlers_timezone.clone_obj = Some(
+    (*date_object_handlers_timezone.as_ptr()).clone_obj = Some(
         date_object_clone_timezone,
     );
-    date_object_handlers_timezone.get_properties_for = Some(
+    (*date_object_handlers_timezone.as_ptr()).get_properties_for = Some(
         date_object_get_properties_for_timezone
            ,
     );
-    date_object_handlers_timezone.get_gc = Some(
+    (*date_object_handlers_timezone.as_ptr()).get_gc = Some(
         date_object_get_gc_timezone
            ,
     );
-    date_object_handlers_timezone.get_debug_info = Some(
+    (*date_object_handlers_timezone.as_ptr()).get_debug_info = Some(
         date_object_get_debug_info_timezone
            ,
     );
-    date_object_handlers_timezone.compare = Some(
+    (*date_object_handlers_timezone.as_ptr()).compare = Some(
         date_object_compare_timezone
            ,
     );
@@ -4869,43 +4869,43 @@ pub unsafe fn date_register_classes() {
         date_object_new_interval,
     )
        ;
-    (*date_ce_interval.get()).default_object_handlers = &raw mut date_object_handlers_interval;
+    (*date_ce_interval.get()).default_object_handlers = date_object_handlers_interval.as_ptr();
     memcpy(
-        &raw mut date_object_handlers_interval as *mut ::core::ffi::c_void,
+        date_object_handlers_interval.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    date_object_handlers_interval.offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    date_object_handlers_interval.free_obj =
+    (*date_object_handlers_interval.as_ptr()).offset = 24 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*date_object_handlers_interval.as_ptr()).free_obj =
         Some(date_object_free_storage_interval);
-    date_object_handlers_interval.clone_obj = Some(
+    (*date_object_handlers_interval.as_ptr()).clone_obj = Some(
         date_object_clone_interval,
     );
-    date_object_handlers_interval.has_property = Some(
+    (*date_object_handlers_interval.as_ptr()).has_property = Some(
         date_interval_has_property
            ,
     );
-    date_object_handlers_interval.read_property = Some(
+    (*date_object_handlers_interval.as_ptr()).read_property = Some(
         date_interval_read_property
            ,
     );
-    date_object_handlers_interval.write_property = Some(
+    (*date_object_handlers_interval.as_ptr()).write_property = Some(
         date_interval_write_property
            ,
     );
-    date_object_handlers_interval.get_properties = Some(
+    (*date_object_handlers_interval.as_ptr()).get_properties = Some(
         date_object_get_properties_interval
            ,
     );
-    date_object_handlers_interval.get_property_ptr_ptr = Some(
+    (*date_object_handlers_interval.as_ptr()).get_property_ptr_ptr = Some(
         date_interval_get_property_ptr_ptr
            ,
     );
-    date_object_handlers_interval.get_gc = Some(
+    (*date_object_handlers_interval.as_ptr()).get_gc = Some(
         date_object_get_gc_interval
            ,
     );
-    date_object_handlers_interval.compare = Some(
+    (*date_object_handlers_interval.as_ptr()).compare = Some(
         date_interval_compare_objects
            ,
     );
@@ -4914,48 +4914,48 @@ pub unsafe fn date_register_classes() {
         date_object_new_period,
     )
        ;
-    (*date_ce_period.get()).default_object_handlers = &raw mut date_object_handlers_period;
+    (*date_ce_period.get()).default_object_handlers = date_object_handlers_period.as_ptr();
     (*date_ce_period.get()).get_iterator = Some(
         date_object_period_get_iterator
            ,
     )
        ;
     memcpy(
-        &raw mut date_object_handlers_period as *mut ::core::ffi::c_void,
+        date_object_handlers_period.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    date_object_handlers_period.offset = 48 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    date_object_handlers_period.free_obj =
+    (*date_object_handlers_period.as_ptr()).offset = 48 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*date_object_handlers_period.as_ptr()).free_obj =
         Some(date_object_free_storage_period);
-    date_object_handlers_period.clone_obj = Some(
+    (*date_object_handlers_period.as_ptr()).clone_obj = Some(
         date_object_clone_period,
     );
-    date_object_handlers_period.get_gc = Some(
+    (*date_object_handlers_period.as_ptr()).get_gc = Some(
         date_object_get_gc_period
            ,
     );
-    date_object_handlers_period.get_property_ptr_ptr = Some(
+    (*date_object_handlers_period.as_ptr()).get_property_ptr_ptr = Some(
         date_period_get_property_ptr_ptr
            ,
     );
-    date_object_handlers_period.has_property = Some(
+    (*date_object_handlers_period.as_ptr()).has_property = Some(
         date_period_has_property
            ,
     );
-    date_object_handlers_period.read_property = Some(
+    (*date_object_handlers_period.as_ptr()).read_property = Some(
         date_period_read_property
            ,
     );
-    date_object_handlers_period.write_property = Some(
+    (*date_object_handlers_period.as_ptr()).write_property = Some(
         date_period_write_property
            ,
     );
-    date_object_handlers_period.get_properties_for = Some(
+    (*date_object_handlers_period.as_ptr()).get_properties_for = Some(
         date_period_get_properties_for
            ,
     );
-    date_object_handlers_period.unset_property = Some(
+    (*date_object_handlers_period.as_ptr()).unset_property = Some(
         date_period_unset_property
            ,
     );

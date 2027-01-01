@@ -1373,7 +1373,7 @@ pub const PHP_GD_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub static gd_image_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut php_gd_image_object_handlers: zend_object_handlers = _zend_object_handlers {
+static php_gd_image_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1400,7 +1400,7 @@ static mut php_gd_image_object_handlers: zend_object_handlers = _zend_object_han
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn php_gd_image_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
@@ -1473,34 +1473,34 @@ unsafe fn php_gd_object_minit_helper() {
         php_gd_image_object_create
            ,
     );
-    (*gd_image_ce.get()).default_object_handlers = &raw mut php_gd_image_object_handlers;
+    (*gd_image_ce.get()).default_object_handlers = php_gd_image_object_handlers.as_ptr();
     memcpy(
-        &raw mut php_gd_image_object_handlers as *mut ::core::ffi::c_void,
+        php_gd_image_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    php_gd_image_object_handlers.clone_obj = None;
-    php_gd_image_object_handlers.free_obj = Some(
+    (*php_gd_image_object_handlers.as_ptr()).clone_obj = None;
+    (*php_gd_image_object_handlers.as_ptr()).free_obj = Some(
         php_gd_image_object_free,
     );
-    php_gd_image_object_handlers.get_gc = Some(
+    (*php_gd_image_object_handlers.as_ptr()).get_gc = Some(
         php_gd_image_object_get_gc
            ,
     );
-    php_gd_image_object_handlers.get_constructor = Some(
+    (*php_gd_image_object_handlers.as_ptr()).get_constructor = Some(
         php_gd_image_object_get_constructor
            ,
     );
-    php_gd_image_object_handlers.compare = Some(
+    (*php_gd_image_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    php_gd_image_object_handlers.offset = 40 as ::core::ffi::c_ulong
+    (*php_gd_image_object_handlers.as_ptr()).offset = 40 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
 }
 static gd_font_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
-static mut php_gd_font_object_handlers: zend_object_handlers = _zend_object_handlers {
+static php_gd_font_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1527,7 +1527,7 @@ static mut php_gd_font_object_handlers: zend_object_handlers = _zend_object_hand
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 fn php_gd_font_object_from_zend_object(
     mut zobj: *mut zend_object,
 ) -> *mut php_gd_font_object {
@@ -1551,7 +1551,7 @@ unsafe fn php_gd_font_object_create(
     (*obj).font = ::core::ptr::null_mut::<gdFont>();
     zend_object_std_init(zobj, ce);
     object_properties_init(zobj, ce);
-    (*zobj).handlers = &raw mut php_gd_font_object_handlers;
+    (*zobj).handlers = php_gd_font_object_handlers.as_ptr();
     return zobj;
 }
 unsafe fn php_gd_font_object_free(mut zobj: *mut zend_object) {
@@ -1582,19 +1582,19 @@ unsafe fn php_gd_font_minit_helper() {
            ,
     );
     memcpy(
-        &raw mut php_gd_font_object_handlers as *mut ::core::ffi::c_void,
+        php_gd_font_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    php_gd_font_object_handlers.clone_obj = None;
-    php_gd_font_object_handlers.free_obj = Some(
+    (*php_gd_font_object_handlers.as_ptr()).clone_obj = None;
+    (*php_gd_font_object_handlers.as_ptr()).free_obj = Some(
         php_gd_font_object_free,
     );
-    php_gd_font_object_handlers.get_constructor = Some(
+    (*php_gd_font_object_handlers.as_ptr()).get_constructor = Some(
         php_gd_font_object_get_constructor
            ,
     );
-    php_gd_font_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*php_gd_font_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
 }
 #[no_mangle]
 pub static mut gd_module_entry: zend_module_entry = {

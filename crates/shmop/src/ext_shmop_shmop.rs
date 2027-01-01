@@ -434,7 +434,7 @@ pub static mut shmop_module_entry: zend_module_entry = {
 };
 pub static shmop_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
-static mut shmop_object_handlers: zend_object_handlers = _zend_object_handlers {
+static shmop_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -461,7 +461,7 @@ static mut shmop_object_handlers: zend_object_handlers = _zend_object_handlers {
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 #[inline]
 fn shmop_from_obj(mut obj: *mut zend_object) -> *mut php_shmop {
     return (obj as *mut ::core::ffi::c_char)
@@ -502,22 +502,22 @@ pub unsafe fn zm_startup_shmop(
         shmop_create_object
            ,
     );
-    (*shmop_ce.get()).default_object_handlers = &raw mut shmop_object_handlers;
+    (*shmop_ce.get()).default_object_handlers = shmop_object_handlers.as_ptr();
     memcpy(
-        &raw mut shmop_object_handlers as *mut ::core::ffi::c_void,
+        shmop_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    shmop_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    shmop_object_handlers.free_obj = Some(
+    (*shmop_object_handlers.as_ptr()).offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*shmop_object_handlers.as_ptr()).free_obj = Some(
         shmop_free_obj,
     );
-    shmop_object_handlers.get_constructor = Some(
+    (*shmop_object_handlers.as_ptr()).get_constructor = Some(
         shmop_get_constructor
            ,
     );
-    shmop_object_handlers.clone_obj = None;
-    shmop_object_handlers.compare = Some(
+    (*shmop_object_handlers.as_ptr()).clone_obj = None;
+    (*shmop_object_handlers.as_ptr()).compare = Some(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );

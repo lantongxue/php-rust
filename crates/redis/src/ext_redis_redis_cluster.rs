@@ -1569,7 +1569,7 @@ pub static redis_cluster_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> =
 pub static redis_cluster_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-pub static mut RedisCluster_handlers: zend_object_handlers = _zend_object_handlers {
+pub static RedisCluster_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -1596,7 +1596,7 @@ pub static mut RedisCluster_handlers: zend_object_handlers = _zend_object_handle
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn cluster_enqueue_response(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
@@ -1895,15 +1895,15 @@ pub unsafe fn cluster_process_kw_cmd(
 }
 unsafe fn redis_cluster_init_object_handlers() {
     memcpy(
-        &raw mut RedisCluster_handlers as *mut ::core::ffi::c_void,
+        RedisCluster_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    RedisCluster_handlers.offset = 148888 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    RedisCluster_handlers.free_obj = Some(
+    (*RedisCluster_handlers.as_ptr()).offset = 148888 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*RedisCluster_handlers.as_ptr()).free_obj = Some(
         free_cluster_context,
     );
-    RedisCluster_handlers.clone_obj = None;
+    (*RedisCluster_handlers.as_ptr()).clone_obj = None;
 }
 pub unsafe fn zm_startup_redis_cluster(
     mut type_0: ::core::ffi::c_int,
@@ -2099,7 +2099,7 @@ pub unsafe fn create_cluster_context(
     );
     zend_object_std_init(&raw mut (*cluster).std, class_type);
     object_properties_init(&raw mut (*cluster).std, class_type);
-    (*cluster).std.handlers = &raw mut RedisCluster_handlers;
+    (*cluster).std.handlers = RedisCluster_handlers.as_ptr();
     return &raw mut (*cluster).std;
 }
 pub unsafe fn free_cluster_context(mut object: *mut zend_object) {

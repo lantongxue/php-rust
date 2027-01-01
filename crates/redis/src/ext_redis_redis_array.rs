@@ -531,7 +531,7 @@ unsafe fn ra_call_failed(
 pub static redis_array_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-pub static mut redis_array_object_handlers: zend_object_handlers = _zend_object_handlers {
+pub static redis_array_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
     dtor_obj: None,
@@ -558,7 +558,7 @@ pub static mut redis_array_object_handlers: zend_object_handlers = _zend_object_
     do_operation: None,
     compare: None,
     get_properties_for: None,
-};
+});
 unsafe fn redis_array_free(mut ra: *mut RedisArray) {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present((*ra).continuum.is_null()) {
@@ -670,15 +670,15 @@ pub unsafe fn free_redis_array_object(mut object: *mut zend_object) {
 }
 unsafe fn redis_array_init_object_handlers() {
     memcpy(
-        &raw mut redis_array_object_handlers as *mut ::core::ffi::c_void,
+        redis_array_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
-    redis_array_object_handlers.offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
-    redis_array_object_handlers.free_obj = Some(
+    (*redis_array_object_handlers.as_ptr()).offset = 8 as ::core::ffi::c_ulong as ::core::ffi::c_int;
+    (*redis_array_object_handlers.as_ptr()).free_obj = Some(
         free_redis_array_object,
     );
-    redis_array_object_handlers.clone_obj = None;
+    (*redis_array_object_handlers.as_ptr()).clone_obj = None;
 }
 pub unsafe fn create_redis_array_object(
     mut ce: *mut zend_class_entry,
@@ -691,7 +691,7 @@ pub unsafe fn create_redis_array_object(
     (*obj).ra = ::core::ptr::null_mut::<RedisArray>();
     zend_object_std_init(&raw mut (*obj).std, ce);
     object_properties_init(&raw mut (*obj).std, ce);
-    (*obj).std.handlers = &raw mut redis_array_object_handlers;
+    (*obj).std.handlers = redis_array_object_handlers.as_ptr();
     return &raw mut (*obj).std;
 }
 pub unsafe fn zm_startup_redis_array(
