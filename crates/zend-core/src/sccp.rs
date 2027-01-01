@@ -635,10 +635,11 @@ use php_zend_helpers::_zend_handle_numeric_str;
 use php_zend_helpers::zend_symtable_update;
 
 #[inline(always)]
-unsafe fn zend_symtable_del(
+fn zend_symtable_del(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut idx: zend_ulong = 0;
     if _zend_handle_numeric_str(
         &raw mut (*key).val as *mut ::core::ffi::c_char,
@@ -649,6 +650,7 @@ unsafe fn zend_symtable_del(
     } else {
         return zend_hash_del(ht, key);
     };
+    }
 }
 use php_zend_helpers::zend_symtable_find;
 
@@ -678,19 +680,22 @@ use php_zend_helpers::_zend_ssa_remove_def;
 
 use crate::dfa_pass::zend_ssa_remove_result_def as zend_ssa_remove_result_def;
 #[inline(always)]
-pub(crate) unsafe fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
+pub(crate) fn zend_ssa_remove_op1_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
+    unsafe {
     let mut var: *mut zend_ssa_var =
         (*ssa).vars.wrapping_offset((*ssa_op).op1_def as isize) as *mut zend_ssa_var;
     _zend_ssa_remove_def(&mut *(var));
     (*ssa_op).op1_def = -(1 as ::core::ffi::c_int);
+    }
 }
 use crate::dfa_pass::zend_ssa_next_use as zend_ssa_next_use;
 #[inline(always)]
-pub(crate) unsafe fn zend_ssa_next_use_phi(
+pub(crate) fn zend_ssa_next_use_phi(
     mut ssa: *const zend_ssa,
     mut var: ::core::ffi::c_int,
     mut p: *const zend_ssa_phi,
 ) -> *mut zend_ssa_phi {
+    unsafe {
     if (*p).pi >= 0 as ::core::ffi::c_int {
         return *(*p).use_chains.offset(0 as ::core::ffi::c_int as isize);
     } else {
@@ -704,13 +709,15 @@ pub(crate) unsafe fn zend_ssa_next_use_phi(
         }
     }
     return ::core::ptr::null_mut::<zend_ssa_phi>();
+    }
 }
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const TOP: uint8_t = -(1 as ::core::ffi::c_int) as uint8_t;
 pub const BOT: uint8_t = -(2 as ::core::ffi::c_int) as uint8_t;
 pub const PARTIAL_ARRAY: ::core::ffi::c_int = 253 as ::core::ffi::c_int;
 pub const PARTIAL_OBJECT: ::core::ffi::c_int = 252 as ::core::ffi::c_int;
-unsafe fn scp_dump_value(mut zv: *mut zval) {
+fn scp_dump_value(mut zv: *mut zval) {
+    unsafe {
     if zval_get_type(zv) as ::core::ffi::c_int == TOP as ::core::ffi::c_int {
         fprintf(stderr, b" top\0" as *const u8 as *const ::core::ffi::c_char);
     } else if zval_get_type(zv) as ::core::ffi::c_int == BOT as ::core::ffi::c_int {
@@ -740,8 +747,10 @@ unsafe fn scp_dump_value(mut zv: *mut zval) {
     } else {
         zend_dump_const(zv);
     };
+    }
 }
-unsafe fn empty_partial_array(mut zv: *mut zval) {
+fn empty_partial_array(mut zv: *mut zval) {
+    unsafe {
     (*zv).u1.type_info = (PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
         | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
     (*zv).value.arr = (if false {
@@ -753,13 +762,17 @@ unsafe fn empty_partial_array(mut zv: *mut zval) {
     } else {
         _zend_new_array(8 as uint32_t)
     }) as *mut zend_array;
+    }
 }
-unsafe fn dup_partial_array(mut dst: *mut zval, mut src: *const zval) {
+fn dup_partial_array(mut dst: *mut zval, mut src: *const zval) {
+    unsafe {
     (*dst).u1.type_info = (PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
         | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
     (*dst).value.arr = zend_array_dup((*src).value.arr) as *mut zend_array;
+    }
 }
-unsafe fn empty_partial_object(mut zv: *mut zval) {
+fn empty_partial_object(mut zv: *mut zval) {
+    unsafe {
     (*zv).u1.type_info = (PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int
         | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
     (*zv).value.arr = (if false {
@@ -771,23 +784,29 @@ unsafe fn empty_partial_object(mut zv: *mut zval) {
     } else {
         _zend_new_array(8 as uint32_t)
     }) as *mut zend_array;
+    }
 }
-unsafe fn dup_partial_object(mut dst: *mut zval, mut src: *const zval) {
+fn dup_partial_object(mut dst: *mut zval, mut src: *const zval) {
+    unsafe {
     (*dst).u1.type_info = (PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int
         | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT) as uint32_t;
     (*dst).value.arr = zend_array_dup((*src).value.arr) as *mut zend_array;
+    }
 }
 #[inline]
-unsafe fn value_known(mut zv: *mut zval) -> bool {
+fn value_known(mut zv: *mut zval) -> bool {
+    unsafe {
     return !(zval_get_type(zv) as ::core::ffi::c_int == TOP as ::core::ffi::c_int)
         && !(zval_get_type(zv) as ::core::ffi::c_int == BOT as ::core::ffi::c_int);
+    }
 }
-unsafe fn set_value(
+fn set_value(
     mut scdf: *mut scdf_ctx,
     mut ctx: *mut sccp_ctx,
     mut var: ::core::ffi::c_int,
     mut new: *const zval,
 ) {
+    unsafe {
     let mut value: *mut zval = (*ctx).values.offset(var as isize) as *mut zval;
     if zval_get_type(value) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
         || zval_get_type(new) as ::core::ffi::c_int == TOP as ::core::ffi::c_int
@@ -832,12 +851,14 @@ unsafe fn set_value(
         }
         return;
     }
+    }
 }
-unsafe fn get_op1_value(
+fn get_op1_value(
     mut ctx: *mut sccp_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *const zend_ssa_op,
 ) -> *mut zval {
+    unsafe {
     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
         return (*(*ctx).scdf.op_array)
             .literals
@@ -847,12 +868,14 @@ unsafe fn get_op1_value(
     } else {
         return ::core::ptr::null_mut::<zval>();
     };
+    }
 }
-unsafe fn get_op2_value(
+fn get_op2_value(
     mut ctx: *mut sccp_ctx,
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
 ) -> *mut zval {
+    unsafe {
     if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
         return (*(*ctx).scdf.op_array)
             .literals
@@ -862,12 +885,14 @@ unsafe fn get_op2_value(
     } else {
         return ::core::ptr::null_mut::<zval>();
     };
+    }
 }
-unsafe fn can_replace_op1(
+fn can_replace_op1(
     mut op_array: *const zend_op_array,
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
 ) -> bool {
+    unsafe {
     match (*opline).opcode as ::core::ffi::c_int {
         ZEND_PRE_INC
         | ZEND_PRE_DEC
@@ -934,6 +959,7 @@ unsafe fn can_replace_op1(
         }
     }
     return true;
+    }
 }
 fn can_replace_op2(
     op_array: &zend_op_array,
@@ -948,13 +974,14 @@ fn can_replace_op2(
     }
     return true;
 }
-unsafe fn try_replace_op1(
+fn try_replace_op1(
     mut ctx: *mut sccp_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
     mut var: ::core::ffi::c_int,
     mut value: *mut zval,
 ) -> bool {
+    unsafe {
     if (*ssa_op).op1_use == var
         && crate::zend_type_core::value_is_nonzero(can_replace_op1((*ctx).scdf.op_array, opline, ssa_op) as ::core::ffi::c_int)
     {
@@ -978,14 +1005,16 @@ unsafe fn try_replace_op1(
         zval_ptr_dtor_nogc(&raw mut zv);
     }
     return false;
+    }
 }
-unsafe fn try_replace_op2(
+fn try_replace_op2(
     mut ctx: *mut sccp_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
     mut var: ::core::ffi::c_int,
     mut value: *mut zval,
 ) -> bool {
+    unsafe {
     if (*ssa_op).op2_use == var
         && crate::zend_type_core::value_is_nonzero(can_replace_op2(&*((*ctx).scdf.op_array), &mut *(opline), &mut *(ssa_op)) as ::core::ffi::c_int)
     {
@@ -1009,14 +1038,16 @@ unsafe fn try_replace_op2(
         zval_ptr_dtor_nogc(&raw mut zv);
     }
     return false;
+    }
 }
 #[inline]
-unsafe fn ct_eval_binary_op(
+fn ct_eval_binary_op(
     mut result: *mut zval,
     mut binop: uint8_t,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
         || zval_get_type(op2) as ::core::ffi::c_int
             == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
@@ -1024,9 +1055,11 @@ unsafe fn ct_eval_binary_op(
         return FAILURE;
     }
     return zend_optimizer_eval_binary_op(result, binop, op1, op2);
+    }
 }
 #[inline]
-unsafe fn ct_eval_bool_cast(mut result: *mut zval, mut op: *mut zval) -> zend_result {
+fn ct_eval_bool_cast(mut result: *mut zval, mut op: *mut zval) -> zend_result {
+    unsafe {
     if zval_get_type(op) as ::core::ffi::c_int == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int {
         if zend_hash_num_elements(&*((*op).value.arr)) == 0 as uint32_t {
             return FAILURE;
@@ -1044,12 +1077,14 @@ unsafe fn ct_eval_bool_cast(mut result: *mut zval, mut op: *mut zval) -> zend_re
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn zval_to_string_offset(
+fn zval_to_string_offset(
     mut result: *mut zend_long,
     mut op: *mut zval,
 ) -> zend_result {
+    unsafe {
     match zval_get_type(op) as ::core::ffi::c_int {
         IS_LONG => {
             *result = (*op).value.lval;
@@ -1071,13 +1106,15 @@ unsafe fn zval_to_string_offset(
         }
         _ => return FAILURE,
     };
+    }
 }
 #[inline]
-unsafe fn fetch_array_elem(
+fn fetch_array_elem(
     mut result: *mut *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     match zval_get_type(op2) as ::core::ffi::c_int {
         IS_NULL => return FAILURE,
         IS_FALSE => {
@@ -1108,14 +1145,16 @@ unsafe fn fetch_array_elem(
         }
         _ => return FAILURE,
     };
+    }
 }
 #[inline]
-unsafe fn ct_eval_fetch_dim(
+fn ct_eval_fetch_dim(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
     mut support_strings: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY
         || zval_get_type(op1) as ::core::ffi::c_int
             == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
@@ -1163,13 +1202,15 @@ unsafe fn ct_eval_fetch_dim(
         }
     }
     return FAILURE;
+    }
 }
 #[inline]
-unsafe fn ct_eval_isset_isempty(
+fn ct_eval_isset_isempty(
     mut result: *mut zval,
     mut extended_value: uint32_t,
     mut op1: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1200,14 +1241,16 @@ unsafe fn ct_eval_isset_isempty(
     } else {
         return FAILURE;
     };
+    }
 }
 #[inline]
-unsafe fn ct_eval_isset_dim(
+fn ct_eval_isset_dim(
     mut result: *mut zval,
     mut extended_value: uint32_t,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int == IS_ARRAY
         || zval_get_type(op1) as ::core::ffi::c_int
             == PARTIAL_ARRAY as uint8_t as ::core::ffi::c_int
@@ -1243,12 +1286,14 @@ unsafe fn ct_eval_isset_dim(
         }) as uint32_t;
         return SUCCESS;
     };
+    }
 }
 #[inline]
-unsafe fn ct_eval_del_array_elem(
+fn ct_eval_del_array_elem(
     mut result: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
+    unsafe {
     match zval_get_type(key) as ::core::ffi::c_int {
         IS_NULL => {
             zend_hash_del((*result).value.arr as *mut HashTable, zend_empty_string.get());
@@ -1281,13 +1326,15 @@ unsafe fn ct_eval_del_array_elem(
         _ => return FAILURE,
     }
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn ct_eval_add_array_elem(
+fn ct_eval_add_array_elem(
     mut result: *mut zval,
     mut value: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent(key.is_null()) {
         let mut __zv: *mut zval = result;
         let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
@@ -1439,12 +1486,14 @@ unsafe fn ct_eval_add_array_elem(
         zval_addref_p(_pz_0 as *mut zval);
     }
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn ct_eval_add_array_unpack(
+fn ct_eval_add_array_unpack(
     mut result: *mut zval,
     mut array: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     if zval_get_type(array) as ::core::ffi::c_int != IS_ARRAY {
@@ -1533,13 +1582,15 @@ unsafe fn ct_eval_add_array_unpack(
         _count = _count.wrapping_sub(1);
     }
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn ct_eval_assign_dim(
+fn ct_eval_assign_dim(
     mut result: *mut zval,
     mut value: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
+    unsafe {
     match zval_get_type(result) as ::core::ffi::c_int {
         IS_NULL | IS_FALSE => {
             let mut __arr: *mut zend_array = if false {
@@ -1560,13 +1611,15 @@ unsafe fn ct_eval_assign_dim(
         _ => return FAILURE,
     }
     return ct_eval_add_array_elem(result, value, key);
+    }
 }
 #[inline]
-unsafe fn fetch_obj_prop(
+fn fetch_obj_prop(
     mut result: *mut *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     match zval_get_type(op2) as ::core::ffi::c_int {
         IS_STRING => {
             *result = zend_symtable_find((*op1).value.arr, (*op2).value.str_0 as *mut zend_string)
@@ -1575,13 +1628,15 @@ unsafe fn fetch_obj_prop(
         }
         _ => return FAILURE,
     };
+    }
 }
 #[inline]
-unsafe fn ct_eval_fetch_obj(
+fn ct_eval_fetch_obj(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int == PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int {
         let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
         if fetch_obj_prop(&raw mut value, op1, op2) as ::core::ffi::c_int
@@ -1602,14 +1657,16 @@ unsafe fn ct_eval_fetch_obj(
         }
     }
     return FAILURE;
+    }
 }
 #[inline]
-unsafe fn ct_eval_isset_obj(
+fn ct_eval_isset_obj(
     mut result: *mut zval,
     mut extended_value: uint32_t,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int == PARTIAL_OBJECT as uint8_t as ::core::ffi::c_int {
         let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
         if fetch_obj_prop(&raw mut value, op1, op2) as ::core::ffi::c_int
@@ -1634,12 +1691,14 @@ unsafe fn ct_eval_isset_obj(
         }) as uint32_t;
         return SUCCESS;
     };
+    }
 }
 #[inline]
-unsafe fn ct_eval_del_obj_prop(
+fn ct_eval_del_obj_prop(
     mut result: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
+    unsafe {
     match zval_get_type(key) as ::core::ffi::c_int {
         IS_STRING => {
             zend_symtable_del(
@@ -1650,13 +1709,15 @@ unsafe fn ct_eval_del_obj_prop(
         _ => return FAILURE,
     }
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn ct_eval_add_obj_prop(
+fn ct_eval_add_obj_prop(
     mut result: *mut zval,
     mut value: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
+    unsafe {
     match zval_get_type(key) as ::core::ffi::c_int {
         IS_STRING => {
             value = zend_symtable_update(
@@ -1672,13 +1733,15 @@ unsafe fn ct_eval_add_obj_prop(
         zval_addref_p(_pz as *mut zval);
     }
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn ct_eval_assign_obj(
+fn ct_eval_assign_obj(
     mut result: *mut zval,
     mut value: *mut zval,
     mut key: *const zval,
 ) -> zend_result {
+    unsafe {
     match zval_get_type(result) as ::core::ffi::c_int {
         IS_NULL | IS_FALSE => {
             empty_partial_object(result);
@@ -1687,13 +1750,15 @@ unsafe fn ct_eval_assign_obj(
         _ => return FAILURE,
     }
     return ct_eval_add_obj_prop(result, value, key);
+    }
 }
 #[inline]
-unsafe fn ct_eval_incdec(
+fn ct_eval_incdec(
     mut result: *mut zval,
     mut opcode: uint8_t,
     mut op1: *mut zval,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int != IS_LONG
         && zval_get_type(op1) as ::core::ffi::c_int != IS_DOUBLE
         && zval_get_type(op1) as ::core::ffi::c_int != IS_NULL
@@ -1723,13 +1788,15 @@ unsafe fn ct_eval_incdec(
         decrement_function(result as *mut zval);
     }
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn ct_eval_type_check(
+fn ct_eval_type_check(
     mut result: *mut zval,
     mut type_mask: uint32_t,
     mut op1: *mut zval,
 ) {
+    unsafe {
     let mut type_0: uint32_t = zval_get_type(op1) as uint32_t;
     if type_0 == PARTIAL_ARRAY as uint8_t as uint32_t {
         type_0 = IS_ARRAY as uint32_t;
@@ -1741,14 +1808,16 @@ unsafe fn ct_eval_type_check(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 #[inline]
-unsafe fn ct_eval_in_array(
+fn ct_eval_in_array(
     mut result: *mut zval,
     mut extended_value: uint32_t,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut res: bool = false;
     if zval_get_type(op2) as ::core::ffi::c_int != IS_ARRAY {
@@ -1819,13 +1888,15 @@ unsafe fn ct_eval_in_array(
         IS_FALSE
     }) as uint32_t;
     return SUCCESS;
+    }
 }
 #[inline]
-unsafe fn ct_eval_array_key_exists(
+fn ct_eval_array_key_exists(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     if zval_get_type(op2) as ::core::ffi::c_int != IS_ARRAY
         && !(zval_get_type(op2) as ::core::ffi::c_int
@@ -1852,13 +1923,15 @@ unsafe fn ct_eval_array_key_exists(
     }
     (*result).u1.type_info = (if crate::zend_type_core::ptr_is_present(value.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn can_ct_eval_func_call(
+fn can_ct_eval_func_call(
     mut func: *mut zend_function,
     mut name: *mut zend_string,
     mut num_args: uint32_t,
     mut args: *mut *mut zval,
 ) -> bool {
+    unsafe {
     // Round 73: `serialize` carries @compile-time-eval in its stub
     // (ext/standard/basic_functions.stub.php), but it violates the
     // flag's contract (Zend/Optimizer/sccp.c, can_ct_eval_func_call:
@@ -1914,15 +1987,17 @@ unsafe fn can_ct_eval_func_call(
         return false_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn ct_eval_func_call_ex(
+fn ct_eval_func_call_ex(
     mut op_array: *mut zend_op_array,
     mut result: *mut zval,
     mut func: *mut zend_function,
     mut num_args: uint32_t,
     mut args: *mut *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut i: uint32_t = 0;
     let mut name: *mut zend_string = (*func).common.function_name;
     if crate::zend_type_core::value_is_one(num_args)
@@ -2051,15 +2126,17 @@ unsafe fn ct_eval_func_call_ex(
     _efree(execute_data as *mut ::core::ffi::c_void);
     (*executor_globals.as_ptr()).current_execute_data = prev_execute_data as *mut _zend_execute_data;
     return retval;
+    }
 }
 #[inline]
-unsafe fn ct_eval_func_call(
+fn ct_eval_func_call(
     mut op_array: *mut zend_op_array,
     mut result: *mut zval,
     mut name: *mut zend_string,
     mut num_args: uint32_t,
     mut args: *mut *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut func: *mut zend_function =
         zend_hash_find_ptr((*compiler_globals.as_ptr()).function_table, name as *mut zend_string)
             as *mut zend_function;
@@ -2067,12 +2144,14 @@ unsafe fn ct_eval_func_call(
         return FAILURE;
     }
     return ct_eval_func_call_ex(op_array, result, func, num_args, args);
+    }
 }
-unsafe fn sccp_visit_instr(
+fn sccp_visit_instr(
     mut scdf: *mut scdf_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
 ) {
+    unsafe {
     let mut ctx: *mut sccp_ctx = scdf as *mut sccp_ctx;
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3595,12 +3674,14 @@ unsafe fn sccp_visit_instr(
             }
         }
     };
+    }
 }
-unsafe fn value_from_type_and_range(
+fn value_from_type_and_range(
     mut ctx: *mut sccp_ctx,
     mut var_num: ::core::ffi::c_int,
     mut tmp: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*ctx).scdf.ssa;
     let mut info: *mut zend_ssa_var_info =
         (*ssa).var_info.offset(var_num as isize) as *mut zend_ssa_var_info;
@@ -3661,14 +3742,16 @@ unsafe fn value_from_type_and_range(
         return tmp;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-unsafe fn sccp_mark_feasible_successors(
+fn sccp_mark_feasible_successors(
     mut scdf: *mut scdf_ctx,
     mut block_num: ::core::ffi::c_int,
     mut block: *mut zend_basic_block,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
 ) {
+    unsafe {
     let mut ctx: *mut sccp_ctx = scdf as *mut sccp_ctx;
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zv: zval = _zval_struct {
@@ -3843,11 +3926,13 @@ unsafe fn sccp_mark_feasible_successors(
         }
     }
     scdf_mark_edge_feasible(scdf, block_num, *(*block).successors.offset(s as isize));
+    }
 }
-unsafe fn sccp_values_differ(
+fn sccp_values_differ(
     mut p1: *const ::core::ffi::c_void,
     mut p2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut a: *const zval = p1 as *const zval;
     let mut b: *const zval = p2 as *const zval;
     if zval_get_type(a) as ::core::ffi::c_int != zval_get_type(b) as ::core::ffi::c_int {
@@ -3873,12 +3958,14 @@ unsafe fn sccp_values_differ(
             ) != 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
     }
     return !zend_is_identical(a as *const zval, b as *const zval) as ::core::ffi::c_int;
+    }
 }
-unsafe fn join_hash_tables(
+fn join_hash_tables(
     mut ret: *mut HashTable,
     mut ht1: *mut HashTable,
     mut ht2: *mut HashTable,
 ) {
+    unsafe {
     let mut index: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val1: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3945,8 +4032,10 @@ unsafe fn join_hash_tables(
         }
         _count = _count.wrapping_sub(1);
     }
+    }
 }
-unsafe fn join_partial_arrays(mut a: *mut zval, mut b: *mut zval) -> zend_result {
+fn join_partial_arrays(mut a: *mut zval, mut b: *mut zval) -> zend_result {
+    unsafe {
     let mut ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3975,8 +4064,10 @@ unsafe fn join_partial_arrays(mut a: *mut zval, mut b: *mut zval) -> zend_result
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     return SUCCESS;
+    }
 }
-unsafe fn join_partial_objects(mut a: *mut zval, mut b: *mut zval) -> zend_result {
+fn join_partial_objects(mut a: *mut zval, mut b: *mut zval) -> zend_result {
+    unsafe {
     let mut ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4002,8 +4093,10 @@ unsafe fn join_partial_objects(mut a: *mut zval, mut b: *mut zval) -> zend_resul
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     return SUCCESS;
+    }
 }
-unsafe fn join_phi_values(mut a: *mut zval, mut b: *mut zval, mut escape: bool) {
+fn join_phi_values(mut a: *mut zval, mut b: *mut zval, mut escape: bool) {
+    unsafe {
     if zval_get_type(a) as ::core::ffi::c_int == BOT as ::core::ffi::c_int
         || zval_get_type(b) as ::core::ffi::c_int == TOP as ::core::ffi::c_int
     {
@@ -4054,8 +4147,10 @@ unsafe fn join_phi_values(mut a: *mut zval, mut b: *mut zval, mut escape: bool) 
             (*a).u1.type_info = BOT as uint32_t;
         }
     }
+    }
 }
-unsafe fn sccp_visit_phi(mut scdf: *mut scdf_ctx, mut phi: *mut zend_ssa_phi) {
+fn sccp_visit_phi(mut scdf: *mut scdf_ctx, mut phi: *mut zend_ssa_phi) {
+    unsafe {
     let mut ctx: *mut sccp_ctx = scdf as *mut sccp_ctx;
     let mut ssa: *mut zend_ssa = (*scdf).ssa;
     if !(zval_get_type((*ctx).values.offset((*phi).ssa_var as isize) as *mut zval)
@@ -4110,12 +4205,14 @@ unsafe fn sccp_visit_phi(mut scdf: *mut scdf_ctx, mut phi: *mut zend_ssa_phi) {
         set_value(scdf, ctx, (*phi).ssa_var, &raw mut result);
         zval_ptr_dtor_nogc(&raw mut result);
     }
+    }
 }
-unsafe fn remove_call(
+fn remove_call(
     mut ctx: *mut sccp_ctx,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*ctx).scdf.ssa;
     let mut op_array: *mut zend_op_array = (*ctx).scdf.op_array;
     let mut call: *mut zend_call_info = ::core::ptr::null_mut::<zend_call_info>();
@@ -4148,13 +4245,15 @@ unsafe fn remove_call(
     }
     (*call).callee_func = ::core::ptr::null_mut::<zend_function>();
     return (*call).num_args + 2 as ::core::ffi::c_int;
+    }
 }
-unsafe fn try_remove_definition(
+fn try_remove_definition(
     mut ctx: *mut sccp_ctx,
     mut var_num: ::core::ffi::c_int,
     mut var: *mut zend_ssa_var,
     mut value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*ctx).scdf.ssa;
     let mut op_array: *mut zend_op_array = (*ctx).scdf.op_array;
     let mut removed_ops: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4442,8 +4541,10 @@ unsafe fn try_remove_definition(
         zend_ssa_remove_phi(ssa, (*var).definition_phi);
     }
     return removed_ops;
+    }
 }
-unsafe fn replace_constant_operands(mut ctx: *mut sccp_ctx) -> ::core::ffi::c_int {
+fn replace_constant_operands(mut ctx: *mut sccp_ctx) -> ::core::ffi::c_int {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*ctx).scdf.ssa;
     let mut op_array: *mut zend_op_array = (*ctx).scdf.op_array;
     let mut i: ::core::ffi::c_int = 0;
@@ -4528,14 +4629,16 @@ unsafe fn replace_constant_operands(mut ctx: *mut sccp_ctx) -> ::core::ffi::c_in
         i -= 1;
     }
     return removed_ops;
+    }
 }
-unsafe fn sccp_context_init(
+fn sccp_context_init(
     mut ctx: *mut zend_optimizer_ctx,
     mut sccp: *mut sccp_ctx,
     mut ssa: *mut zend_ssa,
     mut op_array: *mut zend_op_array,
     mut call_map: *mut *mut zend_call_info,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     (*sccp).call_map = call_map;
     (*sccp).values = zend_arena_alloc(
@@ -4557,13 +4660,16 @@ unsafe fn sccp_context_init(
         }
         i += 1;
     }
+    }
 }
-unsafe fn sccp_context_free(mut sccp: *mut sccp_ctx) {
+fn sccp_context_free(mut sccp: *mut sccp_ctx) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = (*(*sccp).scdf.op_array).last_var;
     while i < (*(*sccp).scdf.ssa).vars_count {
         zval_ptr_dtor_nogc((*sccp).values.offset(i as isize) as *mut zval);
         i += 1;
+    }
     }
 }
 pub fn sccp_optimize_op_array(
@@ -4673,10 +4779,11 @@ pub fn sccp_optimize_op_array(
     }
 }
 #[inline]
-unsafe fn scdf_add_to_worklist(
+fn scdf_add_to_worklist(
     mut scdf: *mut scdf_ctx,
     mut var_num: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut ssa: *const zend_ssa = (*scdf).ssa;
     let mut var: *const zend_ssa_var = (*ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
     let mut use_0: ::core::ffi::c_int = 0;
@@ -4699,13 +4806,15 @@ unsafe fn scdf_add_to_worklist(
         zend_bitset_incl((*scdf).phi_var_worklist, (*phi).ssa_var as uint32_t);
         phi = next_phi;
     }
+    }
 }
 #[inline]
-pub(crate) unsafe fn scdf_edge(
+pub(crate) fn scdf_edge(
     mut cfg: *const zend_cfg,
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,
 ) -> uint32_t {
+    unsafe {
     let mut to_block: *const zend_basic_block = (*cfg).blocks.wrapping_offset(to as isize);
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
@@ -4717,15 +4826,18 @@ pub(crate) unsafe fn scdf_edge(
         i += 1;
     }
     unreachable!();
+    }
 }
 #[inline]
-unsafe fn scdf_is_edge_feasible(
+fn scdf_is_edge_feasible(
     mut scdf: *const scdf_ctx,
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let mut edge: uint32_t = scdf_edge(&raw const (*(*scdf).ssa).cfg, from, to);
     return zend_bitset_in((*scdf).feasible_edges, edge);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 use php_zend_helpers::zend_bitset_in;

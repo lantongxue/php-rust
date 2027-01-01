@@ -689,7 +689,8 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 
 pub const CONST_OWNED: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 static mut uninitialized_bucket: [uint32_t; 2] = [HT_INVALID_IDX, HT_INVALID_IDX];
-unsafe fn zend_hash_persist(mut ht: *mut HashTable) {
+fn zend_hash_persist(mut ht: *mut HashTable) {
+    unsafe {
     let mut idx: uint32_t = 0;
     let mut nIndex: uint32_t = 0;
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
@@ -933,8 +934,10 @@ unsafe fn zend_hash_persist(mut ht: *mut HashTable) {
                 .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t) as isize,
         ) as *mut Bucket;
     };
+    }
 }
-unsafe fn zend_persist_ast(mut ast: *mut zend_ast) -> *mut zend_ast {
+fn zend_persist_ast(mut ast: *mut zend_ast) -> *mut zend_ast {
+    unsafe {
     let mut i: uint32_t = 0;
     let mut node: *mut zend_ast = ::core::ptr::null_mut::<zend_ast>();
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
@@ -1012,8 +1015,10 @@ unsafe fn zend_persist_ast(mut ast: *mut zend_ast) -> *mut zend_ast {
         }
     }
     return node;
+    }
 }
-unsafe fn zend_persist_zval(mut z: *mut zval) {
+fn zend_persist_zval(mut z: *mut zval) {
+    unsafe {
     let mut new_ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     match zval_get_type(z) as ::core::ffi::c_int {
         IS_STRING => {
@@ -1248,8 +1253,10 @@ unsafe fn zend_persist_zval(mut z: *mut zval) {
         }
         IS_PTR | _ => {}
     };
+    }
 }
-unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTable {
+fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTable {
+    unsafe {
     let mut i: uint32_t = 0;
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
     if !(*(*accel_globals.as_ptr()).current_persistent_script).corrupted
@@ -1572,6 +1579,7 @@ unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTa
     (*ptr).gc.u.type_info =
         (GC_ARRAY | (IS_ARRAY_IMMUTABLE | GC_NOT_COLLECTABLE) << GC_FLAGS_SHIFT) as uint32_t;
     return ptr;
+    }
 }
 pub fn zend_accel_pending_ce_cache_begin() {
     unsafe {
@@ -1713,7 +1721,8 @@ pub fn zend_accel_get_class_name_map_ptr(mut type_name: *mut zend_string) {
     }
     }
 }
-unsafe fn zend_persist_type(mut type_0: *mut zend_type) {
+fn zend_persist_type(mut type_0: *mut zend_type) {
+    unsafe {
     if (*type_0).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         let mut list: *mut zend_type_list = (*type_0).ptr as *mut zend_type_list;
         if (*type_0).type_mask & _ZEND_TYPE_ARENA_BIT as uint32_t != 0 as uint32_t
@@ -1817,11 +1826,13 @@ unsafe fn zend_persist_type(mut type_0: *mut zend_type) {
             break;
         }
     }
+    }
 }
-unsafe fn zend_persist_op_array_ex(
+fn zend_persist_op_array_ex(
     mut op_array: *mut zend_op_array,
     mut main_persistent_script: *mut zend_persistent_script,
 ) {
+    unsafe {
     let mut persist_ptr: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut orig_literals: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::ptr_is_present((*op_array).refcount.is_null()) && {
@@ -2508,8 +2519,10 @@ unsafe fn zend_persist_op_array_ex(
         })
         .wrapping_sub(1 as size_t)) as isize,
     ) as *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn zend_persist_op_array(mut zv: *mut zval) {
+fn zend_persist_op_array(mut zv: *mut zval) {
+    unsafe {
     let mut op_array: *mut zend_op_array = (*zv).value.ptr as *mut zend_op_array;
     let mut old_op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     old_op_array = zend_shared_alloc_get_xlat_entry(op_array as *const ::core::ffi::c_void)
@@ -2545,11 +2558,13 @@ unsafe fn zend_persist_op_array(mut zv: *mut zval) {
     } else {
         (*zv).value.ptr = old_op_array as *mut ::core::ffi::c_void;
     };
+    }
 }
-unsafe fn zend_persist_class_method(
+fn zend_persist_class_method(
     mut op_array: *mut zend_op_array,
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_op_array {
+    unsafe {
     let mut old_op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     if (*op_array).type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION {
         if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_ARENA_ALLOCATED as uint32_t) {
@@ -2644,10 +2659,12 @@ unsafe fn zend_persist_class_method(
         }
     }
     return op_array;
+    }
 }
-unsafe fn zend_persist_property_info(
+fn zend_persist_property_info(
     mut prop: *mut zend_property_info,
 ) -> *mut zend_property_info {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     prop = zend_shared_memdup_put(
         prop as *mut ::core::ffi::c_void,
@@ -2832,8 +2849,10 @@ unsafe fn zend_persist_property_info(
     }
     zend_persist_type(&raw mut (*prop).type_0);
     return prop;
+    }
 }
-unsafe fn zend_persist_class_constant(mut zv: *mut zval) {
+fn zend_persist_class_constant(mut zv: *mut zval) {
+    unsafe {
     let mut orig_c: *mut zend_class_constant = (*zv).value.ptr as *mut zend_class_constant;
     let mut c: *mut zend_class_constant =
         zend_shared_alloc_get_xlat_entry(orig_c as *const ::core::ffi::c_void)
@@ -2942,6 +2961,7 @@ unsafe fn zend_persist_class_constant(mut zv: *mut zval) {
         (*c).attributes = zend_persist_attributes((*c).attributes);
     }
     zend_persist_type(&raw mut (*c).type_0);
+    }
 }
 pub fn zend_persist_class_entry(
     mut orig_ce: *mut zend_class_entry,
@@ -4836,10 +4856,11 @@ pub fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
     }
     }
 }
-unsafe fn zend_accel_persist_jit_op_array(
+fn zend_accel_persist_jit_op_array(
     mut op_array: *mut zend_op_array,
     mut ce: *mut zend_class_entry,
 ) {
+    unsafe {
     if (*op_array).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
         if (*op_array).scope == ce
             && php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_ABSTRACT as uint32_t)
@@ -4867,11 +4888,13 @@ unsafe fn zend_accel_persist_jit_op_array(
             }
         }
     }
+    }
 }
-unsafe fn zend_accel_persist_link_func_info(
+fn zend_accel_persist_link_func_info(
     mut op_array: *mut zend_op_array,
     mut ce: *mut zend_class_entry,
 ) {
+    unsafe {
     if (*op_array).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
         && php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_ABSTRACT as uint32_t)
     {
@@ -4893,8 +4916,10 @@ unsafe fn zend_accel_persist_link_func_info(
             }
         }
     }
+    }
 }
-unsafe fn zend_accel_persist_class_table(mut class_table: *mut HashTable) {
+fn zend_accel_persist_class_table(mut class_table: *mut HashTable) {
+    unsafe {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut orig_jit_on: bool = (*jit_globals.as_ptr()).on;
@@ -5197,6 +5222,7 @@ unsafe fn zend_accel_persist_class_table(mut class_table: *mut HashTable) {
             _p_4 = _p_4.offset(1);
         }
     }
+    }
 }
 pub fn zend_persist_warnings(
     mut num_warnings: uint32_t,
@@ -5314,10 +5340,11 @@ pub fn zend_persist_warnings(
     return warnings;
     }
 }
-unsafe fn zend_persist_early_bindings(
+fn zend_persist_early_bindings(
     mut num_early_bindings: uint32_t,
     mut early_bindings: *mut zend_early_binding,
 ) -> *mut zend_early_binding {
+    unsafe {
     if php_zend_type_core::ptr_is_present(early_bindings.is_null()) {
         early_bindings = zend_shared_memdup_free(
             early_bindings as *mut ::core::ffi::c_void,
@@ -5533,6 +5560,7 @@ unsafe fn zend_persist_early_bindings(
         }
     }
     return early_bindings;
+    }
 }
 pub fn zend_accel_script_persist(
     mut script: *mut zend_persistent_script,

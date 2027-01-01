@@ -332,7 +332,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::
 pub const LITERAL_CLASS_CONST: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LITERAL_STATIC_METHOD: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const LITERAL_STATIC_PROPERTY: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe fn add_static_slot(
+fn add_static_slot(
     mut hash: *mut HashTable,
     mut op_array: *mut zend_op_array,
     mut op1: uint32_t,
@@ -340,6 +340,7 @@ unsafe fn add_static_slot(
     mut kind: uint32_t,
     mut cache_size: *mut uint32_t,
 ) -> uint32_t {
+    unsafe {
     let mut ret: uint32_t = 0;
     let mut class_name: *mut zval = (*op_array).literals.offset(op1 as isize) as *mut zval;
     let mut prop_name: *mut zval = (*op_array).literals.offset(op2 as isize) as *mut zval;
@@ -376,15 +377,19 @@ unsafe fn add_static_slot(
     }
     zend_string_release_ex(key as *mut zend_string, false);
     return ret;
+    }
 }
 #[inline]
-unsafe fn bias_key(mut key: *mut zend_string, mut bias: uint32_t) {
+fn bias_key(mut key: *mut zend_string, mut bias: uint32_t) {
+    unsafe {
     (*key).h = zend_string_hash_val(key as *mut zend_string).wrapping_add(bias as zend_ulong);
+    }
 }
-unsafe fn create_str_cache_key(
+fn create_str_cache_key(
     mut literal: *mut zval,
     mut num_related: uint8_t,
 ) -> *mut zend_string {
+    unsafe {
     if crate::zend_type_core::value_is_one(num_related as ::core::ffi::c_int) {
         return zend_string_copy((*literal).value.str_0 as *mut zend_string) as *mut zend_string;
     }
@@ -429,6 +434,7 @@ unsafe fn create_str_cache_key(
         (num_related as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as uint32_t,
     );
     return key;
+    }
 }
 pub fn zend_optimizer_compact_literals(
     mut op_array: *mut zend_op_array,

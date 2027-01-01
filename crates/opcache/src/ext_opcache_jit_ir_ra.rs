@@ -376,54 +376,77 @@ use crate::ext_opcache_jit_ir::base_insn as base;
 fn bb_at(ctx: &ir_ctx, b: u32) -> *mut ir_block {
     (*ctx).cfg_blocks.wrapping_add(b as usize)
 }
-unsafe fn ival_at(mut ctx: *const ir_ctx, v: u32) -> *mut ir_live_interval {
+fn ival_at(mut ctx: *const ir_ctx, v: u32) -> *mut ir_live_interval {
+    unsafe {
     *(*ctx).live_intervals.wrapping_add(v as usize)
+    }
 }
-unsafe fn set_ival_at(ctx: *mut ir_ctx, v: u32, ival: *mut ir_live_interval) {
+fn set_ival_at(ctx: *mut ir_ctx, v: u32, ival: *mut ir_live_interval) {
+    unsafe {
     *(*ctx).live_intervals.add(v as usize) = ival;
+    }
 }
-unsafe fn vreg_of(mut ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
+fn vreg_of(mut ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
+    unsafe {
     *(*ctx).vregs.wrapping_offset(ref_ as isize)
+    }
 }
-unsafe fn set_vreg_of(mut ctx: *mut ir_ctx, ref_: ir_ref, v: u32) {
+fn set_vreg_of(mut ctx: *mut ir_ctx, ref_: ir_ref, v: u32) {
+    unsafe {
     *(*ctx).vregs.wrapping_offset(ref_ as isize) = v;
+    }
 }
-unsafe fn rule_of(mut ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
+fn rule_of(mut ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
+    unsafe {
     *(*ctx).rules.wrapping_offset(ref_ as isize)
+    }
 }
-unsafe fn ops_of(mut insn: *const ir_insn, n: i32) -> ir_ref {
+fn ops_of(mut insn: *const ir_insn, n: i32) -> ir_ref {
+    unsafe {
     *(insn as *const ir_ref).wrapping_offset(n as isize)
+    }
 }
 fn op_flags(op: u8) -> u32 {
     ir_op_flags[op as usize]
 }
 /// ctx->vars (ir.h:688 union): ir_ref in the low 4 bytes
 /// of the data/control/vars slot, as ctx_control.
-unsafe fn ctx_vars(ctx: *const ir_ctx) -> ir_ref {
+fn ctx_vars(ctx: *const ir_ctx) -> ir_ref {
+    unsafe {
     ctx_control(ctx)
+    }
 }
-unsafe fn set_ctx_vars(ctx: *mut ir_ctx, val: ir_ref) {
+fn set_ctx_vars(ctx: *mut ir_ctx, val: ir_ref) {
+    unsafe {
     set_ctx_control(ctx, val);
+    }
 }
 /// ir_set_alocated_reg / ir_get_alocated_reg
 /// (ir_private.h:1418-1434; spelling as in C).
-unsafe fn ir_set_alocated_reg(ctx: *mut ir_ctx, ref_: ir_ref, op_num: i32, reg: i8) {
+fn ir_set_alocated_reg(ctx: *mut ir_ctx, ref_: ir_ref, op_num: i32, reg: i8) {
+    unsafe {
     if php_zend_type_core::value_is_positive(op_num) {
         debug_assert!(op_num <= core::cmp::max(3, (*base(&*(ctx), ref_)).inputs_count as i32));
     }
     *((*ctx).regs.offset(ref_ as isize) as *mut i8).offset(op_num as isize) = reg;
+    }
 }
-unsafe fn ir_get_alocated_reg(ctx: *const ir_ctx, ref_: ir_ref, op_num: i32) -> i8 {
+fn ir_get_alocated_reg(ctx: *const ir_ctx, ref_: ir_ref, op_num: i32) -> i8 {
+    unsafe {
     debug_assert!(op_num <= core::cmp::max(3, (*base(&*(ctx), ref_)).inputs_count as i32));
     *((*ctx).regs.offset(ref_ as isize) as *const i8).offset(op_num as isize)
+    }
 }
 /// ir_list_set (ir_private.h list helpers).
-unsafe fn ir_list_set(l: *mut ir_list, i: u32, val: ir_ref) {
+fn ir_list_set(l: *mut ir_list, i: u32, val: ir_ref) {
+    unsafe {
     debug_assert!(i < (*l).len);
     *(*l).a.refs.add(i as usize) = val;
+    }
 }
 /// ir_bitset_pop_first (ir_private.h:446-460).
-unsafe fn ir_bitset_pop_first(set: ir_bitset, len: u32) -> i32 {
+fn ir_bitset_pop_first(set: ir_bitset, len: u32) -> i32 {
+    unsafe {
     let mut i: u32 = 0;
     while i < len {
         let x = *set.add(i as usize);
@@ -435,6 +458,7 @@ unsafe fn ir_bitset_pop_first(set: ir_bitset, len: u32) -> i32 {
         i += 1;
     }
     -1
+    }
 }
 
 // ---- ir_emit dependency closure (see module doc) ----
@@ -576,9 +600,11 @@ pub fn ir_call_proto(
 }
 
 /// ir_rule (ir_emit.c:86-90).
-unsafe fn ir_rule(ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
+fn ir_rule(ctx: *const ir_ctx, ref_: ir_ref) -> u32 {
+    unsafe {
     debug_assert!(!ir_is_const_ref(ref_));
     rule_of(ctx, ref_)
+    }
 }
 
 /// ir_get_param_reg (ir_emit.c:98-147).
@@ -641,12 +667,13 @@ pub fn ir_get_param_reg(ctx: *const ir_ctx, ref_: ir_ref) -> ir_reg {
 }
 
 /// ir_get_args_regs (ir_emit.c:149-187).
-unsafe fn ir_get_args_regs(
+fn ir_get_args_regs(
     ctx: *const ir_ctx,
     insn: *const ir_insn,
     cc: *const ir_call_conv_dsc,
     regs: *mut i8,
 ) -> c_int {
+    unsafe {
     let mut int_param: i32 = 0;
     let mut fp_param: i32 = 0;
     let mut count: c_int = 0;
@@ -683,6 +710,7 @@ unsafe fn ir_get_args_regs(
         j += 1;
     }
     count
+    }
 }
 
 /// ir_resolve_sym_name (ir_emit.c:204-216, non-WIN32).
@@ -705,7 +733,8 @@ struct ir_loader_layout {
 pub const IR_RESOLVE_SYM_SILENT: u32 = 1 << 1;
 
 /// ir_sym_addr (ir_emit.c:255-261, x86/x64).
-unsafe fn ir_sym_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> *mut c_void {
+fn ir_sym_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> *mut c_void {
+    unsafe {
     let name = ir_get_str(ctx, (*addr_insn).val().name);
     if php_zend_type_core::ptr_is_present((*ctx).loader.is_null()) {
         let loader = (*ctx).loader as *mut ir_loader_layout;
@@ -714,6 +743,7 @@ unsafe fn ir_sym_addr(ctx: *mut ir_ctx, addr_insn: *const ir_insn) -> *mut c_voi
         }
     }
     ir_resolve_sym_name(name)
+    }
 }
 
 fn ir_is_signed_32bit(val: i64) -> bool {
@@ -750,13 +780,14 @@ pub fn ir_may_fuse_imm(ctx: *mut ir_ctx, val_insn: *const ir_insn) -> bool {
 }
 
 /// ir_add_const_tmp_reg (ir_emit_x86.h:2714-2724).
-unsafe fn ir_add_const_tmp_reg(
+fn ir_add_const_tmp_reg(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     num: u32,
     mut n: c_int,
     constraints: *mut ir_target_constraints,
 ) -> c_int {
+    unsafe {
     debug_assert!(ir_is_const_ref(ref_));
     let val_insn = base(&*(ctx), ref_);
     if !ir_may_fuse_imm(ctx, val_insn) {
@@ -765,18 +796,20 @@ unsafe fn ir_add_const_tmp_reg(
         n += 1;
     }
     n
+    }
 }
 
 /// The op2_const tail of ir_get_target_constraints
 /// (ir_emit_x86.h:2810-2822), shared by DIV_INT/MOD_INT
 /// (goto) and MIN_MAX_INT (fallthrough). Note the C
 /// quirk: the STATIC_ALLOCA arm sets n = 1, not n++.
-unsafe fn target_constraints_op2_const(
+fn target_constraints_op2_const(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     mut n: c_int,
     constraints: *mut ir_target_constraints,
 ) -> c_int {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     if ir_is_const_ref((*insn).op2) {
         if (*insn).op1 != (*insn).op2 {
@@ -794,6 +827,7 @@ unsafe fn target_constraints_op2_const(
         n = 1;
     }
     n
+    }
 }
 
 /// ir_get_target_constraints (ir_emit_x86.h:2726-3234).
@@ -1458,12 +1492,13 @@ pub fn ir_get_target_constraints(
 }
 
 /// ir_call_used_stack (ir_emit_x86.h:27281-27340).
-unsafe fn ir_call_used_stack(
+fn ir_call_used_stack(
     ctx: *mut ir_ctx,
     insn: *mut ir_insn,
     cc: *const ir_call_conv_dsc,
     copy_stack_ptr: *mut c_int,
 ) -> i32 {
+    unsafe {
     let mut int_param: i32 = 0;
     let mut fp_param: i32 = 0;
     let mut used_stack: i32 = 0;
@@ -1526,10 +1561,12 @@ unsafe fn ir_call_used_stack(
     used_stack += copy_stack;
     *copy_stack_ptr = copy_stack;
     used_stack
+    }
 }
 
 /// ir_preallocate_call_stack (ir_emit_x86.h:30202-30227).
-unsafe fn ir_preallocate_call_stack(ctx: *mut ir_ctx) {
+fn ir_preallocate_call_stack(ctx: *mut ir_ctx) {
+    unsafe {
     let mut peak_call_stack_size: i32 = 0;
     let mut i: ir_ref = 1;
     let mut insn = base(&*(ctx), 1);
@@ -1555,12 +1592,14 @@ unsafe fn ir_preallocate_call_stack(ctx: *mut ir_ctx) {
         (*ctx).call_stack_size = peak_call_stack_size;
         (*ctx).flags2 |= IR_PREALLOCATED_STACK;
     }
+    }
 }
 
 /// ir_fix_param_spills (ir_emit_x86.h:29895-29972).
 /// ctx->data is the ir_reg_alloc_data during RA (its cc
 /// is also ir_backend_data.ra_data.cc in the emitter).
-unsafe fn ir_fix_param_spills(ctx: *mut ir_ctx) {
+fn ir_fix_param_spills(ctx: *mut ir_ctx) {
+    unsafe {
     let use_list = (*ctx).use_lists.add(1);
     let mut int_param_num: i32 = 0;
     let mut fp_param_num: i32 = 0;
@@ -1646,6 +1685,7 @@ unsafe fn ir_fix_param_spills(ctx: *mut ir_ctx) {
     (*ctx).fp_reg_params =
         core::cmp::min(fp_param_num, (*cc).fp_param_regs_count as i32) as u32;
     (*ctx).param_stack_size = stack_offset;
+    }
 }
 
 /// ir_fix_stack_frame (ir_emit_x86.h:30229-30288).
@@ -1739,7 +1779,8 @@ pub fn ir_reg_is_int(reg: i32) -> bool {
 }
 
 /// ir_assign_virtual_registers_slow (ir_ra.c:41-80).
-unsafe fn ir_assign_virtual_registers_slow(ctx: *mut ir_ctx) -> c_int {
+fn ir_assign_virtual_registers_slow(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let mut vregs_count: u32 = 0;
     let vregs = ir_mem_calloc(
         (*ctx).insns_count as usize,
@@ -1777,6 +1818,7 @@ unsafe fn ir_assign_virtual_registers_slow(ctx: *mut ir_ctx) -> c_int {
     (*ctx).vregs_count = vregs_count as ir_ref;
     (*ctx).vregs = vregs;
     1
+    }
 }
 
 /// ir_assign_virtual_registers (ir_ra.c:82-116).
@@ -1817,12 +1859,13 @@ pub fn ir_assign_virtual_registers(ctx: *mut ir_ctx) -> c_int {
 /// and list_next are left uninitialized by C (arena memory);
 /// zeroed here only where C would leave garbage that is
 /// never read before being set.
-unsafe fn ir_new_live_range(
+fn ir_new_live_range(
     ctx: *mut ir_ctx,
     v: i32,
     start: ir_live_pos,
     end: ir_live_pos,
 ) -> *mut ir_live_interval {
+    unsafe {
     let ival = ir_arena_alloc(
         &mut (*ctx).arena,
         core::mem::size_of::<ir_live_interval>(),
@@ -1840,9 +1883,11 @@ unsafe fn ir_new_live_range(
     (*ival).next = core::ptr::null_mut();
     set_ival_at(ctx, v as u32, ival);
     ival
+    }
 }
 
-unsafe fn alloc_live_range(ctx: *mut ir_ctx) -> *mut ir_live_range {
+fn alloc_live_range(ctx: *mut ir_ctx) -> *mut ir_live_range {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ctx).unused_ranges.is_null()) {
         let q = (*ctx).unused_ranges;
         (*ctx).unused_ranges = (*q).next;
@@ -1851,15 +1896,17 @@ unsafe fn alloc_live_range(ctx: *mut ir_ctx) -> *mut ir_live_range {
         ir_arena_alloc(&mut (*ctx).arena, core::mem::size_of::<ir_live_range>())
             as *mut ir_live_range
     }
+    }
 }
 
 /// ir_add_live_range (ir_ra.c:137-212).
-unsafe fn ir_add_live_range(
+fn ir_add_live_range(
     ctx: *mut ir_ctx,
     v: i32,
     start: ir_live_pos,
     end: ir_live_pos,
 ) -> *mut ir_live_interval {
+    unsafe {
     let ival = ival_at(ctx, v as u32);
     if php_zend_type_core::ptr_is_absent(ival.is_null()) {
         return ir_new_live_range(ctx, v, start, end);
@@ -1916,30 +1963,34 @@ unsafe fn ir_add_live_range(
     (*p).end = end;
     (*p).next = q;
     ival
+    }
 }
 
 /// ir_add_prev_live_range (ir_ra.c:214-223).
-unsafe fn ir_add_prev_live_range(
+fn ir_add_prev_live_range(
     ctx: *mut ir_ctx,
     v: i32,
     start: ir_live_pos,
     end: ir_live_pos,
 ) -> *mut ir_live_interval {
+    unsafe {
     let ival = ival_at(ctx, v as u32);
     if php_zend_type_core::ptr_is_present(ival.is_null()) && (*ival).range.start == end {
         (*ival).range.start = start;
         return ival;
     }
     ir_add_live_range(ctx, v, start, end)
+    }
 }
 
 /// ir_add_fixed_live_range (ir_ra.c:225-265).
-unsafe fn ir_add_fixed_live_range(
+fn ir_add_fixed_live_range(
     ctx: *mut ir_ctx,
     reg: ir_reg,
     start: ir_live_pos,
     end: ir_live_pos,
 ) {
+    unsafe {
     let v = (*ctx).vregs_count + 1 + reg as i32;
     let ival = ival_at(ctx, v as u32);
     if php_zend_type_core::ptr_is_absent(ival.is_null()) {
@@ -1972,16 +2023,18 @@ unsafe fn ir_add_fixed_live_range(
     } else {
         ir_add_live_range(ctx, v, start, end);
     }
+    }
 }
 
 /// ir_add_tmp (ir_ra.c:267-299).
-unsafe fn ir_add_tmp(
+fn ir_add_tmp(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     tmp_ref: ir_ref,
     tmp_op_num: i32,
     tmp_reg: ir_tmp_reg,
 ) {
+    unsafe {
     let ival = ir_arena_alloc(
         &mut (*ctx).arena,
         core::mem::size_of::<ir_live_interval>(),
@@ -2011,10 +2064,12 @@ unsafe fn ir_add_tmp(
         (*ival).next = next;
         set_ival_at(ctx, 0, ival);
     }
+    }
 }
 
 /// ir_has_tmp (ir_ra.c:301-314).
-unsafe fn ir_has_tmp(ctx: *mut ir_ctx, ref_: ir_ref, op_num: i32) -> bool {
+fn ir_has_tmp(ctx: *mut ir_ctx, ref_: ir_ref, op_num: i32) -> bool {
+    unsafe {
     let mut ival = ival_at(ctx, 0);
     if php_zend_type_core::ptr_is_present(ival.is_null()) {
         while php_zend_type_core::ptr_is_present(ival.is_null()) && ir_live_pos_to_ref((*ival).range.start) <= ref_ {
@@ -2025,29 +2080,33 @@ unsafe fn ir_has_tmp(ctx: *mut ir_ctx, ref_: ir_ref, op_num: i32) -> bool {
         }
     }
     false
+    }
 }
 
 /// ir_fix_live_range (ir_ra.c:316-329; #if 0 walk maps
 /// to nothing).
-unsafe fn ir_fix_live_range(
+fn ir_fix_live_range(
     ctx: *mut ir_ctx,
     v: i32,
     old_start: ir_live_pos,
     new_start: ir_live_pos,
 ) -> *mut ir_live_interval {
+    unsafe {
     let ival = ival_at(ctx, v as u32);
     let p: *mut ir_live_range = &mut (*ival).range;
     debug_assert!(php_zend_type_core::ptr_is_present(ival.is_null()) && (*p).start == old_start);
     (*p).start = new_start;
     ival
+    }
 }
 
 /// ir_add_use_pos (ir_ra.c:331-350).
-unsafe fn ir_add_use_pos(
+fn ir_add_use_pos(
     _ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     use_pos: *mut ir_use_pos,
 ) {
+    unsafe {
     let mut p = (*ival).use_pos;
     if php_zend_type_core::ptr_is_absent(p.is_null()) || (*p).pos > (*use_pos).pos {
         (*use_pos).next = p;
@@ -2064,10 +2123,11 @@ unsafe fn ir_add_use_pos(
         (*use_pos).next = (*prev).next;
         (*prev).next = use_pos;
     }
+    }
 }
 
 /// ir_add_use (ir_ra.c:352-371).
-unsafe fn ir_add_use(
+fn ir_add_use(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     op_num: i32,
@@ -2076,6 +2136,7 @@ unsafe fn ir_add_use(
     use_flags: u8,
     hint_ref: ir_ref,
 ) {
+    unsafe {
     let use_pos = ir_arena_alloc(
         &mut (*ctx).arena,
         core::mem::size_of::<ir_use_pos>(),
@@ -2092,16 +2153,18 @@ unsafe fn ir_add_use(
         (*ival).flags |= IR_LIVE_INTERVAL_HAS_HINT_REFS;
     }
     ir_add_use_pos(ctx, ival, use_pos);
+    }
 }
 
 /// ir_add_phi_use (ir_ra.c:373-386).
-unsafe fn ir_add_phi_use(
+fn ir_add_phi_use(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     op_num: i32,
     pos: ir_live_pos,
     phi_ref: ir_ref,
 ) {
+    unsafe {
     debug_assert!(php_zend_type_core::value_is_positive(phi_ref));
     let use_pos = ir_arena_alloc(
         &mut (*ctx).arena,
@@ -2113,10 +2176,12 @@ unsafe fn ir_add_phi_use(
     (*use_pos).hint_ref = -phi_ref;
     (*use_pos).pos = pos;
     ir_add_use_pos(ctx, ival, use_pos);
+    }
 }
 
 /// ir_add_hint (ir_ra.c:388-405).
-unsafe fn ir_add_hint(ctx: *mut ir_ctx, ref_: ir_ref, pos: ir_live_pos, hint: ir_reg) {
+fn ir_add_hint(ctx: *mut ir_ctx, ref_: ir_ref, pos: ir_live_pos, hint: ir_reg) {
+    unsafe {
     let ival = ival_at(ctx, vreg_of(ctx, ref_));
     if php_zend_type_core::flags_are_clear((*ival).flags, IR_LIVE_INTERVAL_HAS_HINT_REGS) {
         let mut use_pos = (*ival).use_pos;
@@ -2128,10 +2193,12 @@ unsafe fn ir_add_hint(ctx: *mut ir_ctx, ref_: ir_ref, pos: ir_live_pos, hint: ir
             use_pos = (*use_pos).next;
         }
     }
+    }
 }
 
 /// ir_hint_propagation (ir_ra.c:407-435).
-unsafe fn ir_hint_propagation(ctx: *mut ir_ctx) {
+fn ir_hint_propagation(ctx: *mut ir_ctx) {
+    unsafe {
     let mut i = (*ctx).vregs_count;
     while php_zend_type_core::value_is_positive(i) {
         let ival = ival_at(ctx, i as u32);
@@ -2161,43 +2228,49 @@ unsafe fn ir_hint_propagation(ctx: *mut ir_ctx) {
         }
         i -= 1;
     }
+    }
 }
 
 /// ir_live_out_top (ir_ra.c:972-983, #else branch).
-unsafe fn ir_live_out_top(
+fn ir_live_out_top(
     _ctx: *mut ir_ctx,
     live_outs: *mut u32,
     live_lists: *mut ir_list,
     b: u32,
 ) -> u32 {
+    unsafe {
     if *live_outs.add(b as usize) == 0 {
         return u32::MAX; // C: return -1 as uint32_t
     }
     ir_list_at(live_lists, *live_outs.add(b as usize)) as u32
+    }
 }
 
 /// ir_live_out_push (ir_ra.c:985-1009, #else branch).
-unsafe fn ir_live_out_push(
+fn ir_live_out_push(
     _ctx: *mut ir_ctx,
     live_outs: *mut u32,
     live_lists: *mut ir_list,
     b: u32,
     v: u32,
 ) {
+    unsafe {
     if (*live_lists).len >= (*live_lists).a.size {
         ir_array_grow(&mut (*live_lists).a, (*live_lists).a.size + 1024);
     }
     ir_list_push_unchecked(live_lists, *live_outs.add(b as usize) as ir_ref);
     *live_outs.add(b as usize) = ir_list_len(&*(live_lists));
     ir_list_push_unchecked(live_lists, v as ir_ref);
+    }
 }
 
 /// ir_compute_live_sets (ir_ra.c:1011-1121).
-unsafe fn ir_compute_live_sets(
+fn ir_compute_live_sets(
     ctx: *mut ir_ctx,
     live_outs: *mut u32,
     live_lists: *mut ir_list,
 ) {
+    unsafe {
     let mut block_queue = ir_list { a: ir_array { refs: core::ptr::null_mut(), size: 0 }, len: 0 };
     let mut fuse_queue = ir_list { a: ir_array { refs: core::ptr::null_mut(), size: 0 }, len: 0 };
     ir_list_init(&mut fuse_queue, 16);
@@ -2305,17 +2378,19 @@ unsafe fn ir_compute_live_sets(
     }
     ir_list_free(&mut block_queue);
     ir_list_free(&mut fuse_queue);
+    }
 }
 
 /// ir_add_osr_entry_loads (ir_ra.c:1123-1183, #else
 /// variant; the #if 0 ENTRY clobber maps to nothing).
-unsafe fn ir_add_osr_entry_loads(
+fn ir_add_osr_entry_loads(
     ctx: *mut ir_ctx,
     bb: *mut ir_block,
     mut pos: u32,
     live_lists: *mut ir_list,
     b: u32,
 ) {
+    unsafe {
     let mut ok = true;
     let mut count: i32 = 0;
     let mut list = (*ctx).osr_entry_loads as *mut ir_list;
@@ -2373,12 +2448,13 @@ unsafe fn ir_add_osr_entry_loads(
             count,
         );
     }
+    }
 }
 
 /// ir_add_fusion_ranges (ir_ra.c:1185-1268, #else
 /// variant). C stack[4] with its assert comparing
 /// against sizeof(stack)/sizeof(stack_pos) kept as-is.
-unsafe fn ir_add_fusion_ranges(
+fn ir_add_fusion_ranges(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     mut input: ir_ref,
@@ -2386,6 +2462,7 @@ unsafe fn ir_add_fusion_ranges(
     live_in_block: *mut u32,
     b: u32,
 ) {
+    unsafe {
     let mut stack: [ir_ref; 4] = [0; 4];
     let mut stack_pos: i32 = 0;
     let pos = live_pos_from_ref(ref_);
@@ -2466,6 +2543,7 @@ unsafe fn ir_add_fusion_ranges(
         }
         stack_pos -= 1;
         input = stack[stack_pos as usize];
+    }
     }
 }
 
@@ -2813,10 +2891,11 @@ pub fn ir_compute_live_ranges(ctx: *mut ir_ctx) -> c_int {
 }
 
 /// ir_ivals_overlap (ir_ra.c:1568-1587).
-unsafe fn ir_ivals_overlap(
+fn ir_ivals_overlap(
     mut lrg1: *mut ir_live_range,
     mut lrg2: *mut ir_live_range,
 ) -> ir_live_pos {
+    unsafe {
     loop {
         if (*lrg2).start < (*lrg1).end {
             if (*lrg1).start < (*lrg2).end {
@@ -2834,20 +2913,24 @@ unsafe fn ir_ivals_overlap(
             }
         }
     }
+    }
 }
 
 /// ir_vregs_overlap (ir_ra.c:1589-1601).
-unsafe fn ir_vregs_overlap(ctx: *mut ir_ctx, r1: u32, r2: u32) -> ir_live_pos {
+fn ir_vregs_overlap(ctx: *mut ir_ctx, r1: u32, r2: u32) -> ir_live_pos {
+    unsafe {
     let ival1 = ival_at(ctx, r1);
     let ival2 = ival_at(ctx, r2);
     ir_ivals_overlap(&mut (*ival1).range, &mut (*ival2).range)
+    }
 }
 
 /// ir_ivals_inside (ir_ra.c:1603-1615).
-unsafe fn ir_ivals_inside(
+fn ir_ivals_inside(
     mut parent: *mut ir_live_range,
     mut child: *mut ir_live_range,
 ) -> bool {
+    unsafe {
     loop {
         while php_zend_type_core::ptr_is_present(parent.is_null()) && (*parent).end < (*child).start {
             parent = (*parent).next;
@@ -2864,20 +2947,24 @@ unsafe fn ir_ivals_inside(
         }
     }
     true
+    }
 }
 
 /// ir_vregs_inside (ir_ra.c:1617-1632).
-unsafe fn ir_vregs_inside(ctx: *mut ir_ctx, parent: u32, child: u32) -> bool {
+fn ir_vregs_inside(ctx: *mut ir_ctx, parent: u32, child: u32) -> bool {
+    unsafe {
     let child_ival = ival_at(ctx, child);
     let parent_ival = ival_at(ctx, parent);
     if ((*child_ival).flags | (*parent_ival).flags) & IR_LIVE_INTERVAL_COALESCED != 0 {
         return false;
     }
     ir_ivals_inside(&mut (*parent_ival).range, &mut (*child_ival).range)
+    }
 }
 
 /// ir_vregs_join (ir_ra.c:1634-1694).
-unsafe fn ir_vregs_join(ctx: *mut ir_ctx, r1: u32, r2: u32) {
+fn ir_vregs_join(ctx: *mut ir_ctx, r1: u32, r2: u32) {
+    unsafe {
     let ival = ival_at(ctx, r2);
     let mut live_range: *mut ir_live_range = &mut (*ival).range;
     ir_add_live_range(ctx, r1 as i32, (*live_range).start, (*live_range).end);
@@ -2929,16 +3016,18 @@ unsafe fn ir_vregs_join(ctx: *mut ir_ctx, r1: u32, r2: u32) {
         (*ival_at(ctx, r1)).flags |= IR_LIVE_INTERVAL_MEM_PARAM;
     }
     set_ival_at(ctx, r2, core::ptr::null_mut());
+    }
 }
 
 /// ir_vregs_coalesce (ir_ra.c:1696-1738).
-unsafe fn ir_vregs_coalesce(
+fn ir_vregs_coalesce(
     ctx: *mut ir_ctx,
     v1: u32,
     v2: u32,
     from: ir_ref,
     to: ir_ref,
 ) {
+    unsafe {
     let f1 = (*ival_at(ctx, v1)).flags;
     let f2 = (*ival_at(ctx, v2)).flags;
     if php_zend_type_core::flags_any_set(f1, IR_LIVE_INTERVAL_COALESCED) && php_zend_type_core::flags_are_clear(f2, IR_LIVE_INTERVAL_COALESCED) {
@@ -2974,14 +3063,17 @@ unsafe fn ir_vregs_coalesce(
             set_vreg_of(ctx, from, v2);
         }
     }
+    }
 }
 
 /// ir_add_phi_move (ir_ra.c:1740-1755).
-unsafe fn ir_add_phi_move(ctx: *mut ir_ctx, b: u32, from: ir_ref, to: ir_ref) {
+fn ir_add_phi_move(ctx: *mut ir_ctx, b: u32, from: ir_ref, to: ir_ref) {
+    unsafe {
     if ir_is_const_ref(from) || vreg_of(ctx, from) != vreg_of(ctx, to) {
         (*bb_at(&*(ctx), b)).flags &= !IR_BB_EMPTY;
         (*bb_at(&*(ctx), b)).flags |= IR_BB_DESSA_MOVES;
         (*ctx).flags2 |= IR_LR_HAVE_DESSA_MOVES;
+    }
     }
 }
 
@@ -2993,7 +3085,8 @@ struct ir_coalesce_block {
 
 /// ir_block_cmp (ir_ra.c:1757-1773). Note: equal blocks
 /// compare as 1, as in C.
-unsafe extern "C" fn ir_block_cmp(b1: *const c_void, b2: *const c_void) -> c_int {
+extern "C" fn ir_block_cmp(b1: *const c_void, b2: *const c_void) -> c_int {
+    unsafe {
     let d1 = b1 as *const ir_coalesce_block;
     let d2 = b2 as *const ir_coalesce_block;
     if (*d1).loop_depth > (*d2).loop_depth {
@@ -3007,10 +3100,12 @@ unsafe extern "C" fn ir_block_cmp(b1: *const c_void, b2: *const c_void) -> c_int
     } else {
         1
     }
+    }
 }
 
 /// ir_swap_operands (ir_ra.c:1775-1839).
-unsafe fn ir_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) {
+fn ir_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) {
+    unsafe {
     let pos = use_live_pos(i);
     let load_pos = load_live_pos(i);
     let mut p1: *mut ir_use_pos = core::ptr::null_mut();
@@ -3067,10 +3162,12 @@ unsafe fn ir_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) {
         (*p1).flags = (*p2).flags;
         (*p2).flags = tmp;
     }
+    }
 }
 
 /// ir_hint_conflict (ir_ra.c:1841-1869).
-unsafe fn ir_hint_conflict(ctx: *mut ir_ctx, ref_: ir_ref, use_: i32, def: i32) -> c_int {
+fn ir_hint_conflict(ctx: *mut ir_ctx, ref_: ir_ref, use_: i32, def: i32) -> c_int {
+    unsafe {
     let mut r1: ir_reg = IR_REG_NONE;
     let mut r2: ir_reg = IR_REG_NONE;
     let mut p = (*ival_at(ctx, use_ as u32)).use_pos;
@@ -3092,10 +3189,12 @@ unsafe fn ir_hint_conflict(ctx: *mut ir_ctx, ref_: ir_ref, use_: i32, def: i32) 
         p = (*p).next;
     }
     (r1 != r2 && r1 != IR_REG_NONE && r2 != IR_REG_NONE) as c_int
+    }
 }
 
 /// ir_try_swap_operands (ir_ra.c:1871-1911).
-unsafe fn ir_try_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) -> c_int {
+fn ir_try_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) -> c_int {
+    unsafe {
     if vreg_of(ctx, (*insn).op1) != 0
         && vreg_of(ctx, (*insn).op1) != vreg_of(ctx, i)
         && ir_vregs_overlap(ctx, vreg_of(ctx, (*insn).op1), vreg_of(ctx, i)) == 0
@@ -3145,6 +3244,7 @@ unsafe fn ir_try_swap_operands(ctx: *mut ir_ctx, i: ir_ref, insn: *mut ir_insn) 
         }
     }
     0
+    }
 }
 
 /// ir_coalesce (ir_ra.c:1913-2116).
@@ -3534,7 +3634,8 @@ pub fn ir_gen_dessa_moves(
 }
 
 /// ir_ival_covers (ir_ra.c:2339-2351).
-unsafe fn ir_ival_covers(ival: *mut ir_live_interval, position: ir_live_pos) -> bool {
+fn ir_ival_covers(ival: *mut ir_live_interval, position: ir_live_pos) -> bool {
+    unsafe {
     let mut live_range: *mut ir_live_range = &mut (*ival).range;
     loop {
         if position < (*live_range).end {
@@ -3546,14 +3647,16 @@ unsafe fn ir_ival_covers(ival: *mut ir_live_interval, position: ir_live_pos) -> 
         }
     }
     false
+    }
 }
 
 /// ir_ival_has_hole_between (ir_ra.c:2353-2367).
-unsafe fn ir_ival_has_hole_between(
+fn ir_ival_has_hole_between(
     ival: *mut ir_live_interval,
     from: ir_live_pos,
     to: ir_live_pos,
 ) -> bool {
+    unsafe {
     let mut r: *mut ir_live_range = &mut (*ival).range;
     while php_zend_type_core::ptr_is_present(r.is_null()) {
         if from < (*r).start {
@@ -3564,14 +3667,16 @@ unsafe fn ir_ival_has_hole_between(
         r = (*r).next;
     }
     false
+    }
 }
 
 /// ir_last_use_pos_before (ir_ra.c:2369-2381).
-unsafe fn ir_last_use_pos_before(
+fn ir_last_use_pos_before(
     ival: *mut ir_live_interval,
     pos: ir_live_pos,
     flags: u8,
 ) -> ir_live_pos {
+    unsafe {
     let mut ret: ir_live_pos = 0;
     let mut p = (*ival).use_pos;
     while php_zend_type_core::ptr_is_present(p.is_null()) && (*p).pos <= pos {
@@ -3581,14 +3686,16 @@ unsafe fn ir_last_use_pos_before(
         p = (*p).next;
     }
     ret
+    }
 }
 
 /// ir_first_use_pos_after (ir_ra.c:2383-2397).
-unsafe fn ir_first_use_pos_after(
+fn ir_first_use_pos_after(
     ival: *mut ir_live_interval,
     pos: ir_live_pos,
     flags: u8,
 ) -> ir_live_pos {
+    unsafe {
     let mut p = (*ival).use_pos;
     while php_zend_type_core::ptr_is_present(p.is_null()) && (*p).pos < pos {
         p = (*p).next;
@@ -3604,10 +3711,12 @@ unsafe fn ir_first_use_pos_after(
     } else {
         0x7fffffff
     }
+    }
 }
 
 /// ir_block_from_live_pos (ir_ra.c:2399-2411).
-unsafe fn ir_block_from_live_pos(ctx: *mut ir_ctx, pos: ir_live_pos) -> *mut ir_block {
+fn ir_block_from_live_pos(ctx: *mut ir_ctx, pos: ir_live_pos) -> *mut ir_block {
+    unsafe {
     let mut ref_ = ir_live_pos_to_ref(pos);
     let mut b = *(*ctx).cfg_map.offset(ref_ as isize);
     while php_zend_type_core::value_is_zero(b) {
@@ -3617,17 +3726,19 @@ unsafe fn ir_block_from_live_pos(ctx: *mut ir_ctx, pos: ir_live_pos) -> *mut ir_
     }
     debug_assert!(b <= (*ctx).cfg_blocks_count);
     bb_at(&*(ctx), b)
+    }
 }
 
 /// ir_find_optimal_split_position (ir_ra.c:2413-2462).
 /// bb->idom is the dom_parent slot.
-unsafe fn ir_find_optimal_split_position(
+fn ir_find_optimal_split_position(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     min_pos: ir_live_pos,
     max_pos: ir_live_pos,
     prefer_max: bool,
 ) -> ir_live_pos {
+    unsafe {
     if min_pos == max_pos {
         return max_pos;
     }
@@ -3666,14 +3777,16 @@ unsafe fn ir_find_optimal_split_position(
     } else {
         max_pos
     }
+    }
 }
 
 /// ir_split_interval_at (ir_ra.c:2464-2558).
-unsafe fn ir_split_interval_at(
+fn ir_split_interval_at(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     mut pos: ir_live_pos,
 ) -> *mut ir_live_interval {
+    unsafe {
     debug_assert!(pos > (*ival).range.start);
     (*ctx).flags2 |= IR_RA_HAVE_SPLITS;
     let mut p: *mut ir_live_range = &mut (*ival).range;
@@ -3758,10 +3871,12 @@ unsafe fn ir_split_interval_at(
         use_pos = (*use_pos).next;
     }
     child
+    }
 }
 
 /// ir_allocate_small_spill_slot (ir_ra.c:2560-2659).
-unsafe fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
+fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
+    unsafe {
     let data = (*ctx).data as *mut ir_reg_alloc_data;
     debug_assert!(php_zend_type_core::value_is_zero(size) || php_zend_type_core::value_is_one(size) || size == 2 || size == 4 || size == 8);
     let handled = |data: *mut ir_reg_alloc_data, idx: usize| -> *mut ir_live_interval {
@@ -3868,6 +3983,7 @@ unsafe fn ir_allocate_small_spill_slot(ctx: *mut ir_ctx, size: usize) -> i32 {
     } else {
         IR_NULL
     }
+    }
 }
 
 /// ir_allocate_spill_slot (ir_ra.c:2661-2664).
@@ -3878,7 +3994,8 @@ pub fn ir_allocate_spill_slot(ctx: *mut ir_ctx, type_: ir_type) -> i32 {
 }
 
 /// ir_allocate_big_spill_slot (ir_ra.c:2666-2686).
-unsafe fn ir_allocate_big_spill_slot(ctx: *mut ir_ctx, mut size: i32) -> i32 {
+fn ir_allocate_big_spill_slot(ctx: *mut ir_ctx, mut size: i32) -> i32 {
+    unsafe {
     if size <= 8 {
         if size == 3 {
             size = 4;
@@ -3892,14 +4009,16 @@ unsafe fn ir_allocate_big_spill_slot(ctx: *mut ir_ctx, mut size: i32) -> i32 {
     size = ir_aligned_size(size as usize, 8) as i32;
     (*ctx).stack_frame_size = ret + size;
     ret
+    }
 }
 
 /// ir_get_first_reg_hint (ir_ra.c:2688-2703).
-unsafe fn ir_get_first_reg_hint(
+fn ir_get_first_reg_hint(
     _ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     available: ir_regset,
 ) -> ir_reg {
+    unsafe {
     let mut use_pos = (*ival).use_pos;
     while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
         let reg = (*use_pos).hint;
@@ -3909,15 +4028,17 @@ unsafe fn ir_get_first_reg_hint(
         use_pos = (*use_pos).next;
     }
     IR_REG_NONE
+    }
 }
 
 /// ir_try_allocate_preferred_reg (ir_ra.c:2705-2741).
-unsafe fn ir_try_allocate_preferred_reg(
+fn ir_try_allocate_preferred_reg(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     available: ir_regset,
     free_until_pos: *mut ir_live_pos,
 ) -> ir_reg {
+    unsafe {
     if php_zend_type_core::flags_any_set((*ival).flags, IR_LIVE_INTERVAL_HAS_HINT_REGS) {
         let mut use_pos = (*ival).use_pos;
         while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
@@ -3947,14 +4068,16 @@ unsafe fn ir_try_allocate_preferred_reg(
         }
     }
     IR_REG_NONE
+    }
 }
 
 /// ir_get_preferred_reg (ir_ra.c:2743-2763).
-unsafe fn ir_get_preferred_reg(
+fn ir_get_preferred_reg(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     available: ir_regset,
 ) -> ir_reg {
+    unsafe {
     let mut use_pos = (*ival).use_pos;
     while php_zend_type_core::ptr_is_present(use_pos.is_null()) {
         let mut reg = (*use_pos).hint;
@@ -3969,13 +4092,15 @@ unsafe fn ir_get_preferred_reg(
         use_pos = (*use_pos).next;
     }
     IR_REG_NONE
+    }
 }
 
 /// ir_add_to_unhandled (ir_ra.c:2765-2796).
-unsafe fn ir_add_to_unhandled(
+fn ir_add_to_unhandled(
     unhandled: *mut *mut ir_live_interval,
     ival: *mut ir_live_interval,
 ) {
+    unsafe {
     let pos = (*ival).range.start;
     let before = |a: *mut ir_live_interval, b: *mut ir_live_interval| -> bool {
         pos < (*b).range.start
@@ -4002,14 +4127,16 @@ unsafe fn ir_add_to_unhandled(
         (*ival).list_next = (*prev).list_next;
         (*prev).list_next = ival;
     }
+    }
 }
 
 /// ir_merge_to_unhandled (ir_ra.c:2798-2831; IR_DEBUG
 /// sortedness assert maps to nothing).
-unsafe fn ir_merge_to_unhandled(
+fn ir_merge_to_unhandled(
     unhandled: *mut *mut ir_live_interval,
     mut ival: *mut ir_live_interval,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*unhandled).is_null()) {
         *unhandled = ival;
         while php_zend_type_core::ptr_is_present(ival.is_null()) {
@@ -4029,13 +4156,15 @@ unsafe fn ir_merge_to_unhandled(
             ival = (*ival).next;
         }
     }
+    }
 }
 
 /// ir_add_to_unhandled_spill (ir_ra.c:2833-2853).
-unsafe fn ir_add_to_unhandled_spill(
+fn ir_add_to_unhandled_spill(
     unhandled: *mut *mut ir_live_interval,
     ival: *mut ir_live_interval,
 ) {
+    unsafe {
     let pos = (*ival).range.start;
     if php_zend_type_core::ptr_is_absent((*unhandled).is_null()) || pos <= (**unhandled).range.start {
         (*ival).list_next = *unhandled;
@@ -4051,21 +4180,25 @@ unsafe fn ir_add_to_unhandled_spill(
         (*ival).list_next = (*prev).list_next;
         (*prev).list_next = ival;
     }
+    }
 }
 
-unsafe fn scratch_regset_of(mut ctx: *mut ir_ctx) -> ir_regset {
+fn scratch_regset_of(mut ctx: *mut ir_ctx) -> ir_regset {
+    unsafe {
     let data = (*ctx).data as *mut ir_reg_alloc_data;
     ir_scratch_regset[((*(*data).cc).scratch_reg - IR_REG_NUM) as usize]
+    }
 }
 
 /// ir_try_allocate_free_reg (ir_ra.c:2855-3057).
-unsafe fn ir_try_allocate_free_reg(
+fn ir_try_allocate_free_reg(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     active: *mut *mut ir_live_interval,
     inactive: *mut ir_live_interval,
     unhandled: *mut *mut ir_live_interval,
 ) -> ir_reg {
+    unsafe {
     let mut free_until_pos: [ir_live_pos; IR_REG_NUM as usize] = [0; IR_REG_NUM as usize];
     let mut available: ir_regset;
     if ir_is_type_fp((*ival).type_) {
@@ -4243,18 +4376,20 @@ unsafe fn ir_try_allocate_free_reg(
         }
     }
     IR_REG_NONE
+    }
 }
 
 /// ir_allocate_blocked_reg (ir_ra.c:3059-3377). The
 /// select_register / try_next_available_register gotos
 /// become a restart loop excluding the failed register.
-unsafe fn ir_allocate_blocked_reg(
+fn ir_allocate_blocked_reg(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     active: *mut *mut ir_live_interval,
     inactive: *mut *mut ir_live_interval,
     unhandled: *mut *mut ir_live_interval,
 ) -> ir_reg {
+    unsafe {
     let mut next_use_pos_arr: [ir_live_pos; IR_REG_NUM as usize] =
         [0; IR_REG_NUM as usize];
     let mut block_pos: [ir_live_pos; IR_REG_NUM as usize] = [0; IR_REG_NUM as usize];
@@ -4590,17 +4725,19 @@ unsafe fn ir_allocate_blocked_reg(
         }
         return reg as ir_reg;
     }
+    }
 }
 
 /// ir_fix_dessa_tmps (ir_ra.c:3379-3417). The to==0 and
 /// from!=0 arms are identical in C; kept verbatim.
-unsafe fn ir_fix_dessa_tmps(
+fn ir_fix_dessa_tmps(
     ctx: *mut ir_ctx,
     type_: u8,
     from: ir_ref,
     to: ir_ref,
     data: *mut c_void,
 ) -> c_int {
+    unsafe {
     let bb = data as *mut ir_block;
     let mut tmp_reg = ir_tmp_reg { num: 0, type_: 0, start: 0, end: 0 };
     if php_zend_type_core::value_is_zero(to) {
@@ -4636,14 +4773,16 @@ unsafe fn ir_fix_dessa_tmps(
         ir_add_tmp(ctx, (*bb).end, (*bb).end, tmp_reg.num as i32, tmp_reg);
     }
     1
+    }
 }
 
 /// ir_ival_spill_for_fuse_load (ir_ra.c:3419-3444;
 /// #if IR_DEBUG assert maps to nothing).
-unsafe fn ir_ival_spill_for_fuse_load(
+fn ir_ival_spill_for_fuse_load(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
 ) -> bool {
+    unsafe {
     let mut use_pos = (*ival).use_pos;
     if php_zend_type_core::flags_any_set((*ival).flags, IR_LIVE_INTERVAL_MEM_PARAM) {
         debug_assert!(
@@ -4665,10 +4804,12 @@ unsafe fn ir_ival_spill_for_fuse_load(
         return true;
     }
     false
+    }
 }
 
 /// ir_assign_bound_spill_slots (ir_ra.c:3446-3469).
-unsafe fn ir_assign_bound_spill_slots(ctx: *mut ir_ctx) {
+fn ir_assign_bound_spill_slots(ctx: *mut ir_ctx) {
+    unsafe {
     let mut b = (*(*ctx).binding).data as *mut ir_hashtab_bucket;
     let mut n = (*(*ctx).binding).count;
     while php_zend_type_core::value_is_positive(n) {
@@ -4688,11 +4829,13 @@ unsafe fn ir_assign_bound_spill_slots(ctx: *mut ir_ctx) {
         b = b.add(1);
         n -= 1;
     }
+    }
 }
 
 /// ir_linear_scan (ir_ra.c:3471-3789; IR_DEBUG dumps and
 /// the x86 ret_slot block map to nothing on x86_64).
-unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
+fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
+    unsafe {
     let mut unhandled: *mut ir_live_interval = core::ptr::null_mut();
     let mut active: *mut ir_live_interval = core::ptr::null_mut();
     let mut inactive: *mut ir_live_interval = core::ptr::null_mut();
@@ -4951,15 +5094,17 @@ unsafe fn ir_linear_scan(ctx: *mut ir_ctx, mut vars: ir_ref) -> c_int {
         }
     }
     1
+    }
 }
 
 /// needs_spill_reload (ir_ra.c:3791-3821).
-unsafe fn needs_spill_reload(
+fn needs_spill_reload(
     ctx: *mut ir_ctx,
     ival: *mut ir_live_interval,
     b0: u32,
     available: ir_bitset,
 ) -> bool {
+    unsafe {
     let mut worklist = ir_worklist {
         l: ir_list { a: ir_array { refs: core::ptr::null_mut(), size: 0 }, len: 0 },
         visited: core::ptr::null_mut(),
@@ -4990,14 +5135,16 @@ unsafe fn needs_spill_reload(
     }
     ir_worklist_free(&mut worklist);
     false
+    }
 }
 
 /// needs_spill_load (ir_ra.c:3823-3833).
-unsafe fn needs_spill_load(
+fn needs_spill_load(
     _ctx: *mut ir_ctx,
     _ival: *mut ir_live_interval,
     mut use_pos: *mut ir_use_pos,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*use_pos).next.is_null())
         && php_zend_type_core::value_is_one((*use_pos).op_num)
         && (*(*use_pos).next).pos == (*use_pos).pos
@@ -5006,10 +5153,12 @@ unsafe fn needs_spill_load(
         use_pos = (*use_pos).next;
     }
     php_zend_type_core::ptr_is_present((*use_pos).next.is_null()) && (*(*use_pos).next).op_num != 0
+    }
 }
 
 /// ir_set_fused_reg (ir_ra.c:3835-3846).
-unsafe fn ir_set_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref, reg: i8) {
+fn ir_set_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref, reg: i8) {
+    unsafe {
     let mut key: [u8; 10] = [0; 10];
     if php_zend_type_core::ptr_is_absent((*ctx).fused_regs.is_null()) {
         (*ctx).fused_regs =
@@ -5033,10 +5182,12 @@ unsafe fn ir_set_fused_reg(ctx: *mut ir_ctx, root: ir_ref, ref_and_op: ir_ref, r
         8,
         0x10000000 | (reg as u8) as ir_ref,
     );
+    }
 }
 
 /// assign_regs (ir_ra.c:3848-4087).
-unsafe fn assign_regs(ctx: *mut ir_ctx) {
+fn assign_regs(ctx: *mut ir_ctx) {
+    unsafe {
     let mut used_regs: ir_regset = 0;
     if php_zend_type_core::ptr_is_absent((*ctx).regs.is_null()) {
         (*ctx).regs = ir_mem_malloc(
@@ -5376,6 +5527,7 @@ unsafe fn assign_regs(ctx: *mut ir_ctx) {
                 }))) as u64;
     }
     ir_fix_stack_frame(ctx);
+    }
 }
 
 /// ir_reg_alloc (ir_ra.c:4089-4111).

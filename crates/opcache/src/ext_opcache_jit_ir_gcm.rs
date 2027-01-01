@@ -37,11 +37,12 @@ fn ir_gcm_early_block(b: u32) -> u32 {
     (-(b as i32)) as u32
 }
 
-unsafe fn ir_gcm_schedule_early(
+fn ir_gcm_schedule_early(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     queue_late: *mut ir_list,
 ) -> u32 {
+    unsafe {
     let insn = (*ctx).ir_base.offset(ref_ as isize);
     debug_assert!((*insn).op != IR_PARAM && (*insn).op != IR_VAR);
     debug_assert!((*insn).op != IR_PHI && (*insn).op != IR_PI);
@@ -72,10 +73,12 @@ unsafe fn ir_gcm_schedule_early(
     *(*ctx).cfg_map.offset(ref_ as isize) = ir_gcm_early_block(result);
     ir_list_push_unchecked(queue_late, ref_);
     result
+    }
 }
 
 /* Last Common Ancestor */
-unsafe fn ir_gcm_find_lca(mut ctx: *const ir_ctx, mut b1: u32, mut b2: u32) -> u32 {
+fn ir_gcm_find_lca(mut ctx: *const ir_ctx, mut b1: u32, mut b2: u32) -> u32 {
+    unsafe {
     let mut dom_depth = (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_depth;
     while (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_depth > dom_depth {
         b1 = (*(*ctx).cfg_blocks.wrapping_add(b1 as usize)).dom_parent;
@@ -89,9 +92,11 @@ unsafe fn ir_gcm_find_lca(mut ctx: *const ir_ctx, mut b1: u32, mut b2: u32) -> u
         b2 = (*(*ctx).cfg_blocks.wrapping_add(b2 as usize)).dom_parent;
     }
     b2
+    }
 }
 
-unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -> u32 {
+fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -> u32 {
+    unsafe {
     let mut bb = (*ctx).cfg_blocks.add(lca as usize);
     let mut loop_depth = (*bb).loop_depth;
     let mut flags: u32;
@@ -161,6 +166,7 @@ unsafe fn ir_gcm_select_best_block(ctx: *const ir_ctx, ref_: ir_ref, lca: u32) -
     }
 
     best
+    }
 }
 
 /* Partially Dead Code Elimination through splitting the node and sinking the clones
@@ -175,11 +181,12 @@ struct ir_gcm_split_data {
     worklist: ir_list,
 }
 
-unsafe fn _push_predecessors(
+fn _push_predecessors(
     ctx: *const ir_ctx,
     bb: *const ir_block,
     data: *mut ir_gcm_split_data,
 ) {
+    unsafe {
     let mut n = (*bb).predecessors_count;
     debug_assert!(php_zend_type_core::value_is_positive(n));
     let mut p = (*ctx).cfg_edges.add((*bb).predecessors as usize);
@@ -194,13 +201,15 @@ unsafe fn _push_predecessors(
             break;
         }
     }
+    }
 }
 
-unsafe fn _check_successors(
+fn _check_successors(
     ctx: *const ir_ctx,
     bb: *const ir_block,
     data: *const ir_gcm_split_data,
 ) -> bool {
+    unsafe {
     let mut n = (*bb).successors_count;
 
     if n <= 1 {
@@ -225,6 +234,7 @@ unsafe fn _check_successors(
     }
 
     true
+    }
 }
 
 #[repr(C)]
@@ -245,7 +255,8 @@ struct ir_gcm_use {
     next: u32,
 }
 
-unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -> bool {
+fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -> bool {
+    unsafe {
     let data = (*ctx).data as *mut ir_gcm_split_data;
 
     debug_assert!(php_zend_type_core::value_is_positive(b) && b <= (*ctx).cfg_blocks_count);
@@ -588,9 +599,11 @@ unsafe fn ir_split_partially_dead_node(ctx: *mut ir_ctx, ref_: ir_ref, b: u32) -
     ir_hashtab_free(hash);
 
     true
+    }
 }
 
-unsafe fn ir_gcm_schedule_late(ctx: *mut ir_ctx, ref_: ir_ref, mut b: u32) {
+fn ir_gcm_schedule_late(ctx: *mut ir_ctx, ref_: ir_ref, mut b: u32) {
+    unsafe {
     let mut lca: u32 = 0;
 
     debug_assert!(
@@ -693,6 +706,7 @@ unsafe fn ir_gcm_schedule_late(ctx: *mut ir_ctx, ref_: ir_ref, mut b: u32) {
                 n -= 1;
             }
         }
+    }
     }
 }
 
@@ -876,7 +890,8 @@ pub fn ir_gcm(ctx: *mut ir_ctx) -> c_int {
     }
 }
 
-unsafe fn ir_xlat_binding(ctx: *mut ir_ctx, _xlat: *mut ir_ref) {
+fn ir_xlat_binding(ctx: *mut ir_ctx, _xlat: *mut ir_ref) {
+    unsafe {
     let binding = (*ctx).binding;
     let hash_size = (-((*binding).mask as i32)) as u32;
 
@@ -916,22 +931,26 @@ unsafe fn ir_xlat_binding(ctx: *mut ir_ctx, _xlat: *mut ir_ref) {
         n1 -= 1;
     }
     (*binding).count = n2;
+    }
 }
 
-unsafe fn ir_count_constant(mut _xlat: *mut ir_ref, ref_: ir_ref) -> ir_ref {
+fn ir_count_constant(mut _xlat: *mut ir_ref, ref_: ir_ref) -> ir_ref {
+    unsafe {
     if *_xlat.wrapping_offset(ref_ as isize) == 0 {
         *_xlat.wrapping_offset(ref_ as isize) = ref_; /* this is only a "used constant" marker */
         return 1;
     }
     0
+    }
 }
 
-unsafe fn ir_is_good_bb_order(
+fn ir_is_good_bb_order(
     mut ctx: *const ir_ctx,
     b: u32,
     mut bb: *const ir_block,
     start: ir_ref,
 ) -> bool {
+    unsafe {
     let insn = (*ctx).ir_base.wrapping_offset(start as isize);
     let n = (*insn).inputs_count as u32;
     let mut p = (insn as *const ir_ref).wrapping_add(1);
@@ -968,9 +987,11 @@ unsafe fn ir_is_good_bb_order(
         }
         return true;
     }
+    }
 }
 
-unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_ref) {
+fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_ref) {
+    unsafe {
     let mut count = (*ctx).cfg_blocks_count + 1;
     let new_blocks =
         ir_mem_malloc(count as usize * ::core::mem::size_of::<ir_block>()) as *mut ir_block;
@@ -1101,10 +1122,11 @@ unsafe fn ir_fix_bb_order(ctx: *mut ir_ctx, _prev: *mut ir_ref, _next: *mut ir_r
 
     ir_mem_free((*ctx).cfg_blocks as *mut c_void);
     (*ctx).cfg_blocks = new_blocks;
+    }
 }
 
 /* Simple Stable Topological Sort */
-unsafe fn ir_schedule_topsort(
+fn ir_schedule_topsort(
     ctx: *const ir_ctx,
     b: u32,
     bb: *const ir_block,
@@ -1116,6 +1138,7 @@ unsafe fn ir_schedule_topsort(
     insns_count: *mut ir_ref,
     consts_count: *mut ir_ref,
 ) {
+    unsafe {
     let mut i = ref_;
 
     if (*bb).successors_count > 1 {
@@ -1192,6 +1215,7 @@ unsafe fn ir_schedule_topsort(
             i = *_next.offset(i as isize);
             break 'restart;
         }
+    }
     }
 }
 

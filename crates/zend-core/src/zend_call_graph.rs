@@ -281,17 +281,20 @@ use php_zend_helpers::zend_bitset_in;
 
 use php_zend_helpers::zend_bitset_incl;
 
-unsafe fn zend_op_array_calc(
+fn zend_op_array_calc(
     mut op_array: *mut zend_op_array,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut call_graph: *mut zend_call_graph = context as *mut zend_call_graph;
     (*call_graph).op_arrays_count += 1;
+    }
 }
-unsafe fn zend_op_array_collect(
+fn zend_op_array_collect(
     mut op_array: *mut zend_op_array,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut call_graph: *mut zend_call_graph = context as *mut zend_call_graph;
     let mut func_info: *mut zend_func_info = (*call_graph)
         .func_infos
@@ -307,6 +310,7 @@ unsafe fn zend_op_array_collect(
     *fresh7 = op_array;
     (*func_info).num = (*call_graph).op_arrays_count;
     (*call_graph).op_arrays_count += 1;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_analyze_calls(
@@ -645,11 +649,12 @@ pub unsafe extern "C" fn zend_analyze_calls(
         _efree(call_stack as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn zend_is_indirectly_recursive(
+fn zend_is_indirectly_recursive(
     mut root: *mut zend_op_array,
     mut op_array: *mut zend_op_array,
     mut visited: zend_bitset,
 ) -> bool {
+    unsafe {
     let mut func_info: *mut zend_func_info = ::core::ptr::null_mut::<zend_func_info>();
     let mut call_info: *mut zend_call_info = ::core::ptr::null_mut::<zend_call_info>();
     let mut ret: bool = false;
@@ -670,8 +675,10 @@ unsafe fn zend_is_indirectly_recursive(
         call_info = (*call_info).next_caller;
     }
     return ret;
+    }
 }
-unsafe fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph) {
+fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     let mut func_info: *mut zend_func_info = ::core::ptr::null_mut::<zend_func_info>();
@@ -862,6 +869,7 @@ unsafe fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph) {
     }
     if use_heap {
         _efree(visited as *mut ::core::ffi::c_void);
+    }
     }
 }
 fn zend_sort_op_arrays(mut call_graph: *mut zend_call_graph) {}

@@ -287,10 +287,11 @@ pub const ZEND_OPTIMIZER_PASS_16: ::core::ffi::c_int =
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
-unsafe fn zend_delete_call_instructions(
+fn zend_delete_call_instructions(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
 ) {
+    unsafe {
     let mut call: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     loop {
         let mut current_block_23: u64;
@@ -342,13 +343,15 @@ unsafe fn zend_delete_call_instructions(
         }
         opline = opline.offset(-1);
     }
+    }
 }
-unsafe fn zend_try_inline_call(
+fn zend_try_inline_call(
     mut op_array: *mut zend_op_array,
     mut fcall: *mut zend_op,
     mut opline: *mut zend_op,
     mut func: *mut zend_function,
 ) {
+    unsafe {
     let no_discard: uint32_t = (if (*opline).result_type as ::core::ffi::c_int != IS_UNUSED {
         0 as ::core::ffi::c_int
     } else {
@@ -476,17 +479,20 @@ unsafe fn zend_try_inline_call(
             );
         }
     }
+    }
 }
-unsafe fn has_known_send_mode(
+fn has_known_send_mode(
     mut info: *const optimizer_call_info,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if (*info).func.is_null() {
         return false_0 != 0;
     }
     return !(*info).is_prototype
         || arg_num <= (*(*info).func).common.num_args
         || crate::zend_type_core::flags_any_set((*(*info).func).common.fn_flags, ZEND_ACC_VARIADIC as uint32_t);
+    }
 }
 pub fn zend_optimize_func_calls(
     mut op_array: *mut zend_op_array,

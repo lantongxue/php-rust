@@ -68,14 +68,20 @@ const IR_INVALID_IDX: u32 = 0xffffffff;
 
 // ir_mem_malloc / ir_mem_realloc / ir_mem_free under IR_PHP
 // (ir_php.h:27-30): emalloc / erealloc / efree.
-unsafe fn ir_mem_malloc(size: usize) -> *mut c_void {
+fn ir_mem_malloc(size: usize) -> *mut c_void {
+    unsafe {
     crate::zend_alloc::_emalloc(size)
+    }
 }
-unsafe fn ir_mem_realloc(ptr: *mut c_void, size: usize) -> *mut c_void {
+fn ir_mem_realloc(ptr: *mut c_void, size: usize) -> *mut c_void {
+    unsafe {
     crate::zend_alloc::_erealloc(ptr, size)
+    }
 }
-unsafe fn ir_mem_free(ptr: *mut c_void) {
+fn ir_mem_free(ptr: *mut c_void) {
+    unsafe {
     crate::zend_alloc::_efree(ptr)
+    }
 }
 
 /// Hash-table slot access exactly as C writes it:
@@ -86,7 +92,8 @@ fn slot(data: &mut c_char, h: u32, mask: u32) -> *mut u32 {
     ((data as *mut c_char) as *mut u32).wrapping_offset((h | mask) as i32 as isize)
 }
 
-unsafe fn ir_str_hash(mut str_: *const c_char, len: usize) -> u32 {
+fn ir_str_hash(mut str_: *const c_char, len: usize) -> u32 {
+    unsafe {
     let mut h: u32 = 5381;
     let mut i: usize = 0;
     while i < len {
@@ -99,6 +106,7 @@ unsafe fn ir_str_hash(mut str_: *const c_char, len: usize) -> u32 {
         i += 1;
     }
     h | 0x10000000
+    }
 }
 
 fn ir_strtab_hash_size(mut size: u32) -> u32 {
@@ -112,7 +120,8 @@ fn ir_strtab_hash_size(mut size: u32) -> u32 {
     size + 1
 }
 
-unsafe fn ir_strtab_resize(strtab: *mut ir_strtab) {
+fn ir_strtab_resize(strtab: *mut ir_strtab) {
+    unsafe {
     let old_hash_size = (-((*strtab).mask as i32)) as u32;
     let old_data = (*strtab).data as *mut c_char;
     let size = (*strtab).size * 2;
@@ -159,9 +168,11 @@ unsafe fn ir_strtab_resize(strtab: *mut ir_strtab) {
             break;
         }
     }
+    }
 }
 
-unsafe fn ir_strtab_grow_buf(strtab: *mut ir_strtab, len: u32) {
+fn ir_strtab_grow_buf(strtab: *mut ir_strtab, len: u32) {
+    unsafe {
     let old = (*strtab).buf as isize;
 
     loop {
@@ -184,6 +195,7 @@ unsafe fn ir_strtab_grow_buf(strtab: *mut ir_strtab, len: u32) {
             p = p.add(1);
             i -= 1;
         }
+    }
     }
 }
 

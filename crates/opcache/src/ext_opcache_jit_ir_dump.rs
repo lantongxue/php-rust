@@ -99,7 +99,8 @@ pub fn ir_dump(ctx: *const ir_ctx, f: *mut libc::FILE) {
 
 
 
-unsafe fn ir_dump_dessa_moves(ctx: *const ir_ctx, b: c_int, bb: *mut ir_block, f: *mut libc::FILE) {
+fn ir_dump_dessa_moves(ctx: *const ir_ctx, b: c_int, bb: *mut ir_block, f: *mut libc::FILE) {
+    unsafe {
     debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
     let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
     let succ_bb = (*ctx).cfg_blocks.add(succ as usize);
@@ -178,9 +179,11 @@ unsafe fn ir_dump_dessa_moves(ctx: *const ir_ctx, b: c_int, bb: *mut ir_block, f
         p = p.add(1);
         i -= 1;
     }
+    }
 }
 
-unsafe fn ir_dump_cfg_block(ctx: *mut ir_ctx, f: *mut libc::FILE, b: u32, bb: *mut ir_block) {
+fn ir_dump_cfg_block(ctx: *mut ir_ctx, f: *mut libc::FILE, b: u32, bb: *mut ir_block) {
+    unsafe {
     fprintf(f, c"BB%d:\n".as_ptr(), b as c_int);
     fprintf(f, c"\tstart=%d\n".as_ptr(), (*bb).start);
     fprintf(f, c"\tend=%d\n".as_ptr(), (*bb).end);
@@ -285,6 +288,7 @@ unsafe fn ir_dump_cfg_block(ctx: *mut ir_ctx, f: *mut libc::FILE, b: u32, bb: *m
     }
     if php_zend_type_core::flags_any_set((*bb).flags, IR_BB_DESSA_MOVES) {
         ir_dump_dessa_moves(ctx, b as c_int, bb, f);
+    }
     }
 }
 

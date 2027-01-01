@@ -24,7 +24,8 @@ use ::core::ffi::{c_int, c_void};
 
 use crate::ext_opcache_jit_ir::*;
 
-unsafe fn _ir_add_successors(ctx: *const ir_ctx, ref_: ir_ref, worklist: *mut ir_worklist) {
+fn _ir_add_successors(ctx: *const ir_ctx, ref_: ir_ref, worklist: *mut ir_worklist) {
+    unsafe {
     let use_list = (*ctx).use_lists.offset(ref_ as isize);
     let mut n = (*use_list).count;
     if n < 2 {
@@ -64,9 +65,11 @@ unsafe fn _ir_add_successors(ctx: *const ir_ctx, ref_: ir_ref, worklist: *mut ir
             }
         }
     }
+    }
 }
 
-unsafe fn _ir_add_predecessors(insn: *const ir_insn, worklist: *mut ir_worklist) {
+fn _ir_add_predecessors(insn: *const ir_insn, worklist: *mut ir_worklist) {
+    unsafe {
     if (*insn).op == IR_MERGE || (*insn).op == IR_LOOP_BEGIN {
         let mut n = (*insn).inputs_count as ir_ref;
         let mut p = (insn as *const ir_ref).add(1);
@@ -80,16 +83,18 @@ unsafe fn _ir_add_predecessors(insn: *const ir_insn, worklist: *mut ir_worklist)
     } else if (*insn).op != IR_START && php_zend_type_core::value_is_nonzero((*insn).op1) {
         ir_worklist_push(worklist, (*insn).op1);
     }
+    }
 }
 
 
 
-unsafe fn ir_remove_phis_inputs(
+fn ir_remove_phis_inputs(
     ctx: *mut ir_ctx,
     use_list: *mut ir_use_list,
     new_inputs_count: c_int,
     life_inputs: ir_bitset,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_one(new_inputs_count) {
         let mut k = (*use_list).count;
         let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
@@ -176,14 +181,16 @@ unsafe fn ir_remove_phis_inputs(
             k -= 1;
         }
     }
+    }
 }
 
-unsafe fn ir_cfg_remove_dead_inputs(
+fn ir_cfg_remove_dead_inputs(
     ctx: *mut ir_ctx,
     blocks_map: *mut u32,
     blocks: *mut ir_block,
     bb_count: u32,
 ) -> u32 {
+    unsafe {
     let mut count: u32 = 0;
     let mut bb = blocks.add(1);
     let mut life_inputs: ir_bitset = ::core::ptr::null_mut();
@@ -262,6 +269,7 @@ unsafe fn ir_cfg_remove_dead_inputs(
         bb = bb.add(1);
     }
     count
+    }
 }
 
 pub fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
@@ -543,7 +551,8 @@ pub fn ir_build_cfg(ctx: *mut ir_ctx) -> c_int {
     }
 }
 
-unsafe fn ir_remove_predecessor(mut ctx: *mut ir_ctx, mut bb: *mut ir_block, from: u32) {
+fn ir_remove_predecessor(mut ctx: *mut ir_ctx, mut bb: *mut ir_block, from: u32) {
+    unsafe {
     let mut n: u32 = 0;
     let mut p = (*ctx).cfg_edges.wrapping_add((*bb).predecessors as usize);
     let mut q = p;
@@ -561,9 +570,11 @@ unsafe fn ir_remove_predecessor(mut ctx: *mut ir_ctx, mut bb: *mut ir_block, fro
     }
     debug_assert!(n != (*bb).predecessors_count);
     (*bb).predecessors_count = n;
+    }
 }
 
-unsafe fn ir_remove_merge_input(ctx: *mut ir_ctx, merge: ir_ref, from: ir_ref) {
+fn ir_remove_merge_input(ctx: *mut ir_ctx, merge: ir_ref, from: ir_ref) {
+    unsafe {
     let insn = (*ctx).ir_base.offset(merge as isize);
 
     debug_assert!((*insn).op == IR_MERGE || (*insn).op == IR_LOOP_BEGIN);
@@ -607,10 +618,12 @@ unsafe fn ir_remove_merge_input(ctx: *mut ir_ctx, merge: ir_ref, from: ir_ref) {
                 == merge
     );
     clear_uses(ctx, from);
+    }
 }
 
 /* CFG constructed after SCCP pass doesn't have unreachable BBs, otherwise they should be removed */
-unsafe fn ir_remove_unreachable_blocks(ctx: *mut ir_ctx) -> c_int {
+fn ir_remove_unreachable_blocks(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let mut unreachable_count: u32 = 0;
     let mut bb_count = (*ctx).cfg_blocks_count;
     let mut bb = (*ctx).cfg_blocks.add(1);
@@ -720,11 +733,13 @@ unsafe fn ir_remove_unreachable_blocks(ctx: *mut ir_ctx) -> c_int {
     }
 
     1
+    }
 }
 
 /* Computes dominator tree using algorithm from "A Simple, Fast Dominance Algorithm" by
  * Cooper, Harvey and Kennedy. */
-unsafe fn ir_build_dominators_tree_slow(ctx: *mut ir_ctx) -> c_int {
+fn ir_build_dominators_tree_slow(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let rpo = ir_mem_malloc(((*ctx).cfg_blocks_count as usize + 1) * ::core::mem::size_of::<u32>())
         as *mut u32;
     let blocks = (*ctx).cfg_blocks;
@@ -877,6 +892,7 @@ unsafe fn ir_build_dominators_tree_slow(ctx: *mut ir_ctx) -> c_int {
     }
 
     1
+    }
 }
 
 /* A single pass modification of "A Simple, Fast Dominance Algorithm" by
@@ -1019,7 +1035,8 @@ pub fn ir_build_dominators_tree(ctx: *mut ir_ctx) -> c_int {
     }
 }
 
-unsafe fn ir_build_dominators_tree_iterative(mut ctx: *mut ir_ctx) -> c_int {
+fn ir_build_dominators_tree_iterative(mut ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     /* Find immediate dominators */
     let blocks = (*ctx).cfg_blocks;
     let edges = (*ctx).cfg_edges;
@@ -1122,9 +1139,11 @@ unsafe fn ir_build_dominators_tree_iterative(mut ctx: *mut ir_ctx) -> c_int {
     }
 
     1
+    }
 }
 
-unsafe fn ir_dominates(mut blocks: *const ir_block, b1: u32, mut b2: u32) -> bool {
+fn ir_dominates(mut blocks: *const ir_block, b1: u32, mut b2: u32) -> bool {
+    unsafe {
     let b1_depth = (*blocks.wrapping_add(b1 as usize)).dom_depth;
     let mut bb2 = blocks.wrapping_add(b2 as usize);
     while (*bb2).dom_depth > b1_depth {
@@ -1132,25 +1151,31 @@ unsafe fn ir_dominates(mut blocks: *const ir_block, b1: u32, mut b2: u32) -> boo
         bb2 = blocks.wrapping_add(b2 as usize);
     }
     b1 == b2
+    }
 }
 
 /* Identify loops. See Sreedhar et al, "Identifying Loops Using DJ Graphs" and
  * G. Ramalingam "Identifying Loops In Almost Linear Time". */
 
 // ENTRY_TIME(b) = times[b * 2], EXIT_TIME(b) = times[b * 2 + 1]
-unsafe fn entry_time(times: *mut u32, b: u32) -> u32 {
+fn entry_time(times: *mut u32, b: u32) -> u32 {
+    unsafe {
     *times.add((b * 2) as usize)
+    }
 }
-unsafe fn exit_time(times: *mut u32, b: u32) -> u32 {
+fn exit_time(times: *mut u32, b: u32) -> u32 {
+    unsafe {
     *times.add((b * 2 + 1) as usize)
+    }
 }
 
-unsafe fn ir_collect_irreducible_loops(
+fn ir_collect_irreducible_loops(
     ctx: *mut ir_ctx,
     times: *mut u32,
     work: *mut ir_worklist,
     list: *mut ir_list,
 ) {
+    unsafe {
     let blocks = (*ctx).cfg_blocks;
     let edges = (*ctx).cfg_edges;
 
@@ -1260,9 +1285,11 @@ unsafe fn ir_collect_irreducible_loops(
             }
         }
     }
+    }
 }
 
-unsafe fn ir_check_loop_entry_in_preds(ctx: *mut ir_ctx, hdr: u32, work: *mut ir_worklist) {
+fn ir_check_loop_entry_in_preds(ctx: *mut ir_ctx, hdr: u32, work: *mut ir_worklist) {
+    unsafe {
     let blocks = (*ctx).cfg_blocks;
     let edges = (*ctx).cfg_edges;
 
@@ -1285,6 +1312,7 @@ unsafe fn ir_check_loop_entry_in_preds(ctx: *mut ir_ctx, hdr: u32, work: *mut ir
             p = p.add(1);
             count -= 1;
         }
+    }
     }
 }
 
@@ -1528,7 +1556,8 @@ pub fn ir_find_loops(ctx: *mut ir_ctx) -> c_int {
     }
 }
 
-unsafe fn _ir_skip_empty_blocks(mut ctx: *const ir_ctx, mut b: u32) -> u32 {
+fn _ir_skip_empty_blocks(mut ctx: *const ir_ctx, mut b: u32) -> u32 {
+    unsafe {
     loop {
         let bb = (*ctx).cfg_blocks.wrapping_add(b as usize);
         if (*bb).flags & (IR_BB_START | IR_BB_ENTRY | IR_BB_EMPTY) == IR_BB_EMPTY {
@@ -1537,6 +1566,7 @@ unsafe fn _ir_skip_empty_blocks(mut ctx: *const ir_ctx, mut b: u32) -> u32 {
         } else {
             return b;
         }
+    }
     }
 }
 
@@ -1559,7 +1589,8 @@ struct ir_chain {
     prev: u32,
 }
 
-unsafe extern "C" fn ir_edge_info_cmp(b1: *const c_void, b2: *const c_void) -> c_int {
+extern "C" fn ir_edge_info_cmp(b1: *const c_void, b2: *const c_void) -> c_int {
+    unsafe {
     let e1 = b1 as *const ir_edge_info;
     let e2 = b2 as *const ir_edge_info;
 
@@ -1578,9 +1609,11 @@ unsafe extern "C" fn ir_edge_info_cmp(b1: *const c_void, b2: *const c_void) -> c
     } else {
         (*e1).to as c_int - (*e2).to as c_int
     }
+    }
 }
 
-unsafe fn ir_chain_head_path_compress(chains: *mut ir_chain, mut src: u32, mut head: u32) -> u32 {
+fn ir_chain_head_path_compress(chains: *mut ir_chain, mut src: u32, mut head: u32) -> u32 {
+    unsafe {
     debug_assert!(php_zend_type_core::value_is_nonzero(head));
     loop {
         head = (*chains.add(head as usize)).head;
@@ -1597,18 +1630,22 @@ unsafe fn ir_chain_head_path_compress(chains: *mut ir_chain, mut src: u32, mut h
         }
     }
     head
+    }
 }
 
-unsafe fn ir_chain_head(chains: *mut ir_chain, src: u32) -> u32 {
+fn ir_chain_head(chains: *mut ir_chain, src: u32) -> u32 {
+    unsafe {
     let head = (*chains.add(src as usize)).head;
     if (*chains.add(head as usize)).head == head {
         head
     } else {
         ir_chain_head_path_compress(chains, src, head)
     }
+    }
 }
 
-unsafe fn ir_join_chains(chains: *mut ir_chain, src: u32, dst: u32) {
+fn ir_join_chains(chains: *mut ir_chain, src: u32, dst: u32) {
+    unsafe {
     let dst_tail = (*chains.add(dst as usize)).prev; // tail
     let src_tail = (*chains.add(src as usize)).prev; // tail
 
@@ -1617,9 +1654,11 @@ unsafe fn ir_join_chains(chains: *mut ir_chain, src: u32, dst: u32) {
     (*chains.add(src_tail as usize)).next = dst;
     (*chains.add(src as usize)).prev = dst_tail; // tail
     (*chains.add(dst as usize)).head = src;
+    }
 }
 
-unsafe fn ir_insert_chain_before(chains: *mut ir_chain, c: u32, before: u32) {
+fn ir_insert_chain_before(chains: *mut ir_chain, c: u32, before: u32) {
+    unsafe {
     let this = chains.add(c as usize);
     let next = chains.add(before as usize);
 
@@ -1633,14 +1672,16 @@ unsafe fn ir_insert_chain_before(chains: *mut ir_chain, c: u32, before: u32) {
     (*this).prev = (*next).prev;
     (*next).prev = c;
     (*chains.add((*this).prev as usize)).next = c;
+    }
 }
 
-unsafe fn ir_should_align_loop(
+fn ir_should_align_loop(
     ctx: *mut ir_ctx,
     chains: *mut ir_chain,
     b: u32,
     bb: *mut ir_block,
 ) -> bool {
+    unsafe {
     let mut n = (*bb).predecessors_count;
     let mut p = (*ctx).cfg_edges.add((*bb).predecessors as usize);
 
@@ -1658,9 +1699,11 @@ unsafe fn ir_should_align_loop(
     }
 
     false
+    }
 }
 
-unsafe fn ir_schedule_blocks_bottom_up(ctx: *mut ir_ctx) -> c_int {
+fn ir_schedule_blocks_bottom_up(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let max_edges_count = (*ctx).cfg_edges_count / 2;
     let mut edges_count: u32 = 0;
 
@@ -2111,11 +2154,13 @@ unsafe fn ir_schedule_blocks_bottom_up(ctx: *mut ir_ctx) -> c_int {
     ir_mem_free(chains as *mut c_void);
 
     1
+    }
 }
 
 /* A variation of "Top-down Positioning" algorithm described by
  * Karl Pettis and Robert C. Hansen "Profile Guided Code Positioning" */
-unsafe fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
+fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
+    unsafe {
     let mut blocks: ir_bitqueue = ::core::mem::zeroed();
     ir_bitqueue_init(&mut blocks, (*ctx).cfg_blocks_count + 1);
     blocks.pos = 0;
@@ -2252,6 +2297,7 @@ unsafe fn ir_schedule_blocks_top_down(ctx: *mut ir_ctx) -> c_int {
     ir_bitqueue_free(&mut blocks);
 
     1
+    }
 }
 
 pub fn ir_schedule_blocks(ctx: *mut ir_ctx) -> c_int {

@@ -281,10 +281,11 @@ pub fn zend_accel_blacklist_init(mut blacklist: *mut zend_blacklist) {
     (*blacklist).regexp_list = ::core::ptr::null_mut::<zend_regexp_list>();
     }
 }
-unsafe fn blacklist_report_regexp_error(
+fn blacklist_report_regexp_error(
     mut pcre_error: *const ::core::ffi::c_char,
     mut pcre_error_offset: ::core::ffi::c_int,
 ) {
+    unsafe {
     zend_accel_error_noreturn(
         ACCEL_LOG_ERROR,
         b"Blacklist compilation failed (offset: %d), %s\n\0" as *const u8
@@ -292,8 +293,10 @@ unsafe fn blacklist_report_regexp_error(
         pcre_error_offset,
         pcre_error,
     );
+    }
 }
-unsafe fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend_blacklist) {
+fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend_blacklist) {
+    unsafe {
     let mut pcre_error: [PCRE2_UCHAR8; 128] = [0; 128];
     let mut i: ::core::ffi::c_int = 0;
     let mut errnumber: ::core::ffi::c_int = 0;
@@ -458,6 +461,7 @@ unsafe fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend_blacklist)
             i += 1;
         }
     }
+    }
 }
 pub fn zend_accel_blacklist_shutdown(mut blacklist: *mut zend_blacklist) {
     unsafe {
@@ -485,7 +489,8 @@ pub fn zend_accel_blacklist_shutdown(mut blacklist: *mut zend_blacklist) {
     }
 }
 #[inline]
-unsafe fn zend_accel_blacklist_allocate(mut blacklist: *mut zend_blacklist) {
+fn zend_accel_blacklist_allocate(mut blacklist: *mut zend_blacklist) {
+    unsafe {
     if (*blacklist).pos == (*blacklist).size {
         (*blacklist).size += ZEND_BLACKLIST_BLOCK_SIZE;
         (*blacklist).entries = realloc(
@@ -494,11 +499,13 @@ unsafe fn zend_accel_blacklist_allocate(mut blacklist: *mut zend_blacklist) {
                 .wrapping_mul((*blacklist).size as size_t),
         ) as *mut zend_blacklist_entry;
     }
+    }
 }
-unsafe fn zend_accel_blacklist_loadone(
+fn zend_accel_blacklist_loadone(
     mut blacklist: *mut zend_blacklist,
     mut filename: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 4097] = [0; 4097];
     let mut real_path: [::core::ffi::c_char; 4097] = [0; 4097];
     let mut blacklist_path: *mut ::core::ffi::c_char =
@@ -593,6 +600,7 @@ unsafe fn zend_accel_blacklist_loadone(
     fclose(fp);
     if php_zend_type_core::ptr_is_present(blacklist_path.is_null()) {
         free(blacklist_path as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn zend_accel_blacklist_load(

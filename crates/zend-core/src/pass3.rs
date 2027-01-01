@@ -197,11 +197,12 @@ pub const ZEND_JMP_SET: ::core::ffi::c_int = 152;
 pub const ZEND_GENERATOR_RETURN: ::core::ffi::c_int = 161 as ::core::ffi::c_int;
 pub const ZEND_COALESCE: ::core::ffi::c_int = 169;
 #[inline(always)]
-unsafe fn in_hitlist(
+fn in_hitlist(
     mut target: *mut zend_op,
     mut jmp_hitlist: *mut *mut zend_op,
     mut jmp_hitlist_count: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < jmp_hitlist_count {
@@ -211,6 +212,7 @@ unsafe fn in_hitlist(
         i += 1;
     }
     return false;
+    }
 }
 pub fn zend_optimizer_pass3(
     mut op_array: *mut zend_op_array,

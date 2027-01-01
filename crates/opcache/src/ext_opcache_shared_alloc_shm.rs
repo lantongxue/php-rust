@@ -37,12 +37,13 @@ pub const SHM_R: ::core::ffi::c_int = 0o400 as ::core::ffi::c_int;
 pub const SHM_W: ::core::ffi::c_int = 0o200 as ::core::ffi::c_int;
 pub const SEG_ALLOC_SIZE_MIN: ::core::ffi::c_int =
     2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
-unsafe fn create_segments(
+fn create_segments(
     mut requested_size: size_t,
     mut shared_segments_p: *mut *mut *mut zend_shared_segment_shm,
     mut shared_segments_count: *mut ::core::ffi::c_int,
     mut error_in: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut allocate_size: size_t = 0 as size_t;
     let mut remaining_bytes: size_t = 0;
@@ -168,12 +169,15 @@ unsafe fn create_segments(
         i += 1;
     }
     return ALLOC_SUCCESS;
+    }
 }
-unsafe fn detach_segment(
+fn detach_segment(
     mut shared_segment: *mut zend_shared_segment_shm,
 ) -> ::core::ffi::c_int {
+    unsafe {
     shmdt((*shared_segment).common.p);
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment_shm>() as size_t;

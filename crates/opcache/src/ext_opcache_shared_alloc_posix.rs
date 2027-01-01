@@ -32,12 +32,13 @@ pub const MAP_FAILED: *mut ::core::ffi::c_void =
 pub const O_RDWR: ::core::ffi::c_int = 0o2 as ::core::ffi::c_int;
 pub const O_CREAT: ::core::ffi::c_int = 0o100 as ::core::ffi::c_int;
 pub const O_TRUNC: ::core::ffi::c_int = 0o1000 as ::core::ffi::c_int;
-unsafe fn create_segments(
+fn create_segments(
     mut requested_size: size_t,
     mut shared_segments_p: *mut *mut *mut zend_shared_segment_posix,
     mut shared_segments_count: *mut ::core::ffi::c_int,
     mut error_in: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut shared_segment: *mut zend_shared_segment_posix =
         ::core::ptr::null_mut::<zend_shared_segment_posix>();
     let mut shared_segment_name: [::core::ffi::c_char; 38] = [0; 38];
@@ -95,13 +96,16 @@ unsafe fn create_segments(
     (*shared_segment).common.pos = 0 as size_t;
     (*shared_segment).common.size = requested_size;
     return ALLOC_SUCCESS;
+    }
 }
-unsafe fn detach_segment(
+fn detach_segment(
     mut shared_segment: *mut zend_shared_segment_posix,
 ) -> ::core::ffi::c_int {
+    unsafe {
     munmap((*shared_segment).common.p, (*shared_segment).common.size);
     close((*shared_segment).shm_fd);
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment_posix>() as size_t;

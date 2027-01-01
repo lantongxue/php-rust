@@ -276,11 +276,12 @@ pub const ZEND_OP_DATA: ::core::ffi::c_int = 137 as ::core::ffi::c_int;
 pub const ZEND_ISSET_ISEMPTY_PROP_OBJ: ::core::ffi::c_int = 148;
 use crate::dfa_pass::zend_ssa_next_use as zend_ssa_next_use;
 #[inline(always)]
-unsafe fn union_find_init(
+fn union_find_init(
     mut parent: *mut ::core::ffi::c_int,
     mut size: *mut ::core::ffi::c_int,
     mut count: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < count {
@@ -288,12 +289,14 @@ unsafe fn union_find_init(
         *size.offset(i as isize) = 1 as ::core::ffi::c_int;
         i += 1;
     }
+    }
 }
 #[inline(always)]
-unsafe fn union_find_root(
+fn union_find_root(
     mut parent: *mut ::core::ffi::c_int,
     mut i: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: ::core::ffi::c_int = *parent.offset(i as isize);
     while i != p {
         p = *parent.offset(p as isize);
@@ -302,14 +305,16 @@ unsafe fn union_find_root(
         p = *parent.offset(i as isize);
     }
     return i;
+    }
 }
 #[inline(always)]
-unsafe fn union_find_unite(
+fn union_find_unite(
     mut parent: *mut ::core::ffi::c_int,
     mut size: *mut ::core::ffi::c_int,
     mut i: ::core::ffi::c_int,
     mut j: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut r1: ::core::ffi::c_int = union_find_root(parent, i);
     let mut r2: ::core::ffi::c_int = union_find_root(parent, j);
     if r1 != r2 {
@@ -321,12 +326,14 @@ unsafe fn union_find_unite(
             *size.offset(r1 as isize) += *size.offset(r2 as isize);
         }
     }
+    }
 }
-unsafe fn zend_build_equi_escape_sets(
+fn zend_build_equi_escape_sets(
     mut parent: *mut ::core::ffi::c_int,
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
 ) -> zend_result {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut ssa_vars: *mut zend_ssa_var = (*ssa).vars;
     let mut ssa_vars_count: ::core::ffi::c_int = (*ssa).vars_count;
@@ -595,14 +602,16 @@ unsafe fn zend_build_equi_escape_sets(
         _efree(size as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
+    }
 }
-unsafe fn is_allocation_def(
+fn is_allocation_def(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut def: ::core::ffi::c_int,
     mut var: ::core::ffi::c_int,
     mut script: *const zend_script,
 ) -> bool {
+    unsafe {
     let mut ssa_op: *mut zend_ssa_op = (*ssa).ops.offset(def as isize);
     let mut opline: *mut zend_op = (*op_array).opcodes.offset(def as isize);
     if (*ssa_op).result_def == var {
@@ -708,14 +717,16 @@ unsafe fn is_allocation_def(
         }
     }
     return false;
+    }
 }
-unsafe fn is_local_def(
+fn is_local_def(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut def: ::core::ffi::c_int,
     mut var: ::core::ffi::c_int,
     mut script: *const zend_script,
 ) -> bool {
+    unsafe {
     let mut op: *mut zend_ssa_op = (*ssa).ops.offset(def as isize);
     let mut opline: *mut zend_op = (*op_array).opcodes.offset(def as isize);
     if (*op).result_def == var {
@@ -760,8 +771,10 @@ unsafe fn is_local_def(
         }
     }
     return false;
+    }
 }
-unsafe fn may_be_array_access(mut info: *const zend_ssa_var_info) -> bool {
+fn may_be_array_access(mut info: *const zend_ssa_var_info) -> bool {
+    unsafe {
     if crate::zend_type_core::flags_are_clear((*info).type_0, MAY_BE_OBJECT as uint32_t) {
         return false;
     }
@@ -773,13 +786,15 @@ unsafe fn may_be_array_access(mut info: *const zend_ssa_var_info) -> bool {
         return crate::zend_type_core::ptr_is_present((*ce).arrayaccess_funcs_ptr.is_null());
     }
     return crate::zend_type_core::value_is_nonzero((*ce).num_interfaces) || crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent_name.is_null());
+    }
 }
-unsafe fn is_escape_use(
+fn is_escape_use(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut use_0: ::core::ffi::c_int,
     mut var: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let mut ssa_op: *mut zend_ssa_op = (*ssa).ops.offset(use_0 as isize);
     let mut opline: *mut zend_op = (*op_array).opcodes.offset(use_0 as isize);
     if (*ssa_op).op1_use == var {
@@ -883,6 +898,7 @@ unsafe fn is_escape_use(
         }
     }
     return false;
+    }
 }
 pub fn zend_ssa_escape_analysis(
     mut script: *const zend_script,

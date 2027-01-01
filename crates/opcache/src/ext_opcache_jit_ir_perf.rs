@@ -80,12 +80,14 @@ struct ir_perf_jitdump_load_record {
 static jitdump_fd: php_zend_helpers::SyncCell<c_int> = php_zend_helpers::SyncCell::new(-1);
 static jitdump_mem: php_zend_helpers::SyncCell<*mut c_void> = php_zend_helpers::SyncCell::new(libc::MAP_FAILED);
 
-unsafe fn ir_perf_timestamp() -> u64 {
+fn ir_perf_timestamp() -> u64 {
+    unsafe {
     let mut ts: libc::timespec = ::core::mem::zeroed();
     if libc::clock_gettime(libc::CLOCK_MONOTONIC, &mut ts) != 0 {
         return 0;
     }
     (ts.tv_sec as u64 * 1000000000) + ts.tv_nsec as u64
+    }
 }
 
 pub fn ir_perf_jitdump_open() -> c_int {

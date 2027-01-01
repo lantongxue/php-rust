@@ -177,29 +177,35 @@ pub const ZEND_ACCEL_HASH_INDIRECT: uintptr_t = 1;
 use php_zend_helpers::zend_atomic_load_acquire_uintptr;
 
 #[inline(always)]
-unsafe fn zend_atomic_store_release_uintptr(
+fn zend_atomic_store_release_uintptr(
     mut ptr: *mut uintptr_t,
     mut value: uintptr_t,
 ) {
+    unsafe {
     ::core::sync::atomic::AtomicUsize::from_ptr(ptr as *mut usize)
         .store(value, ::core::sync::atomic::Ordering::Release);
+    }
 }
 use crate::ext_opcache_zend_accelerator_module::zend_accel_hash_load_entry as zend_accel_hash_load_entry;
 #[inline(always)]
-unsafe fn zend_accel_hash_store_entry(
+fn zend_accel_hash_store_entry(
     mut ptr: *mut uintptr_t,
     mut value: *mut zend_accel_hash_entry,
 ) {
+    unsafe {
     zend_atomic_store_release_uintptr(ptr, value as uintptr_t);
+    }
 }
 use php_zend_helpers::zend_accel_hash_load_data;
 
 #[inline(always)]
-unsafe fn zend_accel_hash_store_data(
+fn zend_accel_hash_store_data(
     mut entry: *mut zend_accel_hash_entry,
     mut value: uintptr_t,
 ) {
+    unsafe {
     zend_atomic_store_release_uintptr(&raw mut (*entry).data, value);
+    }
 }
 #[inline(always)]
 fn zend_accel_hash_indirect_target(
@@ -382,11 +388,12 @@ pub fn zend_accel_hash_update(
     }
 }
 #[inline(always)]
-unsafe fn zend_accel_hash_find_ex(
+fn zend_accel_hash_find_ex(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
     mut data: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut index: zend_ulong = 0;
     let mut entry: *mut zend_accel_hash_entry = ::core::ptr::null_mut::<zend_accel_hash_entry>();
     let mut hash_value: zend_ulong = 0;
@@ -412,6 +419,7 @@ unsafe fn zend_accel_hash_find_ex(
         entry = (*entry).next;
     }
     return NULL;
+    }
 }
 pub fn zend_accel_hash_find(
     mut accel_hash: *mut zend_accel_hash,

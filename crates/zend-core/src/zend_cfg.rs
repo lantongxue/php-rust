@@ -333,11 +333,12 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_safe_address;
 
-unsafe fn zend_mark_reachable(
+fn zend_mark_reachable(
     mut opcodes: *mut zend_op,
     mut cfg: *mut zend_cfg,
     mut b: *mut zend_basic_block,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut blocks: *mut zend_basic_block = (*cfg).blocks;
     let mut work: zend_worklist = _zend_worklist {
@@ -850,12 +851,14 @@ unsafe fn zend_mark_reachable(
     if list_use_heap {
         _efree(work.stack.buf as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn zend_mark_reachable_blocks(
+fn zend_mark_reachable_blocks(
     mut op_array: *const zend_op_array,
     mut cfg: *mut zend_cfg,
     mut start: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut blocks: *mut zend_basic_block = (*cfg).blocks;
     (*blocks.offset(start as isize)).flags = ZEND_BB_START as uint32_t;
     zend_mark_reachable((*op_array).opcodes, cfg, blocks.offset(start as isize));
@@ -1010,6 +1013,7 @@ unsafe fn zend_mark_reachable_blocks(
             }
             b_0 = b_0.offset(1);
         }
+    }
     }
 }
 pub fn zend_cfg_remark_reachable_blocks(
@@ -1860,12 +1864,13 @@ pub unsafe extern "C" fn zend_cfg_build_predecessors(
         j += 1;
     }
 }
-unsafe fn compute_postnum_recursive(
+fn compute_postnum_recursive(
     mut postnum: *mut ::core::ffi::c_int,
     mut cur: *mut ::core::ffi::c_int,
     mut cfg: *const zend_cfg,
     mut block_num: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut s: ::core::ffi::c_int = 0;
     let mut block: *mut zend_basic_block =
         (*cfg).blocks.offset(block_num as isize) as *mut zend_basic_block;
@@ -1881,6 +1886,7 @@ unsafe fn compute_postnum_recursive(
     let fresh39 = *cur;
     *cur = *cur + 1;
     *postnum.offset(block_num as isize) = fresh39;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
@@ -2183,15 +2189,17 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
         _efree(postnum as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn dominates(
+fn dominates(
     mut blocks: *mut zend_basic_block,
     mut a: ::core::ffi::c_int,
     mut b: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     while (*blocks.wrapping_offset(b as isize)).level > (*blocks.wrapping_offset(a as isize)).level {
         b = (*blocks.wrapping_offset(b as isize)).idom;
     }
     return a == b;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_cfg_identify_loops(
@@ -3013,61 +3021,75 @@ use php_zend_helpers::zend_bitset_len;
 use php_zend_helpers::zend_bitset_in;
 
 #[inline]
-unsafe fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
+fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
+    unsafe {
     let ref mut fresh37 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
     *fresh37 = (*fresh37 as ::core::ffi::c_ulong
         | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))
         as zend_ulong;
+    }
 }
 use php_zend_helpers::zend_bitset_clear;
 
 #[inline]
-unsafe fn zend_worklist_stack_push(
+fn zend_worklist_stack_push(
     mut stack: *mut zend_worklist_stack,
     mut i: ::core::ffi::c_int,
 ) {
+    unsafe {
     let fresh36 = (*stack).len;
     (*stack).len = (*stack).len + 1;
     *(*stack).buf.wrapping_offset(fresh36 as isize) = i;
+    }
 }
 #[inline]
-unsafe fn zend_worklist_stack_peek(
+fn zend_worklist_stack_peek(
     mut stack: *const zend_worklist_stack,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return *(*stack)
         .buf
         .wrapping_offset(((*stack).len - 1 as ::core::ffi::c_int) as isize);
+    }
 }
 #[inline]
-pub(crate) unsafe fn zend_worklist_stack_pop(
+pub(crate) fn zend_worklist_stack_pop(
     mut stack: *mut zend_worklist_stack,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*stack).len -= 1;
     return *(*stack).buf.wrapping_offset((*stack).len as isize);
+    }
 }
 #[inline]
 fn zend_worklist_len(worklist: &zend_worklist) -> ::core::ffi::c_int {
     return (*worklist).stack.len;
 }
 #[inline]
-unsafe fn zend_worklist_push(
+fn zend_worklist_push(
     mut worklist: *mut zend_worklist,
     mut i: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     if zend_bitset_in((*worklist).visited, i as uint32_t) {
         return false;
     }
     zend_bitset_incl((*worklist).visited, i as uint32_t);
     zend_worklist_stack_push(&raw mut (*worklist).stack, i);
     return true;
+    }
 }
 #[inline]
-unsafe fn zend_worklist_peek(mut worklist: *const zend_worklist) -> ::core::ffi::c_int {
+fn zend_worklist_peek(mut worklist: *const zend_worklist) -> ::core::ffi::c_int {
+    unsafe {
     return zend_worklist_stack_peek(&raw const (*worklist).stack);
+    }
 }
 #[inline]
-unsafe fn zend_worklist_pop(mut worklist: *mut zend_worklist) -> ::core::ffi::c_int {
+fn zend_worklist_pop(mut worklist: *mut zend_worklist) -> ::core::ffi::c_int {
+    unsafe {
     return zend_worklist_stack_pop(&raw mut (*worklist).stack);
+    }
 }
 use crate::scdf::zend_optimizer_is_loop_var_free as zend_optimizer_is_loop_var_free;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;

@@ -26,12 +26,13 @@ struct ir_check_ctx {
     input_set: *mut ir_bitset,
 }
 
-unsafe fn ir_check_use_list(
+fn ir_check_use_list(
     check_ctx: *mut ir_check_ctx,
     ctx: *const ir_ctx,
     from: ir_ref,
     to: ir_ref,
 ) -> bool {
+    unsafe {
     let use_list = (*ctx).use_lists.add(from as usize);
     let mut n = (*use_list).count;
     if n > 16 {
@@ -95,14 +96,16 @@ unsafe fn ir_check_use_list(
         n -= 1;
     }
     false
+    }
 }
 
-unsafe fn ir_check_input_list(
+fn ir_check_input_list(
     check_ctx: *mut ir_check_ctx,
     ctx: *const ir_ctx,
     from: ir_ref,
     to: ir_ref,
 ) -> bool {
+    unsafe {
     let insn = (*ctx).ir_base.add(to as usize);
     let n = ir_input_edges_count(ctx, insn);
     if n > 16 {
@@ -170,9 +173,11 @@ unsafe fn ir_check_input_list(
         p = p.add(1);
     }
     false
+    }
 }
 
-unsafe fn ir_check_domination(mut ctx: *const ir_ctx, def: ir_ref, use_: ir_ref) -> bool {
+fn ir_check_domination(mut ctx: *const ir_ctx, def: ir_ref, use_: ir_ref) -> bool {
+    unsafe {
     let b1 = *(*ctx).cfg_map.wrapping_add(def as usize);
     let mut b2 = *(*ctx).cfg_map.wrapping_add(use_ as usize);
     let blocks = (*ctx).cfg_blocks;
@@ -187,6 +192,7 @@ unsafe fn ir_check_domination(mut ctx: *const ir_ctx, def: ir_ref, use_: ir_ref)
         bb2 = blocks.wrapping_add(b2 as usize);
     }
     b1 == b2
+    }
 }
 
 pub fn ir_check(ctx: *const ir_ctx) -> bool {

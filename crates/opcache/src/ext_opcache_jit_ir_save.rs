@@ -36,7 +36,8 @@ pub fn ir_print_proto(
     }
 }
 
-unsafe fn ir_print_call_conv(flags: u32, f: *mut libc::FILE) {
+fn ir_print_call_conv(flags: u32, f: *mut libc::FILE) {
+    unsafe {
     match flags & IR_CALL_CONV_MASK {
         IR_CC_BUILTIN => {
             fprintf(f, c" __builtin".as_ptr());
@@ -56,6 +57,7 @@ unsafe fn ir_print_call_conv(flags: u32, f: *mut libc::FILE) {
         _ => {
             debug_assert!((flags & IR_CALL_CONV_MASK) == IR_CC_DEFAULT);
         }
+    }
     }
 }
 
@@ -151,12 +153,13 @@ pub fn ir_print_func_proto(
     }
 }
 
-unsafe fn ir_save_dessa_moves(
+fn ir_save_dessa_moves(
     ctx: *const ir_ctx,
     b: c_int,
     bb: *mut ir_block,
     f: *mut libc::FILE,
 ) {
+    unsafe {
     debug_assert!(php_zend_type_core::value_is_one((*bb).successors_count));
     let succ = *(*ctx).cfg_edges.add((*bb).successors as usize);
     let succ_bb = (*ctx).cfg_blocks.add(succ as usize);
@@ -234,6 +237,7 @@ unsafe fn ir_save_dessa_moves(
         }
         p = p.add(1);
         i -= 1;
+    }
     }
 }
 

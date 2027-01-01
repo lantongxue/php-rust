@@ -397,11 +397,12 @@ use php_zend_helpers::zend_hash_exists;
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe fn zend_hash_find_ex_ptr(
+fn zend_hash_find_ex_ptr(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
     mut known_hash: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_find_ex(ht, key, known_hash);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
@@ -409,14 +410,16 @@ unsafe fn zend_hash_find_ex_ptr(
     } else {
         return NULL;
     };
+    }
 }
 #[inline(always)]
-unsafe fn _zend_hash_append_ptr_ex(
+fn _zend_hash_append_ptr_ex(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut ptr: *mut ::core::ffi::c_void,
     mut key_guaranteed_interned: bool,
 ) -> *mut zval {
+    unsafe {
     let fresh0 = (*ht).nNumUsed;
     (*ht).nNumUsed = (*ht).nNumUsed.wrapping_add(1);
     let mut idx: uint32_t = fresh0;
@@ -444,6 +447,7 @@ unsafe fn _zend_hash_append_ptr_ex(
         .offset(nIndex as int32_t as isize) = idx;
     (*ht).nNumOfElements = (*ht).nNumOfElements.wrapping_add(1);
     return &raw mut (*p).val;
+    }
 }
 use php_zend_helpers::_zend_hash_append_ptr;
 
@@ -661,11 +665,12 @@ pub fn zend_accel_move_user_classes(
     }
 }
 #[inline(always)]
-unsafe fn _zend_accel_function_hash_copy(
+fn _zend_accel_function_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
     mut call_observers: bool,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut function1: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut function2: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -736,27 +741,33 @@ unsafe fn _zend_accel_function_hash_copy(
             return;
         }
     };
+    }
 }
 #[inline(always)]
-unsafe fn zend_accel_function_hash_copy(
+fn zend_accel_function_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
+    unsafe {
     _zend_accel_function_hash_copy(target, source, false);
+    }
 }
 #[inline(never)]
-unsafe fn zend_accel_function_hash_copy_notify(
+fn zend_accel_function_hash_copy_notify(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
+    unsafe {
     _zend_accel_function_hash_copy(target, source, true);
+    }
 }
 #[inline(always)]
-unsafe fn _zend_accel_class_hash_copy(
+fn _zend_accel_class_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
     mut call_observers: bool,
 ) {
+    unsafe {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut end: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut t: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -835,20 +846,25 @@ unsafe fn _zend_accel_class_hash_copy(
         p = p.offset(1);
     }
     (*target).nInternalPointer = 0 as uint32_t;
+    }
 }
 #[inline(always)]
-unsafe fn zend_accel_class_hash_copy(
+fn zend_accel_class_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
+    unsafe {
     _zend_accel_class_hash_copy(target, source, false);
+    }
 }
 #[inline(never)]
-unsafe fn zend_accel_class_hash_copy_notify(
+fn zend_accel_class_hash_copy_notify(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
+    unsafe {
     _zend_accel_class_hash_copy(target, source, true);
+    }
 }
 pub fn zend_accel_build_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
@@ -1123,10 +1139,11 @@ pub fn zend_accel_free_delayed_early_binding_list(
     }
     }
 }
-unsafe fn zend_accel_do_delayed_early_binding(
+fn zend_accel_do_delayed_early_binding(
     mut persistent_script: *mut zend_persistent_script,
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     let mut run_time_cache: *mut ::core::ffi::c_void = if false {
         if (*op_array).cache_size <= 8 as ::core::ffi::c_int {
             _emalloc_8()
@@ -1282,6 +1299,7 @@ unsafe fn zend_accel_do_delayed_early_binding(
     }
     (*compiler_globals.as_ptr()).compiled_filename = orig_compiled_filename;
     (*compiler_globals.as_ptr()).in_compilation = orig_in_compilation;
+    }
 }
 pub fn zend_accel_load_script(
     mut persistent_script: *mut zend_persistent_script,
@@ -1527,12 +1545,13 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 // crc32_x86 PCLMUL batch functions (round 11).
 // ---------------------------------------------------------------------------
 #[inline(always)]
-unsafe fn adler32_do16_loop(
+fn adler32_do16_loop(
     mut buf: *mut ::core::ffi::c_uchar,
     mut end: *mut ::core::ffi::c_uchar,
     mut s1_out: *mut ::core::ffi::c_uint,
     mut s2_out: *mut ::core::ffi::c_uint,
 ) {
+    unsafe {
     let mut s1: ::core::ffi::c_uint = *s1_out;
     let mut s2: ::core::ffi::c_uint = *s2_out;
     loop {
@@ -1550,4 +1569,5 @@ unsafe fn adler32_do16_loop(
     }
     *s1_out = s1;
     *s2_out = s2;
+    }
 }

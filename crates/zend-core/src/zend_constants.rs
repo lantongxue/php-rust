@@ -498,15 +498,17 @@ pub const CONST_RECURSIVE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn zend_get_special_const(
+fn zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {
+    unsafe {
     // pure-Rust line: lookup decisions in forbid zend_type_core.
     if crate::zend_type_core::special_const_len_gate(name_len) {
         return _zend_get_special_const(name, name_len);
     }
     return ::core::ptr::null_mut::<zend_constant>();
+    }
 }
 pub const IS_CONSTANT_VISITED_MARK: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 static null_const: php_zend_helpers::SyncCell<*mut zend_constant> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_constant>() as *mut zend_constant);
@@ -548,10 +550,11 @@ pub fn free_zend_constant(mut zv: *mut zval) {
     };
     }
 }
-unsafe fn clean_module_constant(
+fn clean_module_constant(
     mut el: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c: *mut zend_constant = (*el).value.ptr as *mut zend_constant;
     let mut module_number: ::core::ffi::c_int = *(arg as *mut ::core::ffi::c_int);
     if crate::zend_type_core::const_module_matches((*c).value.u2.constant_flags, module_number) {
@@ -559,6 +562,7 @@ unsafe fn clean_module_constant(
     } else {
         return ZEND_HASH_APPLY_KEEP;
     };
+    }
 }
 pub fn clean_module_constants(mut module_number: ::core::ffi::c_int) {
     unsafe {
@@ -633,10 +637,11 @@ pub fn zend_register_null_constant(
     }
 }
 // Round 620: existing-constant lookup for the fast path.
-unsafe fn fast_existing_constant(
+fn fast_existing_constant(
     name: *const ::core::ffi::c_char,
     name_len: size_t,
 ) -> *mut zend_constant {
+    unsafe {
     if name_len > 255 {
         return ::core::ptr::null_mut();
     }
@@ -659,6 +664,7 @@ unsafe fn fast_existing_constant(
         buf.as_ptr() as *const ::core::ffi::c_char,
         name_len,
     ) as *mut zend_constant
+    }
 }
 pub fn zend_register_bool_constant(
     mut name: *const ::core::ffi::c_char,
@@ -821,10 +827,11 @@ pub fn zend_register_string_constant(
     );
     }
 }
-unsafe fn zend_get_halt_offset_constant(
+fn zend_get_halt_offset_constant(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {
+    unsafe {
     let mut c: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     static haltoff: [::core::ffi::c_char; 25] = { const __S: &[u8; 25] = b"__COMPILER_HALT_OFFSET__\0"; let mut __a = [0 as ::core::ffi::c_char; 25]; let mut __i = 0usize; while __i < 25 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null()) {
@@ -854,6 +861,7 @@ unsafe fn zend_get_halt_offset_constant(
     } else {
         return ::core::ptr::null_mut::<zend_constant>();
     };
+    }
 }
 pub fn _zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
@@ -887,10 +895,11 @@ pub fn zend_verify_const_access(
     }
     }
 }
-unsafe fn zend_get_constant_str_impl(
+fn zend_get_constant_str_impl(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {
+    unsafe {
     let mut c: *mut zend_constant =
         zend_hash_str_find_ptr((*executor_globals.as_ptr()).zend_constants, name, name_len)
             as *mut zend_constant;
@@ -902,6 +911,7 @@ unsafe fn zend_get_constant_str_impl(
         return c;
     }
     return zend_get_special_const(name, name_len);
+    }
 }
 pub fn zend_get_constant_str(
     mut name: *const ::core::ffi::c_char,
@@ -1414,11 +1424,12 @@ pub fn zend_get_constant_ex(
     return &raw mut (*c).value;
     }
 }
-unsafe fn zend_hash_add_constant(
+fn zend_hash_add_constant(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut c: *mut zend_constant,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut copy: *mut zend_constant = (if crate::zend_type_core::const_is_persistent(
         (*c).value.u2.constant_flags,
@@ -1511,6 +1522,7 @@ unsafe fn zend_hash_add_constant(
         };
     }
     return ret;
+    }
 }
 pub fn zend_register_constant(mut c: *mut zend_constant) -> *mut zend_constant {
     unsafe {
@@ -1650,7 +1662,8 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-unsafe fn register_zend_constants_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_zend_constants_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"E_ERROR\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -1884,5 +1897,6 @@ unsafe fn register_zend_constants_symbols(mut module_number: ::core::ffi::c_int)
     .name;
     *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
 pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

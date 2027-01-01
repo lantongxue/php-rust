@@ -231,7 +231,8 @@ struct ir_gdbjit_ctx {
 }
 
 /* Add a zero-terminated string */
-unsafe fn ir_gdbjit_strz(ctx: *mut ir_gdbjit_ctx, mut str_: *const c_char) -> u32 {
+fn ir_gdbjit_strz(ctx: *mut ir_gdbjit_ctx, mut str_: *const c_char) -> u32 {
+    unsafe {
     let mut p = (*ctx).p;
     let ofs = (p as usize - (*ctx).startp as usize) as u32;
     loop {
@@ -245,10 +246,12 @@ unsafe fn ir_gdbjit_strz(ctx: *mut ir_gdbjit_ctx, mut str_: *const c_char) -> u3
     }
     (*ctx).p = p;
     ofs
+    }
 }
 
 /* Add a ULEB128 value */
-unsafe fn ir_gdbjit_uleb128(mut ctx: *mut ir_gdbjit_ctx, mut v: u32) {
+fn ir_gdbjit_uleb128(mut ctx: *mut ir_gdbjit_ctx, mut v: u32) {
+    unsafe {
     let mut p = (*ctx).p;
     while v >= 0x80 {
         *p = ((v & 0x7f) | 0x80) as u8;
@@ -258,10 +261,12 @@ unsafe fn ir_gdbjit_uleb128(mut ctx: *mut ir_gdbjit_ctx, mut v: u32) {
     *p = v as u8;
     p = p.wrapping_add(1);
     (*ctx).p = p;
+    }
 }
 
 /* Add a SLEB128 value */
-unsafe fn ir_gdbjit_sleb128(mut ctx: *mut ir_gdbjit_ctx, mut v: i32) {
+fn ir_gdbjit_sleb128(mut ctx: *mut ir_gdbjit_ctx, mut v: i32) {
+    unsafe {
     let mut p = (*ctx).p;
     while (v.wrapping_add(0x40) as u32) >= 0x80 {
         *p = ((v & 0x7f) | 0x80) as u8;
@@ -271,9 +276,11 @@ unsafe fn ir_gdbjit_sleb128(mut ctx: *mut ir_gdbjit_ctx, mut v: i32) {
     *p = (v & 0x7f) as u8;
     p = p.wrapping_add(1);
     (*ctx).p = p;
+    }
 }
 
-unsafe fn ir_gdbjit_secthdr(ctx: *mut ir_gdbjit_ctx) {
+fn ir_gdbjit_secthdr(ctx: *mut ir_gdbjit_ctx) {
+    unsafe {
     *(*ctx).p = b'\0';
     (*ctx).p = (*ctx).p.add(1);
 
@@ -312,9 +319,11 @@ unsafe fn ir_gdbjit_secthdr(ctx: *mut ir_gdbjit_ctx) {
     sectdef!(GDBJIT_SECT_debug_info, b".debug_info\0" as *const u8 as *const c_char, ELFSECT_TYPE_PROGBITS, 1);
     sectdef!(GDBJIT_SECT_debug_abbrev, b".debug_abbrev\0" as *const u8 as *const c_char, ELFSECT_TYPE_PROGBITS, 1);
     sectdef!(GDBJIT_SECT_debug_line, b".debug_line\0" as *const u8 as *const c_char, ELFSECT_TYPE_PROGBITS, 1);
+    }
 }
 
-unsafe fn ir_gdbjit_symtab(ctx: *mut ir_gdbjit_ctx) {
+fn ir_gdbjit_symtab(ctx: *mut ir_gdbjit_ctx) {
+    unsafe {
     *(*ctx).p = b'\0';
     (*ctx).p = (*ctx).p.add(1);
 
@@ -329,6 +338,7 @@ unsafe fn ir_gdbjit_symtab(ctx: *mut ir_gdbjit_ctx) {
     (*sym).value = 0;
     (*sym).size = (*ctx).szmcode as u64;
     (*sym).info = elfsym_info(ELFSYM_BIND_GLOBAL, ELFSYM_TYPE_FUNC);
+    }
 }
 
 /* Shortcuts to generate DWARF structures (ir_gdb.c:283-293):
@@ -336,49 +346,68 @@ unsafe fn ir_gdbjit_symtab(ctx: *mut ir_gdbjit_ctx) {
  * DUV/DSV/DSTR round-trip through ctx->p; DALIGNNOP pads
  * with DW_CFA_nop; DSECT back-patches a u32 section size.
  * Mapped to small inline helpers over a *mut *mut u8. */
-unsafe fn db(p: &mut *mut u8, x: u8) {
+fn db(p: &mut *mut u8, x: u8) {
+    unsafe {
     **p = x;
     *p = (*p).add(1);
+    }
 }
-unsafe fn di8(p: &mut *mut u8, x: i8) {
+fn di8(p: &mut *mut u8, x: i8) {
+    unsafe {
     **p = x as u8;
     *p = (*p).add(1);
+    }
 }
-unsafe fn du16(p: &mut *mut u8, x: u16) {
+fn du16(p: &mut *mut u8, x: u16) {
+    unsafe {
     ::core::ptr::write_unaligned(*p as *mut u16, x);
     *p = (*p).add(2);
+    }
 }
-unsafe fn du32(p: &mut *mut u8, x: u32) {
+fn du32(p: &mut *mut u8, x: u32) {
+    unsafe {
     ::core::ptr::write_unaligned(*p as *mut u32, x);
     *p = (*p).add(4);
+    }
 }
-unsafe fn daddr(p: &mut *mut u8, x: usize) {
+fn daddr(p: &mut *mut u8, x: usize) {
+    unsafe {
     ::core::ptr::write_unaligned(*p as *mut usize, x);
     *p = (*p).add(::core::mem::size_of::<usize>());
+    }
 }
-unsafe fn duv(ctx: *mut ir_gdbjit_ctx, p: &mut *mut u8, x: u32) {
+fn duv(ctx: *mut ir_gdbjit_ctx, p: &mut *mut u8, x: u32) {
+    unsafe {
     (*ctx).p = *p;
     ir_gdbjit_uleb128(ctx, x);
     *p = (*ctx).p;
+    }
 }
-unsafe fn dsv(ctx: *mut ir_gdbjit_ctx, p: &mut *mut u8, x: i32) {
+fn dsv(ctx: *mut ir_gdbjit_ctx, p: &mut *mut u8, x: i32) {
+    unsafe {
     (*ctx).p = *p;
     ir_gdbjit_sleb128(ctx, x);
     *p = (*ctx).p;
+    }
 }
-unsafe fn dstr(ctx: *mut ir_gdbjit_ctx, p: &mut *mut u8, str_: *const c_char) {
+fn dstr(ctx: *mut ir_gdbjit_ctx, p: &mut *mut u8, str_: *const c_char) {
+    unsafe {
     (*ctx).p = *p;
     ir_gdbjit_strz(ctx, str_);
     *p = (*ctx).p;
+    }
 }
-unsafe fn dalignnop(p: &mut *mut u8, s: usize) {
+fn dalignnop(p: &mut *mut u8, s: usize) {
+    unsafe {
     while (*p as usize) & (s - 1) != 0 {
         **p = DW_CFA_nop;
         *p = (*p).add(1);
     }
+    }
 }
 
-unsafe fn ir_gdbjit_ehframe(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustment: u32) {
+fn ir_gdbjit_ehframe(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustment: u32) {
+    unsafe {
     let mut p = (*ctx).p;
     let framep = p;
 
@@ -423,9 +452,11 @@ unsafe fn ir_gdbjit_ehframe(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustme
     ::core::ptr::write_unaligned(szp_fde, (p as usize - szp_fde as usize - 4) as u32);
 
     (*ctx).p = p;
+    }
 }
 
-unsafe fn ir_gdbjit_debuginfo(ctx: *mut ir_gdbjit_ctx) {
+fn ir_gdbjit_debuginfo(ctx: *mut ir_gdbjit_ctx) {
+    unsafe {
     let mut p = (*ctx).p;
 
     // DSECT(info, ...)
@@ -443,9 +474,11 @@ unsafe fn ir_gdbjit_debuginfo(ctx: *mut ir_gdbjit_ctx) {
     ::core::ptr::write_unaligned(szp_info, (p as usize - szp_info as usize - 4) as u32);
 
     (*ctx).p = p;
+    }
 }
 
-unsafe fn ir_gdbjit_debugabbrev(ctx: *mut ir_gdbjit_ctx) {
+fn ir_gdbjit_debugabbrev(ctx: *mut ir_gdbjit_ctx) {
+    unsafe {
     let mut p = (*ctx).p;
 
     /* Abbrev #1: DW_TAG_compile_unit. */
@@ -465,9 +498,11 @@ unsafe fn ir_gdbjit_debugabbrev(ctx: *mut ir_gdbjit_ctx) {
     db(&mut p, 0);
 
     (*ctx).p = p;
+    }
 }
 
-unsafe fn ir_gdbjit_debugline(ctx: *mut ir_gdbjit_ctx) {
+fn ir_gdbjit_debugline(ctx: *mut ir_gdbjit_ctx) {
+    unsafe {
     let mut p = (*ctx).p;
 
     // DSECT(line, ...)
@@ -513,6 +548,7 @@ unsafe fn ir_gdbjit_debugline(ctx: *mut ir_gdbjit_ctx) {
     ::core::ptr::write_unaligned(szp_line, (p as usize - szp_line as usize - 4) as u32);
 
     (*ctx).p = p;
+    }
 }
 
 
@@ -527,7 +563,8 @@ fn ir_gdbjit_initsect_done(ctx: &mut ir_gdbjit_ctx, sect: usize) {
     (*ctx).obj.sect[sect].size = (*ctx).p as usize - (*ctx).startp as usize;
 }
 
-unsafe fn ir_gdbjit_buildobj(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustment: u32) {
+fn ir_gdbjit_buildobj(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustment: u32) {
+    unsafe {
     let obj = &raw mut (*ctx).obj;
 
     /* Fill in ELF header and clear structures. */
@@ -573,6 +610,7 @@ unsafe fn ir_gdbjit_buildobj(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustm
     (*ctx).objsize = ((*ctx).p as usize).wrapping_sub(obj as usize);
 
     debug_assert!((*ctx).objsize < ::core::mem::size_of::<ir_gdbjit_obj>());
+    }
 }
 
 
@@ -607,7 +645,8 @@ extern "C" {
     fn atoi(s: *const c_char) -> c_int;
 }
 
-unsafe fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
+fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
+    unsafe {
     let entry = malloc(::core::mem::size_of::<ir_gdbjit_code_entry>() + size)
         as *mut ir_gdbjit_code_entry;
     if php_zend_type_core::ptr_is_absent(entry.is_null()) {
@@ -654,6 +693,7 @@ unsafe fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
     __jit_debug_register_code();
 
     true
+    }
 }
 
 pub fn ir_gdb_unregister_all() {

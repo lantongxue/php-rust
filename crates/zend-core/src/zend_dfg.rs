@@ -253,13 +253,14 @@ pub const ZEND_SSA_RC_INFERENCE: ::core::ffi::c_int =
 pub const ZEND_SSA_USE_CV_RESULTS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 22 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn _zend_dfg_add_use_def_op(
+fn _zend_dfg_add_use_def_op(
     mut op_array: *const zend_op_array,
     mut opline: *const zend_op,
     mut build_flags: uint32_t,
     mut use_0: zend_bitset,
     mut def: zend_bitset,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut var_num: uint32_t = 0;
     let mut next: *const zend_op = ::core::ptr::null::<zend_op>();
@@ -577,6 +578,7 @@ unsafe fn _zend_dfg_add_use_def_op(
                 .wrapping_div(::core::mem::size_of::<zval>() as usize)
                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t,
         );
+    }
     }
 }
 #[no_mangle]
@@ -901,11 +903,13 @@ use crate::zend_alloc::_efree;
 use php_zend_helpers::zend_bitset_in;
 
 #[inline]
-unsafe fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
+fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
+    unsafe {
     let ref mut fresh0 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
     *fresh0 = (*fresh0 as ::core::ffi::c_ulong
         | (1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong))
         as zend_ulong;
+    }
 }
 use crate::optimize_temp_vars_5::zend_bitset_excl as zend_bitset_excl;
 use php_zend_helpers::zend_bitset_clear;
@@ -913,16 +917,18 @@ use php_zend_helpers::zend_bitset_clear;
 use php_zend_helpers::zend_bitset_empty;
 
 #[inline]
-unsafe fn zend_bitset_equal(
+fn zend_bitset_equal(
     mut set1: zend_bitset,
     mut set2: zend_bitset,
     mut len: uint32_t,
 ) -> bool {
+    unsafe {
     return memcmp(
         set1 as *const ::core::ffi::c_void,
         set2 as *const ::core::ffi::c_void,
         (len as size_t).wrapping_mul(ZEND_BITSET_ELM_SIZE as size_t),
     ) == 0 as ::core::ffi::c_int;
+    }
 }
 #[inline]
 pub fn zend_bitset_copy(
@@ -941,13 +947,14 @@ pub fn zend_bitset_copy(
 use php_zend_helpers::zend_bitset_union;
 
 #[inline]
-unsafe fn zend_bitset_union_with_difference(
+fn zend_bitset_union_with_difference(
     mut set1: zend_bitset,
     mut set2: zend_bitset,
     mut set3: zend_bitset,
     mut set4: zend_bitset,
     mut len: uint32_t,
 ) {
+    unsafe {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
     while i < len {
@@ -955,12 +962,14 @@ unsafe fn zend_bitset_union_with_difference(
             *set2.offset(i as isize) | *set3.offset(i as isize) & !*set4.offset(i as isize);
         i = i.wrapping_add(1);
     }
+    }
 }
 #[inline]
-unsafe fn zend_bitset_last(
+fn zend_bitset_last(
     mut set: zend_bitset,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: uint32_t = len;
     while crate::zend_type_core::value_is_positive(i) {
         i = i.wrapping_sub(1);
@@ -979,6 +988,7 @@ unsafe fn zend_bitset_last(
         }
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 pub const ZEND_MM_CHUNK_SIZE: size_t =
     (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;

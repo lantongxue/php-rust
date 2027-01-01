@@ -53,7 +53,8 @@ static map_op2: [u8; 256] = [
 ];
 
 /// The C `mrm:` label: ModR/M and possibly SIB.
-unsafe fn mrm(mut p: *const u8, mut x: u32, mut result: u32) -> u32 {
+fn mrm(mut p: *const u8, mut x: u32, mut result: u32) -> u32 {
+    unsafe {
     result += x & 15;
     p = p.wrapping_add(1);
     x = *p as u32;
@@ -80,9 +81,11 @@ unsafe fn mrm(mut p: *const u8, mut x: u32, mut result: u32) -> u32 {
         }
     }
     result
+    }
 }
 
-unsafe fn _asm_x86_inslen(mut p: *const u8) -> u32 {
+fn _asm_x86_inslen(mut p: *const u8) -> u32 {
+    unsafe {
     let mut result: u32 = 0;
     let mut prefixes: u32 = 0;
     let mut x: u32 = map_op1[*p as usize] as u32;
@@ -142,14 +145,16 @@ unsafe fn _asm_x86_inslen(mut p: *const u8) -> u32 {
             _ => return mrm(p, x, result),
         }
     }
+    }
 }
 
-unsafe fn ir_patch_code(
+fn ir_patch_code(
     code: *const c_void,
     size: usize,
     from_addr: *const c_void,
     to_addr: *const c_void,
 ) -> c_int {
+    unsafe {
     let mut ret: c_int = 0;
     let mut p = code as *mut u8;
     let end = p.add(size - 4);
@@ -177,6 +182,7 @@ unsafe fn ir_patch_code(
         ir_mem_flush(code as *mut c_void, size);
     }
     ret
+    }
 }
 
 pub fn ir_patch(

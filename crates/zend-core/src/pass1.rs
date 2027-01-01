@@ -475,11 +475,12 @@ use php_zend_helpers::zend_memnstr;
 pub const ZEND_OPTIMIZER_PASS_15: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-unsafe fn replace_by_const_or_qm_assign(
+fn replace_by_const_or_qm_assign(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
     mut result: *mut zval,
 ) {
+    unsafe {
     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
         zval_ptr_dtor_nogc(
             (*op_array).literals.offset((*opline).op1.constant as isize) as *mut zval
@@ -517,6 +518,7 @@ unsafe fn replace_by_const_or_qm_assign(
         (*opline).op2.num = -(1 as ::core::ffi::c_int) as uint32_t;
         zend_optimizer_update_op1_const(op_array, opline as *mut zend_op, result);
     };
+    }
 }
 pub fn zend_optimizer_pass1(
     mut op_array: *mut zend_op_array,

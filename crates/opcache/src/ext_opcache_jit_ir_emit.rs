@@ -1362,35 +1362,48 @@ fn ir_is_power_of_two(x: u64) -> bool {
 }
 /// IR_IS_FP_ZERO (ir_emit_x86.h:1519); takes the insn
 /// by value like the C macro.
-unsafe fn ir_is_fp_zero(mut insn: *const ir_insn) -> bool {
+fn ir_is_fp_zero(mut insn: *const ir_insn) -> bool {
+    unsafe {
     if (*insn).type_ == IR_DOUBLE {
         (*insn).val().u64_ == 0
     } else {
         (*insn).val().u32_ == 0
     }
+    }
 }
 
-unsafe fn base_m(ctx: *mut ir_ctx, ref_: ir_ref) -> *mut ir_insn {
+fn base_m(ctx: *mut ir_ctx, ref_: ir_ref) -> *mut ir_insn {
+    unsafe {
     (*ctx).ir_base.offset(ref_ as isize)
+    }
 }
-unsafe fn rule_at(mut ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
+fn rule_at(mut ctx: *mut ir_ctx, ref_: ir_ref) -> u32 {
+    unsafe {
     *(*ctx).rules.wrapping_offset(ref_ as isize)
+    }
 }
-unsafe fn set_rule(mut ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
+fn set_rule(mut ctx: *mut ir_ctx, ref_: ir_ref, rule: u32) {
+    unsafe {
     *(*ctx).rules.wrapping_offset(ref_ as isize) = rule;
+    }
 }
-unsafe fn use_count(mut ctx: *mut ir_ctx, ref_: ir_ref) -> ir_ref {
+fn use_count(mut ctx: *mut ir_ctx, ref_: ir_ref) -> ir_ref {
+    unsafe {
     (*(*ctx).use_lists.wrapping_offset(ref_ as isize)).count
+    }
 }
 
 /// ir_swap_ops (ir_emit_x86.h:3239-3242).
-unsafe fn ir_swap_ops(insn: *mut ir_insn) {
+fn ir_swap_ops(insn: *mut ir_insn) {
+    unsafe {
     core::mem::swap(&mut (*insn).op1, &mut (*insn).op2);
+    }
 }
 
 /// ir_match_try_revert_lea_to_add
 /// (ir_emit_x86.h:3244-3261).
-unsafe fn ir_match_try_revert_lea_to_add(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
+fn ir_match_try_revert_lea_to_add(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
+    unsafe {
     let insn = base_m(ctx, ref_);
     // TODO: This optimization makes sense only if the
     // other operand is killed
@@ -1406,10 +1419,12 @@ unsafe fn ir_match_try_revert_lea_to_add(ctx: *mut ir_ctx, ref_: ir_ref) -> bool
         return true;
     }
     false
+    }
 }
 
 /// ir_match_fuse_addr (ir_emit_x86.h:3263-3298).
-unsafe fn ir_match_fuse_addr(ctx: *mut ir_ctx, addr_ref: ir_ref) {
+fn ir_match_fuse_addr(ctx: *mut ir_ctx, addr_ref: ir_ref) {
+    unsafe {
     if !ir_is_const_ref(addr_ref) {
         let mut rule = rule_at(ctx, addr_ref);
         if php_zend_type_core::value_is_zero(rule) {
@@ -1445,10 +1460,12 @@ unsafe fn ir_match_fuse_addr(ctx: *mut ir_ctx, addr_ref: ir_ref) {
             set_rule(ctx, addr_ref, IR_FUSED | IR_SIMPLE | rule);
         }
     }
+    }
 }
 
 /// ir_match_may_fuse_SI (ir_emit_x86.h:3300-3323).
-unsafe fn ir_match_may_fuse_si(ctx: *mut ir_ctx, ref_: ir_ref, use_: ir_ref) -> bool {
+fn ir_match_may_fuse_si(ctx: *mut ir_ctx, ref_: ir_ref, use_: ir_ref) -> bool {
+    unsafe {
     let insn = base_m(ctx, use_);
     if (*insn).op == IR_ADD {
         if (*insn).op1 == ref_ {
@@ -1469,11 +1486,13 @@ unsafe fn ir_match_may_fuse_si(ctx: *mut ir_ctx, ref_: ir_ref, use_: ir_ref) -> 
         }
     }
     false
+    }
 }
 
 /// ir_match_fuse_addr_all_useges
 /// (ir_emit_x86.h:3325-3362; upstream spelling kept).
-unsafe fn ir_match_fuse_addr_all_useges(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
+fn ir_match_fuse_addr_all_useges(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
+    unsafe {
     let rule = rule_at(ctx, ref_);
     if rule == (IR_FUSED | IR_SIMPLE | IR_LEA_SI) {
         return true;
@@ -1508,12 +1527,14 @@ unsafe fn ir_match_fuse_addr_all_useges(ctx: *mut ir_ctx, ref_: ir_ref) -> bool 
         }
     }
     false
+    }
 }
 
 /// ir_match_has_mem_deps (ir_emit_x86.h:3364-3384).
 /// A naive check if there is a STORE or CALL between
 /// this LOAD and the fusion root.
-unsafe fn ir_match_has_mem_deps(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) -> bool {
+fn ir_match_has_mem_deps(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) -> bool {
+    unsafe {
     if ref_ + 1 != root {
         let mut pos = *(*ctx).prev_ref.offset(root as isize);
         loop {
@@ -1536,13 +1557,15 @@ unsafe fn ir_match_has_mem_deps(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) ->
         }
     }
     false
+    }
 }
 
 /// ir_match_has_flags_deps (ir_emit_x86.h:3386-3397).
 /// A naive check if anything that emits code, and so
 /// clobbers the flags, is scheduled between the flags
 /// setting instruction and the fusion root.
-unsafe fn ir_match_has_flags_deps(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) -> bool {
+fn ir_match_has_flags_deps(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) -> bool {
+    unsafe {
     let mut pos = *(*ctx).prev_ref.offset(root as isize);
     while pos > ref_ {
         if (*base_m(ctx, pos)).op != IR_SNAPSHOT {
@@ -1551,10 +1574,12 @@ unsafe fn ir_match_has_flags_deps(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) 
         pos = *(*ctx).prev_ref.offset(pos as isize);
     }
     pos != ref_
+    }
 }
 
 /// ir_match_fuse_load (ir_emit_x86.h:3399-3421).
-unsafe fn ir_match_fuse_load(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) {
+fn ir_match_fuse_load(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) {
+    unsafe {
     if ir_in_same_block(ctx, ref_)
         && ((*base_m(ctx, ref_)).op == IR_LOAD
             || (*base_m(ctx, ref_)).op == IR_LOAD_v
@@ -1576,10 +1601,12 @@ unsafe fn ir_match_fuse_load(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) {
             }
         }
     }
+    }
 }
 
 /// ir_match_try_fuse_load (ir_emit_x86.h:3423-3452).
-unsafe fn ir_match_try_fuse_load(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) -> bool {
+fn ir_match_try_fuse_load(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) -> bool {
+    unsafe {
     let insn = base_m(ctx, ref_);
     if ir_in_same_block(ctx, ref_)
         && ((*insn).op == IR_LOAD
@@ -1607,15 +1634,17 @@ unsafe fn ir_match_try_fuse_load(ctx: *mut ir_ctx, ref_: ir_ref, root: ir_ref) -
         }
     }
     false
+    }
 }
 
 /// ir_match_fuse_load_commutative_int
 /// (ir_emit_x86.h:3454-3464).
-unsafe fn ir_match_fuse_load_commutative_int(
+fn ir_match_fuse_load_commutative_int(
     ctx: *mut ir_ctx,
     insn: *mut ir_insn,
     root: ir_ref,
 ) {
+    unsafe {
     if ir_is_const_ref((*insn).op2)
         && ir_may_fuse_imm(ctx, base_m(ctx, (*insn).op2))
     {
@@ -1625,15 +1654,17 @@ unsafe fn ir_match_fuse_load_commutative_int(
     } else if ir_match_try_fuse_load(ctx, (*insn).op1, root) {
         ir_swap_ops(insn);
     }
+    }
 }
 
 /// ir_match_fuse_load_commutative_fp
 /// (ir_emit_x86.h:3466-3473).
-unsafe fn ir_match_fuse_load_commutative_fp(
+fn ir_match_fuse_load_commutative_fp(
     ctx: *mut ir_ctx,
     insn: *mut ir_insn,
     root: ir_ref,
 ) {
+    unsafe {
     if !ir_is_const_ref((*insn).op2)
         && !ir_match_try_fuse_load(ctx, (*insn).op2, root)
         && (ir_is_const_ref((*insn).op1)
@@ -1641,10 +1672,12 @@ unsafe fn ir_match_fuse_load_commutative_fp(
     {
         ir_swap_ops(insn);
     }
+    }
 }
 
 /// ir_match_fuse_load_cmp_int (ir_emit_x86.h:3475-3487).
-unsafe fn ir_match_fuse_load_cmp_int(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref) {
+fn ir_match_fuse_load_cmp_int(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref) {
+    unsafe {
     if ir_is_const_ref((*insn).op2)
         && ir_may_fuse_imm(ctx, base_m(ctx, (*insn).op2))
     {
@@ -1657,11 +1690,13 @@ unsafe fn ir_match_fuse_load_cmp_int(ctx: *mut ir_ctx, insn: *mut ir_insn, root:
             (*insn).op ^= 3;
         }
     }
+    }
 }
 
 /// ir_match_fuse_load_test_int
 /// (ir_emit_x86.h:3489-3498).
-unsafe fn ir_match_fuse_load_test_int(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref) {
+fn ir_match_fuse_load_test_int(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref) {
+    unsafe {
     if ir_is_const_ref((*insn).op2)
         && ir_may_fuse_imm(ctx, base_m(ctx, (*insn).op2))
     {
@@ -1671,10 +1706,12 @@ unsafe fn ir_match_fuse_load_test_int(ctx: *mut ir_ctx, insn: *mut ir_insn, root
     {
         ir_swap_ops(insn);
     }
+    }
 }
 
 /// ir_match_fuse_load_cmp_fp (ir_emit_x86.h:3500-3520).
-unsafe fn ir_match_fuse_load_cmp_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref) {
+fn ir_match_fuse_load_cmp_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, root: ir_ref) {
+    unsafe {
     if (*insn).op != IR_EQ && (*insn).op != IR_NE {
         if (*insn).op == IR_LT || (*insn).op == IR_LE {
             // swap operands to avoid P flag check
@@ -1701,15 +1738,17 @@ unsafe fn ir_match_fuse_load_cmp_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, root: 
             (*insn).op ^= 3;
         }
     }
+    }
 }
 
 /// ir_match_fuse_load_cmp_fp_br
 /// (ir_emit_x86.h:3522-3542).
-unsafe fn ir_match_fuse_load_cmp_fp_br(
+fn ir_match_fuse_load_cmp_fp_br(
     ctx: *mut ir_ctx,
     insn: *mut ir_insn,
     root: ir_ref,
 ) {
+    unsafe {
     if (*insn).op == IR_LT
         || (*insn).op == IR_LE
         || (*insn).op == IR_UGT
@@ -1736,11 +1775,13 @@ unsafe fn ir_match_fuse_load_cmp_fp_br(
             (*insn).op ^= 3;
         }
     }
+    }
 }
 
 /// ir_match_builtin_call (ir_emit_x86.h:3548-3608).
 /// STR_EQUAL/IR_IS_FP_FUNC_1 macros inlined.
-unsafe fn ir_match_builtin_call(ctx: *mut ir_ctx, func: *const ir_insn) -> u32 {
+fn ir_match_builtin_call(ctx: *mut ir_ctx, func: *const ir_insn) -> u32 {
+    unsafe {
     let proto = ir_get_str(ctx, (*func).proto() as ir_ref) as *const ir_proto_t;
     if ((*proto).flags as u32 & IR_CALL_CONV_MASK) == IR_CC_BUILTIN {
         let mut name_len: usize = 0;
@@ -1806,10 +1847,12 @@ unsafe fn ir_match_builtin_call(ctx: *mut ir_ctx, func: *const ir_insn) -> u32 {
         }
     }
     0
+    }
 }
 
 /// all_usages_are_fusable (ir_emit_x86.h:3610-3636).
-unsafe fn all_usages_are_fusable(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
+fn all_usages_are_fusable(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
+    unsafe {
     let mut insn = base_m(ctx, ref_);
     if (*insn).op >= IR_EQ && (*insn).op <= IR_UNORDERED {
         let use_list = (*ctx).use_lists.offset(ref_ as isize);
@@ -1837,11 +1880,13 @@ unsafe fn all_usages_are_fusable(ctx: *mut ir_ctx, ref_: ir_ref) -> bool {
         }
     }
     false
+    }
 }
 
 /// The binop_int label of ir_match_insn
 /// (ir_emit_x86.h:3871-3879).
-unsafe fn match_binop_int(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) -> u32 {
+fn match_binop_int(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) -> u32 {
+    unsafe {
     if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_COMMUTATIVE) {
         ir_match_fuse_load_commutative_int(ctx, insn, ref_);
         IR_BINOP_INT | IR_MAY_SWAP
@@ -1849,11 +1894,13 @@ unsafe fn match_binop_int(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) ->
         ir_match_fuse_load(ctx, (*insn).op2, ref_);
         IR_BINOP_INT
     }
+    }
 }
 
 /// The binop_fp label of ir_match_insn
 /// (ir_emit_x86.h:3881-3897).
-unsafe fn match_binop_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) -> u32 {
+fn match_binop_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) -> u32 {
+    unsafe {
     if php_zend_type_core::flags_any_set(ir_op_flags[(*insn).op as usize], IR_OP_FLAG_COMMUTATIVE) {
         ir_match_fuse_load_commutative_fp(ctx, insn, ref_);
         if php_zend_type_core::flags_any_set((*ctx).mflags, IR_X86_AVX) {
@@ -1869,18 +1916,20 @@ unsafe fn match_binop_fp(ctx: *mut ir_ctx, insn: *mut ir_insn, ref_: ir_ref) -> 
             IR_BINOP_SSE2
         }
     }
+    }
 }
 
 /// The store_int label of ir_match_insn
 /// (ir_emit_x86.h:4072-4172), entered from IR_VSTORE
 /// and IR_STORE with store_rule/load_op preset.
-unsafe fn match_store_int(
+fn match_store_int(
     ctx: *mut ir_ctx,
     insn: *mut ir_insn,
     ref_: ir_ref,
     store_rule: u32,
     load_op: u8,
 ) -> u32 {
+    unsafe {
     let _ = ref_;
     if (php_zend_type_core::flags_any_set((*ctx).flags, IR_OPT_CODEGEN))
         && ir_in_same_block(ctx, (*insn).op3)
@@ -2028,6 +2077,7 @@ unsafe fn match_store_int(
         }
     }
     store_rule
+    }
 }
 
 /// ir_match_insn (ir_emit_x86.h:3638-4754).

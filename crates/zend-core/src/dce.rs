@@ -438,10 +438,11 @@ fn zend_ssa_is_no_val_use(
     return false;
 }
 #[inline(always)]
-unsafe fn zend_ssa_rename_defs_of_instr(
+fn zend_ssa_rename_defs_of_instr(
     mut ssa: *mut zend_ssa,
     mut ssa_op: *mut zend_ssa_op,
 ) {
+    unsafe {
     if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int {
         if (*ssa_op).op1_use >= 0 as ::core::ffi::c_int {
             zend_ssa_rename_var_uses(
@@ -479,6 +480,7 @@ unsafe fn zend_ssa_rename_defs_of_instr(
             -(1 as ::core::ffi::c_int);
         (*ssa_op).result_def = -(1 as ::core::ffi::c_int);
     }
+    }
 }
 pub const ZEND_FUNC_VARARG: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
@@ -496,10 +498,11 @@ use php_zend_helpers::zend_bitset_excl;
 use php_zend_helpers::zend_bitset_empty;
 
 #[inline]
-pub(crate) unsafe fn zend_bitset_first(
+pub(crate) fn zend_bitset_first(
     mut set: zend_bitset,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
     while i < len {
@@ -513,17 +516,20 @@ pub(crate) unsafe fn zend_bitset_first(
         i = i.wrapping_add(1);
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 #[inline]
-pub(crate) unsafe fn zend_bitset_pop_first(
+pub(crate) fn zend_bitset_pop_first(
     mut set: zend_bitset,
     mut len: uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = zend_bitset_first(set, len);
     if i >= 0 as ::core::ffi::c_int {
         zend_bitset_excl(set, i as uint32_t);
     }
     return i;
+    }
 }
 pub const MAY_HAVE_DTOR: ::core::ffi::c_int = MAY_BE_OBJECT
     | MAY_BE_RESOURCE
@@ -535,12 +541,13 @@ use php_zend_helpers::_const_op_type;
 use php_zend_helpers::get_ssa_var_info;
 
 #[inline(always)]
-pub(crate) unsafe fn _ssa_op1_info(
+pub(crate) fn _ssa_op1_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
 ) -> uint32_t {
+    unsafe {
     if (*opline).op1_type as ::core::ffi::c_int == IS_CONST {
         return _const_op_type(
             if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
@@ -560,14 +567,16 @@ pub(crate) unsafe fn _ssa_op1_info(
             },
         );
     };
+    }
 }
 #[inline(always)]
-pub(crate) unsafe fn _ssa_op2_info(
+pub(crate) fn _ssa_op2_info(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
 ) -> uint32_t {
+    unsafe {
     if (*opline).op2_type as ::core::ffi::c_int == IS_CONST {
         return _const_op_type(
             if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
@@ -587,15 +596,17 @@ pub(crate) unsafe fn _ssa_op2_info(
             },
         );
     };
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 #[inline]
-unsafe fn is_bad_mod(
+fn is_bad_mod(
     mut ssa: *const zend_ssa,
     mut use_0: ::core::ffi::c_int,
     mut def: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     if def < 0 as ::core::ffi::c_int {
         return true;
     }
@@ -603,15 +614,17 @@ unsafe fn is_bad_mod(
         return true;
     }
     return false;
+    }
 }
 #[inline]
-unsafe fn may_have_side_effects(
+fn may_have_side_effects(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
     mut reorder_dtor_effects: bool,
 ) -> bool {
+    unsafe {
     match (*opline).opcode as ::core::ffi::c_int {
         ZEND_NOP
         | ZEND_IS_IDENTICAL
@@ -792,13 +805,15 @@ unsafe fn may_have_side_effects(
         }
         _ => return true,
     };
+    }
 }
 #[inline(always)]
-unsafe fn add_to_worklists(
+fn add_to_worklists(
     mut ctx: *mut context,
     mut var_num: ::core::ffi::c_int,
     mut check: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut var: *mut zend_ssa_var =
         (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
     if (*var).definition >= 0 as ::core::ffi::c_int {
@@ -816,12 +831,14 @@ unsafe fn add_to_worklists(
             zend_bitset_incl((*ctx).phi_worklist, var_num as uint32_t);
         }
     }
+    }
 }
 #[inline]
-unsafe fn add_to_phi_worklist_no_val(
+fn add_to_phi_worklist_no_val(
     mut ctx: *mut context,
     mut var_num: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut var: *mut zend_ssa_var =
         (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
     if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null())
@@ -829,15 +846,17 @@ unsafe fn add_to_phi_worklist_no_val(
     {
         zend_bitset_incl((*ctx).phi_worklist_no_val, var_num as uint32_t);
     }
+    }
 }
 #[inline(always)]
-unsafe fn add_operands_to_worklists(
+fn add_operands_to_worklists(
     mut ctx: *mut context,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
     mut ssa: *mut zend_ssa,
     mut check: ::core::ffi::c_int,
 ) {
+    unsafe {
     if (*ssa_op).result_use >= 0 as ::core::ffi::c_int {
         add_to_worklists(ctx, (*ssa_op).result_use, check);
     }
@@ -861,13 +880,15 @@ unsafe fn add_operands_to_worklists(
             add_to_phi_worklist_no_val(ctx, (*ssa_op).op2_use);
         }
     }
+    }
 }
 #[inline(always)]
-unsafe fn add_phi_sources_to_worklists(
+fn add_phi_sources_to_worklists(
     mut ctx: *mut context,
     mut phi: *mut zend_ssa_phi,
     mut check: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*ctx).ssa;
     let mut source: ::core::ffi::c_int = 0;
     let mut _phi: *mut zend_ssa_phi = phi;
@@ -883,9 +904,11 @@ unsafe fn add_phi_sources_to_worklists(
         add_to_worklists(ctx, source, check);
         _i += 1;
     }
+    }
 }
 #[inline]
-unsafe fn is_var_dead(mut ctx: *mut context, mut var_num: ::core::ffi::c_int) -> bool {
+fn is_var_dead(mut ctx: *mut context, mut var_num: ::core::ffi::c_int) -> bool {
+    unsafe {
     let mut var: *mut zend_ssa_var =
         (*(*ctx).ssa).vars.offset(var_num as isize) as *mut zend_ssa_var;
     if crate::zend_type_core::ptr_is_present((*var).definition_phi.is_null()) {
@@ -895,13 +918,15 @@ unsafe fn is_var_dead(mut ctx: *mut context, mut var_num: ::core::ffi::c_int) ->
     } else {
         return var_num >= (*(*ctx).op_array).last_var;
     };
+    }
 }
-unsafe fn try_remove_var_def(
+fn try_remove_var_def(
     mut ctx: *mut context,
     mut free_var: ::core::ffi::c_int,
     mut use_chain: ::core::ffi::c_int,
     mut opline: *mut zend_op,
 ) -> bool {
+    unsafe {
     if use_chain >= 0 as ::core::ffi::c_int {
         return false;
     }
@@ -953,6 +978,7 @@ unsafe fn try_remove_var_def(
         }
     }
     return false;
+    }
 }
 #[inline(always)]
 fn may_be_refcounted(mut type_0: uint32_t) -> bool {
@@ -962,11 +988,12 @@ fn may_be_refcounted(mut type_0: uint32_t) -> bool {
         != 0 as uint32_t;
 }
 #[inline]
-unsafe fn is_free_of_live_var(
+fn is_free_of_live_var(
     mut ctx: *mut context,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
 ) -> bool {
+    unsafe {
     match (*opline).opcode as ::core::ffi::c_int {
         ZEND_FREE => {
             if (*(*(*ctx).ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0
@@ -983,12 +1010,14 @@ unsafe fn is_free_of_live_var(
         _ => return false,
     }
     return !is_var_dead(ctx, (*ssa_op).op1_use);
+    }
 }
-unsafe fn dce_instr(
+fn dce_instr(
     mut ctx: *mut context,
     mut opline: *mut zend_op,
     mut ssa_op: *mut zend_ssa_op,
 ) -> bool {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*ctx).ssa;
     let mut free_var: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut free_var_type: uint8_t = 0;
@@ -1047,12 +1076,14 @@ unsafe fn dce_instr(
         return false;
     }
     return true;
+    }
 }
 #[inline]
-unsafe fn get_common_phi_source(
+fn get_common_phi_source(
     mut ssa: *mut zend_ssa,
     mut phi: *mut zend_ssa_phi,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut common_source: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut source: ::core::ffi::c_int = 0;
     let mut _phi: *mut zend_ssa_phi = phi;
@@ -1075,8 +1106,10 @@ unsafe fn get_common_phi_source(
         _i += 1;
     }
     return common_source;
+    }
 }
-unsafe fn try_remove_trivial_phi(mut ctx: *mut context, mut phi: *mut zend_ssa_phi) {
+fn try_remove_trivial_phi(mut ctx: *mut context, mut phi: *mut zend_ssa_phi) {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*ctx).ssa;
     if (*phi).pi < 0 as ::core::ffi::c_int {
         let mut common_source: ::core::ffi::c_int = get_common_phi_source(ssa, phi);
@@ -1090,13 +1123,15 @@ unsafe fn try_remove_trivial_phi(mut ctx: *mut context, mut phi: *mut zend_ssa_p
             zend_ssa_remove_phi(ssa, phi);
         }
     }
+    }
 }
 #[inline]
-unsafe fn may_break_varargs(
+fn may_break_varargs(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut ssa_op: *const zend_ssa_op,
 ) -> bool {
+    unsafe {
     if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
         && ((*(*ssa).vars.wrapping_offset((*ssa_op).op1_def as isize)).var as uint32_t)
             < (*op_array).num_args
@@ -1116,6 +1151,7 @@ unsafe fn may_break_varargs(
         return true;
     }
     return false;
+    }
 }
 #[inline]
 fn may_throw_dce_exception(opline: &zend_op) -> bool {

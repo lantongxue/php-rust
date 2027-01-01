@@ -714,8 +714,10 @@ impl ir_insn {
         }
     }
     /// insn->ops[n] for n >= 1 (ir.h:505,798-802).
-    pub unsafe fn ops(&self, n: i32) -> ir_ref {
+    pub fn ops(&self, n: i32) -> ir_ref {
+        unsafe {
         *(self as *const ir_insn as *const ir_ref).add(n as usize)
+            }
     }
 }
 
@@ -1254,7 +1256,8 @@ fn hashtab_slot(data: *mut c_char, key: u32) -> *mut u32 {
     (data as *mut u32).wrapping_offset(key as i32 as isize)
 }
 
-unsafe fn ir_hashtab_resize(tab: *mut ir_hashtab) {
+fn ir_hashtab_resize(tab: *mut ir_hashtab) {
+    unsafe {
     let old_hash_size = (-((*tab).mask as i32)) as u32;
     let old_data = (*tab).data as *mut c_char;
     let size = (*tab).size * 2;
@@ -1293,6 +1296,7 @@ unsafe fn ir_hashtab_resize(tab: *mut ir_hashtab) {
         if php_zend_type_core::value_is_zero(i) {
             break;
         }
+    }
     }
 }
 
@@ -1882,7 +1886,8 @@ pub(crate) fn base_insn(ctx: &ir_ctx, ref_: ir_ref) -> *mut ir_insn {
 
 /*** Construction: buffer growth, init/free (ir.c:308-487) ***/
 
-unsafe fn ir_grow_bottom(ctx: *mut ir_ctx) {
+fn ir_grow_bottom(ctx: *mut ir_ctx) {
+    unsafe {
     let mut buf = (*ctx).ir_base.offset(-((*ctx).consts_limit as isize));
     let old_consts_limit = (*ctx).consts_limit;
     if (*ctx).consts_limit < 1024 * 4 {
@@ -1904,18 +1909,22 @@ unsafe fn ir_grow_bottom(ctx: *mut ir_ctx) {
             * ::core::mem::size_of::<ir_insn>(),
     );
     (*ctx).ir_base = buf.offset((*ctx).consts_limit as isize);
+    }
 }
 
-unsafe fn ir_next_const(ctx: *mut ir_ctx) -> ir_ref {
+fn ir_next_const(ctx: *mut ir_ctx) -> ir_ref {
+    unsafe {
     let ref_ = (*ctx).consts_count;
     if ref_ >= (*ctx).consts_limit {
         ir_grow_bottom(ctx);
     }
     (*ctx).consts_count = ref_ + 1;
     -ref_
+    }
 }
 
-unsafe fn ir_grow_top(ctx: *mut ir_ctx) {
+fn ir_grow_top(ctx: *mut ir_ctx) {
+    unsafe {
     let old_insns_limit = (*ctx).insns_limit;
     let mut buf = (*ctx).ir_base.offset(-((*ctx).consts_limit as isize));
     if (*ctx).insns_limit < 1024 * 4 {
@@ -1955,15 +1964,18 @@ unsafe fn ir_grow_top(ctx: *mut ir_ctx) {
                 * ::core::mem::size_of::<u32>(),
         );
     }
+    }
 }
 
-unsafe fn ir_next_insn(ctx: *mut ir_ctx) -> ir_ref {
+fn ir_next_insn(ctx: *mut ir_ctx) -> ir_ref {
+    unsafe {
     let ref_ = (*ctx).insns_count;
     if ref_ >= (*ctx).insns_limit {
         ir_grow_top(ctx);
     }
     (*ctx).insns_count = ref_ + 1;
     ref_
+    }
 }
 
 pub fn ir_truncate(ctx: *mut ir_ctx) {
@@ -2107,7 +2119,8 @@ fn ir_const_hash(val: ir_val, optx: u32) -> usize {
     (u ^ (u >> 32) ^ optx as u64) as usize
 }
 
-unsafe fn ir_const_hash_rehash(ctx: *mut ir_ctx) {
+fn ir_const_hash_rehash(ctx: *mut ir_ctx) {
+    unsafe {
     if (*ctx).const_hash_mask != IR_CONST_HASH_SIZE - 1 {
         ir_mem_free((*ctx).const_hash as *mut c_void);
     }
@@ -2123,6 +2136,7 @@ unsafe fn ir_const_hash_rehash(ctx: *mut ir_ctx) {
         (*insn).op1 = *(*ctx).const_hash.add(hash); // prev_const
         *(*ctx).const_hash.add(hash) = ref_;
         ref_ -= 1;
+    }
     }
 }
 
@@ -2220,12 +2234,13 @@ pub fn ir_const_addr(ctx: *mut ir_ctx, c: usize) -> ir_ref {
 
 /*** Protos (ir.c:736-826); offsetof(param_types) == 3 ***/
 
-unsafe fn ir_proto_bytes(
+fn ir_proto_bytes(
     ctx: *mut ir_ctx,
     flags: u8,
     ret_type: ir_type,
     params: &[ir_type],
 ) -> ir_ref {
+    unsafe {
     let mut proto = [0u8; 3 + 5];
     proto[0] = flags;
     proto[1] = ret_type as u8;
@@ -2234,6 +2249,7 @@ unsafe fn ir_proto_bytes(
         proto[3 + i] = *t as u8;
     }
     ir_strl(ctx, proto.as_ptr() as *const c_char, 3 + params.len())
+    }
 }
 
 
@@ -3440,7 +3456,8 @@ pub fn ir_find_aliasing_vstore(
 /*** Construction API (ir.c:2450-2882; _ir_DIV/_ir_MOD left
      with the folding engine) ***/
 
-unsafe fn ir_last_guard(ctx: *mut ir_ctx) -> ir_ref {
+fn ir_last_guard(ctx: *mut ir_ctx) -> ir_ref {
+    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let mut ref_ = ctx_control(ctx);
     loop {
@@ -3457,6 +3474,7 @@ unsafe fn ir_last_guard(ctx: *mut ir_ctx) -> ir_ref {
         ref_ = (*insn).op1;
     }
     ref_
+    }
 }
 
 #[export_name = "_ir_PARAM"]
@@ -3609,7 +3627,8 @@ pub unsafe extern "C" fn _ir_begin(ctx: *mut ir_ctx, src: ir_ref) {
     }
 }
 
-unsafe fn _ir_fold_condition(ctx: *const ir_ctx, mut ref_: ir_ref) -> ir_ref {
+fn _ir_fold_condition(ctx: *const ir_ctx, mut ref_: ir_ref) -> ir_ref {
+    unsafe {
     let mut insn = base_insn(&*(ctx), ref_) as *const ir_insn;
     if (*insn).op == IR_NE && ir_is_const_ref((*insn).op2) {
         let op2_insn = base_insn(&*(ctx), (*insn).op2) as *const ir_insn;
@@ -3629,6 +3648,7 @@ unsafe fn _ir_fold_condition(ctx: *const ir_ctx, mut ref_: ir_ref) -> ir_ref {
         }
     }
     ref_
+    }
 }
 
 pub fn ir_check_dominating_predicates_i(
@@ -3907,13 +3927,14 @@ pub unsafe extern "C" fn _ir_loop_end(ctx: *mut ir_ctx) -> ir_ref {
 /*** Construction API cont. (ir.c:2883-3444; _ir_ADD_OFFSET,
      _ir_VLOAD and _ir_LOAD left with the folding engine) ***/
 
-unsafe fn ir_call_n_impl(
+fn ir_call_n_impl(
     ctx: *mut ir_ctx,
     op: u8,
     type_: ir_type,
     func: ir_ref,
     args: &[ir_ref],
 ) -> ir_ref {
+    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let call = ir_emit_n(
         ctx,
@@ -3927,6 +3948,7 @@ unsafe fn ir_call_n_impl(
     }
     set_ctx_control(ctx, call);
     call
+    }
 }
 
 #[export_name = "_ir_CALL"]
@@ -4018,12 +4040,14 @@ pub unsafe extern "C" fn _ir_unreachable(ctx: *mut ir_ctx) {
     set_ctx_control(ctx, IR_UNUSED);
 }
 
-unsafe fn ir_tailcall_ret_type(ctx: *mut ir_ctx, type_: ir_type) {
+fn ir_tailcall_ret_type(ctx: *mut ir_ctx, type_: ir_type) {
+    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     if (*ctx).ret_type == -1 {
         (*ctx).ret_type = type_;
     }
     debug_assert!((*ctx).ret_type == type_);
+    }
 }
 
 #[export_name = "_ir_TAILCALL"]
@@ -5011,7 +5035,8 @@ enum FoldOutcome {
 }
 
 // ir_fold_const tail (ir.c:1065-1072).
-unsafe fn fold_const(ctx: *mut ir_ctx, opt: u32, val: ir_val) -> FoldOutcome {
+fn fold_const(ctx: *mut ir_ctx, opt: u32, val: ir_val) -> FoldOutcome {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*ctx).use_lists.is_null()) {
         FoldOutcome::Done(ir_const(ctx, val, ir_opt_type(opt) as u8))
     } else {
@@ -5023,20 +5048,24 @@ unsafe fn fold_const(ctx: *mut ir_ctx, opt: u32, val: ir_val) -> FoldOutcome {
         set_val_u64(&mut *(&mut (*ctx).fold_insn), val.u64_);
         FoldOutcome::Done(IR_FOLD_DO_CONST)
     }
+    }
 }
 
 // ir_fold_copy tail (ir.c:1058-1064).
-unsafe fn fold_copy(ctx: *mut ir_ctx, ref_: ir_ref) -> FoldOutcome {
+fn fold_copy(ctx: *mut ir_ctx, ref_: ir_ref) -> FoldOutcome {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*ctx).use_lists.is_null()) {
         FoldOutcome::Done(ref_)
     } else {
         (*ctx).fold_insn.op1 = ref_;
         FoldOutcome::Done(IR_FOLD_DO_COPY)
     }
+    }
 }
 
 // ir_fold_emit tail (ir.c:1048-1057).
-unsafe fn fold_emit(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3: ir_ref) -> FoldOutcome {
+fn fold_emit(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3: ir_ref) -> FoldOutcome {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*ctx).use_lists.is_null()) {
         FoldOutcome::Done(ir_emit(ctx, opt, op1, op2, op3))
     } else {
@@ -5046,10 +5075,12 @@ unsafe fn fold_emit(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3: i
         (*ctx).fold_insn.op3 = op3;
         FoldOutcome::Done(IR_FOLD_DO_EMIT)
     }
+    }
 }
 
 // _ir_fold_cse (ir.c:861-891).
-unsafe fn _ir_fold_cse(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3: ir_ref) -> ir_ref {
+fn _ir_fold_cse(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3: ir_ref) -> ir_ref {
+    unsafe {
     let mut ref_ = (*ctx).prev_insn_chain[(opt & IR_OPT_OP_MASK) as usize];
     if php_zend_type_core::value_is_nonzero(ref_) {
         let mut limit = (*ctx).fold_cse_limit;
@@ -5075,16 +5106,19 @@ unsafe fn _ir_fold_cse(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3
         }
     }
     IR_UNUSED
+    }
 }
 
 // _ir_fold_cast (ir.c:893-902).
-unsafe fn _ir_fold_cast(ctx: *mut ir_ctx, ref_: ir_ref, type_: ir_type) -> ir_ref {
+fn _ir_fold_cast(ctx: *mut ir_ctx, ref_: ir_ref, type_: ir_type) -> ir_ref {
+    unsafe {
     if (*base_insn(&*(ctx), ref_)).type_ as ir_type == type_ {
         ref_
     } else if ir_is_const_ref(ref_) && !ir_is_sym_const((*base_insn(&*(ctx), ref_)).op) {
         ir_const(ctx, (*base_insn(&*(ctx), ref_)).val(), type_ as u8)
     } else {
         ir_emit1(ctx, ir_opt(IR_BITCAST as u32, type_ as u32), ref_)
+    }
     }
 }
 
@@ -5094,7 +5128,7 @@ unsafe fn _ir_fold_cast(ctx: *mut ir_ctx, ref_: ir_ref, type_: ir_type) -> ir_re
 /// IR_FOLD_NEXT / fallthrough returns Next (next mask),
 /// IR_FOLD_* exits return a FoldOutcome.
 #[allow(unreachable_code, unused_assignments, unused_variables, unused_mut)]
-unsafe fn ir_fold_patterns(
+fn ir_fold_patterns(
     ctx: *mut ir_ctx,
     mut opt: u32,
     mut op1: ir_ref,
@@ -5105,6 +5139,7 @@ unsafe fn ir_fold_patterns(
     op3_insn: *const ir_insn,
     rule: u32,
 ) -> FoldOutcome {
+    unsafe {
     // C: ir_val val; (uninitialized; zero here — every
     // FOLD_CONST_* writes the full u64 except F, which
     // zeroes u32_hi; val.f-only paths into ir_const get a
@@ -5728,6 +5763,7 @@ unsafe fn ir_fold_patterns(
     // Fell out of the switch: C break -> next mask, with
     // any opt/op mutations the pattern made kept.
     FoldOutcome::Next(opt, op1, op2, op3)
+    }
 }
 
 // ir_folding (ir.c:960-1073): mask-walking hash lookup over

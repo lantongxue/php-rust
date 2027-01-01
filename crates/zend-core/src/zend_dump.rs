@@ -545,7 +545,8 @@ pub fn zend_dump_const(mut zv: *const zval) {
     };
     }
 }
-unsafe fn zend_dump_class_fetch_type(mut fetch_type: uint32_t) {
+fn zend_dump_class_fetch_type(mut fetch_type: uint32_t) {
+    unsafe {
     match fetch_type & ZEND_FETCH_CLASS_MASK as uint32_t {
         1 => {
             fprintf(
@@ -603,12 +604,14 @@ unsafe fn zend_dump_class_fetch_type(mut fetch_type: uint32_t) {
             b" (exception)\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
+    }
 }
-unsafe fn zend_dump_unused_op(
+fn zend_dump_unused_op(
     mut opline: *const zend_op,
     mut op: znode_op,
     mut flags: uint32_t,
 ) {
+    unsafe {
     if ZEND_VM_OP_NUM as uint32_t == flags & ZEND_VM_OP_MASK as uint32_t {
         fprintf(
             stderr,
@@ -656,6 +659,7 @@ unsafe fn zend_dump_unused_op(
             );
         }
     }
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_dump_var(
@@ -690,7 +694,8 @@ pub unsafe extern "C" fn zend_dump_var(
         );
     };
 }
-unsafe fn zend_dump_range(mut r: *const zend_ssa_range) {
+fn zend_dump_range(mut r: *const zend_ssa_range) {
+    unsafe {
     if crate::zend_type_core::value_is_nonzero((*r).underflow as ::core::ffi::c_int) && crate::zend_type_core::value_is_nonzero((*r).overflow as ::core::ffi::c_int) {
         return;
     }
@@ -723,13 +728,15 @@ unsafe fn zend_dump_range(mut r: *const zend_ssa_range) {
             (*r).max,
         );
     };
+    }
 }
-unsafe fn zend_dump_type_info(
+fn zend_dump_type_info(
     mut info: uint32_t,
     mut ce: *mut zend_class_entry,
     mut is_instanceof: ::core::ffi::c_int,
     mut dump_flags: uint32_t,
 ) {
+    unsafe {
     let mut first: bool = true;
     fprintf(stderr, b" [\0" as *const u8 as *const ::core::ffi::c_char);
     if crate::zend_type_core::flags_any_set(info, MAY_BE_GUARD as uint32_t) {
@@ -1125,12 +1132,14 @@ unsafe fn zend_dump_type_info(
         }
     }
     fprintf(stderr, b"]\0" as *const u8 as *const ::core::ffi::c_char);
+    }
 }
-unsafe fn zend_dump_ssa_var_info(
+fn zend_dump_ssa_var_info(
     mut ssa: *const zend_ssa,
     mut ssa_var_num: ::core::ffi::c_int,
     mut dump_flags: uint32_t,
 ) {
+    unsafe {
     zend_dump_type_info(
         (*(*ssa).var_info.offset(ssa_var_num as isize)).type_0,
         (*(*ssa).var_info.offset(ssa_var_num as isize)).ce,
@@ -1141,6 +1150,7 @@ unsafe fn zend_dump_ssa_var_info(
         },
         dump_flags,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_dump_ssa_var(
@@ -1192,12 +1202,13 @@ pub unsafe extern "C" fn zend_dump_ssa_var(
         }
     }
 }
-unsafe fn zend_dump_type_constraint(
+fn zend_dump_type_constraint(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut constraint: *const zend_ssa_type_constraint,
     mut dump_flags: uint32_t,
 ) {
+    unsafe {
     fprintf(
         stderr,
         b" TYPE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1208,13 +1219,15 @@ unsafe fn zend_dump_type_constraint(
         1 as ::core::ffi::c_int,
         dump_flags,
     );
+    }
 }
-unsafe fn zend_dump_range_constraint(
+fn zend_dump_range_constraint(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut r: *const zend_ssa_range_constraint,
     mut dump_flags: uint32_t,
 ) {
+    unsafe {
     if crate::zend_type_core::value_is_nonzero((*r).range.underflow as ::core::ffi::c_int)
         && crate::zend_type_core::value_is_nonzero((*r).range.overflow as ::core::ffi::c_int)
     {
@@ -1303,6 +1316,7 @@ unsafe fn zend_dump_range_constraint(
             (*r).range.max,
         );
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_dump_op(
@@ -2054,11 +2068,12 @@ pub fn zend_dump_op_line(
     fprintf(stderr, b"\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
 }
-unsafe fn zend_dump_block_info(
+fn zend_dump_block_info(
     mut cfg: *const zend_cfg,
     mut n: ::core::ffi::c_int,
     mut dump_flags: uint32_t,
 ) {
+    unsafe {
     let mut b: *mut zend_basic_block = (*cfg).blocks.offset(n as isize);
     if n > 0 as ::core::ffi::c_int {
         fprintf(stderr, b"\n\0" as *const u8 as *const ::core::ffi::c_char);
@@ -2244,14 +2259,16 @@ unsafe fn zend_dump_block_info(
         }
         fprintf(stderr, b")\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
+    }
 }
-unsafe fn zend_dump_block_header(
+fn zend_dump_block_header(
     mut cfg: *const zend_cfg,
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut n: ::core::ffi::c_int,
     mut dump_flags: uint32_t,
 ) {
+    unsafe {
     zend_dump_block_info(cfg, n, dump_flags);
     if crate::zend_type_core::ptr_is_present(ssa.is_null())
         && crate::zend_type_core::ptr_is_present((*ssa).blocks.is_null())
@@ -2330,6 +2347,7 @@ unsafe fn zend_dump_block_header(
                 break;
             }
         }
+    }
     }
 }
 pub fn zend_dump_op_array_name(mut op_array: *const zend_op_array) {
@@ -2810,11 +2828,12 @@ pub fn zend_dump_ssa_variables(
     }
     }
 }
-unsafe fn zend_dump_var_set(
+fn zend_dump_var_set(
     mut op_array: *const zend_op_array,
     mut name: *const ::core::ffi::c_char,
     mut set: zend_bitset,
 ) {
+    unsafe {
     let mut first: bool = true;
     let mut i: uint32_t = 0;
     fprintf(
@@ -2835,6 +2854,7 @@ unsafe fn zend_dump_var_set(
         i = i.wrapping_add(1);
     }
     fprintf(stderr, b"}\n\0" as *const u8 as *const ::core::ffi::c_char);
+    }
 }
 pub fn zend_dump_dfg(
     mut op_array: *const zend_op_array,
@@ -2888,10 +2908,11 @@ pub fn zend_dump_dfg(
     }
     }
 }
-pub unsafe fn zend_dump_phi_placement(
+pub fn zend_dump_phi_placement(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
 ) {
+    unsafe {
     let mut j: ::core::ffi::c_int = 0;
     let mut ssa_blocks: *mut zend_ssa_block = (*ssa).blocks;
     let mut blocks_count: ::core::ffi::c_int = (*ssa).cfg.blocks_count;
@@ -2937,6 +2958,7 @@ pub unsafe fn zend_dump_phi_placement(
             fprintf(stderr, b"}\n\0" as *const u8 as *const ::core::ffi::c_char);
         }
         j += 1;
+    }
     }
 }
 pub const ZEND_BB_START: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

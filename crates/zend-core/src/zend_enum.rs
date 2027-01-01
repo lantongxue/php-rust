@@ -659,10 +659,11 @@ pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
 use php_zend_helpers::zend_class_constants_table;
 
 #[inline(always)]
-unsafe fn zend_class_set_backed_enum_table(
+fn zend_class_set_backed_enum_table(
     mut ce: *mut zend_class_entry,
     mut backed_enum_table: *mut HashTable,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null()) && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         let mut mutable_data: *mut zend_class_mutable_data =
             *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
@@ -672,9 +673,11 @@ unsafe fn zend_class_set_backed_enum_table(
     } else {
         (*ce).backed_enum_table = backed_enum_table;
     };
+    }
 }
 #[inline(always)]
-unsafe fn zend_class_backed_enum_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
+fn zend_class_backed_enum_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null()) && (*ce).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS {
         let mut mutable_data: *mut zend_class_mutable_data =
             *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
@@ -684,6 +687,7 @@ unsafe fn zend_class_backed_enum_table(mut ce: *mut zend_class_entry) -> *mut Ha
     } else {
         return (*ce).backed_enum_table;
     };
+    }
 }
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -977,7 +981,8 @@ static class_BackedEnum_methods: php_zend_helpers::SyncStatic<[zend_function_ent
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_UnitEnum() -> *mut zend_class_entry {
+fn register_class_UnitEnum() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1128,10 +1133,12 @@ unsafe fn register_class_UnitEnum() -> *mut zend_class_entry {
         as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
+    }
 }
-unsafe fn register_class_BackedEnum(
+fn register_class_BackedEnum(
     mut class_entry_UnitEnum: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1283,6 +1290,7 @@ unsafe fn register_class_BackedEnum(
     class_entry = zend_register_internal_interface(&raw mut ce);
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_UnitEnum);
     return class_entry;
+    }
 }
 pub static zend_ce_unit_enum: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_backed_enum: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -1356,7 +1364,8 @@ pub fn zend_enum_new(
     return zobj;
     }
 }
-unsafe fn zend_verify_enum_properties(mut ce: *const zend_class_entry) {
+fn zend_verify_enum_properties(mut ce: *const zend_class_entry) {
+    unsafe {
     let mut property_info: *const zend_property_info = ::core::ptr::null::<zend_property_info>();
     let mut __ht: *const HashTable = &raw const (*ce).properties_info;
     let mut _p: *mut Bucket = (*__ht)
@@ -1397,8 +1406,10 @@ unsafe fn zend_verify_enum_properties(mut ce: *const zend_class_entry) {
         }
         _p = _p.offset(1);
     }
+    }
 }
-unsafe fn zend_verify_enum_magic_methods(mut ce: *const zend_class_entry) {
+fn zend_verify_enum_magic_methods(mut ce: *const zend_class_entry) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*ce).constructor.is_null()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
@@ -1514,8 +1525,10 @@ unsafe fn zend_verify_enum_magic_methods(mut ce: *const zend_class_entry) {
         }
         i = i.wrapping_add(1);
     }
+    }
 }
-unsafe fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
+fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
+    unsafe {
     if zend_class_implements_interface(ce, zend_ce_serializable.get()) {
         zend_error_noreturn(
             E_COMPILE_ERROR,
@@ -1523,6 +1536,7 @@ unsafe fn zend_verify_enum_interfaces(mut ce: *const zend_class_entry) {
                 as *const ::core::ffi::c_char,
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
         );
+    }
     }
 }
 pub fn zend_verify_enum(mut ce: *const zend_class_entry) {
@@ -1532,10 +1546,11 @@ pub fn zend_verify_enum(mut ce: *const zend_class_entry) {
     zend_verify_enum_interfaces(ce);
     }
 }
-unsafe fn zend_implement_unit_enum(
+fn zend_implement_unit_enum(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if crate::zend_type_core::flags_any_set((*class_type).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         return SUCCESS as ::core::ffi::c_int;
     }
@@ -1546,11 +1561,13 @@ unsafe fn zend_implement_unit_enum(
         &raw mut (*(*class_type).name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*interface).name).val as *mut ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn zend_implement_backed_enum(
+fn zend_implement_backed_enum(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if crate::zend_type_core::flags_are_clear((*class_type).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         zend_error_noreturn(
             E_ERROR,
@@ -1570,6 +1587,7 @@ unsafe fn zend_implement_backed_enum(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn zend_register_enum_ce() {
     unsafe {
@@ -1974,11 +1992,12 @@ pub fn zend_enum_get_case_by_value(
     return FAILURE;
     }
 }
-unsafe fn zend_enum_from_base(
+fn zend_enum_from_base(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut try_from: bool,
 ) {
+    unsafe {
     let mut ce: *mut zend_class_entry = (*(*execute_data).func).common.scope;
     let mut release_string: bool = false_0 != 0;
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2219,6 +2238,7 @@ unsafe fn zend_enum_from_base(
         (*__z_2).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
     };
+    }
 }
 fn zend_enum_from_func(
     mut execute_data: *mut zend_execute_data,
@@ -2236,11 +2256,12 @@ fn zend_enum_try_from_func(
     zend_enum_from_base(execute_data, return_value, true);
     }
 }
-unsafe fn zend_enum_register_func(
+fn zend_enum_register_func(
     mut ce: *mut zend_class_entry,
     mut name_id: zend_known_string_id,
     mut zif: *mut zend_internal_function,
 ) {
+    unsafe {
     let mut name: *mut zend_string =
         *(*zend_known_strings.as_ptr()).offset(name_id as isize) as *mut zend_string;
     (*zif).type_0 = ZEND_INTERNAL_FUNCTION as uint8_t;
@@ -2273,6 +2294,7 @@ unsafe fn zend_enum_register_func(
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
             &raw mut (*name).val as *mut ::core::ffi::c_char,
         );
+    }
     }
 }
 pub fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
@@ -2781,11 +2803,12 @@ pub fn zend_register_internal_enum(
     return ce;
     }
 }
-unsafe fn create_enum_case_ast(
+fn create_enum_case_ast(
     mut class_name: *mut zend_string,
     mut case_name: *mut zend_string,
     mut value: *mut zval,
 ) -> *mut zend_ast_ref {
+    unsafe {
     let mut size: size_t = (::core::mem::size_of::<zend_ast_ref>() as size_t)
         .wrapping_add(zend_ast_size(3 as uint32_t))
         .wrapping_add(
@@ -2942,6 +2965,7 @@ unsafe fn create_enum_case_ast(
         *fresh13 = ::core::ptr::null_mut::<zend_ast>();
     }
     return ref_0;
+    }
 }
 pub fn zend_enum_add_case(
     mut ce: *mut zend_class_entry,
@@ -3015,9 +3039,10 @@ pub fn zend_enum_add_case_cstr(
     zend_string_release(name_str as *mut zend_string);
     }
 }
-unsafe fn zend_enum_case_from_class_constant(
+fn zend_enum_case_from_class_constant(
     mut c: *mut zend_class_constant,
 ) -> *mut zend_object {
+    unsafe {
     if zval_get_type(&raw const (*c).value) as ::core::ffi::c_int == IS_CONSTANT_AST {
         if zval_update_constant_ex(&raw mut (*c).value, (*c).ce) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
@@ -3026,6 +3051,7 @@ unsafe fn zend_enum_case_from_class_constant(
         }
     }
     return (*c).value.value.obj as *mut zend_object;
+    }
 }
 pub fn zend_enum_get_case(
     mut ce: *mut zend_class_entry,

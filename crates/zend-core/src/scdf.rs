@@ -493,11 +493,12 @@ pub unsafe extern "C" fn scdf_solve(mut scdf: *mut scdf_ctx, mut name: *const ::
         }
     }
 }
-unsafe fn is_live_loop_var_free(
+fn is_live_loop_var_free(
     mut scdf: *mut scdf_ctx,
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
 ) -> bool {
+    unsafe {
     if !zend_optimizer_is_loop_var_free(&*(opline)) {
         return false_0 != 0;
     }
@@ -517,11 +518,13 @@ unsafe fn is_live_loop_var_free(
         def_block = (*(*ssa_var).definition_phi).block as uint32_t;
     }
     return zend_bitset_in((*scdf).executable_blocks, def_block);
+    }
 }
-unsafe fn kept_alive_by_loop_var_free(
+fn kept_alive_by_loop_var_free(
     mut scdf: *mut scdf_ctx,
     mut block: *const zend_basic_block,
 ) -> bool {
+    unsafe {
     let mut op_array: *const zend_op_array = (*scdf).op_array;
     let mut cfg: *const zend_cfg = &raw mut (*(*scdf).ssa).cfg;
     if crate::zend_type_core::flags_are_clear((*cfg).flags, ZEND_FUNC_FREE_LOOP_VAR as uint32_t) {
@@ -539,11 +542,13 @@ unsafe fn kept_alive_by_loop_var_free(
         i = i.wrapping_add(1);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn cleanup_loop_var_free_block(
+fn cleanup_loop_var_free_block(
     mut scdf: *mut scdf_ctx,
     mut block: *mut zend_basic_block,
 ) -> uint32_t {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*scdf).ssa;
     let mut op_array: *const zend_op_array = (*scdf).op_array;
     let mut cfg: *const zend_cfg = &raw mut (*ssa).cfg;
@@ -572,6 +577,7 @@ unsafe fn cleanup_loop_var_free_block(
     }
     zend_ssa_remove_block_from_cfg(ssa, block_num);
     return removed_ops;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn scdf_remove_unreachable_blocks(mut scdf: *mut scdf_ctx) -> uint32_t {

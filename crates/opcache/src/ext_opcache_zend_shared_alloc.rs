@@ -296,10 +296,11 @@ pub fn zend_shared_alloc_create_lock(
     unlink(lockfile_name.as_ptr() as *mut ::core::ffi::c_char);
     }
 }
-unsafe fn no_memory_bailout(
+fn no_memory_bailout(
     mut allocate_size: size_t,
     mut error: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     zend_accel_error_noreturn(
         ACCEL_LOG_FATAL,
         b"Unable to allocate shared memory segment of %zu bytes: %s: %s (%d)\0" as *const u8
@@ -313,13 +314,15 @@ unsafe fn no_memory_bailout(
         strerror(*__errno_location()),
         *__errno_location(),
     );
+    }
 }
-unsafe fn copy_shared_segments(
+fn copy_shared_segments(
     mut to: *mut ::core::ffi::c_void,
     mut from: *mut ::core::ffi::c_void,
     mut count: ::core::ffi::c_int,
     mut size: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut shared_segments_v: *mut *mut zend_shared_segment = to as *mut *mut zend_shared_segment;
     let mut shared_segments_to_p: *mut ::core::ffi::c_void = (to as *mut ::core::ffi::c_char)
         .offset(
@@ -340,14 +343,16 @@ unsafe fn copy_shared_segments(
             .offset(size as isize) as *mut ::core::ffi::c_void;
         i += 1;
     }
+    }
 }
-unsafe fn zend_shared_alloc_try(
+fn zend_shared_alloc_try(
     mut he: *const zend_shared_memory_handler_entry,
     mut requested_size: size_t,
     mut shared_segments_p: *mut *mut *mut zend_shared_segment,
     mut shared_segments_count: *mut ::core::ffi::c_int,
     mut error_in: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut res: ::core::ffi::c_int = 0;
     g_shared_alloc_handler.set((*he).handler);
     g_shared_model.set((*he).name);
@@ -385,6 +390,7 @@ unsafe fn zend_shared_alloc_try(
     }
     g_shared_alloc_handler.set(::core::ptr::null::<zend_shared_memory_handlers>());
     return ALLOC_FAILURE;
+    }
 }
 pub fn zend_shared_alloc_startup(
     mut requested_size: size_t,
@@ -643,7 +649,8 @@ pub fn zend_shared_alloc_shutdown() {
     close(lock_file.get());
     }
 }
-unsafe fn zend_shared_alloc_get_largest_free_block() -> size_t {
+fn zend_shared_alloc_get_largest_free_block() -> size_t {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut largest_block_size: size_t = 0 as size_t;
     i = 0 as ::core::ffi::c_int;
@@ -657,6 +664,7 @@ unsafe fn zend_shared_alloc_get_largest_free_block() -> size_t {
         i += 1;
     }
     return largest_block_size;
+    }
 }
 pub const MIN_FREE_MEMORY: ::core::ffi::c_int =
     64 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
@@ -766,13 +774,14 @@ pub fn zend_shared_memdup_size(
     }
 }
 #[inline(always)]
-unsafe fn _zend_shared_memdup(
+fn _zend_shared_memdup(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut get_xlat: bool,
     mut set_xlat: bool,
     mut free_source: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut old_p: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut retval: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut key: zend_ulong = 0;
@@ -812,6 +821,7 @@ unsafe fn _zend_shared_memdup(
         _efree(source);
     }
     return retval;
+    }
 }
 
 pub fn zend_shared_memdup_put_free(

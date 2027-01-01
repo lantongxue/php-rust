@@ -184,9 +184,10 @@ pub const ALLOC_SUCCESS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MAP_FAILED: *mut ::core::ffi::c_void =
     -(1 as ::core::ffi::c_int) as *mut ::core::ffi::c_void;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-unsafe fn find_preferred_mmap_base(
+fn find_preferred_mmap_base(
     mut requested_size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut huge_page_size: size_t = (2 as ::core::ffi::c_int
         * 1024 as ::core::ffi::c_int
         * 1024 as ::core::ffi::c_int) as size_t;
@@ -291,13 +292,15 @@ unsafe fn find_preferred_mmap_base(
     }
     fclose(f);
     return last_candidate as *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn create_segments(
+fn create_segments(
     mut requested_size: size_t,
     mut shared_segments_p: *mut *mut *mut zend_shared_segment,
     mut shared_segments_count: *mut ::core::ffi::c_int,
     mut error_in: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut huge_page_size_0: size_t = 0;
     let mut current_block: u64;
     let mut shared_segment: *mut zend_shared_segment =
@@ -469,12 +472,15 @@ unsafe fn create_segments(
     (*shared_segment).pos = 0 as size_t;
     (*shared_segment).size = requested_size;
     return ALLOC_SUCCESS;
+    }
 }
-unsafe fn detach_segment(
+fn detach_segment(
     mut shared_segment: *mut zend_shared_segment,
 ) -> ::core::ffi::c_int {
+    unsafe {
     munmap((*shared_segment).p, (*shared_segment).size);
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment>() as size_t;

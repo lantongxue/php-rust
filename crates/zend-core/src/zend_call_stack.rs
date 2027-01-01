@@ -375,10 +375,13 @@ pub fn zend_call_stack_init() {
     };
     }
 }
-unsafe fn zend_call_stack_is_main_thread() -> bool {
+fn zend_call_stack_is_main_thread() -> bool {
+    unsafe {
     return getpid() == gettid();
+    }
 }
-unsafe fn zend_call_stack_get_linux_pthread(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_linux_pthread(mut stack: *mut zend_call_stack) -> bool {
+    unsafe {
     let mut attr: pthread_attr_t = pthread_attr_t { __size: [0; 56] };
     let mut error: ::core::ffi::c_int = 0;
     let mut addr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -396,8 +399,10 @@ unsafe fn zend_call_stack_get_linux_pthread(mut stack: *mut zend_call_stack) -> 
     (*stack).max_size = max_size;
     pthread_attr_destroy(&raw mut attr);
     return true_0 != 0;
+    }
 }
-unsafe fn zend_call_stack_get_linux_proc_maps(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_linux_proc_maps(mut stack: *mut zend_call_stack) -> bool {
+    unsafe {
     let mut f: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut buffer: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut addr_on_stack: uintptr_t = zend_call_stack_position() as uintptr_t;
@@ -453,12 +458,15 @@ unsafe fn zend_call_stack_get_linux_proc_maps(mut stack: *mut zend_call_stack) -
     (*stack).base = end as *mut ::core::ffi::c_void;
     (*stack).max_size = max_size;
     return true_0 != 0;
+    }
 }
-unsafe fn zend_call_stack_get_linux(mut stack: *mut zend_call_stack) -> bool {
+fn zend_call_stack_get_linux(mut stack: *mut zend_call_stack) -> bool {
+    unsafe {
     if zend_call_stack_is_main_thread() {
         return zend_call_stack_get_linux_proc_maps(stack);
     }
     return zend_call_stack_get_linux_pthread(stack);
+    }
 }
 fn zend_call_stack_get_freebsd(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;

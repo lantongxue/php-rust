@@ -56,13 +56,17 @@ fn set_val_u64(insn: &mut ir_insn, v: u64) {
 fn ops_ptr(insn: *const ir_insn) -> *mut ir_ref {
     insn as *mut ir_ref
 }
-unsafe fn use_count(mut ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
+fn use_count(mut ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
+    unsafe {
     (*(*ctx).use_lists.wrapping_offset(ref_ as isize)).count
+    }
 }
-unsafe fn use_edge(mut ctx: *const ir_ctx, ref_: ir_ref, j: ir_ref) -> ir_ref {
+fn use_edge(mut ctx: *const ir_ctx, ref_: ir_ref, j: ir_ref) -> ir_ref {
+    unsafe {
     *(*ctx)
         .use_edges
         .wrapping_offset(((*(*ctx).use_lists.wrapping_offset(ref_ as isize)).refs + j) as isize)
+    }
 }
 fn is_const_ref(ref_: ir_ref) -> bool {
     php_zend_type_core::value_is_negative(ref_)
@@ -70,27 +74,35 @@ fn is_const_ref(ref_: ir_ref) -> bool {
 fn is_foldable_op(op: u8) -> bool {
     op <= IR_LAST_FOLDABLE_OP
 }
-unsafe fn is_top(mut values: *const ir_sccp_val, ref_: ir_ref) -> bool {
+fn is_top(mut values: *const ir_sccp_val, ref_: ir_ref) -> bool {
+    unsafe {
     php_zend_type_core::value_is_nonnegative(ref_) && (*val_at(values, ref_)).op == IR_TOP
+    }
 }
-unsafe fn make_bottom(mut values: *mut ir_sccp_val, ref_: ir_ref) {
+fn make_bottom(mut values: *mut ir_sccp_val, ref_: ir_ref) {
+    unsafe {
     debug_assert!(php_zend_type_core::value_is_positive(ref_));
     set_optx(&mut *(val_at(values, ref_)), IR_BOTTOM as u32);
+    }
 }
 /// IR_IS_CONST(ref) (ir_sccp.c:27).
-unsafe fn is_const(mut values: *const ir_sccp_val, ref_: ir_ref) -> bool {
+fn is_const(mut values: *const ir_sccp_val, ref_: ir_ref) -> bool {
+    unsafe {
     is_const_ref(ref_) || ir_is_const_op((*val_at(values, ref_)).op)
+    }
 }
 
 // _ir_is_reachable_ctrl (ir_sccp.c:68-73).
-unsafe fn ir_is_reachable_ctrl(
+fn ir_is_reachable_ctrl(
     ctx: *const ir_ctx,
     values: *const ir_sccp_val,
     ref_: ir_ref,
 ) -> bool {
+    unsafe {
     debug_assert!(!is_const_ref(ref_));
     debug_assert!(php_zend_type_core::flags_any_set(ir_op_flags[(*base(&*(ctx), ref_)).op as usize], IR_OP_FLAG_CONTROL));
     (*val_at(values, ref_)).op != IR_TOP
+    }
 }
 macro_rules! is_reachable {
     ($ctx:expr, $values:expr, $ref:expr) => {
@@ -99,12 +111,13 @@ macro_rules! is_reachable {
 }
 
 // ir_sccp_add_uses (ir_sccp.c:75-90).
-unsafe fn ir_sccp_add_uses(
+fn ir_sccp_add_uses(
     ctx: *const ir_ctx,
     values: *const ir_sccp_val,
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
 ) {
+    unsafe {
     debug_assert!(!is_const_ref(ref_));
     let use_list = (*ctx).use_lists.offset(ref_ as isize);
     let mut n = (*use_list).count;
@@ -117,29 +130,33 @@ unsafe fn ir_sccp_add_uses(
         p = p.add(1);
         n -= 1;
     }
+    }
 }
 
 // ir_sccp_add_input (ir_sccp.c:92-101); visited overlays op1.
-unsafe fn ir_sccp_add_input(
+fn ir_sccp_add_input(
     _ctx: *const ir_ctx,
     values: *mut ir_sccp_val,
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
 ) {
+    unsafe {
     debug_assert!(!is_const_ref(ref_));
     debug_assert!((*val_at(values, ref_)).op == IR_TOP);
     if (*val_at(values, ref_)).op1 == 0 {
         (*val_at(values, ref_)).op1 = 1;
         ir_bitqueue_add(worklist, ref_ as u32);
     }
+    }
 }
 
 // ir_sccp_identity (ir_sccp.c:104-115); copy overlays op1.
-unsafe fn ir_sccp_identity(
+fn ir_sccp_identity(
     _ctx: *const ir_ctx,
     values: *const ir_sccp_val,
     mut a: ir_ref,
 ) -> ir_ref {
+    unsafe {
     if php_zend_type_core::value_is_positive(a) && (*val_at(values, a)).op == IR_COPY {
         loop {
             a = (*val_at(values, a)).op1;
@@ -151,16 +168,18 @@ unsafe fn ir_sccp_identity(
         debug_assert!((*val_at(values, a)).op == IR_BOTTOM);
     }
     a
+    }
 }
 
 // ir_sccp_add_identity (ir_sccp.c:130-157);
 // next/prev overlay op2/op3.
-unsafe fn ir_sccp_add_identity(
+fn ir_sccp_add_identity(
     ctx: *const ir_ctx,
     values: *mut ir_sccp_val,
     mut src: ir_ref,
     dst: ir_ref,
 ) {
+    unsafe {
     debug_assert!(
         php_zend_type_core::value_is_positive(dst)
             && (*val_at(values, dst)).op != IR_BOTTOM
@@ -191,15 +210,17 @@ unsafe fn ir_sccp_add_identity(
     (*val_at(values, dst)).op3 = prev;
     (*val_at(values, src)).op3 = dst;
     (*val_at(values, prev)).op2 = dst;
+    }
 }
 
 // ir_sccp_split_partition (ir_sccp.c:159-212).
-unsafe fn ir_sccp_split_partition(
+fn ir_sccp_split_partition(
     ctx: *const ir_ctx,
     values: *mut ir_sccp_val,
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
 ) {
+    unsafe {
     make_bottom(values, ref_);
     (*val_at(values, ref_)).op1 = ref_;
 
@@ -244,19 +265,22 @@ unsafe fn ir_sccp_split_partition(
         (*val_at(values, ref_)).op2 = ref_;
         (*val_at(values, ref_)).op3 = ref_;
     }
+    }
 }
 
 // ir_sccp_make_bottom_ex (ir_sccp.c:214-221).
-unsafe fn ir_sccp_make_bottom_ex(
+fn ir_sccp_make_bottom_ex(
     ctx: *const ir_ctx,
     values: *mut ir_sccp_val,
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
 ) {
+    unsafe {
     if (*val_at(values, ref_)).op == IR_COPY {
         ir_sccp_split_partition(ctx, values, worklist, ref_);
     } else {
         make_bottom(values, ref_);
+    }
     }
 }
 macro_rules! make_bottom_ex {
@@ -266,13 +290,14 @@ macro_rules! make_bottom_ex {
 }
 
 // ir_sccp_meet_const (ir_sccp.c:229-247).
-unsafe fn ir_sccp_meet_const(
+fn ir_sccp_meet_const(
     ctx: *const ir_ctx,
     values: *mut ir_sccp_val,
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
     val_insn: *const ir_insn,
 ) -> bool {
+    unsafe {
     debug_assert!(ir_is_const_op((*val_insn).op) || ir_is_sym_const((*val_insn).op));
 
     if (*val_at(values, ref_)).op == IR_TOP {
@@ -287,16 +312,18 @@ unsafe fn ir_sccp_meet_const(
 
     make_bottom_ex!(ctx, values, worklist, ref_);
     true
+    }
 }
 
 // ir_sccp_meet_copy (ir_sccp.c:249-271).
-unsafe fn ir_sccp_meet_copy(
+fn ir_sccp_meet_copy(
     ctx: *const ir_ctx,
     values: *mut ir_sccp_val,
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
     val: ir_ref,
 ) -> bool {
+    unsafe {
     if (*val_at(values, ref_)).op == IR_COPY {
         if ir_sccp_identity(ctx, values, ref_) == ir_sccp_identity(ctx, values, val) {
             return false;
@@ -308,16 +335,18 @@ unsafe fn ir_sccp_meet_copy(
         ir_sccp_add_identity(ctx, values, val, ref_);
         return true;
     }
+    }
 }
 
 // ir_sccp_fold (ir_sccp.c:291-336).
-unsafe fn ir_sccp_fold(
+fn ir_sccp_fold(
     ctx: *const ir_ctx,
     values: *mut ir_sccp_val,
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
     mut insn: *const ir_insn,
 ) -> ir_ref {
+    unsafe {
     let mut opt = opt_of(&*(insn));
     let mut op1 = ir_sccp_identity(ctx, values, (*insn).op1);
     let mut op2 = ir_sccp_identity(ctx, values, (*insn).op2);
@@ -382,16 +411,18 @@ unsafe fn ir_sccp_fold(
             }
         }
     }
+    }
 }
 
 // ir_sccp_analyze_phi (ir_sccp.c:338-467).
-unsafe fn ir_sccp_analyze_phi(
+fn ir_sccp_analyze_phi(
     ctx: *const ir_ctx,
     values: *mut ir_sccp_val,
     worklist: *mut ir_bitqueue,
     i: ir_ref,
     insn: *const ir_insn,
 ) -> bool {
+    unsafe {
     let mut new_const: *const ir_insn = ::core::ptr::null();
     let mut new_copy: ir_ref = IR_UNUSED;
     let mut new_copy_identity: ir_ref = IR_UNUSED;
@@ -528,16 +559,18 @@ unsafe fn ir_sccp_analyze_phi(
     }
 
     ir_sccp_meet_const(ctx, values, worklist, i, new_const)
+    }
 }
 
 // ir_is_dead_load_ex / ir_is_dead_load / ir_is_dead
 // (ir_sccp.c:469-502).
-unsafe fn ir_is_dead_load_ex(
+fn ir_is_dead_load_ex(
     ctx: *const ir_ctx,
     ref_: ir_ref,
     flags: u32,
     insn: *const ir_insn,
 ) -> bool {
+    unsafe {
     if flags & (IR_OP_FLAG_MEM | IR_OP_FLAG_MEM_MASK)
         == (IR_OP_FLAG_MEM | IR_OP_FLAG_MEM_LOAD)
     {
@@ -546,9 +579,11 @@ unsafe fn ir_is_dead_load_ex(
         return use_count(ctx, ref_) == 1;
     }
     false
+    }
 }
 
-unsafe fn ir_is_dead_load(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+fn ir_is_dead_load(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+    unsafe {
     if use_count(ctx, ref_) == 1 {
         let insn = base(&*(ctx), ref_);
         let flags = ir_op_flags[(*insn).op as usize];
@@ -561,36 +596,42 @@ unsafe fn ir_is_dead_load(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
         }
     }
     false
+    }
 }
 
-unsafe fn ir_is_dead(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+fn ir_is_dead(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+    unsafe {
     if use_count(ctx, ref_) == 0 {
         is_foldable_op((*base(&*(ctx), ref_)).op)
     } else {
         ir_is_dead_load(ctx, ref_)
     }
+    }
 }
 
 // ir_sccp_is_true / is_equal / in_range (ir_sccp.c:504-536).
-unsafe fn ir_sccp_is_true(
+fn ir_sccp_is_true(
     ctx: *const ir_ctx,
     values: *const ir_sccp_val,
     a: ir_ref,
 ) -> bool {
+    unsafe {
     let v = if is_const_ref(a) {
         base(&*(ctx), a) as *const ir_insn
     } else {
         val_at(values, a) as *const ir_insn
     };
     ir_const_is_true(v)
+    }
 }
 
-unsafe fn ir_sccp_is_equal(
+fn ir_sccp_is_equal(
     ctx: *const ir_ctx,
     values: *const ir_sccp_val,
     a: ir_ref,
     b: ir_ref,
 ) -> bool {
+    unsafe {
     let v1 = if is_const_ref(a) {
         base(&*(ctx), a) as *const ir_insn
     } else {
@@ -604,15 +645,17 @@ unsafe fn ir_sccp_is_equal(
     debug_assert!(!ir_is_sym_const((*v1).op));
     debug_assert!(!ir_is_sym_const((*v2).op));
     (*v1).val().u64_ == (*v2).val().u64_
+    }
 }
 
-unsafe fn ir_sccp_in_range(
+fn ir_sccp_in_range(
     ctx: *const ir_ctx,
     values: *const ir_sccp_val,
     a: ir_ref,
     b: ir_ref,
     c: ir_ref,
 ) -> bool {
+    unsafe {
     let v1 = if is_const_ref(a) {
         base(&*(ctx), a) as *const ir_insn
     } else {
@@ -636,16 +679,18 @@ unsafe fn ir_sccp_in_range(
     } else {
         (*v1).val().u64_ >= (*v2).val().u64_ && (*v1).val().u64_ <= (*v3).val().u64_
     }
+    }
 }
 
 // ir_sccp_analyze (ir_sccp.c:578-857). IR_SCCP_TRACE /
 // IR_DEBUG dumps map to nothing (not defined).
-unsafe fn ir_sccp_analyze(
+fn ir_sccp_analyze(
     ctx: *const ir_ctx,
     values: *mut ir_sccp_val,
     worklist: *mut ir_bitqueue,
     iter_worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     (*worklist).pos = 0;
     ir_bitset_incl((*worklist).set, 1);
     loop {
@@ -955,10 +1000,12 @@ unsafe fn ir_sccp_analyze(
         }
         ir_sccp_add_uses(ctx, values, worklist, i);
     }
+    }
 }
 
 // ir_sccp_make_nop (ir_sccp.c:859-871).
-unsafe fn ir_sccp_make_nop(ctx: *mut ir_ctx, ref_: ir_ref) {
+fn ir_sccp_make_nop(ctx: *mut ir_ctx, ref_: ir_ref) {
+    unsafe {
     clear_uses(ctx, ref_);
     let insn = base(&*(ctx), ref_);
     let n = (*insn).inputs_count as ir_ref;
@@ -970,15 +1017,17 @@ unsafe fn ir_sccp_make_nop(ctx: *mut ir_ctx, ref_: ir_ref) {
         j += 1;
         p = p.add(1);
     }
+    }
 }
 
 // ir_sccp_remove_insn (ir_sccp.c:873-894).
-unsafe fn ir_sccp_remove_insn(
+fn ir_sccp_remove_insn(
     ctx: *mut ir_ctx,
     values: *const ir_sccp_val,
     ref_: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     clear_uses(ctx, ref_);
     let insn = base(&*(ctx), ref_);
     let n = (*insn).inputs_count as ir_ref;
@@ -997,16 +1046,18 @@ unsafe fn ir_sccp_remove_insn(
         j += 1;
         p = p.add(1);
     }
+    }
 }
 
 // ir_sccp_replace_insn (ir_sccp.c:896-972).
-unsafe fn ir_sccp_replace_insn(
+fn ir_sccp_replace_insn(
     ctx: *mut ir_ctx,
     values: *const ir_sccp_val,
     ref_: ir_ref,
     new_ref: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     debug_assert!(ref_ != new_ref);
 
     let mut insn = base(&*(ctx), ref_);
@@ -1080,15 +1131,17 @@ unsafe fn ir_sccp_replace_insn(
         }
     }
     clear_uses(ctx, ref_);
+    }
 }
 
 // ir_sccp_remove_if (ir_sccp.c:974-996).
-unsafe fn ir_sccp_remove_if(
+fn ir_sccp_remove_if(
     ctx: *mut ir_ctx,
     _values: *const ir_sccp_val,
     ref_: ir_ref,
     dst: ir_ref,
 ) {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     if use_count(ctx, dst) == 1 {
         let next = use_edge(ctx, dst, 0);
@@ -1104,15 +1157,17 @@ unsafe fn ir_sccp_remove_if(
         (*next_insn).op = IR_BEGIN;
         (*next_insn).op2 = IR_UNUSED;
     }
+    }
 }
 
 // ir_sccp_remove_unfeasible_merge_inputs (ir_sccp.c:998-1120).
-unsafe fn ir_sccp_remove_unfeasible_merge_inputs(
+fn ir_sccp_remove_unfeasible_merge_inputs(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     insn: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) -> bool {
+    unsafe {
     debug_assert!((*insn).op == IR_MERGE || (*insn).op == IR_LOOP_BEGIN);
     let old_merge_inputs = (*insn).inputs_count as ir_ref;
     let mut new_merge_inputs: ir_ref = 0;
@@ -1226,15 +1281,17 @@ unsafe fn ir_sccp_remove_unfeasible_merge_inputs(
     }
 
     true
+    }
 }
 
 // ir_sccp_transform (ir_sccp.c:1122-1187).
-unsafe fn ir_sccp_transform(
+fn ir_sccp_transform(
     ctx: *mut ir_ctx,
     values: *const ir_sccp_val,
     worklist: *mut ir_bitqueue,
     iter_worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     let mut i: ir_ref = 1;
     let mut value = values.add(1);
     while i < (*ctx).insns_count {
@@ -1294,6 +1351,7 @@ unsafe fn ir_sccp_transform(
         debug_assert!((*val_at(values, i)).op == IR_MERGE);
         ir_sccp_remove_unfeasible_merge_inputs(ctx, i, base(&*(ctx), i), iter_worklist);
     }
+    }
 }
 
 // ir_iter_add_uses (ir_sccp.c:1189-1198).
@@ -1316,11 +1374,12 @@ pub fn ir_iter_add_uses(
 
 // ir_iter_add_related_uses (ir_sccp.c:1210-1226). Note the
 // C reads use_insn from ref, not from use (kept verbatim).
-unsafe fn ir_iter_add_related_uses(
+fn ir_iter_add_related_uses(
     ctx: *const ir_ctx,
     ref_: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     if (*insn).op == IR_ADD || (*insn).op == IR_SUB {
         let use_list = (*ctx).use_lists.offset(ref_ as isize);
@@ -1332,14 +1391,16 @@ unsafe fn ir_iter_add_related_uses(
             }
         }
     }
+    }
 }
 
 // ir_iter_remove_insn (ir_sccp.c:1228-1251).
-unsafe fn ir_iter_remove_insn(
+fn ir_iter_remove_insn(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     clear_uses(ctx, ref_);
     let insn = base(&*(ctx), ref_);
     let n = (*insn).inputs_count as ir_ref;
@@ -1359,6 +1420,7 @@ unsafe fn ir_iter_remove_insn(
         }
         j += 1;
         p = p.add(1);
+    }
     }
 }
 
@@ -1411,12 +1473,13 @@ pub fn ir_iter_replace(
 }
 
 // ir_iter_replace_insn (ir_sccp.c:1297-1323).
-unsafe fn ir_iter_replace_insn(
+fn ir_iter_replace_insn(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     new_ref: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     let n = (*insn).inputs_count as ir_ref;
     set_opt(&mut *(insn), IR_NOP as u32);
@@ -1440,6 +1503,7 @@ unsafe fn ir_iter_replace_insn(
     ir_iter_replace(ctx, ref_, new_ref, worklist);
 
     clear_uses(ctx, ref_);
+    }
 }
 
 // ir_iter_update_op (ir_sccp.c:1325-1342).
@@ -1469,7 +1533,8 @@ pub fn ir_iter_update_op(
 }
 
 // ir_iter_find_cse1 (ir_sccp.c:1344-1362).
-unsafe fn ir_iter_find_cse1(ctx: *const ir_ctx, optx: u32, op1: ir_ref) -> ir_ref {
+fn ir_iter_find_cse1(ctx: *const ir_ctx, optx: u32, op1: ir_ref) -> ir_ref {
+    unsafe {
     debug_assert!(!is_const_ref(op1));
 
     let use_list = (*ctx).use_lists.offset(op1 as isize);
@@ -1486,10 +1551,11 @@ unsafe fn ir_iter_find_cse1(ctx: *const ir_ctx, optx: u32, op1: ir_ref) -> ir_re
         n -= 1;
     }
     IR_UNUSED
+    }
 }
 
 // ir_iter_find_cse (ir_sccp.c:1364-1447).
-unsafe fn ir_iter_find_cse(
+fn ir_iter_find_cse(
     ctx: *const ir_ctx,
     ref_: ir_ref,
     opt: u32,
@@ -1498,6 +1564,7 @@ unsafe fn ir_iter_find_cse(
     op3: ir_ref,
     worklist: *mut ir_bitqueue,
 ) -> ir_ref {
+    unsafe {
     let mut n =
         (ir_op_flags[(opt & IR_OPT_OP_MASK) as usize] & IR_OP_FLAG_EDGES_MASK) as ir_ref;
     let mut use_list: *const ir_use_list = ::core::ptr::null();
@@ -1600,10 +1667,12 @@ unsafe fn ir_iter_find_cse(
         }
     }
     IR_UNUSED
+    }
 }
 
 // ir_iter_fold (ir_sccp.c:1449-1535).
-unsafe fn ir_iter_fold(ctx: *mut ir_ctx, ref_: ir_ref, worklist: *mut ir_bitqueue) {
+fn ir_iter_fold(ctx: *mut ir_ctx, ref_: ir_ref, worklist: *mut ir_bitqueue) {
+    unsafe {
     let mut insn = base(&*(ctx), ref_);
     let mut opt = opt_of(&*(insn));
     let mut op1 = (*insn).op1;
@@ -1702,10 +1771,12 @@ unsafe fn ir_iter_fold(ctx: *mut ir_ctx, ref_: ir_ref, worklist: *mut ir_bitqueu
             }
         }
     }
+    }
 }
 
 // ir_may_promote_d2f (ir_sccp.c:1537-1568).
-unsafe fn ir_may_promote_d2f(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+fn ir_may_promote_d2f(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     debug_assert!((*insn).type_ == IR_DOUBLE);
     if is_const_ref(ref_) {
@@ -1724,10 +1795,12 @@ unsafe fn ir_may_promote_d2f(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
             _ => false,
         }
     }
+    }
 }
 
 // ir_may_promote_f2d (ir_sccp.c:1570-1601).
-unsafe fn ir_may_promote_f2d(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+fn ir_may_promote_f2d(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     debug_assert!((*insn).type_ == IR_FLOAT);
     if is_const_ref(ref_) {
@@ -1746,15 +1819,17 @@ unsafe fn ir_may_promote_f2d(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
             _ => false,
         }
     }
+    }
 }
 
 // Shared FP2FP arm of ir_promote_d2f/f2d.
-unsafe fn promote_fp2fp(
+fn promote_fp2fp(
     ctx: *mut ir_ctx,
     mut ref_: ir_ref,
     use_: ir_ref,
     insn: *mut ir_insn,
 ) -> ir_ref {
+    unsafe {
     let mut count = use_count(ctx, ref_) as u32;
     ir_use_list_remove_all(ctx, ref_, use_);
     if use_count(ctx, ref_) == 0 {
@@ -1785,15 +1860,17 @@ unsafe fn promote_fp2fp(
         }
     }
     (*insn).op1
+    }
 }
 
 // ir_promote_d2f (ir_sccp.c:1603-1665).
-unsafe fn ir_promote_d2f(
+fn ir_promote_d2f(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     use_: ir_ref,
     worklist: *mut ir_bitqueue,
 ) -> ir_ref {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     debug_assert!((*insn).type_ == IR_DOUBLE);
     if is_const_ref(ref_) {
@@ -1824,15 +1901,17 @@ unsafe fn ir_promote_d2f(
             ref_
         }
     }
+    }
 }
 
 // ir_promote_f2d (ir_sccp.c:1667-1739).
-unsafe fn ir_promote_f2d(
+fn ir_promote_f2d(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     use_: ir_ref,
     worklist: *mut ir_bitqueue,
 ) -> ir_ref {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     debug_assert!((*insn).type_ == IR_FLOAT);
     if is_const_ref(ref_) {
@@ -1880,10 +1959,12 @@ unsafe fn ir_promote_f2d(
             ref_
         }
     }
+    }
 }
 
 // ir_may_promote_trunc (ir_sccp.c:1741-1810).
-unsafe fn ir_may_promote_trunc(ctx: *const ir_ctx, type_: ir_type, ref_: ir_ref) -> bool {
+fn ir_may_promote_trunc(ctx: *const ir_ctx, type_: ir_type, ref_: ir_ref) -> bool {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     if is_const_ref(ref_) {
         return !ir_is_sym_const((*insn).op);
@@ -1939,16 +2020,18 @@ unsafe fn ir_may_promote_trunc(ctx: *const ir_ctx, type_: ir_type, ref_: ir_ref)
         }
         _ => false,
     }
+    }
 }
 
 // ir_promote_i2i (ir_sccp.c:1812-1970).
-unsafe fn ir_promote_i2i(
+fn ir_promote_i2i(
     ctx: *mut ir_ctx,
     type_: ir_type,
     mut ref_: ir_ref,
     use_: ir_ref,
     worklist: *mut ir_bitqueue,
 ) -> ir_ref {
+    unsafe {
     let insn = base(&*(ctx), ref_);
     if is_const_ref(ref_) {
         let val = match type_ as u8 {
@@ -2158,15 +2241,17 @@ unsafe fn ir_promote_i2i(
             ref_
         }
     }
+    }
 }
 
 // ir_ext_const (ir_sccp.c:1972-2007).
-unsafe fn ir_ext_const(
+fn ir_ext_const(
     ctx: *mut ir_ctx,
     val_insn: *const ir_insn,
     op: ir_op,
     type_: ir_type,
 ) -> ir_ref {
+    unsafe {
     let new_val = match (*val_insn).type_ {
         IR_I8 | IR_U8 | IR_BOOL | IR_CHAR => {
             if op == IR_SEXT as ir_op {
@@ -2216,10 +2301,11 @@ unsafe fn ir_ext_const(
         }
     };
     ir_const(ctx, new_val, type_ as u8)
+    }
 }
 
 // ir_ext_ref (ir_sccp.c:2009-2034).
-unsafe fn ir_ext_ref(
+fn ir_ext_ref(
     ctx: *mut ir_ctx,
     var_ref: ir_ref,
     src_ref: ir_ref,
@@ -2227,6 +2313,7 @@ unsafe fn ir_ext_ref(
     type_: ir_type,
     worklist: *mut ir_bitqueue,
 ) -> ir_ref {
+    unsafe {
     let optx = ir_optx(op as u32, type_ as u32, 1);
     if !is_const_ref(src_ref) {
         let ref_ = ir_iter_find_cse1(ctx, optx, src_ref);
@@ -2248,10 +2335,12 @@ unsafe fn ir_ext_ref(
     ir_bitqueue_grow(worklist, (ref_ + 1) as u32);
     ir_bitqueue_add(worklist, ref_ as u32);
     ref_
+    }
 }
 
 // _ir_estimated_control (ir_sccp.c:2036-2069).
-unsafe fn _ir_estimated_control(ctx: *const ir_ctx, val: ir_ref, loop_: ir_ref) -> u32 {
+fn _ir_estimated_control(ctx: *const ir_ctx, val: ir_ref, loop_: ir_ref) -> u32 {
+    unsafe {
     if php_zend_type_core::value_is_nonpositive(val) {
         return 1;
     }
@@ -2280,21 +2369,25 @@ unsafe fn _ir_estimated_control(ctx: *const ir_ctx, val: ir_ref, loop_: ir_ref) 
         n -= 1;
     }
     result as u32
+    }
 }
 
 // ir_is_loop_invariant (ir_sccp.c:2071-2075).
-unsafe fn ir_is_loop_invariant(ctx: *const ir_ctx, ref_: ir_ref, loop_: ir_ref) -> bool {
+fn ir_is_loop_invariant(ctx: *const ir_ctx, ref_: ir_ref, loop_: ir_ref) -> bool {
+    unsafe {
     (_ir_estimated_control(ctx, ref_, loop_) as ir_ref) < loop_
+    }
 }
 
 // ir_is_cheaper_ext (ir_sccp.c:2077-2115).
-unsafe fn ir_is_cheaper_ext(
+fn ir_is_cheaper_ext(
     ctx: *const ir_ctx,
     ref_: ir_ref,
     loop_: ir_ref,
     ext_ref: ir_ref,
     op: ir_op,
 ) -> bool {
+    unsafe {
     if is_const_ref(ref_) {
         return true;
     }
@@ -2331,12 +2424,13 @@ unsafe fn ir_is_cheaper_ext(
     } else {
         ir_is_loop_invariant(ctx, ref_, loop_)
     }
+    }
 }
 
 // The two symmetric use scans of
 // ir_try_promote_induction_var_ext (ir_sccp.c:2117-2307).
 #[allow(clippy::too_many_arguments)]
-unsafe fn induction_check_uses(
+fn induction_check_uses(
     ctx: *const ir_ctx,
     ref_: ir_ref,
     skip_a: ir_ref,
@@ -2347,6 +2441,7 @@ unsafe fn induction_check_uses(
     type_: ir_type,
     ext_ref_2: &mut ir_ref,
 ) -> bool {
+    unsafe {
     let use_list = (*ctx).use_lists.offset(ref_ as isize);
     let mut n = (*use_list).count;
     if n > 1 {
@@ -2409,12 +2504,13 @@ unsafe fn induction_check_uses(
         }
     }
     true
+    }
 }
 
 // The two symmetric operand-rewrite scans of
 // ir_try_promote_induction_var_ext.
 #[allow(clippy::too_many_arguments)]
-unsafe fn induction_rewrite_uses(
+fn induction_rewrite_uses(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     phi_ref: ir_ref,
@@ -2425,6 +2521,7 @@ unsafe fn induction_rewrite_uses(
     worklist: *mut ir_bitqueue,
     phi_side: bool,
 ) {
+    unsafe {
     let mut n: ir_ref = 0;
     while n < use_count(ctx, ref_) {
         let use_ = use_edge(ctx, ref_, n);
@@ -2480,16 +2577,18 @@ unsafe fn induction_rewrite_uses(
         }
         n += 1;
     }
+    }
 }
 
 // ir_try_promote_induction_var_ext (ir_sccp.c:2117-2307).
-unsafe fn ir_try_promote_induction_var_ext(
+fn ir_try_promote_induction_var_ext(
     ctx: *mut ir_ctx,
     ext_ref: ir_ref,
     phi_ref: ir_ref,
     op_ref: ir_ref,
     worklist: *mut ir_bitqueue,
 ) -> bool {
+    unsafe {
     let op = (*base(&*(ctx), ext_ref)).op as ir_op;
     let type_ = (*base(&*(ctx), ext_ref)).type_ as ir_type;
     let mut ext_ref_2: ir_ref = IR_UNUSED;
@@ -2551,15 +2650,17 @@ unsafe fn ir_try_promote_induction_var_ext(
     }
 
     true
+    }
 }
 
 // ir_try_promote_ext (ir_sccp.c:2309-2351).
-unsafe fn ir_try_promote_ext(
+fn ir_try_promote_ext(
     ctx: *mut ir_ctx,
     ext_ref: ir_ref,
     insn: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) -> bool {
+    unsafe {
     let ref_ = (*insn).op1;
 
     let insn = base(&*(ctx), ref_);
@@ -2626,15 +2727,17 @@ unsafe fn ir_try_promote_ext(
     }
 
     false
+    }
 }
 
 // ir_get_true_false_refs (ir_sccp.c:2353-2369).
-unsafe fn ir_get_true_false_refs(
+fn ir_get_true_false_refs(
     ctx: *const ir_ctx,
     if_ref: ir_ref,
     if_true_ref: *mut ir_ref,
     if_false_ref: *mut ir_ref,
 ) {
+    unsafe {
     let use_list = (*ctx).use_lists.offset(if_ref as isize);
     let p = (*ctx).use_edges.offset((*use_list).refs as isize);
     debug_assert!((*use_list).count == 2);
@@ -2648,15 +2751,17 @@ unsafe fn ir_get_true_false_refs(
         *if_false_ref = *p;
         *if_true_ref = *p.add(1);
     }
+    }
 }
 
 // ir_merge_blocks (ir_sccp.c:2371-2398).
-unsafe fn ir_merge_blocks(
+fn ir_merge_blocks(
     ctx: *mut ir_ctx,
     end: ir_ref,
     begin: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     debug_assert!((*base(&*(ctx), begin)).op == IR_BEGIN);
     debug_assert!((*base(&*(ctx), end)).op == IR_END);
     debug_assert!((*base(&*(ctx), begin)).op1 == end);
@@ -2679,10 +2784,12 @@ unsafe fn ir_merge_blocks(
     if (*base(&*(ctx), prev)).op == IR_BEGIN || (*base(&*(ctx), prev)).op == IR_MERGE {
         ir_bitqueue_add(worklist, prev as u32);
     }
+    }
 }
 
 // ir_remove_unused_vars (ir_sccp.c:2400-2414).
-unsafe fn ir_remove_unused_vars(ctx: *mut ir_ctx, start: ir_ref, end: ir_ref) {
+fn ir_remove_unused_vars(ctx: *mut ir_ctx, start: ir_ref, end: ir_ref) {
+    unsafe {
     let use_list = (*ctx).use_lists.offset(start as isize);
     let mut n = (*use_list).count;
     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize) as *const ir_ref;
@@ -2697,15 +2804,17 @@ unsafe fn ir_remove_unused_vars(ctx: *mut ir_ctx, start: ir_ref, end: ir_ref) {
         p = p.add(1);
         n -= 1;
     }
+    }
 }
 
 // ir_try_remove_empty_diamond (ir_sccp.c:2416-2559).
-unsafe fn ir_try_remove_empty_diamond(
+fn ir_try_remove_empty_diamond(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     insn: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) -> bool {
+    unsafe {
     if (*insn).inputs_count == 2 {
         let end1_ref = (*insn).op1;
         let end2_ref = (*insn).op2;
@@ -2849,21 +2958,25 @@ unsafe fn ir_try_remove_empty_diamond(
 
         true
     }
+    }
 }
 
 // ir_is_zero (ir_sccp.c:2561-2566).
-unsafe fn ir_is_zero(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+fn ir_is_zero(ctx: *const ir_ctx, ref_: ir_ref) -> bool {
+    unsafe {
     is_const_ref(ref_)
         && !ir_is_sym_const((*base(&*(ctx), ref_)).op)
         && (*base(&*(ctx), ref_)).val().u32_ == 0
+    }
 }
 
 // ir_fix_min_max_const (ir_sccp.c:2568-2612).
-unsafe fn ir_fix_min_max_const(
+fn ir_fix_min_max_const(
     ctx: *mut ir_ctx,
     cond: *mut ir_insn,
     ref_: ir_ref,
 ) -> bool {
+    unsafe {
     if (*cond).op == IR_ULE || (*cond).op == IR_LE {
         if !ir_is_sym_const((*base(&*(ctx), (*cond).op2)).op)
             && !ir_is_sym_const((*base(&*(ctx), ref_)).op)
@@ -2896,11 +3009,12 @@ unsafe fn ir_fix_min_max_const(
         }
     }
     false
+    }
 }
 
 // ir_optimize_phi (ir_sccp.c:2614-2905): PHI in an empty
 // diamond becomes MIN/MAX, ABS or COND.
-unsafe fn ir_optimize_phi(
+fn ir_optimize_phi(
     ctx: *mut ir_ctx,
     merge_ref: ir_ref,
     merge: *mut ir_insn,
@@ -2908,6 +3022,7 @@ unsafe fn ir_optimize_phi(
     insn: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) -> bool {
+    unsafe {
     debug_assert!((*insn).inputs_count == 3);
     debug_assert!(use_count(ctx, merge_ref) == 2);
 
@@ -3198,10 +3313,12 @@ unsafe fn ir_optimize_phi(
     }
 
     false
+    }
 }
 
 // ir_cmp_is_true (ir_sccp.c:2907-3011).
-unsafe fn ir_cmp_is_true(op: ir_op, op1: *const ir_insn, op2: *const ir_insn) -> bool {
+fn ir_cmp_is_true(op: ir_op, op1: *const ir_insn, op2: *const ir_insn) -> bool {
+    unsafe {
     debug_assert!((*op1).type_ == (*op2).type_);
     if ir_is_type_int((*op1).type_) {
         match op as u8 {
@@ -3288,15 +3405,17 @@ unsafe fn ir_cmp_is_true(op: ir_op, op1: *const ir_insn, op2: *const ir_insn) ->
             }
         }
     }
+    }
 }
 
 // ir_try_split_if (ir_sccp.c:3013-3191).
-unsafe fn ir_try_split_if(
+fn ir_try_split_if(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     insn: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) -> bool {
+    unsafe {
     let cond_ref = (*insn).op2;
     let cond = base(&*(ctx), cond_ref);
 
@@ -3462,15 +3581,17 @@ unsafe fn ir_try_split_if(
     }
 
     false
+    }
 }
 
 // ir_try_split_if_cmp (ir_sccp.c:3193-3393).
-unsafe fn ir_try_split_if_cmp(
+fn ir_try_split_if_cmp(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     insn: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) -> bool {
+    unsafe {
     let cond_ref = (*insn).op2;
     let cond = base(&*(ctx), cond_ref);
 
@@ -3670,15 +3791,17 @@ unsafe fn ir_try_split_if_cmp(
     }
 
     false
+    }
 }
 
 // ir_iter_optimize_merge (ir_sccp.c:3395-3438).
-unsafe fn ir_iter_optimize_merge(
+fn ir_iter_optimize_merge(
     ctx: *mut ir_ctx,
     merge_ref: ir_ref,
     merge: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     let use_list = (*ctx).use_lists.offset(merge_ref as isize);
 
     if php_zend_type_core::value_is_one((*use_list).count) {
@@ -3722,10 +3845,12 @@ unsafe fn ir_iter_optimize_merge(
             ir_optimize_phi(ctx, merge_ref, merge, phi_ref, phi, worklist);
         }
     }
+    }
 }
 
 // ir_find_ext_use (ir_sccp.c:3440-3454).
-unsafe fn ir_find_ext_use(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
+fn ir_find_ext_use(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
+    unsafe {
     let use_list = (*ctx).use_lists.offset(ref_ as isize);
     let mut n = (*use_list).count;
     let mut p = (*ctx).use_edges.offset((*use_list).refs as isize) as *const ir_ref;
@@ -3739,15 +3864,17 @@ unsafe fn ir_find_ext_use(ctx: *const ir_ctx, ref_: ir_ref) -> ir_ref {
         n -= 1;
     }
     IR_UNUSED
+    }
 }
 
 // ir_iter_optimize_induction_var (ir_sccp.c:3456-3467).
-unsafe fn ir_iter_optimize_induction_var(
+fn ir_iter_optimize_induction_var(
     ctx: *mut ir_ctx,
     phi_ref: ir_ref,
     op_ref: ir_ref,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     let mut ext_ref = ir_find_ext_use(ctx, phi_ref);
     if php_zend_type_core::value_is_zero(ext_ref) {
         ext_ref = ir_find_ext_use(ctx, op_ref);
@@ -3755,15 +3882,17 @@ unsafe fn ir_iter_optimize_induction_var(
     if php_zend_type_core::value_is_nonzero(ext_ref) {
         ir_try_promote_induction_var_ext(ctx, ext_ref, phi_ref, op_ref, worklist);
     }
+    }
 }
 
 // ir_iter_optimize_loop (ir_sccp.c:3469-3500).
-unsafe fn ir_iter_optimize_loop(
+fn ir_iter_optimize_loop(
     ctx: *mut ir_ctx,
     loop_ref: ir_ref,
     loop_: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     if (*loop_).inputs_count != 2 || use_count(ctx, loop_ref) <= 1 {
         return;
     }
@@ -3792,15 +3921,17 @@ unsafe fn ir_iter_optimize_loop(
         }
         n += 1;
     }
+    }
 }
 
 // ir_iter_optimize_condition (ir_sccp.c:3502-3564).
-unsafe fn ir_iter_optimize_condition(
+fn ir_iter_optimize_condition(
     ctx: *mut ir_ctx,
     control: ir_ref,
     mut condition: ir_ref,
     swap: *mut bool,
 ) -> ir_ref {
+    unsafe {
     let mut condition_insn = base(&*(ctx), condition);
 
     while ((*condition_insn).op == IR_BITCAST
@@ -3861,15 +3992,17 @@ unsafe fn ir_iter_optimize_condition(
     }
 
     condition
+    }
 }
 
 // ir_iter_optimize_if (ir_sccp.c:3566-3629).
-unsafe fn ir_iter_optimize_if(
+fn ir_iter_optimize_if(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     insn: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     let mut swap = false;
     let condition =
         ir_iter_optimize_condition(ctx, (*insn).op1, (*insn).op2, &mut swap);
@@ -3920,15 +4053,17 @@ unsafe fn ir_iter_optimize_if(
     } else if (*insn).op2 != condition {
         ir_iter_update_op(ctx, ref_, 2, condition, worklist);
     }
+    }
 }
 
 // ir_iter_optimize_guard (ir_sccp.c:3631-3699).
-unsafe fn ir_iter_optimize_guard(
+fn ir_iter_optimize_guard(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     insn: *mut ir_insn,
     worklist: *mut ir_bitqueue,
 ) {
+    unsafe {
     let mut swap = false;
     let mut condition =
         ir_iter_optimize_condition(ctx, (*insn).op1, (*insn).op2, &mut swap);
@@ -3994,6 +4129,7 @@ unsafe fn ir_iter_optimize_guard(
 
     if (*insn).op2 != condition {
         ir_iter_update_op(ctx, ref_, 2, condition, worklist);
+    }
     }
 }
 

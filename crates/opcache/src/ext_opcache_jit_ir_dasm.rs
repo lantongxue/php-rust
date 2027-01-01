@@ -209,8 +209,10 @@ macro_rules! dasm_m_grow {
 
 /// DASM_M_FREE as overridden in ir_emit.c:52.
 #[inline]
-unsafe fn dasm_m_free(p: *mut c_void) {
+fn dasm_m_free(p: *mut c_void) {
+    unsafe {
     ir_mem_free(p)
+    }
 }
 
 /// Initialize DynASM state.
@@ -775,29 +777,39 @@ pub fn dasm_link(
 // (DASM_ALIGNED_WRITES not selected; the C
 // IR_SET_ALIGNED(1, ...) types).
 #[inline]
-unsafe fn dasmb(mut cp: *mut *mut u8, x: c_int) {
+fn dasmb(mut cp: *mut *mut u8, x: c_int) {
+    unsafe {
     **cp = x as u8;
     *cp = (*cp).wrapping_add(1);
+    }
 }
 #[inline]
-unsafe fn dasmw(cp: *mut *mut u8, x: c_int) {
+fn dasmw(cp: *mut *mut u8, x: c_int) {
+    unsafe {
     ::core::ptr::write_unaligned(*cp as *mut u16, x as u16);
     *cp = (*cp).add(2);
+    }
 }
 #[inline]
-unsafe fn dasmd(cp: *mut *mut u8, x: c_int) {
+fn dasmd(cp: *mut *mut u8, x: c_int) {
+    unsafe {
     ::core::ptr::write_unaligned(*cp as *mut u32, x as u32);
     *cp = (*cp).add(4);
+    }
 }
 #[inline]
-unsafe fn dasmq(cp: *mut *mut u8, x: u64) {
+fn dasmq(cp: *mut *mut u8, x: u64) {
+    unsafe {
     ::core::ptr::write_unaligned(*cp as *mut u64, x);
     *cp = (*cp).add(8);
+    }
 }
-unsafe fn dasma_(mut cp: *mut u8, x: isize) -> *mut u8 {
+fn dasma_(mut cp: *mut u8, x: isize) -> *mut u8 {
+    unsafe {
     // sizeof(ptrdiff_t) == 8
     dasmq(&mut cp, x as u64);
     cp
+    }
 }
 
 /// Pass 3: Encode sections.
