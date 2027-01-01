@@ -7,11 +7,12 @@ extern "C" {
 }
 pub type size_t = usize;
 pub const SIZEOF_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-pub unsafe fn fpm_trace_get_strz(
+pub fn fpm_trace_get_strz(
     mut buf: *mut ::core::ffi::c_char,
     mut sz: size_t,
     mut addr: ::core::ffi::c_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut l: ::core::ffi::c_long = addr;
     let mut lc: *mut ::core::ffi::c_char = &raw mut l as *mut ::core::ffi::c_char;
@@ -37,4 +38,5 @@ pub unsafe fn fpm_trace_get_strz(
         i = 0 as ::core::ffi::c_int;
         addr += SIZEOF_LONG as ::core::ffi::c_long;
     };
+    }
 }

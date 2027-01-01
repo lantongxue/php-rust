@@ -263,10 +263,11 @@ fn php_imagickpixeliterator_fetch_object(
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize))
         as *mut php_imagickpixeliterator_object;
 }
-pub unsafe fn php_imagick_pixel_iterator_new(
+pub fn php_imagick_pixel_iterator_new(
     mut pixel_it: *mut PixelIterator,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut internpix: *mut php_imagickpixeliterator_object = ::core::ptr::null_mut::<
         php_imagickpixeliterator_object,
     >();
@@ -276,6 +277,7 @@ pub unsafe fn php_imagick_pixel_iterator_new(
     );
     (*internpix).pixel_iterator = pixel_it;
     (*internpix).initialized = true;
+    }
 }
 pub fn zim_ImagickPixelIterator___construct(
     mut execute_data: *mut zend_execute_data,

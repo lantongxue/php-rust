@@ -233,10 +233,11 @@ impl PartialOrd for f128 {
 /// memory with fstp, exactly as a C caller would. (A Rust
 /// extern fn returning this struct would use the wrong
 /// return convention.)
-pub unsafe fn strtold(
+pub fn strtold(
     nptr: *const core::ffi::c_char,
     endptr: *mut *mut core::ffi::c_char,
 ) -> f128 {
+    unsafe {
     extern "C" {
         fn strtold(
             nptr: *const core::ffi::c_char,
@@ -292,4 +293,5 @@ pub unsafe fn strtold(
         lateout("xmm15") _,
     );
     out
+    }
 }

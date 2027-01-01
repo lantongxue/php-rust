@@ -88,7 +88,8 @@ use crate::fpm_signals::fd_set_blocked as fd_set_blocked;
 static fd_stderr_original: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 static fd_stdout: php_zend_helpers::SyncCell<[::core::ffi::c_int; 2]> = php_zend_helpers::SyncCell::new([0; 2]);
 static fd_stderr: php_zend_helpers::SyncCell<[::core::ffi::c_int; 2]> = php_zend_helpers::SyncCell::new([0; 2]);
-pub unsafe fn fpm_stdio_init_main() -> ::core::ffi::c_int {
+pub fn fpm_stdio_init_main() -> ::core::ffi::c_int {
+    unsafe {
     let mut fd: ::core::ffi::c_int = open(
         b"/dev/null\0" as *const u8 as *const ::core::ffi::c_char,
         O_RDWR,
@@ -117,6 +118,7 @@ pub unsafe fn fpm_stdio_init_main() -> ::core::ffi::c_int {
     }
     close(fd);
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline]
 unsafe fn fpm_use_error_log() -> ::core::ffi::c_int {
@@ -127,7 +129,8 @@ unsafe fn fpm_use_error_log() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn fpm_stdio_init_final() -> ::core::ffi::c_int {
+pub fn fpm_stdio_init_final() -> ::core::ffi::c_int {
+    unsafe {
     if 0 as ::core::ffi::c_int > fpm_stdio_redirect_stderr_to_error_log()
         || 0 as ::core::ffi::c_int > fpm_stdio_redirect_stderr_to_dev_null_for_syslog()
     {
@@ -135,8 +138,10 @@ pub unsafe fn fpm_stdio_init_final() -> ::core::ffi::c_int {
     }
     zlog_set_launched();
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int {
+pub fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int {
+    unsafe {
     zlog_ex(
         b"fpm_stdio_save_original_stderr\0" as *const u8 as *const ::core::ffi::c_char,
         81 as ::core::ffi::c_int,
@@ -156,10 +161,12 @@ pub unsafe fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn fpm_stdio_restore_original_stderr(
+pub fn fpm_stdio_restore_original_stderr(
     mut close_after_restore: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if -(1 as ::core::ffi::c_int) != fd_stderr_original.get() {
         zlog_ex(
             b"fpm_stdio_restore_original_stderr\0" as *const u8
@@ -184,8 +191,10 @@ pub unsafe fn fpm_stdio_restore_original_stderr(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int {
+pub fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int {
+    unsafe {
     if fpm_use_error_log() != 0 {
         if (*fpm_globals.as_ptr()).error_log_fd > 0 as ::core::ffi::c_int
             && (*fpm_globals.as_ptr()).error_log_fd != STDERR_FILENO
@@ -204,14 +213,17 @@ pub unsafe fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi::c_int {
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi::c_int {
+pub fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi::c_int {
+    unsafe {
     if fpm_use_error_log() != 0 {
         if (*fpm_globals.as_ptr()).error_log_fd == ZLOG_SYSLOG {
             dup2(STDOUT_FILENO, STDERR_FILENO);
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_init_child(
@@ -227,12 +239,14 @@ pub unsafe extern "C" fn fpm_stdio_init_child(
     return 0 as ::core::ffi::c_int;
 }
 pub const FPM_STDIO_CMD_FLUSH: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"\0fscf\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe fn fpm_stdio_flush_child() -> ::core::ffi::c_int {
+pub fn fpm_stdio_flush_child() -> ::core::ffi::c_int {
+    unsafe {
     return write(
         STDERR_FILENO,
         FPM_STDIO_CMD_FLUSH.as_ptr() as *const ::core::ffi::c_void,
         ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
     ) as ::core::ffi::c_int;
+    }
 }
 unsafe fn fpm_stdio_child_said(
     mut ev: *mut fpm_event_s,

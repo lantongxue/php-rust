@@ -173,7 +173,8 @@ pub unsafe fn fpm_request_accepting() {
         ::core::ptr::null_mut::<fpm_scoreboard_s>(),
     );
 }
-pub unsafe fn fpm_request_reading_headers() {
+pub fn fpm_request_reading_headers() {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -234,8 +235,10 @@ pub unsafe fn fpm_request_reading_headers() {
         FPM_SCOREBOARD_ACTION_INC,
         ::core::ptr::null_mut::<fpm_scoreboard_s>(),
     );
+    }
 }
-pub unsafe fn fpm_request_info() {
+pub fn fpm_request_info() {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -301,8 +304,10 @@ pub unsafe fn fpm_request_info() {
         );
     }
     fpm_scoreboard_proc_release(proc_0);
+    }
 }
-pub unsafe fn fpm_request_executing() {
+pub fn fpm_request_executing() {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -326,8 +331,10 @@ pub unsafe fn fpm_request_executing() {
     (*proc_0).request_stage = FPM_REQUEST_EXECUTING;
     (*proc_0).tv = now;
     fpm_scoreboard_proc_release(proc_0);
+    }
 }
-pub unsafe fn fpm_request_end() {
+pub fn fpm_request_end() {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -392,8 +399,10 @@ pub unsafe fn fpm_request_end() {
         FPM_SCOREBOARD_ACTION_SET,
         ::core::ptr::null_mut::<fpm_scoreboard_s>(),
     );
+    }
 }
-pub unsafe fn fpm_request_finished() {
+pub fn fpm_request_finished() {
+    unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -417,6 +426,7 @@ pub unsafe fn fpm_request_finished() {
     (*proc_0).request_stage = FPM_REQUEST_FINISHED;
     (*proc_0).tv = now;
     fpm_scoreboard_proc_release(proc_0);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_request_check_timed_out(

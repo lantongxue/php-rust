@@ -1418,15 +1418,18 @@ fn php_gd_exgdimage_from_zobj_p(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(40 as ::core::ffi::c_ulong as isize)) as *mut php_gd_image_object;
 }
-pub unsafe fn php_gd_libgdimageptr_from_zval_p(
+pub fn php_gd_libgdimageptr_from_zval_p(
     mut zp: *mut zval,
 ) -> *mut gdImageStruct {
+    unsafe {
     return (*php_gd_exgdimage_from_zobj_p((*zp).value.obj as *mut zend_object)).image
         as *mut gdImageStruct;
+    }
 }
-pub unsafe fn php_gd_image_object_create(
+pub fn php_gd_image_object_create(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_gd_image_object = zend_object_alloc(
         ::core::mem::size_of::<php_gd_image_object>() as size_t,
         class_type,
@@ -1434,6 +1437,7 @@ pub unsafe fn php_gd_image_object_create(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
 unsafe fn php_gd_image_object_free(mut intern: *mut zend_object) {
     let mut img_obj_ptr: *mut php_gd_image_object = php_gd_exgdimage_from_zobj_p(intern);
@@ -1456,16 +1460,18 @@ unsafe fn php_gd_image_object_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(intern);
 }
-pub unsafe fn php_gd_assign_libgdimageptr_as_extgdimage(
+pub fn php_gd_assign_libgdimageptr_as_extgdimage(
     mut val: *mut zval,
     mut image: gdImagePtr,
 ) {
+    unsafe {
     object_init_ex(val, gd_image_ce.get());
     let ref mut fresh2 = (*php_gd_exgdimage_from_zobj_p(
         (*val).value.obj as *mut zend_object,
     ))
         .image;
     *fresh2 = image;
+    }
 }
 unsafe fn php_gd_object_minit_helper() {
     gd_image_ce.set(register_class_GdImage());
@@ -1692,10 +1698,11 @@ pub unsafe extern "C" fn php_gd_error_method(
         args, // round 504: args is already core VaList (php_verror decl/definition ABI); c2rust as_va_list does not exist on it
     );
 }
-pub unsafe fn zm_startup_gd(
+pub fn zm_startup_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -1718,22 +1725,28 @@ pub unsafe fn zm_startup_gd(
     );
     register_gd_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_gd(
+pub fn zm_shutdown_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_gd(
+pub fn zm_deactivate_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     gdFontCacheShutdown();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_gd(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_gd(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1812,6 +1825,7 @@ pub unsafe fn zm_info_gd(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub fn zif_gd_info(
     mut execute_data: *mut zend_execute_data,

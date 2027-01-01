@@ -908,10 +908,11 @@ unsafe fn ftp_object_destroy(mut zobj: *mut zend_object) {
     }
     zend_object_std_dtor(zobj);
 }
-pub unsafe fn zm_startup_ftp(
+pub fn zm_startup_ftp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_ftp_ce.set(register_class_FTP_Connection());
     (*php_ftp_ce.get()).c2rust_unnamed_0.create_object = Some(
         ftp_object_create
@@ -933,8 +934,10 @@ pub unsafe fn zm_startup_ftp(
     (*ftp_object_handlers.as_ptr()).clone_obj = None;
     register_ftp_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_ftp(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_ftp(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -947,6 +950,7 @@ pub unsafe fn zm_info_ftp(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_ftp_connect(
     mut execute_data: *mut zend_execute_data,

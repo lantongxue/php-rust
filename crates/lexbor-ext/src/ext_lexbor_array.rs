@@ -38,14 +38,17 @@ use php_lexbor_helpers::lexbor_array_length;
 fn lexbor_array_size(array: &lexbor_array_t) -> size_t {
     return array.size;
 }
-pub unsafe fn lexbor_array_create() -> *mut lexbor_array_t {
+pub fn lexbor_array_create() -> *mut lexbor_array_t {
+    unsafe {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_array_t>() as size_t)
         as *mut lexbor_array_t;
+    }
 }
-pub unsafe fn lexbor_array_init(
+pub fn lexbor_array_init(
     mut array: *mut lexbor_array_t,
     mut size: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
@@ -61,16 +64,20 @@ pub unsafe fn lexbor_array_init(
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-pub unsafe fn lexbor_array_clean(mut array: *mut lexbor_array_t) {
+pub fn lexbor_array_clean(mut array: *mut lexbor_array_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(array.is_null()) {
         (*array).length = 0 as size_t;
     }
+    }
 }
-pub unsafe fn lexbor_array_destroy(
+pub fn lexbor_array_destroy(
     mut array: *mut lexbor_array_t,
     mut self_destroy: bool,
 ) -> *mut lexbor_array_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(array.is_null()) {
         return ::core::ptr::null_mut::<lexbor_array_t>();
     }
@@ -84,11 +91,13 @@ pub unsafe fn lexbor_array_destroy(
         return lexbor_free(array as *mut ::core::ffi::c_void) as *mut lexbor_array_t;
     }
     return array;
+    }
 }
-pub unsafe fn lexbor_array_expand(
+pub fn lexbor_array_expand(
     mut array: *mut lexbor_array_t,
     mut up_to: size_t,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     let mut list: *mut *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         *mut ::core::ffi::c_void,
     >();
@@ -108,6 +117,7 @@ pub unsafe fn lexbor_array_expand(
     (*array).list = list;
     (*array).size = new_size;
     return list;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_array_push(
@@ -135,11 +145,12 @@ pub unsafe extern "C" fn lexbor_array_pop(
     (*array).length = (*array).length.wrapping_sub(1);
     return *(*array).list.offset((*array).length as isize);
 }
-pub unsafe fn lexbor_array_insert(
+pub fn lexbor_array_insert(
     mut array: *mut lexbor_array_t,
     mut idx: size_t,
     mut value: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     if idx >= (*array).length {
         let mut up_to: size_t = idx
             .wrapping_sub((*array).length)
@@ -180,6 +191,7 @@ pub unsafe fn lexbor_array_insert(
     *fresh2 = value;
     (*array).length = (*array).length.wrapping_add(1);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 #[no_mangle]

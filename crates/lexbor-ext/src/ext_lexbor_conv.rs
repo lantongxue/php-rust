@@ -8,25 +8,30 @@ pub type size_t = usize;
 pub type int64_t = __int64_t;
 pub type uint32_t = __uint32_t;
 pub type lxb_char_t = ::core::ffi::c_uchar;
-pub unsafe fn lexbor_conv_float_to_data(
+pub fn lexbor_conv_float_to_data(
     mut num: ::core::ffi::c_double,
     mut buf: *mut lxb_char_t,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     return lexbor_dtoa(num, buf, len);
+    }
 }
-pub unsafe fn lexbor_conv_long_to_data(
+pub fn lexbor_conv_long_to_data(
     mut num: ::core::ffi::c_long,
     mut buf: *mut lxb_char_t,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     return lexbor_conv_int64_to_data(num as int64_t, buf, len);
+    }
 }
-pub unsafe fn lexbor_conv_int64_to_data(
+pub fn lexbor_conv_int64_to_data(
     mut num: int64_t,
     mut buf: *mut lxb_char_t,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     let mut tmp: int64_t = 0;
     let mut have_minus: size_t = 0;
     let mut i: size_t = 0;
@@ -72,13 +77,15 @@ pub unsafe fn lexbor_conv_int64_to_data(
         num /= 10 as int64_t;
     }
     return length;
+    }
 }
 
 
-pub unsafe fn lexbor_conv_data_to_long(
+pub fn lexbor_conv_data_to_long(
     mut data: *mut *const lxb_char_t,
     mut length: size_t,
 ) -> ::core::ffi::c_long {
+    unsafe {
     let mut minus: bool = false;
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -128,14 +135,16 @@ pub unsafe fn lexbor_conv_data_to_long(
     } else {
         number
     }) as ::core::ffi::c_long;
+    }
 }
 
-pub unsafe fn lexbor_conv_dec_to_hex(
+pub fn lexbor_conv_dec_to_hex(
     mut number: uint32_t,
     mut out: *mut lxb_char_t,
     mut length: size_t,
     mut upper: bool,
 ) -> size_t {
+    unsafe {
     let mut c: lxb_char_t = 0;
     let mut len: size_t = 0;
     let mut tmp: uint32_t = 0;
@@ -170,6 +179,7 @@ pub unsafe fn lexbor_conv_dec_to_hex(
         *out.offset(fresh2 as isize) = *map_str.offset(c as isize);
     }
     return len;
+    }
 }
 pub const LONG_MAX: ::core::ffi::c_long = __LONG_MAX__;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

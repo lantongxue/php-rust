@@ -668,10 +668,11 @@ static sym_name: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 101]>
     b"<COMMENT>\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ]);
-pub unsafe fn yy_escape(
+pub fn yy_escape(
     mut buf: *mut ::core::ffi::c_char,
     mut ch: ::core::ffi::c_uchar,
 ) -> size_t {
+    unsafe {
     match ch as ::core::ffi::c_int {
         92 => {
             *buf.offset(0 as ::core::ffi::c_int as isize) = '\\' as i32
@@ -775,21 +776,25 @@ pub unsafe fn yy_escape(
         *buf.offset(0 as ::core::ffi::c_int as isize) = ch as ::core::ffi::c_char;
         return 1 as size_t;
     };
+    }
 }
-pub unsafe fn yy_escape_char(
+pub fn yy_escape_char(
     mut buf: *mut ::core::ffi::c_char,
     mut ch: ::core::ffi::c_uchar,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut len: size_t = yy_escape(buf, ch);
     *buf.offset(len as isize) = 0 as ::core::ffi::c_char;
     return buf;
+    }
 }
-pub unsafe fn yy_escape_string(
+pub fn yy_escape_string(
     mut buf: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut str: *const ::core::ffi::c_uchar,
     mut n: size_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut i: size_t = 0 as size_t;
     let mut pos: size_t = 0 as size_t;
     let mut len: size_t = 0;
@@ -813,6 +818,7 @@ pub unsafe fn yy_escape_string(
     }
     *buf.offset(pos as isize) = 0 as ::core::ffi::c_char;
     return buf;
+    }
 }
 unsafe fn get_skip_sym() -> ::core::ffi::c_int {
     let mut current_block: u64;
@@ -12727,10 +12733,11 @@ unsafe fn parse() {
         );
     }
 }
-pub unsafe fn zend_ffi_parse_decl(
+pub fn zend_ffi_parse_decl(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_result {
+    unsafe {
     if __sigsetjmp(
         &raw mut (*ffi_globals.as_ptr()).bailout as *mut __jmp_buf_tag,
         0 as ::core::ffi::c_int,
@@ -12751,6 +12758,7 @@ pub unsafe fn zend_ffi_parse_decl(
         (*ffi_globals.as_ptr()).parse_failed = false;
         return FAILURE;
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ffi_parse_type(

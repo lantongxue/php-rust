@@ -1869,10 +1869,11 @@ unsafe fn apprentice_magic_strength_1(mut m: *const magic) -> ssize_t {
     return val;
 }
 pub const MULT: ::core::ffi::c_uint = 10 as ::core::ffi::c_uint;
-pub unsafe fn file_magic_strength(
+pub fn file_magic_strength(
     mut m: *const magic,
     mut nmagic: size_t,
 ) -> size_t {
+    unsafe {
     let mut val: ssize_t = apprentice_magic_strength_1(m);
     match (*m).factor_op as ::core::ffi::c_int {
         FILE_FACTOR_OP_NONE => {}
@@ -1907,6 +1908,7 @@ pub unsafe fn file_magic_strength(
         val += 1;
     }
     return val as size_t;
+    }
 }
 unsafe fn apprentice_sort(
     mut a: *const ::core::ffi::c_void,
@@ -5192,11 +5194,12 @@ unsafe fn hextoint(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
     return -(1 as ::core::ffi::c_int);
 }
-pub unsafe fn file_showstr(
+pub fn file_showstr(
     mut fp: *mut FILE,
     mut s: *const ::core::ffi::c_char,
     mut len_0: size_t,
 ) {
+    unsafe {
     let mut c: ::core::ffi::c_char = 0;
     loop {
         if len_0 == FILE_BADSIZE {
@@ -5254,6 +5257,7 @@ pub unsafe fn file_showstr(
             }
         }
     };
+    }
 }
 unsafe fn eatsize(mut p: *mut *const ::core::ffi::c_char) {
     let mut l: *const ::core::ffi::c_char = *p;
@@ -6054,11 +6058,12 @@ unsafe fn byteswap(mut magic: *mut magic, mut nmagic: uint32_t) {
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole2 as swap2;
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole4 as swap4;
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole8 as swap8;
-pub unsafe fn file_varint2uintmax_t(
+pub fn file_varint2uintmax_t(
     mut us: *const ::core::ffi::c_uchar,
     mut t: ::core::ffi::c_int,
     mut l: *mut size_t,
 ) -> uintmax_t {
+    unsafe {
     let mut x: uintmax_t = 0 as uintmax_t;
     let mut c: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
     if t == FILE_LEVARINT {
@@ -6098,6 +6103,7 @@ pub unsafe fn file_varint2uintmax_t(
         }
     }
     return x;
+    }
 }
 unsafe fn bs1(mut m: *mut magic) {
     (*m).cont_level = swap2((*m).cont_level);
@@ -6122,10 +6128,11 @@ unsafe fn bs1(mut m: *mut magic) {
         (*m)._u._mask = swap8((*m)._u._mask);
     };
 }
-pub unsafe fn file_pstring_length_size(
+pub fn file_pstring_length_size(
     mut ms: *mut magic_set,
     mut m: *const magic,
 ) -> size_t {
+    unsafe {
     match (*m)._u._s._flags & PSTRING_LEN as uint32_t {
         128 => return 1 as size_t,
         512 | 256 => return 2 as size_t,
@@ -6141,12 +6148,14 @@ pub unsafe fn file_pstring_length_size(
             return FILE_BADSIZE;
         }
     };
+    }
 }
-pub unsafe fn file_pstring_get_length(
+pub fn file_pstring_get_length(
     mut ms: *mut magic_set,
     mut m_0: *const magic,
     mut ss: *const ::core::ffi::c_char,
 ) -> size_t {
+    unsafe {
     let mut len_0: size_t = 0 as size_t;
     let mut s: *const ::core::ffi::c_uchar = ss as uintptr_t
         as *const ::core::ffi::c_uchar;
@@ -6203,12 +6212,14 @@ pub unsafe fn file_pstring_get_length(
         len_0 = len_0.wrapping_sub(l);
     }
     return len_0;
+    }
 }
-pub unsafe fn file_magicfind(
+pub fn file_magicfind(
     mut ms: *mut magic_set,
     mut name: *const ::core::ffi::c_char,
     mut v: *mut mlist,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: uint32_t = 0;
     let mut j: uint32_t = 0;
     let mut mlist: *mut mlist = ::core::ptr::null_mut::<mlist>();
@@ -6245,6 +6256,7 @@ pub unsafe fn file_magicfind(
         ml = (*ml).next;
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
 pub const MAGIC_DEBUG: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const MAGIC_MIME_TYPE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;

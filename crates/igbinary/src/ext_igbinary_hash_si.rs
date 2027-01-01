@@ -49,10 +49,11 @@ use php_zend_helpers::zend_gc_addref;
 use php_zend_helpers::zend_gc_delref;
 #[no_mangle]
 
-pub unsafe fn hash_si_init(
+pub fn hash_si_init(
     mut h: *mut hash_si,
     mut size: uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*h).mask = size.wrapping_sub(1 as uint32_t) as size_t;
     (*h).used = 0 as size_t;
     (*h).data = _ecalloc(
@@ -63,6 +64,7 @@ pub unsafe fn hash_si_init(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn hash_si_deinit(mut h: *mut hash_si) {

@@ -432,11 +432,12 @@ unsafe fn file_checkfield(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn file_checkfmt(
+pub fn file_checkfmt(
     mut msg: *mut ::core::ffi::c_char,
     mut mlen: size_t,
     mut fmt: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     p = fmt;
     while *p != 0 {
@@ -505,12 +506,14 @@ pub unsafe fn file_checkfmt(
         p = p.offset(1);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn file_vprintf(
+pub fn file_vprintf(
     mut ms: *mut magic_set,
     mut fmt: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut len: size_t = 0;
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -573,6 +576,7 @@ pub unsafe fn file_vprintf(
     (*ms).o.buf = buf;
     (*ms).o.blen = len;
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_printf(
@@ -649,12 +653,14 @@ pub unsafe extern "C" fn file_oomem(mut ms: *mut magic_set, mut len: size_t) {
     );
 }
 
-pub unsafe fn file_badread(mut ms: *mut magic_set) {
+pub fn file_badread(mut ms: *mut magic_set) {
+    unsafe {
     file_error(
         ms,
         *__errno_location(),
         b"error reading\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
 pub const FILE_SEPARATOR: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"\n- \0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
@@ -694,10 +700,11 @@ unsafe fn checkdone(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn file_default(
+pub fn file_default(
     mut ms: *mut magic_set,
     mut nb: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME) {
         if php_zend_type_core::flags_any_set((*ms).flags, MAGIC_MIME_TYPE)
             && file_printf(
@@ -731,6 +738,7 @@ pub unsafe fn file_default(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_buffer(
@@ -1164,10 +1172,11 @@ pub unsafe extern "C" fn file_getbuffer(
     *np = '\0' as i32 as ::core::ffi::c_char;
     return (*ms).o.pbuf;
 }
-pub unsafe fn file_check_mem(
+pub fn file_check_mem(
     mut ms: *mut magic_set,
     mut level: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut len: size_t = 0;
     if level as size_t >= (*ms).c.len {
         (*ms).c.len = (20 as ::core::ffi::c_uint).wrapping_add(level) as size_t;
@@ -1261,6 +1270,7 @@ pub unsafe fn file_check_mem(
     (*(*ms).c.li.offset(level as isize)).last_match = 0 as ::core::ffi::c_int;
     (*(*ms).c.li.offset(level as isize)).last_cond = COND_NONE;
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn file_printedlen(mut ms: *const magic_set) -> size_t {
@@ -1487,10 +1497,11 @@ pub unsafe extern "C" fn file_printable(
     *ptr = '\0' as i32 as ::core::ffi::c_char;
     return buf;
 }
-pub unsafe fn file_parse_guid(
+pub fn file_parse_guid(
     mut s: *const ::core::ffi::c_char,
     mut guid: *mut uint64_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut g: *mut guid = guid as *mut ::core::ffi::c_void as *mut guid;
     return if sscanf(
         s,
@@ -1521,12 +1532,14 @@ pub unsafe fn file_parse_guid(
     } else {
         -(1 as ::core::ffi::c_int)
     };
+    }
 }
-pub unsafe fn file_print_guid(
+pub fn file_print_guid(
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut guid: *const uint64_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut g: *const guid = guid as *const ::core::ffi::c_void as *const guid;
     return ap_php_snprintf(
         str,
@@ -1545,11 +1558,13 @@ pub unsafe fn file_print_guid(
         (*g).data4[6 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
         (*g).data4[7 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
     );
+    }
 }
 
-pub unsafe fn file_strtrim(
+pub fn file_strtrim(
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut last: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1577,6 +1592,7 @@ pub unsafe fn file_strtrim(
     last = last.offset(1);
     *last = '\0' as i32 as ::core::ffi::c_char;
     return str;
+    }
 }
 pub const MAGIC_DEBUG: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const MAGIC_MIME_TYPE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;

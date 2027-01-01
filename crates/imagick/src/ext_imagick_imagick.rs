@@ -1752,10 +1752,11 @@ unsafe fn checkImagickVersion() {
         imageMagickLibraryVersion as ::core::ffi::c_ulong,
     );
 }
-pub unsafe fn zm_startup_imagick(
+pub fn zm_startup_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2207,8 +2208,10 @@ pub unsafe fn zm_startup_imagick(
         checkImagickVersion();
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_imagick(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_imagick(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut formats: smart_string = smart_string {
         c: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         len: 0,
@@ -2322,29 +2325,35 @@ pub unsafe fn zm_info_imagick(mut zend_module: *mut zend_module_entry) {
     }
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
-pub unsafe fn zm_shutdown_imagick(
+pub fn zm_shutdown_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     MagickWandTerminus();
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_imagick(
+pub fn zm_activate_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*imagick_globals.as_ptr()).progress_callback = ::core::ptr::null_mut::<php_imagick_callback>();
     if (*imagick_globals.as_ptr()).set_single_thread {
         MagickSetResourceLimit(ThreadResource, 1 as MagickSizeType);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_imagick(
+pub fn zm_deactivate_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut progress_callback: *mut php_imagick_callback = imagick_globals.get()
         .progress_callback;
     if php_zend_type_core::ptr_is_present(progress_callback.is_null()) {
@@ -2355,6 +2364,7 @@ pub unsafe fn zm_deactivate_imagick(
         >();
     }
     return SUCCESS;
+    }
 }
 static imagick_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {

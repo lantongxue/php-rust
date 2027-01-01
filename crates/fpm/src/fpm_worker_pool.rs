@@ -64,15 +64,17 @@ pub const FPM_CLEANUP_PARENT_EXIT: C2RustUnnamed_1 = 2;
 pub static fpm_worker_all_pools: php_zend_helpers::SyncCell<*mut fpm_worker_pool_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     fpm_worker_pool_s,
 >() as *mut fpm_worker_pool_s);
-pub unsafe fn fpm_worker_pool_free_limit_extensions(
+pub fn fpm_worker_pool_free_limit_extensions(
     mut limit_extensions: *mut *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut ext: *mut *mut ::core::ffi::c_char = limit_extensions;
     while php_zend_type_core::ptr_is_present((*ext).is_null()) {
         free(*ext as *mut ::core::ffi::c_void);
         ext = ext.offset(1);
     }
     free(limit_extensions as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_worker_pool_free(mut wp: *mut fpm_worker_pool_s) {
@@ -134,7 +136,8 @@ pub unsafe extern "C" fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s {
     (*ret).log_fd = -(1 as ::core::ffi::c_int);
     return ret;
 }
-pub unsafe fn fpm_worker_pool_init_main() -> ::core::ffi::c_int {
+pub fn fpm_worker_pool_init_main() -> ::core::ffi::c_int {
+    unsafe {
     if 0 as ::core::ffi::c_int
         > fpm_cleanup_add(
             FPM_CLEANUP_ALL as ::core::ffi::c_int,
@@ -148,6 +151,7 @@ pub unsafe fn fpm_worker_pool_init_main() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

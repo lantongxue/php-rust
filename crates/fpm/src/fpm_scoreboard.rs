@@ -648,10 +648,11 @@ unsafe fn fpm_scoreboard_proc_get_ex(
     return (&raw mut (*scoreboard).procs as *mut fpm_scoreboard_proc_s)
         .offset(child_index as isize) as *mut fpm_scoreboard_proc_s;
 }
-pub unsafe fn fpm_scoreboard_proc_get(
+pub fn fpm_scoreboard_proc_get(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut child_index: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_proc_s {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         scoreboard = fpm_scoreboard.get();
     }
@@ -659,6 +660,7 @@ pub unsafe fn fpm_scoreboard_proc_get(
         child_index = fpm_scoreboard_i.get();
     }
     return fpm_scoreboard_proc_get_ex(scoreboard, child_index, (*scoreboard).nprocs);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_scoreboard_proc_get_from_child(
@@ -672,10 +674,11 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_get_from_child(
     let mut child_index: ::core::ffi::c_int = (*child).scoreboard_i;
     return fpm_scoreboard_proc_get_ex(scoreboard, child_index, nprocs);
 }
-pub unsafe fn fpm_scoreboard_acquire(
+pub fn fpm_scoreboard_acquire(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut nohang: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_s {
+    unsafe {
     let mut s: *mut fpm_scoreboard_s = if php_zend_type_core::ptr_is_present(scoreboard.is_null()) {
         scoreboard
     } else {
@@ -716,12 +719,15 @@ pub unsafe fn fpm_scoreboard_acquire(
         }
     }
     return s;
+    }
 }
-pub unsafe fn fpm_scoreboard_release(mut scoreboard: *mut fpm_scoreboard_s) {
+pub fn fpm_scoreboard_release(mut scoreboard: *mut fpm_scoreboard_s) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;
     }
     fpm_scoreboard_readers_decrement(scoreboard);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_scoreboard_copy(
@@ -964,8 +970,10 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_alloc(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn fpm_scoreboard_get_tick() -> ::core::ffi::c_float {
+pub fn fpm_scoreboard_get_tick() -> ::core::ffi::c_float {
+    unsafe {
     return fpm_scoreboard_tick.get();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -666,15 +666,17 @@ unsafe fn php_imagick_read_image_using_php_streams(
     MagickSetLastIterator((*intern).magick_wand);
     return IMAGICK_RW_OK as ::core::ffi::c_int;
 }
-pub unsafe fn php_imagick_safe_mode_check(
+pub fn php_imagick_safe_mode_check(
     mut filename: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
         && php_check_open_basedir_ex(filename, 0 as ::core::ffi::c_int) != 0
     {
         return IMAGICK_RW_OPEN_BASEDIR_ERROR as ::core::ffi::c_int;
     }
     return IMAGICK_RW_OK as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_read_file(
@@ -747,11 +749,12 @@ pub unsafe extern "C" fn php_imagick_write_file(
     }
     return IMAGICK_RW_OK;
 }
-pub unsafe fn php_imagick_stream_handler(
+pub fn php_imagick_stream_handler(
     mut intern: *mut php_imagick_object,
     mut stream: *mut php_stream,
     mut type_0: ImagickOperationType,
 ) -> zend_bool {
+    unsafe {
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut status: MagickBooleanType = MagickFalse;
     let mut error_handling: zend_error_handling = zend_error_handling {
@@ -804,6 +807,7 @@ pub unsafe fn php_imagick_stream_handler(
         return false;
     }
     return true;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

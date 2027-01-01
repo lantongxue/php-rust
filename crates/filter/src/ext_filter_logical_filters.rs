@@ -438,12 +438,13 @@ unsafe fn php_filter_parse_hex(
         None => false_0 != 0,
     }
 }
-pub unsafe fn php_filter_int(
+pub fn php_filter_int(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut option_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut min_range: zend_long = 0;
     let mut max_range: zend_long = 0;
@@ -635,13 +636,15 @@ pub unsafe fn php_filter_int(
         (*__z).u1.type_info = IS_LONG as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_boolean(
+pub fn php_filter_boolean(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let slice = ::core::slice::from_raw_parts(
         &raw const (*(*value).value.str_0).val as *const u8,
         (*(*value).value.str_0).len,
@@ -671,13 +674,15 @@ pub unsafe fn php_filter_boolean(
         (*value).u1.type_info = (if php_zend_type_core::value_is_nonzero(ret) { IS_TRUE } else { IS_FALSE }) as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_float(
+pub fn php_filter_float(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut len: size_t = 0;
     let mut str: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -1084,13 +1089,15 @@ pub unsafe fn php_filter_float(
         (*value).u1.type_info = IS_FALSE as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_validate_regexp(
+pub fn php_filter_validate_regexp(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut option_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut regexp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut regexp_set: ::core::ffi::c_int = 0;
@@ -1198,6 +1205,7 @@ pub unsafe fn php_filter_validate_regexp(
         return SUCCESS;
     }
     return SUCCESS;
+    }
 }
 unsafe fn php_filter_validate_domain_ex(
     mut domain: *const zend_string,
@@ -1218,12 +1226,13 @@ unsafe fn php_filter_validate_domain_ex(
         },
     )
 }
-pub unsafe fn php_filter_validate_domain(
+pub fn php_filter_validate_domain(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     if !php_filter_validate_domain_ex((*value).value.str_0, flags) {
         if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return SUCCESS
@@ -1241,6 +1250,7 @@ pub unsafe fn php_filter_validate_domain(
         return SUCCESS;
     }
     return SUCCESS;
+    }
 }
 unsafe fn is_userinfo_valid(mut str: *const zend_string) -> bool {
     let slice = ::core::slice::from_raw_parts(
@@ -1274,12 +1284,13 @@ unsafe fn php_filter_is_valid_ipv6_hostname(
         None => false,
     }
 }
-pub unsafe fn php_filter_validate_url(
+pub fn php_filter_validate_url(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut old_len: size_t = (*(*value).value.str_0).len;
     php_filter_url(value, flags, option_array, charset);
     if zval_get_type(value) as ::core::ffi::c_int != IS_STRING
@@ -1421,13 +1432,15 @@ pub unsafe fn php_filter_validate_url(
         return SUCCESS;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_validate_email(
+pub fn php_filter_validate_email(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut re: *mut pcre2_code_8 = ::core::ptr::null_mut::<pcre2_code_8>();
     let mut match_data: *mut pcre2_match_data_8 = ::core::ptr::null_mut::<
         pcre2_match_data_8,
@@ -1520,6 +1533,7 @@ pub unsafe fn php_filter_validate_email(
         return SUCCESS;
     }
     return SUCCESS;
+    }
 }
 unsafe fn _php_filter_validate_ipv4(
     mut str: *const ::core::ffi::c_char,
@@ -1569,12 +1583,13 @@ unsafe fn ipv6_get_status_flags(
     *private = p;
     ret
 }
-pub unsafe fn php_filter_validate_ip(
+pub fn php_filter_validate_ip(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut ip: [::core::ffi::c_int; 8] = [0; 8];
     let mut mode: ::core::ffi::c_int = 0;
     let mut flag_global: bool = false;
@@ -1763,13 +1778,15 @@ pub unsafe fn php_filter_validate_ip(
         return SUCCESS;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_validate_mac(
+pub fn php_filter_validate_mac(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut input: *const ::core::ffi::c_char = &raw mut (*(*value).value.str_0).val
         as *mut ::core::ffi::c_char;
     let mut input_len: size_t = (*(*value).value.str_0).len;
@@ -1846,4 +1863,5 @@ pub unsafe fn php_filter_validate_mac(
         return SUCCESS;
     }
     return SUCCESS;
+    }
 }

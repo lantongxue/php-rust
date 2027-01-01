@@ -1520,7 +1520,8 @@ unsafe fn gmp_unserialize(
     php_var_unserialize_destroy(unserialize_data);
     return retval as ::core::ffi::c_int;
 }
-pub unsafe fn zm_globals_ctor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
+pub fn zm_globals_ctor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
+    unsafe {
     (*gmp_globals_0).rand_initialized = false;
     __gmpz_init(
         &raw mut *(&raw mut (*gmp_globals_0).zpp_arg as *mut mpz_t)
@@ -1534,6 +1535,7 @@ pub unsafe fn zm_globals_ctor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
         &raw mut *(&raw mut (*gmp_globals_0).zpp_arg as *mut mpz_t)
             .offset(2 as ::core::ffi::c_int as isize) as mpz_ptr,
     );
+    }
 }
 unsafe fn zm_globals_dtor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
     __gmpz_clear(
@@ -1549,10 +1551,11 @@ unsafe fn zm_globals_dtor_gmp(mut gmp_globals_0: *mut zend_gmp_globals) {
             .offset(2 as ::core::ffi::c_int as isize) as mpz_ptr,
     );
 }
-pub unsafe fn zm_startup_gmp(
+pub fn zm_startup_gmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     gmp_ce.set(register_class_GMP());
     (*gmp_ce.get()).c2rust_unnamed_0.create_object = Some(
         gmp_create_object
@@ -1598,18 +1601,22 @@ pub unsafe fn zm_startup_gmp(
     );
     register_gmp_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_gmp(
+pub fn zm_deactivate_gmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if (*gmp_globals.as_ptr()).rand_initialized {
         __gmp_randclear(&raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr);
         (*gmp_globals.as_ptr()).rand_initialized = false;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_gmp(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_gmp(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1622,6 +1629,7 @@ pub unsafe fn zm_info_gmp(mut zend_module: *mut zend_module_entry) {
         __gmp_version,
     );
     php_info_print_table_end();
+    }
 }
 unsafe fn convert_zstr_to_gmp(
     mut gmp_number: *mut __mpz_struct,

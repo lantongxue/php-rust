@@ -982,10 +982,11 @@ pub fn php_filter_init_globals(
     (*filter_globals_0).server_array.u1.type_info = IS_UNDEF as uint32_t;
     (*filter_globals_0).default_filter = FILTER_DEFAULT as zend_long;
 }
-pub unsafe fn zm_startup_filter(
+pub fn zm_startup_filter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -1012,18 +1013,22 @@ pub unsafe fn zm_startup_filter(
         php_filter_exception_ce.get(),
     ));
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_filter(
+pub fn zm_shutdown_filter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_filter(
+pub fn zm_deactivate_filter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if !(zval_get_type(&raw mut (*filter_globals.as_ptr()).get_array) as ::core::ffi::c_int
         == IS_UNDEF)
     {
@@ -1055,8 +1060,10 @@ pub unsafe fn zm_deactivate_filter(
         (*filter_globals.as_ptr()).env_array.u1.type_info = IS_UNDEF as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_filter(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_filter(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1065,6 +1072,7 @@ pub unsafe fn zm_info_filter(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 fn php_find_filter(mut id: zend_long) -> filter_list_entry {
     filter_list[crate::filter_core::find_filter_index(id as i64)]

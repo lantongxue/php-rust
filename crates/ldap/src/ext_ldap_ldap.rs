@@ -2946,20 +2946,25 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_globals_ctor_ldap(mut ldap_globals_0: *mut zend_ldap_globals) {
+pub fn zm_globals_ctor_ldap(mut ldap_globals_0: *mut zend_ldap_globals) {
+    unsafe {
     (*ldap_globals_0).num_links = 0 as zend_long;
+    }
 }
-pub unsafe fn zm_activate_ldap(
+pub fn zm_activate_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*ldap_globals.as_ptr()).tls_newctx = true_0 != 0;
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_startup_ldap(
+pub fn zm_startup_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -3052,15 +3057,19 @@ pub unsafe fn zm_startup_ldap(
     register_ldap_symbols(module_number);
     (*ldap_module_entry.as_ptr()).type_0 = type_0 as ::core::ffi::c_uchar;
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_ldap(
+pub fn zm_shutdown_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_ldap(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_ldap(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut tmp: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
     php_info_print_table_row(
@@ -3123,6 +3132,7 @@ pub unsafe fn zm_info_ldap(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub fn zif_ldap_connect(
     mut execute_data: *mut zend_execute_data,

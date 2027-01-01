@@ -95,10 +95,11 @@ fn cdf_getmonth(
     }
     return m as ::core::ffi::c_int;
 }
-pub unsafe fn cdf_timestamp_to_timespec(
+pub fn cdf_timestamp_to_timespec(
     mut ts: *mut timespec,
     mut t: cdf_timestamp_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tm: tm = tm {
         tm_sec: 0,
         tm_min: 0,
@@ -141,12 +142,14 @@ pub unsafe fn cdf_timestamp_to_timespec(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 
-pub unsafe fn cdf_ctime(
+pub fn cdf_ctime(
     mut sec: *const time_t,
     mut buf: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut ptr: *mut ::core::ffi::c_char = if *sec
         > (if ::core::mem::size_of::<time_t>() as usize > 4 as usize {
             0x3afff487cf as ::core::ffi::c_ulonglong
@@ -168,6 +171,7 @@ pub unsafe fn cdf_ctime(
         *sec as ::core::ffi::c_longlong,
     );
     return buf;
+    }
 }
 pub const CDF_BASE_YEAR: ::core::ffi::c_int = 1601 as ::core::ffi::c_int;
 pub const CDF_TIME_PREC: ::core::ffi::c_int = 10000000 as ::core::ffi::c_int;

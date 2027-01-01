@@ -566,9 +566,10 @@ unsafe fn finfo_objects_free(mut object: *mut zend_object) {
     magic_close((*intern).magic as magic_t);
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-pub unsafe fn finfo_objects_new(
+pub fn finfo_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut finfo_object = ::core::ptr::null_mut::<finfo_object>();
     intern = zend_object_alloc(
         ::core::mem::size_of::<finfo_object>() as size_t,
@@ -577,11 +578,13 @@ pub unsafe fn finfo_objects_new(
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
+    }
 }
-pub unsafe fn zm_startup_finfo(
+pub fn zm_startup_finfo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     finfo_class_entry.set(register_class_finfo());
     (*finfo_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         finfo_objects_new
@@ -600,6 +603,7 @@ pub unsafe fn zm_startup_finfo(
     (*finfo_object_handlers.as_ptr()).clone_obj = None;
     register_fileinfo_symbols(module_number);
     return SUCCESS;
+    }
 }
 pub static fileinfo_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
@@ -634,7 +638,8 @@ pub static fileinfo_module_entry: php_zend_helpers::SyncCell<zend_module_entry> 
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zm_info_fileinfo(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_fileinfo(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut magic_ver: [::core::ffi::c_char; 15] = [0; 15];
     let mut raw_version: ::core::ffi::c_int = magic_version();
     ap_php_snprintf(
@@ -656,6 +661,7 @@ pub unsafe fn zm_info_fileinfo(mut zend_module: *mut zend_module_entry) {
         &raw mut magic_ver as *mut ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_finfo_open(
     mut execute_data: *mut zend_execute_data,

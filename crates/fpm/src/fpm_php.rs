@@ -418,10 +418,11 @@ pub const FPM_PHP_INI_ALTERING_ERROR: ::core::ffi::c_int = -(1 as ::core::ffi::c
 pub const FPM_PHP_INI_APPLIED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FPM_PHP_INI_EXTENSION_FAILED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const FPM_PHP_INI_EXTENSION_LOADED: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe fn fpm_php_apply_defines_ex(
+pub fn fpm_php_apply_defines_ex(
     mut kv: *mut key_value_s,
     mut mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut name: *mut ::core::ffi::c_char = (*kv).key;
     let mut value: *mut ::core::ffi::c_char = (*kv).value;
     let mut name_len: ::core::ffi::c_int = strlen(name) as ::core::ffi::c_int;
@@ -461,6 +462,7 @@ pub unsafe fn fpm_php_apply_defines_ex(
         return FPM_PHP_INI_APPLIED;
     }
     return FPM_PHP_INI_APPLIED;
+    }
 }
 unsafe fn fpm_php_apply_defines(
     mut wp: *mut fpm_worker_pool_s,
@@ -551,10 +553,13 @@ unsafe fn fpm_php_cleanup(
         fpm_worker_pool_free_limit_extensions(limit_extensions.get());
     }
 }
-pub unsafe fn fpm_php_soft_quit() {
+pub fn fpm_php_soft_quit() {
+    unsafe {
     fcgi_terminate();
+    }
 }
-pub unsafe fn fpm_php_init_main() -> ::core::ffi::c_int {
+pub fn fpm_php_init_main() -> ::core::ffi::c_int {
+    unsafe {
     if 0 as ::core::ffi::c_int
         > fpm_cleanup_add(
             FPM_CLEANUP_PARENT as ::core::ffi::c_int,
@@ -568,6 +573,7 @@ pub unsafe fn fpm_php_init_main() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_init_child(
@@ -585,9 +591,10 @@ pub unsafe extern "C" fn fpm_php_init_child(
     php_child_init();
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn fpm_php_limit_extensions(
+pub fn fpm_php_limit_extensions(
     mut path: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         *mut ::core::ffi::c_char,
     >();
@@ -618,6 +625,7 @@ pub unsafe fn fpm_php_limit_extensions(
         path,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_php_is_key_in_table(

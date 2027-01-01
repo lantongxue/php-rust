@@ -915,12 +915,13 @@ static accept_ranges: php_zend_helpers::SyncCell<[accept_range; 16]> = php_zend_
     accept_range { lo: 0, hi: 0 },
     accept_range { lo: 0, hi: 0 },
 ]);
-pub unsafe fn file_looks_utf8(
+pub fn file_looks_utf8(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
     mut ubuf: *mut file_unichar_t,
     mut ulen: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     let mut n: ::core::ffi::c_int = 0;
     let mut c: file_unichar_t = 0;
@@ -1034,6 +1035,7 @@ pub unsafe fn file_looks_utf8(
     } else {
         1 as ::core::ffi::c_int
     };
+    }
 }
 unsafe fn looks_utf8_with_BOM(
     mut buf: *const ::core::ffi::c_uchar,

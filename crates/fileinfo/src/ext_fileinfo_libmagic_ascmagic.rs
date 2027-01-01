@@ -197,7 +197,7 @@ pub unsafe extern "C" fn file_ascmagic(
     _efree(ubuf as *mut ::core::ffi::c_void);
     return rv;
 }
-pub unsafe fn file_ascmagic_with_encoding(
+pub fn file_ascmagic_with_encoding(
     mut ms: *mut magic_set,
     mut b: *const buffer,
     mut ubuf: *mut file_unichar_t,
@@ -206,6 +206,7 @@ pub unsafe fn file_ascmagic_with_encoding(
     mut type_0: *const ::core::ffi::c_char,
     mut text: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut bb: buffer = buffer {
         fd: 0,
@@ -816,6 +817,7 @@ pub unsafe fn file_ascmagic_with_encoding(
         _efree(utf8_buf as *mut ::core::ffi::c_void);
     }
     return rv;
+    }
 }
 unsafe fn encode_utf8(
     mut buf: *mut ::core::ffi::c_uchar,

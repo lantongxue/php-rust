@@ -27,11 +27,12 @@ use php_zend_helpers::zend_string_alloc;
 
 pub const PCRE2_CASELESS: ::core::ffi::c_uint = 0x8 as ::core::ffi::c_uint;
 pub const PCRE2_MULTILINE: ::core::ffi::c_uint = 0x400 as ::core::ffi::c_uint;
-pub unsafe fn convert_libmagic_pattern(
+pub fn convert_libmagic_pattern(
     mut val: *const ::core::ffi::c_char,
     mut len: size_t,
     mut options: uint32_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut i: size_t = 0;
     let mut j: size_t = 0;
     let mut t: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -113,6 +114,7 @@ pub unsafe fn convert_libmagic_pattern(
         as ::core::ffi::c_char;
     (*t).len = j;
     return t;
+    }
 }
 pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
     * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;

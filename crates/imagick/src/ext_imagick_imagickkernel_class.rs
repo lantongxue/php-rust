@@ -385,10 +385,11 @@ unsafe fn php_imagickkernelvalues_to_zval(
         y = y.wrapping_add(1);
     }
 }
-pub unsafe fn php_imagickkernel_get_debug_info(
+pub fn php_imagickkernel_get_debug_info(
     mut obj: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut internp: *mut php_imagickkernel_object = ::core::ptr::null_mut::<
         php_imagickkernel_object,
     >();
@@ -496,6 +497,7 @@ pub unsafe fn php_imagickkernel_get_debug_info(
         kernel_info = (*kernel_info).next as *mut KernelInfo;
     }
     return debug_info;
+    }
 }
 unsafe fn im_CalcKernelMetaData(mut kernel: *mut KernelInfo) {
     let mut i: size_t = 0;

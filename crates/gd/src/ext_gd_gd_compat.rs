@@ -6,10 +6,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_long;
-pub unsafe fn overflow2(
+pub fn overflow2(
     mut a: ::core::ffi::c_int,
     mut b: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if a <= 0 as ::core::ffi::c_int || b <= 0 as ::core::ffi::c_int {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -29,5 +30,6 @@ pub unsafe fn overflow2(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;

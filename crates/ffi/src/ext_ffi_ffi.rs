@@ -15916,7 +15916,8 @@ unsafe fn zend_ffi_preload(
     return SUCCESS;
 }
 static mut prev_zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
-pub unsafe fn ffi_fixup_temporaries() -> zend_result {
+pub fn ffi_fixup_temporaries() -> zend_result {
+    unsafe {
     if zend_observer_fcall_op_array_extension.get() != -(1 as ::core::ffi::c_int) {
         (*zend_ffi_new_fn.as_ptr()).T = (*zend_ffi_new_fn.as_ptr()).T.wrapping_add(1);
         (*zend_ffi_cast_fn.as_ptr()).T = (*zend_ffi_cast_fn.as_ptr()).T.wrapping_add(1);
@@ -15947,11 +15948,13 @@ pub unsafe fn ffi_fixup_temporaries() -> zend_result {
         return prev_zend_post_startup_cb.expect("non-null function pointer")();
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_startup_ffi(
+pub fn zm_startup_ffi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -16465,11 +16468,13 @@ pub unsafe fn zm_startup_ffi(
         return result;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_ffi(
+pub fn zm_deactivate_ffi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ffi_globals.as_ptr()).callbacks.is_null()) {
         zend_hash_destroy((*ffi_globals.as_ptr()).callbacks);
         _efree((*ffi_globals.as_ptr()).callbacks as *mut ::core::ffi::c_void);
@@ -16481,8 +16486,10 @@ pub unsafe fn zm_deactivate_ffi(
         (*ffi_globals.as_ptr()).weak_types = ::core::ptr::null_mut::<HashTable>();
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_ffi(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_ffi(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -16491,6 +16498,7 @@ pub unsafe fn zm_info_ffi(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 static zend_ffi_type_void: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic(_zend_ffi_type {
     kind: ZEND_FFI_TYPE_VOID,
@@ -16769,7 +16777,8 @@ static zend_ffi_types: php_zend_helpers::SyncStatic<[C2RustUnnamed_21; 23]> = ph
         },
     ]
 });
-pub unsafe fn zm_globals_ctor_ffi(mut ffi_globals_0: *mut zend_ffi_globals) {
+pub fn zm_globals_ctor_ffi(mut ffi_globals_0: *mut zend_ffi_globals) {
+    unsafe {
     let mut i: size_t = 0;
     memset(
         ffi_globals_0 as *mut ::core::ffi::c_void,
@@ -16794,6 +16803,7 @@ pub unsafe fn zm_globals_ctor_ffi(mut ffi_globals_0: *mut zend_ffi_globals) {
             zend_ffi_types[i as usize].type_0 as *mut ::core::ffi::c_void,
         );
         i = i.wrapping_add(1);
+    }
     }
 }
 unsafe fn zm_globals_dtor_ffi(mut ffi_globals_0: *mut zend_ffi_globals) {
@@ -16963,10 +16973,11 @@ unsafe fn zend_ffi_finalize_type(mut dcl: *mut zend_ffi_dcl) {
         (*dcl).flags |= ZEND_FFI_DCL_TYPEDEF_NAME as uint32_t;
     }
 }
-pub unsafe fn zend_ffi_is_typedef_name(
+pub fn zend_ffi_is_typedef_name(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> bool {
+    unsafe {
     let mut sym: *const zend_ffi_symbol = ::core::ptr::null::<zend_ffi_symbol>();
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
     if php_zend_type_core::ptr_is_present((*ffi_globals.as_ptr()).symbols.is_null()) {
@@ -16983,6 +16994,7 @@ pub unsafe fn zend_ffi_is_typedef_name(
         return true;
     }
     return false;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ffi_resolve_typedef(

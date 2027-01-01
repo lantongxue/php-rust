@@ -366,16 +366,19 @@ unsafe fn cdf_getuint32(mut p: *const uint8_t, mut offs: size_t) -> uint32_t {
         rv
     };
 }
-pub unsafe fn cdf_tole2(mut sv: uint16_t) -> uint16_t {
+pub fn cdf_tole2(mut sv: uint16_t) -> uint16_t {
+    unsafe {
     return (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2(sv) as ::core::ffi::c_int
     } else {
         sv as ::core::ffi::c_int
     }) as uint16_t;
+    }
 }
 
 
-pub unsafe fn cdf_swap_header(mut h: *mut cdf_header_t) {
+pub fn cdf_swap_header(mut h: *mut cdf_header_t) {
+    unsafe {
     let mut i: size_t = 0;
     (*h).h_magic = if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole8((*h).h_magic)
@@ -486,11 +489,13 @@ pub unsafe fn cdf_swap_header(mut h: *mut cdf_header_t) {
         }) as cdf_secid_t;
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn cdf_unpack_header(
+pub fn cdf_unpack_header(
     mut h: *mut cdf_header_t,
     mut buf: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut i: size_t = 0;
     let mut len: size_t = 0 as size_t;
     memcpy(
@@ -671,8 +676,10 @@ pub unsafe fn cdf_unpack_header(
             ) as size_t as size_t;
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn cdf_swap_dir(mut d: *mut cdf_directory_t) {
+pub fn cdf_swap_dir(mut d: *mut cdf_directory_t) {
+    unsafe {
     (*d).d_namelen = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*d).d_namelen) as ::core::ffi::c_int
     } else {
@@ -734,8 +741,10 @@ pub unsafe fn cdf_swap_dir(mut d: *mut cdf_directory_t) {
     } else {
         (*d).d_size
     };
+    }
 }
-pub unsafe fn cdf_swap_class(mut d: *mut cdf_classid_t) {
+pub fn cdf_swap_class(mut d: *mut cdf_classid_t) {
+    unsafe {
     (*d).cl_dword = if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4((*d).cl_dword)
     } else {
@@ -755,11 +764,13 @@ pub unsafe fn cdf_swap_class(mut d: *mut cdf_classid_t) {
     } else {
         (*d).cl_word[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
     }) as uint16_t;
+    }
 }
-pub unsafe fn cdf_unpack_dir(
+pub fn cdf_unpack_dir(
     mut d: *mut cdf_directory_t,
     mut buf: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut len: size_t = 0 as size_t;
     memcpy(
         &raw mut (*d).d_name as *mut uint16_t as *mut ::core::ffi::c_void,
@@ -899,6 +910,7 @@ pub unsafe fn cdf_unpack_dir(
         .wrapping_add(
             ::core::mem::size_of::<uint32_t>() as usize as ::core::ffi::c_ulong,
         ) as size_t as size_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cdf_zero_stream(
@@ -1007,7 +1019,7 @@ pub unsafe extern "C" fn cdf_read_header(
     *__errno_location() = EFTYPE;
     return -(1 as ::core::ffi::c_int);
 }
-pub unsafe fn cdf_read_sector(
+pub fn cdf_read_sector(
     mut info: *const cdf_info_t,
     mut buf: *mut ::core::ffi::c_void,
     mut offs: size_t,
@@ -1015,6 +1027,7 @@ pub unsafe fn cdf_read_sector(
     mut h: *const cdf_header_t,
     mut id: cdf_secid_t,
 ) -> ssize_t {
+    unsafe {
     let mut ss: size_t = ((1 as ::core::ffi::c_int)
         << (*h).h_sec_size_p2 as ::core::ffi::c_int) as size_t;
     let mut pos: size_t = 0;
@@ -1037,8 +1050,9 @@ pub unsafe fn cdf_read_sector(
             as *mut ::core::ffi::c_void,
         len,
     );
+    }
 }
-pub unsafe fn cdf_read_short_sector(
+pub fn cdf_read_short_sector(
     mut sst: *const cdf_stream_t,
     mut buf: *mut ::core::ffi::c_void,
     mut offs: size_t,
@@ -1046,6 +1060,7 @@ pub unsafe fn cdf_read_short_sector(
     mut h: *const cdf_header_t,
     mut id: cdf_secid_t,
 ) -> ssize_t {
+    unsafe {
     let mut ss: size_t = ((1 as ::core::ffi::c_int)
         << (*h).h_short_sec_size_p2 as ::core::ffi::c_int) as size_t;
     let mut pos: size_t = 0;
@@ -1074,6 +1089,7 @@ pub unsafe fn cdf_read_short_sector(
         );
         return len as ssize_t;
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cdf_read_sat(
@@ -1247,11 +1263,12 @@ pub unsafe extern "C" fn cdf_read_sat(
     _efree((*sat).sat_tab as *mut ::core::ffi::c_void);
     return -(1 as ::core::ffi::c_int);
 }
-pub unsafe fn cdf_count_chain(
+pub fn cdf_count_chain(
     mut sat: *const cdf_sat_t,
     mut sid: cdf_secid_t,
     mut size: size_t,
 ) -> size_t {
+    unsafe {
     let mut current_block: u64;
     let mut i: size_t = 0;
     let mut j: size_t = 0;
@@ -1295,8 +1312,9 @@ pub unsafe fn cdf_count_chain(
     }
     *__errno_location() = EFTYPE;
     return -(1 as ::core::ffi::c_int) as size_t;
+    }
 }
-pub unsafe fn cdf_read_long_sector_chain(
+pub fn cdf_read_long_sector_chain(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
     mut sat: *const cdf_sat_t,
@@ -1304,6 +1322,7 @@ pub unsafe fn cdf_read_long_sector_chain(
     mut len: size_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut ss: size_t = ((1 as ::core::ffi::c_int)
         << (*h).h_sec_size_p2 as ::core::ffi::c_int) as size_t;
@@ -1371,8 +1390,9 @@ pub unsafe fn cdf_read_long_sector_chain(
     }
     *__errno_location() = EFTYPE;
     return cdf_zero_stream(scn);
+    }
 }
-pub unsafe fn cdf_read_short_sector_chain(
+pub fn cdf_read_short_sector_chain(
     mut h: *const cdf_header_t,
     mut ssat: *const cdf_sat_t,
     mut sst: *const cdf_stream_t,
@@ -1380,6 +1400,7 @@ pub unsafe fn cdf_read_short_sector_chain(
     mut len: size_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut ss: size_t = ((1 as ::core::ffi::c_int)
         << (*h).h_short_sec_size_p2 as ::core::ffi::c_int) as size_t;
@@ -1440,8 +1461,9 @@ pub unsafe fn cdf_read_short_sector_chain(
     }
     *__errno_location() = EFTYPE;
     return cdf_zero_stream(scn);
+    }
 }
-pub unsafe fn cdf_read_sector_chain(
+pub fn cdf_read_sector_chain(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
     mut sat: *const cdf_sat_t,
@@ -1451,11 +1473,13 @@ pub unsafe fn cdf_read_sector_chain(
     mut len: size_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if len < (*h).h_min_size_standard_stream as size_t && php_zend_type_core::ptr_is_present((*sst).sst_tab.is_null()) {
         return cdf_read_short_sector_chain(h, ssat, sst, sid, len, scn)
     } else {
         return cdf_read_long_sector_chain(info, h, sat, sid, len, scn)
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cdf_read_dir(
@@ -1949,7 +1973,7 @@ unsafe fn cdf_copy_info(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn cdf_read_property_info(
+pub fn cdf_read_property_info(
     mut sst: *const cdf_stream_t,
     mut h: *const cdf_header_t,
     mut offs: uint32_t,
@@ -1957,6 +1981,7 @@ pub unsafe fn cdf_read_property_info(
     mut count: *mut size_t,
     mut maxcount: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut shp: *const cdf_section_header_t = ::core::ptr::null::<
         cdf_section_header_t,
@@ -2657,6 +2682,7 @@ pub unsafe fn cdf_read_property_info(
     *maxcount = 0 as size_t;
     *__errno_location() = EFTYPE;
     return -(1 as ::core::ffi::c_int);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cdf_unpack_summary_info(

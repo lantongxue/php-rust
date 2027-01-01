@@ -229,7 +229,8 @@ unsafe fn fpm_child_unlink(mut child: *mut fpm_child_s) {
         (*(*child).next).prev = (*child).prev;
     }
 }
-pub unsafe fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
+pub fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     wp = fpm_worker_all_pools.get() as *mut _;
@@ -250,6 +251,7 @@ pub unsafe fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
         return ::core::ptr::null_mut::<fpm_child_s>();
     }
     return child;
+    }
 }
 unsafe fn fpm_child_cloexec() -> ::core::ffi::c_int {
     let mut attrs: ::core::ffi::c_int = fcntl((*fpm_globals.as_ptr()).listening_socket, F_GETFD);
@@ -313,7 +315,8 @@ pub unsafe extern "C" fn fpm_children_free(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn fpm_children_bury() {
+pub fn fpm_children_bury() {
+    unsafe {
     let mut status: ::core::ffi::c_int = 0;
     let mut pid: pid_t = 0;
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
@@ -505,6 +508,7 @@ pub unsafe fn fpm_children_bury() {
             );
         }
     };
+    }
 }
 unsafe fn fpm_resources_prepare(
     mut wp: *mut fpm_worker_pool_s,
@@ -725,7 +729,8 @@ pub unsafe extern "C" fn fpm_children_create_initial(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe fn fpm_children_init_main() -> ::core::ffi::c_int {
+pub fn fpm_children_init_main() -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).emergency_restart_threshold)
         && php_zend_type_core::value_is_nonzero((*fpm_global_config.as_ptr()).emergency_restart_interval)
     {
@@ -756,6 +761,7 @@ pub unsafe fn fpm_children_init_main() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const F_GETFD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const F_SETFD: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

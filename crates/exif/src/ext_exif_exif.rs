@@ -740,7 +740,8 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
     | PHP_STREAM_FREE_RELEASE_STREAM;
 pub const MAX_IFD_NESTING_LEVEL: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const MAX_IFD_TAGS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-pub unsafe fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -785,6 +786,7 @@ pub unsafe fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub static exif_globals: php_zend_helpers::SyncCell<zend_exif_globals> = php_zend_helpers::SyncCell::new(_zend_exif_globals {
     encode_unicode: ::core::ptr::null::<::core::ffi::c_char>()
@@ -800,7 +802,7 @@ pub static exif_globals: php_zend_helpers::SyncCell<zend_exif_globals> = php_zen
         as *mut ::core::ffi::c_char,
     tag_table_cache: ::core::ptr::null::<HashTable>() as *mut HashTable,
 });
-pub unsafe fn OnUpdateEncode(
+pub fn OnUpdateEncode(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -808,6 +810,7 @@ pub unsafe fn OnUpdateEncode(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present(new_value.is_null()) && php_zend_type_core::value_is_nonzero((*new_value).len) {
         let mut return_list: *mut *const zend_encoding = ::core::ptr::null_mut::<
             *const zend_encoding,
@@ -838,8 +841,9 @@ pub unsafe fn OnUpdateEncode(
         };
     }
     return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
+    }
 }
-pub unsafe fn OnUpdateDecode(
+pub fn OnUpdateDecode(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -847,6 +851,7 @@ pub unsafe fn OnUpdateDecode(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present(new_value.is_null()) {
         let mut return_list: *mut *const zend_encoding = ::core::ptr::null_mut::<
             *const zend_encoding,
@@ -877,6 +882,7 @@ pub unsafe fn OnUpdateDecode(
         };
     }
     return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -1009,7 +1015,8 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_globals_ctor_exif(mut exif_globals_0: *mut zend_exif_globals) {
+pub fn zm_globals_ctor_exif(mut exif_globals_0: *mut zend_exif_globals) {
+    unsafe {
     (*exif_globals_0).encode_unicode = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*exif_globals_0).decode_unicode_be = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*exif_globals_0).decode_unicode_le = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1017,11 +1024,13 @@ pub unsafe fn zm_globals_ctor_exif(mut exif_globals_0: *mut zend_exif_globals) {
     (*exif_globals_0).decode_jis_be = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*exif_globals_0).decode_jis_le = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*exif_globals_0).tag_table_cache = ::core::ptr::null_mut::<HashTable>();
+    }
 }
-pub unsafe fn zm_startup_exif(
+pub fn zm_startup_exif(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -1040,17 +1049,20 @@ pub unsafe fn zm_startup_exif(
     // Once in the harness INI_INIT, like the other extensions.
     register_exif_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_exif(
+pub fn zm_shutdown_exif(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     if php_zend_type_core::ptr_is_present((*exif_globals.as_ptr()).tag_table_cache.is_null()) {
         zend_hash_destroy((*exif_globals.as_ptr()).tag_table_cache);
         free((*exif_globals.as_ptr()).tag_table_cache as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
+    }
 }
 static exif_module_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {

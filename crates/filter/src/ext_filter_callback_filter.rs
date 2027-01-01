@@ -171,12 +171,13 @@ use php_zend_helpers::zval_get_type;
 
 pub const IS_CALLABLE_SUPPRESS_DEPRECATIONS: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-pub unsafe fn php_filter_callback(
+pub fn php_filter_callback(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -222,6 +223,7 @@ pub unsafe fn php_filter_callback(
         (*value).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

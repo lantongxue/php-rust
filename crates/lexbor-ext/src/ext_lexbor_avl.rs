@@ -72,12 +72,13 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 
 
 
-pub unsafe fn lexbor_avl_foreach_recursion(
+pub fn lexbor_avl_foreach_recursion(
     mut avl: *mut lexbor_avl_t,
     mut scope: *mut lexbor_avl_node_t,
     mut callback: lexbor_avl_node_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(scope.is_null()) {
         return;
     }
@@ -87,4 +88,5 @@ pub unsafe fn lexbor_avl_foreach_recursion(
         )(avl, ::core::ptr::null_mut::<*mut lexbor_avl_node_t>(), scope, ctx);
     lexbor_avl_foreach_recursion(avl, (*scope).left, callback, ctx);
     lexbor_avl_foreach_recursion(avl, (*scope).right, callback, ctx);
+    }
 }

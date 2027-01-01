@@ -1107,12 +1107,13 @@ pub const LC_NUMERIC: ::core::ffi::c_int = __LC_NUMERIC;
 pub const IMAGICK_LC_NUMERIC_LOCALE: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"C\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::php_imagickpixel_fetch_object;
 
-pub unsafe fn php_imagick_progress_monitor(
+pub fn php_imagick_progress_monitor(
     mut text: *const ::core::ffi::c_char,
     offset: MagickOffsetType,
     span: MagickSizeType,
     mut client_data: *mut ::core::ffi::c_void,
 ) -> MagickBooleanType {
+    unsafe {
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut intern: *mut php_imagick_object = client_data as *mut php_imagick_object;
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
@@ -1138,10 +1139,12 @@ pub unsafe fn php_imagick_progress_monitor(
     );
     fclose(fp);
     return MagickTrue;
+    }
 }
-pub unsafe fn php_imagick_cleanup_progress_callback(
+pub fn php_imagick_cleanup_progress_callback(
     mut progress_callback: *mut php_imagick_callback,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(progress_callback.is_null()) {
         if php_zend_type_core::ptr_is_present((*progress_callback).previous_callback.is_null()) {
             php_imagick_cleanup_progress_callback(
@@ -1151,13 +1154,15 @@ pub unsafe fn php_imagick_cleanup_progress_callback(
         }
         zval_ptr_dtor(&raw mut (*progress_callback).user_callback);
     }
+    }
 }
-pub unsafe fn php_imagick_progress_monitor_callable(
+pub fn php_imagick_progress_monitor_callable(
     mut text: *const ::core::ffi::c_char,
     offset: MagickOffsetType,
     span: MagickSizeType,
     mut userData: *mut ::core::ffi::c_void,
 ) -> MagickBooleanType {
+    unsafe {
     let mut error: ::core::ffi::c_int = 0;
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
@@ -1224,9 +1229,10 @@ pub unsafe fn php_imagick_progress_monitor_callable(
         return MagickFalse;
     }
     return MagickTrue;
+    }
 }
 
-pub unsafe fn php_imagick_thumbnail_dimensions(
+pub fn php_imagick_thumbnail_dimensions(
     mut magick_wand: *mut MagickWand,
     mut bestfit: zend_bool,
     mut desired_width: zend_long,
@@ -1235,6 +1241,7 @@ pub unsafe fn php_imagick_thumbnail_dimensions(
     mut new_height: *mut zend_long,
     mut legacy: zend_bool,
 ) -> zend_bool {
+    unsafe {
     let mut orig_width: zend_long = 0;
     let mut orig_height: zend_long = 0;
     orig_width = MagickGetImageWidth(magick_wand) as zend_long;
@@ -1254,18 +1261,22 @@ pub unsafe fn php_imagick_thumbnail_dimensions(
         }
         None => return false,
     }
+    }
 }
-pub unsafe fn php_imagick_validate_map(
+pub fn php_imagick_validate_map(
     mut map: *const ::core::ffi::c_char,
 ) -> zend_bool {
+    unsafe {
     return crate::imagick_core::validate_map(
         ::core::ffi::CStr::from_ptr(map).to_bytes(),
     );
+    }
 }
-pub unsafe fn php_imagick_zval_to_double_array(
+pub fn php_imagick_zval_to_double_array(
     mut param_array: *mut zval,
     mut num_elements: *mut zend_long,
 ) -> *mut ::core::ffi::c_double {
+    unsafe {
     let mut double_array: *mut ::core::ffi::c_double = ::core::ptr::null_mut::<
         ::core::ffi::c_double,
     >();
@@ -1306,11 +1317,13 @@ pub unsafe fn php_imagick_zval_to_double_array(
         _count = _count.wrapping_sub(1);
     }
     return double_array;
+    }
 }
-pub unsafe fn php_imagick_zval_to_long_array(
+pub fn php_imagick_zval_to_long_array(
     mut param_array: *mut zval,
     mut num_elements: *mut zend_long,
 ) -> *mut zend_long {
+    unsafe {
     let mut long_array: *mut zend_long = ::core::ptr::null_mut::<zend_long>();
     let mut i: zend_long = 0 as zend_long;
     let mut pzvalue: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1349,11 +1362,13 @@ pub unsafe fn php_imagick_zval_to_long_array(
         _count = _count.wrapping_sub(1);
     }
     return long_array;
+    }
 }
-pub unsafe fn php_imagick_zval_to_char_array(
+pub fn php_imagick_zval_to_char_array(
     mut param_array: *mut zval,
     mut num_elements: *mut zend_long,
 ) -> *mut ::core::ffi::c_uchar {
+    unsafe {
     let mut char_array: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -1395,11 +1410,13 @@ pub unsafe fn php_imagick_zval_to_char_array(
         _count = _count.wrapping_sub(1);
     }
     return char_array;
+    }
 }
-pub unsafe fn php_imagick_check_font(
+pub fn php_imagick_check_font(
     mut font: *mut ::core::ffi::c_char,
     mut font_len: ::core::ffi::c_int,
 ) -> zend_bool {
+    unsafe {
     let mut retval: zend_bool = false;
     let mut fonts: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         *mut ::core::ffi::c_char,
@@ -1426,10 +1443,12 @@ pub unsafe fn php_imagick_check_font(
         fonts = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     }
     return retval;
+    }
 }
-pub unsafe fn php_imagick_file_access_check(
+pub fn php_imagick_file_access_check(
     mut filename: *const ::core::ffi::c_char,
 ) -> php_imagick_rw_result_t {
+    unsafe {
     if strlen(filename) >= MAXPATHLEN as size_t {
         return IMAGICK_RW_FILENAME_TOO_LONG;
     }
@@ -1443,6 +1462,7 @@ pub unsafe fn php_imagick_file_access_check(
         return IMAGICK_RW_PERMISSION_DENIED;
     }
     return IMAGICK_RW_OK;
+    }
 }
 unsafe fn s_rw_fail_to_exception(
     mut rc: php_imagick_rw_result_t,
@@ -1510,11 +1530,12 @@ unsafe fn s_rw_fail_to_exception(
         }
     };
 }
-pub unsafe fn php_imagick_rw_fail_to_exception(
+pub fn php_imagick_rw_fail_to_exception(
     mut magick_wand: *mut MagickWand,
     mut rc: php_imagick_rw_result_t,
     mut filename: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if rc as ::core::ffi::c_uint
         == IMAGICK_RW_UNDERLYING_LIBRARY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1525,12 +1546,14 @@ pub unsafe fn php_imagick_rw_fail_to_exception(
         return;
     }
     s_rw_fail_to_exception(rc, filename);
+    }
 }
-pub unsafe fn php_imagick_imagickdraw_rw_fail_to_exception(
+pub fn php_imagick_imagickdraw_rw_fail_to_exception(
     mut drawing_wand: *mut DrawingWand,
     mut rc: php_imagick_rw_result_t,
     mut filename: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if rc as ::core::ffi::c_uint
         == IMAGICK_RW_UNDERLYING_LIBRARY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1541,6 +1564,7 @@ pub unsafe fn php_imagick_imagickdraw_rw_fail_to_exception(
         return;
     }
     s_rw_fail_to_exception(rc, filename);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
@@ -1768,10 +1792,11 @@ pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
     }
     return coordinates;
 }
-pub unsafe fn php_imagick_throw_exception(
+pub fn php_imagick_throw_exception(
     mut type_0: php_imagick_class_type_t,
     mut description: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut code: ::core::ffi::c_int = 0;
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     match type_0 as ::core::ffi::c_uint {
@@ -1797,6 +1822,7 @@ pub unsafe fn php_imagick_throw_exception(
         }
     }
     zend_throw_exception(ce, description, code as zend_long);
+    }
 }
 unsafe fn s_convert_exception(
     mut description: *mut ::core::ffi::c_char,
@@ -1823,10 +1849,11 @@ unsafe fn s_convert_exception(
     );
     MagickRelinquishMemory(description as *mut ::core::ffi::c_void);
 }
-pub unsafe fn php_imagick_convert_imagick_exception(
+pub fn php_imagick_convert_imagick_exception(
     mut magick_wand: *mut MagickWand,
     mut default_message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut severity: ExceptionType = UndefinedException;
     let mut description: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1839,11 +1866,13 @@ pub unsafe fn php_imagick_convert_imagick_exception(
         severity as ::core::ffi::c_long,
         1 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn php_imagick_convert_imagickdraw_exception(
+pub fn php_imagick_convert_imagickdraw_exception(
     mut drawing_wand: *mut DrawingWand,
     mut default_message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut severity: ExceptionType = UndefinedException;
     let mut description: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1856,11 +1885,13 @@ pub unsafe fn php_imagick_convert_imagickdraw_exception(
         severity as ::core::ffi::c_long,
         2 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn php_imagick_convert_imagickpixeliterator_exception(
+pub fn php_imagick_convert_imagickpixeliterator_exception(
     mut pixel_iterator: *mut PixelIterator,
     mut default_message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut severity: ExceptionType = UndefinedException;
     let mut description: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1873,11 +1904,13 @@ pub unsafe fn php_imagick_convert_imagickpixeliterator_exception(
         severity as ::core::ffi::c_long,
         3 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn php_imagick_convert_imagickpixel_exception(
+pub fn php_imagick_convert_imagickpixel_exception(
     mut pixel_wand: *mut PixelWand,
     mut default_message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut severity: ExceptionType = UndefinedException;
     let mut description: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1890,12 +1923,14 @@ pub unsafe fn php_imagick_convert_imagickpixel_exception(
         severity as ::core::ffi::c_long,
         4 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn php_imagick_zval_to_pixelwand(
+pub fn php_imagick_zval_to_pixelwand(
     mut param: *mut zval,
     mut caller: php_imagick_class_type_t,
     mut allocated: *mut zend_bool,
 ) -> *mut PixelWand {
+    unsafe {
     let mut pixel_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     *allocated = false;
     if (zval_get_type(param) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -1962,12 +1997,14 @@ pub unsafe fn php_imagick_zval_to_pixelwand(
         );
     }
     return pixel_wand;
+    }
 }
-pub unsafe fn php_imagick_zval_to_opacity(
+pub fn php_imagick_zval_to_opacity(
     mut param: *mut zval,
     mut caller: php_imagick_class_type_t,
     mut allocated: *mut zend_bool,
 ) -> *mut PixelWand {
+    unsafe {
     let mut pixel_wand: *mut PixelWand = ::core::ptr::null_mut::<PixelWand>();
     *allocated = false;
     if (zval_get_type(param) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -2020,8 +2057,10 @@ pub unsafe fn php_imagick_zval_to_opacity(
         );
     }
     return pixel_wand;
+    }
 }
-pub unsafe fn php_imagick_set_locale() -> *mut ::core::ffi::c_char {
+pub fn php_imagick_set_locale() -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut current_locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2038,10 +2077,12 @@ pub unsafe fn php_imagick_set_locale() -> *mut ::core::ffi::c_char {
         }
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-pub unsafe fn php_imagick_restore_locale(
+pub fn php_imagick_restore_locale(
     mut old_locale: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(old_locale.is_null()) {
         return;
     }
@@ -2049,38 +2090,46 @@ pub unsafe fn php_imagick_restore_locale(
     {
         setlocale(LC_NUMERIC, old_locale);
     }
+    }
 }
-pub unsafe fn php_imagick_clone_pixelwand(
+pub fn php_imagick_clone_pixelwand(
     mut source: *mut PixelWand,
 ) -> *mut PixelWand {
+    unsafe {
     return ClonePixelWand(source);
+    }
 }
-pub unsafe fn php_imagick_replace_magickwand(
+pub fn php_imagick_replace_magickwand(
     mut obj: *mut php_imagick_object,
     mut new_wand: *mut MagickWand,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*obj).magick_wand.is_null()) {
         (*obj).magick_wand = new_wand;
     } else {
         (*obj).magick_wand = DestroyMagickWand((*obj).magick_wand);
         (*obj).magick_wand = new_wand;
     };
+    }
 }
-pub unsafe fn php_imagick_replace_drawingwand(
+pub fn php_imagick_replace_drawingwand(
     mut obj: *mut php_imagickdraw_object,
     mut new_wand: *mut DrawingWand,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*obj).drawing_wand.is_null()) {
         (*obj).drawing_wand = new_wand;
     } else {
         (*obj).drawing_wand = DestroyDrawingWand((*obj).drawing_wand);
         (*obj).drawing_wand = new_wand;
     };
+    }
 }
-pub unsafe fn php_imagick_replace_pixelwand(
+pub fn php_imagick_replace_pixelwand(
     mut obj: *mut php_imagickpixel_object,
     mut new_wand: *mut PixelWand,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*obj).pixel_wand.is_null())
         && (*obj).initialized_via_iterator as ::core::ffi::c_int
             != 1 as ::core::ffi::c_int
@@ -2090,10 +2139,12 @@ pub unsafe fn php_imagick_replace_pixelwand(
     } else {
         (*obj).pixel_wand = new_wand;
     };
+    }
 }
-pub unsafe fn php_imagick_ensure_not_empty(
+pub fn php_imagick_ensure_not_empty(
     mut magick_wand: *mut MagickWand,
 ) -> zend_bool {
+    unsafe {
     if MagickGetNumberImages(magick_wand) == 0 as size_t {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
@@ -2103,10 +2154,12 @@ pub unsafe fn php_imagick_ensure_not_empty(
         return false;
     }
     return true;
+    }
 }
-pub unsafe fn php_imagickpixel_ensure_not_null(
+pub fn php_imagickpixel_ensure_not_null(
     mut pixel_wand: *mut PixelWand,
 ) -> zend_bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(pixel_wand.is_null()) {
         php_imagick_throw_exception(
             IMAGICKPIXEL_CLASS,
@@ -2116,8 +2169,10 @@ pub unsafe fn php_imagickpixel_ensure_not_null(
         return false;
     }
     return true;
+    }
 }
-pub unsafe fn php_imagick_initialize_constants() {
+pub fn php_imagick_initialize_constants() {
+    unsafe {
     zend_declare_class_constant_long(
         php_imagick_sc_entry.get(),
         b"COLOR_BLACK\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6206,6 +6261,7 @@ pub unsafe fn php_imagick_initialize_constants() {
             .wrapping_sub(1 as size_t),
         PercentValue as ::core::ffi::c_int as zend_long,
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -466,7 +466,8 @@ pub unsafe extern "C" fn fpm_pctl_kill(
     }
     return kill(pid as __pid_t, s);
 }
-pub unsafe fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
+pub fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut alive_children: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     wp = fpm_worker_all_pools.get() as *mut _;
@@ -506,6 +507,7 @@ pub unsafe fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
             alive_children,
         );
     }
+    }
 }
 unsafe fn fpm_pctl_action_next() {
     let mut sig: ::core::ffi::c_int = 0;
@@ -532,10 +534,11 @@ unsafe fn fpm_pctl_action_next() {
     fpm_signal_sent.set(sig);
     fpm_pctl_timeout_set(timeout);
 }
-pub unsafe fn fpm_pctl(
+pub fn fpm_pctl(
     mut new_state: ::core::ffi::c_int,
     mut action: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut current_block_13: u64;
     match action {
         0 => {
@@ -617,12 +620,16 @@ pub unsafe fn fpm_pctl(
         }
         _ => {}
     };
+    }
 }
-pub unsafe fn fpm_pctl_can_spawn_children() -> ::core::ffi::c_int {
+pub fn fpm_pctl_can_spawn_children() -> ::core::ffi::c_int {
+    unsafe {
     return (fpm_state.get() == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int)
         as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
+pub fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
+    unsafe {
     if fpm_state.get() == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
@@ -633,8 +640,10 @@ pub unsafe fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
         );
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn fpm_pctl_init_main() -> ::core::ffi::c_int {
+pub fn fpm_pctl_init_main() -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     saved_argc.set((*fpm_globals.as_ptr()).argc);
     saved_argv.set(malloc(
@@ -668,6 +677,7 @@ pub unsafe fn fpm_pctl_init_main() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 unsafe fn fpm_pctl_check_request_timeout(mut now: *mut timeval) {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
@@ -928,11 +938,12 @@ unsafe fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut timeval) {
         wp = (*wp).next;
     }
 }
-pub unsafe fn fpm_pctl_heartbeat(
+pub fn fpm_pctl_heartbeat(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     static mut heartbeat: fpm_event_s = fpm_event_s {
         fd: 0,
         timeout: timeval { tv_sec: 0, tv_usec: 0 },
@@ -976,12 +987,14 @@ pub unsafe fn fpm_pctl_heartbeat(
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     );
     fpm_event_add(&raw mut heartbeat, (*fpm_globals.as_ptr()).heartbeat as ::core::ffi::c_ulong);
+    }
 }
-pub unsafe fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
+pub fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     static mut heartbeat: fpm_event_s = fpm_event_s {
         fd: 0,
         timeout: timeval { tv_sec: 0, tv_usec: 0 },
@@ -1020,12 +1033,14 @@ pub unsafe fn fpm_pctl_perform_idle_server_maintenance_heartbeat(
         &raw mut heartbeat,
         FPM_IDLE_SERVER_MAINTENANCE_HEARTBEAT as ::core::ffi::c_ulong,
     );
+    }
 }
-pub unsafe fn fpm_pctl_on_socket_accept(
+pub fn fpm_pctl_on_socket_accept(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut wp: *mut fpm_worker_pool_s = arg as *mut fpm_worker_pool_s;
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     if (*fpm_globals.as_ptr()).parent_pid != getpid() {
@@ -1085,6 +1100,7 @@ pub unsafe fn fpm_pctl_on_socket_accept(
             as *const ::core::ffi::c_char,
         (*(*wp).config).name,
     );
+    }
 }
 pub const SIGSTOP: ::core::ffi::c_int = 19 as ::core::ffi::c_int;
 pub const SIGCONT: ::core::ffi::c_int = 18 as ::core::ffi::c_int;

@@ -738,9 +738,10 @@ unsafe fn fpm_sockets_get_listening_socket(
     );
     return sock;
 }
-pub unsafe fn fpm_sockets_domain_from_address(
+pub fn fpm_sockets_domain_from_address(
     mut address: *mut ::core::ffi::c_char,
 ) -> fpm_address_domain {
+    unsafe {
     if !strchr(address, ':' as i32).is_null() {
         return FPM_AF_INET;
     }
@@ -751,6 +752,7 @@ pub unsafe fn fpm_sockets_domain_from_address(
         return FPM_AF_INET;
     }
     return FPM_AF_UNIX;
+    }
 }
 unsafe fn fpm_socket_af_inet_socket_by_addr(
     mut wp: *mut fpm_worker_pool_s,
@@ -957,7 +959,8 @@ unsafe fn fpm_socket_af_unix_listening_socket(
         ::core::mem::size_of::<sockaddr_un>() as ::core::ffi::c_int,
     );
 }
-pub unsafe fn fpm_sockets_init_main() -> ::core::ffi::c_int {
+pub fn fpm_sockets_init_main() -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut lq_len: ::core::ffi::c_uint = 0;
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
@@ -1109,6 +1112,7 @@ pub unsafe fn fpm_sockets_init_main() -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_socket_get_listening_queue(
@@ -1181,10 +1185,11 @@ pub unsafe extern "C" fn fpm_socket_get_listening_queue(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn fpm_socket_unix_test_connect(
+pub fn fpm_socket_unix_test_connect(
     mut sock: *mut sockaddr_un,
     mut socklen: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fd: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent(sock.is_null()) || (*sock).sun_family as ::core::ffi::c_int != AF_UNIX {
         return -(1 as ::core::ffi::c_int);
@@ -1206,6 +1211,7 @@ pub unsafe fn fpm_socket_unix_test_connect(
     }
     close(fd);
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const FPM_ENV_SOCKET_SET_MAX: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
 pub const FPM_ENV_SOCKET_SET_SIZE: ::core::ffi::c_int = 128 as ::core::ffi::c_int;

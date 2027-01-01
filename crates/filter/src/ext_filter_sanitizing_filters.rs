@@ -425,12 +425,13 @@ unsafe fn filter_map_apply(mut value: *mut zval, mut map: *const filter_map) {
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe fn php_filter_string(
+pub fn php_filter_string(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut new_len: size_t = 0;
     let mut enc: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -747,13 +748,15 @@ pub unsafe fn php_filter_string(
         }
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_encoded(
+pub fn php_filter_encoded(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     php_filter_strip(value, flags);
     php_filter_encode_url(
         value,
@@ -763,13 +766,15 @@ pub unsafe fn php_filter_encoded(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_special_chars(
+pub fn php_filter_special_chars(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut enc: [::core::ffi::c_uchar; 256] = [
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         0,
@@ -1051,13 +1056,15 @@ pub unsafe fn php_filter_special_chars(
     }
     php_filter_encode_html(value, &raw mut enc as *mut ::core::ffi::c_uchar);
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_full_special_chars(
+pub fn php_filter_full_special_chars(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut buf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut quotes: ::core::ffi::c_int = 0;
     if php_zend_type_core::flags_are_clear(flags, FILTER_FLAG_NO_ENCODE_QUOTES as zend_long) {
@@ -1086,13 +1093,15 @@ pub unsafe fn php_filter_full_special_chars(
         IS_STRING_EX
     }) as uint32_t;
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_unsafe_raw(
+pub fn php_filter_unsafe_raw(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(flags) && (*(*value).value.str_0).len > 0 as size_t {
         let mut enc: [::core::ffi::c_uchar; 256] = [
             0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -1381,13 +1390,15 @@ pub unsafe fn php_filter_unsafe_raw(
         (*value).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_email(
+pub fn php_filter_email(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let allowed_list: [::core::ffi::c_uchar; 85] = ::core::mem::transmute::<
         [u8; 85],
         [::core::ffi::c_uchar; 85],
@@ -1403,13 +1414,15 @@ pub unsafe fn php_filter_email(
     );
     filter_map_apply(value, &raw mut map);
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_url(
+pub fn php_filter_url(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let allowed_list: [::core::ffi::c_uchar; 95] = ::core::mem::transmute::<
         [u8; 95],
         [::core::ffi::c_uchar; 95],
@@ -1425,13 +1438,15 @@ pub unsafe fn php_filter_url(
     );
     filter_map_apply(value, &raw mut map);
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_number_int(
+pub fn php_filter_number_int(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let allowed_list: [::core::ffi::c_uchar; 13] = ::core::mem::transmute::<
         [u8; 13],
         [::core::ffi::c_uchar; 13],
@@ -1445,13 +1460,15 @@ pub unsafe fn php_filter_number_int(
     );
     filter_map_apply(value, &raw mut map);
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_number_float(
+pub fn php_filter_number_float(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let allowed_list: [::core::ffi::c_uchar; 13] = ::core::mem::transmute::<
         [u8; 13],
         [::core::ffi::c_uchar; 13],
@@ -1489,13 +1506,15 @@ pub unsafe fn php_filter_number_float(
     }
     filter_map_apply(value, &raw mut map);
     return SUCCESS;
+    }
 }
-pub unsafe fn php_filter_add_slashes(
+pub fn php_filter_add_slashes(
     mut value: *mut zval,
     mut flags: zend_long,
     mut option_array: *mut zval,
     mut charset: *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut buf: *mut zend_string = php_addslashes(
         (*value).value.str_0 as *mut zend_string,
     );
@@ -1510,6 +1529,7 @@ pub unsafe fn php_filter_add_slashes(
         IS_STRING_EX
     }) as uint32_t;
     return SUCCESS;
+    }
 }
 pub const ENT_HTML_QUOTE_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ENT_HTML_QUOTE_SINGLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

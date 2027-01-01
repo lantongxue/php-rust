@@ -542,7 +542,8 @@ pub unsafe extern "C" fn fpm_event_init_main() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
+pub fn fpm_event_loop(mut err: ::core::ffi::c_int) {
+    unsafe {
     static signal_fd_event: php_zend_helpers::SyncCell<fpm_event_s> = php_zend_helpers::SyncCell::new(fpm_event_s {
         fd: 0,
         timeout: timeval { tv_sec: 0, tv_usec: 0 },
@@ -716,21 +717,25 @@ pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
             q = next;
         }
     };
+    }
 }
-pub unsafe fn fpm_event_fire(mut ev: *mut fpm_event_s) {
+pub fn fpm_event_fire(mut ev: *mut fpm_event_s) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ev.is_null()) || (*ev).callback.is_none() {
         return;
     }
     Some((*ev).callback.expect("non-null function pointer"))
         .expect("non-null function pointer")(ev, (*ev).which, (*ev).arg);
+    }
 }
-pub unsafe fn fpm_event_set(
+pub fn fpm_event_set(
     mut ev: *mut fpm_event_s,
     mut fd: ::core::ffi::c_int,
     mut flags: ::core::ffi::c_int,
     mut callback: php_zend_layout::OptRustFn3<*mut fpm_event_s, ::core::ffi::c_short, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ev.is_null()) || callback.is_none() || fd < -(1 as ::core::ffi::c_int) {
         return -(1 as ::core::ffi::c_int);
     }
@@ -744,11 +749,13 @@ pub unsafe fn fpm_event_set(
     (*ev).arg = arg;
     (*ev).flags = flags;
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn fpm_event_add(
+pub fn fpm_event_add(
     mut ev: *mut fpm_event_s,
     mut frequency: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut now: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     let mut tmp: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     if php_zend_type_core::ptr_is_absent(ev.is_null()) {
@@ -788,8 +795,10 @@ pub unsafe fn fpm_event_add(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn fpm_event_del(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
+pub fn fpm_event_del(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
+    unsafe {
     if (*ev).index >= 0 as ::core::ffi::c_int
         && fpm_event_queue_del(fpm_event_queue_fd.as_ptr(), ev)
             != 0 as ::core::ffi::c_int
@@ -803,6 +812,7 @@ pub unsafe fn fpm_event_del(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -46,7 +46,8 @@ static fpm_env_argv: php_zend_helpers::SyncCell<*mut *mut ::core::ffi::c_char> =
     *mut ::core::ffi::c_char,
 >() as *mut *mut ::core::ffi::c_char);
 static fpm_env_argv_len: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0 as size_t);
-pub unsafe fn fpm_env_setproctitle(mut title: *mut ::core::ffi::c_char) {
+pub fn fpm_env_setproctitle(mut title: *mut ::core::ffi::c_char) {
+    unsafe {
     let mut prefixlen: size_t = strlen(SETPROCTITLE_PREFIX.as_ptr());
     if php_zend_type_core::ptr_is_present(fpm_env_argv.get().is_null()) && fpm_env_argv_len.get() > prefixlen.wrapping_add(3 as size_t)
     {
@@ -69,6 +70,7 @@ pub unsafe fn fpm_env_setproctitle(mut title: *mut ::core::ffi::c_char) {
         );
         let ref mut fresh0 = *fpm_env_argv.get().offset(1 as ::core::ffi::c_int as isize);
         *fresh0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
     }
 }
 #[no_mangle]

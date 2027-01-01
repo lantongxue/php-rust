@@ -627,10 +627,11 @@ static lexbor_cached_powers: php_zend_helpers::SyncStatic<[lexbor_diyfp_cpe_t; 8
         },
     ]);
 pub const LEXBOR_DIYFP_D_1_LOG2_10: ::core::ffi::c_double = 0.30102999566398114f64;
-pub unsafe fn lexbor_cached_power_dec(
+pub fn lexbor_cached_power_dec(
     mut exp: ::core::ffi::c_int,
     mut dec_exp: *mut ::core::ffi::c_int,
 ) -> lexbor_diyfp_t {
+    unsafe {
     let mut index: ::core::ffi::c_uint = 0;
     let mut cp: *const lexbor_diyfp_cpe_t = ::core::ptr::null::<lexbor_diyfp_cpe_t>();
     index = ((exp + LEXBOR_DECIMAL_EXPONENT_OFF) / LEXBOR_DECIMAL_EXPONENT_DIST)
@@ -642,11 +643,13 @@ pub unsafe fn lexbor_cached_power_dec(
         significand: (*cp).significand,
         exp: (*cp).bin_exp as ::core::ffi::c_int,
     };
+    }
 }
-pub unsafe fn lexbor_cached_power_bin(
+pub fn lexbor_cached_power_bin(
     mut exp: ::core::ffi::c_int,
     mut dec_exp: *mut ::core::ffi::c_int,
 ) -> lexbor_diyfp_t {
+    unsafe {
     let mut k: ::core::ffi::c_int = 0;
     let mut index: ::core::ffi::c_uint = 0;
     let mut cp: *const lexbor_diyfp_cpe_t = ::core::ptr::null::<lexbor_diyfp_cpe_t>();
@@ -664,6 +667,7 @@ pub unsafe fn lexbor_cached_power_bin(
         significand: (*cp).significand,
         exp: (*cp).bin_exp as ::core::ffi::c_int,
     };
+    }
 }
 fn run_static_initializers() {
 }

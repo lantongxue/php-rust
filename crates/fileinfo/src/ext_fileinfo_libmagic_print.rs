@@ -577,12 +577,13 @@ pub unsafe fn file_fmtvarint(
     );
     return buf;
 }
-pub unsafe fn file_fmtdatetime(
+pub fn file_fmtdatetime(
     mut buf: *mut ::core::ffi::c_char,
     mut bsize: size_t,
     mut v: uint64_t,
     mut flags: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut pp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -639,12 +640,14 @@ pub unsafe fn file_fmtdatetime(
         bsize,
     );
     return buf;
+    }
 }
-pub unsafe fn file_fmtdate(
+pub fn file_fmtdate(
     mut buf: *mut ::core::ffi::c_char,
     mut bsize: size_t,
     mut v: uint16_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut tm: tm = tm {
         tm_sec: 0,
         tm_min: 0,
@@ -684,12 +687,14 @@ pub unsafe fn file_fmtdate(
     } else {
         return buf
     };
+    }
 }
-pub unsafe fn file_fmttime(
+pub fn file_fmttime(
     mut buf: *mut ::core::ffi::c_char,
     mut bsize: size_t,
     mut v: uint16_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut tm: tm = tm {
         tm_sec: 0,
         tm_min: 0,
@@ -729,13 +734,15 @@ pub unsafe fn file_fmttime(
     } else {
         return buf
     };
+    }
 }
-pub unsafe fn file_fmtnum(
+pub fn file_fmtnum(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,
     mut us: *const ::core::ffi::c_char,
     mut base: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut endptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -755,6 +762,7 @@ pub unsafe fn file_fmtnum(
     }
     strlcpy(buf, b"*Invalid number*\0" as *const u8 as *const ::core::ffi::c_char, blen);
     return buf;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

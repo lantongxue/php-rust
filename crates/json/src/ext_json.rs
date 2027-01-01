@@ -428,10 +428,11 @@ unsafe fn php_json_implement_json_serializable(
     (*class_type).ce_flags |= ZEND_ACC_USE_GUARDS as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn zm_startup_json(
+pub fn zm_startup_json(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_json_serializable_ce.set(register_class_JsonSerializable());
     (*php_json_serializable_ce.get())
         .c2rust_unnamed_0
@@ -443,11 +444,14 @@ pub unsafe fn zm_startup_json(
     php_json_exception_ce.set(register_class_JsonException(zend_ce_exception.get()));
     register_json_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_globals_ctor_json(mut json_globals_0: *mut zend_json_globals) {
+pub fn zm_globals_ctor_json(mut json_globals_0: *mut zend_json_globals) {
+    unsafe {
     (*json_globals_0).encoder_depth = 0 as ::core::ffi::c_int;
     (*json_globals_0).error_code = PHP_JSON_ERROR_NONE;
     (*json_globals_0).encode_max_depth = PHP_JSON_PARSER_DEFAULT_DEPTH;
+    }
 }
 unsafe fn zm_activate_json(
     mut type_0: ::core::ffi::c_int,
@@ -504,11 +508,12 @@ unsafe fn zm_info_json(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn php_json_encode_string(
+pub fn php_json_encode_string(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut options: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -526,13 +531,15 @@ pub unsafe fn php_json_encode_string(
         return ::core::ptr::null_mut::<zend_string>();
     }
     return smart_str_extract(&raw mut buf);
+    }
 }
-pub unsafe fn php_json_encode_ex(
+pub fn php_json_encode_ex(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut options: ::core::ffi::c_int,
     mut depth: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut encoder: php_json_encoder = _php_json_encoder {
         depth: 0,
         max_depth: 0,
@@ -544,18 +551,21 @@ pub unsafe fn php_json_encode_ex(
     return_code = php_json_encode_zval(buf, val, options, &raw mut encoder);
     (*json_globals.as_ptr()).error_code = encoder.error_code;
     return return_code;
+    }
 }
-pub unsafe fn php_json_encode(
+pub fn php_json_encode(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut options: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     return php_json_encode_ex(
         buf,
         val,
         options,
         (*json_globals.as_ptr()).encode_max_depth as zend_long,
     );
+    }
 }
 fn php_json_get_error_msg(
     mut error_code: php_json_error_code,
@@ -563,13 +573,14 @@ fn php_json_get_error_msg(
     return crate::json_core::error_msg(error_code as ::core::ffi::c_uint).as_ptr()
         as *const ::core::ffi::c_char;
 }
-pub unsafe fn php_json_decode_ex(
+pub fn php_json_decode_ex(
     mut return_value: *mut zval,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut options: zend_long,
     mut depth: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut parser: php_json_parser = _php_json_parser {
         scanner: _php_json_scanner {
             cursor: ::core::ptr::null_mut::<php_json_ctype>(),
@@ -628,13 +639,15 @@ pub unsafe fn php_json_decode_ex(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_json_validate_ex(
+pub fn php_json_validate_ex(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut options: zend_long,
     mut depth: zend_long,
 ) -> bool {
+    unsafe {
     let mut parser: php_json_parser = _php_json_parser {
         scanner: _php_json_scanner {
             cursor: ::core::ptr::null_mut::<php_json_ctype>(),
@@ -692,6 +705,7 @@ pub unsafe fn php_json_validate_ex(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 pub fn zif_json_encode(
     mut execute_data: *mut zend_execute_data,

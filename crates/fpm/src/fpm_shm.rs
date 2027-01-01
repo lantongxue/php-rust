@@ -24,7 +24,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 static fpm_shm_size: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0 as size_t);
-pub unsafe fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+pub fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut mem: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -61,11 +62,13 @@ pub unsafe fn fpm_shm_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     }
     fpm_shm_size.set(fpm_shm_size.get().wrapping_add(size));
     return mem;
+    }
 }
-pub unsafe fn fpm_shm_free(
+pub fn fpm_shm_free(
     mut mem: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(mem.is_null()) {
         zlog_ex(
             b"fpm_shm_free\0" as *const u8 as *const ::core::ffi::c_char,
@@ -90,7 +93,10 @@ pub unsafe fn fpm_shm_free(
         fpm_shm_size.set(0 as size_t);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn fpm_shm_get_size_allocated() -> size_t {
+pub fn fpm_shm_get_size_allocated() -> size_t {
+    unsafe {
     return fpm_shm_size.get();
+    }
 }

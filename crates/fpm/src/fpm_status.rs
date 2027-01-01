@@ -442,9 +442,10 @@ unsafe fn fpm_status_escape(
     }
     return str as *mut ::core::ffi::c_char;
 }
-pub unsafe fn fpm_status_export_to_zval(
+pub fn fpm_status_export_to_zval(
     mut status: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut scoreboard_p: *mut fpm_scoreboard_s = ::core::ptr::null_mut::<
         fpm_scoreboard_s,
     >();
@@ -739,6 +740,7 @@ pub unsafe fn fpm_status_export_to_zval(
     );
     fpm_scoreboard_free_copy(scoreboard_p);
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_status_handle_request() -> ::core::ffi::c_int {

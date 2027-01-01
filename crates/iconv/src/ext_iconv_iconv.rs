@@ -662,14 +662,16 @@ pub static iconv_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = p
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zm_globals_ctor_iconv(
+pub fn zm_globals_ctor_iconv(
     mut iconv_globals_0: *mut zend_iconv_globals,
 ) {
+    unsafe {
     (*iconv_globals_0).input_encoding = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*iconv_globals_0).output_encoding = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*iconv_globals_0).internal_encoding = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
+    }
 }
 static _generic_superset_name: [::core::ffi::c_char; 8] = ICONV_UCS4_ENCODING;
 pub const GENERIC_SUPERSET_NBYTES: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
@@ -811,10 +813,11 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_startup_miconv(
+pub fn zm_startup_miconv(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -853,16 +856,20 @@ pub unsafe fn zm_startup_miconv(
         ),
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_miconv(
+pub fn zm_shutdown_miconv(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_iconv_stream_filter_unregister_factory();
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_miconv(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_miconv(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut iconv_impl: *const zval = ::core::ptr::null::<zval>();
     let mut iconv_ver: *const zval = ::core::ptr::null::<zval>();
     iconv_impl = zend_get_constant_str(
@@ -893,6 +900,7 @@ pub unsafe fn zm_info_miconv(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 unsafe fn get_internal_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present((*iconv_globals.as_ptr()).internal_encoding.is_null())
@@ -1189,13 +1197,14 @@ unsafe fn _php_check_ignore(mut charset: *const ::core::ffi::c_char) -> bool {
         strlen(charset),
     ));
 }
-pub unsafe fn php_iconv_string(
+pub fn php_iconv_string(
     mut in_p: *const ::core::ffi::c_char,
     mut in_len: size_t,
     mut out: *mut *mut zend_string,
     mut out_charset: *const ::core::ffi::c_char,
     mut in_charset: *const ::core::ffi::c_char,
 ) -> php_iconv_err_t {
+    unsafe {
     let mut current_block: u64;
     let mut cd: iconv_t = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut in_left: size_t = 0;
@@ -1368,6 +1377,7 @@ pub unsafe fn php_iconv_string(
             542 as uint32_t,
         );
     };
+    }
 }
 unsafe fn _php_iconv_strlen(
     mut pretval: *mut size_t,

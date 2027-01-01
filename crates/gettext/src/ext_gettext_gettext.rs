@@ -335,7 +335,8 @@ pub static php_gettext_module_entry: php_zend_helpers::SyncCell<zend_module_entr
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zm_info_php_gettext(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_php_gettext(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -343,6 +344,7 @@ pub unsafe fn zm_info_php_gettext(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_textdomain(
     mut execute_data: *mut zend_execute_data,

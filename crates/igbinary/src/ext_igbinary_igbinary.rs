@@ -1218,10 +1218,11 @@ pub fn php_igbinary_init_globals(
     (*igbinary_globals_0).compact_strings = 1 as ::core::ffi::c_int != 0;
     (*igbinary_globals_0).unserialize_max_depth = 4096 as zend_long;
 }
-pub unsafe fn zm_startup_igbinary(
+pub fn zm_startup_igbinary(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 622: globals + ini table registered Once in harness
     // INI_INIT (stripped here, apcu pattern); serializer
     // registries are append-only, guard against per-request
@@ -1251,15 +1252,19 @@ pub unsafe fn zm_startup_igbinary(
     );
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_igbinary(
+pub fn zm_shutdown_igbinary(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_igbinary(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_igbinary(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1283,6 +1288,7 @@ pub unsafe fn zm_info_igbinary(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 #[inline(always)]
 unsafe fn igsd_append_ref(
@@ -1861,24 +1867,27 @@ unsafe fn igsd_defer_dtor(
     (*_z1).u1.type_info = _t;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn igbinary_serialize(
+pub fn igbinary_serialize(
     mut ret: *mut *mut uint8_t,
     mut ret_len: *mut size_t,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return igbinary_serialize_ex(
         ret,
         ret_len,
         z,
         ::core::ptr::null_mut::<igbinary_memory_manager>(),
     );
+    }
 }
-pub unsafe fn igbinary_serialize_ex(
+pub fn igbinary_serialize_ex(
     mut ret: *mut *mut uint8_t,
     mut ret_len: *mut size_t,
     mut z: *mut zval,
     mut memory_manager: *mut igbinary_memory_manager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut igsd: igbinary_serialize_data = igbinary_serialize_data {
         buffer: ::core::ptr::null_mut::<uint8_t>(),
         buffer_size: 0,
@@ -1966,12 +1975,14 @@ pub unsafe fn igbinary_serialize_ex(
     }
     igbinary_serialize_data_deinit(&raw mut igsd);
     return return_code;
+    }
 }
-pub unsafe fn igbinary_unserialize(
+pub fn igbinary_unserialize(
     mut buf: *const uint8_t,
     mut buf_len: size_t,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return igbinary_unserialize_with_options(
         buf,
         buf_len,
@@ -1979,6 +1990,7 @@ pub unsafe fn igbinary_unserialize(
         ::core::ptr::null_mut::<HashTable>(),
         -(1 as ::core::ffi::c_int) as zend_long,
     );
+    }
 }
 unsafe fn igbinary_unserialize_with_options(
     mut buf: *const uint8_t,
@@ -2550,7 +2562,8 @@ pub fn zif_igbinary_serialize(
     _efree(string as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn ps_srlzr_encode_igbinary() -> *mut zend_string {
+pub fn ps_srlzr_encode_igbinary() -> *mut zend_string {
+    unsafe {
     let mut session_vars: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut igsd: igbinary_serialize_data = igbinary_serialize_data {
@@ -2614,11 +2627,13 @@ pub unsafe fn ps_srlzr_encode_igbinary() -> *mut zend_string {
     }
     igbinary_serialize_data_deinit(&raw mut igsd);
     return result;
+    }
 }
-pub unsafe fn ps_srlzr_decode_igbinary(
+pub fn ps_srlzr_decode_igbinary(
     mut val: *const ::core::ffi::c_char,
     mut vallen: size_t,
 ) -> zend_result {
+    unsafe {
     let mut tmp_hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut z: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2707,6 +2722,7 @@ pub unsafe fn ps_srlzr_decode_igbinary(
     }
     zval_ptr_dtor(&raw mut z);
     return SUCCESS;
+    }
 }
 unsafe fn igbinary_apc_serializer(
     mut buf: *mut *mut ::core::ffi::c_uchar,

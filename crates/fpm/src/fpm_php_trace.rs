@@ -628,7 +628,8 @@ unsafe fn fpm_php_trace_dump(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn fpm_php_trace(mut child: *mut fpm_child_s) {
+pub fn fpm_php_trace(mut child: *mut fpm_child_s) {
+    unsafe {
     fpm_scoreboard_update(
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
@@ -682,5 +683,6 @@ pub unsafe fn fpm_php_trace(mut child: *mut fpm_child_s) {
         b"finished trace of %d\0" as *const u8 as *const ::core::ffi::c_char,
         (*child).pid,
     );
+    }
 }
 pub const FPM_SCOREBOARD_ACTION_INC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

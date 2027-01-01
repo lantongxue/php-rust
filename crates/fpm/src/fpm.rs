@@ -117,7 +117,7 @@ pub static fpm_globals: php_zend_helpers::SyncCell<fpm_globals_s> = php_zend_hel
     force_stderr: 0 as ::core::ffi::c_int,
     send_config_pipe: [0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int],
 });
-pub unsafe fn fpm_init(
+pub fn fpm_init(
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut ::core::ffi::c_char,
     mut config: *mut ::core::ffi::c_char,
@@ -128,6 +128,7 @@ pub unsafe fn fpm_init(
     mut force_daemon: ::core::ffi::c_int,
     mut force_stderr: ::core::ffi::c_int,
 ) -> fpm_init_return_status {
+    unsafe {
     (*fpm_globals.as_ptr()).argc = argc;
     (*fpm_globals.as_ptr()).argv = argv;
     if php_zend_type_core::ptr_is_present(config.is_null()) && php_zend_type_core::value_is_nonzero(*config as ::core::ffi::c_int) {
@@ -180,6 +181,7 @@ pub unsafe fn fpm_init(
         (*fpm_globals.as_ptr()).parent_pid,
     );
     return FPM_INIT_CONTINUE;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fpm_run(
