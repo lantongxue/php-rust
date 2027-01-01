@@ -7101,7 +7101,7 @@ unsafe fn mb_cp5022x_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
+fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
     let mut s: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     if w >= ucs_a1_jis_table_min as uint32_t && w < ucs_a1_jis_table_max as uint32_t {
         s = ucs_a1_jis_table[w.wrapping_sub(ucs_a1_jis_table_min as uint32_t) as usize]
@@ -335086,7 +335086,7 @@ pub const MBFL_ZEN2HAN_HIRAGANA: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_i
 pub const MBFL_ZEN2HAN_SPECIAL: ::core::ffi::c_int = 0x4000 as ::core::ffi::c_int;
 pub const MBFL_ZENKAKU_KATA2HIRA: ::core::ffi::c_int = 0x8000 as ::core::ffi::c_int;
 pub const MBFL_HAN2ZEN_GLUE: ::core::ffi::c_int = 0x10000 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
     wchar2sjis_mac_wchar_tbl_len.set((::core::mem::size_of::<[[::core::ffi::c_ushort; 2]; 24]>() as usize).wrapping_div(
             (2 as usize).wrapping_mul(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
         ) as ::core::ffi::c_int);

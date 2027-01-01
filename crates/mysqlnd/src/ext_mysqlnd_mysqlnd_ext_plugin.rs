@@ -961,16 +961,16 @@ unsafe fn _mysqlnd_object_factory_set_methods(
 ) {
     mysqlnd_mysqlnd_object_factory_methods = *methods;
 }
-unsafe fn _mysqlnd_conn_get_methods() -> *mut st_mysqlnd_conn_methods {
+fn _mysqlnd_conn_get_methods() -> *mut st_mysqlnd_conn_methods {
     return mysqlnd_conn_methods.get();
 }
-unsafe fn _mysqlnd_conn_set_methods(mut methods: *mut st_mysqlnd_conn_methods) {
+fn _mysqlnd_conn_set_methods(mut methods: *mut st_mysqlnd_conn_methods) {
     mysqlnd_conn_methods.set(methods);
 }
-unsafe fn _mysqlnd_conn_data_get_methods() -> *mut st_mysqlnd_conn_data_methods {
+fn _mysqlnd_conn_data_get_methods() -> *mut st_mysqlnd_conn_data_methods {
     return mysqlnd_conn_data_methods.get();
 }
-unsafe fn _mysqlnd_conn_data_set_methods(
+fn _mysqlnd_conn_data_set_methods(
     mut methods: *mut st_mysqlnd_conn_data_methods,
 ) {
     mysqlnd_conn_data_methods.set(methods);
@@ -999,10 +999,10 @@ unsafe fn _mysqlnd_result_buffered_set_methods(
 ) {
     mysqlnd_mysqlnd_result_buffered_methods = *methods;
 }
-unsafe fn _mysqlnd_stmt_get_methods() -> *mut st_mysqlnd_stmt_methods {
+fn _mysqlnd_stmt_get_methods() -> *mut st_mysqlnd_stmt_methods {
     return mysqlnd_stmt_methods.get();
 }
-unsafe fn _mysqlnd_stmt_set_methods(mut methods: *mut st_mysqlnd_stmt_methods) {
+fn _mysqlnd_stmt_set_methods(mut methods: *mut st_mysqlnd_stmt_methods) {
     mysqlnd_stmt_methods.set(methods);
 }
 fn _mysqlnd_protocol_payload_decoder_factory_get_methods(

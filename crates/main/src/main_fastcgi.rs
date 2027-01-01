@@ -770,7 +770,7 @@ unsafe fn fcgi_hash_apply(
         p = (*p).list_next as *mut fcgi_hash_bucket;
     }
 }
-unsafe fn fcgi_signal_handler(mut signo: ::core::ffi::c_int) {
+fn fcgi_signal_handler(mut signo: ::core::ffi::c_int) {
     if signo == SIGUSR1 || signo == SIGTERM {
         in_shutdown.set(1 as ::core::ffi::c_int);
     }

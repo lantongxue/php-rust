@@ -9264,7 +9264,7 @@ use php_dom_helpers::php_dom_follow_spec_node;
 
 pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-unsafe fn dom_get_html_document_ce(
+fn dom_get_html_document_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
@@ -9274,7 +9274,7 @@ unsafe fn dom_get_html_document_ce(
     };
 }
 #[inline(always)]
-unsafe fn dom_get_xml_document_ce(mut modern: bool) -> *mut zend_class_entry {
+fn dom_get_xml_document_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_xml_document_class_entry.get()
     } else {
@@ -9282,7 +9282,7 @@ unsafe fn dom_get_xml_document_ce(mut modern: bool) -> *mut zend_class_entry {
     };
 }
 #[inline(always)]
-unsafe fn dom_get_documenttype_ce(mut modern: bool) -> *mut zend_class_entry {
+fn dom_get_documenttype_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_documenttype_class_entry.get()
     } else {
@@ -9291,7 +9291,7 @@ unsafe fn dom_get_documenttype_ce(mut modern: bool) -> *mut zend_class_entry {
 }
 use crate::ext_dom_element::dom_get_attr_ce as dom_get_attr_ce;
 #[inline(always)]
-unsafe fn dom_get_entity_ce(mut modern: bool) -> *mut zend_class_entry {
+fn dom_get_entity_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_entity_class_entry.get()
     } else {
@@ -9299,7 +9299,7 @@ unsafe fn dom_get_entity_ce(mut modern: bool) -> *mut zend_class_entry {
     };
 }
 #[inline(always)]
-unsafe fn dom_get_entityreference_ce(
+fn dom_get_entityreference_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
@@ -9309,7 +9309,7 @@ unsafe fn dom_get_entityreference_ce(
     };
 }
 #[inline(always)]
-unsafe fn dom_get_processinginstruction_ce(
+fn dom_get_processinginstruction_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
@@ -9319,7 +9319,7 @@ unsafe fn dom_get_processinginstruction_ce(
     };
 }
 #[inline(always)]
-unsafe fn dom_get_comment_ce(mut modern: bool) -> *mut zend_class_entry {
+fn dom_get_comment_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_comment_class_entry.get()
     } else {
@@ -9327,7 +9327,7 @@ unsafe fn dom_get_comment_ce(mut modern: bool) -> *mut zend_class_entry {
     };
 }
 #[inline(always)]
-unsafe fn dom_get_text_ce(mut modern: bool) -> *mut zend_class_entry {
+fn dom_get_text_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_text_class_entry.get()
     } else {
@@ -9335,7 +9335,7 @@ unsafe fn dom_get_text_ce(mut modern: bool) -> *mut zend_class_entry {
     };
 }
 #[inline(always)]
-unsafe fn dom_get_cdatasection_ce(mut modern: bool) -> *mut zend_class_entry {
+fn dom_get_cdatasection_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_cdatasection_class_entry.get()
     } else {
@@ -9343,7 +9343,7 @@ unsafe fn dom_get_cdatasection_ce(mut modern: bool) -> *mut zend_class_entry {
     };
 }
 #[inline(always)]
-unsafe fn dom_get_notation_ce(mut modern: bool) -> *mut zend_class_entry {
+fn dom_get_notation_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_notation_class_entry.get()
     } else {
@@ -9351,7 +9351,7 @@ unsafe fn dom_get_notation_ce(mut modern: bool) -> *mut zend_class_entry {
     };
 }
 #[inline(always)]
-unsafe fn dom_get_documentfragment_ce(
+fn dom_get_documentfragment_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
@@ -9361,7 +9361,7 @@ unsafe fn dom_get_documentfragment_ce(
     };
 }
 #[inline(always)]
-unsafe fn dom_get_domimplementation_ce(
+fn dom_get_domimplementation_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {

@@ -5741,7 +5741,7 @@ pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] =
 use php_dom_helpers::dom_get_node_ce;
 
 #[inline(always)]
-unsafe fn dom_get_namednodemap_ce(mut modern: bool) -> *mut zend_class_entry {
+fn dom_get_namednodemap_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_namednodemap_class_entry.get()
     } else {
