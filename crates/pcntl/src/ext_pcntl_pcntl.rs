@@ -1026,7 +1026,7 @@ pub static mut pcntl_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut orig_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
+static orig_interrupt_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
 pub unsafe fn zm_globals_ctor_pcntl(
     mut pcntl_globals_0: *mut zend_pcntl_globals,
 ) {
@@ -1073,13 +1073,13 @@ pub unsafe fn zm_startup_pcntl(
     register_pcntl_symbols(module_number);
     // Round 526: C runs MINIT once per process; the harness
     // re-runs it per request to re-register the class/constants.
-    // Capture orig_interrupt_function only on the first run, or
+    // Capture orig_interrupt_function.get() only on the first run, or
     // the second request would chain pcntl_interrupt_function
     // onto itself and recurse on every VM interrupt.
     static PCNTL_MINIT_ONCE: ::core::sync::atomic::AtomicBool =
         ::core::sync::atomic::AtomicBool::new(false);
     if !PCNTL_MINIT_ONCE.swap(true, ::core::sync::atomic::Ordering::SeqCst) {
-        orig_interrupt_function = zend_interrupt_function;
+        orig_interrupt_function.set(zend_interrupt_function);
     }
     zend_interrupt_function = Some(
         pcntl_interrupt_function,
@@ -6106,8 +6106,8 @@ pub unsafe fn zif_pcntl_getcpu(
 }
 unsafe fn pcntl_interrupt_function(mut execute_data: *mut zend_execute_data) {
     pcntl_signal_dispatch();
-    if orig_interrupt_function.is_some() {
-        orig_interrupt_function.expect("non-null function pointer")(execute_data);
+    if orig_interrupt_function.get().is_some() {
+        orig_interrupt_function.get().expect("non-null function pointer")(execute_data);
     }
 }
 pub const PHP_PCNTL_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;

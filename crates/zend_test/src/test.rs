@@ -1174,7 +1174,7 @@ static mut zend_test_class_handlers: zend_object_handlers = _zend_object_handler
     compare: None,
     get_properties_for: None,
 };
-static mut le_throwing_resource: ::core::ffi::c_int = 0;
+static le_throwing_resource: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 unsafe fn zif_zend_test_func(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7868,9 +7868,9 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
             modifiable: 0 as uint8_t,
         },
     ]);
-pub static mut old_zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> = None;
+pub static old_zend_execute_ex: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
 unsafe fn custom_zend_execute_ex(mut execute_data: *mut zend_execute_data) {
-    old_zend_execute_ex.expect("non-null function pointer")(execute_data);
+    old_zend_execute_ex.get().expect("non-null function pointer")(execute_data);
 }
 unsafe fn le_throwing_resource_dtor(mut rsrc: *mut zend_resource) {
     zend_throw_exception(
@@ -8360,7 +8360,7 @@ pub unsafe fn zm_startup_zend_test(
         }
     }
     if php_zend_type_core::value_is_nonzero(zend_test_globals.replace_zend_execute_ex) {
-        old_zend_execute_ex = zend_execute_ex;
+        old_zend_execute_ex.set(zend_execute_ex);
         zend_execute_ex = Some(
             custom_zend_execute_ex,
         );
@@ -8391,14 +8391,14 @@ pub unsafe fn zm_startup_zend_test(
     zend_test_fiber_init();
     zend_test_iterators_init();
     zend_test_object_handlers_init();
-    le_throwing_resource = zend_register_list_destructors_ex(
+    le_throwing_resource.set(zend_register_list_destructors_ex(
         Some(
             le_throwing_resource_dtor,
         ),
         None,
         b"throwing resource\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     return SUCCESS;
 }
 pub unsafe fn zm_shutdown_zend_test(
@@ -8765,7 +8765,7 @@ unsafe fn zif_zend_test_create_throwing_resource(
     }
     let mut res: *mut zend_resource = zend_register_resource(
         NULL_1,
-        le_throwing_resource,
+        le_throwing_resource.get(),
     );
     let mut __z: *mut zval = return_value;
     (*__z).value.res = res;

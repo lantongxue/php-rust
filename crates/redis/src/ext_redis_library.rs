@@ -900,7 +900,7 @@ unsafe fn redis_sock_get_connection_pool(
         &raw mut (*persistent_id).val as *mut ::core::ffi::c_char,
         (*persistent_id).len,
         pool as *mut ::core::ffi::c_void,
-        le_redis_pconnect,
+        le_redis_pconnect.get(),
     );
     zend_string_release(persistent_id as *mut zend_string);
     return pool;

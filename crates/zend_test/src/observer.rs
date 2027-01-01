@@ -902,7 +902,7 @@ pub unsafe fn declared_class_observer(
         );
     }
 }
-static mut zend_test_prev_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()> = None;
+static zend_test_prev_execute_internal: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>> = php_zend_helpers::SyncCell::new(None);
 unsafe fn zend_test_execute_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -936,8 +936,8 @@ unsafe fn zend_test_execute_internal(
             &raw mut (*(*fbc).op_array.filename).val as *mut ::core::ffi::c_char,
         );
     }
-    if zend_test_prev_execute_internal.is_some() {
-        zend_test_prev_execute_internal
+    if zend_test_prev_execute_internal.get().is_some() {
+        zend_test_prev_execute_internal.get()
             .expect("non-null function pointer")(execute_data, return_value);
     } else {
         (*fbc)
@@ -1641,7 +1641,7 @@ pub unsafe fn zend_test_observer_init(
         );
     }
     if php_zend_type_core::value_is_nonzero(zend_test_globals.observer_execute_internal) {
-        zend_test_prev_execute_internal = zend_execute_internal;
+        zend_test_prev_execute_internal.set(zend_execute_internal);
         zend_execute_internal = Some(
             zend_test_execute_internal
                ,

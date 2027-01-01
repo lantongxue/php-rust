@@ -1141,7 +1141,7 @@ pub static redis_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zen
 pub static redis_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-pub static mut le_redis_pconnect: ::core::ffi::c_int = 0;
+pub static le_redis_pconnect: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 37]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"redis.arrays.algorithm\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2795,12 +2795,12 @@ pub unsafe fn zm_startup_redis(
     zm_startup_redis_cluster(type_0, module_number);
     zm_startup_redis_sentinel(type_0, module_number);
     if redis_first_minit {
-    le_cluster_slot_cache = zend_register_list_destructors_ex(
+    le_cluster_slot_cache.set(zend_register_list_destructors_ex(
         None,
         Some(cluster_cache_dtor),
         b"Redis cluster slot cache\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     }
     redis_exception_ce.set(register_class_RedisException(spl_ce_RuntimeException));
     redis_bless_scan_register();
@@ -2809,7 +2809,7 @@ pub unsafe fn zm_startup_redis(
         php_session_register_module(&raw mut ps_mod_redis_cluster);
     }
     if redis_first_minit {
-    le_redis_pconnect = zend_register_list_destructors_ex(
+    le_redis_pconnect.set(zend_register_list_destructors_ex(
         None,
         Some(
             redis_connections_pool_dtor,
@@ -2817,7 +2817,7 @@ pub unsafe fn zm_startup_redis(
         b"phpredis persistent connections pool\0" as *const u8
             as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     }
     return SUCCESS;
 }

@@ -693,10 +693,10 @@ pub const XFUNC_MAIN: ::core::ffi::c_int = 0x15 as ::core::ffi::c_int;
 pub const XDEBUG_CC_OPTION_UNUSED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const XDEBUG_CC_OPTION_DEAD_CODE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const XDEBUG_CC_OPTION_BRANCH_CHECK: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-pub static mut zend_xdebug_filter_offset: ::core::ffi::c_int = -(1
-    as ::core::ffi::c_int);
-pub static mut zend_xdebug_cc_run_offset: ::core::ffi::c_int = -(1
-    as ::core::ffi::c_int);
+pub static zend_xdebug_filter_offset: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1
+    as ::core::ffi::c_int));
+pub static zend_xdebug_cc_run_offset: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1
+    as ::core::ffi::c_int));
 unsafe fn xdebug_coverage_line_dtor(mut data: *mut ::core::ffi::c_void) {
     let mut line: *mut xdebug_coverage_line = data as *mut xdebug_coverage_line;
     free(line as *mut ::core::ffi::c_void);
@@ -2283,9 +2283,9 @@ pub unsafe extern "C" fn xdebug_init_coverage_globals(
     (*xg).branches.size = 0 as ::core::ffi::c_uint;
     (*xg).branches.last_branch_nr = ::core::ptr::null_mut::<::core::ffi::c_int>();
     (*xg).code_coverage_active = false;
-    (*xg).dead_code_analysis_tracker_offset = zend_xdebug_cc_run_offset;
+    (*xg).dead_code_analysis_tracker_offset = zend_xdebug_cc_run_offset.get();
     (*xg).dead_code_last_start_id = 1 as ::core::ffi::c_long;
-    (*xg).code_coverage_filter_offset = zend_xdebug_filter_offset as ::core::ffi::c_long;
+    (*xg).code_coverage_filter_offset = zend_xdebug_filter_offset.get() as ::core::ffi::c_long;
 }
 pub unsafe fn xdebug_coverage_count_line_if_active(
     mut op_array: *mut zend_op_array,
@@ -2581,8 +2581,8 @@ pub unsafe fn xdebug_coverage_minit(
     mut module_number: ::core::ffi::c_int,
 ) {
     let mut i: ::core::ffi::c_int = 0;
-    zend_xdebug_cc_run_offset = zend_get_resource_handle(XDEBUG_NAME.as_ptr());
-    zend_xdebug_filter_offset = zend_get_resource_handle(XDEBUG_NAME.as_ptr());
+    zend_xdebug_cc_run_offset.set(zend_get_resource_handle(XDEBUG_NAME.as_ptr()));
+    zend_xdebug_filter_offset.set(zend_get_resource_handle(XDEBUG_NAME.as_ptr()));
     xdebug_register_with_opcode_multi_handler(
         ZEND_ASSIGN,
         Some(
@@ -3173,9 +3173,9 @@ pub unsafe fn xdebug_coverage_rinit() {
                ,
         ),
     );
-    xdebug_globals.globals.coverage.dead_code_analysis_tracker_offset = zend_xdebug_cc_run_offset;
+    xdebug_globals.globals.coverage.dead_code_analysis_tracker_offset = zend_xdebug_cc_run_offset.get();
     xdebug_globals.globals.coverage.dead_code_last_start_id = 1 as ::core::ffi::c_long;
-    xdebug_globals.globals.coverage.code_coverage_filter_offset = zend_xdebug_filter_offset
+    xdebug_globals.globals.coverage.code_coverage_filter_offset = zend_xdebug_filter_offset.get()
         as ::core::ffi::c_long;
     xdebug_globals.globals.coverage.previous_filename = ::core::ptr::null_mut::<
         zend_string,

@@ -56,7 +56,7 @@ pub const DAYS_PER_YEAR: ::core::ffi::c_int = 365 as ::core::ffi::c_int;
 pub const DAYS_PER_ERA: ::core::ffi::c_int = 146097 as ::core::ffi::c_int;
 pub const YEARS_PER_ERA: ::core::ffi::c_int = 400 as ::core::ffi::c_int;
 pub const HINNANT_EPOCH_SHIFT: ::core::ffi::c_int = 719468 as ::core::ffi::c_int;
-static mut days_in_month_leap: [::core::ffi::c_int; 13] = [
+static days_in_month_leap: php_zend_helpers::SyncCell<[::core::ffi::c_int; 13]> = php_zend_helpers::SyncCell::new([
     31 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
     29 as ::core::ffi::c_int,
@@ -70,8 +70,8 @@ static mut days_in_month_leap: [::core::ffi::c_int; 13] = [
     31 as ::core::ffi::c_int,
     30 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
-];
-static mut days_in_month: [::core::ffi::c_int; 13] = [
+]);
+static days_in_month: php_zend_helpers::SyncCell<[::core::ffi::c_int; 13]> = php_zend_helpers::SyncCell::new([
     31 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
     28 as ::core::ffi::c_int,
@@ -85,7 +85,7 @@ static mut days_in_month: [::core::ffi::c_int; 13] = [
     31 as ::core::ffi::c_int,
     30 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
-];
+]);
 fn do_range_limit(
     mut start: timelib_sll,
     mut end: timelib_sll,
@@ -141,9 +141,9 @@ unsafe fn do_range_limit_days_relative(
                     || year % 400 as timelib_sll == 0 as timelib_sll))
                 as ::core::ffi::c_int as timelib_sll;
             days = (if php_zend_type_core::value_is_nonzero(leapyear) {
-                days_in_month_leap[month as usize]
+                days_in_month_leap.get()[month as usize]
             } else {
-                days_in_month[month as usize]
+                days_in_month.get()[month as usize]
             }) as timelib_sll;
             *d += days;
             *m -= 1;
@@ -155,9 +155,9 @@ unsafe fn do_range_limit_days_relative(
                     || year % 400 as timelib_sll == 0 as timelib_sll))
                 as ::core::ffi::c_int as timelib_sll;
             days = (if php_zend_type_core::value_is_nonzero(leapyear) {
-                days_in_month_leap[month as usize]
+                days_in_month_leap.get()[month as usize]
             } else {
-                days_in_month[month as usize]
+                days_in_month.get()[month as usize]
             }) as timelib_sll;
             *d += days;
             *m -= 1;
@@ -187,9 +187,9 @@ unsafe fn do_range_limit_days(
             || *y % 400 as timelib_sll == 0 as timelib_sll)) as ::core::ffi::c_int
         as timelib_sll;
     days_per_month_current_year = if php_zend_type_core::value_is_nonzero(leapyear) {
-        &raw mut days_in_month_leap as *mut ::core::ffi::c_int
+        days_in_month_leap.as_ptr() as *mut ::core::ffi::c_int
     } else {
-        &raw mut days_in_month as *mut ::core::ffi::c_int
+        days_in_month.as_ptr() as *mut ::core::ffi::c_int
     };
     while *d <= 0 as timelib_sll && *m > 0 as timelib_sll {
         previous_month = *m - 1 as timelib_sll;
@@ -204,9 +204,9 @@ unsafe fn do_range_limit_days(
                 || previous_year % 400 as timelib_sll == 0 as timelib_sll))
             as ::core::ffi::c_int as timelib_sll;
         days_in_previous_month = (if php_zend_type_core::value_is_nonzero(leapyear) {
-            days_in_month_leap[previous_month as usize]
+            days_in_month_leap.get()[previous_month as usize]
         } else {
-            days_in_month[previous_month as usize]
+            days_in_month.get()[previous_month as usize]
         }) as timelib_sll;
         *d += days_in_previous_month;
         *m -= 1;

@@ -59,7 +59,7 @@ static mut poll_module: fpm_event_module_s = {
 };
 static mut pollfds: *mut pollfd = ::core::ptr::null::<pollfd>() as *mut pollfd;
 static mut active_pollfds: *mut pollfd = ::core::ptr::null::<pollfd>() as *mut pollfd;
-static mut npollfds: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static npollfds: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static mut next_free_slot: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub fn fpm_event_poll_module() -> *mut fpm_event_module_s {
     return &raw mut poll_module;
@@ -115,7 +115,7 @@ unsafe fn fpm_event_poll_init(
         0 as ::core::ffi::c_int,
         (::core::mem::size_of::<pollfd>() as size_t).wrapping_mul(max as size_t),
     );
-    npollfds = max;
+    npollfds.set(max);
     return 0 as ::core::ffi::c_int;
 }
 unsafe fn fpm_event_poll_clean() -> ::core::ffi::c_int {
@@ -127,7 +127,7 @@ unsafe fn fpm_event_poll_clean() -> ::core::ffi::c_int {
         free(active_pollfds as *mut ::core::ffi::c_void);
         active_pollfds = ::core::ptr::null_mut::<pollfd>();
     }
-    npollfds = 0 as ::core::ffi::c_int;
+    npollfds.set(0 as ::core::ffi::c_int);
     return 0 as ::core::ffi::c_int;
 }
 unsafe fn fpm_event_poll_wait(
@@ -136,14 +136,14 @@ unsafe fn fpm_event_poll_wait(
 ) -> ::core::ffi::c_int {
     let mut ret: ::core::ffi::c_int = 0;
     let mut q: *mut fpm_event_queue_s = ::core::ptr::null_mut::<fpm_event_queue_s>();
-    if npollfds > 0 as ::core::ffi::c_int {
+    if npollfds.get() > 0 as ::core::ffi::c_int {
         memcpy(
             active_pollfds as *mut ::core::ffi::c_void,
             pollfds as *const ::core::ffi::c_void,
-            (::core::mem::size_of::<pollfd>() as size_t).wrapping_mul(npollfds as size_t),
+            (::core::mem::size_of::<pollfd>() as size_t).wrapping_mul(npollfds.get() as size_t),
         );
     }
-    ret = poll(active_pollfds, npollfds as nfds_t, timeout as ::core::ffi::c_int);
+    ret = poll(active_pollfds, npollfds.get() as nfds_t, timeout as ::core::ffi::c_int);
     if ret == -(1 as ::core::ffi::c_int) {
         if *__errno_location() != EINTR {
             zlog_ex(
@@ -160,7 +160,7 @@ unsafe fn fpm_event_poll_wait(
         q = queue;
         while php_zend_type_core::ptr_is_present(q.is_null()) {
             if php_zend_type_core::ptr_is_present((*q).ev.is_null()) && (*(*q).ev).index >= 0 as ::core::ffi::c_int
-                && (*(*q).ev).index < npollfds
+                && (*(*q).ev).index < npollfds.get()
                 && (*(*q).ev).fd
                     == (*active_pollfds.offset((*(*q).ev).index as isize)).fd
             {
@@ -187,13 +187,13 @@ unsafe fn fpm_event_poll_add(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
         let fresh0 = next_free_slot;
         next_free_slot = next_free_slot + 1;
         (*ev).index = fresh0;
-        if next_free_slot >= npollfds {
+        if next_free_slot >= npollfds.get() {
             next_free_slot = 0 as ::core::ffi::c_int;
         }
         return 0 as ::core::ffi::c_int;
     }
     i = 0 as ::core::ffi::c_int;
-    while i < npollfds {
+    while i < npollfds.get() {
         if (*pollfds.offset(i as isize)).fd != -(1 as ::core::ffi::c_int) {
             i += 1;
         } else {
@@ -202,7 +202,7 @@ unsafe fn fpm_event_poll_add(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
             let fresh1 = next_free_slot;
             next_free_slot = next_free_slot + 1;
             (*ev).index = fresh1;
-            if next_free_slot >= npollfds {
+            if next_free_slot >= npollfds.get() {
                 next_free_slot = 0 as ::core::ffi::c_int;
             }
             return 0 as ::core::ffi::c_int;
@@ -222,7 +222,7 @@ unsafe fn fpm_event_poll_remove(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;
-    if (*ev).index >= 0 as ::core::ffi::c_int && (*ev).index < npollfds
+    if (*ev).index >= 0 as ::core::ffi::c_int && (*ev).index < npollfds.get()
         && (*pollfds.offset((*ev).index as isize)).fd == (*ev).fd
     {
         next_free_slot = (*ev).index;
@@ -232,7 +232,7 @@ unsafe fn fpm_event_poll_remove(
         return 0 as ::core::ffi::c_int;
     }
     i = 0 as ::core::ffi::c_int;
-    while i < npollfds {
+    while i < npollfds.get() {
         if (*pollfds.offset(i as isize)).fd != (*ev).fd {
             i += 1;
         } else {

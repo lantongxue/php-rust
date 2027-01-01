@@ -1011,7 +1011,7 @@ use php_zend_helpers::zend_add_function_attribute;
 
 use php_zend_helpers::zend_add_parameter_attribute;
 
-static mut le_pconn: ::core::ffi::c_int = 0;
+static le_pconn: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static odbc_connection_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -1105,7 +1105,7 @@ unsafe fn _close_pconn_with_res(
 }
 unsafe fn _close_pconn(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut le: *mut zend_resource = (*zv).value.res;
-    if (*le).type_0 == le_pconn {
+    if (*le).type_0 == le_pconn.get() {
         return ZEND_HASH_APPLY_REMOVE
     } else {
         return ZEND_HASH_APPLY_KEEP
@@ -1732,12 +1732,12 @@ pub unsafe fn zm_startup_odbc(
     // per-request MINIT; the odbc ini table (7 entries)
     // registers Once in the harness INI_INIT, like the other
     // extensions.
-    le_pconn = zend_register_list_destructors_ex(
+    le_pconn.set(zend_register_list_destructors_ex(
         None,
         Some(_close_odbc_pconn),
         b"odbc link persistent\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     odbc_module_entry.type_0 = type_0 as ::core::ffi::c_uchar;
     register_odbc_symbols(module_number);
     odbc_connection_ce.set(register_class_Odbc_Connection());
@@ -5988,7 +5988,7 @@ pub unsafe fn odbc_do_connect(
                         hashed_details,
                         hashed_details_len,
                         db_conn as *mut ::core::ffi::c_void,
-                        le_pconn,
+                        le_pconn.get(),
                     )
                     .is_null()
                 {

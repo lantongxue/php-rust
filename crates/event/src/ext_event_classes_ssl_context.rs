@@ -366,7 +366,7 @@ unsafe fn verify_callback(
     >();
     ssl = X509_STORE_CTX_get_ex_data(ctx, SSL_get_ex_data_X509_STORE_CTX_idx())
         as *mut SSL;
-    ectx = SSL_get_ex_data(ssl, php_event_ssl_data_index)
+    ectx = SSL_get_ex_data(ssl, php_event_ssl_data_index.get())
         as *mut php_event_ssl_context_t;
     X509_STORE_CTX_get_current_cert(ctx);
     err = X509_STORE_CTX_get_error(ctx);

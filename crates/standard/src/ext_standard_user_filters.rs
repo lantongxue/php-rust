@@ -605,8 +605,8 @@ use php_zend_helpers::php_stream_zend_parse_arg_into_stream;
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_BRIGADE_RES_NAME: [::core::ffi::c_char; 26] = { const __S: &[u8; 26] = b"userfilter.bucket brigade\0"; let mut __a = [0 as ::core::ffi::c_char; 26]; let mut __i = 0usize; while __i < 26 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_STREAM_BUCKET_RES_NAME: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"userfilter.bucket\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut le_bucket_brigade: ::core::ffi::c_int = 0;
-static mut le_bucket: ::core::ffi::c_int = 0;
+static le_bucket_brigade: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
+static le_bucket: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub unsafe fn zim_php_user_filter_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -671,19 +671,19 @@ pub unsafe fn zm_startup_user_filters(
 ) -> zend_result {
     user_filter_class_entry.set(register_class_php_user_filter());
     stream_bucket_class_entry.set(register_class_StreamBucket());
-    le_bucket_brigade = zend_register_list_destructors_ex(
+    le_bucket_brigade.set(zend_register_list_destructors_ex(
         None,
         None,
         PHP_STREAM_BRIGADE_RES_NAME.as_ptr(),
         module_number,
-    );
-    le_bucket = zend_register_list_destructors_ex(
+    ));
+    le_bucket.set(zend_register_list_destructors_ex(
         Some(php_bucket_dtor),
         None,
         PHP_STREAM_BUCKET_RES_NAME.as_ptr(),
         module_number,
-    );
-    if le_bucket_brigade == FAILURE as ::core::ffi::c_int {
+    ));
+    if le_bucket_brigade.get() == FAILURE as ::core::ffi::c_int {
         return FAILURE;
     }
     register_user_filters_symbols(module_number);
@@ -843,12 +843,12 @@ unsafe fn userfilter_filter(
     let mut __z_1: *mut zval =
         (&raw mut args as *mut zval).offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z_1).value.res =
-        zend_register_resource(buckets_in as *mut ::core::ffi::c_void, le_bucket_brigade);
+        zend_register_resource(buckets_in as *mut ::core::ffi::c_void, le_bucket_brigade.get());
     (*__z_1).u1.type_info = IS_RESOURCE_EX as uint32_t;
     let mut __z_2: *mut zval =
         (&raw mut args as *mut zval).offset(1 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z_2).value.res =
-        zend_register_resource(buckets_out as *mut ::core::ffi::c_void, le_bucket_brigade);
+        zend_register_resource(buckets_out as *mut ::core::ffi::c_void, le_bucket_brigade.get());
     (*__z_2).u1.type_info = IS_RESOURCE_EX as uint32_t;
     if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
         let mut __z_3: *mut zval =
@@ -1253,7 +1253,7 @@ pub unsafe fn zif_stream_bucket_make_writeable(
     brigade = zend_fetch_resource(
         (*zbrigade).value.res,
         PHP_STREAM_BRIGADE_RES_NAME.as_ptr(),
-        le_bucket_brigade,
+        le_bucket_brigade.get(),
     ) as *mut php_stream_bucket_brigade;
     if php_zend_type_core::ptr_is_absent(brigade.is_null()) {
         return;
@@ -1263,7 +1263,7 @@ pub unsafe fn zif_stream_bucket_make_writeable(
         php_zend_type_core::ptr_is_present(bucket.is_null())
     } {
         let mut __z_0: *mut zval = &raw mut zbucket;
-        (*__z_0).value.res = zend_register_resource(bucket as *mut ::core::ffi::c_void, le_bucket);
+        (*__z_0).value.res = zend_register_resource(bucket as *mut ::core::ffi::c_void, le_bucket.get());
         (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
         object_init_ex(return_value, stream_bucket_class_entry.get());
         zend_update_property(
@@ -1426,7 +1426,7 @@ unsafe fn php_stream_bucket_attach(
     brigade = zend_fetch_resource(
         (*zbrigade).value.res,
         PHP_STREAM_BRIGADE_RES_NAME.as_ptr(),
-        le_bucket_brigade,
+        le_bucket_brigade.get(),
     ) as *mut php_stream_bucket_brigade;
     if php_zend_type_core::ptr_is_absent(brigade.is_null()) {
         return;
@@ -1451,7 +1451,7 @@ unsafe fn php_stream_bucket_attach(
     {
         pzbucket = &raw mut (*(*pzbucket).value.ref_0).val as *mut zval;
     }
-    bucket = zend_fetch_resource_ex(pzbucket, PHP_STREAM_BUCKET_RES_NAME.as_ptr(), le_bucket)
+    bucket = zend_fetch_resource_ex(pzbucket, PHP_STREAM_BUCKET_RES_NAME.as_ptr(), le_bucket.get())
         as *mut php_stream_bucket;
     if php_zend_type_core::ptr_is_absent(bucket.is_null()) {
         return;
@@ -1726,7 +1726,7 @@ pub unsafe fn zif_stream_bucket_new(
         (*stream).is_persistent() as uint8_t,
     );
     let mut __z_1: *mut zval = &raw mut zbucket;
-    (*__z_1).value.res = zend_register_resource(bucket as *mut ::core::ffi::c_void, le_bucket);
+    (*__z_1).value.res = zend_register_resource(bucket as *mut ::core::ffi::c_void, le_bucket.get());
     (*__z_1).u1.type_info = IS_RESOURCE_EX as uint32_t;
     object_init_ex(return_value, stream_bucket_class_entry.get());
     zend_update_property(

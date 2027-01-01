@@ -1004,7 +1004,7 @@ static mut event_ssl_context_properties: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-pub static mut php_event_ssl_data_index: ::core::ffi::c_int = 0;
+pub static php_event_ssl_data_index: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static mut event_event_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -8996,7 +8996,7 @@ pub unsafe fn zm_startup_event(
         (OPENSSL_INIT_ADD_ALL_CIPHERS | OPENSSL_INIT_ADD_ALL_DIGESTS) as uint64_t,
         ::core::ptr::null::<OPENSSL_INIT_SETTINGS>(),
     );
-    php_event_ssl_data_index = CRYPTO_get_ex_new_index(
+    php_event_ssl_data_index.set(CRYPTO_get_ex_new_index(
         CRYPTO_EX_INDEX_SSL,
         0 as ::core::ffi::c_long,
         b"PHP EventSslContext index\0" as *const u8 as *const ::core::ffi::c_char
@@ -9004,7 +9004,7 @@ pub unsafe fn zm_startup_event(
         None,
         None,
         None,
-    );
+    ));
     event_set_fatal_callback(
         Some(fatal_error_cb),
     );

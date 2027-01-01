@@ -373,8 +373,7 @@ use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-static mut registered_zend_ini_directives: *mut HashTable =
-    ::core::ptr::null::<HashTable>() as *mut HashTable;
+static registered_zend_ini_directives: php_zend_helpers::SyncCell<*mut HashTable> = php_zend_helpers::SyncCell::new(::core::ptr::null::<HashTable>() as *mut HashTable);
 #[inline]
 fn zend_is_whitespace(mut c: ::core::ffi::c_char) -> bool {
     return c as ::core::ffi::c_int == ' ' as i32
@@ -456,13 +455,12 @@ unsafe fn free_ini_entry(mut zv: *mut zval) {
     free(entry as *mut ::core::ffi::c_void);
 }
 pub unsafe fn zend_ini_startup() {
-    registered_zend_ini_directives =
-        malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
-    executor_globals.ini_directives = registered_zend_ini_directives;
+    registered_zend_ini_directives.set(malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable);
+    executor_globals.ini_directives = registered_zend_ini_directives.get();
     executor_globals.modified_ini_directives = ::core::ptr::null_mut::<HashTable>();
     executor_globals.error_reporting_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     _zend_hash_init(
-        registered_zend_ini_directives,
+        registered_zend_ini_directives.get(),
         128 as uint32_t,
         Some(free_ini_entry),
         true,
@@ -618,7 +616,7 @@ pub unsafe fn zend_register_ini_entries_ex(
 ) -> zend_result {
     let mut p: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     let mut default_value: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut directives: *mut HashTable = registered_zend_ini_directives;
+    let mut directives: *mut HashTable = registered_zend_ini_directives.get();
     while crate::zend_type_core::ptr_is_present((*ini_entry).name.is_null()) {
         p = (if true {
             __zend_malloc(::core::mem::size_of::<zend_ini_entry>() as size_t)
@@ -811,7 +809,7 @@ pub unsafe fn zend_unregister_ini_entries_ex(
     if module_type == MODULE_TEMPORARY {
         ini_directives = executor_globals.ini_directives;
     } else {
-        ini_directives = registered_zend_ini_directives;
+        ini_directives = registered_zend_ini_directives.get();
     }
     zend_hash_apply_with_argument(
         ini_directives,

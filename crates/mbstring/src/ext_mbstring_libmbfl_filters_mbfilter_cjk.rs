@@ -2152,8 +2152,8 @@ unsafe fn mbfl_filt_conv_2022jp_mobile_wchar(
                     }
                 }
                 if w == 0 as ::core::ffi::c_int {
-                    if s >= cp932ext1_ucs_table_min && s < cp932ext1_ucs_table_max {
-                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min) as usize]
+                    if s >= cp932ext1_ucs_table_min.get() && s < cp932ext1_ucs_table_max {
+                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min.get()) as usize]
                             as ::core::ffi::c_int;
                     } else if s >= 0 as ::core::ffi::c_int && s < jisx0208_ucs_table_size {
                         w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_int;
@@ -2444,7 +2444,7 @@ unsafe fn mbfl_filt_conv_wchar_2022jp_mobile(
     {
         s1 = -(1 as ::core::ffi::c_int);
         c1 = 0 as ::core::ffi::c_int;
-        while c1 < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min {
+        while c1 < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get() {
             if c == cp932ext1_ucs_table[c1 as usize] as ::core::ffi::c_int {
                 s1 = ((c1 / 94 as ::core::ffi::c_int + 0x2d as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int)
@@ -2803,11 +2803,11 @@ unsafe fn mb_iso2022jp_kddi_to_wchar(
                         }
                     }
                     if php_zend_type_core::value_is_zero(w) {
-                        if s >= cp932ext1_ucs_table_min as ::core::ffi::c_uint
+                        if s >= cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint
                             && s < cp932ext1_ucs_table_max as ::core::ffi::c_uint
                         {
                             w = cp932ext1_ucs_table[s
-                                .wrapping_sub(cp932ext1_ucs_table_min as ::core::ffi::c_uint)
+                                .wrapping_sub(cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint)
                                 as usize] as uint32_t;
                         } else if s < jisx0208_ucs_table_size as ::core::ffi::c_uint {
                             w = jisx0208_ucs_table[s as usize] as uint32_t;
@@ -3074,7 +3074,7 @@ unsafe fn mb_wchar_to_iso2022jp_kddi(
         if php_zend_type_core::value_is_zero(s) || s >= 0xa1a1 as ::core::ffi::c_uint {
             s = 0 as ::core::ffi::c_uint;
             let mut i_3: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-            while i_3 < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min {
+            while i_3 < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get() {
                 if w == cp932ext1_ucs_table[i_3 as usize] as uint32_t {
                     s = (((i_3 / 94 as ::core::ffi::c_int + 0x2d as ::core::ffi::c_int)
                         << 8 as ::core::ffi::c_int)
@@ -5165,16 +5165,16 @@ unsafe fn mbfl_filt_conv_cp5022x_wchar(
                     s = (c1 - 0x21 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int + c
                         - 0x21 as ::core::ffi::c_int;
                     if (*filter).status == 0x80 as ::core::ffi::c_int {
-                        if s >= cp932ext1_ucs_table_min && s < cp932ext1_ucs_table_max {
-                            w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min) as usize]
+                        if s >= cp932ext1_ucs_table_min.get() && s < cp932ext1_ucs_table_max {
+                            w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min.get()) as usize]
                                 as ::core::ffi::c_int;
                         } else if s >= 0 as ::core::ffi::c_int && s < jisx0208_ucs_table_size {
                             w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_int;
-                        } else if s >= cp932ext2_ucs_table_min && s < cp932ext2_ucs_table_max {
-                            w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min) as usize]
+                        } else if s >= cp932ext2_ucs_table_min.get() && s < cp932ext2_ucs_table_max {
+                            w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min.get()) as usize]
                                 as ::core::ffi::c_int;
-                        } else if s >= cp932ext3_ucs_table_min && s < cp932ext3_ucs_table_max {
-                            w = cp932ext3_ucs_table[(s - cp932ext3_ucs_table_min) as usize]
+                        } else if s >= cp932ext3_ucs_table_min.get() && s < cp932ext3_ucs_table_max {
+                            w = cp932ext3_ucs_table[(s - cp932ext3_ucs_table_min.get()) as usize]
                                 as ::core::ffi::c_int;
                         } else if s >= 94 as ::core::ffi::c_int * 94 as ::core::ffi::c_int
                             && s < 114 as ::core::ffi::c_int * 94 as ::core::ffi::c_int
@@ -6247,8 +6247,8 @@ unsafe fn mbfl_filt_conv_wchar_cp50221(
         let mut i: ::core::ffi::c_int = 0;
         s = -(1 as ::core::ffi::c_int);
         i = 0 as ::core::ffi::c_int;
-        while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min {
-            let oh: ::core::ffi::c_int = cp932ext1_ucs_table_min / 94 as ::core::ffi::c_int;
+        while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get() {
+            let oh: ::core::ffi::c_int = cp932ext1_ucs_table_min.get() / 94 as ::core::ffi::c_int;
             if c == cp932ext1_ucs_table[i as usize] as ::core::ffi::c_int {
                 s = ((i / 94 as ::core::ffi::c_int + oh + 0x21 as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int)
@@ -6259,9 +6259,9 @@ unsafe fn mbfl_filt_conv_wchar_cp50221(
             }
         }
         if s < 0 as ::core::ffi::c_int {
-            let oh_0: ::core::ffi::c_int = cp932ext2_ucs_table_min / 94 as ::core::ffi::c_int;
+            let oh_0: ::core::ffi::c_int = cp932ext2_ucs_table_min.get() / 94 as ::core::ffi::c_int;
             let cp932ext2_ucs_table_size: ::core::ffi::c_int =
-                cp932ext2_ucs_table_max - cp932ext2_ucs_table_min;
+                cp932ext2_ucs_table_max - cp932ext2_ucs_table_min.get();
             i = 0 as ::core::ffi::c_int;
             while i < cp932ext2_ucs_table_size {
                 if c == cp932ext2_ucs_table[i as usize] as ::core::ffi::c_int {
@@ -6537,8 +6537,8 @@ unsafe fn mbfl_filt_conv_wchar_cp50222(
         let mut i: ::core::ffi::c_int = 0;
         s = -(1 as ::core::ffi::c_int);
         i = 0 as ::core::ffi::c_int;
-        while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min {
-            let oh: ::core::ffi::c_int = cp932ext1_ucs_table_min / 94 as ::core::ffi::c_int;
+        while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get() {
+            let oh: ::core::ffi::c_int = cp932ext1_ucs_table_min.get() / 94 as ::core::ffi::c_int;
             if c == cp932ext1_ucs_table[i as usize] as ::core::ffi::c_int {
                 s = ((i / 94 as ::core::ffi::c_int + oh + 0x21 as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int)
@@ -6549,9 +6549,9 @@ unsafe fn mbfl_filt_conv_wchar_cp50222(
             }
         }
         if s <= 0 as ::core::ffi::c_int {
-            let oh_0: ::core::ffi::c_int = cp932ext2_ucs_table_min / 94 as ::core::ffi::c_int;
+            let oh_0: ::core::ffi::c_int = cp932ext2_ucs_table_min.get() / 94 as ::core::ffi::c_int;
             let cp932ext2_ucs_table_size: ::core::ffi::c_int =
-                cp932ext2_ucs_table_max - cp932ext2_ucs_table_min;
+                cp932ext2_ucs_table_max - cp932ext2_ucs_table_min.get();
             i = 0 as ::core::ffi::c_int;
             while i < cp932ext2_ucs_table_size {
                 if c == cp932ext2_ucs_table[i as usize] as ::core::ffi::c_int {
@@ -7027,25 +7027,25 @@ unsafe fn mb_cp5022x_to_wchar(
                         as ::core::ffi::c_uint;
                     let mut w: uint32_t = 0 as uint32_t;
                     if *state == JISX_0208_0 as ::core::ffi::c_uint {
-                        if s >= cp932ext1_ucs_table_min as ::core::ffi::c_uint
+                        if s >= cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint
                             && s < cp932ext1_ucs_table_max as ::core::ffi::c_uint
                         {
                             w = cp932ext1_ucs_table[s
-                                .wrapping_sub(cp932ext1_ucs_table_min as ::core::ffi::c_uint)
+                                .wrapping_sub(cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint)
                                 as usize] as uint32_t;
                         } else if s < jisx0208_ucs_table_size as ::core::ffi::c_uint {
                             w = jisx0208_ucs_table[s as usize] as uint32_t;
-                        } else if s >= cp932ext2_ucs_table_min as ::core::ffi::c_uint
+                        } else if s >= cp932ext2_ucs_table_min.get() as ::core::ffi::c_uint
                             && s < cp932ext2_ucs_table_max as ::core::ffi::c_uint
                         {
                             w = cp932ext2_ucs_table[s
-                                .wrapping_sub(cp932ext2_ucs_table_min as ::core::ffi::c_uint)
+                                .wrapping_sub(cp932ext2_ucs_table_min.get() as ::core::ffi::c_uint)
                                 as usize] as uint32_t;
-                        } else if s >= cp932ext3_ucs_table_min as ::core::ffi::c_uint
+                        } else if s >= cp932ext3_ucs_table_min.get() as ::core::ffi::c_uint
                             && s < cp932ext3_ucs_table_max as ::core::ffi::c_uint
                         {
                             w = cp932ext3_ucs_table[s
-                                .wrapping_sub(cp932ext3_ucs_table_min as ::core::ffi::c_uint)
+                                .wrapping_sub(cp932ext3_ucs_table_min.get() as ::core::ffi::c_uint)
                                 as usize] as uint32_t;
                         } else if s
                             >= (94 as ::core::ffi::c_int * 94 as ::core::ffi::c_int)
@@ -7147,10 +7147,10 @@ unsafe fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
     }
     if php_zend_type_core::value_is_zero(s) || s >= 0x8080 as ::core::ffi::c_uint {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-        while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min {
+        while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get() {
             if w == cp932ext1_ucs_table[i as usize] as uint32_t {
                 return (((i / 94 as ::core::ffi::c_int
-                    + cp932ext1_ucs_table_min / 94 as ::core::ffi::c_int
+                    + cp932ext1_ucs_table_min.get() / 94 as ::core::ffi::c_int
                     + 0x21 as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int)
                     + i % 94 as ::core::ffi::c_int
@@ -7159,10 +7159,10 @@ unsafe fn lookup_wchar(mut w: uint32_t) -> ::core::ffi::c_uint {
             i += 1;
         }
         let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-        while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min {
+        while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min.get() {
             if w == cp932ext2_ucs_table[i_0 as usize] as uint32_t {
                 return (((i_0 / 94 as ::core::ffi::c_int
-                    + cp932ext2_ucs_table_min / 94 as ::core::ffi::c_int
+                    + cp932ext2_ucs_table_min.get() / 94 as ::core::ffi::c_int
                     + 0x21 as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int)
                     + i_0 % 94 as ::core::ffi::c_int
@@ -7838,13 +7838,13 @@ unsafe fn mbfl_filt_conv_2022jpms_wchar(
                         }
                     }
                     if w == 0 as ::core::ffi::c_int {
-                        if s >= cp932ext1_ucs_table_min && s < cp932ext1_ucs_table_max {
-                            w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min) as usize]
+                        if s >= cp932ext1_ucs_table_min.get() && s < cp932ext1_ucs_table_max {
+                            w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min.get()) as usize]
                                 as ::core::ffi::c_int;
                         } else if s >= 0 as ::core::ffi::c_int && s < jisx0208_ucs_table_size {
                             w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_int;
-                        } else if s >= cp932ext2_ucs_table_min && s < cp932ext2_ucs_table_max {
-                            w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min) as usize]
+                        } else if s >= cp932ext2_ucs_table_min.get() && s < cp932ext2_ucs_table_max {
+                            w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min.get()) as usize]
                                 as ::core::ffi::c_int;
                         }
                     }
@@ -8192,7 +8192,7 @@ unsafe fn mbfl_filt_conv_wchar_2022jpms(
     {
         s1 = -(1 as ::core::ffi::c_int);
         c1 = 0 as ::core::ffi::c_int;
-        while c1 < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min {
+        while c1 < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get() {
             if c == cp932ext1_ucs_table[c1 as usize] as ::core::ffi::c_int {
                 s1 = ((c1 / 94 as ::core::ffi::c_int + 0x2d as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int)
@@ -8205,7 +8205,7 @@ unsafe fn mbfl_filt_conv_wchar_2022jpms(
         }
         if s1 <= 0 as ::core::ffi::c_int {
             c1 = 0 as ::core::ffi::c_int;
-            while c1 < cp932ext3_ucs_table_max - cp932ext3_ucs_table_min {
+            while c1 < cp932ext3_ucs_table_max - cp932ext3_ucs_table_min.get() {
                 if c == cp932ext3_ucs_table[c1 as usize] as ::core::ffi::c_int {
                     s1 = cp932ext3_cp932ext2_jis(c1);
                     break;
@@ -8608,20 +8608,20 @@ unsafe fn mb_iso2022jpms_to_wchar(
                             }
                         }
                         if php_zend_type_core::value_is_zero(w) {
-                            if s >= cp932ext1_ucs_table_min as ::core::ffi::c_uint
+                            if s >= cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint
                                 && s < cp932ext1_ucs_table_max as ::core::ffi::c_uint
                             {
                                 w = cp932ext1_ucs_table[s
-                                    .wrapping_sub(cp932ext1_ucs_table_min as ::core::ffi::c_uint)
+                                    .wrapping_sub(cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint)
                                     as usize]
                                     as ::core::ffi::c_uint;
                             } else if s < jisx0208_ucs_table_size as ::core::ffi::c_uint {
                                 w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_uint;
-                            } else if s >= cp932ext2_ucs_table_min as ::core::ffi::c_uint
+                            } else if s >= cp932ext2_ucs_table_min.get() as ::core::ffi::c_uint
                                 && s < cp932ext2_ucs_table_max as ::core::ffi::c_uint
                             {
                                 w = cp932ext2_ucs_table[s
-                                    .wrapping_sub(cp932ext2_ucs_table_min as ::core::ffi::c_uint)
+                                    .wrapping_sub(cp932ext2_ucs_table_min.get() as ::core::ffi::c_uint)
                                     as usize]
                                     as ::core::ffi::c_uint;
                             }
@@ -8742,7 +8742,7 @@ unsafe fn mb_wchar_to_iso2022jpms(
         }
         if php_zend_type_core::value_is_zero(s) && php_zend_type_core::value_is_nonzero(w) {
             let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-            while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min {
+            while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get() {
                 if w == cp932ext1_ucs_table[i as usize] as uint32_t {
                     s = (((i / 94 as ::core::ffi::c_int + 0x2d as ::core::ffi::c_int)
                         << 8 as ::core::ffi::c_int)
@@ -8756,7 +8756,7 @@ unsafe fn mb_wchar_to_iso2022jpms(
             }
             if php_zend_type_core::value_is_zero(s) {
                 let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-                while i_0 < cp932ext3_ucs_table_max - cp932ext3_ucs_table_min {
+                while i_0 < cp932ext3_ucs_table_max - cp932ext3_ucs_table_min.get() {
                     if w == cp932ext3_ucs_table[i_0 as usize] as uint32_t {
                         s = cp932ext3_cp932ext2_jis(i_0) as ::core::ffi::c_uint;
                         break;
@@ -12141,7 +12141,7 @@ unsafe fn mbfl_filt_conv_wchar_sjis_mac(
                 }
                 if s1 <= 0 as ::core::ffi::c_int {
                     i = 0 as ::core::ffi::c_int;
-                    while i < wchar2sjis_mac_wchar_tbl_len {
+                    while i < wchar2sjis_mac_wchar_tbl_len.get() {
                         if c == wchar2sjis_mac_wchar_tbl[i as usize]
                             [0 as ::core::ffi::c_int as usize]
                             as ::core::ffi::c_int
@@ -12977,7 +12977,7 @@ unsafe fn mb_wchar_to_sjismac(
                                             _ => {
                                                 let mut i_4: ::core::ffi::c_int =
                                                     0 as ::core::ffi::c_int;
-                                                while i_4 < wchar2sjis_mac_wchar_tbl_len {
+                                                while i_4 < wchar2sjis_mac_wchar_tbl_len.get() {
                                                     if w == wchar2sjis_mac_wchar_tbl[i_4 as usize]
                                                         [0 as ::core::ffi::c_int as usize]
                                                         as uint32_t
@@ -13683,13 +13683,13 @@ unsafe fn mbfl_filt_conv_sjis_mobile_wchar(
                     }
                 }
                 if w == 0 as ::core::ffi::c_int {
-                    if s >= cp932ext1_ucs_table_min && s < cp932ext1_ucs_table_max {
-                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min) as usize]
+                    if s >= cp932ext1_ucs_table_min.get() && s < cp932ext1_ucs_table_max {
+                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min.get()) as usize]
                             as ::core::ffi::c_int;
                     } else if s >= 0 as ::core::ffi::c_int && s < jisx0208_ucs_table_size {
                         w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_int;
-                    } else if s >= cp932ext2_ucs_table_min && s < cp932ext2_ucs_table_max {
-                        w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min) as usize]
+                    } else if s >= cp932ext2_ucs_table_min.get() && s < cp932ext2_ucs_table_max {
+                        w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min.get()) as usize]
                             as ::core::ffi::c_int;
                     }
                     if (*filter).from == &raw const mbfl_encoding_sjis_docomo as *const _
@@ -13748,8 +13748,8 @@ unsafe fn mbfl_filt_conv_sjis_mobile_wchar(
                         }
                     }
                     if w == 0 as ::core::ffi::c_int {
-                        if s >= cp932ext3_ucs_table_min && s < cp932ext3_ucs_table_max {
-                            w = cp932ext3_ucs_table[(s - cp932ext3_ucs_table_min) as usize]
+                        if s >= cp932ext3_ucs_table_min.get() && s < cp932ext3_ucs_table_max {
+                            w = cp932ext3_ucs_table[(s - cp932ext3_ucs_table_min.get()) as usize]
                                 as ::core::ffi::c_int;
                         } else if s >= 94 as ::core::ffi::c_int * 94 as ::core::ffi::c_int
                             && s < 114 as ::core::ffi::c_int * 94 as ::core::ffi::c_int
@@ -13979,7 +13979,7 @@ unsafe fn mbfl_filt_conv_wchar_sjis_mobile(
     {
         s1 = -(1 as ::core::ffi::c_int);
         c1 = 0 as ::core::ffi::c_int;
-        while c1 < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min {
+        while c1 < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get() {
             if c == cp932ext1_ucs_table[c1 as usize] as ::core::ffi::c_int {
                 s1 = ((c1 / 94 as ::core::ffi::c_int + 0x2d as ::core::ffi::c_int)
                     << 8 as ::core::ffi::c_int)
@@ -13992,7 +13992,7 @@ unsafe fn mbfl_filt_conv_wchar_sjis_mobile(
         }
         if s1 <= 0 as ::core::ffi::c_int {
             c1 = 0 as ::core::ffi::c_int;
-            while c1 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min {
+            while c1 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min.get() {
                 if c == cp932ext2_ucs_table[c1 as usize] as ::core::ffi::c_int {
                     s1 = ((c1 / 94 as ::core::ffi::c_int + 0x79 as ::core::ffi::c_int)
                         << 8 as ::core::ffi::c_int)
@@ -14455,25 +14455,25 @@ unsafe fn mb_sjis_docomo_to_wchar(
                     out = out.offset(1);
                     *fresh224 = snd as uint32_t;
                 }
-            } else if w >= cp932ext1_ucs_table_min as uint32_t
+            } else if w >= cp932ext1_ucs_table_min.get() as uint32_t
                 && w < cp932ext1_ucs_table_max as uint32_t
             {
                 w = cp932ext1_ucs_table
-                    [w.wrapping_sub(cp932ext1_ucs_table_min as uint32_t) as usize]
+                    [w.wrapping_sub(cp932ext1_ucs_table_min.get() as uint32_t) as usize]
                     as uint32_t;
             } else if w < jisx0208_ucs_table_size as uint32_t {
                 w = jisx0208_ucs_table[w as usize] as uint32_t;
-            } else if w >= cp932ext2_ucs_table_min as uint32_t
+            } else if w >= cp932ext2_ucs_table_min.get() as uint32_t
                 && w < cp932ext2_ucs_table_max as uint32_t
             {
                 w = cp932ext2_ucs_table
-                    [w.wrapping_sub(cp932ext2_ucs_table_min as uint32_t) as usize]
+                    [w.wrapping_sub(cp932ext2_ucs_table_min.get() as uint32_t) as usize]
                     as uint32_t;
-            } else if w >= cp932ext3_ucs_table_min as uint32_t
+            } else if w >= cp932ext3_ucs_table_min.get() as uint32_t
                 && w < cp932ext3_ucs_table_max as uint32_t
             {
                 w = cp932ext3_ucs_table
-                    [w.wrapping_sub(cp932ext3_ucs_table_min as uint32_t) as usize]
+                    [w.wrapping_sub(cp932ext3_ucs_table_min.get() as uint32_t) as usize]
                     as uint32_t;
             } else if w >= (94 as ::core::ffi::c_int * 94 as ::core::ffi::c_int) as uint32_t
                 && w < (114 as ::core::ffi::c_int * 94 as ::core::ffi::c_int) as uint32_t
@@ -14618,7 +14618,7 @@ unsafe fn mb_wchar_to_sjis_docomo(
                             s = 0 as ::core::ffi::c_uint;
                             let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                             loop {
-                                if !(i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min) {
+                                if !(i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get()) {
                                     current_block = 10150597327160359210;
                                     break;
                                 }
@@ -14639,7 +14639,7 @@ unsafe fn mb_wchar_to_sjis_docomo(
                                 9875374748819450746 => {}
                                 _ => {
                                     let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-                                    while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min {
+                                    while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min.get() {
                                         if w == cp932ext2_ucs_table[i_0 as usize] as uint32_t {
                                             s = (((i_0 / 94 as ::core::ffi::c_int
                                                 + 0x79 as ::core::ffi::c_int)
@@ -14926,25 +14926,25 @@ unsafe fn mb_sjis_kddi_to_wchar(
                     out = out.offset(1);
                     *fresh271 = snd as uint32_t;
                 }
-            } else if w >= cp932ext1_ucs_table_min as uint32_t
+            } else if w >= cp932ext1_ucs_table_min.get() as uint32_t
                 && w < cp932ext1_ucs_table_max as uint32_t
             {
                 w = cp932ext1_ucs_table
-                    [w.wrapping_sub(cp932ext1_ucs_table_min as uint32_t) as usize]
+                    [w.wrapping_sub(cp932ext1_ucs_table_min.get() as uint32_t) as usize]
                     as uint32_t;
             } else if w < jisx0208_ucs_table_size as uint32_t {
                 w = jisx0208_ucs_table[w as usize] as uint32_t;
-            } else if w >= cp932ext2_ucs_table_min as uint32_t
+            } else if w >= cp932ext2_ucs_table_min.get() as uint32_t
                 && w < cp932ext2_ucs_table_max as uint32_t
             {
                 w = cp932ext2_ucs_table
-                    [w.wrapping_sub(cp932ext2_ucs_table_min as uint32_t) as usize]
+                    [w.wrapping_sub(cp932ext2_ucs_table_min.get() as uint32_t) as usize]
                     as uint32_t;
-            } else if w >= cp932ext3_ucs_table_min as uint32_t
+            } else if w >= cp932ext3_ucs_table_min.get() as uint32_t
                 && w < cp932ext3_ucs_table_max as uint32_t
             {
                 w = cp932ext3_ucs_table
-                    [w.wrapping_sub(cp932ext3_ucs_table_min as uint32_t) as usize]
+                    [w.wrapping_sub(cp932ext3_ucs_table_min.get() as uint32_t) as usize]
                     as uint32_t;
             } else if w >= (94 as ::core::ffi::c_int * 94 as ::core::ffi::c_int) as uint32_t
                 && w < (114 as ::core::ffi::c_int * 94 as ::core::ffi::c_int) as uint32_t
@@ -15089,7 +15089,7 @@ unsafe fn mb_wchar_to_sjis_kddi(
                             s = 0 as ::core::ffi::c_uint;
                             let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                             loop {
-                                if !(i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min) {
+                                if !(i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get()) {
                                     current_block = 10150597327160359210;
                                     break;
                                 }
@@ -15110,7 +15110,7 @@ unsafe fn mb_wchar_to_sjis_kddi(
                                 570093861999683072 => {}
                                 _ => {
                                     let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-                                    while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min {
+                                    while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min.get() {
                                         if w == cp932ext2_ucs_table[i_0 as usize] as uint32_t {
                                             s = (((i_0 / 94 as ::core::ffi::c_int
                                                 + 0x79 as ::core::ffi::c_int)
@@ -15617,11 +15617,11 @@ unsafe fn mb_sjis_sb_to_wchar(
                             w_0 = (sjis_mobile_decode_tbl1[c as usize] as ::core::ffi::c_int
                                 + sjis_decode_tbl2[c2_0 as usize] as ::core::ffi::c_int)
                                 as uint32_t;
-                            if w_0 >= cp932ext3_ucs_table_min as uint32_t
+                            if w_0 >= cp932ext3_ucs_table_min.get() as uint32_t
                                 && w_0 < cp932ext3_ucs_table_max as uint32_t
                             {
                                 w_0 = cp932ext3_ucs_table
-                                    [w_0.wrapping_sub(cp932ext3_ucs_table_min as uint32_t) as usize]
+                                    [w_0.wrapping_sub(cp932ext3_ucs_table_min.get() as uint32_t) as usize]
                                     as uint32_t;
                             } else if w_0
                                 >= (94 as ::core::ffi::c_int * 94 as ::core::ffi::c_int) as uint32_t
@@ -15641,25 +15641,25 @@ unsafe fn mb_sjis_sb_to_wchar(
                             out = out.offset(1);
                             *fresh252 = snd_0 as uint32_t;
                         }
-                    } else if w_0 >= cp932ext1_ucs_table_min as uint32_t
+                    } else if w_0 >= cp932ext1_ucs_table_min.get() as uint32_t
                         && w_0 < cp932ext1_ucs_table_max as uint32_t
                     {
                         w_0 = cp932ext1_ucs_table
-                            [w_0.wrapping_sub(cp932ext1_ucs_table_min as uint32_t) as usize]
+                            [w_0.wrapping_sub(cp932ext1_ucs_table_min.get() as uint32_t) as usize]
                             as uint32_t;
                     } else if w_0 < jisx0208_ucs_table_size as uint32_t {
                         w_0 = jisx0208_ucs_table[w_0 as usize] as uint32_t;
-                    } else if w_0 >= cp932ext2_ucs_table_min as uint32_t
+                    } else if w_0 >= cp932ext2_ucs_table_min.get() as uint32_t
                         && w_0 < cp932ext2_ucs_table_max as uint32_t
                     {
                         w_0 = cp932ext2_ucs_table
-                            [w_0.wrapping_sub(cp932ext2_ucs_table_min as uint32_t) as usize]
+                            [w_0.wrapping_sub(cp932ext2_ucs_table_min.get() as uint32_t) as usize]
                             as uint32_t;
-                    } else if w_0 >= cp932ext3_ucs_table_min as uint32_t
+                    } else if w_0 >= cp932ext3_ucs_table_min.get() as uint32_t
                         && w_0 < cp932ext3_ucs_table_max as uint32_t
                     {
                         w_0 = cp932ext3_ucs_table
-                            [w_0.wrapping_sub(cp932ext3_ucs_table_min as uint32_t) as usize]
+                            [w_0.wrapping_sub(cp932ext3_ucs_table_min.get() as uint32_t) as usize]
                             as uint32_t;
                     } else if w_0
                         >= (94 as ::core::ffi::c_int * 94 as ::core::ffi::c_int) as uint32_t
@@ -15811,7 +15811,7 @@ unsafe fn mb_wchar_to_sjis_sb(
                             s = 0 as ::core::ffi::c_uint;
                             let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                             loop {
-                                if !(i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min) {
+                                if !(i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get()) {
                                     current_block = 10150597327160359210;
                                     break;
                                 }
@@ -15832,7 +15832,7 @@ unsafe fn mb_wchar_to_sjis_sb(
                                 2060283101703358945 => {}
                                 _ => {
                                     let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-                                    while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min {
+                                    while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min.get() {
                                         if w == cp932ext2_ucs_table[i_0 as usize] as uint32_t {
                                             s = (((i_0 / 94 as ::core::ffi::c_int
                                                 + 0x79 as ::core::ffi::c_int)
@@ -16528,16 +16528,16 @@ unsafe fn mbfl_filt_conv_cp932_wchar(
                     }
                 }
                 if w == 0 as ::core::ffi::c_int {
-                    if s >= cp932ext1_ucs_table_min && s < cp932ext1_ucs_table_max {
-                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min) as usize]
+                    if s >= cp932ext1_ucs_table_min.get() && s < cp932ext1_ucs_table_max {
+                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min.get()) as usize]
                             as ::core::ffi::c_int;
                     } else if s >= 0 as ::core::ffi::c_int && s < jisx0208_ucs_table_size {
                         w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_int;
-                    } else if s >= cp932ext2_ucs_table_min && s < cp932ext2_ucs_table_max {
-                        w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min) as usize]
+                    } else if s >= cp932ext2_ucs_table_min.get() && s < cp932ext2_ucs_table_max {
+                        w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min.get()) as usize]
                             as ::core::ffi::c_int;
-                    } else if s >= cp932ext3_ucs_table_min && s < cp932ext3_ucs_table_max {
-                        w = cp932ext3_ucs_table[(s - cp932ext3_ucs_table_min) as usize]
+                    } else if s >= cp932ext3_ucs_table_min.get() && s < cp932ext3_ucs_table_max {
+                        w = cp932ext3_ucs_table[(s - cp932ext3_ucs_table_min.get()) as usize]
                             as ::core::ffi::c_int;
                     } else if s >= 94 as ::core::ffi::c_int * 94 as ::core::ffi::c_int
                         && s < 114 as ::core::ffi::c_int * 94 as ::core::ffi::c_int
@@ -16646,7 +16646,7 @@ unsafe fn mbfl_filt_conv_wchar_cp932(
     {
         s1 = -(1 as ::core::ffi::c_int);
         c1 = 0 as ::core::ffi::c_int;
-        c2 = cp932ext1_ucs_table_max - cp932ext1_ucs_table_min;
+        c2 = cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get();
         while c1 < c2 {
             if c == cp932ext1_ucs_table[c1 as usize] as ::core::ffi::c_int {
                 s1 = ((c1 / 94 as ::core::ffi::c_int + 0x2d as ::core::ffi::c_int)
@@ -16659,7 +16659,7 @@ unsafe fn mbfl_filt_conv_wchar_cp932(
         }
         if s1 <= 0 as ::core::ffi::c_int {
             c1 = 0 as ::core::ffi::c_int;
-            c2 = cp932ext3_ucs_table_max - cp932ext3_ucs_table_min;
+            c2 = cp932ext3_ucs_table_max - cp932ext3_ucs_table_min.get();
             while c1 < c2 {
                 if c == cp932ext3_ucs_table[c1 as usize] as ::core::ffi::c_int {
                     s1 = ((c1 / 94 as ::core::ffi::c_int + 0x93 as ::core::ffi::c_int)
@@ -16841,25 +16841,25 @@ unsafe fn mb_cp932_to_wchar(
                 }
             }
             if w == 0 as ::core::ffi::c_uint {
-                if s >= cp932ext1_ucs_table_min as ::core::ffi::c_uint
+                if s >= cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint
                     && s < cp932ext1_ucs_table_max as ::core::ffi::c_uint
                 {
                     w = cp932ext1_ucs_table
-                        [s.wrapping_sub(cp932ext1_ucs_table_min as ::core::ffi::c_uint) as usize]
+                        [s.wrapping_sub(cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint) as usize]
                         as ::core::ffi::c_uint;
                 } else if s < jisx0208_ucs_table_size as ::core::ffi::c_uint {
                     w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_uint;
-                } else if s >= cp932ext2_ucs_table_min as ::core::ffi::c_uint
+                } else if s >= cp932ext2_ucs_table_min.get() as ::core::ffi::c_uint
                     && s < cp932ext2_ucs_table_max as ::core::ffi::c_uint
                 {
                     w = cp932ext2_ucs_table
-                        [s.wrapping_sub(cp932ext2_ucs_table_min as ::core::ffi::c_uint) as usize]
+                        [s.wrapping_sub(cp932ext2_ucs_table_min.get() as ::core::ffi::c_uint) as usize]
                         as ::core::ffi::c_uint;
-                } else if s >= cp932ext3_ucs_table_min as ::core::ffi::c_uint
+                } else if s >= cp932ext3_ucs_table_min.get() as ::core::ffi::c_uint
                     && s < cp932ext3_ucs_table_max as ::core::ffi::c_uint
                 {
                     w = cp932ext3_ucs_table
-                        [s.wrapping_sub(cp932ext3_ucs_table_min as ::core::ffi::c_uint) as usize]
+                        [s.wrapping_sub(cp932ext3_ucs_table_min.get() as ::core::ffi::c_uint) as usize]
                         as ::core::ffi::c_uint;
                 } else if s
                     >= (94 as ::core::ffi::c_int * 94 as ::core::ffi::c_int) as ::core::ffi::c_uint
@@ -19388,8 +19388,8 @@ unsafe fn mbfl_filt_conv_eucjpwin_wchar(
                     }
                 }
                 if w == 0 as ::core::ffi::c_int {
-                    if s >= cp932ext1_ucs_table_min && s < cp932ext1_ucs_table_max {
-                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min) as usize]
+                    if s >= cp932ext1_ucs_table_min.get() && s < cp932ext1_ucs_table_max {
+                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min.get()) as usize]
                             as ::core::ffi::c_int;
                     } else if s >= 0 as ::core::ffi::c_int && s < jisx0208_ucs_table_size {
                         w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_int;
@@ -19476,7 +19476,7 @@ unsafe fn mbfl_filt_conv_eucjpwin_wchar(
                     n = 0 as ::core::ffi::c_int;
                     while n < cp932ext3_eucjp_table_size {
                         if s == cp932ext3_eucjp_table[n as usize] as ::core::ffi::c_int {
-                            if n < cp932ext3_ucs_table_max - cp932ext3_ucs_table_min {
+                            if n < cp932ext3_ucs_table_max - cp932ext3_ucs_table_min.get() {
                                 w = cp932ext3_ucs_table[n as usize] as ::core::ffi::c_int;
                             }
                             break;
@@ -19585,9 +19585,9 @@ unsafe fn mbfl_filt_conv_wchar_eucjpwin(
         } else {
             s1 = -(1 as ::core::ffi::c_int);
             c1 = 0 as ::core::ffi::c_int;
-            c2 = cp932ext1_ucs_table_max - cp932ext1_ucs_table_min;
+            c2 = cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get();
             while c1 < c2 {
-                let oh: ::core::ffi::c_int = cp932ext1_ucs_table_min / 94 as ::core::ffi::c_int;
+                let oh: ::core::ffi::c_int = cp932ext1_ucs_table_min.get() / 94 as ::core::ffi::c_int;
                 if c == cp932ext1_ucs_table[c1 as usize] as ::core::ffi::c_int {
                     s1 = ((c1 / 94 as ::core::ffi::c_int + oh + 0x21 as ::core::ffi::c_int)
                         << 8 as ::core::ffi::c_int)
@@ -19599,7 +19599,7 @@ unsafe fn mbfl_filt_conv_wchar_eucjpwin(
             }
             if s1 < 0 as ::core::ffi::c_int {
                 c1 = 0 as ::core::ffi::c_int;
-                c2 = cp932ext3_ucs_table_max - cp932ext3_ucs_table_min;
+                c2 = cp932ext3_ucs_table_max - cp932ext3_ucs_table_min.get();
                 while c1 < c2 {
                     if c == cp932ext3_ucs_table[c1 as usize] as ::core::ffi::c_int {
                         if c1 < cp932ext3_eucjp_table_size {
@@ -19774,11 +19774,11 @@ unsafe fn mb_eucjpwin_to_wchar(
                     }
                 }
                 if w == 0 as ::core::ffi::c_uint {
-                    if s >= cp932ext1_ucs_table_min as ::core::ffi::c_uint
+                    if s >= cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint
                         && s < cp932ext1_ucs_table_max as ::core::ffi::c_uint
                     {
                         w = cp932ext1_ucs_table[s
-                            .wrapping_sub(cp932ext1_ucs_table_min as ::core::ffi::c_uint)
+                            .wrapping_sub(cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint)
                             as usize] as ::core::ffi::c_uint;
                     } else if s < jisx0208_ucs_table_size as ::core::ffi::c_uint {
                         w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_uint;
@@ -20013,10 +20013,10 @@ unsafe fn mb_wchar_to_eucjpwin(
                     s = 0x224c as ::core::ffi::c_uint;
                 } else {
                     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-                    while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min {
+                    while i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get() {
                         if cp932ext1_ucs_table[i as usize] as uint32_t == w {
                             s = (((i / 94 as ::core::ffi::c_int
-                                + cp932ext1_ucs_table_min / 94 as ::core::ffi::c_int
+                                + cp932ext1_ucs_table_min.get() / 94 as ::core::ffi::c_int
                                 + 0x21 as ::core::ffi::c_int)
                                 << 8 as ::core::ffi::c_int)
                                 + i % 94 as ::core::ffi::c_int
@@ -20029,7 +20029,7 @@ unsafe fn mb_wchar_to_eucjpwin(
                     }
                     if php_zend_type_core::value_is_zero(s) {
                         let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-                        while i_0 < cp932ext3_ucs_table_max - cp932ext3_ucs_table_min {
+                        while i_0 < cp932ext3_ucs_table_max - cp932ext3_ucs_table_min.get() {
                             if cp932ext3_ucs_table[i_0 as usize] as uint32_t == w {
                                 s = cp932ext3_eucjp_table[i_0 as usize] as ::core::ffi::c_uint;
                                 break;
@@ -20170,13 +20170,13 @@ unsafe fn mbfl_filt_conv_cp51932_wchar(
                     }
                 }
                 if w == 0 as ::core::ffi::c_int {
-                    if s >= cp932ext1_ucs_table_min && s < cp932ext1_ucs_table_max {
-                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min) as usize]
+                    if s >= cp932ext1_ucs_table_min.get() && s < cp932ext1_ucs_table_max {
+                        w = cp932ext1_ucs_table[(s - cp932ext1_ucs_table_min.get()) as usize]
                             as ::core::ffi::c_int;
                     } else if s >= 0 as ::core::ffi::c_int && s < jisx0208_ucs_table_size {
                         w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_int;
-                    } else if s >= cp932ext2_ucs_table_min && s < cp932ext2_ucs_table_max {
-                        w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min) as usize]
+                    } else if s >= cp932ext2_ucs_table_min.get() && s < cp932ext2_ucs_table_max {
+                        w = cp932ext2_ucs_table[(s - cp932ext2_ucs_table_min.get()) as usize]
                             as ::core::ffi::c_int;
                     }
                 }
@@ -20276,7 +20276,7 @@ unsafe fn mbfl_filt_conv_wchar_cp51932(
         } else {
             s1 = -(1 as ::core::ffi::c_int);
             c1 = 0 as ::core::ffi::c_int;
-            c2 = cp932ext1_ucs_table_max - cp932ext1_ucs_table_min;
+            c2 = cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get();
             while c1 < c2 {
                 if c == cp932ext1_ucs_table[c1 as usize] as ::core::ffi::c_int {
                     s1 = ((c1 / 94 as ::core::ffi::c_int + 0x2d as ::core::ffi::c_int)
@@ -20289,7 +20289,7 @@ unsafe fn mbfl_filt_conv_wchar_cp51932(
             }
             if s1 < 0 as ::core::ffi::c_int {
                 c1 = 0 as ::core::ffi::c_int;
-                c2 = cp932ext2_ucs_table_max - cp932ext2_ucs_table_min;
+                c2 = cp932ext2_ucs_table_max - cp932ext2_ucs_table_min.get();
                 while c1 < c2 {
                     if c == cp932ext2_ucs_table[c1 as usize] as ::core::ffi::c_int {
                         s1 = ((c1 / 94 as ::core::ffi::c_int + 0x79 as ::core::ffi::c_int)
@@ -20429,19 +20429,19 @@ unsafe fn mb_cp51932_to_wchar(
                     }
                 }
                 if w == 0 as ::core::ffi::c_uint {
-                    if s >= cp932ext1_ucs_table_min as ::core::ffi::c_uint
+                    if s >= cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint
                         && s < cp932ext1_ucs_table_max as ::core::ffi::c_uint
                     {
                         w = cp932ext1_ucs_table[s
-                            .wrapping_sub(cp932ext1_ucs_table_min as ::core::ffi::c_uint)
+                            .wrapping_sub(cp932ext1_ucs_table_min.get() as ::core::ffi::c_uint)
                             as usize] as ::core::ffi::c_uint;
                     } else if s < jisx0208_ucs_table_size as ::core::ffi::c_uint {
                         w = jisx0208_ucs_table[s as usize] as ::core::ffi::c_uint;
-                    } else if s >= cp932ext2_ucs_table_min as ::core::ffi::c_uint
+                    } else if s >= cp932ext2_ucs_table_min.get() as ::core::ffi::c_uint
                         && s < cp932ext2_ucs_table_max as ::core::ffi::c_uint
                     {
                         w = cp932ext2_ucs_table[s
-                            .wrapping_sub(cp932ext2_ucs_table_min as ::core::ffi::c_uint)
+                            .wrapping_sub(cp932ext2_ucs_table_min.get() as ::core::ffi::c_uint)
                             as usize] as ::core::ffi::c_uint;
                     }
                 }
@@ -20550,7 +20550,7 @@ unsafe fn mb_wchar_to_cp51932(
                 } else {
                     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
                     loop {
-                        if !(i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min) {
+                        if !(i < cp932ext1_ucs_table_max - cp932ext1_ucs_table_min.get()) {
                             current_block = 14072441030219150333;
                             break;
                         }
@@ -20570,7 +20570,7 @@ unsafe fn mb_wchar_to_cp51932(
                         11763295167351361500 => {}
                         _ => {
                             let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-                            while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min {
+                            while i_0 < cp932ext2_ucs_table_max - cp932ext2_ucs_table_min.get() {
                                 if cp932ext2_ucs_table[i_0 as usize] as uint32_t == w {
                                     s = (((i_0 / 94 as ::core::ffi::c_int
                                         + 0x79 as ::core::ffi::c_int)
@@ -26372,7 +26372,7 @@ unsafe fn mb_wchar_to_gb18030_2022(
                 } else {
                     let mut k1: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
                     let mut k2: ::core::ffi::c_uint =
-                        mbfl_gb18030_2022_pua_tbl_max as ::core::ffi::c_uint;
+                        mbfl_gb18030_2022_pua_tbl_max.get() as ::core::ffi::c_uint;
                     while k1 < k2 {
                         let mut k: ::core::ffi::c_uint =
                             k1.wrapping_add(k2) >> 1 as ::core::ffi::c_int;
@@ -146731,8 +146731,7 @@ pub static cp932ext1_ucs_table: [::core::ffi::c_ushort; 94] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-pub static mut cp932ext1_ucs_table_min: ::core::ffi::c_int =
-    (13 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int;
+pub static cp932ext1_ucs_table_min: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new((13 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int);
 pub static cp932ext1_ucs_table_max: ::core::ffi::c_int = (((13 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
         * 94 as ::core::ffi::c_int) as usize)
         .wrapping_add(
@@ -147455,8 +147454,7 @@ pub static cp932ext2_ucs_table: [::core::ffi::c_ushort; 376] = [
     0xff07 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xff02 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-pub static mut cp932ext2_ucs_table_min: ::core::ffi::c_int =
-    (89 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int;
+pub static cp932ext2_ucs_table_min: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new((89 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int);
 pub static cp932ext2_ucs_table_max: ::core::ffi::c_int = (((89 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
         * 94 as ::core::ffi::c_int) as usize)
         .wrapping_add(
@@ -147853,8 +147851,7 @@ pub static cp932ext3_ucs_table: [::core::ffi::c_ushort; 388] = [
     0x9e19 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x9ed1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-pub static mut cp932ext3_ucs_table_min: ::core::ffi::c_int =
-    (115 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int;
+pub static cp932ext3_ucs_table_min: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new((115 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int);
 pub static cp932ext3_ucs_table_max: ::core::ffi::c_int = (((115 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
         * 94 as ::core::ffi::c_int) as usize)
         .wrapping_add(
@@ -249199,7 +249196,7 @@ static mbfl_gb18030_2022_pua_tbl: [[::core::ffi::c_ushort; 3]; 23] = [
         0xfe91 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut mbfl_gb18030_2022_pua_tbl_max: ::core::ffi::c_int = 0;
+static mbfl_gb18030_2022_pua_tbl_max: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static mbfl_gb2uni_tbl: [::core::ffi::c_ushort; 412] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x23 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -330375,7 +330372,7 @@ static wchar2sjis_mac_wchar_tbl: [[::core::ffi::c_ushort; 2]; 24] = [
         0x54c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-static mut wchar2sjis_mac_wchar_tbl_len: ::core::ffi::c_int = 0;
+static wchar2sjis_mac_wchar_tbl_len: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static mb_tbl_code2uni_docomo1_min: ::core::ffi::c_int = 0x28c2 as ::core::ffi::c_int;
 static mb_tbl_code2uni_docomo1_max: ::core::ffi::c_int = 0x29db as ::core::ffi::c_int;
 static mb_tbl_code2uni_docomo1: [::core::ffi::c_ushort; 282] = [
@@ -335090,14 +335087,12 @@ pub const MBFL_ZEN2HAN_SPECIAL: ::core::ffi::c_int = 0x4000 as ::core::ffi::c_in
 pub const MBFL_ZENKAKU_KATA2HIRA: ::core::ffi::c_int = 0x8000 as ::core::ffi::c_int;
 pub const MBFL_HAN2ZEN_GLUE: ::core::ffi::c_int = 0x10000 as ::core::ffi::c_int;
 unsafe fn run_static_initializers() {
-    wchar2sjis_mac_wchar_tbl_len =
-        (::core::mem::size_of::<[[::core::ffi::c_ushort; 2]; 24]>() as usize).wrapping_div(
+    wchar2sjis_mac_wchar_tbl_len.set((::core::mem::size_of::<[[::core::ffi::c_ushort; 2]; 24]>() as usize).wrapping_div(
             (2 as usize).wrapping_mul(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
-        ) as ::core::ffi::c_int;
-    mbfl_gb18030_2022_pua_tbl_max =
-        (::core::mem::size_of::<[[::core::ffi::c_ushort; 3]; 23]>() as usize).wrapping_div(
+        ) as ::core::ffi::c_int);
+    mbfl_gb18030_2022_pua_tbl_max.set((::core::mem::size_of::<[[::core::ffi::c_ushort; 3]; 23]>() as usize).wrapping_div(
             (::core::mem::size_of::<::core::ffi::c_ushort>() as usize).wrapping_mul(3 as usize),
-        ) as ::core::ffi::c_int;
+        ) as ::core::ffi::c_int);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

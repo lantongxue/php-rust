@@ -222,7 +222,7 @@ static mut g_shared_alloc_handler: *const zend_shared_memory_handlers =
 static g_shared_model: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>());
 pub static mut smm_shared_globals: *mut zend_smm_shared_globals =
     ::core::ptr::null::<zend_smm_shared_globals>() as *mut zend_smm_shared_globals;
-pub static mut lock_file: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
+pub static lock_file: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 static mut lockfile_name: [::core::ffi::c_char; 4096] = [0; 4096];
 static handler_table: php_zend_helpers::SyncStatic<[zend_shared_memory_handler_entry; 4]> = php_zend_helpers::SyncStatic({
     [
@@ -248,19 +248,19 @@ pub unsafe fn zend_shared_alloc_create_lock(
     mut lockfile_path: *mut ::core::ffi::c_char,
 ) {
     let mut val: ::core::ffi::c_int = 0;
-    lock_file = memfd_create(
+    lock_file.set(memfd_create(
         b"opcache_lock\0" as *const u8 as *const ::core::ffi::c_char,
         MFD_CLOEXEC,
-    );
-    if lock_file >= 0 as ::core::ffi::c_int {
+    ));
+    if lock_file.get() >= 0 as ::core::ffi::c_int {
         return;
     }
-    lock_file = open(
+    lock_file.set(open(
         lockfile_path,
         O_RDWR | O_TMPFILE | O_EXCL | O_CLOEXEC,
         0o666 as ::core::ffi::c_int,
-    );
-    if lock_file >= 0 as ::core::ffi::c_int {
+    ));
+    if lock_file.get() >= 0 as ::core::ffi::c_int {
         return;
     }
     snprintf(
@@ -270,8 +270,8 @@ pub unsafe fn zend_shared_alloc_create_lock(
         lockfile_path,
         SEM_FILENAME_PREFIX.as_ptr(),
     );
-    lock_file = mkstemp(&raw mut lockfile_name as *mut ::core::ffi::c_char);
-    if lock_file == -(1 as ::core::ffi::c_int) {
+    lock_file.set(mkstemp(&raw mut lockfile_name as *mut ::core::ffi::c_char));
+    if lock_file.get() == -(1 as ::core::ffi::c_int) {
         zend_accel_error_noreturn(
             ACCEL_LOG_FATAL,
             b"Unable to create opcache lock file in %s: %s (%d)\0" as *const u8
@@ -281,7 +281,7 @@ pub unsafe fn zend_shared_alloc_create_lock(
             *__errno_location(),
         );
     }
-    if fchmod(lock_file, 0o666 as __mode_t) == -(1 as ::core::ffi::c_int) {
+    if fchmod(lock_file.get(), 0o666 as __mode_t) == -(1 as ::core::ffi::c_int) {
         zend_accel_error(
             ACCEL_LOG_WARNING,
             b"Unable to change opcache lock file permissions in %s: %s (%d)\0" as *const u8
@@ -291,9 +291,9 @@ pub unsafe fn zend_shared_alloc_create_lock(
             *__errno_location(),
         );
     }
-    val = fcntl(lock_file, F_GETFD, 0 as ::core::ffi::c_int);
+    val = fcntl(lock_file.get(), F_GETFD, 0 as ::core::ffi::c_int);
     val |= FD_CLOEXEC;
-    fcntl(lock_file, F_SETFD, val);
+    fcntl(lock_file.get(), F_SETFD, val);
     unlink(&raw mut lockfile_name as *mut ::core::ffi::c_char);
 }
 unsafe fn no_memory_bailout(
@@ -637,7 +637,7 @@ pub unsafe fn zend_shared_alloc_shutdown() {
     }
     (*smm_shared_globals).shared_segments = ::core::ptr::null_mut::<*mut zend_shared_segment>();
     g_shared_alloc_handler = ::core::ptr::null::<zend_shared_memory_handlers>();
-    close(lock_file);
+    close(lock_file.get());
 }
 unsafe fn zend_shared_alloc_get_largest_free_block() -> size_t {
     let mut i: ::core::ffi::c_int = 0;
@@ -848,7 +848,7 @@ pub unsafe fn zend_shared_alloc_lock() {
     mem_write_lock.l_whence = SEEK_SET as ::core::ffi::c_short;
     mem_write_lock.l_start = 0 as __off_t;
     mem_write_lock.l_len = 1 as __off_t;
-    while fcntl(lock_file, F_SETLKW, &raw mut mem_write_lock) == -(1 as ::core::ffi::c_int) {
+    while fcntl(lock_file.get(), F_SETLKW, &raw mut mem_write_lock) == -(1 as ::core::ffi::c_int) {
         if *__errno_location() == EINTR {
             continue;
         }
@@ -874,7 +874,7 @@ pub unsafe fn zend_shared_alloc_unlock() {
     mem_write_unlock.l_start = 0 as __off_t;
     mem_write_unlock.l_len = 1 as __off_t;
     accel_globals.locked = false;
-    if fcntl(lock_file, F_SETLK, &raw mut mem_write_unlock) == -(1 as ::core::ffi::c_int) {
+    if fcntl(lock_file.get(), F_SETLK, &raw mut mem_write_unlock) == -(1 as ::core::ffi::c_int) {
         zend_accel_error_noreturn(
             ACCEL_LOG_ERROR,
             b"Cannot remove lock - %s (%d)\0" as *const u8 as *const ::core::ffi::c_char,

@@ -1367,7 +1367,7 @@ pub static mut pgsql_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut le_plink: ::core::ffi::c_int = 0;
+static le_plink: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static pgsql_link_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
 static pgsql_lob_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
@@ -1760,7 +1760,7 @@ unsafe fn _rollback_transactions(mut el: *mut zval) -> ::core::ffi::c_int {
     let mut link: *mut PGconn = ::core::ptr::null_mut::<PGconn>();
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     let mut rsrc: *mut zend_resource = (*el).value.res;
-    if (*rsrc).type_0 != le_plink {
+    if (*rsrc).type_0 != le_plink.get() {
         return ZEND_HASH_APPLY_KEEP;
     }
     link = (*rsrc).ptr as *mut PGconn;
@@ -2213,12 +2213,12 @@ pub unsafe fn zm_startup_pgsql(
     // Round 528: REGISTER_INI_ENTRIES stripped from the
     // per-request MINIT; the pgsql ini table (6 entries) registers
     // Once in the harness INI_INIT, like the other extensions.
-    le_plink = zend_register_list_destructors_ex(
+    le_plink.set(zend_register_list_destructors_ex(
         None,
         Some(_close_pgsql_plink),
         b"pgsql link persistent\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     pgsql_link_ce.set(register_class_PgSql_Connection());
     (*pgsql_link_ce.get()).c2rust_unnamed_0.create_object = Some(
         pgsql_link_create_object
@@ -2587,7 +2587,7 @@ unsafe fn php_pgsql_do_connect(
                         &raw mut (*str.s).val as *mut ::core::ffi::c_char,
                         (*str.s).len,
                         pgsql as *mut ::core::ffi::c_void,
-                        le_plink,
+                        le_plink.get(),
                     )
                     .is_null()
                 {
@@ -2598,7 +2598,7 @@ unsafe fn php_pgsql_do_connect(
                     current_block = 12696043255897098083;
                 }
             }
-        } else if (*le).type_0 != le_plink {
+        } else if (*le).type_0 != le_plink.get() {
             current_block = 18237837126532952187;
         } else {
             if php_zend_type_core::flags_any_set(connect_type, PGSQL_CONNECT_FORCE_NEW as zend_long) {

@@ -1050,10 +1050,10 @@ static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 5]> = p
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut php_php_import_environment_variables: php_zend_layout::OptRustFn1<*mut zval, ()> = None;
+static php_php_import_environment_variables: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zval, ()>> = php_zend_helpers::SyncCell::new(None);
 static mut parent: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-static mut request_body_fd: ::core::ffi::c_int = 0;
-static mut fpm_is_running: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static request_body_fd: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
+static fpm_is_running: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static mut php_optarg: *mut ::core::ffi::c_char = ::core::ptr::null::<
     ::core::ffi::c_char,
 >() as *mut ::core::ffi::c_char;
@@ -1337,7 +1337,7 @@ unsafe fn sapi_cgibin_single_write(
     mut str_length: uint32_t,
 ) -> size_t {
     let mut ret: ssize_t = 0;
-    if php_zend_type_core::value_is_nonzero(fpm_is_running) {
+    if php_zend_type_core::value_is_nonzero(fpm_is_running.get()) {
         let mut request: *mut fcgi_request = sapi_globals.server_context
             as *mut fcgi_request;
         ret = fcgi_write(request, FCGI_STDOUT, str, str_length as ::core::ffi::c_int)
@@ -1372,7 +1372,7 @@ unsafe fn sapi_cgibin_ub_write(
     return str_length;
 }
 unsafe fn sapi_cgibin_flush(mut server_context: *mut ::core::ffi::c_void) {
-    if php_zend_type_core::value_is_nonzero(fpm_is_running) {
+    if php_zend_type_core::value_is_nonzero(fpm_is_running.get()) {
         let mut request: *mut fcgi_request = server_context as *mut fcgi_request;
         if php_zend_type_core::value_is_zero(parent) && php_zend_type_core::ptr_is_present(request.is_null()) {
             sapi_send_headers();
@@ -1605,7 +1605,7 @@ unsafe fn sapi_cgi_read_post(
     while (read_bytes as size_t) < count_bytes {
         let mut request: *mut fcgi_request = sapi_globals.server_context
             as *mut fcgi_request;
-        if request_body_fd == -(1 as ::core::ffi::c_int) {
+        if request_body_fd.get() == -(1 as ::core::ffi::c_int) {
             let mut request_body_filename: *mut ::core::ffi::c_char = fcgi_quick_getenv(
                 request,
                 b"REQUEST_BODY_FILE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1644,8 +1644,8 @@ unsafe fn sapi_cgi_read_post(
             if php_zend_type_core::ptr_is_present(request_body_filename.is_null())
                 && php_zend_type_core::value_is_nonzero(*request_body_filename as ::core::ffi::c_int)
             {
-                request_body_fd = open(request_body_filename, O_RDONLY);
-                if 0 as ::core::ffi::c_int > request_body_fd {
+                request_body_fd.set(open(request_body_filename, O_RDONLY));
+                if 0 as ::core::ffi::c_int > request_body_fd.get() {
                     zend_error(
                         E_WARNING,
                         b"REQUEST_BODY_FILE: open('%s') failed: %s (%d)\0" as *const u8
@@ -1658,7 +1658,7 @@ unsafe fn sapi_cgi_read_post(
                 }
             }
         }
-        if request_body_fd < 0 as ::core::ffi::c_int {
+        if request_body_fd.get() < 0 as ::core::ffi::c_int {
             tmp_read_bytes = fcgi_read(
                 request,
                 buffer.offset(read_bytes as isize),
@@ -1666,7 +1666,7 @@ unsafe fn sapi_cgi_read_post(
             );
         } else {
             tmp_read_bytes = read(
-                request_body_fd,
+                request_body_fd.get(),
                 buffer.offset(read_bytes as isize) as *mut ::core::ffi::c_void,
                 count_bytes.wrapping_sub(read_bytes as size_t),
             ) as ::core::ffi::c_int;
@@ -1682,7 +1682,7 @@ unsafe fn sapi_cgibin_getenv(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut ::core::ffi::c_char {
-    if php_zend_type_core::value_is_nonzero(fpm_is_running) {
+    if php_zend_type_core::value_is_nonzero(fpm_is_running.get()) {
         let mut request: *mut fcgi_request = sapi_globals.server_context
             as *mut fcgi_request;
         return fcgi_getenv(request, name, name_len as ::core::ffi::c_int);
@@ -1761,7 +1761,7 @@ unsafe fn cgi_php_load_env_var_unfilterd(
     php_register_variable_safe(var, val, val_len as size_t, array_ptr);
 }
 unsafe fn cgi_php_load_environment_variables(mut array_ptr: *mut zval) {
-    php_php_import_environment_variables.expect("non-null function pointer")(array_ptr);
+    php_php_import_environment_variables.get().expect("non-null function pointer")(array_ptr);
     let mut request: *mut fcgi_request = sapi_globals.server_context
         as *mut fcgi_request;
     fcgi_loadenv(
@@ -1798,7 +1798,7 @@ unsafe fn cgi_php_import_environment_variables(mut array_ptr: *mut zval) {
         ) as *mut zend_array;
         return;
     }
-    php_php_import_environment_variables.expect("non-null function pointer")(array_ptr);
+    php_php_import_environment_variables.get().expect("non-null function pointer")(array_ptr);
     request = sapi_globals.server_context as *mut fcgi_request;
     fcgi_loadenv(
         request,
@@ -5741,7 +5741,7 @@ unsafe fn main_0(
                                 .send_config_pipe[1 as ::core::ffi::c_int as usize],
                         );
                     }
-                    fpm_is_running = 1 as ::core::ffi::c_int;
+                    fpm_is_running.set(1 as ::core::ffi::c_int);
                     fcgi_fd = fpm_run(&raw mut max_requests);
                     parent = 0 as ::core::ffi::c_int;
                     zlog_set_external_logger(
@@ -5750,7 +5750,7 @@ unsafe fn main_0(
                                ,
                         ),
                     );
-                    php_php_import_environment_variables = php_import_environment_variables;
+                    php_php_import_environment_variables.set(php_import_environment_variables);
                     php_import_environment_variables = Some(
                         cgi_php_import_environment_variables
                            ,
@@ -5778,7 +5778,7 @@ unsafe fn main_0(
                             let mut primary_script: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                                 ::core::ffi::c_char,
                             >();
-                            request_body_fd = -(1 as ::core::ffi::c_int);
+                            request_body_fd.set(-(1 as ::core::ffi::c_int));
                             sapi_globals.server_context = request
                                 as *mut ::core::ffi::c_void;
                             php_cgi_globals.fcgi_logging_request_started = false_0 != 0;
@@ -5900,11 +5900,11 @@ unsafe fn main_0(
                             {
                                 _efree(primary_script as *mut ::core::ffi::c_void);
                             }
-                            if (request_body_fd != -(1 as ::core::ffi::c_int))
+                            if (request_body_fd.get() != -(1 as ::core::ffi::c_int))
                             {
-                                close(request_body_fd);
+                                close(request_body_fd.get());
                             }
-                            request_body_fd = -(2 as ::core::ffi::c_int);
+                            request_body_fd.set(-(2 as ::core::ffi::c_int));
                             if (executor_globals.exit_status
                                 == 255 as ::core::ffi::c_int) as ::core::ffi::c_int
                                 as ::core::ffi::c_long != 0

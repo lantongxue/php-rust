@@ -891,7 +891,7 @@ unsafe fn cli_completion_generator_define(
     }
     return retval;
 }
-static mut cli_completion_state: ::core::ffi::c_int = 0;
+static cli_completion_state: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 unsafe extern "C" fn cli_completion_generator(
     mut text: *const ::core::ffi::c_char,
     mut index: ::core::ffi::c_int,
@@ -901,14 +901,14 @@ unsafe extern "C" fn cli_completion_generator(
     >();
     let mut textlen: size_t = strlen(text);
     if php_zend_type_core::value_is_zero(index) {
-        cli_completion_state = 0 as ::core::ffi::c_int;
+        cli_completion_state.set(0 as ::core::ffi::c_int);
     }
     if *text.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '$' as i32
     {
         retval = cli_completion_generator_var(
             text,
             textlen,
-            &raw mut cli_completion_state,
+            cli_completion_state.as_ptr(),
         );
     } else if *text.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == '#' as i32
@@ -918,7 +918,7 @@ unsafe extern "C" fn cli_completion_generator(
         retval = cli_completion_generator_ini(
             text,
             textlen,
-            &raw mut cli_completion_state,
+            cli_completion_state.as_ptr(),
         );
     } else {
         let mut lc_text: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -962,12 +962,12 @@ unsafe extern "C" fn cli_completion_generator(
             lc_text = zend_str_tolower_dup(text, textlen);
         }
         let mut current_block_25: u64;
-        match cli_completion_state {
+        match cli_completion_state.get() {
             0 | 1 => {
                 retval = cli_completion_generator_func(
                     lc_text,
                     textlen,
-                    &raw mut cli_completion_state,
+                    cli_completion_state.as_ptr(),
                     if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         &raw mut (*ce).function_table
                     } else {
@@ -995,7 +995,7 @@ unsafe extern "C" fn cli_completion_generator(
                 retval = cli_completion_generator_define(
                     constant_text,
                     textlen,
-                    &raw mut cli_completion_state,
+                    cli_completion_state.as_ptr(),
                     if php_zend_type_core::ptr_is_present(ce.is_null()) {
                         &raw mut (*ce).constants_table
                     } else {
@@ -1015,7 +1015,7 @@ unsafe extern "C" fn cli_completion_generator(
                 retval = cli_completion_generator_class(
                     lc_text,
                     textlen,
-                    &raw mut cli_completion_state,
+                    cli_completion_state.as_ptr(),
                 );
             }
             _ => {}

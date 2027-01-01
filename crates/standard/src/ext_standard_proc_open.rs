@@ -733,7 +733,7 @@ pub const PHP_STREAM_FLAG_NO_FCLOSE: ::core::ffi::c_int = 0x80 as ::core::ffi::c
 pub const PF_LOCAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PF_UNIX: ::core::ffi::c_int = PF_LOCAL;
 pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
-static mut le_proc_open: ::core::ffi::c_int = 0;
+static le_proc_open: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 unsafe fn php_array_to_envp(mut environment: *const HashTable) -> php_process_env {
     let mut element: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut env: php_process_env = _php_process_env {
@@ -1108,12 +1108,12 @@ pub unsafe fn zm_startup_proc_open(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    le_proc_open = zend_register_list_destructors_ex(
+    le_proc_open.set(zend_register_list_destructors_ex(
         Some(proc_open_rsrc_dtor),
         None,
         b"process\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     return SUCCESS;
 }
 pub unsafe fn zif_proc_terminate(
@@ -1220,7 +1220,7 @@ pub unsafe fn zif_proc_terminate(
     proc_0 = zend_fetch_resource(
         (*zproc).value.res,
         b"process\0" as *const u8 as *const ::core::ffi::c_char,
-        le_proc_open,
+        le_proc_open.get(),
     ) as *mut php_process_handle;
     if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return;
@@ -1300,7 +1300,7 @@ pub unsafe fn zif_proc_close(
     proc_0 = zend_fetch_resource(
         (*zproc).value.res,
         b"process\0" as *const u8 as *const ::core::ffi::c_char,
-        le_proc_open,
+        le_proc_open.get(),
     ) as *mut php_process_handle;
     if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return;
@@ -1406,7 +1406,7 @@ pub unsafe fn zif_proc_get_status(
     proc_0 = zend_fetch_resource(
         (*zproc).value.res,
         b"process\0" as *const u8 as *const ::core::ffi::c_char,
-        le_proc_open,
+        le_proc_open.get(),
     ) as *mut php_process_handle;
     if php_zend_type_core::ptr_is_absent(proc_0.is_null()) {
         return;
@@ -2895,7 +2895,7 @@ pub unsafe fn zif_proc_open(
                         let mut __z_7: *mut zval = return_value;
                         (*__z_7).value.res = zend_register_resource(
                             proc_0 as *mut ::core::ffi::c_void,
-                            le_proc_open,
+                            le_proc_open.get(),
                         );
                         (*__z_7).u1.type_info = IS_RESOURCE_EX as uint32_t;
                         current_block = 7523553576683964919;

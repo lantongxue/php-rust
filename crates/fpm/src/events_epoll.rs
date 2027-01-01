@@ -108,8 +108,8 @@ static mut epoll_module: fpm_event_module_s = {
 };
 static mut epollfds: *mut epoll_event = ::core::ptr::null::<epoll_event>()
     as *mut epoll_event;
-static mut nepollfds: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut epollfd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
+static nepollfds: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
+static epollfd: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 pub fn fpm_event_epoll_module() -> *mut fpm_event_module_s {
     return &raw mut epoll_module;
 }
@@ -119,8 +119,8 @@ unsafe fn fpm_event_epoll_init(
     if max < 1 as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
-    epollfd = epoll_create(max + 1 as ::core::ffi::c_int);
-    if epollfd < 0 as ::core::ffi::c_int {
+    epollfd.set(epoll_create(max + 1 as ::core::ffi::c_int));
+    if epollfd.get() < 0 as ::core::ffi::c_int {
         zlog_ex(
             b"fpm_event_epoll_init\0" as *const u8 as *const ::core::ffi::c_char,
             72 as ::core::ffi::c_int,
@@ -148,7 +148,7 @@ unsafe fn fpm_event_epoll_init(
         0 as ::core::ffi::c_int,
         (::core::mem::size_of::<epoll_event>() as size_t).wrapping_mul(max as size_t),
     );
-    nepollfds = max;
+    nepollfds.set(max);
     return 0 as ::core::ffi::c_int;
 }
 unsafe fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
@@ -156,11 +156,11 @@ unsafe fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
         free(epollfds as *mut ::core::ffi::c_void);
         epollfds = ::core::ptr::null_mut::<epoll_event>();
     }
-    if epollfd != -(1 as ::core::ffi::c_int) {
-        close(epollfd);
-        epollfd = -(1 as ::core::ffi::c_int);
+    if epollfd.get() != -(1 as ::core::ffi::c_int) {
+        close(epollfd.get());
+        epollfd.set(-(1 as ::core::ffi::c_int));
     }
-    nepollfds = 0 as ::core::ffi::c_int;
+    nepollfds.set(0 as ::core::ffi::c_int);
     return 0 as ::core::ffi::c_int;
 }
 unsafe fn fpm_event_epoll_wait(
@@ -173,9 +173,9 @@ unsafe fn fpm_event_epoll_wait(
         epollfds as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         (::core::mem::size_of::<epoll_event>() as size_t)
-            .wrapping_mul(nepollfds as size_t),
+            .wrapping_mul(nepollfds.get() as size_t),
     );
-    ret = epoll_wait(epollfd, epollfds, nepollfds, timeout as ::core::ffi::c_int);
+    ret = epoll_wait(epollfd.get(), epollfds, nepollfds.get(), timeout as ::core::ffi::c_int);
     if ret == -(1 as ::core::ffi::c_int) {
         if *__errno_location() != EINTR {
             zlog_ex(
@@ -215,7 +215,7 @@ unsafe fn fpm_event_epoll_add(
     if php_zend_type_core::flags_any_set((*ev).flags, FPM_EV_EDGE) {
         e.events = e.events | EPOLLET as ::core::ffi::c_uint as uint32_t;
     }
-    if epoll_ctl(epollfd, EPOLL_CTL_ADD, (*ev).fd, &raw mut e)
+    if epoll_ctl(epollfd.get(), EPOLL_CTL_ADD, (*ev).fd, &raw mut e)
         == -(1 as ::core::ffi::c_int)
     {
         zlog_ex(
@@ -245,7 +245,7 @@ unsafe fn fpm_event_epoll_remove(
     if php_zend_type_core::flags_any_set((*ev).flags, FPM_EV_EDGE) {
         e.events = e.events | EPOLLET as ::core::ffi::c_uint as uint32_t;
     }
-    if epoll_ctl(epollfd, EPOLL_CTL_DEL, (*ev).fd, &raw mut e)
+    if epoll_ctl(epollfd.get(), EPOLL_CTL_DEL, (*ev).fd, &raw mut e)
         == -(1 as ::core::ffi::c_int)
     {
         zlog_ex(

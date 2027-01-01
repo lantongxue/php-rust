@@ -543,7 +543,7 @@ static mut fcgi_mgmt_vars: HashTable = _zend_array {
 };
 static mut is_initialized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut is_fastcgi: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut in_shutdown: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static in_shutdown: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static mut allowed_clients: *mut sa_t = ::core::ptr::null::<sa_t>() as *mut sa_t;
 static mut client_sa: sa_t = _sa_t {
     sa: sockaddr {
@@ -772,7 +772,7 @@ unsafe fn fcgi_hash_apply(
 }
 unsafe fn fcgi_signal_handler(mut signo: ::core::ffi::c_int) {
     if signo == SIGUSR1 || signo == SIGTERM {
-        in_shutdown = 1 as ::core::ffi::c_int;
+        in_shutdown.set(1 as ::core::ffi::c_int);
     }
 }
 unsafe fn fcgi_setup_signals() {
@@ -806,10 +806,10 @@ unsafe fn fcgi_setup_signals() {
 }
 
 pub unsafe fn fcgi_in_shutdown() -> ::core::ffi::c_int {
-    return in_shutdown;
+    return in_shutdown.get();
 }
 pub unsafe fn fcgi_terminate() {
-    in_shutdown = 1 as ::core::ffi::c_int;
+    in_shutdown.set(1 as ::core::ffi::c_int);
 }
 #[no_mangle]
 pub unsafe extern "C" fn fcgi_request_set_keep(
@@ -2051,7 +2051,7 @@ pub unsafe extern "C" fn fcgi_accept_request(
     loop {
         if (*req).fd < 0 as ::core::ffi::c_int {
             loop {
-                if php_zend_type_core::value_is_nonzero(in_shutdown) {
+                if php_zend_type_core::value_is_nonzero(in_shutdown.get()) {
                     return -(1 as ::core::ffi::c_int);
                 }
                 (*req).hook.on_accept.expect("non-null function pointer")();
@@ -2082,7 +2082,7 @@ pub unsafe extern "C" fn fcgi_accept_request(
                     (*req).fd = -(1 as ::core::ffi::c_int);
                 } else {
                     if (*req).fd < 0 as ::core::ffi::c_int
-                        && (php_zend_type_core::value_is_nonzero(in_shutdown)
+                        && (php_zend_type_core::value_is_nonzero(in_shutdown.get())
                             || *__errno_location() != EINTR
                                 && *__errno_location() != ECONNABORTED)
                     {
@@ -2138,7 +2138,7 @@ pub unsafe extern "C" fn fcgi_accept_request(
                     fcgi_close(req, 1 as ::core::ffi::c_int, 0 as ::core::ffi::c_int);
                 }
             }
-        } else if php_zend_type_core::value_is_nonzero(in_shutdown) {
+        } else if php_zend_type_core::value_is_nonzero(in_shutdown.get()) {
             return -(1 as ::core::ffi::c_int)
         }
         (*req).hook.on_read.expect("non-null function pointer")();

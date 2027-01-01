@@ -488,7 +488,7 @@ pub unsafe fn zim_EventHttpConnection___construct(
             );
             return;
         }
-        SSL_set_ex_data(ssl, php_event_ssl_data_index, ectx as *mut ::core::ffi::c_void);
+        SSL_set_ex_data(ssl, php_event_ssl_data_index.get(), ectx as *mut ::core::ffi::c_void);
         options = (BEV_OPT_DEFER_CALLBACKS as ::core::ffi::c_int
             | BEV_OPT_CLOSE_ON_FREE as ::core::ffi::c_int) as zend_long;
         bevent = bufferevent_openssl_socket_new(

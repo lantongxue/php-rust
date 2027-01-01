@@ -696,19 +696,19 @@ static mut url_stream_wrappers_hash: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-static mut le_stream: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-static mut le_pstream: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-static mut le_stream_filter: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
+static le_stream: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
+static le_pstream: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
+static le_stream_filter: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 #[no_mangle]
 pub unsafe extern "C" fn php_file_le_stream() -> ::core::ffi::c_int {
-    return le_stream;
+    return le_stream.get();
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_file_le_pstream() -> ::core::ffi::c_int {
-    return le_pstream;
+    return le_pstream.get();
 }
 pub unsafe fn php_file_le_stream_filter() -> ::core::ffi::c_int {
-    return le_stream_filter;
+    return le_stream_filter.get();
 }
 pub unsafe fn _php_stream_get_url_stream_wrappers_hash() -> *mut HashTable {
     return if php_zend_type_core::ptr_is_present(file_globals.stream_wrappers.is_null()) {
@@ -726,7 +726,7 @@ unsafe fn forget_persistent_resource_id_numbers(
 ) -> ::core::ffi::c_int {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut rsrc: *mut zend_resource = (*el).value.res;
-    if (*rsrc).type_0 != le_pstream {
+    if (*rsrc).type_0 != le_pstream.get() {
         return 0 as ::core::ffi::c_int;
     }
     stream = (*rsrc).ptr as *mut php_stream;
@@ -777,7 +777,7 @@ pub unsafe fn php_stream_from_persistent_id(
         strlen(persistent_id),
     ) as *mut zend_resource;
     if php_zend_type_core::ptr_is_present(le.is_null()) {
-        if (*le).type_0 == le_pstream {
+        if (*le).type_0 == le_pstream.get() {
             if php_zend_type_core::ptr_is_present(stream.is_null()) {
                 let mut regentry: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
                 *stream = (*le).ptr as *mut php_stream;
@@ -806,7 +806,7 @@ pub unsafe fn php_stream_from_persistent_id(
                 }
                 zend_gc_addref(&mut (*le).gc);
                 (**stream).res =
-                    zend_register_resource(*stream as *mut ::core::ffi::c_void, le_pstream);
+                    zend_register_resource(*stream as *mut ::core::ffi::c_void, le_pstream.get());
             }
             return PHP_STREAM_PERSISTENT_SUCCESS;
         }
@@ -1277,7 +1277,7 @@ pub unsafe extern "C" fn _php_stream_alloc(
             persistent_id,
             strlen(persistent_id),
             ret as *mut ::core::ffi::c_void,
-            le_pstream,
+            le_pstream.get(),
         )
         .is_null()
         {
@@ -1292,9 +1292,9 @@ pub unsafe extern "C" fn _php_stream_alloc(
     (*ret).res = zend_register_resource(
         ret as *mut ::core::ffi::c_void,
         if php_zend_type_core::ptr_is_present(persistent_id.is_null()) {
-            le_pstream
+            le_pstream.get()
         } else {
-            le_stream
+            le_stream.get()
         },
     );
     strlcpy(
@@ -3249,24 +3249,24 @@ pub unsafe fn php_shutdown_stream_hashes() {
 pub unsafe fn php_init_stream_wrappers(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    le_stream = zend_register_list_destructors_ex(
+    le_stream.set(zend_register_list_destructors_ex(
         Some(stream_resource_regular_dtor),
         None,
         b"stream\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
-    le_pstream = zend_register_list_destructors_ex(
+    ));
+    le_pstream.set(zend_register_list_destructors_ex(
         None,
         Some(stream_resource_persistent_dtor),
         b"persistent stream\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
-    le_stream_filter = zend_register_list_destructors_ex(
+    ));
+    le_stream_filter.set(zend_register_list_destructors_ex(
         None,
         None,
         b"stream filter\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     _zend_hash_init(
         &raw mut url_stream_wrappers_hash,
         8 as uint32_t,

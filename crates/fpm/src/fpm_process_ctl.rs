@@ -152,8 +152,8 @@ pub const FPM_SCOREBOARD_ACTION_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_in
 pub const FPM_SCOREBOARD_ACTION_INC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FPM_IDLE_SERVER_MAINTENANCE_HEARTBEAT: ::core::ffi::c_int = 1000
     as ::core::ffi::c_int;
-static mut fpm_state: ::core::ffi::c_int = FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int;
-static mut fpm_signal_sent: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static fpm_state: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int);
+static fpm_signal_sent: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static fpm_state_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 5]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
     b"normal\0" as *const u8 as *const ::core::ffi::c_char,
@@ -161,7 +161,7 @@ static fpm_state_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char
     b"terminating\0" as *const u8 as *const ::core::ffi::c_char,
     b"finishing\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-static mut saved_argc: ::core::ffi::c_int = 0;
+static saved_argc: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static saved_argv: php_zend_helpers::SyncCell<*mut *mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     *mut ::core::ffi::c_char,
 >() as *mut *mut ::core::ffi::c_char);
@@ -172,7 +172,7 @@ unsafe fn fpm_pctl_cleanup(
     let mut i: ::core::ffi::c_int = 0;
     if which != FPM_CLEANUP_PARENT_EXEC as ::core::ffi::c_int {
         i = 0 as ::core::ffi::c_int;
-        while i < saved_argc {
+        while i < saved_argc.get() {
             free(*saved_argv.get().offset(i as isize) as *mut ::core::ffi::c_void);
             i += 1;
         }
@@ -254,162 +254,162 @@ unsafe fn fpm_pctl_exec() {
             as *const u8 as *const ::core::ffi::c_char,
         *saved_argv.get().offset(0 as ::core::ffi::c_int as isize),
         *saved_argv.get().offset(0 as ::core::ffi::c_int as isize),
-        if saved_argc > 1 as ::core::ffi::c_int {
+        if saved_argc.get() > 1 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 1 as ::core::ffi::c_int {
+        if saved_argc.get() > 1 as ::core::ffi::c_int {
             *saved_argv.get().offset(1 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 1 as ::core::ffi::c_int {
+        if saved_argc.get() > 1 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 2 as ::core::ffi::c_int {
+        if saved_argc.get() > 2 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 2 as ::core::ffi::c_int {
+        if saved_argc.get() > 2 as ::core::ffi::c_int {
             *saved_argv.get().offset(2 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 2 as ::core::ffi::c_int {
+        if saved_argc.get() > 2 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 3 as ::core::ffi::c_int {
+        if saved_argc.get() > 3 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 3 as ::core::ffi::c_int {
+        if saved_argc.get() > 3 as ::core::ffi::c_int {
             *saved_argv.get().offset(3 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 3 as ::core::ffi::c_int {
+        if saved_argc.get() > 3 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 4 as ::core::ffi::c_int {
+        if saved_argc.get() > 4 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 4 as ::core::ffi::c_int {
+        if saved_argc.get() > 4 as ::core::ffi::c_int {
             *saved_argv.get().offset(4 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 4 as ::core::ffi::c_int {
+        if saved_argc.get() > 4 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 5 as ::core::ffi::c_int {
+        if saved_argc.get() > 5 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 5 as ::core::ffi::c_int {
+        if saved_argc.get() > 5 as ::core::ffi::c_int {
             *saved_argv.get().offset(5 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 5 as ::core::ffi::c_int {
+        if saved_argc.get() > 5 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 6 as ::core::ffi::c_int {
+        if saved_argc.get() > 6 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 6 as ::core::ffi::c_int {
+        if saved_argc.get() > 6 as ::core::ffi::c_int {
             *saved_argv.get().offset(6 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 6 as ::core::ffi::c_int {
+        if saved_argc.get() > 6 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 7 as ::core::ffi::c_int {
+        if saved_argc.get() > 7 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 7 as ::core::ffi::c_int {
+        if saved_argc.get() > 7 as ::core::ffi::c_int {
             *saved_argv.get().offset(7 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 7 as ::core::ffi::c_int {
+        if saved_argc.get() > 7 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 8 as ::core::ffi::c_int {
+        if saved_argc.get() > 8 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 8 as ::core::ffi::c_int {
+        if saved_argc.get() > 8 as ::core::ffi::c_int {
             *saved_argv.get().offset(8 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 8 as ::core::ffi::c_int {
+        if saved_argc.get() > 8 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 9 as ::core::ffi::c_int {
+        if saved_argc.get() > 9 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 9 as ::core::ffi::c_int {
+        if saved_argc.get() > 9 as ::core::ffi::c_int {
             *saved_argv.get().offset(9 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 9 as ::core::ffi::c_int {
+        if saved_argc.get() > 9 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 10 as ::core::ffi::c_int {
+        if saved_argc.get() > 10 as ::core::ffi::c_int {
             b", \"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 10 as ::core::ffi::c_int {
+        if saved_argc.get() > 10 as ::core::ffi::c_int {
             *saved_argv.get().offset(10 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
         },
-        if saved_argc > 10 as ::core::ffi::c_int {
+        if saved_argc.get() > 10 as ::core::ffi::c_int {
             b"\"\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"\0" as *const u8 as *const ::core::ffi::c_char
@@ -430,7 +430,7 @@ unsafe fn fpm_pctl_exec() {
     exit(FPM_EXIT_SOFTWARE);
 }
 unsafe fn fpm_pctl_action_last() {
-    match fpm_state {
+    match fpm_state.get() {
         2 => {
             fpm_pctl_exec();
         }
@@ -513,15 +513,15 @@ unsafe fn fpm_pctl_action_next() {
     if php_zend_type_core::value_is_zero(fpm_globals.running_children) {
         fpm_pctl_action_last();
     }
-    if fpm_signal_sent == 0 as ::core::ffi::c_int {
-        if fpm_state == FPM_PCTL_STATE_TERMINATING as ::core::ffi::c_int {
+    if fpm_signal_sent.get() == 0 as ::core::ffi::c_int {
+        if fpm_state.get() == FPM_PCTL_STATE_TERMINATING as ::core::ffi::c_int {
             sig = SIGTERM;
         } else {
             sig = SIGQUIT;
         }
         timeout = fpm_global_config.process_control_timeout;
     } else {
-        if fpm_signal_sent == SIGQUIT {
+        if fpm_signal_sent.get() == SIGQUIT {
             sig = SIGTERM;
         } else {
             sig = SIGKILL;
@@ -529,7 +529,7 @@ unsafe fn fpm_pctl_action_next() {
         timeout = 1 as ::core::ffi::c_int;
     }
     fpm_pctl_kill_all(sig);
-    fpm_signal_sent = sig;
+    fpm_signal_sent.set(sig);
     fpm_pctl_timeout_set(timeout);
 }
 pub unsafe fn fpm_pctl(
@@ -539,11 +539,11 @@ pub unsafe fn fpm_pctl(
     let mut current_block_13: u64;
     match action {
         0 => {
-            if fpm_state == new_state {
+            if fpm_state.get() == new_state {
                 return;
             }
             let mut current_block_6: u64;
-            match fpm_state {
+            match fpm_state.get() {
                 1 => {
                     current_block_6 = 3640593987805443782;
                 }
@@ -584,19 +584,19 @@ pub unsafe fn fpm_pctl(
                         b"not switching to '%s' state, because already in '%s' state\0"
                             as *const u8 as *const ::core::ffi::c_char,
                         fpm_state_names[new_state as usize],
-                        fpm_state_names[fpm_state as usize],
+                        fpm_state_names[fpm_state.get() as usize],
                     );
                     return;
                 }
             }
-            fpm_signal_sent = 0 as ::core::ffi::c_int;
-            fpm_state = new_state;
+            fpm_signal_sent.set(0 as ::core::ffi::c_int);
+            fpm_state.set(new_state);
             zlog_ex(
                 b"fpm_pctl\0" as *const u8 as *const ::core::ffi::c_char,
                 239 as ::core::ffi::c_int,
                 ZLOG_DEBUG as ::core::ffi::c_int,
                 b"switching to '%s' state\0" as *const u8 as *const ::core::ffi::c_char,
-                fpm_state_names[fpm_state as usize],
+                fpm_state_names[fpm_state.get() as usize],
             );
             current_block_13 = 4371418684330454246;
         }
@@ -619,11 +619,11 @@ pub unsafe fn fpm_pctl(
     };
 }
 pub unsafe fn fpm_pctl_can_spawn_children() -> ::core::ffi::c_int {
-    return (fpm_state == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int)
+    return (fpm_state.get() == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int)
         as ::core::ffi::c_int;
 }
 pub unsafe fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
-    if fpm_state == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int {
+    if fpm_state.get() == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
     if php_zend_type_core::value_is_zero(fpm_globals.running_children) {
@@ -636,16 +636,16 @@ pub unsafe fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
 }
 pub unsafe fn fpm_pctl_init_main() -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;
-    saved_argc = fpm_globals.argc;
+    saved_argc.set(fpm_globals.argc);
     saved_argv.set(malloc(
         (::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t)
-            .wrapping_mul((saved_argc + 1 as ::core::ffi::c_int) as size_t),
+            .wrapping_mul((saved_argc.get() + 1 as ::core::ffi::c_int) as size_t),
     ) as *mut *mut ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_absent(saved_argv.get().is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     i = 0 as ::core::ffi::c_int;
-    while i < saved_argc {
+    while i < saved_argc.get() {
         let ref mut fresh0 = *saved_argv.get().offset(i as isize);
         *fresh0 = strdup(*fpm_globals.argv.offset(i as isize));
         if (*saved_argv.get().offset(i as isize)).is_null() {

@@ -511,7 +511,7 @@ pub const PHP_STREAM_META_OWNER: ::core::ffi::c_int = 3;
 pub const PHP_STREAM_META_GROUP_NAME: ::core::ffi::c_int = 4;
 pub const PHP_STREAM_META_GROUP: ::core::ffi::c_int = 5;
 pub const PHP_STREAM_META_ACCESS: ::core::ffi::c_int = 6;
-static mut le_protocols: ::core::ffi::c_int = 0;
+static le_protocols: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static user_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
@@ -563,13 +563,13 @@ pub unsafe fn zm_startup_user_streams(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    le_protocols = zend_register_list_destructors_ex(
+    le_protocols.set(zend_register_list_destructors_ex(
         Some(stream_wrapper_dtor),
         None,
         b"stream factory\0" as *const u8 as *const ::core::ffi::c_char,
         0 as ::core::ffi::c_int,
-    );
-    if le_protocols == FAILURE as ::core::ffi::c_int {
+    ));
+    if le_protocols.get() == FAILURE as ::core::ffi::c_int {
         return FAILURE;
     }
     register_userspace_symbols(module_number);
@@ -1157,7 +1157,7 @@ pub unsafe fn zif_stream_wrapper_register(
     (*uwrap).wrapper.abstract_0 = uwrap as *mut ::core::ffi::c_void;
     (*uwrap).wrapper.is_url =
         (php_zend_type_core::flags_any_set(flags, PHP_STREAM_IS_URL as zend_long)) as ::core::ffi::c_int;
-    rsrc = zend_register_resource(uwrap as *mut ::core::ffi::c_void, le_protocols);
+    rsrc = zend_register_resource(uwrap as *mut ::core::ffi::c_void, le_protocols.get());
     if php_register_url_stream_wrapper_volatile(protocol, &raw mut (*uwrap).wrapper)
         as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int

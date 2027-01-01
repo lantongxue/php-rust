@@ -2149,7 +2149,7 @@ pub unsafe fn zim_EventBufferEvent_createSslFilter(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    SSL_set_ex_data(ssl, php_event_ssl_data_index, ectx as *mut ::core::ffi::c_void);
+    SSL_set_ex_data(ssl, php_event_ssl_data_index.get(), ectx as *mut ::core::ffi::c_void);
     bevent = bufferevent_openssl_filter_new(
         (*base).base,
         (*bev_underlying).bevent,
@@ -2255,7 +2255,7 @@ pub unsafe fn zim_EventBufferEvent_sslSocket(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    SSL_set_ex_data(ssl, php_event_ssl_data_index, ectx as *mut ::core::ffi::c_void);
+    SSL_set_ex_data(ssl, php_event_ssl_data_index.get(), ectx as *mut ::core::ffi::c_void);
     bevent = bufferevent_openssl_socket_new(
         (*base).base,
         fd,

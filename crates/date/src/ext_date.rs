@@ -1063,7 +1063,7 @@ pub static mut date_globals: zend_date_globals = _zend_date_globals {
 };
 pub static mut php_date_global_timezone_db: *mut timelib_tzdb =
     ::core::ptr::null::<timelib_tzdb>() as *mut timelib_tzdb;
-pub static mut php_date_global_timezone_db_enabled: ::core::ffi::c_int = 0;
+pub static php_date_global_timezone_db_enabled: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"date.timezone\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1542,7 +1542,7 @@ pub unsafe fn zm_startup_date(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_date_global_timezone_db = ::core::ptr::null_mut::<timelib_tzdb>();
-    php_date_global_timezone_db_enabled = 0 as ::core::ffi::c_int;
+    php_date_global_timezone_db_enabled.set(0 as ::core::ffi::c_int);
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
         module_number,
@@ -1589,7 +1589,7 @@ pub unsafe fn zm_info_date(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Timezone Database\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::value_is_nonzero(php_date_global_timezone_db_enabled) {
+        if php_zend_type_core::value_is_nonzero(php_date_global_timezone_db_enabled.get()) {
             b"external\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"internal\0" as *const u8 as *const ::core::ffi::c_char

@@ -1067,7 +1067,7 @@ pub static mut ps_globals: zend_ps_globals = _php_ps_globals {
     session_vars: ::core::ptr::null::<zend_string>() as *mut zend_string,
     in_rfc1867_update: false,
 };
-static mut php_session_rfc1867_orig_callback: php_zend_layout::OptRustFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result> = None;
+static php_session_rfc1867_orig_callback: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub static php_session_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -1082,7 +1082,7 @@ pub static php_session_update_timestamp_iface_entry: php_zend_helpers::SyncCell<
 >() as *mut zend_class_entry);
 pub const PS_MAX_SID_LENGTH: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
 pub const SESSION_FORBIDDEN_CHARS: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"=,;.[ \t\r\n\x0B\x0C\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut my_module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+static my_module_number: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 #[inline]
 unsafe fn php_rinit_session_globals() {
     ps_globals.id = ::core::ptr::null_mut::<zend_string>();
@@ -1093,7 +1093,7 @@ unsafe fn php_rinit_session_globals() {
     ps_globals.mod_user_is_open = false;
     ps_globals.define_sid = true;
     ps_globals.session_vars = ::core::ptr::null_mut::<zend_string>();
-    ps_globals.module_number = my_module_number;
+    ps_globals.module_number = my_module_number.get();
     ps_globals.in_rfc1867_update = false_0 != 0;
     ps_globals.http_session_vars.u1.type_info = IS_UNDEF as uint32_t;
     ps_globals.session_started_filename = ::core::ptr::null_mut::<zend_string>();
@@ -8362,12 +8362,12 @@ pub unsafe fn zm_startup_session(
         false_0 != 0,
         None,
     );
-    my_module_number = module_number;
+    my_module_number.set(module_number);
     ps_globals.module_number = module_number;
     ps_globals.session_status = php_session_none;
     // Round 489: REGISTER_INI_ENTRIES stripped; harness registers
     // the ini table Once (round-20 pattern).
-    php_session_rfc1867_orig_callback = php_rfc1867_callback;
+    php_session_rfc1867_orig_callback.set(php_rfc1867_callback);
     php_rfc1867_callback = Some(
         php_session_rfc1867_callback
            ,
@@ -8388,7 +8388,7 @@ pub unsafe fn zm_shutdown_session(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
-    php_session_rfc1867_orig_callback = None;
+    php_session_rfc1867_orig_callback.set(None);
     if php_rfc1867_callback
         == Some(
             php_session_rfc1867_callback
@@ -8720,8 +8720,8 @@ unsafe fn php_session_rfc1867_callback(
         php_session_rfc1867_progress,
     >();
     let mut retval: zend_result = SUCCESS;
-    if php_session_rfc1867_orig_callback.is_some() {
-        retval = php_session_rfc1867_orig_callback
+    if php_session_rfc1867_orig_callback.get().is_some() {
+        retval = php_session_rfc1867_orig_callback.get()
             .expect("non-null function pointer")(event, event_data, extra);
     }
     if !ps_globals.rfc1867_enabled {

@@ -514,7 +514,7 @@ static mut zend_fiber_handlers: zend_object_handlers = _zend_object_handlers {
 static mut zend_fiber_function: zend_function = _zend_function {
     type_0: ZEND_INTERNAL_FUNCTION as uint8_t,
 };
-static mut zend_fiber_switch_blocking: uint32_t = 0 as uint32_t;
+static zend_fiber_switch_blocking: php_zend_helpers::SyncCell<uint32_t> = php_zend_helpers::SyncCell::new(0 as uint32_t);
 pub const ZEND_FIBER_DEFAULT_PAGE_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 unsafe fn zend_fiber_get_page_size() -> size_t {
     static mut page_size: size_t = 0 as size_t;
@@ -706,13 +706,13 @@ unsafe extern "C" fn zend_fiber_trampoline(mut data: boost_context_data) -> ! {
     abort();
 }
 pub unsafe fn zend_fiber_switch_block() {
-    zend_fiber_switch_blocking = zend_fiber_switch_blocking.wrapping_add(1);
+    zend_fiber_switch_blocking.set(zend_fiber_switch_blocking.get().wrapping_add(1));
 }
 pub unsafe fn zend_fiber_switch_unblock() {
-    zend_fiber_switch_blocking = zend_fiber_switch_blocking.wrapping_sub(1);
+    zend_fiber_switch_blocking.set(zend_fiber_switch_blocking.get().wrapping_sub(1));
 }
 pub unsafe fn zend_fiber_switch_blocked() -> bool {
-    return crate::zend_type_core::value_is_nonzero(zend_fiber_switch_blocking);
+    return crate::zend_type_core::value_is_nonzero(zend_fiber_switch_blocking.get());
 }
 pub unsafe fn zend_fiber_init_context(
     mut context: *mut zend_fiber_context,
@@ -1962,7 +1962,7 @@ pub unsafe fn zend_fiber_init() {
     executor_globals.main_fiber_context = context;
     executor_globals.current_fiber_context = context;
     executor_globals.active_fiber = ::core::ptr::null_mut::<zend_fiber>();
-    zend_fiber_switch_blocking = 0 as uint32_t;
+    zend_fiber_switch_blocking.set(0 as uint32_t);
 }
 pub unsafe fn zend_fiber_shutdown() {
     _efree(executor_globals.main_fiber_context as *mut ::core::ffi::c_void);

@@ -12179,7 +12179,7 @@ pub const SPEC_RULE_SMART_BRANCH: ::core::ffi::c_int = 0x200000 as ::core::ffi::
 pub const SPEC_RULE_COMMUTATIVE: ::core::ffi::c_int = 0x800000 as ::core::ffi::c_int;
 pub const SPEC_RULE_ISSET: ::core::ffi::c_int = 0x1000000 as ::core::ffi::c_int;
 pub const SPEC_RULE_OBSERVER: ::core::ffi::c_int = 0x2000000 as ::core::ffi::c_int;
-static mut zend_spec_handlers: *const uint32_t = ::core::ptr::null::<uint32_t>();
+static zend_spec_handlers: php_zend_helpers::SyncCell<*const uint32_t> = php_zend_helpers::SyncCell::new(::core::ptr::null::<uint32_t>());
 static mut zend_opcode_handlers: *const zend_vm_opcode_handler_t =
     ::core::ptr::null::<zend_vm_opcode_handler_t>();
 static zend_handlers_count: ::core::ffi::c_int = (::core::mem::size_of::<[zend_vm_opcode_handler_func_t; 3494]>() as usize)
@@ -176450,14 +176450,14 @@ pub unsafe fn zend_vm_init() {
         &raw const funcs as *const zend_vm_opcode_handler_func_t,
         zend_handlers_count as usize,
     );
-    zend_spec_handlers = &raw const specs as *const uint32_t;
+    zend_spec_handlers.set(&raw const specs as *const uint32_t);
 }
-static mut zend_handlers_table: *mut HashTable = ::core::ptr::null::<HashTable>() as *mut HashTable;
+static zend_handlers_table: php_zend_helpers::SyncCell<*mut HashTable> = php_zend_helpers::SyncCell::new(::core::ptr::null::<HashTable>() as *mut HashTable);
 pub unsafe fn zend_vm_dtor() {
-    if crate::zend_type_core::ptr_is_present(zend_handlers_table.is_null()) {
-        zend_hash_destroy(zend_handlers_table);
-        free(zend_handlers_table as *mut ::core::ffi::c_void);
-        zend_handlers_table = ::core::ptr::null_mut::<HashTable>();
+    if crate::zend_type_core::ptr_is_present(zend_handlers_table.get().is_null()) {
+        zend_hash_destroy(zend_handlers_table.get());
+        free(zend_handlers_table.get() as *mut ::core::ffi::c_void);
+        zend_handlers_table.set(::core::ptr::null_mut::<HashTable>());
     }
 }
 unsafe fn init_opcode_serialiser() {
@@ -176467,20 +176467,20 @@ unsafe fn init_opcode_serialiser() {
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    zend_handlers_table = malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
+    zend_handlers_table.set(malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable);
     _zend_hash_init(
-        zend_handlers_table,
+        zend_handlers_table.get(),
         zend_handlers_count as uint32_t,
         None,
         crate::zend_type_core::c_bool_is_true(1),
     );
-    zend_hash_real_init(zend_handlers_table, crate::zend_type_core::c_bool_is_true(0));
+    zend_hash_real_init(zend_handlers_table.get(), crate::zend_type_core::c_bool_is_true(0));
     tmp.u1.type_info = IS_LONG as uint32_t;
     i = 0 as ::core::ffi::c_int;
     while i < zend_handlers_count {
         tmp.value.lval = i as zend_long;
         zend_hash_index_add(
-            zend_handlers_table,
+            zend_handlers_table.get(),
             ::core::mem::transmute::<zend_vm_opcode_handler_t, uintptr_t>(
                 *zend_opcode_handlers.offset(i as isize),
             ) as zend_long as zend_ulong,
@@ -176492,11 +176492,11 @@ unsafe fn init_opcode_serialiser() {
 #[no_mangle]
 pub unsafe extern "C" fn zend_serialize_opcode_handler(mut op: *mut zend_op) {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    if crate::zend_type_core::ptr_is_absent(zend_handlers_table.is_null()) {
+    if crate::zend_type_core::ptr_is_absent(zend_handlers_table.get().is_null()) {
         init_opcode_serialiser();
     }
     zv = zend_hash_index_find(
-        zend_handlers_table,
+        zend_handlers_table.get(),
         ::core::mem::transmute::<zend_vm_opcode_handler_t, uintptr_t>((*op).handler) as zend_long
             as zend_ulong,
     ) as *mut zval;
@@ -176610,20 +176610,20 @@ unsafe fn zend_vm_get_opcode_handler(
     mut op: *const zend_op,
 ) -> zend_vm_opcode_handler_t {
     return *zend_opcode_handlers.offset(zend_vm_get_opcode_handler_idx(
-        *zend_spec_handlers.offset(opcode as isize),
+        *zend_spec_handlers.get().offset(opcode as isize),
         op,
     ) as isize);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_vm_set_opcode_handler(mut op: *mut zend_op) {
     let mut opcode: uint8_t = zend_user_opcodes[(*op).opcode as usize];
-    if crate::zend_type_core::flags_any_set(*zend_spec_handlers.offset((*op).opcode as isize), SPEC_RULE_COMMUTATIVE as uint32_t) {
+    if crate::zend_type_core::flags_any_set(*zend_spec_handlers.get().offset((*op).opcode as isize), SPEC_RULE_COMMUTATIVE as uint32_t) {
         if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
             zend_swap_operands(&mut *(op));
         }
     }
     (*op).handler = *zend_opcode_handlers.offset(zend_vm_get_opcode_handler_idx(
-        *zend_spec_handlers.offset(opcode as isize),
+        *zend_spec_handlers.get().offset(opcode as isize),
         op,
     ) as isize);
 }
@@ -176635,7 +176635,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
     mut res_info: uint32_t,
 ) {
     let mut opcode: uint8_t = zend_user_opcodes[(*op).opcode as usize];
-    let mut spec: uint32_t = *zend_spec_handlers.offset(opcode as isize);
+    let mut spec: uint32_t = *zend_spec_handlers.get().offset(opcode as isize);
     match opcode as ::core::ffi::c_int {
         ZEND_ADD => {
             if crate::zend_type_core::info_is_may_be_long(res_info)
@@ -177105,7 +177105,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
             }
         }
         ZEND_USER_OPCODE => {
-            if crate::zend_type_core::flags_any_set(*zend_spec_handlers.offset((*op).opcode as isize), SPEC_RULE_COMMUTATIVE as uint32_t)
+            if crate::zend_type_core::flags_any_set(*zend_spec_handlers.get().offset((*op).opcode as isize), SPEC_RULE_COMMUTATIVE as uint32_t)
             {
                 if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
                     zend_swap_operands(&mut *(op));

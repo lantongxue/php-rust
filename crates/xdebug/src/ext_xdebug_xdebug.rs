@@ -529,7 +529,7 @@ use php_zend_helpers::zend_string_release;
 pub const PHP_INI_SYSTEM: ::core::ffi::c_int = ZEND_INI_SYSTEM;
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::c_int;
-static mut xdebug_orig_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
+static xdebug_orig_post_startup_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub static mut zend_xdebug_initialised: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub static mut xdebug_global_mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub static mut xdebug_module_entry: zend_module_entry = {
@@ -3651,19 +3651,19 @@ pub unsafe fn xdebug_zend_startup(
     xdebug_library_zend_startup();
     xdebug_debugger_zend_startup();
     zend_xdebug_initialised = 1 as ::core::ffi::c_int;
-    xdebug_orig_post_startup_cb = zend_post_startup_cb;
+    xdebug_orig_post_startup_cb.set(zend_post_startup_cb);
     zend_post_startup_cb = Some(
         xdebug_post_startup,
     );
     return zend_startup_module(&raw mut xdebug_module_entry) as ::core::ffi::c_int;
 }
 unsafe fn xdebug_post_startup() -> zend_result {
-    if xdebug_orig_post_startup_cb.is_some() {
+    if xdebug_orig_post_startup_cb.get().is_some() {
         let mut cb: php_zend_layout::OptRustFn0<::core::ffi::c_int> = ::core::mem::transmute::<
             php_zend_layout::OptRustFn0<zend_result>,
             php_zend_layout::OptRustFn0<::core::ffi::c_int>,
-        >(xdebug_orig_post_startup_cb);
-        xdebug_orig_post_startup_cb = None;
+        >(xdebug_orig_post_startup_cb.get());
+        xdebug_orig_post_startup_cb.set(None);
         if cb.expect("non-null function pointer")() != SUCCESS as ::core::ffi::c_int {
             return FAILURE;
         }

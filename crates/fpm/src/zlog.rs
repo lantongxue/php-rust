@@ -50,10 +50,10 @@ pub const ZLOG_SYSLOG: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 pub const ZLOG_DEFAULT_LIMIT: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 pub const ZLOG_DEFAULT_BUFFERING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MAX_BUF_LENGTH: ::core::ffi::c_int = 2048 as ::core::ffi::c_int;
-static mut zlog_fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
+static zlog_fd: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 static zlog_fd_is_stderr: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
-static mut zlog_level: ::core::ffi::c_int = ZLOG_NOTICE as ::core::ffi::c_int;
-static mut zlog_limit: ::core::ffi::c_int = ZLOG_DEFAULT_LIMIT;
+static zlog_level: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(ZLOG_NOTICE as ::core::ffi::c_int);
+static zlog_limit: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(ZLOG_DEFAULT_LIMIT);
 static zlog_buffering: php_zend_helpers::SyncCell<zlog_bool> = php_zend_helpers::SyncCell::new(ZLOG_DEFAULT_BUFFERING as zlog_bool);
 static mut launched: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static external_logger: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, size_t, ()>> = php_zend_helpers::SyncCell::new(None);
@@ -82,7 +82,7 @@ pub unsafe fn zlog_get_level_name(
     mut log_level: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     if log_level < 0 as ::core::ffi::c_int {
-        log_level = zlog_level;
+        log_level = zlog_level.get();
     } else if log_level < ZLOG_DEBUG as ::core::ffi::c_int
         || log_level > ZLOG_ALERT as ::core::ffi::c_int
     {
@@ -118,7 +118,7 @@ pub unsafe fn zlog_print_time(
         b"[%d-%b-%Y %H:%M:%S\0" as *const u8 as *const ::core::ffi::c_char,
         localtime_r(&raw mut (*tv).tv_sec as *const time_t, &raw mut t),
     );
-    if zlog_level == ZLOG_DEBUG as ::core::ffi::c_int {
+    if zlog_level.get() == ZLOG_DEBUG as ::core::ffi::c_int {
         len = len
             .wrapping_add(
                 ap_php_snprintf(
@@ -143,28 +143,28 @@ pub unsafe fn zlog_set_fd(
     mut new_fd: ::core::ffi::c_int,
     mut is_stderr: zlog_bool,
 ) -> ::core::ffi::c_int {
-    let mut old_fd: ::core::ffi::c_int = zlog_fd;
-    zlog_fd = new_fd;
+    let mut old_fd: ::core::ffi::c_int = zlog_fd.get();
+    zlog_fd.set(new_fd);
     zlog_fd_is_stderr.set(php_zend_type_core::value_is_nonzero(is_stderr));
     return old_fd;
 }
 pub unsafe fn zlog_set_level(
     mut new_value: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    let mut old_value: ::core::ffi::c_int = zlog_level;
+    let mut old_value: ::core::ffi::c_int = zlog_level.get();
     if new_value < ZLOG_DEBUG as ::core::ffi::c_int
         || new_value > ZLOG_ALERT as ::core::ffi::c_int
     {
         return old_value;
     }
-    zlog_level = new_value;
+    zlog_level.set(new_value);
     return old_value;
 }
 pub unsafe fn zlog_set_limit(
     mut new_value: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    let mut old_value: ::core::ffi::c_int = zlog_limit;
-    zlog_limit = new_value;
+    let mut old_value: ::core::ffi::c_int = zlog_limit.get();
+    zlog_limit.set(new_value);
     return old_value;
 }
 pub unsafe fn zlog_set_buffering(
@@ -224,7 +224,7 @@ unsafe fn zlog_buf_prefix(
     let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     let mut len: size_t = 0 as size_t;
     if php_zend_type_core::value_is_nonzero(use_syslog) {
-        if zlog_level == ZLOG_DEBUG as ::core::ffi::c_int {
+        if zlog_level.get() == ZLOG_DEBUG as ::core::ffi::c_int {
             len = len
                 .wrapping_add(
                     ap_php_snprintf(
@@ -253,7 +253,7 @@ unsafe fn zlog_buf_prefix(
             gettimeofday(&raw mut tv, ::core::ptr::null_mut::<::core::ffi::c_void>());
             len = zlog_print_time(&raw mut tv, buf, buf_size);
         }
-        if zlog_level == ZLOG_DEBUG as ::core::ffi::c_int {
+        if zlog_level.get() == ZLOG_DEBUG as ::core::ffi::c_int {
             if php_zend_type_core::value_is_zero(fpm_globals.is_child) {
                 len = len
                     .wrapping_add(
@@ -317,7 +317,7 @@ pub unsafe fn vzlog(
             args.clone(),
         );
     }
-    if flags & ZLOG_LEVEL_MASK < zlog_level {
+    if flags & ZLOG_LEVEL_MASK < zlog_level.get() {
         return;
     }
     saved_errno = *__errno_location();
@@ -327,7 +327,7 @@ pub unsafe fn vzlog(
         flags,
         &raw mut buf as *mut ::core::ffi::c_char,
         buf_size,
-        (zlog_fd == ZLOG_SYSLOG) as ::core::ffi::c_int,
+        (zlog_fd.get() == ZLOG_SYSLOG) as ::core::ffi::c_int,
     );
     if len > buf_size.wrapping_sub(1 as size_t) {
         truncated = 1 as ::core::ffi::c_int;
@@ -357,7 +357,7 @@ pub unsafe fn vzlog(
                         saved_errno,
                     ) as size_t,
                 );
-            if len >= zlog_limit as size_t || len >= buf_size {
+            if len >= zlog_limit.get() as size_t || len >= buf_size {
                 truncated = 1 as ::core::ffi::c_int;
             }
         }
@@ -365,18 +365,18 @@ pub unsafe fn vzlog(
     if php_zend_type_core::value_is_nonzero(truncated) {
         len = zlog_truncate_buf(
             &raw mut buf as *mut ::core::ffi::c_char,
-            if (zlog_limit as size_t) < buf_size {
-                zlog_limit as size_t
+            if (zlog_limit.get() as size_t) < buf_size {
+                zlog_limit.get() as size_t
             } else {
                 buf_size
             },
             1 as size_t,
         );
     }
-    if zlog_fd == ZLOG_SYSLOG {
+    if zlog_fd.get() == ZLOG_SYSLOG {
         buf[len as usize] = '\0' as i32 as ::core::ffi::c_char;
         php_syslog(
-            syslog_priorities[zlog_level as usize],
+            syslog_priorities[zlog_level.get() as usize],
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut buf as *mut ::core::ffi::c_char,
         );
@@ -389,8 +389,8 @@ pub unsafe fn vzlog(
         buf[fresh1 as usize] = '\n' as i32 as ::core::ffi::c_char;
         ({
             let mut __x: ssize_t = write(
-                if zlog_fd > -(1 as ::core::ffi::c_int) {
-                    zlog_fd
+                if zlog_fd.get() > -(1 as ::core::ffi::c_int) {
+                    zlog_fd.get()
                 } else {
                     2 as ::core::ffi::c_int
                 },
@@ -399,7 +399,7 @@ pub unsafe fn vzlog(
             ) as ssize_t;
         });
     }
-    if !zlog_fd_is_stderr.get() && zlog_fd != -(1 as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(launched)
+    if !zlog_fd_is_stderr.get() && zlog_fd.get() != -(1 as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(launched)
         && flags & ZLOG_LEVEL_MASK >= ZLOG_NOTICE as ::core::ffi::c_int
     {
         ({
@@ -478,7 +478,7 @@ unsafe fn zlog_stream_buf_alloc_ex(
     } else {
         (*stream).buf_init_size
     };
-    size = if (zlog_limit as size_t)
+    size = if (zlog_limit.get() as size_t)
         < (if (if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null()) {
             size << 1 as ::core::ffi::c_int
         } else {
@@ -494,7 +494,7 @@ unsafe fn zlog_stream_buf_alloc_ex(
             needed
         })
     {
-        zlog_limit as size_t
+        zlog_limit.get() as size_t
     } else if (if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null()) {
         size << 1 as ::core::ffi::c_int
     } else {
@@ -522,8 +522,8 @@ unsafe fn zlog_stream_buf_alloc_ex(
 unsafe fn zlog_stream_buf_alloc(mut stream: *mut zlog_stream) -> zlog_bool {
     if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null())
         && (*stream).buf.size
-            >= (if (zlog_limit as size_t) < (*stream).buf_init_size {
-                zlog_limit as size_t
+            >= (if (zlog_limit.get() as size_t) < (*stream).buf_init_size {
+                zlog_limit.get() as size_t
             } else {
                 (*stream).buf_init_size
             })
@@ -613,17 +613,17 @@ unsafe fn zlog_stream_unbuffered_write(
         .wrapping_add((*stream).msg_suffix_len)
         .wrapping_add((*stream).msg_quote() as size_t);
     required_len = reserved_len.wrapping_add(len);
-    if required_len >= zlog_limit as size_t {
+    if required_len >= zlog_limit.get() as size_t {
         if (*stream).wrap() != 0 {
             let mut available_len: size_t = 0;
-            if required_len == zlog_limit as size_t {
+            if required_len == zlog_limit.get() as size_t {
                 append = ::core::ptr::null::<::core::ffi::c_char>();
                 append_len = 0 as size_t;
             } else {
                 append = b"\n\0" as *const u8 as *const ::core::ffi::c_char;
                 append_len = 1 as size_t;
             }
-            available_len = (zlog_limit as size_t)
+            available_len = (zlog_limit.get() as size_t)
                 .wrapping_sub(reserved_len)
                 .wrapping_sub(1 as size_t);
             zlog_stream_direct_write(stream, buf, available_len);
@@ -656,13 +656,13 @@ unsafe fn zlog_stream_unbuffered_write(
             return written;
         }
         (*stream).set_full(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-        if required_len == zlog_limit as size_t {
+        if required_len == zlog_limit.get() as size_t {
             append = ::core::ptr::null::<::core::ffi::c_char>();
         } else {
             append = b"...\0" as *const u8 as *const ::core::ffi::c_char;
             append_len = (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
                 .wrapping_sub(1 as usize) as size_t;
-            len = (zlog_limit as size_t)
+            len = (zlog_limit.get() as size_t)
                 .wrapping_sub((*stream).len)
                 .wrapping_sub(append_len);
         }
@@ -724,7 +724,7 @@ unsafe fn zlog_stream_buf_flush(mut stream: *mut zlog_stream) -> ssize_t {
     if (*stream).use_syslog() != 0 {
         zlog_stream_buf_copy_char(stream, '\0' as i32 as ::core::ffi::c_char);
         php_syslog(
-            syslog_priorities[zlog_level as usize],
+            syslog_priorities[zlog_level.get() as usize],
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             (*stream).buf.data,
         );
@@ -763,13 +763,13 @@ unsafe fn zlog_stream_buf_append(
         .wrapping_add((*stream).msg_suffix_len)
         .wrapping_add((*stream).msg_quote() as size_t);
     required_len = reserved_len.wrapping_add(str_len);
-    if required_len >= zlog_limit as size_t {
+    if required_len >= zlog_limit.get() as size_t {
         let mut rhs = {
             over_limit = 1 as ::core::ffi::c_int;
             over_limit as ::core::ffi::c_uint
         } as ::core::ffi::c_uint;
         (*stream).set_over_limit(rhs);
-        available_len = (zlog_limit as size_t)
+        available_len = (zlog_limit.get() as size_t)
             .wrapping_sub(reserved_len)
             .wrapping_sub(1 as size_t);
     } else {
@@ -815,7 +815,7 @@ unsafe fn zlog_stream_init_internal(
     mut fd: ::core::ffi::c_int,
 ) {
     if fd == 0 as ::core::ffi::c_int {
-        fd = zlog_fd;
+        fd = zlog_fd.get();
     }
     memset(
         stream as *mut ::core::ffi::c_void,
@@ -865,7 +865,7 @@ unsafe fn zlog_stream_init_internal(
             );
         (*stream)
             .set_prefix_buffer(
-                (flags & ZLOG_LEVEL_MASK >= zlog_level
+                (flags & ZLOG_LEVEL_MASK >= zlog_level.get()
                     && (php_zend_type_core::value_is_nonzero((*stream).use_fd() as ::core::ffi::c_int)
                         || php_zend_type_core::value_is_nonzero((*stream).use_stderr() as ::core::ffi::c_int)
                         || php_zend_type_core::value_is_nonzero((*stream).use_syslog() as ::core::ffi::c_int)))
@@ -966,22 +966,22 @@ pub unsafe extern "C" fn zlog_stream_set_msg_prefix(
     }
     len = if (written as size_t)
         < (if (::core::mem::size_of::<[::core::ffi::c_char; 512]>() as usize)
-            .wrapping_sub(1 as usize) < (zlog_limit as size_t).wrapping_div(2 as size_t)
+            .wrapping_sub(1 as usize) < (zlog_limit.get() as size_t).wrapping_div(2 as size_t)
         {
             (::core::mem::size_of::<[::core::ffi::c_char; 512]>() as usize)
                 .wrapping_sub(1 as usize)
         } else {
-            (zlog_limit as usize).wrapping_div(2 as usize)
+            (zlog_limit.get() as usize).wrapping_div(2 as usize)
         })
     {
         written as size_t
     } else if (::core::mem::size_of::<[::core::ffi::c_char; 512]>() as usize)
-        .wrapping_sub(1 as usize) < (zlog_limit as size_t).wrapping_div(2 as size_t)
+        .wrapping_sub(1 as usize) < (zlog_limit.get() as size_t).wrapping_div(2 as size_t)
     {
         (::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t)
             .wrapping_sub(1 as size_t)
     } else {
-        (zlog_limit as size_t).wrapping_div(2 as size_t)
+        (zlog_limit.get() as size_t).wrapping_div(2 as size_t)
     };
     if (*stream).msg_prefix_len < len {
         (*stream).msg_prefix = (if php_zend_type_core::value_is_nonzero((*stream).msg_prefix_len) {
@@ -1108,10 +1108,10 @@ pub unsafe fn zlog_stream_prefix_ex(
         if (len.wrapping_add(1 as size_t) <= (*stream).buf.size) as ::core::ffi::c_int
             as ::core::ffi::c_long == 0
         {
-            len = if len.wrapping_add(1 as size_t) < zlog_limit as size_t {
+            len = if len.wrapping_add(1 as size_t) < zlog_limit.get() as size_t {
                 len.wrapping_add(1 as size_t)
             } else {
-                zlog_limit as size_t
+                zlog_limit.get() as size_t
             };
             if zlog_stream_buf_alloc_ex(stream, len) == 0 {
                 return -(1 as ::core::ffi::c_int) as ssize_t;
@@ -1257,14 +1257,14 @@ unsafe fn zlog_stream_finish_buffer_suffix(mut stream: *mut zlog_stream) {
     }
     if php_zend_type_core::ptr_is_present((*stream).msg_final_suffix.is_null()) {
         if (*stream).len.wrapping_add((*stream).msg_final_suffix_len)
-            >= zlog_limit as size_t
+            >= zlog_limit.get() as size_t
         {
             let mut quoting: zlog_bool = (*stream).msg_quote() as zlog_bool;
             let mut final_suffix_wrap: size_t = (*stream)
                 .len
                 .wrapping_add((*stream).msg_final_suffix_len)
                 .wrapping_add(1 as size_t)
-                .wrapping_sub(zlog_limit as size_t);
+                .wrapping_sub(zlog_limit.get() as size_t);
             zlog_stream_buf_copy_cstr(
                 stream,
                 (*stream).msg_final_suffix,
@@ -1312,14 +1312,14 @@ unsafe fn zlog_stream_finish_direct_suffix(mut stream: *mut zlog_stream) {
     }
     if php_zend_type_core::ptr_is_present((*stream).msg_final_suffix.is_null()) {
         if (*stream).len.wrapping_add((*stream).msg_final_suffix_len)
-            >= zlog_limit as size_t
+            >= zlog_limit.get() as size_t
         {
             let mut quoting: zlog_bool = (*stream).msg_quote() as zlog_bool;
             let mut final_suffix_wrap: size_t = (*stream)
                 .len
                 .wrapping_add((*stream).msg_final_suffix_len)
                 .wrapping_add(1 as size_t)
-                .wrapping_sub(zlog_limit as size_t);
+                .wrapping_sub(zlog_limit.get() as size_t);
             zlog_stream_direct_write_ex(
                 stream,
                 (*stream).msg_final_suffix,

@@ -578,7 +578,7 @@ static rcsid: [::core::ffi::c_char; 67] = { const __S: &[u8; 67] = b"@(#)$File: 
 pub const ALLOC_CHUNK: size_t = 10 as ::core::ffi::c_int as size_t;
 pub const ALLOC_INCR: size_t = 200 as ::core::ffi::c_int as size_t;
 pub const MAP_TYPE_MALLOC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-static mut file_formats: [::core::ffi::c_int; 60] = [0; 60];
+static file_formats: php_zend_helpers::SyncCell<[::core::ffi::c_int; 60]> = php_zend_helpers::SyncCell::new([0; 60]);
 static file_nformats: size_t = FILE_NAMES_SIZE as size_t;
 pub static file_names: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 60]> = php_zend_helpers::SyncCell::new([::core::ptr::null::<
     ::core::ffi::c_char,
@@ -1177,7 +1177,7 @@ unsafe fn init_file_tables() {
     while php_zend_type_core::value_is_nonzero((*p).len) {
         file_names.get()[(*p).type_0 as usize] = &raw const (*p).name
             as *const ::core::ffi::c_char;
-        file_formats[(*p).type_0 as usize] = (*p).format;
+        file_formats.get()[(*p).type_0 as usize] = (*p).format;
         p = p.offset(1);
     }
 }
@@ -4382,7 +4382,7 @@ unsafe fn check_format_type(
         *estr = b"missing format spec\0" as *const u8 as *const ::core::ffi::c_char;
         return -(1 as ::core::ffi::c_int);
     }
-    match file_formats[type_0 as usize] {
+    match file_formats.get()[type_0 as usize] {
         FILE_FMT_QUAD => {
             quad = 1 as ::core::ffi::c_int;
             current_block = 776704380902842076;
@@ -4672,7 +4672,7 @@ unsafe fn check_format(
         );
         return -(1 as ::core::ffi::c_int);
     }
-    if file_formats[(*m).type_0 as usize] == FILE_FMT_NONE {
+    if file_formats.get()[(*m).type_0 as usize] == FILE_FMT_NONE {
         file_magwarn(
             ms,
             b"No format string for `%s' with description `%s'\0" as *const u8

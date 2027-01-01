@@ -85,7 +85,7 @@ pub const ZLOG_SYSLOG: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 pub const FPM_EV_READ: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
 use crate::fpm_signals::fd_set_blocked as fd_set_blocked;
-static mut fd_stderr_original: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
+static fd_stderr_original: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 static mut fd_stdout: [::core::ffi::c_int; 2] = [0; 2];
 static mut fd_stderr: [::core::ffi::c_int; 2] = [0; 2];
 pub unsafe fn fpm_stdio_init_main() -> ::core::ffi::c_int {
@@ -143,8 +143,8 @@ pub unsafe fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int {
         ZLOG_DEBUG as ::core::ffi::c_int,
         b"saving original STDERR fd: dup()\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    fd_stderr_original = dup(STDERR_FILENO);
-    if 0 as ::core::ffi::c_int > fd_stderr_original {
+    fd_stderr_original.set(dup(STDERR_FILENO));
+    if 0 as ::core::ffi::c_int > fd_stderr_original.get() {
         zlog_ex(
             b"fpm_stdio_save_original_stderr\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -160,7 +160,7 @@ pub unsafe fn fpm_stdio_save_original_stderr() -> ::core::ffi::c_int {
 pub unsafe fn fpm_stdio_restore_original_stderr(
     mut close_after_restore: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if -(1 as ::core::ffi::c_int) != fd_stderr_original {
+    if -(1 as ::core::ffi::c_int) != fd_stderr_original.get() {
         zlog_ex(
             b"fpm_stdio_restore_original_stderr\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -169,7 +169,7 @@ pub unsafe fn fpm_stdio_restore_original_stderr(
             b"restoring original STDERR fd: dup2()\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        if 0 as ::core::ffi::c_int > dup2(fd_stderr_original, STDERR_FILENO) {
+        if 0 as ::core::ffi::c_int > dup2(fd_stderr_original.get(), STDERR_FILENO) {
             zlog_ex(
                 b"fpm_stdio_restore_original_stderr\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -180,7 +180,7 @@ pub unsafe fn fpm_stdio_restore_original_stderr(
             );
             return -(1 as ::core::ffi::c_int);
         } else if php_zend_type_core::value_is_nonzero(close_after_restore) {
-            close(fd_stderr_original);
+            close(fd_stderr_original.get());
         }
     }
     return 0 as ::core::ffi::c_int;

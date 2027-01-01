@@ -301,7 +301,7 @@ pub static mut zend_extension_flags: uint32_t = 0 as uint32_t;
 pub static mut zend_op_array_extension_handles: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub static mut zend_internal_function_extension_handles: ::core::ffi::c_int =
     0 as ::core::ffi::c_int;
-static mut last_resource_number: ::core::ffi::c_int = 0;
+static last_resource_number: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub unsafe fn zend_load_extension(mut path: *const ::core::ffi::c_char) -> zend_result {
     let mut handle: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     handle = dlopen(path, PHP_RTLD_MODE | RTLD_GLOBAL);
@@ -509,7 +509,7 @@ pub unsafe fn zend_startup_extensions_mechanism() {
     );
     zend_op_array_extension_handles = 0 as ::core::ffi::c_int;
     zend_internal_function_extension_handles = 0 as ::core::ffi::c_int;
-    last_resource_number = 0 as ::core::ffi::c_int;
+    last_resource_number.set(0 as ::core::ffi::c_int);
 }
 pub unsafe fn zend_startup_extensions() {
     zend_llist_apply_with_del(
@@ -587,15 +587,15 @@ pub unsafe fn zend_extension_dispatch_message(
 pub unsafe fn zend_get_resource_handle(
     mut module_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    if last_resource_number < ZEND_MAX_RESERVED_RESOURCES {
+    if last_resource_number.get() < ZEND_MAX_RESERVED_RESOURCES {
         zend_add_system_entropy(
             module_name,
             b"zend_get_resource_handle\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw mut last_resource_number as *const ::core::ffi::c_void,
+            last_resource_number.as_ptr() as *const ::core::ffi::c_void,
             ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
         );
-        let fresh0 = last_resource_number;
-        last_resource_number = last_resource_number + 1;
+        let fresh0 = last_resource_number.get();
+        last_resource_number.set(last_resource_number.get() + 1);
         return fresh0;
     } else {
         return -(1 as ::core::ffi::c_int);

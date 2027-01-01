@@ -331,7 +331,7 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-static mut svg_image_type_id: ::core::ffi::c_int = 0;
+static svg_image_type_id: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub(crate) unsafe fn php_libxml_svg_stream_read(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *mut ::core::ffi::c_char,
@@ -542,10 +542,10 @@ static svg_image_handler: php_zend_helpers::SyncStatic<php_image_handler> = php_
     }
 });
 pub unsafe fn php_libxml_register_image_svg_handler() {
-    svg_image_type_id = php_image_register_handler(&raw const svg_image_handler as *const _);
+    svg_image_type_id.set(php_image_register_handler(&raw const svg_image_handler as *const _));
 }
 pub unsafe fn php_libxml_unregister_image_svg_handler() -> zend_result {
-    return php_image_unregister_handler(svg_image_type_id);
+    return php_image_unregister_handler(svg_image_type_id.get());
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

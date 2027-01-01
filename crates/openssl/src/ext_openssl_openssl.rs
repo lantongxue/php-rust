@@ -2130,14 +2130,14 @@ pub unsafe fn php_openssl_check_path_ex(
     }
     return false_0 != 0;
 }
-static mut ssl_stream_data_index: ::core::ffi::c_int = 0;
+static ssl_stream_data_index: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub unsafe fn php_openssl_get_stream_from_ssl_handle(
     mut ssl: *const SSL,
 ) -> *mut php_stream {
-    return SSL_get_ex_data(ssl, ssl_stream_data_index) as *mut php_stream;
+    return SSL_get_ex_data(ssl, ssl_stream_data_index.get()) as *mut php_stream;
 }
 pub unsafe fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int {
-    return ssl_stream_data_index;
+    return ssl_stream_data_index.get();
 }
 unsafe fn OnUpdateLibCtx(
     mut entry: *mut zend_ini_entry,
@@ -2333,7 +2333,7 @@ pub unsafe fn zm_startup_openssl(
     );
     register_openssl_symbols(module_number);
     php_openssl_backend_init();
-    ssl_stream_data_index = CRYPTO_get_ex_new_index(
+    ssl_stream_data_index.set(CRYPTO_get_ex_new_index(
         CRYPTO_EX_INDEX_SSL,
         0 as ::core::ffi::c_long,
         b"PHP stream index\0" as *const u8 as *const ::core::ffi::c_char
@@ -2341,7 +2341,7 @@ pub unsafe fn zm_startup_openssl(
         None,
         None,
         None,
-    );
+    ));
     php_stream_xport_register(
         b"ssl\0" as *const u8 as *const ::core::ffi::c_char,
         Some(

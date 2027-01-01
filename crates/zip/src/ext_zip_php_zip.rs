@@ -1057,9 +1057,9 @@ use php_zend_helpers::zend_add_parameter_attribute;
 
 use php_zend_helpers::zend_add_class_constant_attribute;
 
-static mut le_zip_dir: ::core::ffi::c_int = 0;
+static le_zip_dir: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub const le_zip_dir_name: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] = b"Zip Directory\0"; let mut __a = [0 as ::core::ffi::c_char; 14]; let mut __i = 0usize; while __i < 14 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut le_zip_entry: ::core::ffi::c_int = 0;
+static le_zip_entry: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub const le_zip_entry_name: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Zip Entry\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn php_zip_set_file_comment(
     mut za: *mut zip,
@@ -2828,7 +2828,7 @@ pub unsafe fn zif_zip_open(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.res = zend_register_resource(
         rsrc_int as *mut ::core::ffi::c_void,
-        le_zip_dir,
+        le_zip_dir.get(),
     );
     (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
 }
@@ -2846,7 +2846,7 @@ pub unsafe fn zif_zip_close(
     {
         return;
     }
-    z_rsrc = zend_fetch_resource((*zip).value.res, le_zip_dir_name.as_ptr(), le_zip_dir)
+    z_rsrc = zend_fetch_resource((*zip).value.res, le_zip_dir_name.as_ptr(), le_zip_dir.get())
         as *mut zip_rsrc;
     if php_zend_type_core::ptr_is_absent(z_rsrc.is_null()) {
         return;
@@ -2872,7 +2872,7 @@ pub unsafe fn zif_zip_read(
     rsrc_int = zend_fetch_resource(
         (*zip_dp).value.res,
         le_zip_dir_name.as_ptr(),
-        le_zip_dir,
+        le_zip_dir.get(),
     ) as *mut zip_rsrc;
     if php_zend_type_core::ptr_is_absent(rsrc_int.is_null()) {
         return;
@@ -2975,7 +2975,7 @@ pub unsafe fn zif_zip_read(
             let mut __z: *mut zval = return_value;
             (*__z).value.res = zend_register_resource(
                 zr_rsrc as *mut ::core::ffi::c_void,
-                le_zip_entry,
+                le_zip_entry.get(),
             );
             (*__z).u1.type_info = IS_RESOURCE_EX as uint32_t;
             return;
@@ -3015,12 +3015,12 @@ pub unsafe fn zif_zip_entry_open(
     zr_rsrc = zend_fetch_resource(
         (*zip_entry).value.res,
         le_zip_entry_name.as_ptr(),
-        le_zip_entry,
+        le_zip_entry.get(),
     ) as *mut zip_read_rsrc;
     if php_zend_type_core::ptr_is_absent(zr_rsrc.is_null()) {
         return;
     }
-    z_rsrc = zend_fetch_resource((*zip).value.res, le_zip_dir_name.as_ptr(), le_zip_dir)
+    z_rsrc = zend_fetch_resource((*zip).value.res, le_zip_dir_name.as_ptr(), le_zip_dir.get())
         as *mut zip_rsrc;
     if php_zend_type_core::ptr_is_absent(z_rsrc.is_null()) {
         return;
@@ -3050,7 +3050,7 @@ pub unsafe fn zif_zip_entry_close(
     zr_rsrc = zend_fetch_resource(
         (*zip_entry).value.res,
         le_zip_entry_name.as_ptr(),
-        le_zip_entry,
+        le_zip_entry.get(),
     ) as *mut zip_read_rsrc;
     if php_zend_type_core::ptr_is_absent(zr_rsrc.is_null()) {
         return;
@@ -3078,7 +3078,7 @@ pub unsafe fn zif_zip_entry_read(
     zr_rsrc = zend_fetch_resource(
         (*zip_entry).value.res,
         le_zip_entry_name.as_ptr(),
-        le_zip_entry,
+        le_zip_entry.get(),
     ) as *mut zip_read_rsrc;
     if php_zend_type_core::ptr_is_absent(zr_rsrc.is_null()) {
         return;
@@ -3139,7 +3139,7 @@ unsafe fn php_zip_entry_get_info(
     zr_rsrc = zend_fetch_resource(
         (*zip_entry).value.res,
         le_zip_entry_name.as_ptr(),
-        le_zip_entry,
+        le_zip_entry.get(),
     ) as *mut zip_read_rsrc;
     if php_zend_type_core::ptr_is_absent(zr_rsrc.is_null()) {
         return;
@@ -7272,18 +7272,18 @@ pub unsafe fn zm_startup_zip(
         &raw const php_stream_zip_wrapper as *const _,
     );
     register_php_zip_symbols(module_number);
-    le_zip_dir = zend_register_list_destructors_ex(
+    le_zip_dir.set(zend_register_list_destructors_ex(
         Some(php_zip_free_dir),
         None,
         le_zip_dir_name.as_ptr(),
         module_number,
-    );
-    le_zip_entry = zend_register_list_destructors_ex(
+    ));
+    le_zip_entry.set(zend_register_list_destructors_ex(
         Some(php_zip_free_entry),
         None,
         le_zip_entry_name.as_ptr(),
         module_number,
-    );
+    ));
     return SUCCESS;
 }
 pub unsafe fn zm_shutdown_zip(

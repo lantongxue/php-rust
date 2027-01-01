@@ -891,7 +891,7 @@ pub(crate) fn cluster_node_is_master(
 pub(crate) unsafe fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
     return (*(*c).flags).mode as ::core::ffi::c_int != MULTI;
 }
-pub static mut le_cluster_slot_cache: ::core::ffi::c_int = 0;
+pub static le_cluster_slot_cache: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 unsafe fn cluster_parse_reply_len(
     mut c: *mut redisCluster,
     mut reply_type: REDIS_REPLY_TYPE,
@@ -8008,7 +8008,7 @@ pub unsafe fn cluster_cache_load(
         hash as *mut zend_string,
     ) as *const zend_resource;
     if php_zend_type_core::ptr_is_present(le.is_null()) {
-        if (*le).type_0 == le_cluster_slot_cache {
+        if (*le).type_0 == le_cluster_slot_cache.get() {
             return (*le).ptr as *mut redisCachedCluster;
         }
         php_error_docref(
@@ -8027,7 +8027,7 @@ pub unsafe fn cluster_cache_store(
     zend_register_persistent_resource_ex(
         (*cc).hash,
         cc as *mut ::core::ffi::c_void,
-        le_cluster_slot_cache,
+        le_cluster_slot_cache.get(),
     );
 }
 pub unsafe fn cluster_cache_clear(mut c: *const redisCluster) {

@@ -60,7 +60,7 @@ static d_table_leap: [::core::ffi::c_int; 13] = [
     305 as ::core::ffi::c_int,
     335 as ::core::ffi::c_int,
 ];
-static mut ml_table_common: [::core::ffi::c_int; 13] = [
+static ml_table_common: php_zend_helpers::SyncCell<[::core::ffi::c_int; 13]> = php_zend_helpers::SyncCell::new([
     0 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
     28 as ::core::ffi::c_int,
@@ -74,8 +74,8 @@ static mut ml_table_common: [::core::ffi::c_int; 13] = [
     31 as ::core::ffi::c_int,
     30 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
-];
-static mut ml_table_leap: [::core::ffi::c_int; 13] = [
+]);
+static ml_table_leap: php_zend_helpers::SyncCell<[::core::ffi::c_int; 13]> = php_zend_helpers::SyncCell::new([
     0 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
     29 as ::core::ffi::c_int,
@@ -89,7 +89,7 @@ static mut ml_table_leap: [::core::ffi::c_int; 13] = [
     31 as ::core::ffi::c_int,
     30 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn timelib_day_of_year(
     mut y: timelib_sll,
@@ -240,9 +240,9 @@ pub unsafe fn timelib_date_from_isodate(
                 || *y % 400 as timelib_sll == 0 as timelib_sll);
     }
     table = if php_zend_type_core::value_is_nonzero(is_leap_year as ::core::ffi::c_int) {
-        &raw mut ml_table_leap as *mut ::core::ffi::c_int
+        ml_table_leap.as_ptr() as *mut ::core::ffi::c_int
     } else {
-        &raw mut ml_table_common as *mut ::core::ffi::c_int
+        ml_table_common.as_ptr() as *mut ::core::ffi::c_int
     };
     *m = 1 as timelib_sll;
     while daynr > *table.offset(*m as isize) as timelib_sll {

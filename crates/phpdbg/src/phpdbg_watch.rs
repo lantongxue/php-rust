@@ -1233,7 +1233,7 @@ unsafe fn phpdbg_check_for_watchpoint(
     let mut result: *mut phpdbg_btree_result = phpdbg_btree_find_closest(
         tree,
         (phpdbg_get_page_boundary(addr) as zend_ulong)
-            .wrapping_add(phpdbg_pagesize as zend_ulong)
+            .wrapping_add(phpdbg_pagesize.get() as zend_ulong)
             .wrapping_sub(1 as zend_ulong),
     );
     if php_zend_type_core::ptr_is_absent(result.is_null()) {
@@ -1321,7 +1321,7 @@ pub unsafe extern "C" fn phpdbg_watchpoint_segfault_handler(
     {
         return FAILURE;
     }
-    mprotect(page, phpdbg_pagesize as size_t, PROT_READ | PROT_WRITE);
+    mprotect(page, phpdbg_pagesize.get() as size_t, PROT_READ | PROT_WRITE);
     zend_hash_index_add_empty_element(phpdbg_globals.watchlist_mem, page as zend_ulong);
     return SUCCESS;
 }
@@ -1361,7 +1361,7 @@ pub unsafe fn phpdbg_watchpoint_userfaultfd_thread(
         let mut unprotect: uffdio_writeprotect = uffdio_writeprotect {
             range: uffdio_range {
                 start: page as uintptr_t as __u64,
-                len: phpdbg_pagesize as __u64,
+                len: phpdbg_pagesize.get() as __u64,
             },
             mode: 0 as __u64,
         };
@@ -3949,7 +3949,7 @@ pub unsafe fn phpdbg_reenable_memory_watches() {
             res = phpdbg_btree_find_closest(
                 &raw mut phpdbg_globals.watchpoint_tree,
                 page
-                    .wrapping_add(phpdbg_pagesize as zend_ulong)
+                    .wrapping_add(phpdbg_pagesize.get() as zend_ulong)
                     .wrapping_sub(1 as zend_ulong),
             );
             if php_zend_type_core::ptr_is_present(res.is_null()) {
@@ -3962,7 +3962,7 @@ pub unsafe fn phpdbg_reenable_memory_watches() {
                         let mut protect: uffdio_writeprotect = uffdio_writeprotect {
                             range: uffdio_range {
                                 start: page as __u64,
-                                len: phpdbg_pagesize as __u64,
+                                len: phpdbg_pagesize.get() as __u64,
                             },
                             mode: UFFDIO_WRITEPROTECT_MODE_WP,
                         };
@@ -3974,7 +3974,7 @@ pub unsafe fn phpdbg_reenable_memory_watches() {
                     } else {
                         mprotect(
                             page as *mut ::core::ffi::c_void,
-                            phpdbg_pagesize as size_t,
+                            phpdbg_pagesize.get() as size_t,
                             PROT_READ,
                         );
                     }
@@ -4023,7 +4023,7 @@ pub unsafe fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
                 let mut pos: phpdbg_btree_position = phpdbg_btree_find_between(
                     &raw mut phpdbg_globals.watchpoint_tree,
                     page,
-                    page.wrapping_add(phpdbg_pagesize as zend_ulong),
+                    page.wrapping_add(phpdbg_pagesize.get() as zend_ulong),
                 );
                 loop {
                     res = phpdbg_btree_next(&raw mut pos);
@@ -4636,7 +4636,7 @@ pub unsafe fn phpdbg_do_watch_array(
     return SUCCESS as ::core::ffi::c_int;
 }
 pub unsafe fn phpdbg_setup_watchpoints() {
-    phpdbg_pagesize = sysconf(_SC_PAGESIZE as ::core::ffi::c_int);
+    phpdbg_pagesize.set(sysconf(_SC_PAGESIZE as ::core::ffi::c_int));
     phpdbg_btree_init(
         &raw mut phpdbg_globals.watchpoint_tree,
         (::core::mem::size_of::<*mut ::core::ffi::c_void>() as zend_ulong)
@@ -4672,8 +4672,8 @@ pub unsafe fn phpdbg_setup_watchpoints() {
         false,
     );
     phpdbg_globals.watchlist_mem = malloc(
-        if phpdbg_pagesize as usize > ::core::mem::size_of::<HashTable>() as usize {
-            phpdbg_pagesize as size_t
+        if phpdbg_pagesize.get() as usize > ::core::mem::size_of::<HashTable>() as usize {
+            phpdbg_pagesize.get() as size_t
         } else {
             ::core::mem::size_of::<HashTable>() as size_t
         },
@@ -4681,7 +4681,7 @@ pub unsafe fn phpdbg_setup_watchpoints() {
     phpdbg_globals.original_watchlist_mem = phpdbg_globals.watchlist_mem;
     _zend_hash_init(
         phpdbg_globals.watchlist_mem,
-        (phpdbg_pagesize as usize)
+        (phpdbg_pagesize.get() as usize)
             .wrapping_div(
                 (::core::mem::size_of::<Bucket>() as usize)
                     .wrapping_add(::core::mem::size_of::<uint32_t>() as usize),
@@ -4690,15 +4690,15 @@ pub unsafe fn phpdbg_setup_watchpoints() {
         true,
     );
     phpdbg_globals.watchlist_mem_backup = malloc(
-        if phpdbg_pagesize as usize > ::core::mem::size_of::<HashTable>() as usize {
-            phpdbg_pagesize as size_t
+        if phpdbg_pagesize.get() as usize > ::core::mem::size_of::<HashTable>() as usize {
+            phpdbg_pagesize.get() as size_t
         } else {
             ::core::mem::size_of::<HashTable>() as size_t
         },
     ) as *mut HashTable;
     _zend_hash_init(
         phpdbg_globals.watchlist_mem_backup,
-        (phpdbg_pagesize as usize)
+        (phpdbg_pagesize.get() as usize)
             .wrapping_div(
                 (::core::mem::size_of::<Bucket>() as usize)
                     .wrapping_add(::core::mem::size_of::<uint32_t>() as usize),
@@ -4914,12 +4914,12 @@ pub const PHPDBG_WATCH_OBJECT: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const PHPDBG_WATCH_IMPLICIT: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const PHPDBG_WATCH_RECURSIVE_ROOT: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const PHPDBG_WATCH_HT_REGISTERED: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
-static mut phpdbg_pagesize: ::core::ffi::c_long = 0;
+static phpdbg_pagesize: php_zend_helpers::SyncCell<::core::ffi::c_long> = php_zend_helpers::SyncCell::new(0);
 #[inline(always)]
 unsafe fn phpdbg_get_page_boundary(
     mut addr: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    return (addr as size_t & !(phpdbg_pagesize - 1 as ::core::ffi::c_long) as size_t)
+    return (addr as size_t & !(phpdbg_pagesize.get() - 1 as ::core::ffi::c_long) as size_t)
         as *mut ::core::ffi::c_void;
 }
 #[inline(always)]
@@ -4932,7 +4932,7 @@ unsafe fn phpdbg_get_total_page_size(
             as *mut ::core::ffi::c_void,
     ) as size_t)
         .wrapping_sub(phpdbg_get_page_boundary(addr) as size_t)
-        .wrapping_add(phpdbg_pagesize as size_t);
+        .wrapping_add(phpdbg_pagesize.get() as size_t);
 }
 pub const PHPDBG_SHOW_REFCOUNTS: ::core::ffi::c_ulonglong = (1
     as ::core::ffi::c_ulonglong) << 30 as ::core::ffi::c_int;

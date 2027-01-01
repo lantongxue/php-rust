@@ -1271,7 +1271,7 @@ static mut handler: [dba_handler; 12] = {
         },
     ]
 };
-static mut le_pdb: ::core::ffi::c_int = 0;
+static le_pdb: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static dba_connection_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -1359,7 +1359,7 @@ unsafe fn dba_info_shares_stream(mut info: *const dba_info) -> bool {
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             let mut le: *mut zend_resource = (*_z).value.ptr as *mut zend_resource;
-            if !((*le).type_0 != le_pdb || php_zend_type_core::ptr_is_absent((*le).ptr.is_null())
+            if !((*le).type_0 != le_pdb.get() || php_zend_type_core::ptr_is_absent((*le).ptr.is_null())
                 || (*le).ptr == info as *mut ::core::ffi::c_void)
             {
                 let mut other: *const dba_info = (*le).ptr as *const dba_info;
@@ -1565,12 +1565,12 @@ pub unsafe fn zm_startup_dba(
     // per-request MINIT; the dba ini table (1 entry:
     // dba.default_handler) registers Once in the harness
     // INI_INIT, like the other extensions.
-    le_pdb = zend_register_list_destructors_ex(
+    le_pdb.set(zend_register_list_destructors_ex(
         None,
         Some(close_pconnection),
         b"dba persistent\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     register_dba_symbols(module_number);
     dba_connection_ce.set(register_class_Dba_Connection());
     (*dba_connection_ce.get()).c2rust_unnamed_0.create_object = Some(
@@ -1895,7 +1895,7 @@ unsafe fn php_dba_find(mut path: *const zend_string) -> *mut dba_info {
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int)))
         {
             let mut le: *mut zend_resource = (*_z_0).value.ptr as *mut zend_resource;
-            if (*le).type_0 == le_pdb
+            if (*le).type_0 == le_pdb.get()
                 && zend_gc_refcount(&(*le).gc) > 1 as uint32_t
             {
                 let mut info_0: *mut dba_info = (*le).ptr as *mut dba_info;
@@ -2050,7 +2050,7 @@ unsafe fn php_dba_open(
             resource_key as *mut zend_string,
         ) as *mut zend_resource;
         if php_zend_type_core::ptr_is_present(le.is_null()) {
-            if (*le).type_0 != le_pdb {
+            if (*le).type_0 != le_pdb.get() {
                 zend_string_release_ex(resource_key as *mut zend_string, false_0 != 0);
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
                 return;
@@ -2590,7 +2590,7 @@ unsafe fn php_dba_open(
                             let mut le_0: *mut zend_resource = zend_register_persistent_resource_ex(
                                 (*connection_0).hash,
                                 (*connection_0).info as *mut ::core::ffi::c_void,
-                                le_pdb,
+                                le_pdb.get(),
                             );
                             if php_zend_type_core::ptr_is_absent(le_0.is_null()) {
                                 php_error_docref(

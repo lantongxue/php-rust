@@ -1531,7 +1531,7 @@ pub static mysqli_result_class_entry: php_zend_helpers::SyncCell<*mut zend_class
 pub static mysqli_driver_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mysqli_warning_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mysqli_exception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-static mut le_pmysqli: ::core::ffi::c_int = 0;
+static le_pmysqli: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 unsafe fn free_prop_handler(mut el: *mut zval) {
     if true {
         free((*el).value.ptr);
@@ -1558,7 +1558,7 @@ pub unsafe fn php_mysqli_dtor(mut res: *mut zend_resource) {
     }
 }
 pub unsafe fn php_le_pmysqli() -> ::core::ffi::c_int {
-    return le_pmysqli;
+    return le_pmysqli.get();
 }
 pub unsafe fn php_clear_stmt_bind(mut stmt: *mut MY_STMT) {
     if php_zend_type_core::ptr_is_present((*stmt).stmt.is_null()) {
@@ -2297,12 +2297,12 @@ pub unsafe fn zm_startup_mysqli(
         None,
         true,
     );
-    le_pmysqli = zend_register_list_destructors_ex(
+    le_pmysqli.set(zend_register_list_destructors_ex(
         None,
         Some(php_mysqli_dtor),
         b"MySqli persistent connection\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     mysqli_exception_class_entry.set(register_class_mysqli_sql_exception(spl_ce_RuntimeException));
     mysqli_driver_class_entry.set(register_class_mysqli_driver());
     (*mysqli_driver_class_entry.get()).c2rust_unnamed_0.create_object =

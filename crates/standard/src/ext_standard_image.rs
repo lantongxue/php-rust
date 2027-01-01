@@ -720,8 +720,7 @@ static mut php_image_handlers: zend_array = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-static mut php_image_handler_next_id: ::core::ffi::c_int =
-    IMAGE_FILETYPE_FIXED_COUNT as ::core::ffi::c_int;
+static php_image_handler_next_id: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(IMAGE_FILETYPE_FIXED_COUNT as ::core::ffi::c_int);
 unsafe fn php_handle_gif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     // Dimension decode lives in the forbid image_core; this adapter
     // owns stream seek/read and php_gfxinfo allocation.
@@ -3035,13 +3034,13 @@ pub unsafe fn php_image_register_handler(
 ) -> ::core::ffi::c_int {
     zend_hash_index_add_ptr(
         &raw mut php_image_handlers,
-        php_image_handler_next_id as zend_ulong,
+        php_image_handler_next_id.get() as zend_ulong,
         handler as *mut ::core::ffi::c_void,
     );
     zend_register_long_constant(
         (*handler).const_name,
         strlen((*handler).const_name),
-        php_image_handler_next_id as zend_long,
+        php_image_handler_next_id.get() as zend_long,
         CONST_PERSISTENT,
         basic_functions_module.module_number,
     );
@@ -3052,8 +3051,8 @@ pub unsafe fn php_image_register_handler(
     .value
     .lval;
     *fresh0 += 1;
-    let fresh1 = php_image_handler_next_id;
-    php_image_handler_next_id = php_image_handler_next_id + 1;
+    let fresh1 = php_image_handler_next_id.get();
+    php_image_handler_next_id.set(php_image_handler_next_id.get() + 1);
     return fresh1;
 }
 pub unsafe fn php_image_unregister_handler(

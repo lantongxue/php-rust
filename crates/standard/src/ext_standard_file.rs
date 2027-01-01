@@ -805,10 +805,10 @@ use php_zend_helpers::zend_tmp_string_release;
 
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub use php_zend_core::sapi_globals::file_globals;
-static mut le_stream_context: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
+static le_stream_context: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(FAILURE as ::core::ffi::c_int);
 #[no_mangle]
 pub unsafe extern "C" fn php_le_stream_context() -> ::core::ffi::c_int {
-    return le_stream_context;
+    return le_stream_context.get();
 }
 unsafe fn file_context_dtor(mut res: *mut zend_resource) {
     let mut context: *mut php_stream_context = (*res).ptr as *mut php_stream_context;
@@ -948,12 +948,12 @@ pub unsafe fn zm_startup_file(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    le_stream_context = zend_register_list_destructors_ex(
+    le_stream_context.set(zend_register_list_destructors_ex(
         Some(file_context_dtor),
         None,
         b"stream-context\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     file_globals_ctor(&raw mut file_globals);
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
@@ -973,12 +973,12 @@ pub unsafe fn zm_startup_file(
 /// wiped; per-request is what keeps `stream_context_create()`
 /// resources typed "stream-context".
 pub unsafe fn php_register_stream_context_dtor() {
-    le_stream_context = zend_register_list_destructors_ex(
+    le_stream_context.set(zend_register_list_destructors_ex(
         Some(file_context_dtor),
         None,
         b"stream-context\0" as *const u8 as *const ::core::ffi::c_char,
         0,
-    );
+    ));
 }
 pub unsafe fn zm_shutdown_file(
     mut type_0: ::core::ffi::c_int,

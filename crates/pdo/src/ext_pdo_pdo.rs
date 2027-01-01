@@ -519,9 +519,9 @@ pub static mut pdo_driver_specific_ce_hash: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-static mut le_ppdo: ::core::ffi::c_int = 0;
+static le_ppdo: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub unsafe fn php_pdo_list_entry() -> ::core::ffi::c_int {
-    return le_ppdo;
+    return le_ppdo.get();
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
@@ -991,12 +991,12 @@ pub unsafe fn zm_startup_pdo(
         None,
         true,
     );
-    le_ppdo = zend_register_list_destructors_ex(
+    le_ppdo.set(zend_register_list_destructors_ex(
         None,
         Some(php_pdo_pdbh_dtor),
         b"PDO persistent database\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
-    );
+    ));
     pdo_exception_ce.set(register_class_PDOException(spl_ce_RuntimeException));
     pdo_dbh_init(module_number);
     pdo_stmt_init();

@@ -318,7 +318,7 @@ pub const S_IWUSR: ::core::ffi::c_int = __S_IWRITE;
 static fpm_log_format: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
 >() as *mut ::core::ffi::c_char);
-static mut fpm_log_fd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
+static fpm_log_fd: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 static mut fpm_access_suppress_paths: *mut key_value_s = ::core::ptr::null::<
     key_value_s,
 >() as *mut key_value_s;
@@ -439,14 +439,14 @@ pub unsafe extern "C" fn fpm_log_init_child(
         fpm_access_suppress_paths = kvcopy;
         kv = (*kv).next;
     }
-    if fpm_log_fd == -(1 as ::core::ffi::c_int) {
-        fpm_log_fd = (*wp).log_fd;
+    if fpm_log_fd.get() == -(1 as ::core::ffi::c_int) {
+        fpm_log_fd.set((*wp).log_fd);
     }
-    zlog_stream_init_ex(&raw mut fpm_log_stream, ZLOG_ACCESS_LOG, fpm_log_fd);
+    zlog_stream_init_ex(&raw mut fpm_log_stream, ZLOG_ACCESS_LOG, fpm_log_fd.get());
     zlog_stream_set_wrapping(&raw mut fpm_log_stream, 0 as zlog_bool);
     wp = fpm_worker_all_pools;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
-        if (*wp).log_fd > -(1 as ::core::ffi::c_int) && (*wp).log_fd != fpm_log_fd {
+        if (*wp).log_fd > -(1 as ::core::ffi::c_int) && (*wp).log_fd != fpm_log_fd.get() {
             close((*wp).log_fd);
             (*wp).log_fd = -(1 as ::core::ffi::c_int);
         }
@@ -506,7 +506,7 @@ pub unsafe extern "C" fn fpm_log_write(
     let mut now_epoch: time_t = 0;
     let mut tms_total: clock_t = 0;
     if php_zend_type_core::ptr_is_absent(log_format.is_null())
-        && (php_zend_type_core::ptr_is_absent(fpm_log_format.get().is_null()) || fpm_log_fd == -(1 as ::core::ffi::c_int))
+        && (php_zend_type_core::ptr_is_absent(fpm_log_format.get().is_null()) || fpm_log_fd.get() == -(1 as ::core::ffi::c_int))
     {
         return -(1 as ::core::ffi::c_int);
     }
