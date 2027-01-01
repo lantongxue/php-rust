@@ -1567,16 +1567,14 @@ fn parse_ip_address(
     mut xparam: *mut php_stream_xport_param,
     mut portno: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     return parse_ip_address_ex(
-        (*xparam).inputs.name,
-        (*xparam).inputs.namelen,
+        php_zend_helpers::ptr_mut(xparam).inputs.name,
+        php_zend_helpers::ptr_mut(xparam).inputs.namelen,
         portno,
-        (*xparam).want_errortext() as ::core::ffi::c_int,
-        &raw mut (*xparam).outputs.error_text,
+        php_zend_helpers::ptr_mut(xparam).want_errortext() as ::core::ffi::c_int,
+        &raw mut php_zend_helpers::ptr_mut(xparam).outputs.error_text,
     );
     }
-}
 #[inline]
 fn php_tcp_sockop_bind(
     mut stream: *mut php_stream,

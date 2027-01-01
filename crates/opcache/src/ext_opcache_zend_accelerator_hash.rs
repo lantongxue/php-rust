@@ -201,10 +201,8 @@ fn zend_accel_hash_store_data(
     mut entry: *mut zend_accel_hash_entry,
     mut value: uintptr_t,
 ) {
-    unsafe {
-    zend_atomic_store_release_uintptr(&raw mut (*entry).data, value);
+    zend_atomic_store_release_uintptr(&raw mut php_zend_helpers::ptr_mut(entry).data, value);
     }
-}
 #[inline(always)]
 fn zend_accel_hash_indirect_target(
     mut data: uintptr_t,

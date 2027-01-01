@@ -292,10 +292,8 @@ fn php_random_xoshiro256starstar_seed64(
     mut state: *mut php_random_status_state_xoshiro256starstar,
     mut seed: uint64_t,
 ) {
-    unsafe {
-    (*state).state = xoshiro256starstar::seed64(seed);
+    php_zend_helpers::ptr_mut(state).state = xoshiro256starstar::seed64(seed);
     }
-}
 fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     unsafe {
     return _php_random_result {
@@ -414,17 +412,13 @@ pub static php_random_algo_xoshiro256starstar: php_random_algo = {
 pub fn php_random_xoshiro256starstar_jump(
     mut state: *mut php_random_status_state_xoshiro256starstar,
 ) {
-    unsafe {
-    xoshiro256starstar::jump(&mut (*state).state);
+    xoshiro256starstar::jump(&mut php_zend_helpers::ptr_mut(state).state);
     }
-}
 pub fn php_random_xoshiro256starstar_jump_long(
     mut state: *mut php_random_status_state_xoshiro256starstar,
 ) {
-    unsafe {
-    xoshiro256starstar::jump_long(&mut (*state).state);
+    xoshiro256starstar::jump_long(&mut php_zend_helpers::ptr_mut(state).state);
     }
-}
 pub fn zim_Random_Engine_Xoshiro256StarStar_jump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

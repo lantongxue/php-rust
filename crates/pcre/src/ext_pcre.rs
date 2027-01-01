@@ -7387,16 +7387,12 @@ pub extern "C" fn php_pcre_cctx() -> *mut pcre2_compile_context_8 {
     }
 #[no_mangle]
 pub extern "C" fn php_pcre_pce_incref(mut pce: *mut pcre_cache_entry) {
-    unsafe {
-    (*pce).refcount = (*pce).refcount.wrapping_add(1);
+    php_zend_helpers::ptr_mut(pce).refcount = php_zend_helpers::ptr_mut(pce).refcount.wrapping_add(1);
     }
-}
 #[no_mangle]
 pub extern "C" fn php_pcre_pce_decref(mut pce: *mut pcre_cache_entry) {
-    unsafe {
-    (*pce).refcount = (*pce).refcount.wrapping_sub(1);
+    php_zend_helpers::ptr_mut(pce).refcount = php_zend_helpers::ptr_mut(pce).refcount.wrapping_sub(1);
     }
-}
 #[no_mangle]
 pub extern "C" fn php_pcre_pce_re(mut pce: *mut pcre_cache_entry) -> *mut pcre2_code_8 {
     return php_zend_helpers::ptr_ref(pce).re;

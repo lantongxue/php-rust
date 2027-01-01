@@ -40,14 +40,12 @@ fn conv_fetch(object: *mut zval) -> *mut converter_layout {
     conv_from_zo(obj_of_zval(object))
     }
 fn conv_err(obj: *mut converter_layout) -> *mut intl_error_layout {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(obj.is_null()) {
         ::core::ptr::null_mut()
     } else {
-        &raw mut (*obj).error
+        &raw mut php_zend_helpers::ptr_mut(obj).error
     }
     }
-}
 
 /// php_converter_throw_failure
 fn throw_failure(obj: *mut converter_layout, error: UErrorCode, msg: &[u8]) {

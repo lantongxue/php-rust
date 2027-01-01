@@ -848,10 +848,8 @@ pub fn xdebug_gcstats_mshutdown() {
     gc_collect_cycles.set(xdebug_old_gc_collect_cycles.get());
     }
 pub fn xdebug_gcstats_rinit() {
-    unsafe {
-    xdebug_init_gc_stats_globals(&raw mut (*xdebug_globals.as_ptr()).globals.gc_stats);
+    xdebug_init_gc_stats_globals(&raw mut php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.gc_stats);
     }
-}
 pub fn xdebug_gcstats_rshutdown() {
     unsafe {
     if (*xdebug_globals.as_ptr()).globals.gc_stats.active {

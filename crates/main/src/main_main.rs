@@ -5077,11 +5077,9 @@ pub fn php_message_handler_for_zend(
     }
 }
 pub fn php_on_timeout(mut seconds: ::core::ffi::c_int) {
-    unsafe {
-    (*core_globals.as_ptr()).connection_status = ((*core_globals.as_ptr()).connection_status as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(core_globals.as_ptr()).connection_status = (php_zend_helpers::ptr_mut(core_globals.as_ptr()).connection_status as ::core::ffi::c_int
         | PHP_CONNECTION_TIMEOUT) as ::core::ffi::c_short;
     }
-}
 #[no_mangle]
 pub extern "C" fn php_child_init() {
     unsafe {

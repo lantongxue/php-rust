@@ -2694,10 +2694,8 @@ fn php_openssl_compare_func(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return string_compare_function(&raw mut (*a).val, &raw mut (*b).val);
+    return string_compare_function(&raw mut php_zend_helpers::ptr_mut(a).val, &raw mut php_zend_helpers::ptr_mut(b).val);
     }
-}
 pub fn php_openssl_get_cipher_methods(
     mut return_value: *mut zval,
     mut aliases: bool,

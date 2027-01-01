@@ -763,27 +763,23 @@ pub fn php_output_deactivate() {
 }
 #[no_mangle]
 pub extern "C" fn php_output_set_status(mut status: ::core::ffi::c_int) {
-    unsafe {
-    (*output_globals.as_ptr()).flags =
-        (*output_globals.as_ptr()).flags & !(0xf as ::core::ffi::c_int) | status & 0xf as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(output_globals.as_ptr()).flags =
+        php_zend_helpers::ptr_mut(output_globals.as_ptr()).flags & !(0xf as ::core::ffi::c_int) | status & 0xf as ::core::ffi::c_int;
     }
-}
 pub fn php_output_get_status() -> ::core::ffi::c_int {
-    unsafe {
-    return ((*output_globals.as_ptr()).flags
-        | (if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {
+    return (php_zend_helpers::ptr_mut(output_globals.as_ptr()).flags
+        | (if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(output_globals.as_ptr()).active.is_null()) {
             PHP_OUTPUT_ACTIVE
         } else {
             0 as ::core::ffi::c_int
         })
-        | (if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).running.is_null()) {
+        | (if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(output_globals.as_ptr()).running.is_null()) {
             PHP_OUTPUT_LOCKED
         } else {
             0 as ::core::ffi::c_int
         }))
         & 0xff as ::core::ffi::c_int;
     }
-}
 pub fn php_output_write_unbuffered(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -889,10 +885,8 @@ pub fn php_output_end() -> zend_result {
     }
 #[no_mangle]
 pub extern "C" fn php_output_end_all() {
-    unsafe {
-    while php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) && php_output_stack_pop(PHP_OUTPUT_POP_FORCE) != 0 {}
+    while php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(output_globals.as_ptr()).active.is_null()) && php_output_stack_pop(PHP_OUTPUT_POP_FORCE) != 0 {}
     }
-}
 pub fn php_output_discard() -> zend_result {
     if php_output_stack_pop(PHP_OUTPUT_POP_DISCARD | PHP_OUTPUT_POP_TRY) != 0 {
         return SUCCESS;
@@ -900,21 +894,17 @@ pub fn php_output_discard() -> zend_result {
     return FAILURE;
     }
 pub fn php_output_discard_all() {
-    unsafe {
-    while php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {
+    while php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(output_globals.as_ptr()).active.is_null()) {
         php_output_stack_pop(PHP_OUTPUT_POP_DISCARD | PHP_OUTPUT_POP_FORCE);
     }
     }
-}
 pub fn php_output_get_level() -> ::core::ffi::c_int {
-    unsafe {
-    return if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {
-        zend_stack_count(&raw mut (*output_globals.as_ptr()).handlers)
+    return if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(output_globals.as_ptr()).active.is_null()) {
+        zend_stack_count(&raw mut php_zend_helpers::ptr_mut(output_globals.as_ptr()).handlers)
     } else {
         0 as ::core::ffi::c_int
     };
     }
-}
 pub fn php_output_get_contents(mut p: *mut zval) -> zend_result {
     unsafe {
     if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {

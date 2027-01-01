@@ -67,12 +67,10 @@ pub fn lexbor_array_init(
     }
 }
 pub fn lexbor_array_clean(mut array: *mut lexbor_array_t) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(array.is_null()) {
-        (*array).length = 0 as size_t;
+        php_zend_helpers::ptr_mut(array).length = 0 as size_t;
     }
     }
-}
 pub fn lexbor_array_destroy(
     mut array: *mut lexbor_array_t,
     mut self_destroy: bool,

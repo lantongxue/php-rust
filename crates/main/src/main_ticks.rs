@@ -195,25 +195,19 @@ pub struct st_tick_function {
     pub arg: *mut ::core::ffi::c_void,
 }
 pub fn php_startup_ticks() {
-    unsafe {
     zend_llist_init(
-        &raw mut (*core_globals.as_ptr()).tick_functions,
+        &raw mut php_zend_helpers::ptr_mut(core_globals.as_ptr()).tick_functions,
         ::core::mem::size_of::<st_tick_function>() as size_t,
         None,
         1 as ::core::ffi::c_uchar,
     );
     }
-}
 pub fn php_deactivate_ticks() {
-    unsafe {
-    zend_llist_clean(&raw mut (*core_globals.as_ptr()).tick_functions);
+    zend_llist_clean(&raw mut php_zend_helpers::ptr_mut(core_globals.as_ptr()).tick_functions);
     }
-}
 pub fn php_shutdown_ticks(mut core_globals_0: *mut php_core_globals) {
-    unsafe {
-    zend_llist_destroy(&raw mut (*core_globals_0).tick_functions);
+    zend_llist_destroy(&raw mut php_zend_helpers::ptr_mut(core_globals_0).tick_functions);
     }
-}
 
 pub fn php_add_tick_function(
     mut func: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,

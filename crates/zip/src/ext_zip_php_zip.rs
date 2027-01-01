@@ -2602,10 +2602,8 @@ fn php_zip_archive_create(mut za: *mut zip) -> *mut php_zip_archive {
 }
 #[no_mangle]
 pub extern "C" fn php_zip_archive_addref(mut archive: *mut php_zip_archive) {
-    unsafe {
-    (*archive).refcount = (*archive).refcount.wrapping_add(1);
+    php_zend_helpers::ptr_mut(archive).refcount = php_zend_helpers::ptr_mut(archive).refcount.wrapping_add(1);
     }
-}
 #[no_mangle]
 pub extern "C" fn php_zip_archive_release(mut archive: *mut php_zip_archive) {
     unsafe {

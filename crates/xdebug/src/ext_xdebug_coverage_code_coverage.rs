@@ -1848,16 +1848,14 @@ fn xdebug_lineno_cmp(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*f).h < (*s).h {
+    if php_zend_helpers::ptr_mut(f).h < php_zend_helpers::ptr_mut(s).h {
         return -(1 as ::core::ffi::c_int)
-    } else if (*f).h > (*s).h {
+    } else if php_zend_helpers::ptr_mut(f).h > php_zend_helpers::ptr_mut(s).h {
         return 1 as ::core::ffi::c_int
     } else {
         return 0 as ::core::ffi::c_int
     };
     }
-}
 fn add_line(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
@@ -2323,8 +2321,7 @@ pub fn zif_xdebug_code_coverage_started(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    (*return_value).u1.type_info = (if xdebug_globals.get()
+    php_zend_helpers::ptr_mut(return_value).u1.type_info = (if xdebug_globals.get()
         .globals
         .coverage
         .code_coverage_active as ::core::ffi::c_int != 0
@@ -2334,7 +2331,6 @@ pub fn zif_xdebug_code_coverage_started(
         IS_FALSE
     }) as uint32_t;
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_init_coverage_globals(
     mut xg: *mut xdebug_coverage_globals_t,
@@ -2380,15 +2376,13 @@ pub extern "C" fn xdebug_coverage_count_line_if_branch_check_active(
     mut file: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
 ) {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int)
-        && (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_branch_check
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int)
+        && php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_branch_check
             as ::core::ffi::c_int != 0
     {
         xdebug_coverage_count_line_if_active(op_array, file, lineno);
     }
     }
-}
 pub fn xdebug_coverage_record_if_active(
     mut execute_data: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
@@ -2405,15 +2399,13 @@ pub fn xdebug_coverage_record_if_active(
     }
 }
 pub fn xdebug_coverage_compile_file(mut op_array: *mut zend_op_array) {
-    unsafe {
-    if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int)
-        && (*xdebug_globals.as_ptr()).globals.coverage.code_coverage_unused as ::core::ffi::c_int
-            != 0 && php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_active as ::core::ffi::c_int)
+        && php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.coverage.code_coverage_unused as ::core::ffi::c_int
+            != 0 && php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t)
     {
         xdebug_prefill_code_coverage(op_array);
     }
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_coverage_execute_ex(
     mut fse: *mut function_stack_entry,

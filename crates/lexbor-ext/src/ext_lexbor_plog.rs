@@ -46,10 +46,8 @@ fn lexbor_plog_create() -> *mut lexbor_plog_t {
 }
 #[inline]
 fn lexbor_plog_clean(mut plog: *mut lexbor_plog_t) {
-    unsafe {
-    lexbor_array_obj_clean(&raw mut (*plog).list);
+    lexbor_array_obj_clean(&raw mut php_zend_helpers::ptr_mut(plog).list);
     }
-}
 #[inline]
 fn lexbor_plog_push(
     mut plog: *mut lexbor_plog_t,
@@ -76,10 +74,8 @@ fn lexbor_plog_push(
 }
 #[inline]
 fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
-    unsafe {
-    return lexbor_array_obj_length(&raw mut (*plog).list);
+    return lexbor_array_obj_length(&raw mut php_zend_helpers::ptr_mut(plog).list);
     }
-}
 pub fn lexbor_plog_init(
     mut plog: *mut lexbor_plog_t,
     mut init_size: size_t,

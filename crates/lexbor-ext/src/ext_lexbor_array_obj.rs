@@ -97,12 +97,10 @@ pub extern "C" fn lexbor_array_obj_init(
     }
 }
 pub fn lexbor_array_obj_clean(mut array: *mut lexbor_array_obj_t) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(array.is_null()) {
-        (*array).length = 0 as size_t;
+        php_zend_helpers::ptr_mut(array).length = 0 as size_t;
     }
     }
-}
 #[no_mangle]
 pub extern "C" fn lexbor_array_obj_destroy(
     mut array: *mut lexbor_array_obj_t,

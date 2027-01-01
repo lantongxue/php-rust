@@ -748,10 +748,8 @@ pub fn lxb_html_tokenizer_tags_make(
 pub fn lxb_html_tokenizer_tags_destroy(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) {
-    unsafe {
-    (*tkz).tags = lexbor_hash_destroy((*tkz).tags, true_0 != 0);
+    php_zend_helpers::ptr_mut(tkz).tags = lexbor_hash_destroy(php_zend_helpers::ptr_mut(tkz).tags, true_0 != 0);
     }
-}
 pub fn lxb_html_tokenizer_attrs_make(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut table_size: size_t,
@@ -768,10 +766,8 @@ pub fn lxb_html_tokenizer_attrs_make(
 pub fn lxb_html_tokenizer_attrs_destroy(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) {
-    unsafe {
-    (*tkz).attrs = lexbor_hash_destroy((*tkz).attrs, true_0 != 0);
+    php_zend_helpers::ptr_mut(tkz).attrs = lexbor_hash_destroy(php_zend_helpers::ptr_mut(tkz).attrs, true_0 != 0);
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_html_tokenizer_begin(
     mut tkz: *mut lxb_html_tokenizer_t,

@@ -610,10 +610,8 @@ use php_zend_helpers::zend_hash_index_exists;
 
 #[inline(always)]
 fn zend_hash_internal_pointer_end(mut ht: *mut HashTable) {
-    unsafe {
-    zend_hash_internal_pointer_end_ex(ht, &raw mut (*ht).nInternalPointer);
+    zend_hash_internal_pointer_end_ex(ht, &raw mut php_zend_helpers::ptr_mut(ht).nInternalPointer);
     }
-}
 use php_zend_helpers::zend_hash_num_elements;
 
 use php_zend_helpers::zend_hash_str_update_ptr;

@@ -1874,16 +1874,14 @@ pub extern "C" fn xdebug_debugger_handle_breakpoints(
     mut breakpoint_type: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
-        && (*xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed as ::core::ffi::c_int != 0
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
+        && php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.breakpoints_allowed as ::core::ffi::c_int != 0
     {
         if !handle_breakpoints(fse, breakpoint_type, return_value) {
             xdebug_mark_debug_connection_not_active();
         }
     }
     }
-}
 fn xdebug_ub_write(
     mut string: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -2557,8 +2555,7 @@ pub fn zif_xdebug_is_debugger_active(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    (*return_value).u1.type_info = (if xdebug_globals.get()
+    php_zend_helpers::ptr_mut(return_value).u1.type_info = (if xdebug_globals.get()
         .globals
         .debugger
         .remote_connection_enabled
@@ -2568,7 +2565,6 @@ pub fn zif_xdebug_is_debugger_active(
         IS_FALSE
     }) as uint32_t;
     }
-}
 pub fn zif_xdebug_notify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

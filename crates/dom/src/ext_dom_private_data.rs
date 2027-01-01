@@ -320,25 +320,21 @@ extern "C" fn php_dom_libxml_private_data_ns_hook(
 pub fn php_dom_libxml_private_data_header(
     mut private_data: *mut php_dom_private_data,
 ) -> *mut php_libxml_private_data_header {
-    unsafe {
     return if php_zend_type_core::ptr_is_absent(private_data.is_null()) {
         ::core::ptr::null_mut::<php_libxml_private_data_header>()
     } else {
-        &raw mut (*private_data).header
+        &raw mut php_zend_helpers::ptr_mut(private_data).header
     };
     }
-}
 pub fn php_dom_ns_mapper_from_private(
     mut private_data: *mut php_dom_private_data,
 ) -> *mut php_dom_libxml_ns_mapper {
-    unsafe {
     return if php_zend_type_core::ptr_is_absent(private_data.is_null()) {
         ::core::ptr::null_mut::<php_dom_libxml_ns_mapper>()
     } else {
-        &raw mut (*private_data).ns_mapper
+        &raw mut php_zend_helpers::ptr_mut(private_data).ns_mapper
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_data {
     unsafe {

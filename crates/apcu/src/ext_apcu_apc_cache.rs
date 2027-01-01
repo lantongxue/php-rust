@@ -9794,10 +9794,8 @@ pub fn apc_cache_entry_fetch_zval(
     mut entry: *mut apc_cache_entry_t,
     mut dst: *mut zval,
 ) -> zend_bool {
-    unsafe {
-    return apc_unpersist(dst, entry, (*cache).serializer);
+    return apc_unpersist(dst, entry, php_zend_helpers::ptr_mut(cache).serializer);
     }
-}
 #[inline]
 fn array_add_long(
     mut array: *mut zval,
@@ -10213,12 +10211,10 @@ pub fn apc_cache_serializer(
     mut cache: *mut apc_cache_t,
     mut name: *const ::core::ffi::c_char,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present(cache.is_null()) && php_zend_type_core::ptr_is_absent((*cache).serializer.is_null()) {
-        (*cache).serializer = apc_find_serializer(name);
+    if php_zend_type_core::ptr_is_present(cache.is_null()) && php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(cache).serializer.is_null()) {
+        php_zend_helpers::ptr_mut(cache).serializer = apc_find_serializer(name);
     }
     }
-}
 pub fn apc_cache_entry(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,

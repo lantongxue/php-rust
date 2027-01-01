@@ -24387,35 +24387,33 @@ pub extern "C" fn zend_ffi_expr_cast(
 }
 #[no_mangle]
 pub extern "C" fn zend_ffi_expr_plus(mut val: *mut zend_ffi_val) {
-    unsafe {
-    if !((*val).kind as ::core::ffi::c_uint
+    if !(php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*val).kind as ::core::ffi::c_uint
+        || php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
             == ZEND_FFI_VAL_UINT64 as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
-        if !((*val).kind as ::core::ffi::c_uint
+        if !(php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
             == ZEND_FFI_VAL_INT32 as ::core::ffi::c_int as ::core::ffi::c_uint
-            || (*val).kind as ::core::ffi::c_uint
+            || php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
                 == ZEND_FFI_VAL_INT64 as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
-            if !((*val).kind as ::core::ffi::c_uint
+            if !(php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
                 == ZEND_FFI_VAL_FLOAT as ::core::ffi::c_int as ::core::ffi::c_uint
-                || (*val).kind as ::core::ffi::c_uint
+                || php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
                     == ZEND_FFI_VAL_DOUBLE as ::core::ffi::c_int as ::core::ffi::c_uint
-                || (*val).kind as ::core::ffi::c_uint
+                || php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
                     == ZEND_FFI_VAL_LONG_DOUBLE as ::core::ffi::c_int
                         as ::core::ffi::c_uint)
             {
-                if !((*val).kind as ::core::ffi::c_uint
+                if !(php_zend_helpers::ptr_mut(val).kind as ::core::ffi::c_uint
                     == ZEND_FFI_VAL_CHAR as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
-                    (*val).kind = ZEND_FFI_VAL_ERROR;
+                    php_zend_helpers::ptr_mut(val).kind = ZEND_FFI_VAL_ERROR;
                 }
             }
         }
     }
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_ffi_expr_neg(mut val: *mut zend_ffi_val) {
     unsafe {

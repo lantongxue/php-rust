@@ -2080,8 +2080,7 @@ fn dom_parse_decode_encode_step(
     mut tokenizer_error_offset: *mut size_t,
     mut tree_error_offset: *mut size_t,
 ) -> bool {
-    unsafe {
-    if (*decoding_encoding_ctx).fast_path {
+    if php_zend_helpers::ptr_mut(decoding_encoding_ctx).fast_path {
         return dom_decode_encode_fast_path(
             ctx,
             document,
@@ -2105,7 +2104,6 @@ fn dom_parse_decode_encode_step(
         )
     };
     }
-}
 fn dom_parse_decode_encode_finish(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
     mut document: *mut lxb_html_document_t,

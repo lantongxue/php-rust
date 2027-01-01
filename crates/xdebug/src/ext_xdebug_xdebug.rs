@@ -3140,7 +3140,6 @@ pub fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     }
 }
 fn php_xdebug_shutdown_globals(mut xg: *mut zend_xdebug_globals) {
-    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -3148,10 +3147,9 @@ fn php_xdebug_shutdown_globals(mut xg: *mut zend_xdebug_globals) {
         0 as ::core::ffi::c_int
     } != 0
     {
-        xdebug_deinit_develop_globals(&raw mut (*xg).globals.develop);
+        xdebug_deinit_develop_globals(&raw mut php_zend_helpers::ptr_mut(xg).globals.develop);
     }
     }
-}
 fn xdebug_env_config() {
     unsafe {
     let mut config: *mut ::core::ffi::c_char = getenv(

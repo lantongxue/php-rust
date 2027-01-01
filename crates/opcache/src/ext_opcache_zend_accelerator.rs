@@ -1585,11 +1585,9 @@ fn accel_unlock_all() {
 }
 pub const STRTAB_INVALID_POS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 fn accel_interned_strings_save_state() {
-    unsafe {
-    (*accel_shared_globals.get()).interned_strings.saved_top =
-        (*accel_shared_globals.get()).interned_strings.top;
+    php_zend_helpers::ptr_mut(accel_shared_globals.get()).interned_strings.saved_top =
+        php_zend_helpers::ptr_mut(accel_shared_globals.get()).interned_strings.top;
     }
-}
 #[inline(always)]
 fn accel_find_interned_string(mut str: *mut zend_string) -> *mut zend_string {
     unsafe {

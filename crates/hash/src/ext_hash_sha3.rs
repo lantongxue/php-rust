@@ -310,10 +310,8 @@ pub static php_hash_sha3_224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init
     });
 pub fn PHP_SHA3224Init(mut ctx: *mut PHP_SHA3_224_CTX, mut args: *mut HashTable) {
-    unsafe {
-    (*ctx).initialize(1152, 448, 224, 0x6);
+    php_zend_helpers::ptr_mut(ctx).initialize(1152, 448, 224, 0x6);
     }
-}
 #[no_mangle]
 pub static php_hash_sha3_256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
@@ -384,10 +382,8 @@ pub fn PHP_SHA3256Update(
     }
 }
 pub fn PHP_SHA3256Init(mut ctx: *mut PHP_SHA3_256_CTX, mut args: *mut HashTable) {
-    unsafe {
-    (*ctx).initialize(1088, 512, 256, 0x6);
+    php_zend_helpers::ptr_mut(ctx).initialize(1088, 512, 256, 0x6);
     }
-}
 #[no_mangle]
 pub static php_hash_sha3_384_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
@@ -448,10 +444,8 @@ pub fn PHP_SHA3384Final(
     }
 }
 pub fn PHP_SHA3384Init(mut ctx: *mut PHP_SHA3_384_CTX, mut args: *mut HashTable) {
-    unsafe {
-    (*ctx).initialize(832, 768, 384, 0x6);
+    php_zend_helpers::ptr_mut(ctx).initialize(832, 768, 384, 0x6);
     }
-}
 pub fn PHP_SHA3384Update(
     mut ctx: *mut PHP_SHA3_384_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -463,10 +457,8 @@ pub fn PHP_SHA3384Update(
     }
 }
 pub fn PHP_SHA3512Init(mut ctx: *mut PHP_SHA3_512_CTX, mut args: *mut HashTable) {
-    unsafe {
-    (*ctx).initialize(576, 1024, 512, 0x6);
+    php_zend_helpers::ptr_mut(ctx).initialize(576, 1024, 512, 0x6);
     }
-}
 #[no_mangle]
 pub static php_hash_sha3_512_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
         let mut init = _php_hash_ops {
