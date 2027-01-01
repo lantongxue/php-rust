@@ -8332,19 +8332,19 @@ unsafe fn exif_process_APP1(
     mut length: size_t,
     mut displacement: size_t,
 ) {
-    static mut ExifHeader: [uchar; 6] = [
+    static ExifHeader: php_zend_helpers::SyncCell<[uchar; 6]> = php_zend_helpers::SyncCell::new([
         0x45 as ::core::ffi::c_int as uchar,
         0x78 as ::core::ffi::c_int as uchar,
         0x69 as ::core::ffi::c_int as uchar,
         0x66 as ::core::ffi::c_int as uchar,
         0 as ::core::ffi::c_int as uchar,
         0 as ::core::ffi::c_int as uchar,
-    ];
+    ]);
     if length <= 8 as size_t
         || memcmp(
             CharBuf.offset(2 as ::core::ffi::c_int as isize)
                 as *const ::core::ffi::c_void,
-            &raw const ExifHeader as *const uchar as *const ::core::ffi::c_void,
+            (ExifHeader.as_ptr() as *const _) as *const uchar as *const ::core::ffi::c_void,
             6 as size_t,
         ) != 0
     {

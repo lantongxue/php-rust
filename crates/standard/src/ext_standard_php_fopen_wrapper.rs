@@ -747,12 +747,12 @@ unsafe fn php_stream_url_wrap_php(
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
         {
-            static mut cli_in: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+            static cli_in: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
             fd = STDIN_FILENO;
-            if php_zend_type_core::value_is_nonzero(cli_in) {
+            if php_zend_type_core::value_is_nonzero(cli_in.get()) {
                 fd = dup(fd);
             } else {
-                cli_in = 1 as ::core::ffi::c_int;
+                cli_in.set(1 as ::core::ffi::c_int);
                 file = stdin;
             }
         } else {
@@ -764,14 +764,14 @@ unsafe fn php_stream_url_wrap_php(
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
         {
-            static mut cli_out: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+            static cli_out: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
             fd = STDOUT_FILENO;
-            let fresh0 = cli_out;
-            cli_out = cli_out + 1;
+            let fresh0 = cli_out.get();
+            cli_out.set(cli_out.get() + 1);
             if php_zend_type_core::value_is_nonzero(fresh0) {
                 fd = dup(fd);
             } else {
-                cli_out = 1 as ::core::ffi::c_int;
+                cli_out.set(1 as ::core::ffi::c_int);
                 file = stdout;
             }
         } else {
@@ -783,14 +783,14 @@ unsafe fn php_stream_url_wrap_php(
             b"cli\0" as *const u8 as *const ::core::ffi::c_char,
         ) == 0
         {
-            static mut cli_err: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+            static cli_err: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
             fd = STDERR_FILENO;
-            let fresh1 = cli_err;
-            cli_err = cli_err + 1;
+            let fresh1 = cli_err.get();
+            cli_err.set(cli_err.get() + 1);
             if php_zend_type_core::value_is_nonzero(fresh1) {
                 fd = dup(fd);
             } else {
-                cli_err = 1 as ::core::ffi::c_int;
+                cli_err.set(1 as ::core::ffi::c_int);
                 file = stderr;
             }
         } else {

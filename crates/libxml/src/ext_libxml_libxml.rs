@@ -3370,15 +3370,15 @@ pub unsafe fn zm_startup_libxml(
     register_libxml_symbols(module_number);
     libxmlerror_class_entry.set(register_class_LibXMLError());
     if php_zend_type_core::ptr_is_present(sapi_module.name.is_null()) {
-        static mut supported_sapis: [*const ::core::ffi::c_char; 3] = [
+        static supported_sapis: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncCell::new([
             b"cgi-fcgi\0" as *const u8 as *const ::core::ffi::c_char,
             b"litespeed\0" as *const u8 as *const ::core::ffi::c_char,
             ::core::ptr::null::<::core::ffi::c_char>(),
-        ];
+        ]);
         let mut sapi_name: *const *const ::core::ffi::c_char = ::core::ptr::null::<
             *const ::core::ffi::c_char,
         >();
-        sapi_name = &raw const supported_sapis as *const *const ::core::ffi::c_char;
+        sapi_name = (supported_sapis.as_ptr() as *const _) as *const *const ::core::ffi::c_char;
         while php_zend_type_core::ptr_is_present((*sapi_name).is_null()) {
             if strcmp(sapi_module.name, *sapi_name) == 0 as ::core::ffi::c_int {
                 php_libxml_per_request_initialization.set(false_0 != 0);

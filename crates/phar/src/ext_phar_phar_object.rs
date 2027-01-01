@@ -4955,7 +4955,7 @@ unsafe fn phar_rename_archive(
     let mut ext_pos: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    static mut phar_ext_list: [*const ::core::ffi::c_char; 12] = [
+    static phar_ext_list: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 12]> = php_zend_helpers::SyncCell::new([
         b".phar.tar.bz2\0" as *const u8 as *const ::core::ffi::c_char,
         b".phar.tar.gz\0" as *const u8 as *const ::core::ffi::c_char,
         b".phar.php\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4968,7 +4968,7 @@ unsafe fn phar_rename_archive(
         b".phar\0" as *const u8 as *const ::core::ffi::c_char,
         b".tar\0" as *const u8 as *const ::core::ffi::c_char,
         b".zip\0" as *const u8 as *const ::core::ffi::c_char,
-    ];
+    ]);
     if php_zend_type_core::ptr_is_absent(ext.is_null()) {
         if (*phar).is_zip() != 0 {
             if (*phar).is_data() != 0 {
@@ -5067,10 +5067,10 @@ unsafe fn phar_rename_archive(
         as ::core::ffi::c_int;
     i = 0 as ::core::ffi::c_int;
     while i < phar_ext_list_len {
-        phar_ext_len = strlen(phar_ext_list[i as usize]);
+        phar_ext_len = strlen((*phar_ext_list.as_ptr())[i as usize]);
         if php_zend_type_core::value_is_nonzero(phar_ext_len) && oldname_len > phar_ext_len {
             if memcmp(
-                phar_ext_list[i as usize] as *const ::core::ffi::c_void,
+                (*phar_ext_list.as_ptr())[i as usize] as *const ::core::ffi::c_void,
                 basename.offset(oldname_len.wrapping_sub(phar_ext_len) as isize)
                     as *const ::core::ffi::c_void,
                 phar_ext_len,

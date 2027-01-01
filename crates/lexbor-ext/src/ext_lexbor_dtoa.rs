@@ -199,7 +199,7 @@ unsafe fn lexbor_grisu2_gen(
         significand: 0,
         exp: 0,
     };
-    static mut pow10: [uint64_t; 10] = [
+    static pow10: php_zend_helpers::SyncCell<[uint64_t; 10]> = php_zend_helpers::SyncCell::new([
         1 as ::core::ffi::c_int as uint64_t,
         10 as ::core::ffi::c_int as uint64_t,
         100 as ::core::ffi::c_int as uint64_t,
@@ -210,7 +210,7 @@ unsafe fn lexbor_grisu2_gen(
         10000000 as ::core::ffi::c_int as uint64_t,
         100000000 as ::core::ffi::c_int as uint64_t,
         1000000000 as ::core::ffi::c_int as uint64_t,
-    ];
+    ]);
     wp_w = lexbor_diyfp_sub(Mp, W);
     one = lexbor_diyfp_t {
         significand: (1 as ::core::ffi::c_int as uint64_t) << -Mp.exp,
@@ -281,7 +281,7 @@ unsafe fn lexbor_grisu2_gen(
                 p.offset_from(begin) as ::core::ffi::c_long as size_t,
                 delta,
                 tmp,
-                pow10[kappa as usize] << -one.exp,
+                (*pow10.as_ptr())[kappa as usize] << -one.exp,
                 wp_w.significand,
             );
             return p.offset_from(begin) as ::core::ffi::c_long as size_t;
@@ -305,7 +305,7 @@ unsafe fn lexbor_grisu2_gen(
         }
         *dec_exp += kappa;
         tmp = if -kappa < 10 as ::core::ffi::c_int {
-            pow10[-kappa as usize]
+            (*pow10.as_ptr())[-kappa as usize]
         } else {
             0 as uint64_t
         };

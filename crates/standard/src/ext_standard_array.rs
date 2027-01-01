@@ -6551,7 +6551,7 @@ unsafe fn php_valid_var_name(
     mut var_name: *const ::core::ffi::c_char,
     mut var_name_len: size_t,
 ) -> ::core::ffi::c_int {
-    static mut charset: [uint32_t; 8] = [
+    static charset: php_zend_helpers::SyncCell<[uint32_t; 8]> = php_zend_helpers::SyncCell::new([
         0 as ::core::ffi::c_int as uint32_t,
         0 as ::core::ffi::c_int as uint32_t,
         0x87fffffe as ::core::ffi::c_uint,
@@ -6560,8 +6560,8 @@ unsafe fn php_valid_var_name(
         0xffffffff as ::core::ffi::c_uint,
         0xffffffff as ::core::ffi::c_uint,
         0xffffffff as ::core::ffi::c_uint,
-    ];
-    static mut charset2: [uint32_t; 8] = [
+    ]);
+    static charset2: php_zend_helpers::SyncCell<[uint32_t; 8]> = php_zend_helpers::SyncCell::new([
         0 as ::core::ffi::c_int as uint32_t,
         0x3ff0000 as ::core::ffi::c_int as uint32_t,
         0x87fffffe as ::core::ffi::c_uint,
@@ -6570,7 +6570,7 @@ unsafe fn php_valid_var_name(
         0xffffffff as ::core::ffi::c_uint,
         0xffffffff as ::core::ffi::c_uint,
         0xffffffff as ::core::ffi::c_uint,
-    ];
+    ]);
     let mut i: size_t = 0;
     let mut ch: uint32_t = 0;
     if (php_zend_type_core::value_is_zero(var_name_len)) {
@@ -6578,7 +6578,7 @@ unsafe fn php_valid_var_name(
     }
     ch = *(var_name as *mut ::core::ffi::c_uchar).wrapping_offset(0 as ::core::ffi::c_int as isize)
         as uint32_t;
-    if (charset[(ch as usize)
+    if ((*charset.as_ptr())[(ch as usize)
         .wrapping_div((::core::mem::size_of::<uint32_t>() as usize).wrapping_mul(8 as usize))
         as usize]
         >> (ch as usize
@@ -6594,7 +6594,7 @@ unsafe fn php_valid_var_name(
         i = 1 as size_t;
         loop {
             ch = *(var_name as *mut ::core::ffi::c_uchar).wrapping_offset(i as isize) as uint32_t;
-            if (charset2[(ch as usize).wrapping_div(
+            if ((*charset2.as_ptr())[(ch as usize).wrapping_div(
                 (::core::mem::size_of::<uint32_t>() as usize).wrapping_mul(8 as usize),
             ) as usize]
                 >> (ch as usize

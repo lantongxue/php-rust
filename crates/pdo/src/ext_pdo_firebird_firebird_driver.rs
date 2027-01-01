@@ -2866,12 +2866,12 @@ unsafe fn pdo_firebird_handle_factory(
         isc_dpb_lc_ctype as ::core::ffi::c_char,
         isc_dpb_sql_role_name as ::core::ffi::c_char,
     ];
-    static mut dpb_names: [*const ::core::ffi::c_char; 4] = [
+    static dpb_names: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncCell::new([
         b"user\0" as *const u8 as *const ::core::ffi::c_char,
         b"password\0" as *const u8 as *const ::core::ffi::c_char,
         b"charset\0" as *const u8 as *const ::core::ffi::c_char,
         b"role\0" as *const u8 as *const ::core::ffi::c_char,
-    ];
+    ]);
     let mut dpb_values: [*const ::core::ffi::c_char; 4] = [
         (*dbh).username as *const ::core::ffi::c_char,
         (*dbh).password as *const ::core::ffi::c_char,
@@ -3158,7 +3158,7 @@ unsafe fn pdo_firebird_handle_factory(
                         0 as zend_long,
                         b"Firebird database parameter \"%s\" is too long\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        dpb_names[i as usize],
+                        (*dpb_names.as_ptr())[i as usize],
                     );
                     break;
                 } else {

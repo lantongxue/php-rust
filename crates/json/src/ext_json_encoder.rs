@@ -996,7 +996,7 @@ pub unsafe extern "C" fn php_json_escape_string(
     smart_str_appendc(buf, '"' as i32 as ::core::ffi::c_char);
     pos = 0 as size_t;
     loop {
-        static mut charmap: [uint32_t; 8] = [
+        static charmap: php_zend_helpers::SyncCell<[uint32_t; 8]> = php_zend_helpers::SyncCell::new([
             0xffffffff as ::core::ffi::c_uint,
             0x500080c4 as ::core::ffi::c_int as uint32_t,
             0x10000000 as ::core::ffi::c_int as uint32_t,
@@ -1005,10 +1005,10 @@ pub unsafe extern "C" fn php_json_escape_string(
             0xffffffff as ::core::ffi::c_uint,
             0xffffffff as ::core::ffi::c_uint,
             0xffffffff as ::core::ffi::c_uint,
-        ];
+        ]);
         let mut us: ::core::ffi::c_uint =
             *s.offset(pos as isize) as ::core::ffi::c_uchar as ::core::ffi::c_uint;
-        if (charmap[(us as usize)
+        if ((*charmap.as_ptr())[(us as usize)
             .wrapping_div((::core::mem::size_of::<uint32_t>() as usize).wrapping_mul(8 as usize))
             as usize]
             >> (us as usize

@@ -2033,7 +2033,7 @@ unsafe fn from_zval_write_control(
     let mut entry: *mut ancillary_reg_entry = ::core::ptr::null_mut::<
         ancillary_reg_entry,
     >();
-    static mut descriptor_level: [field_descriptor; 2] = {
+    static descriptor_level: php_zend_helpers::SyncCell<[field_descriptor; 2]> = php_zend_helpers::SyncCell::new({
         [
             field_descriptor {
                 name: b"level\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2056,8 +2056,8 @@ unsafe fn from_zval_write_control(
                 to_zval: None,
             },
         ]
-    };
-    static mut descriptor_type: [field_descriptor; 2] = {
+    });
+    static descriptor_type: php_zend_helpers::SyncCell<[field_descriptor; 2]> = php_zend_helpers::SyncCell::new({
         [
             field_descriptor {
                 name: b"type\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2080,7 +2080,7 @@ unsafe fn from_zval_write_control(
                 to_zval: None,
             },
         ]
-    };
+    });
     let mut descriptor_data: [field_descriptor; 2] = [
         field_descriptor {
             name: b"data\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2103,7 +2103,7 @@ unsafe fn from_zval_write_control(
     from_zval_write_aggregation(
         arr,
         &raw mut level as *mut ::core::ffi::c_char,
-        &raw const descriptor_level as *const field_descriptor,
+        (descriptor_level.as_ptr() as *const _) as *const field_descriptor,
         ctx,
     );
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {
@@ -2112,7 +2112,7 @@ unsafe fn from_zval_write_control(
     from_zval_write_aggregation(
         arr,
         &raw mut type_0 as *mut ::core::ffi::c_char,
-        &raw const descriptor_type as *const field_descriptor,
+        (descriptor_type.as_ptr() as *const _) as *const field_descriptor,
         ctx,
     );
     if php_zend_type_core::value_is_nonzero((*ctx).err.has_error) {

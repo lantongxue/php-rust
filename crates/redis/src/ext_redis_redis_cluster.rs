@@ -15226,7 +15226,7 @@ unsafe fn redis_readonly_command(
         0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
         8 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     ];
-    static mut redis_readonly_words: [*const ::core::ffi::c_char; 219] = [
+    static redis_readonly_words: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 219]> = php_zend_helpers::SyncCell::new([
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15446,14 +15446,14 @@ unsafe fn redis_readonly_command(
         b"BITPOS\0" as *const u8 as *const ::core::ffi::c_char,
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         b"BITCOUNT\0" as *const u8 as *const ::core::ffi::c_char,
-    ];
+    ]);
     if len <= MAX_WORD_LENGTH as ::core::ffi::c_int as size_t
         && len >= MIN_WORD_LENGTH as ::core::ffi::c_int as size_t
     {
         let mut key: ::core::ffi::c_uint = redis_readonly_hash(str, len);
         if key <= MAX_HASH_VALUE as ::core::ffi::c_int as ::core::ffi::c_uint {
             if len == lengthtable[key as usize] as size_t {
-                let mut s: *const ::core::ffi::c_char = redis_readonly_words[key
+                let mut s: *const ::core::ffi::c_char = (*redis_readonly_words.as_ptr())[key
                     as usize];
                 if (*str as ::core::ffi::c_uchar as ::core::ffi::c_int
                     ^ *s as ::core::ffi::c_uchar as ::core::ffi::c_int)

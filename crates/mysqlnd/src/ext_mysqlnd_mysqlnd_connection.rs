@@ -4381,12 +4381,12 @@ unsafe fn mysqlnd_mysqlnd_conn_close_pub(
         as ::core::ffi::c_uint
         >= CONN_READY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        static mut close_type_to_stat_map: [enum_mysqlnd_collected_stats; 3] = [
+        static close_type_to_stat_map: php_zend_helpers::SyncCell<[enum_mysqlnd_collected_stats; 3]> = php_zend_helpers::SyncCell::new([
             STAT_CLOSE_EXPLICIT,
             STAT_CLOSE_IMPLICIT,
             STAT_CLOSE_DISCONNECT,
-        ];
-        let mut _s: enum_mysqlnd_collected_stats = close_type_to_stat_map[close_type as usize];
+        ]);
+        let mut _s: enum_mysqlnd_collected_stats = (*close_type_to_stat_map.as_ptr())[close_type as usize];
         let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
         if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s.is_null())
@@ -4395,7 +4395,7 @@ unsafe fn mysqlnd_mysqlnd_conn_close_pub(
             let ref mut fresh0 = *(&raw mut (*_p_s).values as *mut uint64_t).offset(_s as isize);
             *fresh0 = (*fresh0).wrapping_add(1 as uint64_t);
         }
-        let mut _s_0: enum_mysqlnd_collected_stats = close_type_to_stat_map[close_type as usize];
+        let mut _s_0: enum_mysqlnd_collected_stats = (*close_type_to_stat_map.as_ptr())[close_type as usize];
         let mut _p_s_0: *mut MYSQLND_STATS = (*conn).stats;
         if php_zend_type_core::value_is_nonzero((*mysqlnd_globals.as_ptr()).collect_statistics as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(_p_s_0.is_null())

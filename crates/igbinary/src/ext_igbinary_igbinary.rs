@@ -3471,9 +3471,9 @@ unsafe fn igbinary_serialize_array_ref(
 ) -> ::core::ffi::c_int {
     let mut t: size_t = 0;
     let mut key: uintptr_t = 0;
-    static mut INVALID_KEY: ::core::ffi::c_int = 0;
+    static INVALID_KEY: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
     if (*igsd).references_id == 0 as uint32_t && !object {
-        key = &raw mut INVALID_KEY as uintptr_t;
+        key = INVALID_KEY.as_ptr() as uintptr_t;
     } else {
         key = (*z).value.ptr as uintptr_t;
     }

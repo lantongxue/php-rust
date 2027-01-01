@@ -3104,7 +3104,7 @@ unsafe fn get_cond(
     mut l: *const ::core::ffi::c_char,
     mut t: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    static mut cond_tbl: [cond_tbl_s; 4] = unsafe {
+    static cond_tbl: php_zend_helpers::SyncCell<[cond_tbl_s; 4]> = php_zend_helpers::SyncCell::new(unsafe {
         [
             cond_tbl_s {
                 name: { const __S: &[u8; 8] = b"if\0\0\0\0\0\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -3127,9 +3127,9 @@ unsafe fn get_cond(
                 cond: COND_NONE,
             },
         ]
-    };
+    });
     let mut p: *const cond_tbl_s = ::core::ptr::null::<cond_tbl_s>();
-    p = &raw const cond_tbl as *const cond_tbl_s as *const cond_tbl_s;
+    p = (cond_tbl.as_ptr() as *const _) as *const cond_tbl_s as *const cond_tbl_s;
     while php_zend_type_core::value_is_nonzero((*p).len) {
         if strncmp(l, &raw const (*p).name as *const ::core::ffi::c_char, (*p).len)
             == 0 as ::core::ffi::c_int
@@ -3450,7 +3450,7 @@ unsafe fn parse(
     mut lineno: size_t,
     mut action: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    static mut last_cont_level: uint32_t = 0 as uint32_t;
+    static last_cont_level: php_zend_helpers::SyncCell<uint32_t> = php_zend_helpers::SyncCell::new(0 as uint32_t);
     let mut i: size_t = 0;
     let mut m: *mut magic = ::core::ptr::null_mut::<magic>();
     let mut l: *const ::core::ffi::c_char = line;
@@ -3463,14 +3463,14 @@ unsafe fn parse(
         l = l.offset(1);
         cont_level = cont_level.wrapping_add(1);
     }
-    if php_zend_type_core::value_is_zero(cont_level) || cont_level > last_cont_level {
+    if php_zend_type_core::value_is_zero(cont_level) || cont_level > last_cont_level.get() {
         if file_check_mem(ms, cont_level as ::core::ffi::c_uint)
             == -(1 as ::core::ffi::c_int)
         {
             return -(1 as ::core::ffi::c_int);
         }
     }
-    last_cont_level = cont_level;
+    last_cont_level.set(cont_level);
     if php_zend_type_core::value_is_nonzero(cont_level) {
         if php_zend_type_core::ptr_is_absent((*me).mp.is_null()) {
             file_magerror(

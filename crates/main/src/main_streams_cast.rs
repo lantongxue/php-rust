@@ -497,19 +497,19 @@ pub unsafe fn _php_stream_cast(
             == SUCCESS as ::core::ffi::c_int)
     {
         if php_zend_type_core::value_is_nonzero(show_err) {
-            static mut cast_names: [*const ::core::ffi::c_char; 4] = [
+            static cast_names: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncCell::new([
                 b"STDIO FILE*\0" as *const u8 as *const ::core::ffi::c_char,
                 b"File Descriptor\0" as *const u8 as *const ::core::ffi::c_char,
                 b"Socket Descriptor\0" as *const u8 as *const ::core::ffi::c_char,
                 b"select()able descriptor\0" as *const u8 as *const ::core::ffi::c_char,
-            ];
+            ]);
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
                 b"Cannot represent a stream of type %s as a %s\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (*(*stream).ops).label,
-                cast_names[castas as usize],
+                (*cast_names.as_ptr())[castas as usize],
             );
         }
         return FAILURE;

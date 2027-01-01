@@ -543,7 +543,7 @@ pub unsafe extern "C" fn fpm_event_init_main() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
-    static mut signal_fd_event: fpm_event_s = fpm_event_s {
+    static signal_fd_event: php_zend_helpers::SyncCell<fpm_event_s> = php_zend_helpers::SyncCell::new(fpm_event_s {
         fd: 0,
         timeout: timeval { tv_sec: 0, tv_usec: 0 },
         frequency: timeval { tv_sec: 0, tv_usec: 0 },
@@ -552,12 +552,12 @@ pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         flags: 0,
         index: 0,
         which: 0,
-    };
+    });
     if (*fpm_globals.as_ptr()).parent_pid != getpid() {
         return;
     }
     fpm_event_set(
-        &raw mut signal_fd_event,
+        signal_fd_event.as_ptr(),
         fpm_signals_get_fd(),
         FPM_EV_READ,
         Some(
@@ -566,7 +566,7 @@ pub unsafe fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         ),
         NULL,
     );
-    fpm_event_add(&raw mut signal_fd_event, 0 as ::core::ffi::c_ulong);
+    fpm_event_add(signal_fd_event.as_ptr(), 0 as ::core::ffi::c_ulong);
     if (*fpm_globals.as_ptr()).heartbeat > 0 as ::core::ffi::c_int {
         fpm_pctl_heartbeat(
             ::core::ptr::null_mut::<fpm_event_s>(),

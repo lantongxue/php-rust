@@ -504,7 +504,7 @@ pub unsafe fn php_network_getaddresses(
 ) -> ::core::ffi::c_int {
     let mut sap: *mut *mut sockaddr = ::core::ptr::null_mut::<*mut sockaddr>();
     let mut n: ::core::ffi::c_int = 0;
-    static mut ipv6_borked: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
+    static ipv6_borked: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
     let mut hints: addrinfo = addrinfo {
         ai_flags: 0,
         ai_family: 0,
@@ -527,7 +527,7 @@ pub unsafe fn php_network_getaddresses(
     );
     hints.ai_family = AF_INET;
     hints.ai_socktype = socktype;
-    if ipv6_borked == -(1 as ::core::ffi::c_int) {
+    if ipv6_borked.get() == -(1 as ::core::ffi::c_int) {
         let mut s: ::core::ffi::c_int = 0;
         s = socket(
             PF_INET6,
@@ -535,13 +535,13 @@ pub unsafe fn php_network_getaddresses(
             0 as ::core::ffi::c_int,
         );
         if s == SOCK_ERR {
-            ipv6_borked = 1 as ::core::ffi::c_int;
+            ipv6_borked.set(1 as ::core::ffi::c_int);
         } else {
-            ipv6_borked = 0 as ::core::ffi::c_int;
+            ipv6_borked.set(0 as ::core::ffi::c_int);
             close(s);
         }
     }
-    hints.ai_family = if php_zend_type_core::value_is_nonzero(ipv6_borked) { AF_INET } else { AF_UNSPEC };
+    hints.ai_family = if php_zend_type_core::value_is_nonzero(ipv6_borked.get()) { AF_INET } else { AF_UNSPEC };
     n = getaddrinfo(
         host,
         ::core::ptr::null::<::core::ffi::c_char>(),

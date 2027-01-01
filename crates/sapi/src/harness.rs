@@ -13347,9 +13347,9 @@ pub unsafe fn set_server_request(
     // server sets the server context; the plain CLI leaves it NULL).
     // The value is never dereferenced by the harness (sapi_flush only
     // passes it on when a flush fn is set, and none is).
-    static mut SERVER_CONTEXT_SENTINEL: u8 = 0;
+    static SERVER_CONTEXT_SENTINEL: php_zend_helpers::SyncCell<u8> = php_zend_helpers::SyncCell::new(0);
     shim::sapi_globals.server_context =
-        &raw mut SERVER_CONTEXT_SENTINEL as *mut ::core::ffi::c_void;
+        SERVER_CONTEXT_SENTINEL.as_ptr() as *mut ::core::ffi::c_void;
 }
 
 /// Round 55: the custom status line a served script set with
