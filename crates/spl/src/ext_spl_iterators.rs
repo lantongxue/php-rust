@@ -812,42 +812,25 @@ pub static mut spl_ce_RecursiveIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut spl_ce_RecursiveIteratorIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_FilterIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_CallbackFilterIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_RecursiveFilterIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_RecursiveCallbackFilterIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_ParentIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_SeekableIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_LimitIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_CachingIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_RecursiveCachingIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_OuterIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_IteratorIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_NoRewindIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_InfiniteIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_EmptyIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_AppendIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_FilterIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_CallbackFilterIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_RecursiveFilterIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_RecursiveCallbackFilterIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_ParentIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_SeekableIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_LimitIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_CachingIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_RecursiveCachingIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_OuterIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_IteratorIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_NoRewindIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_InfiniteIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_EmptyIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_AppendIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mut spl_ce_RegexIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_RecursiveRegexIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_RecursiveTreeIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_RecursiveRegexIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_RecursiveTreeIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut spl_handlers_rec_it_it: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1641,7 +1624,7 @@ unsafe fn spl_get_iterator_from_aggregate(
         || !instanceof_function((*(*retval).value.obj).ce, zend_ce_traversable)
     {
         zend_throw_exception_ex(
-            spl_ce_LogicException,
+            spl_ce_LogicException.get(),
             0 as zend_long,
             b"%s::getIterator() must return an object that implements Traversable\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1743,7 +1726,7 @@ unsafe fn spl_recursive_it_it_construct(
             (*__z).u1.type_info = IS_LONG as uint32_t;
             let mut is_initialized: zend_result = object_init_with_constructor(
                 &raw mut caching_it,
-                spl_ce_RecursiveCachingIterator,
+                spl_ce_RecursiveCachingIterator.get(),
                 2 as uint32_t,
                 &raw mut params as *mut zval,
                 ::core::ptr::null_mut::<HashTable>(),
@@ -2664,7 +2647,7 @@ pub unsafe fn zim_RecursiveTreeIterator___construct(
     spl_recursive_it_it_construct(
         execute_data,
         return_value,
-        spl_ce_RecursiveTreeIterator,
+        spl_ce_RecursiveTreeIterator.get(),
         zend_ce_iterator,
         RIT_RecursiveTreeIterator,
     );
@@ -3136,7 +3119,7 @@ unsafe fn spl_dual_it_construct(
                         || (*ce_cast).get_iterator.is_none()
                     {
                         zend_throw_exception(
-                            spl_ce_LogicException,
+                            spl_ce_LogicException.get(),
                             b"Class to downcast to not found or not base class or does not implement Traversable\0"
                                 as *const u8 as *const ::core::ffi::c_char,
                             0 as zend_long,
@@ -3175,18 +3158,18 @@ unsafe fn spl_dual_it_construct(
                 return ::core::ptr::null_mut::<spl_dual_it_object>();
             }
             (*intern).dit_type = DIT_AppendIterator;
-            object_init_ex(&raw mut (*intern).u.append.zarrayit, spl_ce_ArrayIterator);
+            object_init_ex(&raw mut (*intern).u.append.zarrayit, spl_ce_ArrayIterator.get());
             zend_call_method_with_0_params(
                 (*intern).u.append.zarrayit.value.obj as *mut zend_object,
-                spl_ce_ArrayIterator,
-                &raw mut (*spl_ce_ArrayIterator).constructor,
+                spl_ce_ArrayIterator.get(),
+                &raw mut (*spl_ce_ArrayIterator.get()).constructor,
                 b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
                 ::core::ptr::null_mut::<zval>(),
             );
-            (*intern).u.append.iterator = (*spl_ce_ArrayIterator)
+            (*intern).u.append.iterator = (*spl_ce_ArrayIterator.get())
                 .get_iterator
                 .expect("non-null function pointer")(
-                spl_ce_ArrayIterator as *mut zend_class_entry,
+                spl_ce_ArrayIterator.get() as *mut zend_class_entry,
                 &raw mut (*intern).u.append.zarrayit,
                 0 as ::core::ffi::c_int,
             ) as *mut zend_object_iterator;
@@ -3305,7 +3288,7 @@ pub unsafe fn zim_FilterIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_FilterIterator,
+        spl_ce_FilterIterator.get(),
         zend_ce_iterator,
         DIT_FilterIterator,
     );
@@ -3317,7 +3300,7 @@ pub unsafe fn zim_CallbackFilterIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_CallbackFilterIterator,
+        spl_ce_CallbackFilterIterator.get(),
         zend_ce_iterator,
         DIT_CallbackFilterIterator,
     );
@@ -3799,7 +3782,7 @@ pub unsafe fn zim_RecursiveCallbackFilterIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_RecursiveCallbackFilterIterator,
+        spl_ce_RecursiveCallbackFilterIterator.get(),
         spl_ce_RecursiveIterator,
         DIT_RecursiveCallbackFilterIterator,
     );
@@ -3811,7 +3794,7 @@ pub unsafe fn zim_RecursiveFilterIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_RecursiveFilterIterator,
+        spl_ce_RecursiveFilterIterator.get(),
         spl_ce_RecursiveIterator,
         DIT_RecursiveFilterIterator,
     );
@@ -3965,7 +3948,7 @@ pub unsafe fn zim_ParentIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_ParentIterator,
+        spl_ce_ParentIterator.get(),
         spl_ce_RecursiveIterator,
         DIT_ParentIterator,
     );
@@ -4449,7 +4432,7 @@ pub unsafe fn zim_RecursiveRegexIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_RecursiveRegexIterator,
+        spl_ce_RecursiveRegexIterator.get(),
         spl_ce_RecursiveIterator,
         DIT_RecursiveRegexIterator,
     );
@@ -4706,7 +4689,7 @@ unsafe fn spl_limit_it_seek(mut intern: *mut spl_dual_it_object, mut pos: zend_l
     spl_dual_it_free(intern);
     if pos < (*intern).u.limit.offset {
         zend_throw_exception_ex(
-            spl_ce_OutOfBoundsException,
+            spl_ce_OutOfBoundsException.get(),
             0 as zend_long,
             b"Cannot seek to %ld which is below the offset %ld\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4719,7 +4702,7 @@ unsafe fn spl_limit_it_seek(mut intern: *mut spl_dual_it_object, mut pos: zend_l
         && (*intern).u.limit.count != -(1 as ::core::ffi::c_int) as zend_long
     {
         zend_throw_exception_ex(
-            spl_ce_OutOfBoundsException,
+            spl_ce_OutOfBoundsException.get(),
             0 as zend_long,
             b"Cannot seek to %ld which is behind offset %ld plus count %ld\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4730,7 +4713,7 @@ unsafe fn spl_limit_it_seek(mut intern: *mut spl_dual_it_object, mut pos: zend_l
         return;
     }
     if pos != (*intern).current.pos
-        && instanceof_function((*intern).inner.ce, spl_ce_SeekableIterator) as ::core::ffi::c_int
+        && instanceof_function((*intern).inner.ce, spl_ce_SeekableIterator.get()) as ::core::ffi::c_int
             != 0
     {
         let mut __z: *mut zval = &raw mut zpos;
@@ -4772,7 +4755,7 @@ pub unsafe fn zim_LimitIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_LimitIterator,
+        spl_ce_LimitIterator.get(),
         zend_ce_iterator,
         DIT_LimitIterator,
     );
@@ -5018,7 +5001,7 @@ unsafe fn spl_caching_it_next(mut intern: *mut spl_dual_it_object) {
                         (*__z).u1.type_info = IS_LONG as uint32_t;
                         let mut is_initialized: zend_result = object_init_with_constructor(
                             &raw mut (*intern).u.caching.zchildren,
-                            spl_ce_RecursiveCachingIterator,
+                            spl_ce_RecursiveCachingIterator.get(),
                             2 as uint32_t,
                             &raw mut args as *mut zval,
                             ::core::ptr::null_mut::<HashTable>(),
@@ -5069,7 +5052,7 @@ pub unsafe fn zim_CachingIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_CachingIterator,
+        spl_ce_CachingIterator.get(),
         zend_ce_iterator,
         DIT_CachingIterator,
     );
@@ -5669,7 +5652,7 @@ pub unsafe fn zim_RecursiveCachingIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_RecursiveCachingIterator,
+        spl_ce_RecursiveCachingIterator.get(),
         spl_ce_RecursiveIterator,
         DIT_RecursiveCachingIterator,
     );
@@ -5764,7 +5747,7 @@ pub unsafe fn zim_IteratorIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_IteratorIterator,
+        spl_ce_IteratorIterator.get(),
         zend_ce_traversable,
         DIT_IteratorIterator,
     );
@@ -5776,7 +5759,7 @@ pub unsafe fn zim_NoRewindIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_NoRewindIterator,
+        spl_ce_NoRewindIterator.get(),
         zend_ce_iterator,
         DIT_NoRewindIterator,
     );
@@ -5955,7 +5938,7 @@ pub unsafe fn zim_InfiniteIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_InfiniteIterator,
+        spl_ce_InfiniteIterator.get(),
         zend_ce_iterator,
         DIT_InfiniteIterator,
     );
@@ -6141,7 +6124,7 @@ pub unsafe fn zim_AppendIterator___construct(
     spl_dual_it_construct(
         execute_data,
         return_value,
-        spl_ce_AppendIterator,
+        spl_ce_AppendIterator.get(),
         zend_ce_iterator,
         DIT_AppendIterator,
     );
@@ -6384,8 +6367,8 @@ pub unsafe fn zim_AppendIterator_getIteratorIndex(
             0 as zend_long,
             b"Classes derived from %s must call %s::__construct()\0" as *const u8
                 as *const ::core::ffi::c_char,
-            &raw mut (*(*spl_ce_AppendIterator).name).val as *mut ::core::ffi::c_char,
-            &raw mut (*(*spl_ce_AppendIterator).name).val as *mut ::core::ffi::c_char,
+            &raw mut (*(*spl_ce_AppendIterator.get()).name).val as *mut ::core::ffi::c_char,
+            &raw mut (*(*spl_ce_AppendIterator.get()).name).val as *mut ::core::ffi::c_char,
         );
         return;
     }
@@ -6908,9 +6891,9 @@ pub unsafe fn zm_startup_spl_iterators(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     spl_ce_RecursiveIterator = register_class_RecursiveIterator(zend_ce_iterator);
-    spl_ce_OuterIterator = register_class_OuterIterator(zend_ce_iterator);
+    spl_ce_OuterIterator.set(register_class_OuterIterator(zend_ce_iterator));
     spl_ce_RecursiveIteratorIterator =
-        register_class_RecursiveIteratorIterator(spl_ce_OuterIterator);
+        register_class_RecursiveIteratorIterator(spl_ce_OuterIterator.get());
     (*spl_ce_RecursiveIteratorIterator)
         .c2rust_unnamed_0
         .create_object = Some(
@@ -6959,89 +6942,85 @@ pub unsafe fn zm_startup_spl_iterators(
         spl_dual_it_get_gc
            ,
     );
-    spl_ce_IteratorIterator = register_class_IteratorIterator(spl_ce_OuterIterator);
-    (*spl_ce_IteratorIterator).c2rust_unnamed_0.create_object =
+    spl_ce_IteratorIterator.set(register_class_IteratorIterator(spl_ce_OuterIterator.get()));
+    (*spl_ce_IteratorIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    (*spl_ce_IteratorIterator).default_object_handlers = &raw mut spl_handlers_dual_it;
-    spl_ce_FilterIterator = register_class_FilterIterator(spl_ce_IteratorIterator);
-    (*spl_ce_FilterIterator).c2rust_unnamed_0.create_object =
+    (*spl_ce_IteratorIterator.get()).default_object_handlers = &raw mut spl_handlers_dual_it;
+    spl_ce_FilterIterator.set(register_class_FilterIterator(spl_ce_IteratorIterator.get()));
+    (*spl_ce_FilterIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_RecursiveFilterIterator =
-        register_class_RecursiveFilterIterator(spl_ce_FilterIterator, spl_ce_RecursiveIterator);
-    (*spl_ce_RecursiveFilterIterator)
+    spl_ce_RecursiveFilterIterator.set(register_class_RecursiveFilterIterator(spl_ce_FilterIterator.get(), spl_ce_RecursiveIterator));
+    (*spl_ce_RecursiveFilterIterator.get())
         .c2rust_unnamed_0
         .create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_CallbackFilterIterator = register_class_CallbackFilterIterator(spl_ce_FilterIterator);
-    (*spl_ce_CallbackFilterIterator)
+    spl_ce_CallbackFilterIterator.set(register_class_CallbackFilterIterator(spl_ce_FilterIterator.get()));
+    (*spl_ce_CallbackFilterIterator.get())
         .c2rust_unnamed_0
         .create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_RecursiveCallbackFilterIterator = register_class_RecursiveCallbackFilterIterator(
-        spl_ce_CallbackFilterIterator,
+    spl_ce_RecursiveCallbackFilterIterator.set(register_class_RecursiveCallbackFilterIterator(
+        spl_ce_CallbackFilterIterator.get(),
         spl_ce_RecursiveIterator,
-    );
-    (*spl_ce_RecursiveCallbackFilterIterator)
+    ));
+    (*spl_ce_RecursiveCallbackFilterIterator.get())
         .c2rust_unnamed_0
         .create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_ParentIterator = register_class_ParentIterator(spl_ce_RecursiveFilterIterator);
-    (*spl_ce_ParentIterator).c2rust_unnamed_0.create_object =
+    spl_ce_ParentIterator.set(register_class_ParentIterator(spl_ce_RecursiveFilterIterator.get()));
+    (*spl_ce_ParentIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_SeekableIterator = register_class_SeekableIterator(zend_ce_iterator);
-    spl_ce_LimitIterator = register_class_LimitIterator(spl_ce_IteratorIterator);
-    (*spl_ce_LimitIterator).c2rust_unnamed_0.create_object =
+    spl_ce_SeekableIterator.set(register_class_SeekableIterator(zend_ce_iterator));
+    spl_ce_LimitIterator.set(register_class_LimitIterator(spl_ce_IteratorIterator.get()));
+    (*spl_ce_LimitIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_CachingIterator = register_class_CachingIterator(
-        spl_ce_IteratorIterator,
+    spl_ce_CachingIterator.set(register_class_CachingIterator(
+        spl_ce_IteratorIterator.get(),
         zend_ce_arrayaccess,
         zend_ce_countable,
         zend_ce_stringable,
-    );
-    (*spl_ce_CachingIterator).c2rust_unnamed_0.create_object =
+    ));
+    (*spl_ce_CachingIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_RecursiveCachingIterator =
-        register_class_RecursiveCachingIterator(spl_ce_CachingIterator, spl_ce_RecursiveIterator);
-    (*spl_ce_RecursiveCachingIterator)
+    spl_ce_RecursiveCachingIterator.set(register_class_RecursiveCachingIterator(spl_ce_CachingIterator.get(), spl_ce_RecursiveIterator));
+    (*spl_ce_RecursiveCachingIterator.get())
         .c2rust_unnamed_0
         .create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_NoRewindIterator = register_class_NoRewindIterator(spl_ce_IteratorIterator);
-    (*spl_ce_NoRewindIterator).c2rust_unnamed_0.create_object =
+    spl_ce_NoRewindIterator.set(register_class_NoRewindIterator(spl_ce_IteratorIterator.get()));
+    (*spl_ce_NoRewindIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_AppendIterator = register_class_AppendIterator(spl_ce_IteratorIterator);
-    (*spl_ce_AppendIterator).c2rust_unnamed_0.create_object =
+    spl_ce_AppendIterator.set(register_class_AppendIterator(spl_ce_IteratorIterator.get()));
+    (*spl_ce_AppendIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_InfiniteIterator = register_class_InfiniteIterator(spl_ce_IteratorIterator);
-    (*spl_ce_InfiniteIterator).c2rust_unnamed_0.create_object =
+    spl_ce_InfiniteIterator.set(register_class_InfiniteIterator(spl_ce_IteratorIterator.get()));
+    (*spl_ce_InfiniteIterator.get()).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_RegexIterator = register_class_RegexIterator(spl_ce_FilterIterator);
+    spl_ce_RegexIterator = register_class_RegexIterator(spl_ce_FilterIterator.get());
     (*spl_ce_RegexIterator).c2rust_unnamed_0.create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_RecursiveRegexIterator =
-        register_class_RecursiveRegexIterator(spl_ce_RegexIterator, spl_ce_RecursiveIterator);
-    (*spl_ce_RecursiveRegexIterator)
+    spl_ce_RecursiveRegexIterator.set(register_class_RecursiveRegexIterator(spl_ce_RegexIterator, spl_ce_RecursiveIterator));
+    (*spl_ce_RecursiveRegexIterator.get())
         .c2rust_unnamed_0
         .create_object =
         Some(spl_dual_it_new)
            ;
-    spl_ce_EmptyIterator = register_class_EmptyIterator(zend_ce_iterator);
-    spl_ce_RecursiveTreeIterator =
-        register_class_RecursiveTreeIterator(spl_ce_RecursiveIteratorIterator);
-    (*spl_ce_RecursiveTreeIterator)
+    spl_ce_EmptyIterator.set(register_class_EmptyIterator(zend_ce_iterator));
+    spl_ce_RecursiveTreeIterator.set(register_class_RecursiveTreeIterator(spl_ce_RecursiveIteratorIterator));
+    (*spl_ce_RecursiveTreeIterator.get())
         .c2rust_unnamed_0
         .create_object = Some(
         spl_RecursiveTreeIterator_new

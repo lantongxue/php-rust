@@ -1237,30 +1237,30 @@ fn soap_url_object_fetch(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_url_object;
 }
-pub static mut soap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+pub static soap_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut soap_server_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static soap_server_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut soap_fault_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static soap_fault_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut soap_header_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static soap_header_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut soap_param_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static soap_param_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut soap_var_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static soap_var_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut soap_url_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static soap_url_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut soap_sdl_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static soap_sdl_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut soap_server_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2066,14 +2066,14 @@ pub unsafe fn zm_startup_soap(
     {
         php_soap_prepare_globals();
     }
-    soap_class_entry = register_class_SoapClient();
-    soap_var_class_entry = register_class_SoapVar();
-    soap_server_class_entry = register_class_SoapServer();
-    (*soap_server_class_entry).c2rust_unnamed_0.create_object = Some(
+    soap_class_entry.set(register_class_SoapClient());
+    soap_var_class_entry.set(register_class_SoapVar());
+    soap_server_class_entry.set(register_class_SoapServer());
+    (*soap_server_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         soap_server_object_create
            ,
     );
-    (*soap_server_class_entry).default_object_handlers = &raw mut soap_server_object_handlers;
+    (*soap_server_class_entry.get()).default_object_handlers = &raw mut soap_server_object_handlers;
     memcpy(
         &raw mut soap_server_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2084,15 +2084,15 @@ pub unsafe fn zm_startup_soap(
         soap_server_object_free,
     );
     soap_server_object_handlers.clone_obj = None;
-    soap_fault_class_entry = register_class_SoapFault(zend_ce_exception);
-    soap_param_class_entry = register_class_SoapParam();
-    soap_header_class_entry = register_class_SoapHeader();
-    soap_url_class_entry = register_class_Soap_Url();
-    (*soap_url_class_entry).c2rust_unnamed_0.create_object = Some(
+    soap_fault_class_entry.set(register_class_SoapFault(zend_ce_exception));
+    soap_param_class_entry.set(register_class_SoapParam());
+    soap_header_class_entry.set(register_class_SoapHeader());
+    soap_url_class_entry.set(register_class_Soap_Url());
+    (*soap_url_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         soap_url_object_create
            ,
     );
-    (*soap_url_class_entry).default_object_handlers = &raw mut soap_url_object_handlers;
+    (*soap_url_class_entry.get()).default_object_handlers = &raw mut soap_url_object_handlers;
     memcpy(
         &raw mut soap_url_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2115,12 +2115,12 @@ pub unsafe fn zm_startup_soap(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    soap_sdl_class_entry = register_class_Soap_Sdl();
-    (*soap_sdl_class_entry).c2rust_unnamed_0.create_object = Some(
+    soap_sdl_class_entry.set(register_class_Soap_Sdl());
+    (*soap_sdl_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         soap_sdl_object_create
            ,
     );
-    (*soap_sdl_class_entry).default_object_handlers = &raw mut soap_sdl_object_handlers;
+    (*soap_sdl_class_entry.get()).default_object_handlers = &raw mut soap_sdl_object_handlers;
     memcpy(
         &raw mut soap_sdl_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3100,7 +3100,7 @@ pub unsafe fn zim_SoapFault___toString(
     }
     this_ptr = &raw mut (*execute_data).This;
     faultcode = zend_read_property(
-        soap_fault_class_entry,
+        soap_fault_class_entry.get(),
         (*this_ptr).value.obj as *mut zend_object,
         b"faultcode\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
@@ -3109,7 +3109,7 @@ pub unsafe fn zim_SoapFault___toString(
         &raw mut rv1,
     );
     faultstring = zend_read_property(
-        soap_fault_class_entry,
+        soap_fault_class_entry.get(),
         (*this_ptr).value.obj as *mut zend_object,
         b"faultstring\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
@@ -3118,7 +3118,7 @@ pub unsafe fn zim_SoapFault___toString(
         &raw mut rv2,
     );
     file = zend_read_property_ex(
-        soap_fault_class_entry,
+        soap_fault_class_entry.get(),
         (*this_ptr).value.obj as *mut zend_object,
         *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
             as *mut zend_string,
@@ -3126,7 +3126,7 @@ pub unsafe fn zim_SoapFault___toString(
         &raw mut rv3,
     );
     line = zend_read_property_ex(
-        soap_fault_class_entry,
+        soap_fault_class_entry.get(),
         (*this_ptr).value.obj as *mut zend_object,
         *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
             as *mut zend_string,
@@ -4681,7 +4681,7 @@ unsafe fn _soap_server_exception(
     let mut __z: *mut zval = &raw mut exception_object;
     (*__z).value.obj = executor_globals.exception as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    if instanceof_function((*exception_object.value.obj).ce, soap_fault_class_entry) {
+    if instanceof_function((*exception_object.value.obj).ce, soap_fault_class_entry.get()) {
         soap_server_fault_ex(
             function,
             &raw mut exception_object,
@@ -5368,7 +5368,7 @@ pub unsafe fn zim_SoapServer_handle(
                                 == IS_OBJECT
                                 && instanceof_function(
                                     (*(*h).retval.value.obj).ce,
-                                    soap_fault_class_entry,
+                                    soap_fault_class_entry.get(),
                                 ) as ::core::ffi::c_int != 0
                             {
                                 php_output_discard();
@@ -5498,7 +5498,7 @@ pub unsafe fn zim_SoapServer_handle(
                                 == IS_OBJECT
                                 && instanceof_function(
                                     (*retval.value.obj).ce,
-                                    soap_fault_class_entry,
+                                    soap_fault_class_entry.get(),
                                 ) as ::core::ffi::c_int != 0
                             {
                                 php_output_discard();
@@ -6042,7 +6042,7 @@ pub unsafe fn zim_SoapServer_addSoapHeader(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut fault,
-        soap_header_class_entry,
+        soap_header_class_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -6367,7 +6367,7 @@ unsafe fn soap_real_error_handler(
     if php_zend_type_core::ptr_is_present(soap_globals.error_object.value.obj.is_null())
         && instanceof_function(
             (*soap_globals.error_object.value.obj).ce,
-            soap_class_entry,
+            soap_class_entry.get(),
         ) as ::core::ffi::c_int != 0
     {
         let mut use_exceptions: bool = zval_get_type((&raw mut (*soap_globals.error_object.value.obj).properties_table
@@ -6446,7 +6446,7 @@ unsafe fn soap_real_error_handler(
             if php_zend_type_core::ptr_is_present((*error_object).value.obj.is_null())
                 && instanceof_function(
                     (*(*error_object).value.obj).ce,
-                    soap_server_class_entry,
+                    soap_server_class_entry.get(),
                 ) as ::core::ffi::c_int != 0
                 && {
                     service = (*soap_server_object_fetch(&mut *((*error_object).value.obj as *mut zend_object)))
@@ -6594,7 +6594,7 @@ pub unsafe fn zif_is_soap_fault(
         &raw mut fault,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
         && zval_get_type(fault) as ::core::ffi::c_int == IS_OBJECT
-        && instanceof_function((*(*fault).value.obj).ce, soap_fault_class_entry)
+        && instanceof_function((*(*fault).value.obj).ce, soap_fault_class_entry.get())
             as ::core::ffi::c_int != 0
     {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
@@ -7261,7 +7261,7 @@ pub unsafe fn zim_SoapClient___construct(
             if zval_get_type(sdl_zval) as ::core::ffi::c_int == IS_OBJECT {
                 zval_ptr_dtor(sdl_zval as *mut zval);
             }
-            object_init_ex(sdl_zval, soap_sdl_class_entry);
+            object_init_ex(sdl_zval, soap_sdl_class_entry.get());
             let mut sdl_object: *mut soap_sdl_object = soap_sdl_object_fetch(
                 (*sdl_zval).value.obj as *mut zend_object,
             );
@@ -7287,7 +7287,7 @@ pub unsafe fn zim_SoapClient___construct(
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
             || !instanceof_function(
                 (*executor_globals.exception).ce,
-                soap_fault_class_entry,
+                soap_fault_class_entry.get(),
             )
         {
             ::core::ptr::write_volatile(_bailout_ptr, true_0 != 0);
@@ -7972,7 +7972,7 @@ unsafe fn do_soap_call(
                 && zval_get_type(return_value) as ::core::ffi::c_int == IS_OBJECT
                 && instanceof_function(
                     (*(*return_value).value.obj).ce,
-                    soap_fault_class_entry,
+                    soap_fault_class_entry.get(),
                 ) as ::core::ffi::c_int != 0
                 && zval_get_type((&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                         .offset(18 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int != IS_FALSE
@@ -8012,7 +8012,7 @@ unsafe fn do_soap_call(
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
             || !instanceof_function(
                 (*executor_globals.exception).ce,
-                soap_fault_class_entry,
+                soap_fault_class_entry.get(),
             )
         {
             ::core::ptr::write_volatile(_bailout_ptr, true_0 != 0);
@@ -8064,7 +8064,7 @@ unsafe fn verify_soap_headers_array(mut ht: *const HashTable) -> bool {
         {
             tmp = _z;
             if zval_get_type(tmp) as ::core::ffi::c_int != IS_OBJECT
-                || !instanceof_function((*(*tmp).value.obj).ce, soap_header_class_entry)
+                || !instanceof_function((*(*tmp).value.obj).ce, soap_header_class_entry.get())
             {
                 return false_0 != 0;
             }
@@ -8297,7 +8297,7 @@ pub unsafe fn zim_SoapClient___soapCall(
             }
             free_soap_headers = false_0 != 0;
         } else if zval_get_type(headers) as ::core::ffi::c_int == IS_OBJECT
-            && instanceof_function((*(*headers).value.obj).ce, soap_header_class_entry)
+            && instanceof_function((*(*headers).value.obj).ce, soap_header_class_entry.get())
                 as ::core::ffi::c_int != 0
         {
             soap_headers = if false {
@@ -8356,7 +8356,7 @@ pub unsafe fn zim_SoapClient___getFunctions(
         .properties_table as *mut zval)
         .offset(6 as ::core::ffi::c_int as isize) as *mut zval;
     if zval_get_type(__tmp) as ::core::ffi::c_int == IS_OBJECT
-        && instanceof_function((*(*__tmp).value.obj).ce, soap_sdl_class_entry)
+        && instanceof_function((*(*__tmp).value.obj).ce, soap_sdl_class_entry.get())
             as ::core::ffi::c_int != 0
     {
         sdl = (*soap_sdl_object_fetch((*__tmp).value.obj as *mut zend_object)).sdl;
@@ -8432,7 +8432,7 @@ pub unsafe fn zim_SoapClient___getTypes(
         .properties_table as *mut zval)
         .offset(6 as ::core::ffi::c_int as isize) as *mut zval;
     if zval_get_type(__tmp) as ::core::ffi::c_int == IS_OBJECT
-        && instanceof_function((*(*__tmp).value.obj).ce, soap_sdl_class_entry)
+        && instanceof_function((*(*__tmp).value.obj).ce, soap_sdl_class_entry.get())
             as ::core::ffi::c_int != 0
     {
         sdl = (*soap_sdl_object_fetch((*__tmp).value.obj as *mut zend_object)).sdl;
@@ -8790,7 +8790,7 @@ pub unsafe fn zim_SoapClient___setSoapHeaders(
             zend_gc_addref(&mut (*_gc).gc);
         }
     } else if zval_get_type(headers) as ::core::ffi::c_int == IS_OBJECT
-        && instanceof_function((*(*headers).value.obj).ce, soap_header_class_entry)
+        && instanceof_function((*(*headers).value.obj).ce, soap_header_class_entry.get())
             as ::core::ffi::c_int != 0
     {
         let mut default_headers: zval = _zval_struct {
@@ -8903,10 +8903,10 @@ unsafe fn add_soap_fault_ex(
         lang,
     );
     let mut target: *mut zval = ::core::ptr::null_mut::<zval>();
-    if instanceof_function((*(*obj).value.obj).ce, soap_class_entry) {
+    if instanceof_function((*(*obj).value.obj).ce, soap_class_entry.get()) {
         target = (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
             .offset(31 as ::core::ffi::c_int as isize) as *mut zval as *mut zval;
-    } else if instanceof_function((*(*obj).value.obj).ce, soap_server_class_entry) {
+    } else if instanceof_function((*(*obj).value.obj).ce, soap_server_class_entry.get()) {
         target = php_soap_deref(
             (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval,
@@ -8990,7 +8990,7 @@ unsafe fn set_soap_fault(
     mut lang: *mut zend_string,
 ) {
     if zval_get_type(obj) as ::core::ffi::c_int != IS_OBJECT {
-        object_init_ex(obj, soap_fault_class_entry);
+        object_init_ex(obj, soap_fault_class_entry.get());
     }
     let mut _s: *const ::core::ffi::c_char = if php_zend_type_core::ptr_is_present(fault_string.is_null()) {
         fault_string
@@ -11021,7 +11021,7 @@ unsafe fn serialize_response_call(
         }
         xmlDocSetRootElement(doc, envelope);
         if zval_get_type(ret) as ::core::ffi::c_int == IS_OBJECT
-            && instanceof_function((*(*ret).value.obj).ce, soap_fault_class_entry)
+            && instanceof_function((*(*ret).value.obj).ce, soap_fault_class_entry.get())
                 as ::core::ffi::c_int != 0
         {
             let mut detail_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -11062,7 +11062,7 @@ unsafe fn serialize_response_call(
                 if zval_get_type(hdr_ret) as ::core::ffi::c_int == IS_OBJECT
                     && instanceof_function(
                         (*(*hdr_ret).value.obj).ce,
-                        soap_header_class_entry,
+                        soap_header_class_entry.get(),
                     ) as ::core::ffi::c_int != 0
                 {
                     let mut hdr: sdlSoapBindingFunctionHeaderPtr = ::core::ptr::null_mut::<
@@ -11598,7 +11598,7 @@ unsafe fn serialize_response_call(
                         let mut is_header_object: bool = zval_get_type(&raw mut (*h).retval) as ::core::ffi::c_int == IS_OBJECT
                             && instanceof_function(
                                 (*(*h).retval.value.obj).ce,
-                                soap_header_class_entry,
+                                soap_header_class_entry.get(),
                             ) as ::core::ffi::c_int != 0;
                         if is_header_object {
                             let mut tmp_0: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -12085,7 +12085,7 @@ unsafe fn serialize_function_call(
                     if !(zval_get_type(header) as ::core::ffi::c_int != IS_OBJECT
                         || !instanceof_function(
                             (*(*header).value.obj).ce,
-                            soap_header_class_entry,
+                            soap_header_class_entry.get(),
                         ))
                     {
                         let mut name: *mut zval = php_soap_deref(
@@ -12249,7 +12249,7 @@ unsafe fn serialize_parameter(
     let mut paramNameBuf: [::core::ffi::c_char; 10] = [0; 10];
     if php_zend_type_core::ptr_is_present(param_val.is_null())
         && zval_get_type(param_val) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*param_val).value.obj).ce == soap_param_class_entry
+        && (*(*param_val).value.obj).ce == soap_param_class_entry.get()
     {
         let mut param_name: *mut zval = php_soap_deref(
             (&raw mut (*(*param_val).value.obj).properties_table as *mut zval)

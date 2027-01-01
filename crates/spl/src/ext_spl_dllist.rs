@@ -535,12 +535,9 @@ static mut spl_handler_SplDoublyLinkedList: zend_object_handlers = _zend_object_
     compare: None,
     get_properties_for: None,
 };
-pub static mut spl_ce_SplDoublyLinkedList: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_SplQueue: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_SplStack: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_SplDoublyLinkedList: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_SplQueue: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_SplStack: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[inline]
 fn spl_dllist_from_obj(obj: &mut zend_object) -> *mut spl_dllist_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(72 as ::core::ffi::c_ulong as isize))
@@ -987,12 +984,12 @@ unsafe fn spl_dllist_object_new_ex(
         }
     }
     while php_zend_type_core::ptr_is_present(parent.is_null()) {
-        if parent == spl_ce_SplStack {
+        if parent == spl_ce_SplStack.get() {
             (*intern).flags |= SPL_DLLIST_IT_FIX | SPL_DLLIST_IT_LIFO;
-        } else if parent == spl_ce_SplQueue {
+        } else if parent == spl_ce_SplQueue.get() {
             (*intern).flags |= SPL_DLLIST_IT_FIX;
         }
-        if parent == spl_ce_SplDoublyLinkedList {
+        if parent == spl_ce_SplDoublyLinkedList.get() {
             break;
         }
         parent = (*parent).c2rust_unnamed.parent as *mut zend_class_entry;
@@ -1129,7 +1126,7 @@ unsafe fn spl_dllist_object_get_debug_info(mut obj: *mut zend_object) -> *mut Ha
     (*__z).value.lval = (*intern).flags as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     spl_set_private_debug_info_property(
-        spl_ce_SplDoublyLinkedList,
+        spl_ce_SplDoublyLinkedList.get(),
         b"flags\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"flags\0" as *const u8 as *const ::core::ffi::c_char),
         debug_info,
@@ -1158,7 +1155,7 @@ unsafe fn spl_dllist_object_get_debug_info(mut obj: *mut zend_object) -> *mut Ha
         current = next;
     }
     spl_set_private_debug_info_property(
-        spl_ce_SplDoublyLinkedList,
+        spl_ce_SplDoublyLinkedList.get(),
         b"dllist\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"dllist\0" as *const u8 as *const ::core::ffi::c_char),
         debug_info,
@@ -1521,7 +1518,7 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetGet(
     intern = spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::value_is_negative(index) || index >= (*(*intern).llist).count as zend_long {
         zend_argument_error(
-            spl_ce_OutOfRangeException,
+            spl_ce_OutOfRangeException.get(),
             1 as uint32_t,
             b"is out of range\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -1530,7 +1527,7 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetGet(
     element = spl_ptr_llist_offset((*intern).llist, index, (*intern).flags & SPL_DLLIST_IT_LIFO);
     if php_zend_type_core::ptr_is_absent(element.is_null()) {
         zend_argument_error(
-            spl_ce_OutOfRangeException,
+            spl_ce_OutOfRangeException.get(),
             1 as uint32_t,
             b"is an invalid offset\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -1584,7 +1581,7 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetSet(
             ::core::ptr::null_mut::<spl_ptr_llist_element>();
         if php_zend_type_core::value_is_negative(index) || index >= (*(*intern).llist).count as zend_long {
             zend_argument_error(
-                spl_ce_OutOfRangeException,
+                spl_ce_OutOfRangeException.get(),
                 1 as uint32_t,
                 b"is out of range\0" as *const u8 as *const ::core::ffi::c_char,
             );
@@ -1617,7 +1614,7 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetSet(
         } else {
             zval_ptr_dtor(value as *mut zval);
             zend_argument_error(
-                spl_ce_OutOfRangeException,
+                spl_ce_OutOfRangeException.get(),
                 1 as uint32_t,
                 b"is an invalid offset\0" as *const u8 as *const ::core::ffi::c_char,
             );
@@ -1646,7 +1643,7 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetUnset(
     llist = (*intern).llist;
     if php_zend_type_core::value_is_negative(index) || index >= (*(*intern).llist).count as zend_long {
         zend_argument_error(
-            spl_ce_OutOfRangeException,
+            spl_ce_OutOfRangeException.get(),
             1 as uint32_t,
             b"is out of range\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -1684,7 +1681,7 @@ pub unsafe fn zim_SplDoublyLinkedList_offsetUnset(
         }
     } else {
         zend_argument_error(
-            spl_ce_OutOfRangeException,
+            spl_ce_OutOfRangeException.get(),
             1 as uint32_t,
             b"is an invalid offset\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -2301,7 +2298,7 @@ pub unsafe fn zim_SplDoublyLinkedList_add(
     intern = spl_dllist_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::value_is_negative(index) || index > (*(*intern).llist).count as zend_long {
         zend_argument_error(
-            spl_ce_OutOfRangeException,
+            spl_ce_OutOfRangeException.get(),
             1 as uint32_t,
             b"is out of range\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -2556,19 +2553,19 @@ pub unsafe fn zm_startup_spl_dllist(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_SplDoublyLinkedList = register_class_SplDoublyLinkedList(
+    spl_ce_SplDoublyLinkedList.set(register_class_SplDoublyLinkedList(
         zend_ce_iterator,
         zend_ce_countable,
         zend_ce_arrayaccess,
         zend_ce_serializable,
-    );
-    (*spl_ce_SplDoublyLinkedList).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*spl_ce_SplDoublyLinkedList.get()).c2rust_unnamed_0.create_object = Some(
         spl_dllist_object_new,
     )
        ;
-    (*spl_ce_SplDoublyLinkedList).default_object_handlers =
+    (*spl_ce_SplDoublyLinkedList.get()).default_object_handlers =
         &raw mut spl_handler_SplDoublyLinkedList;
-    (*spl_ce_SplDoublyLinkedList).get_iterator = Some(
+    (*spl_ce_SplDoublyLinkedList.get()).get_iterator = Some(
         spl_dllist_get_iterator
            ,
     )
@@ -2591,22 +2588,22 @@ pub unsafe fn zm_startup_spl_dllist(
     );
     spl_handler_SplDoublyLinkedList.free_obj =
         Some(spl_dllist_object_free_storage);
-    spl_ce_SplQueue = register_class_SplQueue(spl_ce_SplDoublyLinkedList);
-    (*spl_ce_SplQueue).c2rust_unnamed_0.create_object = Some(
+    spl_ce_SplQueue.set(register_class_SplQueue(spl_ce_SplDoublyLinkedList.get()));
+    (*spl_ce_SplQueue.get()).c2rust_unnamed_0.create_object = Some(
         spl_dllist_object_new,
     )
        ;
-    (*spl_ce_SplQueue).get_iterator = Some(
+    (*spl_ce_SplQueue.get()).get_iterator = Some(
         spl_dllist_get_iterator
            ,
     )
        ;
-    spl_ce_SplStack = register_class_SplStack(spl_ce_SplDoublyLinkedList);
-    (*spl_ce_SplStack).c2rust_unnamed_0.create_object = Some(
+    spl_ce_SplStack.set(register_class_SplStack(spl_ce_SplDoublyLinkedList.get()));
+    (*spl_ce_SplStack.get()).c2rust_unnamed_0.create_object = Some(
         spl_dllist_object_new,
     )
        ;
-    (*spl_ce_SplStack).get_iterator = Some(
+    (*spl_ce_SplStack.get()).get_iterator = Some(
         spl_dllist_get_iterator
            ,
     )

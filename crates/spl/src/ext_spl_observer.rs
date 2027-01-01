@@ -750,14 +750,10 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_function_attribute;
 
-pub static mut spl_ce_SplObserver: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_SplSubject: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_SplObjectStorage: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_MultipleIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_SplObserver: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_SplSubject: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_SplObjectStorage: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_MultipleIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut spl_handler_SplObjectStorage: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1233,15 +1229,15 @@ unsafe fn spl_object_storage_new_ex(
         false,
     );
     while php_zend_type_core::ptr_is_present(parent.is_null()) {
-        if parent == spl_ce_SplObjectStorage {
-            if class_type != spl_ce_SplObjectStorage {
+        if parent == spl_ce_SplObjectStorage.get() {
+            if class_type != spl_ce_SplObjectStorage.get() {
                 let mut get_hash: *mut zend_function = zend_hash_str_find_ptr(
                     &raw mut (*class_type).function_table,
                     b"gethash\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                         .wrapping_sub(1 as size_t),
                 ) as *mut zend_function;
-                if (*get_hash).common.scope != spl_ce_SplObjectStorage {
+                if (*get_hash).common.scope != spl_ce_SplObjectStorage.get() {
                     (*intern).fptr_get_hash = get_hash;
                 }
                 if php_zend_type_core::ptr_is_present((*intern).fptr_get_hash.is_null())
@@ -1400,7 +1396,7 @@ unsafe fn spl_object_storage_debug_info(mut obj: *mut zend_object) -> *mut HashT
         _count = _count.wrapping_sub(1);
     }
     spl_set_private_debug_info_property(
-        spl_ce_SplObjectStorage,
+        spl_ce_SplObjectStorage.get(),
         b"storage\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"storage\0" as *const u8 as *const ::core::ffi::c_char),
         debug_info,
@@ -1464,7 +1460,7 @@ unsafe fn spl_object_storage_compare_objects(
     }
     zo1 = (*o1).value.obj as *mut zend_object;
     zo2 = (*o2).value.obj as *mut zend_object;
-    if (*zo1).ce != spl_ce_SplObjectStorage || (*zo2).ce != spl_ce_SplObjectStorage {
+    if (*zo1).ce != spl_ce_SplObjectStorage.get() || (*zo2).ce != spl_ce_SplObjectStorage.get() {
         return ZEND_UNCOMPARABLE;
     }
     return zend_hash_compare(
@@ -2023,7 +2019,7 @@ pub unsafe fn zim_SplObjectStorage_addAll(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut obj,
-        spl_ce_SplObjectStorage,
+        spl_ce_SplObjectStorage.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -2049,7 +2045,7 @@ pub unsafe fn zim_SplObjectStorage_removeAll(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut obj,
-        spl_ce_SplObjectStorage,
+        spl_ce_SplObjectStorage.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -2091,7 +2087,7 @@ pub unsafe fn zim_SplObjectStorage_removeAllExcept(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut obj,
-        spl_ce_SplObjectStorage,
+        spl_ce_SplObjectStorage.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -2472,7 +2468,7 @@ pub unsafe fn zim_SplObjectStorage_seek(
         || position >= zend_hash_num_elements(&(*intern).storage) as zend_long
     {
         zend_throw_exception_ex(
-            spl_ce_OutOfBoundsException,
+            spl_ce_OutOfBoundsException.get(),
             0 as zend_long,
             b"Seek position %ld is out of range\0" as *const u8 as *const ::core::ffi::c_char,
             position,
@@ -3668,19 +3664,19 @@ pub unsafe fn zm_startup_spl_observer(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_SplObserver = register_class_SplObserver();
-    spl_ce_SplSubject = register_class_SplSubject();
-    spl_ce_SplObjectStorage = register_class_SplObjectStorage(
+    spl_ce_SplObserver.set(register_class_SplObserver());
+    spl_ce_SplSubject.set(register_class_SplSubject());
+    spl_ce_SplObjectStorage.set(register_class_SplObjectStorage(
         zend_ce_countable,
-        spl_ce_SeekableIterator,
+        spl_ce_SeekableIterator.get(),
         zend_ce_serializable,
         zend_ce_arrayaccess,
-    );
-    (*spl_ce_SplObjectStorage).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*spl_ce_SplObjectStorage.get()).c2rust_unnamed_0.create_object = Some(
         spl_SplObjectStorage_new,
     )
        ;
-    (*spl_ce_SplObjectStorage).default_object_handlers = &raw mut spl_handler_SplObjectStorage;
+    (*spl_ce_SplObjectStorage.get()).default_object_handlers = &raw mut spl_handler_SplObjectStorage;
     memcpy(
         &raw mut spl_handler_SplObjectStorage as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3725,12 +3721,12 @@ pub unsafe fn zm_startup_spl_observer(
         spl_multiple_iterator_write_dimension
            ,
     );
-    spl_ce_MultipleIterator = register_class_MultipleIterator(zend_ce_iterator);
-    (*spl_ce_MultipleIterator).c2rust_unnamed_0.create_object = Some(
+    spl_ce_MultipleIterator.set(register_class_MultipleIterator(zend_ce_iterator));
+    (*spl_ce_MultipleIterator.get()).c2rust_unnamed_0.create_object = Some(
         spl_SplObjectStorage_new,
     )
        ;
-    (*spl_ce_MultipleIterator).default_object_handlers = &raw mut spl_handler_MultipleIterator;
+    (*spl_ce_MultipleIterator.get()).default_object_handlers = &raw mut spl_handler_MultipleIterator;
     return SUCCESS;
 }
 static arginfo_class_SplObserver_update: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([

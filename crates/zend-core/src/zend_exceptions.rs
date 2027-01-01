@@ -490,8 +490,7 @@ pub static mut zend_ce_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut zend_ce_compile_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_parse_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_parse_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut zend_ce_type_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
@@ -1048,7 +1047,7 @@ pub unsafe fn zend_throw_exception_internal(mut exception: *mut zend_object) {
     if crate::zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
         if crate::zend_type_core::throw_internal_silent_parse_error(
             crate::zend_type_core::ptr_is_present(exception.is_null()),
-            crate::zend_type_core::ptr_is_present(exception.is_null()) && (*exception).ce == zend_ce_parse_error,
+            crate::zend_type_core::ptr_is_present(exception.is_null()) && (*exception).ce == zend_ce_parse_error.get(),
             crate::zend_type_core::ptr_is_present(exception.is_null()) && (*exception).ce == zend_ce_compile_error,
         ) {
             return;
@@ -1176,7 +1175,7 @@ unsafe fn zend_default_exception_new(
         &raw mut trace,
     );
     let mut use_executed = crate::zend_type_core::exception_use_executed_location(false, false);
-    if class_type == zend_ce_parse_error || class_type == zend_ce_compile_error {
+    if class_type == zend_ce_parse_error.get() || class_type == zend_ce_compile_error {
         filename = zend_get_compiled_filename();
         use_executed = crate::zend_type_core::exception_use_executed_location(
             true,
@@ -2412,8 +2411,8 @@ pub unsafe fn zend_register_default_exception() {
     zend_init_exception_class_entry(zend_ce_error);
     zend_ce_compile_error = register_class_CompileError(zend_ce_error);
     zend_init_exception_class_entry(zend_ce_compile_error);
-    zend_ce_parse_error = register_class_ParseError(zend_ce_compile_error);
-    zend_init_exception_class_entry(zend_ce_parse_error);
+    zend_ce_parse_error.set(register_class_ParseError(zend_ce_compile_error));
+    zend_init_exception_class_entry(zend_ce_parse_error.get());
     zend_ce_type_error = register_class_TypeError(zend_ce_error);
     zend_init_exception_class_entry(zend_ce_type_error);
     zend_ce_argument_count_error = register_class_ArgumentCountError(zend_ce_type_error);
@@ -2620,7 +2619,7 @@ pub unsafe fn zend_exception_error(
     zval_ptr_dtor(&raw mut executor_globals.last_fatal_error_backtrace);
     executor_globals.last_fatal_error_backtrace.u1.type_info = IS_UNDEF as uint32_t;
     if crate::zend_type_core::exception_error_kind(
-        ce_exception == zend_ce_parse_error,
+        ce_exception == zend_ce_parse_error.get(),
         ce_exception == zend_ce_compile_error,
         false,
         false,
@@ -2652,7 +2651,7 @@ pub unsafe fn zend_exception_error(
             &raw mut rv,
         ));
         let mut type_0: ::core::ffi::c_int = crate::zend_type_core::exception_error_severity(
-            ce_exception == zend_ce_parse_error,
+            ce_exception == zend_ce_parse_error.get(),
         );
         zend_observer_error_notify(type_0, file, line as uint32_t, message);
         zend_error_cb.expect("non-null function pointer")(type_0, file, line as uint32_t, message);

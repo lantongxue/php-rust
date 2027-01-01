@@ -624,24 +624,15 @@ use php_zend_helpers::zend_add_parameter_attribute;
 
 use php_zend_helpers::zend_enum_fetch_case_name;
 
-pub static mut php_uri_ce_rfc3986_uri: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_uri_ce_whatwg_url: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_uri_ce_comparison_mode: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_uri_ce_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_uri_ce_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_uri_ce_invalid_uri_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_uri_ce_whatwg_invalid_url_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_uri_ce_whatwg_url_validation_error_type: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_uri_ce_whatwg_url_validation_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static php_uri_ce_rfc3986_uri: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static php_uri_ce_whatwg_url: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static php_uri_ce_comparison_mode: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static php_uri_ce_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static php_uri_ce_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static php_uri_ce_invalid_uri_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static php_uri_ce_whatwg_invalid_url_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static php_uri_ce_whatwg_url_validation_error_type: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static php_uri_ce_whatwg_url_validation_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut object_handlers_rfc3986_uri: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1374,14 +1365,14 @@ unsafe fn create_rfc3986_uri(
                             if !zend_parse_arg_obj(
                                 _arg,
                                 &raw mut base_url_object,
-                                php_uri_ce_rfc3986_uri,
+                                php_uri_ce_rfc3986_uri.get(),
                                 true,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(php_uri_ce_rfc3986_uri.is_null()) {
-                                    _error = &raw mut (*(*php_uri_ce_rfc3986_uri).name).val
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_rfc3986_uri.get().is_null()) {
+                                    _error = &raw mut (*(*php_uri_ce_rfc3986_uri.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if true {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1447,7 +1438,7 @@ unsafe fn is_list_of_whatwg_validation_errors(mut array: *const HashTable) -> bo
             }
             if !instanceof_function(
                 (*(*val).value.obj).ce,
-                php_uri_ce_whatwg_url_validation_error,
+                php_uri_ce_whatwg_url_validation_error.get(),
             ) {
                 return false_0 != 0;
             }
@@ -1680,7 +1671,7 @@ pub unsafe fn zim_Uri_WhatWg_InvalidUrlException___construct(
         (*__z_3).value.arr = &raw const zend_empty_array as *mut zend_array as *mut zend_array;
         (*__z_3).u1.type_info = IS_ARRAY as uint32_t;
         zend_update_property(
-            php_uri_ce_whatwg_invalid_url_exception,
+            php_uri_ce_whatwg_invalid_url_exception.get(),
             (*execute_data).This.value.obj as *mut zend_object,
             b"errors\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
@@ -1692,13 +1683,13 @@ pub unsafe fn zim_Uri_WhatWg_InvalidUrlException___construct(
             zend_argument_value_error(
                 2 as uint32_t,
                 b"must be a list of %s\0" as *const u8 as *const ::core::ffi::c_char,
-                &raw mut (*(*php_uri_ce_whatwg_url_validation_error).name).val
+                &raw mut (*(*php_uri_ce_whatwg_url_validation_error.get()).name).val
                     as *mut ::core::ffi::c_char,
             );
             return;
         }
         zend_update_property(
-            php_uri_ce_whatwg_invalid_url_exception,
+            php_uri_ce_whatwg_invalid_url_exception.get(),
             (*execute_data).This.value.obj as *mut zend_object,
             b"errors\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
@@ -1783,15 +1774,15 @@ pub unsafe fn zim_Uri_WhatWg_UrlValidationError___construct(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut type_0,
-                                php_uri_ce_whatwg_url_validation_error_type,
+                                php_uri_ce_whatwg_url_validation_error_type.get(),
                                 false,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(php_uri_ce_whatwg_url_validation_error_type.is_null()) {
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_whatwg_url_validation_error_type.get().is_null()) {
                                     _error =
-                                        &raw mut (*(*php_uri_ce_whatwg_url_validation_error_type)
+                                        &raw mut (*(*php_uri_ce_whatwg_url_validation_error_type.get())
                                             .name)
                                             .val
                                             as *mut ::core::ffi::c_char;
@@ -1861,7 +1852,7 @@ pub unsafe fn zim_Uri_WhatWg_UrlValidationError___construct(
         return;
     }
     zend_update_property_str(
-        php_uri_ce_whatwg_url_validation_error,
+        php_uri_ce_whatwg_url_validation_error.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         b"context\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -1871,7 +1862,7 @@ pub unsafe fn zim_Uri_WhatWg_UrlValidationError___construct(
         return;
     }
     zend_update_property_ex(
-        php_uri_ce_whatwg_url_validation_error,
+        php_uri_ce_whatwg_url_validation_error.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
             as *mut zend_string,
@@ -1891,7 +1882,7 @@ pub unsafe fn zim_Uri_WhatWg_UrlValidationError___construct(
         IS_FALSE
     }) as uint32_t;
     zend_update_property(
-        php_uri_ce_whatwg_url_validation_error,
+        php_uri_ce_whatwg_url_validation_error.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         b"failure\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
@@ -1976,14 +1967,14 @@ unsafe fn create_whatwg_uri(
                             if !zend_parse_arg_obj(
                                 _arg,
                                 &raw mut base_url_object,
-                                php_uri_ce_whatwg_url,
+                                php_uri_ce_whatwg_url.get(),
                                 true,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(php_uri_ce_whatwg_url.is_null()) {
-                                    _error = &raw mut (*(*php_uri_ce_whatwg_url).name).val
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_whatwg_url.get().is_null()) {
+                                    _error = &raw mut (*(*php_uri_ce_whatwg_url.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if true {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2436,7 +2427,7 @@ unsafe fn throw_cannot_recompose_uri_to_string(mut object: *mut php_uri_object) 
         return;
     }
     zend_throw_exception_ex(
-        php_uri_ce_error,
+        php_uri_ce_error.get(),
         0 as zend_long,
         b"Cannot recompose %s to a string\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut (*(*(*object).std.ce).name).val as *mut ::core::ffi::c_char,
@@ -2547,12 +2538,12 @@ pub unsafe fn zim_Uri_Rfc3986_Uri_equals(
                 if !zend_parse_arg_obj(
                     _arg,
                     &raw mut that_object,
-                    php_uri_ce_rfc3986_uri,
+                    php_uri_ce_rfc3986_uri.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_uri_ce_rfc3986_uri.is_null()) {
-                        _error = &raw mut (*(*php_uri_ce_rfc3986_uri).name).val
+                    if php_zend_type_core::ptr_is_present(php_uri_ce_rfc3986_uri.get().is_null()) {
+                        _error = &raw mut (*(*php_uri_ce_rfc3986_uri.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2587,14 +2578,14 @@ pub unsafe fn zim_Uri_Rfc3986_Uri_equals(
                             if !zend_parse_arg_obj(
                                 _arg,
                                 &raw mut comparison_mode,
-                                php_uri_ce_comparison_mode,
+                                php_uri_ce_comparison_mode.get(),
                                 false,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(php_uri_ce_comparison_mode.is_null()) {
-                                    _error = &raw mut (*(*php_uri_ce_comparison_mode).name).val
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_comparison_mode.get().is_null()) {
+                                    _error = &raw mut (*(*php_uri_ce_comparison_mode.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3159,12 +3150,12 @@ pub unsafe fn zim_Uri_WhatWg_Url_equals(
                 if !zend_parse_arg_obj(
                     _arg,
                     &raw mut that_object,
-                    php_uri_ce_whatwg_url,
+                    php_uri_ce_whatwg_url.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(php_uri_ce_whatwg_url.is_null()) {
-                        _error = &raw mut (*(*php_uri_ce_whatwg_url).name).val
+                    if php_zend_type_core::ptr_is_present(php_uri_ce_whatwg_url.get().is_null()) {
+                        _error = &raw mut (*(*php_uri_ce_whatwg_url.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3199,14 +3190,14 @@ pub unsafe fn zim_Uri_WhatWg_Url_equals(
                             if !zend_parse_arg_obj(
                                 _arg,
                                 &raw mut comparison_mode,
-                                php_uri_ce_comparison_mode,
+                                php_uri_ce_comparison_mode.get(),
                                 false,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(php_uri_ce_comparison_mode.is_null()) {
-                                    _error = &raw mut (*(*php_uri_ce_comparison_mode).name).val
+                                if php_zend_type_core::ptr_is_present(php_uri_ce_comparison_mode.get().is_null()) {
+                                    _error = &raw mut (*(*php_uri_ce_comparison_mode.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3594,13 +3585,13 @@ pub unsafe fn zm_startup_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    php_uri_ce_rfc3986_uri = register_class_Uri_Rfc3986_Uri();
-    (*php_uri_ce_rfc3986_uri).c2rust_unnamed_0.create_object = Some(
+    php_uri_ce_rfc3986_uri.set(register_class_Uri_Rfc3986_Uri());
+    (*php_uri_ce_rfc3986_uri.get()).c2rust_unnamed_0.create_object = Some(
         php_uri_object_create_rfc3986
            ,
     )
        ;
-    (*php_uri_ce_rfc3986_uri).default_object_handlers = &raw mut object_handlers_rfc3986_uri;
+    (*php_uri_ce_rfc3986_uri.get()).default_object_handlers = &raw mut object_handlers_rfc3986_uri;
     memcpy(
         &raw mut object_handlers_rfc3986_uri as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3612,13 +3603,13 @@ pub unsafe fn zm_startup_uri(
     object_handlers_rfc3986_uri.clone_obj = Some(
         php_uri_object_handler_clone,
     );
-    php_uri_ce_whatwg_url = register_class_Uri_WhatWg_Url();
-    (*php_uri_ce_whatwg_url).c2rust_unnamed_0.create_object = Some(
+    php_uri_ce_whatwg_url.set(register_class_Uri_WhatWg_Url());
+    (*php_uri_ce_whatwg_url.get()).c2rust_unnamed_0.create_object = Some(
         php_uri_object_create_whatwg
            ,
     )
        ;
-    (*php_uri_ce_whatwg_url).default_object_handlers = &raw mut object_handlers_whatwg_uri;
+    (*php_uri_ce_whatwg_url.get()).default_object_handlers = &raw mut object_handlers_whatwg_uri;
     memcpy(
         &raw mut object_handlers_whatwg_uri as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -3630,15 +3621,13 @@ pub unsafe fn zm_startup_uri(
     object_handlers_whatwg_uri.clone_obj = Some(
         php_uri_object_handler_clone,
     );
-    php_uri_ce_comparison_mode = register_class_Uri_UriComparisonMode();
-    php_uri_ce_exception = register_class_Uri_UriException(zend_ce_exception);
-    php_uri_ce_error = register_class_Uri_UriError(zend_ce_error);
-    php_uri_ce_invalid_uri_exception = register_class_Uri_InvalidUriException(php_uri_ce_exception);
-    php_uri_ce_whatwg_invalid_url_exception =
-        register_class_Uri_WhatWg_InvalidUrlException(php_uri_ce_invalid_uri_exception);
-    php_uri_ce_whatwg_url_validation_error = register_class_Uri_WhatWg_UrlValidationError();
-    php_uri_ce_whatwg_url_validation_error_type =
-        register_class_Uri_WhatWg_UrlValidationErrorType();
+    php_uri_ce_comparison_mode.set(register_class_Uri_UriComparisonMode());
+    php_uri_ce_exception.set(register_class_Uri_UriException(zend_ce_exception));
+    php_uri_ce_error.set(register_class_Uri_UriError(zend_ce_error));
+    php_uri_ce_invalid_uri_exception.set(register_class_Uri_InvalidUriException(php_uri_ce_exception.get()));
+    php_uri_ce_whatwg_invalid_url_exception.set(register_class_Uri_WhatWg_InvalidUrlException(php_uri_ce_invalid_uri_exception.get()));
+    php_uri_ce_whatwg_url_validation_error.set(register_class_Uri_WhatWg_UrlValidationError());
+    php_uri_ce_whatwg_url_validation_error_type.set(register_class_Uri_WhatWg_UrlValidationErrorType());
     _zend_hash_init(
         &raw mut uri_parsers,
         4 as uint32_t,

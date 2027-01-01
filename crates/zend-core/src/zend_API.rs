@@ -1047,8 +1047,7 @@ static mut module_post_deactivate_handlers: *mut *mut zend_module_entry =
     ::core::ptr::null::<*mut zend_module_entry>() as *mut *mut zend_module_entry;
 static mut modules_dl_loaded: *mut *mut zend_module_entry =
     ::core::ptr::null::<*mut zend_module_entry>() as *mut *mut zend_module_entry;
-static mut class_cleanup_handlers: *mut *mut zend_class_entry =
-    ::core::ptr::null::<*mut zend_class_entry>() as *mut *mut zend_class_entry;
+static class_cleanup_handlers: php_zend_helpers::SyncCell<*mut *mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<*mut zend_class_entry>() as *mut *mut zend_class_entry);
 
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_parameters_array_ex(
@@ -4828,12 +4827,12 @@ pub unsafe fn zend_collect_module_handlers() {
         }
         _p_1 = _p_1.offset(1);
     }
-    class_cleanup_handlers = realloc(
-        class_cleanup_handlers as *mut ::core::ffi::c_void,
+    class_cleanup_handlers.set(realloc(
+        class_cleanup_handlers.get() as *mut ::core::ffi::c_void,
         (::core::mem::size_of::<*mut zend_class_entry>() as size_t)
             .wrapping_mul((class_count + 1 as ::core::ffi::c_int) as size_t),
-    ) as *mut *mut zend_class_entry;
-    let ref mut fresh33 = *class_cleanup_handlers.offset(class_count as isize);
+    ) as *mut *mut zend_class_entry);
+    let ref mut fresh33 = *class_cleanup_handlers.get().offset(class_count as isize);
     *fresh33 = ::core::ptr::null_mut::<zend_class_entry>();
     if crate::zend_type_core::value_is_nonzero(class_count) {
         let mut __ht_2: *const HashTable = compiler_globals.class_table;
@@ -4859,7 +4858,7 @@ pub unsafe fn zend_collect_module_handlers() {
                     && (*ce).default_static_members_count > 0 as ::core::ffi::c_int
                 {
                     class_count -= 1;
-                    let ref mut fresh34 = *class_cleanup_handlers.offset(class_count as isize);
+                    let ref mut fresh34 = *class_cleanup_handlers.get().offset(class_count as isize);
                     *fresh34 = ce;
                 }
             }
@@ -4883,8 +4882,8 @@ pub unsafe fn zend_startup_modules() {
     );
 }
 pub unsafe fn zend_destroy_modules() {
-    free(class_cleanup_handlers as *mut ::core::ffi::c_void);
-    class_cleanup_handlers = ::core::ptr::null_mut::<*mut zend_class_entry>();
+    free(class_cleanup_handlers.get() as *mut ::core::ffi::c_void);
+    class_cleanup_handlers.set(::core::ptr::null_mut::<*mut zend_class_entry>());
     free(module_request_startup_handlers as *mut ::core::ffi::c_void);
     module_request_startup_handlers = ::core::ptr::null_mut::<*mut zend_module_entry>();
     zend_hash_graceful_reverse_destroy(&raw mut module_registry);

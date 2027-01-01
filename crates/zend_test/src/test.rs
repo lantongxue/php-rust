@@ -1068,84 +1068,84 @@ pub static mut zend_test_globals: zend_zend_test_globals = _zend_zend_test_globa
     custom_shutdown: None,
     observed_heap: ::core::ptr::null::<zend_mm_heap>() as *mut zend_mm_heap,
 };
-static mut zend_test_interface: *mut zend_class_entry = ::core::ptr::null::<
+static zend_test_interface: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_child_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_child_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_gen_stub_flag_compatibility_test: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_gen_stub_flag_compatibility_test: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_attribute_test_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_attribute_test_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_trait: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_trait: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_attribute: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_attribute: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_repeatable_attribute: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_repeatable_attribute: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_parameter_attribute: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_parameter_attribute: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_property_attribute: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_property_attribute: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_attribute_with_arguments: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_attribute_with_arguments: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_class_with_method_with_parameter_attribute: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_class_with_method_with_parameter_attribute: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_child_class_with_method_with_parameter_attribute: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_child_class_with_method_with_parameter_attribute: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_class_with_property_attribute: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_class_with_property_attribute: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_forbid_dynamic_call: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_forbid_dynamic_call: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_ns_foo_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_ns_foo_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_ns_unlikely_compile_error_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_ns_unlikely_compile_error_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_ns_not_unlikely_compile_error_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_ns_not_unlikely_compile_error_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_ns_bar_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_ns_bar_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_ns2_foo_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_ns2_foo_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_ns2_ns_foo_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_ns2_ns_foo_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_unit_enum: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_unit_enum: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_string_enum: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_string_enum: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_int_enum: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_int_enum: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_enum_with_interface: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_enum_with_interface: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-static mut zend_test_magic_call: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+static zend_test_magic_call: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut zend_test_class_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -4262,7 +4262,7 @@ unsafe fn zif_zend_get_unit_enum(
     }
     let mut __z: *mut zval = return_value;
     let mut __o: *mut zend_object = zend_enum_get_case_cstr(
-        zend_test_unit_enum,
+        zend_test_unit_enum.get(),
         b"Foo\0" as *const u8 as *const ::core::ffi::c_char,
     );
     zend_gc_addref(&mut (*__o).gc);
@@ -7082,7 +7082,7 @@ unsafe fn zim_ZendTestAttributeWithArguments___construct(
         false,
     ) as *mut zend_string;
     zend_update_property_ex(
-        zend_test_attribute_with_arguments,
+        zend_test_attribute_with_arguments.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         property_name,
         arg,
@@ -8246,19 +8246,19 @@ pub unsafe fn zm_startup_zend_test(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     register_dynamic_function_entries(type_0);
-    zend_test_interface = register_class__ZendTestInterface();
-    zend_test_class = register_class__ZendTestClass(zend_test_interface);
-    register_ZendTestClass_dnf_property(zend_test_class);
-    (*zend_test_class).c2rust_unnamed_0.create_object = Some(
+    zend_test_interface.set(register_class__ZendTestInterface());
+    zend_test_class.set(register_class__ZendTestClass(zend_test_interface.get()));
+    register_ZendTestClass_dnf_property(zend_test_class.get());
+    (*zend_test_class.get()).c2rust_unnamed_0.create_object = Some(
         zend_test_class_new
            ,
     );
-    (*zend_test_class).get_static_method = Some(
+    (*zend_test_class.get()).get_static_method = Some(
         zend_test_class_static_method_get
            ,
     )
        ;
-    zend_test_child_class = register_class__ZendTestChildClass(zend_test_class);
+    zend_test_child_class.set(register_class__ZendTestChildClass(zend_test_class.get()));
     memcpy(
         &raw mut zend_test_class_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -8268,58 +8268,58 @@ pub unsafe fn zm_startup_zend_test(
         zend_test_class_method_get
            ,
     );
-    zend_test_gen_stub_flag_compatibility_test = register_class_ZendTestGenStubFlagCompatibilityTest();
-    zend_attribute_test_class = register_class_ZendAttributeTest();
-    zend_test_trait = register_class__ZendTestTrait();
+    zend_test_gen_stub_flag_compatibility_test.set(register_class_ZendTestGenStubFlagCompatibilityTest());
+    zend_attribute_test_class.set(register_class_ZendAttributeTest());
+    zend_test_trait.set(register_class__ZendTestTrait());
     register_test_symbols(module_number);
-    zend_test_attribute = register_class_ZendTestAttribute();
+    zend_test_attribute.set(register_class_ZendTestAttribute());
     let mut attr: *mut zend_internal_attribute = zend_mark_internal_attribute(
-        zend_test_attribute,
+        zend_test_attribute.get(),
     );
     (*attr).validator = Some(
         zend_attribute_validate_zendtestattribute
            ,
     )
        ;
-    zend_test_repeatable_attribute = register_class_ZendTestRepeatableAttribute();
-    zend_mark_internal_attribute(zend_test_repeatable_attribute);
-    zend_test_parameter_attribute = register_class_ZendTestParameterAttribute();
-    zend_mark_internal_attribute(zend_test_parameter_attribute);
-    zend_test_property_attribute = register_class_ZendTestPropertyAttribute();
-    zend_mark_internal_attribute(zend_test_property_attribute);
-    zend_test_attribute_with_arguments = register_class_ZendTestAttributeWithArguments();
-    zend_mark_internal_attribute(zend_test_attribute_with_arguments);
-    zend_test_class_with_method_with_parameter_attribute = register_class_ZendTestClassWithMethodWithParameterAttribute();
-    zend_test_child_class_with_method_with_parameter_attribute = register_class_ZendTestChildClassWithMethodWithParameterAttribute(
-        zend_test_class_with_method_with_parameter_attribute,
-    );
-    zend_test_class_with_property_attribute = register_class_ZendTestClassWithPropertyAttribute();
+    zend_test_repeatable_attribute.set(register_class_ZendTestRepeatableAttribute());
+    zend_mark_internal_attribute(zend_test_repeatable_attribute.get());
+    zend_test_parameter_attribute.set(register_class_ZendTestParameterAttribute());
+    zend_mark_internal_attribute(zend_test_parameter_attribute.get());
+    zend_test_property_attribute.set(register_class_ZendTestPropertyAttribute());
+    zend_mark_internal_attribute(zend_test_property_attribute.get());
+    zend_test_attribute_with_arguments.set(register_class_ZendTestAttributeWithArguments());
+    zend_mark_internal_attribute(zend_test_attribute_with_arguments.get());
+    zend_test_class_with_method_with_parameter_attribute.set(register_class_ZendTestClassWithMethodWithParameterAttribute());
+    zend_test_child_class_with_method_with_parameter_attribute.set(register_class_ZendTestChildClassWithMethodWithParameterAttribute(
+        zend_test_class_with_method_with_parameter_attribute.get(),
+    ));
+    zend_test_class_with_property_attribute.set(register_class_ZendTestClassWithPropertyAttribute());
     let mut prop_info: *mut zend_property_info = zend_hash_str_find_ptr(
-        &raw mut (*zend_test_class_with_property_attribute).properties_info,
+        &raw mut (*zend_test_class_with_property_attribute.get()).properties_info,
         b"attributed\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_property_info;
     zend_add_property_attribute(
-        zend_test_class_with_property_attribute,
+        zend_test_class_with_property_attribute.get(),
         prop_info,
-        (*zend_test_attribute).name,
+        (*zend_test_attribute.get()).name,
         0 as uint32_t,
     );
-    zend_test_forbid_dynamic_call = register_class_ZendTestForbidDynamicCall();
-    zend_test_ns_foo_class = register_class_ZendTestNS_Foo();
-    zend_test_ns_unlikely_compile_error_class = register_class_ZendTestNS_UnlikelyCompileError();
-    zend_test_ns_not_unlikely_compile_error_class = register_class_ZendTestNS_NotUnlikelyCompileError();
-    zend_test_ns_bar_class = register_class_ZendTestNS_Bar();
-    zend_test_ns2_foo_class = register_class_ZendTestNS2_Foo();
-    zend_test_ns2_ns_foo_class = register_class_ZendTestNS2_ZendSubNS_Foo();
-    zend_test_unit_enum = register_class_ZendTestUnitEnum();
-    zend_test_string_enum = register_class_ZendTestStringEnum();
-    zend_test_int_enum = register_class_ZendTestIntEnum();
-    zend_test_enum_with_interface = register_class_ZendTestEnumWithInterface(
-        zend_test_interface,
-    );
-    zend_test_magic_call = register_class__ZendTestMagicCall();
+    zend_test_forbid_dynamic_call.set(register_class_ZendTestForbidDynamicCall());
+    zend_test_ns_foo_class.set(register_class_ZendTestNS_Foo());
+    zend_test_ns_unlikely_compile_error_class.set(register_class_ZendTestNS_UnlikelyCompileError());
+    zend_test_ns_not_unlikely_compile_error_class.set(register_class_ZendTestNS_NotUnlikelyCompileError());
+    zend_test_ns_bar_class.set(register_class_ZendTestNS_Bar());
+    zend_test_ns2_foo_class.set(register_class_ZendTestNS2_Foo());
+    zend_test_ns2_ns_foo_class.set(register_class_ZendTestNS2_ZendSubNS_Foo());
+    zend_test_unit_enum.set(register_class_ZendTestUnitEnum());
+    zend_test_string_enum.set(register_class_ZendTestStringEnum());
+    zend_test_int_enum.set(register_class_ZendTestIntEnum());
+    zend_test_enum_with_interface.set(register_class_ZendTestEnumWithInterface(
+        zend_test_interface.get(),
+    ));
+    zend_test_magic_call.set(register_class__ZendTestMagicCall());
     register_class__ZendTestMagicCallForward();
     zend_register_functions(
         ::core::ptr::null_mut::<zend_class_entry>(),

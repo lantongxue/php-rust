@@ -762,9 +762,9 @@ unsafe fn fill_errors(mut errors: *mut zval) -> *const ::core::ffi::c_char {
             u1: C2RustUnnamed_0 { type_info: 0 },
             u2: C2RustUnnamed { next: 0 },
         };
-        object_init_ex(&raw mut error, php_uri_ce_whatwg_url_validation_error);
+        object_init_ex(&raw mut error, php_uri_ce_whatwg_url_validation_error.get());
         zend_update_property_string(
-            php_uri_ce_whatwg_url_validation_error,
+            php_uri_ce_whatwg_url_validation_error.get(),
             error.value.obj as *mut zend_object,
             b"context\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -911,18 +911,18 @@ unsafe fn fill_errors(mut errors: *mut zval) -> *const ::core::ffi::c_char {
         };
         let mut __z_1: *mut zval = &raw mut error_type;
         (*__z_1).value.obj =
-            zend_enum_get_case_cstr(php_uri_ce_whatwg_url_validation_error_type, error_str)
+            zend_enum_get_case_cstr(php_uri_ce_whatwg_url_validation_error_type.get(), error_str)
                 as *mut zend_object;
         (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
         zend_update_property_ex(
-            php_uri_ce_whatwg_url_validation_error,
+            php_uri_ce_whatwg_url_validation_error.get(),
             error.value.obj as *mut zend_object,
             *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut error_type,
         );
         zend_update_property(
-            php_uri_ce_whatwg_url_validation_error,
+            php_uri_ce_whatwg_url_validation_error.get(),
             error.value.obj as *mut zend_object,
             b"failure\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -965,7 +965,7 @@ unsafe fn throw_invalid_url_exception_during_write(
         return;
     }
     let mut exception: *mut zend_object = zend_throw_exception_ex(
-        php_uri_ce_whatwg_invalid_url_exception,
+        php_uri_ce_whatwg_invalid_url_exception.get(),
         0 as zend_long,
         b"The specified %s is malformed%s%s%s\0" as *const u8 as *const ::core::ffi::c_char,
         component,
@@ -1562,7 +1562,7 @@ pub unsafe fn php_uri_parser_whatwg_parse_ex(
         }
         if php_zend_type_core::ptr_is_absent(url.is_null()) && !silent {
             let mut exception: *mut zend_object = zend_throw_exception_ex(
-                php_uri_ce_whatwg_invalid_url_exception,
+                php_uri_ce_whatwg_invalid_url_exception.get(),
                 0 as zend_long,
                 b"The specified URI is malformed%s%s%s\0" as *const u8
                     as *const ::core::ffi::c_char,

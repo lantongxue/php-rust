@@ -1284,10 +1284,8 @@ unsafe fn register_class_BackedEnum(
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_UnitEnum);
     return class_entry;
 }
-pub static mut zend_ce_unit_enum: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_backed_enum: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_unit_enum: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static zend_ce_backed_enum: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mut zend_enum_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1570,16 +1568,16 @@ unsafe fn zend_implement_backed_enum(
     return SUCCESS as ::core::ffi::c_int;
 }
 pub unsafe fn zend_register_enum_ce() {
-    zend_ce_unit_enum = register_class_UnitEnum();
-    (*zend_ce_unit_enum)
+    zend_ce_unit_enum.set(register_class_UnitEnum());
+    (*zend_ce_unit_enum.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_unit_enum
            ,
     )
        ;
-    zend_ce_backed_enum = register_class_BackedEnum(zend_ce_unit_enum);
-    (*zend_ce_backed_enum)
+    zend_ce_backed_enum.set(register_class_BackedEnum(zend_ce_unit_enum.get()));
+    (*zend_ce_backed_enum.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_backed_enum
@@ -1613,7 +1611,7 @@ pub unsafe fn zend_enum_add_interfaces(mut ce: *mut zend_class_entry) {
         .interface_names
         .offset(num_interfaces_before as isize))
     .name;
-    *fresh6 = zend_string_copy((*zend_ce_unit_enum).name as *mut zend_string) as *mut zend_string;
+    *fresh6 = zend_string_copy((*zend_ce_unit_enum.get()).name as *mut zend_string) as *mut zend_string;
     let ref mut fresh7 = (*(*ce)
         .c2rust_unnamed_1
         .interface_names
@@ -1631,7 +1629,7 @@ pub unsafe fn zend_enum_add_interfaces(mut ce: *mut zend_class_entry) {
             .offset(num_interfaces_before.wrapping_add(1 as uint32_t) as isize))
         .name;
         *fresh8 =
-            zend_string_copy((*zend_ce_backed_enum).name as *mut zend_string) as *mut zend_string;
+            zend_string_copy((*zend_ce_backed_enum.get()).name as *mut zend_string) as *mut zend_string;
         let ref mut fresh9 = (*(*ce)
             .c2rust_unnamed_1
             .interface_names
@@ -2746,7 +2744,7 @@ pub unsafe fn zend_register_internal_enum(
             &raw mut (*ce).function_table,
             (*executor_globals.current_module).type_0 as ::core::ffi::c_int,
         );
-        zend_class_implements(ce, 1 as ::core::ffi::c_int, zend_ce_unit_enum);
+        zend_class_implements(ce, 1 as ::core::ffi::c_int, zend_ce_unit_enum.get());
     } else {
         zend_register_functions(
             ce,
@@ -2754,7 +2752,7 @@ pub unsafe fn zend_register_internal_enum(
             &raw mut (*ce).function_table,
             (*executor_globals.current_module).type_0 as ::core::ffi::c_int,
         );
-        zend_class_implements(ce, 1 as ::core::ffi::c_int, zend_ce_backed_enum);
+        zend_class_implements(ce, 1 as ::core::ffi::c_int, zend_ce_backed_enum.get());
     }
     (*ce).default_object_handlers = &raw mut zend_enum_object_handlers;
     return ce;

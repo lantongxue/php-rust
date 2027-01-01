@@ -900,9 +900,9 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
-pub static mut xmlreader_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+pub static xmlreader_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut xmlreader_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -2258,7 +2258,7 @@ pub unsafe fn zim_XMLReader_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    xml_reader_from_uri(execute_data, return_value, xmlreader_class_entry, false_0 != 0);
+    xml_reader_from_uri(execute_data, return_value, xmlreader_class_entry.get(), false_0 != 0);
 }
 pub unsafe fn zim_XMLReader_fromUri(
     mut execute_data: *mut zend_execute_data,
@@ -2914,7 +2914,7 @@ pub unsafe fn zim_XMLReader_XML(
     xml_reader_from_string(
         execute_data,
         return_value,
-        xmlreader_class_entry,
+        xmlreader_class_entry.get(),
         false_0 != 0,
     );
 }
@@ -3016,14 +3016,14 @@ pub unsafe fn xmlreader_fixup_temporaries() -> zend_result {
         xmlreader_xml_fn.T = xmlreader_xml_fn.T.wrapping_add(1);
     }
     xmlreader_open_fn.run_time_cache__ptr = (*(zend_hash_str_find_ptr(
-        &raw mut (*xmlreader_class_entry).function_table,
+        &raw mut (*xmlreader_class_entry.get()).function_table,
         b"open\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_internal_function))
         .run_time_cache__ptr;
     xmlreader_xml_fn.run_time_cache__ptr = (*(zend_hash_str_find_ptr(
-        &raw mut (*xmlreader_class_entry).function_table,
+        &raw mut (*xmlreader_class_entry.get()).function_table,
         b"xml\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3076,16 +3076,16 @@ pub unsafe fn zm_startup_xmlreader(
         xmlreader_get_debug_info
            ,
     );
-    xmlreader_class_entry = register_class_XMLReader();
-    (*xmlreader_class_entry).c2rust_unnamed_0.create_object = Some(
+    xmlreader_class_entry.set(register_class_XMLReader());
+    (*xmlreader_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         xmlreader_objects_new
            ,
     );
-    (*xmlreader_class_entry).default_object_handlers = &raw mut xmlreader_object_handlers;
+    (*xmlreader_class_entry.get()).default_object_handlers = &raw mut xmlreader_object_handlers;
     memcpy(
         &raw mut xmlreader_open_fn as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(
-            &raw mut (*xmlreader_class_entry).function_table,
+            &raw mut (*xmlreader_class_entry.get()).function_table,
             b"open\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -3096,7 +3096,7 @@ pub unsafe fn zm_startup_xmlreader(
     memcpy(
         &raw mut xmlreader_xml_fn as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(
-            &raw mut (*xmlreader_class_entry).function_table,
+            &raw mut (*xmlreader_class_entry.get()).function_table,
             b"xml\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),

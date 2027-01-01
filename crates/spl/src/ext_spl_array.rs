@@ -710,10 +710,8 @@ pub(crate) unsafe fn zend_call_method_with_2_params(
         arg2,
     );
 }
-pub static mut spl_ce_ArrayIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_RecursiveArrayIterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_ArrayIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_RecursiveArrayIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut spl_handler_ArrayObject: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -742,8 +740,7 @@ static mut spl_handler_ArrayObject: zend_object_handlers = _zend_object_handlers
     compare: None,
     get_properties_for: None,
 };
-pub static mut spl_ce_ArrayObject: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_ArrayObject: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[inline]
 fn spl_array_from_obj(obj: &mut zend_object) -> *mut spl_array_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(88 as ::core::ffi::c_ulong as isize))
@@ -861,7 +858,7 @@ unsafe fn spl_array_object_new_ex(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     (*intern).ar_flags = 0 as ::core::ffi::c_int;
-    (*intern).ce_get_iterator = spl_ce_ArrayIterator;
+    (*intern).ce_get_iterator = spl_ce_ArrayIterator.get();
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
         let mut other: *mut spl_array_object = spl_array_from_obj(&mut *(orig));
         (*intern).ar_flags &= !SPL_ARRAY_CLONE_MASK;
@@ -870,7 +867,7 @@ unsafe fn spl_array_object_new_ex(
         if php_zend_type_core::value_is_nonzero(clone_orig) {
             if php_zend_type_core::flags_any_set((*other).ar_flags, SPL_ARRAY_IS_SELF) {
                 (*intern).array.u1.type_info = IS_UNDEF as uint32_t;
-            } else if instanceof_function(class_type, spl_ce_ArrayObject) {
+            } else if instanceof_function(class_type, spl_ce_ArrayObject.get()) {
                 let mut __arr: *mut zend_array =
                     zend_array_dup(spl_array_get_hash_table(other)) as *mut zend_array;
                 let mut __z: *mut zval = &raw mut (*intern).array;
@@ -907,9 +904,9 @@ unsafe fn spl_array_object_new_ex(
         (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
     while php_zend_type_core::ptr_is_present(parent.is_null()) {
-        if parent == spl_ce_ArrayIterator
-            || parent == spl_ce_RecursiveArrayIterator
-            || parent == spl_ce_ArrayObject
+        if parent == spl_ce_ArrayIterator.get()
+            || parent == spl_ce_RecursiveArrayIterator.get()
+            || parent == spl_ce_ArrayObject.get()
         {
             break;
         }
@@ -1896,10 +1893,10 @@ unsafe fn spl_array_get_debug_info(mut obj: *mut zend_object) -> *mut HashTable 
             zval_addref_p(_pz as *mut zval);
         }
         let mut base_class_ce: *const zend_class_entry =
-            if php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, spl_ce_ArrayIterator) as ::core::ffi::c_int) {
-                spl_ce_ArrayIterator
+            if php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, spl_ce_ArrayIterator.get()) as ::core::ffi::c_int) {
+                spl_ce_ArrayIterator.get()
             } else {
-                spl_ce_ArrayObject
+                spl_ce_ArrayObject.get()
             };
         spl_set_private_debug_info_property(
             base_class_ce,
@@ -2226,7 +2223,7 @@ unsafe fn spl_array_set_array(
             E_DEPRECATED,
             b"Using an object as a backing array for %s is deprecated, as it allows violating class constraints and invariants\0"
                 as *const u8 as *const ::core::ffi::c_char,
-            if instanceof_function((*(*object).value.obj).ce, spl_ce_ArrayIterator)
+            if instanceof_function((*(*object).value.obj).ce, spl_ce_ArrayIterator.get())
                 as ::core::ffi::c_int != 0
             {
                 b"ArrayIterator\0" as *const u8 as *const ::core::ffi::c_char
@@ -2335,7 +2332,7 @@ pub unsafe fn zim_ArrayObject___construct(
     let mut intern: *mut spl_array_object = ::core::ptr::null_mut::<spl_array_object>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ar_flags: zend_long = 0 as zend_long;
-    let mut ce_get_iterator: *mut zend_class_entry = spl_ce_ArrayIterator;
+    let mut ce_get_iterator: *mut zend_class_entry = spl_ce_ArrayIterator.get();
     if php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args) {
         return;
     }
@@ -2370,7 +2367,7 @@ pub unsafe fn zim_ArrayObject_setIteratorClass(
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut intern: *mut spl_array_object =
         spl_array_from_obj(&mut *((*object).value.obj as *mut zend_object));
-    let mut ce_get_iterator: *mut zend_class_entry = spl_ce_ArrayIterator;
+    let mut ce_get_iterator: *mut zend_class_entry = spl_ce_ArrayIterator.get();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
@@ -3282,7 +3279,7 @@ pub unsafe fn zim_ArrayObject___serialize(
     (*__z_1).value.arr = __arr_0 as *mut zend_array;
     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut tmp);
-    if (*intern).ce_get_iterator == spl_ce_ArrayIterator {
+    if (*intern).ce_get_iterator == spl_ce_ArrayIterator.get() {
         tmp.u1.type_info = IS_NULL as uint32_t;
     } else {
         let mut __z_2: *mut zval = &raw mut tmp;
@@ -3823,7 +3820,7 @@ pub unsafe fn zim_ArrayIterator_seek(
         }
     }
     zend_throw_exception_ex(
-        spl_ce_OutOfBoundsException,
+        spl_ce_OutOfBoundsException.get(),
         0 as zend_long,
         b"Seek position %ld is out of range\0" as *const u8 as *const ::core::ffi::c_char,
         opos,
@@ -4093,17 +4090,17 @@ pub unsafe fn zm_startup_spl_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_ArrayObject = register_class_ArrayObject(
+    spl_ce_ArrayObject.set(register_class_ArrayObject(
         zend_ce_aggregate,
         zend_ce_arrayaccess,
         zend_ce_serializable,
         zend_ce_countable,
-    );
-    (*spl_ce_ArrayObject).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*spl_ce_ArrayObject.get()).c2rust_unnamed_0.create_object = Some(
         spl_array_object_new,
     )
        ;
-    (*spl_ce_ArrayObject).default_object_handlers = &raw mut spl_handler_ArrayObject;
+    (*spl_ce_ArrayObject.get()).default_object_handlers = &raw mut spl_handler_ArrayObject;
     memcpy(
         &raw mut spl_handler_ArrayObject as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -4164,31 +4161,30 @@ pub unsafe fn zm_startup_spl_array(
     );
     spl_handler_ArrayObject.free_obj =
         Some(spl_array_object_free_storage);
-    spl_ce_ArrayIterator = register_class_ArrayIterator(
-        spl_ce_SeekableIterator,
+    spl_ce_ArrayIterator.set(register_class_ArrayIterator(
+        spl_ce_SeekableIterator.get(),
         zend_ce_arrayaccess,
         zend_ce_serializable,
         zend_ce_countable,
-    );
-    (*spl_ce_ArrayIterator).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*spl_ce_ArrayIterator.get()).c2rust_unnamed_0.create_object = Some(
         spl_array_object_new,
     )
        ;
-    (*spl_ce_ArrayIterator).default_object_handlers = &raw mut spl_handler_ArrayObject;
-    (*spl_ce_ArrayIterator).get_iterator = Some(
+    (*spl_ce_ArrayIterator.get()).default_object_handlers = &raw mut spl_handler_ArrayObject;
+    (*spl_ce_ArrayIterator.get()).get_iterator = Some(
         spl_array_get_iterator
            ,
     )
        ;
-    spl_ce_RecursiveArrayIterator =
-        register_class_RecursiveArrayIterator(spl_ce_ArrayIterator, spl_ce_RecursiveIterator);
-    (*spl_ce_RecursiveArrayIterator)
+    spl_ce_RecursiveArrayIterator.set(register_class_RecursiveArrayIterator(spl_ce_ArrayIterator.get(), spl_ce_RecursiveIterator));
+    (*spl_ce_RecursiveArrayIterator.get())
         .c2rust_unnamed_0
         .create_object = Some(
         spl_array_object_new,
     )
        ;
-    (*spl_ce_RecursiveArrayIterator).get_iterator = Some(
+    (*spl_ce_RecursiveArrayIterator.get()).get_iterator = Some(
         spl_array_get_iterator
            ,
     )

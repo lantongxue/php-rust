@@ -2394,7 +2394,7 @@ pub unsafe fn zenderror(mut error: *const ::core::ffi::c_char) {
     ) {
         return;
     }
-    zend_throw_exception(zend_ce_parse_error, error, 0 as zend_long);
+    zend_throw_exception(zend_ce_parse_error.get(), error, 0 as zend_long);
 }
 #[no_mangle]
 pub unsafe extern "C" fn _zend_bailout(

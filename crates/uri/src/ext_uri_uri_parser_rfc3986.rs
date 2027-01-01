@@ -667,7 +667,7 @@ unsafe fn php_uri_parser_rfc3986_scheme_write(
         URI_SUCCESS => return SUCCESS,
         URI_ERROR_SYNTAX => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"The specified scheme is malformed\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -678,7 +678,7 @@ unsafe fn php_uri_parser_rfc3986_scheme_write(
                 return FAILURE;
             }
             zend_throw_exception(
-                php_uri_ce_error,
+                php_uri_ce_error.get(),
                 b"Failed to update the scheme\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -738,7 +738,7 @@ pub unsafe fn php_uri_parser_rfc3986_userinfo_write(
         URI_SUCCESS => return SUCCESS,
         URI_ERROR_SETUSERINFO_HOST_NOT_SET => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"Cannot set a userinfo without having a host\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -747,7 +747,7 @@ pub unsafe fn php_uri_parser_rfc3986_userinfo_write(
         }
         URI_ERROR_SYNTAX => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"The specified userinfo is malformed\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -758,7 +758,7 @@ pub unsafe fn php_uri_parser_rfc3986_userinfo_write(
                 return FAILURE;
             }
             zend_throw_exception(
-                php_uri_ce_error,
+                php_uri_ce_error.get(),
                 b"Failed to update the userinfo\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -928,7 +928,7 @@ unsafe fn php_uri_parser_rfc3986_host_write(
         URI_SUCCESS => return SUCCESS,
         URI_ERROR_SETHOST_PORT_SET => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"Cannot remove the host from a URI that has a port\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -937,7 +937,7 @@ unsafe fn php_uri_parser_rfc3986_host_write(
         }
         URI_ERROR_SETHOST_USERINFO_SET => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"Cannot remove the host from a URI that has a userinfo\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -946,7 +946,7 @@ unsafe fn php_uri_parser_rfc3986_host_write(
         }
         URI_ERROR_SYNTAX => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"The specified host is malformed\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -957,7 +957,7 @@ unsafe fn php_uri_parser_rfc3986_host_write(
                 return FAILURE;
             }
             zend_throw_exception(
-                php_uri_ce_error,
+                php_uri_ce_error.get(),
                 b"Failed to update the host\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1029,7 +1029,7 @@ unsafe fn php_uri_parser_rfc3986_port_write(
         URI_SUCCESS => return SUCCESS,
         URI_ERROR_SETPORT_HOST_NOT_SET => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"Cannot set a port without having a host\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -1038,7 +1038,7 @@ unsafe fn php_uri_parser_rfc3986_port_write(
         }
         URI_ERROR_SYNTAX => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"The specified port is malformed\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1049,7 +1049,7 @@ unsafe fn php_uri_parser_rfc3986_port_write(
                 return FAILURE;
             }
             zend_throw_exception(
-                php_uri_ce_error,
+                php_uri_ce_error.get(),
                 b"Failed to update the port\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1133,7 +1133,7 @@ unsafe fn php_uri_parser_rfc3986_path_write(
         URI_SUCCESS => return SUCCESS,
         URI_ERROR_SYNTAX => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"The specified path is malformed\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1144,7 +1144,7 @@ unsafe fn php_uri_parser_rfc3986_path_write(
                 return FAILURE;
             }
             zend_throw_exception(
-                php_uri_ce_error,
+                php_uri_ce_error.get(),
                 b"Failed to update the path\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1204,7 +1204,7 @@ unsafe fn php_uri_parser_rfc3986_query_write(
         URI_SUCCESS => return SUCCESS,
         URI_ERROR_SYNTAX => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"The specified query is malformed\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1215,7 +1215,7 @@ unsafe fn php_uri_parser_rfc3986_query_write(
                 return FAILURE;
             }
             zend_throw_exception(
-                php_uri_ce_error,
+                php_uri_ce_error.get(),
                 b"Failed to update the query\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1275,7 +1275,7 @@ unsafe fn php_uri_parser_rfc3986_fragment_write(
         URI_SUCCESS => return SUCCESS,
         URI_ERROR_SYNTAX => {
             zend_throw_exception(
-                php_uri_ce_invalid_uri_exception,
+                php_uri_ce_invalid_uri_exception.get(),
                 b"The specified fragment is malformed\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1286,7 +1286,7 @@ unsafe fn php_uri_parser_rfc3986_fragment_write(
                 return FAILURE;
             }
             zend_throw_exception(
-                php_uri_ce_error,
+                php_uri_ce_error.get(),
                 b"Failed to update the fragment\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -1363,7 +1363,7 @@ pub unsafe fn php_uri_parser_rfc3986_parse_ex(
             match result {
                 URI_ERROR_SYNTAX => {
                     zend_throw_exception(
-                        php_uri_ce_invalid_uri_exception,
+                        php_uri_ce_invalid_uri_exception.get(),
                         b"The specified URI is malformed\0" as *const u8
                             as *const ::core::ffi::c_char,
                         0 as zend_long,
@@ -1371,7 +1371,7 @@ pub unsafe fn php_uri_parser_rfc3986_parse_ex(
                 }
                 _ => {
                     zend_throw_exception(
-                        php_uri_ce_error,
+                        php_uri_ce_error.get(),
                         b"Failed to parse the specified URI\0" as *const u8
                             as *const ::core::ffi::c_char,
                         0 as zend_long,
@@ -1432,7 +1432,7 @@ pub unsafe fn php_uri_parser_rfc3986_parse_ex(
                     match result_0 {
                         URI_ERROR_ADDBASE_REL_BASE => {
                             zend_throw_exception(
-                                php_uri_ce_invalid_uri_exception,
+                                php_uri_ce_invalid_uri_exception.get(),
                                 b"The specified base URI must be absolute\0" as *const u8
                                     as *const ::core::ffi::c_char,
                                 0 as zend_long,
@@ -1440,7 +1440,7 @@ pub unsafe fn php_uri_parser_rfc3986_parse_ex(
                         }
                         _ => {
                             zend_throw_exception(
-                                php_uri_ce_error,
+                                php_uri_ce_error.get(),
                                 b"Failed to resolve the specified URI against the base URI\0"
                                     as *const u8
                                     as *const ::core::ffi::c_char,
@@ -1465,7 +1465,7 @@ pub unsafe fn php_uri_parser_rfc3986_parse_ex(
                 {
                     if !handle_pending_oom() && !silent {
                         zend_throw_exception(
-                            php_uri_ce_error,
+                            php_uri_ce_error.get(),
                             b"Failed to parse the specified URI\0" as *const u8
                                 as *const ::core::ffi::c_char,
                             0 as zend_long,
@@ -1482,7 +1482,7 @@ pub unsafe fn php_uri_parser_rfc3986_parse_ex(
                         {
                             if !silent {
                                 zend_throw_exception(
-                                    php_uri_ce_invalid_uri_exception,
+                                    php_uri_ce_invalid_uri_exception.get(),
                                     b"The port is out of range\0" as *const u8
                                         as *const ::core::ffi::c_char,
                                     0 as zend_long,

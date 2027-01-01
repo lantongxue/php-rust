@@ -1932,8 +1932,7 @@ static mut spl_handler_SplFixedArray: zend_object_handlers = _zend_object_handle
     compare: None,
     get_properties_for: None,
 };
-pub static mut spl_ce_SplFixedArray: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_SplFixedArray: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 fn spl_fixed_array_from_obj(
     obj: &mut zend_object,
 ) -> *mut spl_fixedarray_object {
@@ -2263,12 +2262,12 @@ unsafe fn spl_fixedarray_object_new_ex(
     } else {
         spl_fixedarray_default_ctor(&raw mut (*intern).array);
     }
-    if (class_type != spl_ce_SplFixedArray) {
+    if (class_type != spl_ce_SplFixedArray.get()) {
         let mut fptr_count: *mut zend_function = zend_hash_find_ptr(
             &raw mut (*class_type).function_table,
             *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
         ) as *mut zend_function;
-        if (*fptr_count).common.scope == spl_ce_SplFixedArray {
+        if (*fptr_count).common.scope == spl_ce_SplFixedArray.get() {
             fptr_count = ::core::ptr::null_mut::<zend_function>();
         }
         (*intern).fptr_count = fptr_count;
@@ -2327,7 +2326,7 @@ unsafe fn spl_offset_convert_to_ulong_slow(mut offset: *const zval) -> zend_ulon
         }
     }
     zend_illegal_container_offset(
-        (*spl_ce_SplFixedArray).name,
+        (*spl_ce_SplFixedArray.get()).name,
         offset as *const zval,
         BP_VAR_R,
     );
@@ -2361,7 +2360,7 @@ unsafe fn spl_fixedarray_object_read_dimension_helper(
     if (index >= (*intern).array.size as zend_ulong)
     {
         zend_throw_exception(
-            spl_ce_OutOfBoundsException,
+            spl_ce_OutOfBoundsException.get(),
             b"Index invalid or out of range\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2381,11 +2380,11 @@ unsafe fn spl_fixedarray_object_read_dimension(
     {
         return &raw mut executor_globals.uninitialized_zval;
     }
-    if ((*object).ce != spl_ce_SplFixedArray
+    if ((*object).ce != spl_ce_SplFixedArray.get()
         && (*(*(*(*object).ce).arrayaccess_funcs_ptr).zf_offsetget)
             .common
             .scope
-            != spl_ce_SplFixedArray)
+            != spl_ce_SplFixedArray.get())
     {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -2430,7 +2429,7 @@ unsafe fn spl_fixedarray_object_write_dimension_helper(
     if (index >= (*intern).array.size as zend_ulong)
     {
         zend_throw_exception(
-            spl_ce_OutOfBoundsException,
+            spl_ce_OutOfBoundsException.get(),
             b"Index invalid or out of range\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2448,11 +2447,11 @@ unsafe fn spl_fixedarray_object_write_dimension(
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
-    if ((*object).ce != spl_ce_SplFixedArray
+    if ((*object).ce != spl_ce_SplFixedArray.get()
         && (*(*(*(*object).ce).arrayaccess_funcs_ptr).zf_offsetset)
             .common
             .scope
-            != spl_ce_SplFixedArray)
+            != spl_ce_SplFixedArray.get())
     {
         let mut tmp: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -2486,7 +2485,7 @@ unsafe fn spl_fixedarray_object_unset_dimension_helper(
     if (index >= (*intern).array.size as zend_ulong)
     {
         zend_throw_exception(
-            spl_ce_OutOfBoundsException,
+            spl_ce_OutOfBoundsException.get(),
             b"Index invalid or out of range\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2509,11 +2508,11 @@ unsafe fn spl_fixedarray_object_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
-    if (((*object).ce != spl_ce_SplFixedArray
+    if (((*object).ce != spl_ce_SplFixedArray.get()
         && (*(*(*(*object).ce).arrayaccess_funcs_ptr).zf_offsetunset)
             .common
             .scope
-            != spl_ce_SplFixedArray))
+            != spl_ce_SplFixedArray.get()))
     {
         zend_call_known_instance_method_with_1_params(
             (*(*(*object).ce).arrayaccess_funcs_ptr).zf_offsetunset as *mut zend_function,
@@ -2550,11 +2549,11 @@ unsafe fn spl_fixedarray_object_has_dimension(
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if ((*object).ce != spl_ce_SplFixedArray
+    if ((*object).ce != spl_ce_SplFixedArray.get()
         && (*(*(*(*object).ce).arrayaccess_funcs_ptr).zf_offsetexists)
             .common
             .scope
-            != spl_ce_SplFixedArray)
+            != spl_ce_SplFixedArray.get())
     {
         let mut rv: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -3230,7 +3229,7 @@ pub unsafe fn zim_SplFixedArray_fromArray(
     {
         return;
     }
-    object_init_ex(return_value, spl_ce_SplFixedArray);
+    object_init_ex(return_value, spl_ce_SplFixedArray.get());
     intern = spl_fixed_array_from_obj(&mut *((*return_value).value.obj as *mut zend_object));
     (*intern).array = array;
 }
@@ -3573,17 +3572,17 @@ pub unsafe fn zm_startup_spl_fixedarray(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_SplFixedArray = register_class_SplFixedArray(
+    spl_ce_SplFixedArray.set(register_class_SplFixedArray(
         zend_ce_aggregate,
         zend_ce_arrayaccess,
         zend_ce_countable,
         php_json_serializable_ce,
-    );
-    (*spl_ce_SplFixedArray).c2rust_unnamed_0.create_object =
+    ));
+    (*spl_ce_SplFixedArray.get()).c2rust_unnamed_0.create_object =
         Some(spl_fixedarray_new)
            ;
-    (*spl_ce_SplFixedArray).default_object_handlers = &raw mut spl_handler_SplFixedArray;
-    (*spl_ce_SplFixedArray).get_iterator = Some(
+    (*spl_ce_SplFixedArray.get()).default_object_handlers = &raw mut spl_handler_SplFixedArray;
+    (*spl_ce_SplFixedArray.get()).get_iterator = Some(
         spl_fixedarray_get_iterator
            ,
     )

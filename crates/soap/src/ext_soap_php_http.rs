@@ -1500,7 +1500,7 @@ pub unsafe fn make_http_soap_request(
             tmp = (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                 .offset(9 as ::core::ffi::c_int as isize) as *mut zval as *mut zval;
             if !(zval_get_type(tmp) as ::core::ffi::c_int == IS_OBJECT
-                && instanceof_function((*(*tmp).value.obj).ce, soap_url_class_entry)
+                && instanceof_function((*(*tmp).value.obj).ce, soap_url_class_entry.get())
                     as ::core::ffi::c_int != 0
                 && {
                     orig = (*soap_url_object_fetch((*tmp).value.obj as *mut zend_object))
@@ -1613,7 +1613,7 @@ pub unsafe fn make_http_soap_request(
             if zval_get_type(url_zval) as ::core::ffi::c_int == IS_OBJECT {
                 zval_ptr_dtor(url_zval as *mut zval);
             }
-            object_init_ex(url_zval, soap_url_class_entry);
+            object_init_ex(url_zval, soap_url_class_entry.get());
             let mut url_obj: *mut soap_url_object = soap_url_object_fetch(
                 (*url_zval).value.obj as *mut zend_object,
             );

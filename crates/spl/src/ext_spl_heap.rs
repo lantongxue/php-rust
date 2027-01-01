@@ -616,14 +616,10 @@ static mut spl_handler_SplPriorityQueue: zend_object_handlers = _zend_object_han
     compare: None,
     get_properties_for: None,
 };
-pub static mut spl_ce_SplHeap: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_SplMaxHeap: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_SplMinHeap: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut spl_ce_SplPriorityQueue: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static spl_ce_SplHeap: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_SplMaxHeap: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_SplMinHeap: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static spl_ce_SplPriorityQueue: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[inline]
 fn spl_heap_from_obj(obj: &mut zend_object) -> *mut spl_heap_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(32 as ::core::ffi::c_ulong as isize))
@@ -1250,7 +1246,7 @@ unsafe fn spl_heap_object_new_ex(
         return &raw mut (*intern).std;
     }
     while php_zend_type_core::ptr_is_present(parent.is_null()) {
-        if parent == spl_ce_SplPriorityQueue {
+        if parent == spl_ce_SplPriorityQueue.get() {
             (*intern).heap = spl_ptr_heap_init(
                 Some(
                     spl_ptr_pqueue_elem_cmp
@@ -1268,12 +1264,12 @@ unsafe fn spl_heap_object_new_ex(
             );
             (*intern).flags = SPL_PQUEUE_EXTR_DATA;
             break;
-        } else if parent == spl_ce_SplMinHeap
-            || parent == spl_ce_SplMaxHeap
-            || parent == spl_ce_SplHeap
+        } else if parent == spl_ce_SplMinHeap.get()
+            || parent == spl_ce_SplMaxHeap.get()
+            || parent == spl_ce_SplHeap.get()
         {
             (*intern).heap = spl_ptr_heap_init(
-                if parent == spl_ce_SplMinHeap {
+                if parent == spl_ce_SplMinHeap.get() {
                     Some(
                         spl_ptr_heap_zval_min_cmp
                            ,
@@ -1435,7 +1431,7 @@ unsafe fn spl_heap_object_get_debug_info(
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     let mut i: size_t = 0 as size_t;
     while i < (*(*intern).heap).count {
-        if ce == spl_ce_SplPriorityQueue as *const zend_class_entry {
+        if ce == spl_ce_SplPriorityQueue.get() as *const zend_class_entry {
             let mut pq_elem: *mut spl_pqueue_elem =
                 spl_heap_elem((*intern).heap, i) as *mut spl_pqueue_elem;
             let mut elem: zval = _zval_struct {
@@ -2393,7 +2389,7 @@ pub unsafe fn zim_SplHeap___debugInfo(
         return;
     }
     let mut __arr: *mut zend_array = spl_heap_object_get_debug_info(
-        spl_ce_SplHeap,
+        spl_ce_SplHeap.get(),
         (*execute_data).This.value.obj as *mut zend_object,
     ) as *mut zend_array;
     let mut __z: *mut zval = return_value;
@@ -2417,7 +2413,7 @@ pub unsafe fn zim_SplPriorityQueue___debugInfo(
         return;
     }
     let mut __arr: *mut zend_array = spl_heap_object_get_debug_info(
-        spl_ce_SplPriorityQueue,
+        spl_ce_SplPriorityQueue.get(),
         (*execute_data).This.value.obj as *mut zend_object,
     ) as *mut zend_array;
     let mut __z: *mut zval = return_value;
@@ -3250,13 +3246,13 @@ pub unsafe fn zm_startup_spl_heap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    spl_ce_SplHeap = register_class_SplHeap(zend_ce_iterator, zend_ce_countable);
-    (*spl_ce_SplHeap).c2rust_unnamed_0.create_object = Some(
+    spl_ce_SplHeap.set(register_class_SplHeap(zend_ce_iterator, zend_ce_countable));
+    (*spl_ce_SplHeap.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplHeap).default_object_handlers = &raw mut spl_handler_SplHeap;
-    (*spl_ce_SplHeap).get_iterator = Some(
+    (*spl_ce_SplHeap.get()).default_object_handlers = &raw mut spl_handler_SplHeap;
+    (*spl_ce_SplHeap.get()).get_iterator = Some(
         spl_heap_get_iterator
            ,
     )
@@ -3279,33 +3275,33 @@ pub unsafe fn zm_startup_spl_heap(
     );
     spl_handler_SplHeap.free_obj =
         Some(spl_heap_object_free_storage);
-    spl_ce_SplMinHeap = register_class_SplMinHeap(spl_ce_SplHeap);
-    (*spl_ce_SplMinHeap).c2rust_unnamed_0.create_object = Some(
+    spl_ce_SplMinHeap.set(register_class_SplMinHeap(spl_ce_SplHeap.get()));
+    (*spl_ce_SplMinHeap.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplMinHeap).get_iterator = Some(
+    (*spl_ce_SplMinHeap.get()).get_iterator = Some(
         spl_heap_get_iterator
            ,
     )
        ;
-    spl_ce_SplMaxHeap = register_class_SplMaxHeap(spl_ce_SplHeap);
-    (*spl_ce_SplMaxHeap).c2rust_unnamed_0.create_object = Some(
+    spl_ce_SplMaxHeap.set(register_class_SplMaxHeap(spl_ce_SplHeap.get()));
+    (*spl_ce_SplMaxHeap.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplMaxHeap).get_iterator = Some(
+    (*spl_ce_SplMaxHeap.get()).get_iterator = Some(
         spl_heap_get_iterator
            ,
     )
        ;
-    spl_ce_SplPriorityQueue = register_class_SplPriorityQueue(zend_ce_iterator, zend_ce_countable);
-    (*spl_ce_SplPriorityQueue).c2rust_unnamed_0.create_object = Some(
+    spl_ce_SplPriorityQueue.set(register_class_SplPriorityQueue(zend_ce_iterator, zend_ce_countable));
+    (*spl_ce_SplPriorityQueue.get()).c2rust_unnamed_0.create_object = Some(
         spl_heap_object_new,
     )
        ;
-    (*spl_ce_SplPriorityQueue).default_object_handlers = &raw mut spl_handler_SplPriorityQueue;
-    (*spl_ce_SplPriorityQueue).get_iterator = Some(
+    (*spl_ce_SplPriorityQueue.get()).default_object_handlers = &raw mut spl_handler_SplPriorityQueue;
+    (*spl_ce_SplPriorityQueue.get()).get_iterator = Some(
         spl_pqueue_get_iterator
            ,
     )

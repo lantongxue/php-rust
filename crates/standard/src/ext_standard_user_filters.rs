@@ -656,10 +656,8 @@ pub unsafe fn zim_php_user_filter_onClose(
         return;
     }
 }
-static mut user_filter_class_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut stream_bucket_class_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+static user_filter_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static stream_bucket_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 unsafe fn php_bucket_dtor(mut res: *mut zend_resource) {
     let mut bucket: *mut php_stream_bucket = (*res).ptr as *mut php_stream_bucket;
     if php_zend_type_core::ptr_is_present(bucket.is_null()) {
@@ -671,8 +669,8 @@ pub unsafe fn zm_startup_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    user_filter_class_entry = register_class_php_user_filter();
-    stream_bucket_class_entry = register_class_StreamBucket();
+    user_filter_class_entry.set(register_class_php_user_filter());
+    stream_bucket_class_entry.set(register_class_StreamBucket());
     le_bucket_brigade = zend_register_list_destructors_ex(
         None,
         None,
@@ -1267,7 +1265,7 @@ pub unsafe fn zif_stream_bucket_make_writeable(
         let mut __z_0: *mut zval = &raw mut zbucket;
         (*__z_0).value.res = zend_register_resource(bucket as *mut ::core::ffi::c_void, le_bucket);
         (*__z_0).u1.type_info = IS_RESOURCE_EX as uint32_t;
-        object_init_ex(return_value, stream_bucket_class_entry);
+        object_init_ex(return_value, stream_bucket_class_entry.get());
         zend_update_property(
             (*(*return_value).value.obj).ce,
             (*return_value).value.obj as *mut zend_object,
@@ -1389,14 +1387,14 @@ unsafe fn php_stream_bucket_attach(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut zobject,
-                                stream_bucket_class_entry,
+                                stream_bucket_class_entry.get(),
                                 false,
                             ) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if php_zend_type_core::ptr_is_present(stream_bucket_class_entry.is_null()) {
-                                    _error = &raw mut (*(*stream_bucket_class_entry).name).val
+                                if php_zend_type_core::ptr_is_present(stream_bucket_class_entry.get().is_null()) {
+                                    _error = &raw mut (*(*stream_bucket_class_entry.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1730,7 +1728,7 @@ pub unsafe fn zif_stream_bucket_new(
     let mut __z_1: *mut zval = &raw mut zbucket;
     (*__z_1).value.res = zend_register_resource(bucket as *mut ::core::ffi::c_void, le_bucket);
     (*__z_1).u1.type_info = IS_RESOURCE_EX as uint32_t;
-    object_init_ex(return_value, stream_bucket_class_entry);
+    object_init_ex(return_value, stream_bucket_class_entry.get());
     zend_update_property(
         (*(*return_value).value.obj).ce,
         (*return_value).value.obj as *mut zend_object,

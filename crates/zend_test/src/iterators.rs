@@ -519,9 +519,9 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-static mut traversable_test_ce: *mut zend_class_entry = ::core::ptr::null::<
+static traversable_test_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 fn test_traversable_it_fetch(
     mut iter: *mut zend_object_iterator,
 ) -> *mut test_traversable_it {
@@ -770,10 +770,10 @@ unsafe fn zim_ZendTest_Iterators_TraversableTest_getIterator(
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
 }
 pub unsafe fn zend_test_iterators_init() {
-    traversable_test_ce = register_class_ZendTest_Iterators_TraversableTest(
+    traversable_test_ce.set(register_class_ZendTest_Iterators_TraversableTest(
         zend_ce_aggregate,
-    );
-    (*traversable_test_ce).get_iterator = Some(
+    ));
+    (*traversable_test_ce.get()).get_iterator = Some(
         test_traversable_get_iterator
            ,
     )

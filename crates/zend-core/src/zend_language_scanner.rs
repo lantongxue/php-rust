@@ -981,7 +981,7 @@ pub unsafe fn zend_lex_tstring(
     let mut length: size_t = end.offset_from(ident) as ::core::ffi::c_long as size_t;
     if crate::zend_type_core::value_is_zero(length) {
         zend_throw_exception(
-            zend_ce_parse_error,
+            zend_ce_parse_error.get(),
             b"Cannot use \"<?=\" as an identifier\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2393,7 +2393,7 @@ unsafe fn zend_scan_escape_string(
                                         }
                                         if !valid {
                                             zend_throw_exception(
-                                                zend_ce_parse_error,
+                                                zend_ce_parse_error.get(),
                                                 b"Invalid UTF-8 codepoint escape sequence\0"
                                                     as *const u8
                                                     as *const ::core::ffi::c_char,
@@ -2413,7 +2413,7 @@ unsafe fn zend_scan_escape_string(
                                             || *__errno_location() != 0
                                         {
                                             zend_throw_exception(
-                                                zend_ce_parse_error,
+                                                zend_ce_parse_error.get(),
                                                 b"Invalid UTF-8 codepoint escape sequence: Codepoint too large\0"
                                                     as *const u8 as *const ::core::ffi::c_char,
                                                 0 as zend_long,
@@ -2676,7 +2676,7 @@ unsafe fn strip_multiline_string_indentation(
             {
                 compiler_globals.zend_lineno += newline_count;
                 zend_throw_exception_ex(
-                    zend_ce_parse_error,
+                    zend_ce_parse_error.get(),
                     0 as zend_long,
                     b"Invalid body indentation level (expecting an indentation level of at least %d)\0"
                         as *const u8 as *const ::core::ffi::c_char,
@@ -2690,7 +2690,7 @@ unsafe fn strip_multiline_string_indentation(
             {
                 compiler_globals.zend_lineno += newline_count;
                 zend_throw_exception(
-                    zend_ce_parse_error,
+                    zend_ce_parse_error.get(),
                     b"Invalid indentation - tabs and spaces cannot be mixed\0" as *const u8
                         as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -2844,7 +2844,7 @@ unsafe fn report_bad_nesting(
         ) as size_t);
     }
     zend_throw_exception(
-        zend_ce_parse_error,
+        zend_ce_parse_error.get(),
         &raw mut buf as *mut ::core::ffi::c_char,
         0 as zend_long,
     );
@@ -2862,7 +2862,7 @@ unsafe fn enter_nesting(mut opening: ::core::ffi::c_char) {
 unsafe fn exit_nesting(mut closing: ::core::ffi::c_char) -> zend_result {
     if zend_stack_is_empty(&raw mut language_scanner_globals.nest_location_stack) {
         zend_throw_exception_ex(
-            zend_ce_parse_error,
+            zend_ce_parse_error.get(),
             0 as zend_long,
             b"Unmatched '%c'\0" as *const u8 as *const ::core::ffi::c_char,
             closing as ::core::ffi::c_int,
@@ -90118,7 +90118,7 @@ pub unsafe extern "C" fn lex_scan(
                                     }
                                     _ => {
                                         zend_throw_exception_ex(
-                                            zend_ce_parse_error,
+                                            zend_ce_parse_error.get(),
                                             0 as zend_long,
                                             b"Unterminated comment starting line %d\0" as *const u8
                                                 as *const ::core::ffi::c_char,
@@ -90448,7 +90448,7 @@ pub unsafe extern "C" fn lex_scan(
                                                             .offset(1);
                                                 } else {
                                                     zend_throw_exception_ex(
-                                                        zend_ce_parse_error,
+                                                        zend_ce_parse_error.get(),
                                                         0 as zend_long,
                                                         b"Unterminated comment starting line %d\0"
                                                             as *const u8
@@ -92621,7 +92621,7 @@ pub unsafe extern "C" fn lex_scan(
                                                 == HEREDOC_USING_SPACES | HEREDOC_USING_TABS
                                             {
                                                 zend_throw_exception(
-                                                    zend_ce_parse_error,
+                                                    zend_ce_parse_error.get(),
                                                     b"Invalid indentation - tabs and spaces cannot be mixed\0"
                                                         as *const u8 as *const ::core::ffi::c_char,
                                                     0 as zend_long,
@@ -93292,7 +93292,7 @@ pub unsafe extern "C" fn lex_scan(
         }
         14967128031310237791 => {
             zend_throw_exception(
-                zend_ce_parse_error,
+                zend_ce_parse_error.get(),
                 b"The (real) cast has been removed, use (float) instead\0" as *const u8
                     as *const ::core::ffi::c_char,
                 0 as zend_long,
@@ -94256,7 +94256,7 @@ pub unsafe extern "C" fn lex_scan(
                         }
                         if spacing_1 == HEREDOC_USING_SPACES | HEREDOC_USING_TABS {
                             zend_throw_exception(
-                                zend_ce_parse_error,
+                                zend_ce_parse_error.get(),
                                 b"Invalid indentation - tabs and spaces cannot be mixed\0"
                                     as *const u8
                                     as *const ::core::ffi::c_char,
@@ -96083,7 +96083,7 @@ pub unsafe extern "C" fn lex_scan(
                         || *lnum.offset(i as isize) as ::core::ffi::c_int == '9' as i32
                     {
                         zend_throw_exception(
-                            zend_ce_parse_error,
+                            zend_ce_parse_error.get(),
                             b"Invalid numeric literal\0" as *const u8 as *const ::core::ffi::c_char,
                             0 as zend_long,
                         );
@@ -96470,7 +96470,7 @@ pub unsafe extern "C" fn lex_scan(
                     {
                         if spacing == HEREDOC_USING_SPACES | HEREDOC_USING_TABS {
                             zend_throw_exception(
-                                zend_ce_parse_error,
+                                zend_ce_parse_error.get(),
                                 b"Invalid indentation - tabs and spaces cannot be mixed\0"
                                     as *const u8
                                     as *const ::core::ffi::c_char,
@@ -96619,7 +96619,7 @@ pub unsafe extern "C" fn lex_scan(
                                 && crate::zend_type_core::value_is_nonzero(language_scanner_globals.heredoc_indentation)
                             {
                                 zend_throw_exception_ex(
-                                    zend_ce_parse_error,
+                                    zend_ce_parse_error.get(),
                                     0 as zend_long,
                                     b"Invalid body indentation level (expecting an indentation level of at least %d)\0"
                                         as *const u8 as *const ::core::ffi::c_char,

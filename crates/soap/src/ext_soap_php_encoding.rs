@@ -2443,7 +2443,7 @@ unsafe fn master_to_xml_int(
         }
     }
     if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*data).value.obj).ce == soap_var_class_entry
+        && (*(*data).value.obj).ce == soap_var_class_entry.get()
     {
         let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
         let mut ztype: *mut zval = php_soap_deref(
@@ -8712,7 +8712,7 @@ unsafe fn guess_zval_convert(
             ::core::ffi::c_char,
         >();
         let mut nsptr: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
-        object_init_ex(&raw mut soapvar, soap_var_class_entry);
+        object_init_ex(&raw mut soapvar, soap_var_class_entry.get());
         let mut __z: *mut zval = php_soap_deref(
             (&raw mut (*soapvar.value.obj).properties_table as *mut zval)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval,
@@ -10072,7 +10072,7 @@ unsafe fn get_array_type(
                 tmp = &raw mut (*(*tmp).value.ref_0).val as *mut zval;
             }
             if zval_get_type(tmp) as ::core::ffi::c_int == IS_OBJECT
-                && (*(*tmp).value.obj).ce == soap_var_class_entry
+                && (*(*tmp).value.obj).ce == soap_var_class_entry.get()
             {
                 let mut ztype: *mut zval = php_soap_deref(
                     (&raw mut (*(*tmp).value.obj).properties_table as *mut zval)

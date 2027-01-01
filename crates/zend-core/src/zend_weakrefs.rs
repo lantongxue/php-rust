@@ -572,10 +572,8 @@ pub const ZEND_WEAKREF_TAG_REF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_WEAKREF_TAG_MAP: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_WEAKREF_TAG_HT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ZEND_WEAKREF_TAG_BARE_HT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-pub static mut zend_ce_weakref: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut zend_ce_weakmap: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_weakref: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static zend_ce_weakmap: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut zend_weakref_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1061,9 +1059,9 @@ pub unsafe fn zend_weakrefs_shutdown() {
 unsafe fn zend_weakref_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut wr: *mut zend_weakref = zend_object_alloc(
         ::core::mem::size_of::<zend_weakref>() as size_t,
-        zend_ce_weakref,
+        zend_ce_weakref.get(),
     ) as *mut zend_weakref;
-    zend_object_std_init(&raw mut (*wr).std, zend_ce_weakref);
+    zend_object_std_init(&raw mut (*wr).std, zend_ce_weakref.get());
     return &raw mut (*wr).std;
 }
 #[inline(always)]
@@ -1144,7 +1142,7 @@ unsafe fn zend_weakref_create(
     mut return_value: *mut zval,
 ) {
     let mut wr: *mut zend_weakref = ::core::ptr::null_mut::<zend_weakref>();
-    object_init_ex(return_value, zend_ce_weakref);
+    object_init_ex(return_value, zend_ce_weakref.get());
     wr = ((*return_value).value.obj as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut zend_weakref;
     (*wr).referent = referent;
@@ -1971,7 +1969,7 @@ pub unsafe fn zend_weakmap_get_object_entry_gc(
     return ::core::ptr::null_mut::<HashTable>();
 }
 unsafe fn zend_weakmap_clone_obj(mut old_object: *mut zend_object) -> *mut zend_object {
-    let mut new_object: *mut zend_object = zend_weakmap_create_object(zend_ce_weakmap);
+    let mut new_object: *mut zend_object = zend_weakmap_create_object(zend_ce_weakmap.get());
     let mut old_wm: *mut zend_weakmap = (old_object as *mut ::core::ffi::c_char)
         .offset(-(56 as ::core::ffi::c_ulong as isize))
         as *mut zend_weakmap;
@@ -2361,11 +2359,11 @@ pub unsafe fn zim_WeakMap_getIterator(
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
 }
 pub unsafe fn zend_register_weakref_ce() {
-    zend_ce_weakref = register_class_WeakReference();
-    (*zend_ce_weakref).c2rust_unnamed_0.create_object =
+    zend_ce_weakref.set(register_class_WeakReference());
+    (*zend_ce_weakref.get()).c2rust_unnamed_0.create_object =
         Some(zend_weakref_new)
            ;
-    (*zend_ce_weakref).default_object_handlers = &raw mut zend_weakref_handlers;
+    (*zend_ce_weakref.get()).default_object_handlers = &raw mut zend_weakref_handlers;
     memcpy(
         &raw mut zend_weakref_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2379,19 +2377,18 @@ pub unsafe fn zend_register_weakref_ce() {
            ,
     );
     zend_weakref_handlers.clone_obj = None;
-    zend_ce_weakmap =
-        register_class_WeakMap(zend_ce_arrayaccess, zend_ce_countable, zend_ce_aggregate);
-    (*zend_ce_weakmap).c2rust_unnamed_0.create_object = Some(
+    zend_ce_weakmap.set(register_class_WeakMap(zend_ce_arrayaccess, zend_ce_countable, zend_ce_aggregate));
+    (*zend_ce_weakmap.get()).c2rust_unnamed_0.create_object = Some(
         zend_weakmap_create_object
            ,
     )
        ;
-    (*zend_ce_weakmap).get_iterator = Some(
+    (*zend_ce_weakmap.get()).get_iterator = Some(
         zend_weakmap_get_iterator
            ,
     )
        ;
-    (*zend_ce_weakmap).default_object_handlers = &raw mut zend_weakmap_handlers;
+    (*zend_ce_weakmap.get()).default_object_handlers = &raw mut zend_weakmap_handlers;
     memcpy(
         &raw mut zend_weakmap_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

@@ -609,8 +609,7 @@ use php_zend_helpers::zend_rethrow_exception;
 
 pub static mut zend_ce_generator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_ClosedGeneratorException: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_ClosedGeneratorException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut zend_generator_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1523,7 +1522,7 @@ pub unsafe fn zend_generator_update_current(
                     (*generator).execute_fake.prev_execute_data = original_execute_data;
                 }
                 zend_throw_exception(
-                    zend_ce_ClosedGeneratorException,
+                    zend_ce_ClosedGeneratorException.get(),
                     b"Generator yielded from aborted, no return value available\0" as *const u8
                         as *const ::core::ffi::c_char,
                     0 as zend_long,
@@ -2633,7 +2632,7 @@ pub unsafe fn zend_register_generator_ce() {
         zend_generator_get_constructor
            ,
     );
-    zend_ce_ClosedGeneratorException = register_class_ClosedGeneratorException(zend_ce_exception);
+    zend_ce_ClosedGeneratorException.set(register_class_ClosedGeneratorException(zend_ce_exception));
 }
 static ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 static ZEND_GENERATOR_FORCED_CLOSE: uint8_t = 0x2 as uint8_t;

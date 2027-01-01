@@ -297,9 +297,9 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-pub static mut sysvshm_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static sysvshm_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut sysvshm_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -400,12 +400,12 @@ pub unsafe fn zm_startup_sysvshm(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    sysvshm_ce = register_class_SysvSharedMemory();
-    (*sysvshm_ce).c2rust_unnamed_0.create_object = Some(
+    sysvshm_ce.set(register_class_SysvSharedMemory());
+    (*sysvshm_ce.get()).c2rust_unnamed_0.create_object = Some(
         sysvshm_create_object
            ,
     );
-    (*sysvshm_ce).default_object_handlers = &raw mut sysvshm_object_handlers;
+    (*sysvshm_ce.get()).default_object_handlers = &raw mut sysvshm_object_handlers;
     memcpy(
         &raw mut sysvshm_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -619,7 +619,7 @@ pub unsafe fn zif_shm_attach(
         (*chunk_ptr).total = shm_size as size_t;
         (*chunk_ptr).free = (shm_size as size_t).wrapping_sub((*chunk_ptr).end);
     }
-    object_init_ex(return_value, sysvshm_ce);
+    object_init_ex(return_value, sysvshm_ce.get());
     shm_list_ptr = sysvshm_from_obj((*return_value).value.obj as *mut zend_object);
     (*shm_list_ptr).key = shm_key as key_t;
     (*shm_list_ptr).id = shm_id;
@@ -636,7 +636,7 @@ pub unsafe fn zif_shm_detach(
             (*execute_data).This.u2.num_args,
             b"O\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut shm_id,
-            sysvshm_ce,
+            sysvshm_ce.get(),
         ) as ::core::ffi::c_int
     {
         return;
@@ -665,7 +665,7 @@ pub unsafe fn zif_shm_remove(
             (*execute_data).This.u2.num_args,
             b"O\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut shm_id,
-            sysvshm_ce,
+            sysvshm_ce.get(),
         ) as ::core::ffi::c_int
     {
         return;
@@ -719,7 +719,7 @@ pub unsafe fn zif_shm_put_var(
             (*execute_data).This.u2.num_args,
             b"Olz\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut shm_id,
-            sysvshm_ce,
+            sysvshm_ce.get(),
             &raw mut shm_key,
             &raw mut arg_var,
         ) as ::core::ffi::c_int
@@ -782,7 +782,7 @@ pub unsafe fn zif_shm_get_var(
             (*execute_data).This.u2.num_args,
             b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut shm_id,
-            sysvshm_ce,
+            sysvshm_ce.get(),
             &raw mut shm_key,
         ) as ::core::ffi::c_int
     {
@@ -847,7 +847,7 @@ pub unsafe fn zif_shm_has_var(
             (*execute_data).This.u2.num_args,
             b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut shm_id,
-            sysvshm_ce,
+            sysvshm_ce.get(),
             &raw mut shm_key,
         ) as ::core::ffi::c_int
     {
@@ -882,7 +882,7 @@ pub unsafe fn zif_shm_remove_var(
             (*execute_data).This.u2.num_args,
             b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut shm_id,
-            sysvshm_ce,
+            sysvshm_ce.get(),
             &raw mut shm_key,
         ) as ::core::ffi::c_int
     {

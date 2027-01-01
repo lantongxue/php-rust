@@ -609,8 +609,7 @@ pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub static mut dir_globals: php_dir_globals = php_dir_globals {
     default_dir: ::core::ptr::null::<zend_resource>() as *mut zend_resource,
 };
-static mut dir_class_entry_ptr: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+static dir_class_entry_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut dir_class_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -672,8 +671,8 @@ pub unsafe fn zm_startup_dir(
     pathsep_str[0 as ::core::ffi::c_int as usize] = ZEND_PATHS_SEPARATOR as ::core::ffi::c_char;
     pathsep_str[1 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
     register_dir_symbols(module_number);
-    dir_class_entry_ptr = register_class_Directory();
-    (*dir_class_entry_ptr).default_object_handlers = &raw mut dir_class_object_handlers;
+    dir_class_entry_ptr.set(register_class_Directory());
+    (*dir_class_entry_ptr.get()).default_object_handlers = &raw mut dir_class_object_handlers;
     memcpy(
         &raw mut dir_class_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -821,7 +820,7 @@ unsafe fn _php_do_opendir(
     (*dirp).flags |= PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
     php_set_default_dir((*dirp).res);
     if php_zend_type_core::value_is_nonzero(createobject) {
-        object_init_ex(return_value, dir_class_entry_ptr);
+        object_init_ex(return_value, dir_class_entry_ptr.get());
         let mut __z_1: *mut zval =
             (&raw mut (*(*return_value).value.obj).properties_table as *mut zval)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zval;

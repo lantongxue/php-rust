@@ -964,9 +964,9 @@ pub static mut sysvsem_module_entry: zend_module_entry = {
 pub const SYSVSEM_SEM: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SYSVSEM_USAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SYSVSEM_SETVAL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub static mut sysvsem_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static sysvsem_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut sysvsem_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1053,12 +1053,12 @@ pub unsafe fn zm_startup_sysvsem(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    sysvsem_ce = register_class_SysvSemaphore();
-    (*sysvsem_ce).c2rust_unnamed_0.create_object = Some(
+    sysvsem_ce.set(register_class_SysvSemaphore());
+    (*sysvsem_ce.get()).c2rust_unnamed_0.create_object = Some(
         sysvsem_create_object
            ,
     );
-    (*sysvsem_ce).default_object_handlers = &raw mut sysvsem_object_handlers;
+    (*sysvsem_ce.get()).default_object_handlers = &raw mut sysvsem_object_handlers;
     memcpy(
         &raw mut sysvsem_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -1204,7 +1204,7 @@ pub unsafe fn zif_sem_get(
         );
         break;
     }
-    object_init_ex(return_value, sysvsem_ce);
+    object_init_ex(return_value, sysvsem_ce.get());
     sem_ptr = sysvsem_from_obj((*return_value).value.obj as *mut zend_object);
     (*sem_ptr).key = key as ::core::ffi::c_int;
     (*sem_ptr).semid = semid;
@@ -1229,7 +1229,7 @@ unsafe fn php_sysvsem_semop(
             (*execute_data).This.u2.num_args,
             b"O|b\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut arg_id,
-            sysvsem_ce,
+            sysvsem_ce.get(),
             &raw mut nowait,
         ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
         {
@@ -1239,7 +1239,7 @@ unsafe fn php_sysvsem_semop(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut arg_id,
-        sysvsem_ce,
+        sysvsem_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return
@@ -1343,7 +1343,7 @@ pub unsafe fn zif_sem_remove(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut arg_id,
-        sysvsem_ce,
+        sysvsem_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

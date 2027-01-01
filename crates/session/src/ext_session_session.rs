@@ -1068,18 +1068,18 @@ pub static mut ps_globals: zend_ps_globals = _php_ps_globals {
     in_rfc1867_update: false,
 };
 static mut php_session_rfc1867_orig_callback: php_zend_layout::OptRustFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result> = None;
-pub static mut php_session_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+pub static php_session_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_session_iface_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_session_iface_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_session_id_iface_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_session_id_iface_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_session_update_timestamp_iface_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_session_update_timestamp_iface_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 pub const PS_MAX_SID_LENGTH: ::core::ffi::c_int = 256 as ::core::ffi::c_int;
 pub const SESSION_FORBIDDEN_CHARS: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"=,;.[ \t\r\n\x0B\x0C\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut my_module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6294,7 +6294,7 @@ pub unsafe fn zif_session_set_save_handler(
             (*execute_data).This.u2.num_args,
             b"O|b\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut obj,
-            php_session_iface_entry,
+            php_session_iface_entry.get(),
             &raw mut register_shutdown,
         ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
         {
@@ -6485,7 +6485,7 @@ pub unsafe fn zif_session_set_save_handler(
             strlen(b"create_sid\0" as *const u8 as *const ::core::ffi::c_char),
             false,
         ) as *mut zend_string;
-        if instanceof_function((*(*obj).value.obj).ce, php_session_id_iface_entry) {
+        if instanceof_function((*(*obj).value.obj).ce, php_session_id_iface_entry.get()) {
             let mut __arr_5: *mut zend_array = if false {
                 if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                     _zend_new_array_0() as *mut zend_array
@@ -6556,7 +6556,7 @@ pub unsafe fn zif_session_set_save_handler(
         ) as *mut zend_string;
         if instanceof_function(
             (*(*obj).value.obj).ce,
-            php_session_update_timestamp_iface_entry,
+            php_session_update_timestamp_iface_entry.get(),
         ) {
             let mut __arr_7: *mut zend_array = if false {
                 if 2 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -8373,13 +8373,13 @@ pub unsafe fn zm_startup_session(
            ,
     )
        ;
-    php_session_iface_entry = register_class_SessionHandlerInterface();
-    php_session_id_iface_entry = register_class_SessionIdInterface();
-    php_session_update_timestamp_iface_entry = register_class_SessionUpdateTimestampHandlerInterface();
-    php_session_class_entry = register_class_SessionHandler(
-        php_session_iface_entry,
-        php_session_id_iface_entry,
-    );
+    php_session_iface_entry.set(register_class_SessionHandlerInterface());
+    php_session_id_iface_entry.set(register_class_SessionIdInterface());
+    php_session_update_timestamp_iface_entry.set(register_class_SessionUpdateTimestampHandlerInterface());
+    php_session_class_entry.set(register_class_SessionHandler(
+        php_session_iface_entry.get(),
+        php_session_id_iface_entry.get(),
+    ));
     register_session_symbols(module_number);
     return SUCCESS;
 }

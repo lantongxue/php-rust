@@ -482,8 +482,7 @@ unsafe fn zend_fiber_restore_vm_state(mut state: *mut zend_fiber_vm_state) {
 }
 pub static mut zend_ce_fiber: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut zend_ce_fiber_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+static zend_ce_fiber_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut zend_fiber_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1389,7 +1388,7 @@ pub unsafe fn zim_Fiber___construct(
             != 0 as ::core::ffi::c_int)
     {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot call constructor twice\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -1448,7 +1447,7 @@ pub unsafe fn zim_Fiber_start(
     }
     if zend_fiber_switch_blocked() {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot switch fibers in current execution context\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -1458,7 +1457,7 @@ pub unsafe fn zim_Fiber_start(
         != ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot start a fiber that has already been started\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -1541,7 +1540,7 @@ pub unsafe fn zim_Fiber_suspend(
     let mut fiber: *mut zend_fiber = executor_globals.active_fiber;
     if crate::zend_type_core::ptr_is_absent(fiber.is_null()) {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot suspend outside of a fiber\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -1549,14 +1548,14 @@ pub unsafe fn zim_Fiber_suspend(
     if (crate::zend_type_core::flags_any_set((*fiber).flags as ::core::ffi::c_int, ZEND_FIBER_FLAG_DESTROYED as ::core::ffi::c_int))
     {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot suspend in a force-closed fiber\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
     if zend_fiber_switch_blocked() {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot switch fibers in current execution context\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -1628,7 +1627,7 @@ pub unsafe fn zim_Fiber_resume(
     }
     if zend_fiber_switch_blocked() {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot switch fibers in current execution context\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -1640,7 +1639,7 @@ pub unsafe fn zim_Fiber_resume(
         || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null()))
     {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot resume a fiber that is not suspended\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -1731,7 +1730,7 @@ pub unsafe fn zim_Fiber_throw(
     }
     if zend_fiber_switch_blocked() {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot switch fibers in current execution context\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -1743,7 +1742,7 @@ pub unsafe fn zim_Fiber_throw(
         || crate::zend_type_core::ptr_is_present((*fiber).caller.is_null()))
     {
         zend_throw_error(
-            zend_ce_fiber_error as *mut zend_class_entry,
+            zend_ce_fiber_error.get() as *mut zend_class_entry,
             b"Cannot resume a fiber that is not suspended\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -1895,7 +1894,7 @@ pub unsafe fn zim_Fiber_getReturn(
         message = b"The fiber has not returned\0" as *const u8 as *const ::core::ffi::c_char;
     }
     zend_throw_error(
-        zend_ce_fiber_error as *mut zend_class_entry,
+        zend_ce_fiber_error.get() as *mut zend_class_entry,
         b"Cannot get fiber return value: %s\0" as *const u8 as *const ::core::ffi::c_char,
         message,
     );
@@ -1950,8 +1949,8 @@ pub unsafe fn zend_register_fiber_ce() {
            ,
     );
     zend_fiber_handlers.clone_obj = None;
-    zend_ce_fiber_error = register_class_FiberError(zend_ce_error);
-    (*zend_ce_fiber_error).c2rust_unnamed_0.create_object =
+    zend_ce_fiber_error.set(register_class_FiberError(zend_ce_error));
+    (*zend_ce_fiber_error.get()).c2rust_unnamed_0.create_object =
         (*zend_ce_error).c2rust_unnamed_0.create_object;
 }
 pub unsafe fn zend_fiber_init() {

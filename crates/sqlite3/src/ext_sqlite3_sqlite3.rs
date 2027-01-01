@@ -1035,14 +1035,10 @@ static mut sqlite3_result_object_handlers: zend_object_handlers = _zend_object_h
     compare: None,
     get_properties_for: None,
 };
-static mut php_sqlite3_exception_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut php_sqlite3_sc_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut php_sqlite3_stmt_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut php_sqlite3_result_entry: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+static php_sqlite3_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static php_sqlite3_sc_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static php_sqlite3_stmt_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static php_sqlite3_result_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 unsafe extern "C" fn php_sqlite3_error(
     mut db_obj: *mut php_sqlite3_db_object,
     mut errcode: ::core::ffi::c_int,
@@ -1054,7 +1050,7 @@ unsafe extern "C" fn php_sqlite3_error(
     arg = args.clone();
     zend_vspprintf(&raw mut message, 0 as size_t, format, arg.clone());
     if php_zend_type_core::ptr_is_present(db_obj.is_null()) && php_zend_type_core::value_is_nonzero((*db_obj).exception as ::core::ffi::c_int) {
-        zend_throw_exception(php_sqlite3_exception_ce, message, errcode as zend_long);
+        zend_throw_exception(php_sqlite3_exception_ce.get(), message, errcode as zend_long);
     } else {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1758,7 +1754,7 @@ pub unsafe fn zim_SQLite3_prepare(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(return_value, php_sqlite3_stmt_entry);
+    object_init_ex(return_value, php_sqlite3_stmt_entry.get());
     stmt_obj = php_sqlite3_stmt_from_obj((*return_value).value.obj as *mut zend_object);
     (*stmt_obj).db_obj = db_obj;
     zval_addref_p(object as *mut zval);
@@ -1850,7 +1846,7 @@ pub unsafe fn zim_SQLite3_query(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    object_init_ex(&raw mut stmt, php_sqlite3_stmt_entry);
+    object_init_ex(&raw mut stmt, php_sqlite3_stmt_entry.get());
     stmt_obj = php_sqlite3_stmt_from_obj(stmt.value.obj as *mut zend_object);
     (*stmt_obj).db_obj = db_obj;
     zval_addref_p(object as *mut zval);
@@ -1873,7 +1869,7 @@ pub unsafe fn zim_SQLite3_query(
         return;
     }
     (*stmt_obj).initialised = true_0 != 0;
-    object_init_ex(return_value, php_sqlite3_result_entry);
+    object_init_ex(return_value, php_sqlite3_result_entry.get());
     result = php_sqlite3_result_from_obj((*return_value).value.obj as *mut zend_object);
     (*result).db_obj = db_obj;
     (*result).stmt_obj = stmt_obj;
@@ -3200,7 +3196,7 @@ pub unsafe fn zim_SQLite3_backup(
         (*execute_data).This.u2.num_args,
         b"O|pp\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut destination_zval,
-        php_sqlite3_sc_entry,
+        php_sqlite3_sc_entry.get(),
         &raw mut source_dbname,
         &raw mut source_dbname_length,
         &raw mut destination_dbname,
@@ -4428,7 +4424,7 @@ pub unsafe fn zim_SQLite3Stmt_execute(
         match return_code {
             SQLITE_ROW | SQLITE_DONE => {
                 sqlite3_reset((*stmt_obj).stmt);
-                object_init_ex(return_value, php_sqlite3_result_entry);
+                object_init_ex(return_value, php_sqlite3_result_entry.get());
                 result = php_sqlite3_result_from_obj((*return_value).value.obj as *mut zend_object);
                 (*result).is_prepared_statement = true_0 != 0;
                 (*result).db_obj = (*stmt_obj).db_obj;
@@ -4471,7 +4467,7 @@ pub unsafe fn zim_SQLite3Stmt___construct(
         (*execute_data).This.u2.num_args,
         b"OS\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut db_zval,
-        php_sqlite3_sc_entry,
+        php_sqlite3_sc_entry.get(),
         &raw mut sql,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -5639,7 +5635,7 @@ pub unsafe fn zm_startup_sqlite3(
             type_0,
         );
     }
-    php_sqlite3_exception_ce = register_class_SQLite3Exception(zend_ce_exception);
+    php_sqlite3_exception_ce.set(register_class_SQLite3Exception(zend_ce_exception));
     memcpy(
         &raw mut sqlite3_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -5663,35 +5659,35 @@ pub unsafe fn zm_startup_sqlite3(
         php_sqlite3_get_gc
            ,
     );
-    php_sqlite3_sc_entry = register_class_SQLite3();
-    (*php_sqlite3_sc_entry).c2rust_unnamed_0.create_object = Some(
+    php_sqlite3_sc_entry.set(register_class_SQLite3());
+    (*php_sqlite3_sc_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_sqlite3_object_new,
     )
        ;
-    (*php_sqlite3_sc_entry).default_object_handlers = &raw mut sqlite3_object_handlers;
+    (*php_sqlite3_sc_entry.get()).default_object_handlers = &raw mut sqlite3_object_handlers;
     sqlite3_stmt_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     sqlite3_stmt_object_handlers.clone_obj = None;
     sqlite3_stmt_object_handlers.free_obj =
         Some(php_sqlite3_stmt_object_free_storage);
-    php_sqlite3_stmt_entry = register_class_SQLite3Stmt();
-    (*php_sqlite3_stmt_entry).c2rust_unnamed_0.create_object = Some(
+    php_sqlite3_stmt_entry.set(register_class_SQLite3Stmt());
+    (*php_sqlite3_stmt_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_sqlite3_stmt_object_new
            ,
     )
        ;
-    (*php_sqlite3_stmt_entry).default_object_handlers = &raw mut sqlite3_stmt_object_handlers;
+    (*php_sqlite3_stmt_entry.get()).default_object_handlers = &raw mut sqlite3_stmt_object_handlers;
     sqlite3_result_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     sqlite3_result_object_handlers.clone_obj = None;
     sqlite3_result_object_handlers.free_obj = Some(
         php_sqlite3_result_object_free_storage,
     );
-    php_sqlite3_result_entry = register_class_SQLite3Result();
-    (*php_sqlite3_result_entry).c2rust_unnamed_0.create_object = Some(
+    php_sqlite3_result_entry.set(register_class_SQLite3Result());
+    (*php_sqlite3_result_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_sqlite3_result_object_new
            ,
     )
        ;
-    (*php_sqlite3_result_entry).default_object_handlers = &raw mut sqlite3_result_object_handlers;
+    (*php_sqlite3_result_entry.get()).default_object_handlers = &raw mut sqlite3_result_object_handlers;
     register_sqlite3_symbols(module_number);
     return SUCCESS;
 }

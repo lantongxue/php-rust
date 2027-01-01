@@ -850,9 +850,9 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-pub static mut xsl_xsltprocessor_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+pub static xsl_xsltprocessor_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut xsl_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1316,12 +1316,12 @@ pub unsafe fn zm_startup_xsl(
         xsl_objects_unset_property
            ,
     );
-    xsl_xsltprocessor_class_entry = register_class_XSLTProcessor();
-    (*xsl_xsltprocessor_class_entry).c2rust_unnamed_0.create_object = Some(
+    xsl_xsltprocessor_class_entry.set(register_class_XSLTProcessor());
+    (*xsl_xsltprocessor_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         xsl_objects_new
            ,
     );
-    (*xsl_xsltprocessor_class_entry).default_object_handlers = &raw mut xsl_object_handlers;
+    (*xsl_xsltprocessor_class_entry.get()).default_object_handlers = &raw mut xsl_object_handlers;
     // Round 532: process-global libxslt registrations, Once
     // (see fixup note); class + constants register per request.
     static XSL_LIBXSLT_REGISTER_DONE: ::core::sync::atomic::AtomicBool =

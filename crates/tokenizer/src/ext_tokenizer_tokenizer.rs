@@ -796,8 +796,8 @@ unsafe fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
 }
 use php_zend_helpers::zend_arena_destroy;
 
-static mut php_token_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static php_token_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 pub static mut tokenizer_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
@@ -1466,7 +1466,7 @@ pub unsafe fn zm_startup_tokenizer(
 ) -> zend_result {
     register_tokenizer_data_symbols(module_number);
     register_tokenizer_symbols(module_number);
-    php_token_ce = register_class_PhpToken(zend_ce_stringable);
+    php_token_ce.set(register_class_PhpToken(zend_ce_stringable));
     return SUCCESS;
 }
 pub unsafe fn zm_info_tokenizer(mut zend_module: *mut zend_module_entry) {

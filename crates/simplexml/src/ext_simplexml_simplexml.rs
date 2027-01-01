@@ -719,12 +719,12 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-pub static mut ce_SimpleXMLIterator: *mut zend_class_entry = ::core::ptr::null::<
+pub static ce_SimpleXMLIterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut ce_SimpleXMLElement: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static ce_SimpleXMLElement: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 
 unsafe fn sxe_unlink_node(mut node: xmlNodePtr) {
     xmlUnlinkNode(node);
@@ -1450,7 +1450,7 @@ unsafe fn sxe_prop_dim_write(
                 current_block_69 = 4216521074440650966;
             }
             IS_OBJECT => {
-                if (*(*value).value.obj).ce == ce_SimpleXMLElement {
+                if (*(*value).value.obj).ce == ce_SimpleXMLElement.get() {
                     let mut zval_copy: zval = _zval_struct {
                         value: _zend_value { lval: 0 },
                         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4617,7 +4617,7 @@ unsafe fn php_sxe_find_fptr_count(
             &raw mut (*ce).function_table,
             *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
         ) as *mut zend_function;
-        if (*fptr_count).common.scope != ce_SimpleXMLElement {
+        if (*fptr_count).common.scope != ce_SimpleXMLElement.get() {
             return fptr_count;
         }
     }
@@ -4657,7 +4657,7 @@ pub unsafe fn zif_simplexml_load_file(
     let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
     let mut ns: *mut zend_string = zend_empty_string as *mut zend_string;
     let mut options: zend_long = 0 as zend_long;
-    let mut ce: *mut zend_class_entry = ce_SimpleXMLElement;
+    let mut ce: *mut zend_class_entry = ce_SimpleXMLElement.get();
     let mut fptr_count: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut isprefix: bool = false;
     if zend_parse_parameters(
@@ -4724,7 +4724,7 @@ pub unsafe fn zif_simplexml_load_file(
         return;
     }
     if php_zend_type_core::ptr_is_absent(ce.is_null()) {
-        ce = ce_SimpleXMLElement;
+        ce = ce_SimpleXMLElement.get();
         fptr_count = ::core::ptr::null_mut::<zend_function>();
     } else {
         fptr_count = php_sxe_find_fptr_count(ce);
@@ -4758,7 +4758,7 @@ pub unsafe fn zif_simplexml_load_string(
     let mut docp: xmlDocPtr = ::core::ptr::null_mut::<xmlDoc>();
     let mut ns: *mut zend_string = zend_empty_string as *mut zend_string;
     let mut options: zend_long = 0 as zend_long;
-    let mut ce: *mut zend_class_entry = ce_SimpleXMLElement;
+    let mut ce: *mut zend_class_entry = ce_SimpleXMLElement.get();
     let mut fptr_count: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut isprefix: bool = false;
     if zend_parse_parameters(
@@ -4845,7 +4845,7 @@ pub unsafe fn zif_simplexml_load_string(
         return;
     }
     if php_zend_type_core::ptr_is_absent(ce.is_null()) {
-        ce = ce_SimpleXMLElement;
+        ce = ce_SimpleXMLElement.get();
         fptr_count = ::core::ptr::null_mut::<zend_function>();
     } else {
         fptr_count = php_sxe_find_fptr_count(ce);
@@ -5358,7 +5358,7 @@ pub unsafe fn zif_simplexml_import_dom(
         php_libxml_node_object,
     >();
     let mut nodep: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
-    let mut ce: *mut zend_class_entry = ce_SimpleXMLElement;
+    let mut ce: *mut zend_class_entry = ce_SimpleXMLElement.get();
     let mut fptr_count: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -5406,7 +5406,7 @@ pub unsafe fn zif_simplexml_import_dom(
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         if php_zend_type_core::ptr_is_absent(ce.is_null()) {
-            ce = ce_SimpleXMLElement;
+            ce = ce_SimpleXMLElement.get();
             fptr_count = ::core::ptr::null_mut::<zend_function>();
         } else {
             fptr_count = php_sxe_find_fptr_count(ce);
@@ -5493,16 +5493,16 @@ pub unsafe fn zm_startup_simplexml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    ce_SimpleXMLElement = register_class_SimpleXMLElement(
+    ce_SimpleXMLElement.set(register_class_SimpleXMLElement(
         zend_ce_stringable,
         zend_ce_countable,
         spl_ce_RecursiveIterator,
-    );
-    (*ce_SimpleXMLElement).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*ce_SimpleXMLElement.get()).c2rust_unnamed_0.create_object = Some(
         sxe_object_new,
     );
-    (*ce_SimpleXMLElement).default_object_handlers = &raw mut sxe_object_handlers;
-    (*ce_SimpleXMLElement).get_iterator = Some(
+    (*ce_SimpleXMLElement.get()).default_object_handlers = &raw mut sxe_object_handlers;
+    (*ce_SimpleXMLElement.get()).get_iterator = Some(
         php_sxe_get_iterator
            ,
     )
@@ -5574,9 +5574,9 @@ pub unsafe fn zm_startup_simplexml(
         sxe_get_gc
            ,
     );
-    ce_SimpleXMLIterator = register_class_SimpleXMLIterator(ce_SimpleXMLElement);
+    ce_SimpleXMLIterator.set(register_class_SimpleXMLIterator(ce_SimpleXMLElement.get()));
     php_libxml_register_export(
-        ce_SimpleXMLElement,
+        ce_SimpleXMLElement.get(),
         Some(
             simplexml_export_node
                ,
@@ -5588,7 +5588,7 @@ pub unsafe fn zm_shutdown_simplexml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    ce_SimpleXMLElement = ::core::ptr::null_mut::<zend_class_entry>();
+    ce_SimpleXMLElement.set(::core::ptr::null_mut::<zend_class_entry>());
     return SUCCESS;
 }
 pub unsafe fn zm_info_simplexml(mut zend_module: *mut zend_module_entry) {

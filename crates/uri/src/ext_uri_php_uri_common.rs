@@ -534,7 +534,7 @@ pub unsafe fn php_uri_property_read_helper(
             return;
         }
         zend_throw_exception_ex(
-            php_uri_ce_error,
+            php_uri_ce_error.get(),
             0 as zend_long,
             b"The %s component cannot be retrieved\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(get_known_string_by_property_name

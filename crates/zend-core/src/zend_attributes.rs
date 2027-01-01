@@ -570,24 +570,15 @@ use php_zend_helpers::zend_vm_stack_free_call_frame_ex;
 
 use php_zend_helpers::zend_vm_stack_free_call_frame;
 
-pub static mut zend_ce_attribute: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_return_type_will_change_attribute: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_allow_dynamic_properties: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_sensitive_parameter: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_sensitive_parameter_value: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_override: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_deprecated: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_nodiscard: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_delayed_target_validation: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_attribute: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static zend_ce_return_type_will_change_attribute: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static zend_ce_allow_dynamic_properties: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static zend_ce_sensitive_parameter: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static zend_ce_sensitive_parameter_value: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static zend_ce_override: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static zend_ce_deprecated: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static zend_ce_nodiscard: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+pub static zend_ce_delayed_target_validation: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut attributes_object_handlers_sensitive_parameter_value: zend_object_handlers =
     _zend_object_handlers {
         offset: 0,
@@ -866,7 +857,7 @@ pub unsafe fn zend_sensitive_parameter_value_init(
     mut value: *mut zval,
 ) {
     zend_update_property_ex(
-        zend_ce_sensitive_parameter_value,
+        zend_ce_sensitive_parameter_value.get(),
         obj,
         *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
@@ -1103,7 +1094,7 @@ pub unsafe fn zim_Deprecated___construct(
         value.u1.type_info = IS_NULL as uint32_t;
     }
     zend_update_property_ex(
-        zend_ce_deprecated,
+        zend_ce_deprecated.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
@@ -1126,7 +1117,7 @@ pub unsafe fn zim_Deprecated___construct(
         value.u1.type_info = IS_NULL as uint32_t;
     }
     zend_update_property_ex(
-        zend_ce_deprecated,
+        zend_ce_deprecated.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
             as *mut zend_string,
@@ -1239,7 +1230,7 @@ pub unsafe fn zim_NoDiscard___construct(
         value.u1.type_info = IS_NULL as uint32_t;
     }
     zend_update_property_ex(
-        zend_ce_nodiscard,
+        zend_ce_nodiscard.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
@@ -2228,7 +2219,7 @@ pub unsafe fn zend_mark_internal_attribute(
         if !((crate::zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             attr = (*_z).value.ptr as *mut zend_attribute;
-            if zend_string_equals((*attr).name, (*zend_ce_attribute).name) {
+            if zend_string_equals((*attr).name, (*zend_ce_attribute.get()).name) {
                 internal_attr = (if true {
                     __zend_malloc(::core::mem::size_of::<zend_internal_attribute>() as size_t)
                 } else if false {
@@ -2402,24 +2393,24 @@ pub unsafe fn zend_register_attribute_ce() {
         Some(free_internal_attribute),
         true,
     );
-    zend_ce_attribute = register_class_Attribute();
-    attr = zend_mark_internal_attribute(zend_ce_attribute);
+    zend_ce_attribute.set(register_class_Attribute());
+    attr = zend_mark_internal_attribute(zend_ce_attribute.get());
     (*attr).validator = Some(
         validate_attribute
            ,
     )
        ;
-    zend_ce_return_type_will_change_attribute = register_class_ReturnTypeWillChange();
-    zend_mark_internal_attribute(zend_ce_return_type_will_change_attribute);
-    zend_ce_allow_dynamic_properties = register_class_AllowDynamicProperties();
-    attr = zend_mark_internal_attribute(zend_ce_allow_dynamic_properties);
+    zend_ce_return_type_will_change_attribute.set(register_class_ReturnTypeWillChange());
+    zend_mark_internal_attribute(zend_ce_return_type_will_change_attribute.get());
+    zend_ce_allow_dynamic_properties.set(register_class_AllowDynamicProperties());
+    attr = zend_mark_internal_attribute(zend_ce_allow_dynamic_properties.get());
     (*attr).validator = Some(
         validate_allow_dynamic_properties
            ,
     )
        ;
-    zend_ce_sensitive_parameter = register_class_SensitiveParameter();
-    zend_mark_internal_attribute(zend_ce_sensitive_parameter);
+    zend_ce_sensitive_parameter.set(register_class_SensitiveParameter());
+    zend_mark_internal_attribute(zend_ce_sensitive_parameter.get());
     memcpy(
         &raw mut attributes_object_handlers_sensitive_parameter_value as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2429,27 +2420,27 @@ pub unsafe fn zend_register_attribute_ce() {
         attributes_sensitive_parameter_value_get_properties_for
            ,
     );
-    zend_ce_sensitive_parameter_value = register_class_SensitiveParameterValue();
-    (*zend_ce_sensitive_parameter_value).default_object_handlers =
+    zend_ce_sensitive_parameter_value.set(register_class_SensitiveParameterValue());
+    (*zend_ce_sensitive_parameter_value.get()).default_object_handlers =
         &raw mut attributes_object_handlers_sensitive_parameter_value;
-    zend_ce_override = register_class_Override();
-    zend_mark_internal_attribute(zend_ce_override);
-    zend_ce_deprecated = register_class_Deprecated();
-    attr = zend_mark_internal_attribute(zend_ce_deprecated);
+    zend_ce_override.set(register_class_Override());
+    zend_mark_internal_attribute(zend_ce_override.get());
+    zend_ce_deprecated.set(register_class_Deprecated());
+    attr = zend_mark_internal_attribute(zend_ce_deprecated.get());
     (*attr).validator = Some(
         validate_deprecated
            ,
     )
        ;
-    zend_ce_nodiscard = register_class_NoDiscard();
-    attr = zend_mark_internal_attribute(zend_ce_nodiscard);
+    zend_ce_nodiscard.set(register_class_NoDiscard());
+    attr = zend_mark_internal_attribute(zend_ce_nodiscard.get());
     (*attr).validator = Some(
         validate_nodiscard
            ,
     )
        ;
-    zend_ce_delayed_target_validation = register_class_DelayedTargetValidation();
-    attr = zend_mark_internal_attribute(zend_ce_delayed_target_validation);
+    zend_ce_delayed_target_validation.set(register_class_DelayedTargetValidation());
+    attr = zend_mark_internal_attribute(zend_ce_delayed_target_validation.get());
 }
 pub unsafe fn zend_attributes_shutdown() {
     zend_hash_destroy(&raw mut internal_attributes);

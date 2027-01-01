@@ -845,28 +845,28 @@ pub unsafe fn zif_spl_classes(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     spl_add_classes(
-        spl_ce_AppendIterator,
+        spl_ce_AppendIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_ArrayIterator,
+        spl_ce_ArrayIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_ArrayObject,
+        spl_ce_ArrayObject.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_BadFunctionCallException,
+        spl_ce_BadFunctionCallException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -880,63 +880,63 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_CachingIterator,
+        spl_ce_CachingIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_CallbackFilterIterator,
+        spl_ce_CallbackFilterIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_DirectoryIterator,
+        spl_ce_DirectoryIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_DomainException,
+        spl_ce_DomainException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_EmptyIterator,
+        spl_ce_EmptyIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_FilesystemIterator,
+        spl_ce_FilesystemIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_FilterIterator,
+        spl_ce_FilterIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_GlobIterator,
+        spl_ce_GlobIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_InfiniteIterator,
+        spl_ce_InfiniteIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -950,105 +950,105 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_IteratorIterator,
+        spl_ce_IteratorIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_LengthException,
+        spl_ce_LengthException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_LimitIterator,
+        spl_ce_LimitIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_LogicException,
+        spl_ce_LogicException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_MultipleIterator,
+        spl_ce_MultipleIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_NoRewindIterator,
+        spl_ce_NoRewindIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OuterIterator,
+        spl_ce_OuterIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OutOfBoundsException,
+        spl_ce_OutOfBoundsException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OutOfRangeException,
+        spl_ce_OutOfRangeException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OverflowException,
+        spl_ce_OverflowException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_ParentIterator,
+        spl_ce_ParentIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RangeException,
+        spl_ce_RangeException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveArrayIterator,
+        spl_ce_RecursiveArrayIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveCachingIterator,
+        spl_ce_RecursiveCachingIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveCallbackFilterIterator,
+        spl_ce_RecursiveCallbackFilterIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -1062,7 +1062,7 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveFilterIterator,
+        spl_ce_RecursiveFilterIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -1083,14 +1083,14 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveRegexIterator,
+        spl_ce_RecursiveRegexIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveTreeIterator,
+        spl_ce_RecursiveTreeIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -1111,14 +1111,14 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SeekableIterator,
+        spl_ce_SeekableIterator.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplDoublyLinkedList,
+        spl_ce_SplDoublyLinkedList.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -1132,91 +1132,91 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplFileObject,
+        spl_ce_SplFileObject.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplFixedArray,
+        spl_ce_SplFixedArray.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplHeap,
+        spl_ce_SplHeap.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplMinHeap,
+        spl_ce_SplMinHeap.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplMaxHeap,
+        spl_ce_SplMaxHeap.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplObjectStorage,
+        spl_ce_SplObjectStorage.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplObserver,
+        spl_ce_SplObserver.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplPriorityQueue,
+        spl_ce_SplPriorityQueue.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplQueue,
+        spl_ce_SplQueue.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplStack,
+        spl_ce_SplStack.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplSubject,
+        spl_ce_SplSubject.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplTempFileObject,
+        spl_ce_SplTempFileObject.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_UnderflowException,
+        spl_ce_UnderflowException.get(),
         return_value,
         false,
         0 as ::core::ffi::c_int,
@@ -2728,28 +2728,28 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     spl_add_classes(
-        spl_ce_AppendIterator,
+        spl_ce_AppendIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_ArrayIterator,
+        spl_ce_ArrayIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_ArrayObject,
+        spl_ce_ArrayObject.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_BadFunctionCallException,
+        spl_ce_BadFunctionCallException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -2763,63 +2763,63 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_CachingIterator,
+        spl_ce_CachingIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_CallbackFilterIterator,
+        spl_ce_CallbackFilterIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_DirectoryIterator,
+        spl_ce_DirectoryIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_DomainException,
+        spl_ce_DomainException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_EmptyIterator,
+        spl_ce_EmptyIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_FilesystemIterator,
+        spl_ce_FilesystemIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_FilterIterator,
+        spl_ce_FilterIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_GlobIterator,
+        spl_ce_GlobIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_InfiniteIterator,
+        spl_ce_InfiniteIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -2833,105 +2833,105 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_IteratorIterator,
+        spl_ce_IteratorIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_LengthException,
+        spl_ce_LengthException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_LimitIterator,
+        spl_ce_LimitIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_LogicException,
+        spl_ce_LogicException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_MultipleIterator,
+        spl_ce_MultipleIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_NoRewindIterator,
+        spl_ce_NoRewindIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OuterIterator,
+        spl_ce_OuterIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OutOfBoundsException,
+        spl_ce_OutOfBoundsException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OutOfRangeException,
+        spl_ce_OutOfRangeException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OverflowException,
+        spl_ce_OverflowException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_ParentIterator,
+        spl_ce_ParentIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RangeException,
+        spl_ce_RangeException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveArrayIterator,
+        spl_ce_RecursiveArrayIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveCachingIterator,
+        spl_ce_RecursiveCachingIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveCallbackFilterIterator,
+        spl_ce_RecursiveCallbackFilterIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -2945,7 +2945,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveFilterIterator,
+        spl_ce_RecursiveFilterIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -2966,14 +2966,14 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveRegexIterator,
+        spl_ce_RecursiveRegexIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveTreeIterator,
+        spl_ce_RecursiveTreeIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -2994,14 +2994,14 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SeekableIterator,
+        spl_ce_SeekableIterator.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplDoublyLinkedList,
+        spl_ce_SplDoublyLinkedList.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -3015,91 +3015,91 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplFileObject,
+        spl_ce_SplFileObject.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplFixedArray,
+        spl_ce_SplFixedArray.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplHeap,
+        spl_ce_SplHeap.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplMinHeap,
+        spl_ce_SplMinHeap.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplMaxHeap,
+        spl_ce_SplMaxHeap.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplObjectStorage,
+        spl_ce_SplObjectStorage.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplObserver,
+        spl_ce_SplObserver.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplPriorityQueue,
+        spl_ce_SplPriorityQueue.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplQueue,
+        spl_ce_SplQueue.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplStack,
+        spl_ce_SplStack.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplSubject,
+        spl_ce_SplSubject.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplTempFileObject,
+        spl_ce_SplTempFileObject.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_UnderflowException,
+        spl_ce_UnderflowException.get(),
         &raw mut list,
         false,
         1 as ::core::ffi::c_int,
@@ -3154,28 +3154,28 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
     (*__z_0).value.arr = __arr_0 as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     spl_add_classes(
-        spl_ce_AppendIterator,
+        spl_ce_AppendIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_ArrayIterator,
+        spl_ce_ArrayIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_ArrayObject,
+        spl_ce_ArrayObject.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_BadFunctionCallException,
+        spl_ce_BadFunctionCallException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3189,63 +3189,63 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_CachingIterator,
+        spl_ce_CachingIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_CallbackFilterIterator,
+        spl_ce_CallbackFilterIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_DirectoryIterator,
+        spl_ce_DirectoryIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_DomainException,
+        spl_ce_DomainException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_EmptyIterator,
+        spl_ce_EmptyIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_FilesystemIterator,
+        spl_ce_FilesystemIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_FilterIterator,
+        spl_ce_FilterIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_GlobIterator,
+        spl_ce_GlobIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_InfiniteIterator,
+        spl_ce_InfiniteIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3259,105 +3259,105 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_IteratorIterator,
+        spl_ce_IteratorIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_LengthException,
+        spl_ce_LengthException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_LimitIterator,
+        spl_ce_LimitIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_LogicException,
+        spl_ce_LogicException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_MultipleIterator,
+        spl_ce_MultipleIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_NoRewindIterator,
+        spl_ce_NoRewindIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OuterIterator,
+        spl_ce_OuterIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OutOfBoundsException,
+        spl_ce_OutOfBoundsException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OutOfRangeException,
+        spl_ce_OutOfRangeException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_OverflowException,
+        spl_ce_OverflowException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_ParentIterator,
+        spl_ce_ParentIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RangeException,
+        spl_ce_RangeException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveArrayIterator,
+        spl_ce_RecursiveArrayIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveCachingIterator,
+        spl_ce_RecursiveCachingIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveCallbackFilterIterator,
+        spl_ce_RecursiveCallbackFilterIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3371,7 +3371,7 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveFilterIterator,
+        spl_ce_RecursiveFilterIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3392,14 +3392,14 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveRegexIterator,
+        spl_ce_RecursiveRegexIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_RecursiveTreeIterator,
+        spl_ce_RecursiveTreeIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3420,14 +3420,14 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SeekableIterator,
+        spl_ce_SeekableIterator.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplDoublyLinkedList,
+        spl_ce_SplDoublyLinkedList.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
@@ -3441,91 +3441,91 @@ pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplFileObject,
+        spl_ce_SplFileObject.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplFixedArray,
+        spl_ce_SplFixedArray.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplHeap,
+        spl_ce_SplHeap.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplMinHeap,
+        spl_ce_SplMinHeap.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplMaxHeap,
+        spl_ce_SplMaxHeap.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplObjectStorage,
+        spl_ce_SplObjectStorage.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplObserver,
+        spl_ce_SplObserver.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplPriorityQueue,
+        spl_ce_SplPriorityQueue.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplQueue,
+        spl_ce_SplQueue.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplStack,
+        spl_ce_SplStack.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplSubject,
+        spl_ce_SplSubject.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_SplTempFileObject,
+        spl_ce_SplTempFileObject.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
     );
     spl_add_classes(
-        spl_ce_UnderflowException,
+        spl_ce_UnderflowException.get(),
         &raw mut list,
         false,
         -(1 as ::core::ffi::c_int),

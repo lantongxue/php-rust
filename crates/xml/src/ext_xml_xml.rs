@@ -955,8 +955,8 @@ pub static mut xml_globals: zend_xml_globals = _zend_xml_globals {
     default_encoding: ::core::ptr::null::<XML_Char>() as *mut XML_Char,
 };
 pub const XML_MAXLEVEL: ::core::ffi::c_int = 255 as ::core::ffi::c_int;
-static mut xml_parser_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static xml_parser_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static mut xml_parser_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1174,12 +1174,12 @@ pub unsafe fn zm_startup_xml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    xml_parser_ce = register_class_XMLParser();
-    (*xml_parser_ce).c2rust_unnamed_0.create_object = Some(
+    xml_parser_ce.set(register_class_XMLParser());
+    (*xml_parser_ce.get()).c2rust_unnamed_0.create_object = Some(
         xml_parser_create_object
            ,
     );
-    (*xml_parser_ce).default_object_handlers = &raw mut xml_parser_object_handlers;
+    (*xml_parser_ce.get()).default_object_handlers = &raw mut xml_parser_object_handlers;
     memcpy(
         &raw mut xml_parser_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -2964,7 +2964,7 @@ unsafe fn php_xml_parser_create_impl(
         ns_param = b":\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char;
     }
-    object_init_ex(return_value, xml_parser_ce);
+    object_init_ex(return_value, xml_parser_ce.get());
     parser = xml_parser_from_obj((*return_value).value.obj as *mut zend_object);
     (*parser).parser = php_XML_ParserCreate_MM(
         if php_zend_type_core::value_is_nonzero(auto_detect) { ::core::ptr::null_mut::<XML_Char>() } else { encoding },
@@ -3047,7 +3047,7 @@ pub unsafe fn zif_xml_set_object(
         (*execute_data).This.u2.num_args,
         b"Oo\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
         &raw mut mythis,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -3410,7 +3410,7 @@ pub unsafe fn zif_xml_set_element_handler(
         (*execute_data).This.u2.num_args,
         b"OF!F!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
         &raw mut start_fci,
         &raw mut start_fcc,
         &raw mut end_fci,
@@ -3426,7 +3426,7 @@ pub unsafe fn zif_xml_set_element_handler(
             (*execute_data).This.u2.num_args,
             b"OF!S\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut pind,
-            xml_parser_ce,
+            xml_parser_ce.get(),
             &raw mut start_fci,
             &raw mut start_fcc,
             &raw mut end_method_name,
@@ -3462,7 +3462,7 @@ pub unsafe fn zif_xml_set_element_handler(
             (*execute_data).This.u2.num_args,
             b"OS!F!\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut pind,
-            xml_parser_ce,
+            xml_parser_ce.get(),
             &raw mut start_method_name,
             &raw mut end_fci,
             &raw mut end_fcc,
@@ -3498,7 +3498,7 @@ pub unsafe fn zif_xml_set_element_handler(
             (*execute_data).This.u2.num_args,
             b"OS!S\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut pind,
-            xml_parser_ce,
+            xml_parser_ce.get(),
             &raw mut start_method_name,
             &raw mut end_method_name,
         ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
@@ -3544,7 +3544,7 @@ pub unsafe fn zif_xml_set_element_handler(
                 (*execute_data).This.u2.num_args,
                 b"Ozz\0" as *const u8 as *const ::core::ffi::c_char,
                 &raw mut pind,
-                xml_parser_ce,
+                xml_parser_ce.get(),
                 &raw mut dummy_start,
                 &raw mut dummy_end,
             ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -3635,7 +3635,7 @@ unsafe fn php_xml_set_handler_parse_callable(
         (*execute_data).This.u2.num_args,
         b"OF!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
         &raw mut handler_fci,
         &raw mut handler_fcc,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
@@ -3654,7 +3654,7 @@ unsafe fn php_xml_set_handler_parse_callable(
         (*execute_data).This.u2.num_args,
         b"OS\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
         &raw mut method_name,
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
@@ -3685,7 +3685,7 @@ unsafe fn php_xml_set_handler_parse_callable(
             (*execute_data).This.u2.num_args,
             b"Oz\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut pind,
-            xml_parser_ce,
+            xml_parser_ce.get(),
             &raw mut dummy,
         ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
         {
@@ -4037,7 +4037,7 @@ pub unsafe fn zif_xml_parse(
         (*execute_data).This.u2.num_args,
         b"Os|b\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
         &raw mut data,
         &raw mut data_len,
         &raw mut isFinal,
@@ -4074,7 +4074,7 @@ pub unsafe fn zif_xml_parse_into_struct(
         (*execute_data).This.u2.num_args,
         b"Osz|z\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
         &raw mut data,
         &raw mut data_len,
         &raw mut xdata,
@@ -4167,7 +4167,7 @@ pub unsafe fn zif_xml_get_error_code(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -4216,7 +4216,7 @@ pub unsafe fn zif_xml_get_current_line_number(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -4236,7 +4236,7 @@ pub unsafe fn zif_xml_get_current_column_number(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -4256,7 +4256,7 @@ pub unsafe fn zif_xml_get_current_byte_index(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -4276,7 +4276,7 @@ pub unsafe fn zif_xml_parser_free(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -4306,7 +4306,7 @@ pub unsafe fn zif_xml_parser_set_option(
         (*execute_data).This.u2.num_args,
         b"Olz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
         &raw mut opt,
         &raw mut value,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -4401,7 +4401,7 @@ pub unsafe fn zif_xml_parser_get_option(
         (*execute_data).This.u2.num_args,
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut pind,
-        xml_parser_ce,
+        xml_parser_ce.get(),
         &raw mut opt,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {

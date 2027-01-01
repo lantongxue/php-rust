@@ -14810,7 +14810,7 @@ pub unsafe fn get_sdl(
     }
     match current_block {
         13678349939556791712 => {
-            if instanceof_function((*(*this_ptr).value.obj).ce, soap_class_entry) {
+            if instanceof_function((*(*this_ptr).value.obj).ce, soap_class_entry.get()) {
                 tmp = (&raw mut (*(*this_ptr).value.obj).properties_table as *mut zval)
                     .offset(23 as ::core::ffi::c_int as isize) as *mut zval as *mut zval;
                 if zval_get_type(tmp) as ::core::ffi::c_int == IS_RESOURCE {

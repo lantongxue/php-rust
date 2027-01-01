@@ -622,9 +622,9 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-static mut xmlwriter_class_entry_ce: *mut zend_class_entry = ::core::ptr::null::<
+static xmlwriter_class_entry_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut xmlwriter_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -870,7 +870,7 @@ unsafe fn php_xmlwriter_string_arg(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -936,7 +936,7 @@ unsafe fn php_xmlwriter_end(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -979,7 +979,7 @@ pub unsafe fn zif_xmlwriter_set_indent(
         }),
         b"Ob\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut indent,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -1076,7 +1076,7 @@ pub unsafe fn zif_xmlwriter_start_attribute_ns(
         }),
         b"Os!ss!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut prefix,
         &raw mut prefix_len,
         &raw mut name,
@@ -1155,7 +1155,7 @@ pub unsafe fn zif_xmlwriter_write_attribute(
         }),
         b"Oss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
         &raw mut content,
@@ -1239,7 +1239,7 @@ pub unsafe fn zif_xmlwriter_write_attribute_ns(
         }),
         b"Os!ss!s\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut prefix,
         &raw mut prefix_len,
         &raw mut name,
@@ -1340,7 +1340,7 @@ pub unsafe fn zif_xmlwriter_start_element_ns(
         }),
         b"Os!ss!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut prefix,
         &raw mut prefix_len,
         &raw mut name,
@@ -1445,7 +1445,7 @@ pub unsafe fn zif_xmlwriter_write_element(
         }),
         b"Os|s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
         &raw mut content,
@@ -1538,7 +1538,7 @@ pub unsafe fn zif_xmlwriter_write_element_ns(
         }),
         b"Os!ss!|s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut prefix,
         &raw mut prefix_len,
         &raw mut name,
@@ -1662,7 +1662,7 @@ pub unsafe fn zif_xmlwriter_write_pi(
         }),
         b"Oss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
         &raw mut content,
@@ -1726,7 +1726,7 @@ pub unsafe fn zif_xmlwriter_start_cdata(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1823,7 +1823,7 @@ pub unsafe fn zif_xmlwriter_start_comment(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -1904,7 +1904,7 @@ pub unsafe fn zif_xmlwriter_start_document(
         }),
         b"O|s!p!s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut version,
         &raw mut version_len,
         &raw mut enc,
@@ -1977,7 +1977,7 @@ pub unsafe fn zif_xmlwriter_start_dtd(
         }),
         b"Os|s!s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
         &raw mut pubid,
@@ -2059,7 +2059,7 @@ pub unsafe fn zif_xmlwriter_write_dtd(
         }),
         b"Os|s!s!s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
         &raw mut pubid,
@@ -2151,7 +2151,7 @@ pub unsafe fn zif_xmlwriter_write_dtd_element(
         }),
         b"Oss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
         &raw mut content,
@@ -2255,7 +2255,7 @@ pub unsafe fn zif_xmlwriter_write_dtd_attlist(
         }),
         b"Oss\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
         &raw mut content,
@@ -2328,7 +2328,7 @@ pub unsafe fn zif_xmlwriter_start_dtd_entity(
         }),
         b"Osb\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
         &raw mut isparm,
@@ -2429,7 +2429,7 @@ pub unsafe fn zif_xmlwriter_write_dtd_entity(
         }),
         b"Oss|bs!s!s!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut name,
         &raw mut name_len,
         &raw mut content,
@@ -2556,7 +2556,7 @@ pub unsafe fn zif_xmlwriter_open_uri(
         return;
     } else {
         ze_obj = php_xmlwriter_fetch_object(
-            xmlwriter_object_new(xmlwriter_class_entry_ce),
+            xmlwriter_object_new(xmlwriter_class_entry_ce.get()),
         );
         (*ze_obj).ptr = ptr;
         (*ze_obj).output = ::core::ptr::null_mut::<smart_str>();
@@ -2841,7 +2841,7 @@ pub unsafe fn zif_xmlwriter_open_memory(
         return;
     } else {
         ze_obj = php_xmlwriter_fetch_object(
-            xmlwriter_object_new(xmlwriter_class_entry_ce),
+            xmlwriter_object_new(xmlwriter_class_entry_ce.get()),
         );
         (*ze_obj).ptr = ptr;
         (*ze_obj).output = output;
@@ -3032,7 +3032,7 @@ unsafe fn php_xmlwriter_flush(
         }),
         b"O|b\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut self_0,
-        xmlwriter_class_entry_ce,
+        xmlwriter_class_entry_ce.get(),
         &raw mut empty,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -3128,12 +3128,12 @@ pub unsafe fn zm_startup_xmlwriter(
         xmlwriter_object_dtor,
     );
     xmlwriter_object_handlers.clone_obj = None;
-    xmlwriter_class_entry_ce = register_class_XMLWriter();
-    (*xmlwriter_class_entry_ce).c2rust_unnamed_0.create_object = Some(
+    xmlwriter_class_entry_ce.set(register_class_XMLWriter());
+    (*xmlwriter_class_entry_ce.get()).c2rust_unnamed_0.create_object = Some(
         xmlwriter_object_new
            ,
     );
-    (*xmlwriter_class_entry_ce).default_object_handlers = &raw mut xmlwriter_object_handlers;
+    (*xmlwriter_class_entry_ce.get()).default_object_handlers = &raw mut xmlwriter_object_handlers;
     return SUCCESS;
 }
 pub unsafe fn zm_info_xmlwriter(mut zend_module: *mut zend_module_entry) {

@@ -1133,10 +1133,10 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-static mut tidy_ce_node: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
-static mut tidy_ce_doc: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+static tidy_ce_node: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
+static tidy_ce_doc: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static mut tidy_object_handlers_doc: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1395,7 +1395,7 @@ unsafe fn tidy_create_node_object(
     mut ptdoc: *mut PHPTidyDoc,
     mut node: TidyNode,
 ) {
-    object_init_ex(zv, tidy_ce_node);
+    object_init_ex(zv, tidy_ce_node.get());
     let mut newobj: *mut PHPTidyObj = php_tidy_fetch_object(
         (*zv).value.obj as *mut zend_object,
     );
@@ -2328,7 +2328,7 @@ unsafe fn tidy_doc_update_properties(mut obj: *mut PHPTidyObj) {
     tidySaveBuffer((*(*obj).ptdoc).doc, &raw mut output);
     if php_zend_type_core::value_is_nonzero(output.size) {
         zend_update_property_stringl(
-            tidy_ce_doc,
+            tidy_ce_doc.get(),
             &raw mut (*obj).std,
             b"value\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
@@ -2340,7 +2340,7 @@ unsafe fn tidy_doc_update_properties(mut obj: *mut PHPTidyObj) {
     tidyBufFree(&raw mut output);
     if (*(*(*obj).ptdoc).errbuf).size != 0 {
         zend_update_property_stringl(
-            tidy_ce_doc,
+            tidy_ce_doc.get(),
             &raw mut (*obj).std,
             b"errorBuffer\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
@@ -2384,7 +2384,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
     tidyBufInit(&raw mut buf);
     tidyNodeGetText((*(*obj).ptdoc).doc, (*obj).node, &raw mut buf);
     zend_update_property_stringl(
-        tidy_ce_node,
+        tidy_ce_node.get(),
         &raw mut (*obj).std,
         b"value\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
@@ -2400,7 +2400,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
     tidyBufFree(&raw mut buf);
     name = tidyNodeGetName((*obj).node) as *const ::core::ffi::c_char;
     zend_update_property_string(
-        tidy_ce_node,
+        tidy_ce_node.get(),
         &raw mut (*obj).std,
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -2412,7 +2412,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
         },
     );
     zend_update_property_long(
-        tidy_ce_node,
+        tidy_ce_node.get(),
         &raw mut (*obj).std,
         b"type\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -2420,7 +2420,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
         tidyNodeGetType((*obj).node) as zend_long,
     );
     zend_update_property_long(
-        tidy_ce_node,
+        tidy_ce_node.get(),
         &raw mut (*obj).std,
         b"line\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -2428,7 +2428,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
         tidyNodeLine((*obj).node) as zend_long,
     );
     zend_update_property_long(
-        tidy_ce_node,
+        tidy_ce_node.get(),
         &raw mut (*obj).std,
         b"column\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
@@ -2436,7 +2436,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
         tidyNodeColumn((*obj).node) as zend_long,
     );
     zend_update_property_bool(
-        tidy_ce_node,
+        tidy_ce_node.get(),
         &raw mut (*obj).std,
         b"proprietary\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
@@ -2446,7 +2446,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
     match tidyNodeGetType((*obj).node) as ::core::ffi::c_uint {
         0 | 1 | 4 | 2 => {
             zend_update_property_null(
-                tidy_ce_node,
+                tidy_ce_node.get(),
                 &raw mut (*obj).std,
                 b"id\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
@@ -2455,7 +2455,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
         }
         _ => {
             zend_update_property_long(
-                tidy_ce_node,
+                tidy_ce_node.get(),
                 &raw mut (*obj).std,
                 b"id\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
@@ -2503,7 +2503,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
         attribute.u1.type_info = IS_NULL as uint32_t;
     }
     zend_update_property(
-        tidy_ce_node,
+        tidy_ce_node.get(),
         &raw mut (*obj).std,
         b"attribute\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
@@ -2538,7 +2538,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
         children.u1.type_info = IS_NULL as uint32_t;
     }
     zend_update_property(
-        tidy_ce_node,
+        tidy_ce_node.get(),
         &raw mut (*obj).std,
         b"child\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
@@ -2595,7 +2595,7 @@ unsafe fn php_tidy_create_node(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -2877,8 +2877,8 @@ pub unsafe fn zm_startup_tidy(
     // per-request MINIT; the tidy ini table (2 entries:
     // tidy.default_config, tidy.clean_output) registers Once
     // in the harness INI_INIT, like the other extensions.
-    tidy_ce_doc = register_class_tidy();
-    (*tidy_ce_doc).c2rust_unnamed_0.create_object = Some(
+    tidy_ce_doc.set(register_class_tidy());
+    (*tidy_ce_doc.get()).c2rust_unnamed_0.create_object = Some(
         tidy_object_new_doc
            ,
     );
@@ -2888,8 +2888,8 @@ pub unsafe fn zm_startup_tidy(
         ::core::mem::size_of::<zend_object_handlers>() as size_t,
     );
     tidy_object_handlers_doc.clone_obj = None;
-    tidy_ce_node = register_class_tidyNode();
-    (*tidy_ce_node).c2rust_unnamed_0.create_object = Some(
+    tidy_ce_node.set(register_class_tidyNode());
+    (*tidy_ce_node.get()).c2rust_unnamed_0.create_object = Some(
         tidy_object_new_node
            ,
     );
@@ -3317,7 +3317,7 @@ pub unsafe fn zif_tidy_parse_string(
         );
         return;
     }
-    object_init_ex(return_value, tidy_ce_doc);
+    object_init_ex(return_value, tidy_ce_doc.get());
     obj = php_tidy_fetch_object((*return_value).value.obj as *mut zend_object);
     if php_tidy_apply_config((*(*obj).ptdoc).doc, options_str, options_ht, 2 as uint32_t)
         as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
@@ -3346,7 +3346,7 @@ pub unsafe fn zif_tidy_get_error_buffer(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -3391,7 +3391,7 @@ pub unsafe fn zif_tidy_get_output(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -3633,7 +3633,7 @@ pub unsafe fn zif_tidy_parse_file(
         );
         return;
     }
-    object_init_ex(return_value, tidy_ce_doc);
+    object_init_ex(return_value, tidy_ce_doc.get());
     obj = php_tidy_fetch_object((*return_value).value.obj as *mut zend_object);
     if php_tidy_apply_config((*(*obj).ptdoc).doc, options_str, options_ht, 2 as uint32_t)
         as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
@@ -3662,7 +3662,7 @@ pub unsafe fn zif_tidy_clean_repair(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -3704,7 +3704,7 @@ pub unsafe fn zif_tidy_diagnose(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -3765,7 +3765,7 @@ pub unsafe fn zif_tidy_get_opt_doc(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
         &raw mut optname,
         &raw mut optname_len,
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
@@ -3829,7 +3829,7 @@ pub unsafe fn zif_tidy_get_config(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -3891,7 +3891,7 @@ pub unsafe fn zif_tidy_get_status(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -3918,7 +3918,7 @@ pub unsafe fn zif_tidy_get_html_ver(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -3953,7 +3953,7 @@ pub unsafe fn zif_tidy_is_xhtml(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -3992,7 +3992,7 @@ pub unsafe fn zif_tidy_is_xml(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -4031,7 +4031,7 @@ pub unsafe fn zif_tidy_error_count(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -4058,7 +4058,7 @@ pub unsafe fn zif_tidy_warning_count(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -4085,7 +4085,7 @@ pub unsafe fn zif_tidy_access_count(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -4112,7 +4112,7 @@ pub unsafe fn zif_tidy_config_count(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -4148,7 +4148,7 @@ pub unsafe fn zif_tidy_getopt(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        tidy_ce_doc,
+        tidy_ce_doc.get(),
         &raw mut optname,
         &raw mut optname_len,
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int

@@ -949,9 +949,9 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-static mut sodium_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
+static sodium_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 #[inline(always)]
 unsafe fn zend_string_checked_alloc(
     mut len: size_t,
@@ -1128,8 +1128,8 @@ pub unsafe fn zm_startup_sodium(
             b"sodium_init()\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    sodium_exception_ce = register_class_SodiumException(zend_ce_exception);
-    (*sodium_exception_ce).c2rust_unnamed_0.create_object = Some(
+    sodium_exception_ce.set(register_class_SodiumException(zend_ce_exception));
+    (*sodium_exception_ce.get()).c2rust_unnamed_0.create_object = Some(
         sodium_exception_create_object
            ,
     );
@@ -1187,7 +1187,7 @@ pub unsafe fn zif_sodium_memzero(
     }
     if zval_get_type(buf_zv) as ::core::ffi::c_int != IS_STRING {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"a PHP string is required\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1229,7 +1229,7 @@ pub unsafe fn zif_sodium_increment(
     }
     if zval_get_type(val_zv) as ::core::ffi::c_int != IS_STRING {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"a PHP string is required\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1271,7 +1271,7 @@ pub unsafe fn zif_sodium_add(
     }
     if zval_get_type(val_zv) as ::core::ffi::c_int != IS_STRING {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"PHP strings are required\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1283,7 +1283,7 @@ pub unsafe fn zif_sodium_add(
     val_len = (*(*val_zv).value.str_0).len;
     if val_len != addv_len {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"and argument #2 ($string_2) must have the same length\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1318,7 +1318,7 @@ pub unsafe fn zif_sodium_memcmp(
     }
     if len1 != len2 {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"and argument #2 ($string_2) must have the same length\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1360,7 +1360,7 @@ pub unsafe fn zif_sodium_crypto_shorthash(
     }
     if key_len != crypto_shorthash_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SHORTHASH_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1380,7 +1380,7 @@ pub unsafe fn zif_sodium_crypto_shorthash(
     {
         zend_string_efree(hash as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1426,7 +1426,7 @@ pub unsafe fn zif_sodium_crypto_secretbox(
     }
     if nonce_len != crypto_secretbox_NONCEBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SECRETBOX_NONCEBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1435,7 +1435,7 @@ pub unsafe fn zif_sodium_crypto_secretbox(
     }
     if key_len != crypto_secretbox_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_SECRETBOX_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1444,7 +1444,7 @@ pub unsafe fn zif_sodium_crypto_secretbox(
     }
     if ZSTR_MAX_LEN.wrapping_sub(msg_len) <= crypto_secretbox_MACBYTES as size_t {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1465,7 +1465,7 @@ pub unsafe fn zif_sodium_crypto_secretbox(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1512,7 +1512,7 @@ pub unsafe fn zif_sodium_crypto_secretbox_open(
     }
     if nonce_len != crypto_secretbox_NONCEBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SECRETBOX_NONCEBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1521,7 +1521,7 @@ pub unsafe fn zif_sodium_crypto_secretbox_open(
     }
     if key_len != crypto_secretbox_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_SECRETBOX_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1590,7 +1590,7 @@ pub unsafe fn zif_sodium_crypto_generichash(
         || hash_len > crypto_generichash_BYTES_MAX as zend_long
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"unsupported output length\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1601,7 +1601,7 @@ pub unsafe fn zif_sodium_crypto_generichash(
             || key_len > crypto_generichash_KEYBYTES_MAX as size_t)
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"unsupported key length\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1620,7 +1620,7 @@ pub unsafe fn zif_sodium_crypto_generichash(
     {
         zend_string_efree(hash as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1663,7 +1663,7 @@ pub unsafe fn zif_sodium_crypto_generichash_init(
         || hash_len > crypto_generichash_BYTES_MAX as zend_long
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"unsupported output length\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1674,7 +1674,7 @@ pub unsafe fn zif_sodium_crypto_generichash_init(
             || key_len > crypto_generichash_KEYBYTES_MAX as size_t)
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"unsupported key length\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1693,7 +1693,7 @@ pub unsafe fn zif_sodium_crypto_generichash_init(
     ) != 0 as ::core::ffi::c_int
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1755,7 +1755,7 @@ pub unsafe fn zif_sodium_crypto_generichash_update(
     }
     if zval_get_type(state_zv) as ::core::ffi::c_int != IS_STRING {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be a reference to a state\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1768,7 +1768,7 @@ pub unsafe fn zif_sodium_crypto_generichash_update(
     state_len = (*(*state_zv).value.str_0).len;
     if state_len != ::core::mem::size_of::<crypto_generichash_state>() as usize {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"incorrect state length\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1790,7 +1790,7 @@ pub unsafe fn zif_sodium_crypto_generichash_update(
             ::core::mem::size_of::<crypto_generichash_state>() as size_t,
         );
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1837,7 +1837,7 @@ pub unsafe fn zif_sodium_crypto_generichash_final(
     }
     if zval_get_type(state_zv) as ::core::ffi::c_int != IS_STRING {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be a reference to a state\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1850,7 +1850,7 @@ pub unsafe fn zif_sodium_crypto_generichash_final(
     state_len = (*(*state_zv).value.str_0).len;
     if state_len != ::core::mem::size_of::<crypto_generichash_state>() as usize {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"incorrect state length\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1860,7 +1860,7 @@ pub unsafe fn zif_sodium_crypto_generichash_final(
         || hash_len > crypto_generichash_BYTES_MAX as zend_long
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"unsupported output length\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1885,7 +1885,7 @@ pub unsafe fn zif_sodium_crypto_generichash_final(
         );
         zend_string_efree(hash as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1934,7 +1934,7 @@ pub unsafe fn zif_sodium_crypto_box_keypair(
     {
         zend_string_efree(keypair as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -1969,7 +1969,7 @@ pub unsafe fn zif_sodium_crypto_box_seed_keypair(
     }
     if seed_len != crypto_box_SEEDBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_SEEDBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1990,7 +1990,7 @@ pub unsafe fn zif_sodium_crypto_box_seed_keypair(
     {
         zend_string_efree(keypair as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2031,7 +2031,7 @@ pub unsafe fn zif_sodium_crypto_box_keypair_from_secretkey_and_publickey(
     }
     if secretkey_len != crypto_box_SECRETKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_SECRETKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2040,7 +2040,7 @@ pub unsafe fn zif_sodium_crypto_box_keypair_from_secretkey_and_publickey(
     }
     if publickey_len != crypto_box_PUBLICKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_PUBLICKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2097,7 +2097,7 @@ pub unsafe fn zif_sodium_crypto_box_secretkey(
         != crypto_box_SECRETKEYBYTES.wrapping_add(crypto_box_PUBLICKEYBYTES) as size_t
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2149,7 +2149,7 @@ pub unsafe fn zif_sodium_crypto_box_publickey(
         != crypto_box_SECRETKEYBYTES.wrapping_add(crypto_box_PUBLICKEYBYTES) as size_t
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2199,7 +2199,7 @@ pub unsafe fn zif_sodium_crypto_box_publickey_from_secretkey(
     }
     if secretkey_len != crypto_box_SECRETKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_SECRETKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2266,7 +2266,7 @@ pub unsafe fn zif_sodium_crypto_box(
     }
     if nonce_len != crypto_box_NONCEBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_NONCEBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2277,7 +2277,7 @@ pub unsafe fn zif_sodium_crypto_box(
         != crypto_box_SECRETKEYBYTES.wrapping_add(crypto_box_PUBLICKEYBYTES) as size_t
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2288,7 +2288,7 @@ pub unsafe fn zif_sodium_crypto_box(
     publickey = keypair.offset(crypto_box_SECRETKEYBYTES as isize);
     if ZSTR_MAX_LEN.wrapping_sub(msg_len) <= crypto_box_MACBYTES as size_t {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2310,7 +2310,7 @@ pub unsafe fn zif_sodium_crypto_box(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2363,7 +2363,7 @@ pub unsafe fn zif_sodium_crypto_box_open(
     }
     if nonce_len != crypto_box_NONCEBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_NONCEBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2374,7 +2374,7 @@ pub unsafe fn zif_sodium_crypto_box_open(
         != crypto_box_SECRETKEYBYTES.wrapping_add(crypto_box_PUBLICKEYBYTES) as size_t
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2442,7 +2442,7 @@ pub unsafe fn zif_sodium_crypto_box_seal(
     }
     if publickey_len != crypto_box_PUBLICKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_PUBLICKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2451,7 +2451,7 @@ pub unsafe fn zif_sodium_crypto_box_seal(
     }
     if ZSTR_MAX_LEN.wrapping_sub(msg_len) <= crypto_box_SEALBYTES as size_t {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2471,7 +2471,7 @@ pub unsafe fn zif_sodium_crypto_box_seal(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2520,7 +2520,7 @@ pub unsafe fn zif_sodium_crypto_box_seal_open(
         != crypto_box_SECRETKEYBYTES.wrapping_add(crypto_box_PUBLICKEYBYTES) as size_t
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_BOX_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2590,7 +2590,7 @@ pub unsafe fn zif_sodium_crypto_sign_keypair(
     {
         zend_string_efree(keypair as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2625,7 +2625,7 @@ pub unsafe fn zif_sodium_crypto_sign_seed_keypair(
     }
     if seed_len != crypto_sign_SEEDBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_SEEDBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2646,7 +2646,7 @@ pub unsafe fn zif_sodium_crypto_sign_seed_keypair(
     {
         zend_string_efree(keypair as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2687,7 +2687,7 @@ pub unsafe fn zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey(
     }
     if secretkey_len != crypto_sign_SECRETKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_SECRETKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2696,7 +2696,7 @@ pub unsafe fn zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey(
     }
     if publickey_len != crypto_sign_PUBLICKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2751,7 +2751,7 @@ pub unsafe fn zif_sodium_crypto_sign_publickey_from_secretkey(
     }
     if secretkey_len != crypto_sign_SECRETKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_SECRETKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2770,7 +2770,7 @@ pub unsafe fn zif_sodium_crypto_sign_publickey_from_secretkey(
     {
         zend_string_efree(publickey as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2811,7 +2811,7 @@ pub unsafe fn zif_sodium_crypto_sign_secretkey(
         != crypto_sign_SECRETKEYBYTES.wrapping_add(crypto_sign_PUBLICKEYBYTES) as size_t
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2863,7 +2863,7 @@ pub unsafe fn zif_sodium_crypto_sign_publickey(
         != crypto_sign_SECRETKEYBYTES.wrapping_add(crypto_sign_PUBLICKEYBYTES) as size_t
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2922,7 +2922,7 @@ pub unsafe fn zif_sodium_crypto_sign(
     }
     if secretkey_len != crypto_sign_SECRETKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_SECRETKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2931,7 +2931,7 @@ pub unsafe fn zif_sodium_crypto_sign(
     }
     if ZSTR_MAX_LEN.wrapping_sub(msg_len) <= crypto_sign_BYTES as size_t {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2951,7 +2951,7 @@ pub unsafe fn zif_sodium_crypto_sign(
     {
         zend_string_efree(msg_signed as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -2962,7 +2962,7 @@ pub unsafe fn zif_sodium_crypto_sign(
     {
         zend_string_efree(msg_signed as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3005,7 +3005,7 @@ pub unsafe fn zif_sodium_crypto_sign_open(
     }
     if publickey_len != crypto_sign_PUBLICKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3015,7 +3015,7 @@ pub unsafe fn zif_sodium_crypto_sign_open(
     msg_len = msg_signed_len;
     if msg_len >= ZSTR_MAX_LEN {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3039,7 +3039,7 @@ pub unsafe fn zif_sodium_crypto_sign_open(
     {
         zend_string_efree(msg as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3081,7 +3081,7 @@ pub unsafe fn zif_sodium_crypto_sign_detached(
     }
     if secretkey_len != crypto_sign_SECRETKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_SECRETKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3109,7 +3109,7 @@ pub unsafe fn zif_sodium_crypto_sign_detached(
     {
         zend_string_efree(signature as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"signature creation failed\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3120,7 +3120,7 @@ pub unsafe fn zif_sodium_crypto_sign_detached(
     {
         zend_string_efree(signature as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"signature has a bogus size\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3166,7 +3166,7 @@ pub unsafe fn zif_sodium_crypto_sign_verify_detached(
     }
     if signature_len != crypto_sign_BYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_BYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3175,7 +3175,7 @@ pub unsafe fn zif_sodium_crypto_sign_verify_detached(
     }
     if publickey_len != crypto_sign_PUBLICKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3223,7 +3223,7 @@ pub unsafe fn zif_sodium_crypto_stream(
     }
     if php_zend_type_core::value_is_nonpositive(ciphertext_len) || ciphertext_len as size_t >= ZSTR_MAX_LEN {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3231,7 +3231,7 @@ pub unsafe fn zif_sodium_crypto_stream(
     }
     if nonce_len != crypto_stream_NONCEBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_NONCEBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3240,7 +3240,7 @@ pub unsafe fn zif_sodium_crypto_stream(
     }
     if key_len != crypto_stream_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3261,7 +3261,7 @@ pub unsafe fn zif_sodium_crypto_stream(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3308,7 +3308,7 @@ pub unsafe fn zif_sodium_crypto_stream_xor(
     }
     if nonce_len != crypto_stream_NONCEBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_NONCEBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3317,7 +3317,7 @@ pub unsafe fn zif_sodium_crypto_stream_xor(
     }
     if key_len != crypto_stream_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3338,7 +3338,7 @@ pub unsafe fn zif_sodium_crypto_stream_xor(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3380,7 +3380,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20(
     }
     if php_zend_type_core::value_is_nonpositive(ciphertext_len) || ciphertext_len as size_t >= ZSTR_MAX_LEN {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3388,7 +3388,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20(
     }
     if nonce_len != crypto_stream_xchacha20_NONCEBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_XCHACHA20_NONCEBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -3397,7 +3397,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20(
     }
     if key_len != crypto_stream_xchacha20_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_XCHACHA20_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3418,7 +3418,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20(
     {
         zend_string_free(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3465,7 +3465,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor(
     }
     if nonce_len != crypto_stream_xchacha20_NONCEBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_XCHACHA20_NONCEBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -3474,7 +3474,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor(
     }
     if key_len != crypto_stream_xchacha20_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_XCHACHA20_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3494,7 +3494,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor(
     {
         zend_string_free(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3543,7 +3543,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor_ic(
     }
     if nonce_len != crypto_stream_xchacha20_NONCEBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_XCHACHA20_NONCEBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -3552,7 +3552,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor_ic(
     }
     if key_len != crypto_stream_xchacha20_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_STREAM_XCHACHA20_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3573,7 +3573,7 @@ pub unsafe fn zif_sodium_crypto_stream_xchacha20_xor_ic(
     {
         zend_string_free(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3623,7 +3623,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     }
     if php_zend_type_core::value_is_nonpositive(hash_len) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3631,7 +3631,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     }
     if hash_len >= 0xffffffff as zend_long {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"is too large\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3639,7 +3639,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     }
     if passwd_len >= 0xffffffff as ::core::ffi::c_uint as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3647,7 +3647,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     }
     if php_zend_type_core::value_is_nonpositive(opslimit) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3655,7 +3655,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     }
     if php_zend_type_core::value_is_nonpositive(memlimit) || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             5 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3666,7 +3666,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
         && alg != crypto_pwhash_ALG_DEFAULT as zend_long
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"unsupported password hashing algorithm\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -3681,7 +3681,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     }
     if salt_len != crypto_pwhash_SALTBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_PWHASH_SALTBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3690,7 +3690,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     }
     if !crate::sodium_core::limit_valid(opslimit, crypto_pwhash_OPSLIMIT_MIN as zend_long) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be greater than or equal to %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3700,7 +3700,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     }
     if !crate::sodium_core::limit_valid(memlimit, crypto_pwhash_MEMLIMIT_MIN as zend_long) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             5 as uint32_t,
             b"must be greater than or equal to %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3740,7 +3740,7 @@ pub unsafe fn zif_sodium_crypto_pwhash(
     if ret != 0 as ::core::ffi::c_int {
         zend_string_efree(hash as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3779,7 +3779,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_str(
     }
     if php_zend_type_core::value_is_nonpositive(opslimit) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3787,7 +3787,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_str(
     }
     if php_zend_type_core::value_is_nonpositive(memlimit) || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3795,7 +3795,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_str(
     }
     if passwd_len >= 0xffffffff as ::core::ffi::c_uint as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3809,7 +3809,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_str(
     }
     if !crate::sodium_core::limit_valid(opslimit, crypto_pwhash_OPSLIMIT_MIN as zend_long) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be greater than or equal to %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3819,7 +3819,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_str(
     }
     if !crate::sodium_core::limit_valid(memlimit, crypto_pwhash_MEMLIMIT_MIN as zend_long) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be greater than or equal to %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -3841,7 +3841,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_str(
     {
         zend_string_efree(hash_str as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -3916,7 +3916,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_str_verify(
     }
     if passwd_len >= 0xffffffff as ::core::ffi::c_uint as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3975,7 +3975,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
             > 0x1fffffffe0 as ::core::ffi::c_ulonglong
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3983,7 +3983,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     }
     if php_zend_type_core::value_is_nonpositive(opslimit) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -3991,7 +3991,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     }
     if php_zend_type_core::value_is_nonpositive(memlimit) || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             5 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4005,7 +4005,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     }
     if salt_len != crypto_pwhash_scryptsalsa208sha256_SALTBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_PWHASH_SCRYPTSALSA208SHA256_SALTBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4014,7 +4014,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     }
     if !crate::sodium_core::limit_valid(opslimit, crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE as zend_long) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be greater than or equal to %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4024,7 +4024,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     }
     if !crate::sodium_core::limit_valid(memlimit, crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE as zend_long) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             5 as uint32_t,
             b"must be greater than or equal to %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4046,7 +4046,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     {
         zend_string_efree(hash as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4084,7 +4084,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
     }
     if php_zend_type_core::value_is_nonpositive(opslimit) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4092,7 +4092,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
     }
     if php_zend_type_core::value_is_nonpositive(memlimit) || memlimit as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4106,7 +4106,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
     }
     if !crate::sodium_core::limit_valid(opslimit, crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE as zend_long) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be greater than or equal to %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4116,7 +4116,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
     }
     if !crate::sodium_core::limit_valid(memlimit, crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE as zend_long) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be greater than or equal to %d\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4139,7 +4139,7 @@ pub unsafe fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
     {
         zend_string_efree(hash_str as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4270,7 +4270,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_encrypt(
     }
     if npub_len != crypto_aead_aes256gcm_NPUBBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_AES256GCM_NPUBBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4279,7 +4279,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_encrypt(
     }
     if secretkey_len != crypto_aead_aes256gcm_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_AES256GCM_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4288,7 +4288,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_encrypt(
     }
     if ZSTR_MAX_LEN.wrapping_sub(msg_len) <= crypto_aead_aes256gcm_ABYTES as size_t {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4303,7 +4303,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_encrypt(
             .wrapping_sub(crypto_aead_aes256gcm_ABYTES as ::core::ffi::c_ulonglong)
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"message too long for a single key\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -4328,7 +4328,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_encrypt(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4340,7 +4340,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_encrypt(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4395,7 +4395,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_decrypt(
     }
     if npub_len != crypto_aead_aes256gcm_NPUBBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_AES256GCM_NPUBBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4404,7 +4404,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_decrypt(
     }
     if secretkey_len != crypto_aead_aes256gcm_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_AES256GCM_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -4424,7 +4424,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_decrypt(
             )
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4433,7 +4433,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_decrypt(
     msg_len = ciphertext_len;
     if msg_len >= ZSTR_MAX_LEN {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4461,7 +4461,7 @@ pub unsafe fn zif_sodium_crypto_aead_aes256gcm_decrypt(
     {
         zend_string_efree(msg as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4516,7 +4516,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
     }
     if npub_len != crypto_aead_chacha20poly1305_NPUBBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_NPUBBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4525,7 +4525,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
     }
     if secretkey_len != crypto_aead_chacha20poly1305_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_KEYBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4536,7 +4536,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
         <= crypto_aead_chacha20poly1305_ABYTES as size_t
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4560,7 +4560,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4572,7 +4572,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4627,7 +4627,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
     }
     if npub_len != crypto_aead_chacha20poly1305_NPUBBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_NPUBBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4636,7 +4636,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
     }
     if secretkey_len != crypto_aead_chacha20poly1305_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_KEYBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4650,7 +4650,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
     msg_len = ciphertext_len;
     if msg_len >= ZSTR_MAX_LEN {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4678,7 +4678,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
     {
         zend_string_efree(msg as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4733,7 +4733,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
     }
     if npub_len != crypto_aead_chacha20poly1305_IETF_NPUBBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4742,7 +4742,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
     }
     if secretkey_len != crypto_aead_chacha20poly1305_IETF_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_KEYBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4753,7 +4753,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
         <= crypto_aead_chacha20poly1305_IETF_ABYTES as size_t
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4765,7 +4765,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
             .wrapping_sub(64 as ::core::ffi::c_ulonglong)
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"message too long for a single key\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -4791,7 +4791,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4803,7 +4803,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4858,7 +4858,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
     }
     if npub_len != crypto_aead_chacha20poly1305_IETF_NPUBBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_NPUBBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4867,7 +4867,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
     }
     if secretkey_len != crypto_aead_chacha20poly1305_IETF_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_CHACHA20POLY1305_IETF_KEYBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4877,7 +4877,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
     msg_len = ciphertext_len;
     if msg_len >= ZSTR_MAX_LEN {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4896,7 +4896,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
             .wrapping_sub(64 as ::core::ffi::c_ulonglong)
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"message too long for a single key\0" as *const u8
                 as *const ::core::ffi::c_char,
             0 as zend_long,
@@ -4925,7 +4925,7 @@ pub unsafe fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
     {
         zend_string_efree(msg as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -4980,7 +4980,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
     }
     if npub_len != crypto_aead_xchacha20poly1305_IETF_NPUBBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NPUBBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -4989,7 +4989,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
     }
     if secretkey_len != crypto_aead_xchacha20poly1305_IETF_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_KEYBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -5000,7 +5000,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
         <= crypto_aead_xchacha20poly1305_IETF_ABYTES as size_t
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5025,7 +5025,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5037,7 +5037,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
     {
         zend_string_efree(ciphertext as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5092,7 +5092,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
     }
     if npub_len != crypto_aead_xchacha20poly1305_IETF_NPUBBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_NPUBBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -5101,7 +5101,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
     }
     if secretkey_len != crypto_aead_xchacha20poly1305_IETF_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF_KEYBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -5117,7 +5117,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
         >= ZSTR_MAX_LEN
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5132,7 +5132,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
             .wrapping_sub(64 as ::core::ffi::c_ulonglong)
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5160,7 +5160,7 @@ pub unsafe fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
     {
         zend_string_efree(msg as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5196,7 +5196,7 @@ pub unsafe fn zif_sodium_bin2hex(
     }
     if bin_len >= ZSTR_MAX_LEN.wrapping_div(2 as size_t) {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5265,7 +5265,7 @@ pub unsafe fn zif_sodium_hex2bin(
     {
         zend_string_efree(bin as *mut zend_string);
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be a valid hexadecimal string\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5275,7 +5275,7 @@ pub unsafe fn zif_sodium_hex2bin(
     if bin_real_len >= ZSTR_MAX_LEN || bin_real_len > bin_len {
         zend_string_efree(bin as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5313,7 +5313,7 @@ pub unsafe fn zif_sodium_bin2base64(
     }
     if !crate::sodium_core::valid_base64_variant(variant) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be a valid base64 variant identifier\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5324,7 +5324,7 @@ pub unsafe fn zif_sodium_bin2base64(
         Some(len) => len,
         None => {
             zend_throw_exception(
-                sodium_exception_ce,
+                sodium_exception_ce.get(),
                 b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
                 0 as zend_long,
             );
@@ -5384,7 +5384,7 @@ pub unsafe fn zif_sodium_base642bin(
     }
     if !crate::sodium_core::valid_base64_variant(variant) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be a valid base64 variant identifier\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5410,7 +5410,7 @@ pub unsafe fn zif_sodium_base642bin(
     {
         zend_string_efree(bin as *mut zend_string);
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be a valid base64 string\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -5419,7 +5419,7 @@ pub unsafe fn zif_sodium_base642bin(
     if bin_real_len >= ZSTR_MAX_LEN || bin_real_len > bin_len {
         zend_string_efree(bin as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5460,7 +5460,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult(
     }
     if n_len != crypto_scalarmult_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SCALARMULT_SCALARBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5469,7 +5469,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult(
     }
     if p_len != crypto_scalarmult_BYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SCALARMULT_BYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5488,7 +5488,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult(
     {
         zend_string_efree(q as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5528,7 +5528,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255(
     }
     if n_len != crypto_scalarmult_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SCALARMULT_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -5537,7 +5537,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255(
     }
     if p_len != crypto_scalarmult_ristretto255_BYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SCALARMULT_RISTRETTO255_BYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -5556,7 +5556,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255(
     {
         zend_string_efree(q as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"Result is identity element\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5591,7 +5591,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255_base(
     }
     if n_len != crypto_scalarmult_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SCALARMULT_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -5609,7 +5609,7 @@ pub unsafe fn zif_sodium_crypto_scalarmult_ristretto255_base(
     {
         zend_string_efree(q as *mut zend_string);
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must not be zero\0" as *const u8 as *const ::core::ffi::c_char,
             0 as ::core::ffi::c_int,
@@ -5651,7 +5651,7 @@ pub unsafe fn zif_sodium_crypto_kx_seed_keypair(
     }
     if seed_len != crypto_kx_SEEDBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_KX_SEEDBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5676,7 +5676,7 @@ pub unsafe fn zif_sodium_crypto_kx_seed_keypair(
     if crypto_scalarmult_base(pk, sk) != 0 as ::core::ffi::c_int {
         zend_string_efree(keypair as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5728,7 +5728,7 @@ pub unsafe fn zif_sodium_crypto_kx_keypair(
     if crypto_scalarmult_base(pk, sk) != 0 as ::core::ffi::c_int {
         zend_string_efree(keypair as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -5768,7 +5768,7 @@ pub unsafe fn zif_sodium_crypto_kx_secretkey(
     }
     if keypair_len != (crypto_kx_SECRETKEYBYTES + crypto_kx_PUBLICKEYBYTES) as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_KX_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5818,7 +5818,7 @@ pub unsafe fn zif_sodium_crypto_kx_publickey(
     }
     if keypair_len != (crypto_kx_SECRETKEYBYTES + crypto_kx_PUBLICKEYBYTES) as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_KX_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5884,7 +5884,7 @@ pub unsafe fn zif_sodium_crypto_kx_client_session_keys(
     }
     if keypair_len != (crypto_kx_SECRETKEYBYTES + crypto_kx_PUBLICKEYBYTES) as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_KX_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5893,7 +5893,7 @@ pub unsafe fn zif_sodium_crypto_kx_client_session_keys(
     }
     if server_pk_len != crypto_kx_PUBLICKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_KX_PUBLICKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5908,7 +5908,7 @@ pub unsafe fn zif_sodium_crypto_kx_client_session_keys(
         != 0 as ::core::ffi::c_int
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -6010,7 +6010,7 @@ pub unsafe fn zif_sodium_crypto_kx_server_session_keys(
     }
     if keypair_len != (crypto_kx_SECRETKEYBYTES + crypto_kx_PUBLICKEYBYTES) as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_KX_KEYPAIRBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6019,7 +6019,7 @@ pub unsafe fn zif_sodium_crypto_kx_server_session_keys(
     }
     if client_pk_len != crypto_kx_PUBLICKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_KX_PUBLICKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6034,7 +6034,7 @@ pub unsafe fn zif_sodium_crypto_kx_server_session_keys(
         != 0 as ::core::ffi::c_int
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -6126,7 +6126,7 @@ pub unsafe fn zif_sodium_crypto_auth(
     }
     if key_len != crypto_auth_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_AUTH_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6144,7 +6144,7 @@ pub unsafe fn zif_sodium_crypto_auth(
     {
         zend_string_efree(mac as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -6194,7 +6194,7 @@ pub unsafe fn zif_sodium_crypto_auth_verify(
     }
     if key_len != crypto_auth_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_AUTH_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6203,7 +6203,7 @@ pub unsafe fn zif_sodium_crypto_auth_verify(
     }
     if mac_len != crypto_auth_BYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_AUTH_BYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6243,7 +6243,7 @@ pub unsafe fn zif_sodium_crypto_sign_ed25519_sk_to_curve25519(
     }
     if eddsakey_len != crypto_sign_SECRETKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_SECRETKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6261,7 +6261,7 @@ pub unsafe fn zif_sodium_crypto_sign_ed25519_sk_to_curve25519(
     {
         zend_string_efree(ecdhkey as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"conversion failed\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -6300,7 +6300,7 @@ pub unsafe fn zif_sodium_crypto_sign_ed25519_pk_to_curve25519(
     }
     if eddsakey_len != crypto_sign_PUBLICKEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6318,7 +6318,7 @@ pub unsafe fn zif_sodium_crypto_sign_ed25519_pk_to_curve25519(
     {
         zend_string_efree(ecdhkey as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"conversion failed\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -6362,7 +6362,7 @@ pub unsafe fn zif_sodium_compare(
     }
     if len1 != len2 {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"and argument #2 ($string_2) must have the same length\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6730,7 +6730,7 @@ pub unsafe fn zif_sodium_crypto_kdf_derive_from_key(
     }
     if crate::sodium_core::kdf_subkey_len_error(subkey_len, crypto_kdf_BYTES_MIN as zend_long, crypto_kdf_BYTES_MAX as zend_long, ZSTR_MAX_LEN) == 1 {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be greater than or equal to SODIUM_CRYPTO_KDF_BYTES_MIN\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -6739,7 +6739,7 @@ pub unsafe fn zif_sodium_crypto_kdf_derive_from_key(
     }
     if crate::sodium_core::kdf_subkey_len_error(subkey_len, crypto_kdf_BYTES_MIN as zend_long, crypto_kdf_BYTES_MAX as zend_long, ZSTR_MAX_LEN) == 2 {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be less than or equal to SODIUM_CRYPTO_KDF_BYTES_MAX\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6748,7 +6748,7 @@ pub unsafe fn zif_sodium_crypto_kdf_derive_from_key(
     }
     if !crate::sodium_core::limit_valid(subkey_id, 0) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6757,7 +6757,7 @@ pub unsafe fn zif_sodium_crypto_kdf_derive_from_key(
     }
     if ctx_len != crypto_kdf_CONTEXTBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             3 as uint32_t,
             b"must be SODIUM_CRYPTO_KDF_CONTEXTBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6766,7 +6766,7 @@ pub unsafe fn zif_sodium_crypto_kdf_derive_from_key(
     }
     if key_len != crypto_kdf_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be SODIUM_CRYPTO_KDF_KEYBYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6835,7 +6835,7 @@ pub unsafe fn zif_sodium_pad(
     }
     if php_zend_type_core::value_is_nonpositive(blocksize) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -6843,7 +6843,7 @@ pub unsafe fn zif_sodium_pad(
     }
     if blocksize as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"is too large\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -6860,7 +6860,7 @@ pub unsafe fn zif_sodium_pad(
     }
     if (SIZE_MAX as size_t).wrapping_sub(unpadded_len) <= xpadlen {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"input is too large\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -6903,7 +6903,7 @@ pub unsafe fn zif_sodium_pad(
     {
         zend_string_efree(padded as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -6947,7 +6947,7 @@ pub unsafe fn zif_sodium_unpad(
     }
     if php_zend_type_core::value_is_nonpositive(blocksize) {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -6955,7 +6955,7 @@ pub unsafe fn zif_sodium_unpad(
     }
     if blocksize as ::core::ffi::c_ulong > SIZE_MAX {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"is too large\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -6963,7 +6963,7 @@ pub unsafe fn zif_sodium_unpad(
     }
     if padded_len < blocksize as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be at least as long as the block size\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -6978,7 +6978,7 @@ pub unsafe fn zif_sodium_unpad(
     );
     if ret != 0 as ::core::ffi::c_int || unpadded_len > LONG_MAX as size_t {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"invalid padding\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7054,7 +7054,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_push(
     }
     if key_len != crypto_secretstream_xchacha20poly1305_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_KEYBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7068,7 +7068,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_push(
     ) != 0 as ::core::ffi::c_int
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7139,7 +7139,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
     }
     if zval_get_type(state_zv) as ::core::ffi::c_int != IS_STRING {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be a reference to a state\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7154,7 +7154,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
         != ::core::mem::size_of::<crypto_secretstream_xchacha20poly1305_state>() as usize
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must have a correct length\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -7201,7 +7201,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
                 .wrapping_sub(crypto_secretstream_xchacha20poly1305_ABYTES as size_t)
     {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be at most SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_MESSAGEBYTES_MAX bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7210,7 +7210,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
     }
     if php_zend_type_core::value_is_negative(tag) || tag > 255 as zend_long {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             4 as uint32_t,
             b"must be in the range of 0-255\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -7232,7 +7232,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
     {
         zend_string_efree(c as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7244,7 +7244,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
     {
         zend_string_efree(c as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7289,7 +7289,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull(
     }
     if header_len != crypto_secretstream_xchacha20poly1305_HEADERBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_HEADERBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7298,7 +7298,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull(
     }
     if key_len != crypto_secretstream_xchacha20poly1305_KEYBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_SECRETSTREAM_XCHACHA20POLY1305_KEYBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7312,7 +7312,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull(
     ) != 0 as ::core::ffi::c_int
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7367,7 +7367,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
     }
     if zval_get_type(state_zv) as ::core::ffi::c_int != IS_STRING {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be a reference to a state\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7382,7 +7382,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
         != ::core::mem::size_of::<crypto_secretstream_xchacha20poly1305_state>() as usize
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"incorrect state length\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7415,7 +7415,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
     {
         zend_string_efree(msg as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"arithmetic overflow\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7463,7 +7463,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_rekey(
     }
     if zval_get_type(state_zv) as ::core::ffi::c_int != IS_STRING {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be a reference to a state\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7478,7 +7478,7 @@ pub unsafe fn zif_sodium_crypto_secretstream_xchacha20poly1305_rekey(
         != ::core::mem::size_of::<crypto_secretstream_xchacha20poly1305_state>() as usize
     {
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"incorrect state length\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7516,7 +7516,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_add(
     }
     if p_len != crypto_core_ristretto255_BYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_BYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7525,7 +7525,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_add(
     }
     if q_len != crypto_core_ristretto255_BYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_BYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7544,7 +7544,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_add(
     {
         zend_string_efree(r as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7578,7 +7578,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_from_hash(
     }
     if s_len != crypto_core_ristretto255_HASHBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_HASHBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7596,7 +7596,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_from_hash(
     {
         zend_string_efree(r as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7630,7 +7630,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_is_valid_point(
     }
     if s_len != crypto_core_ristretto255_BYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_BYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -7700,7 +7700,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_add(
     }
     if p_len != crypto_core_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7709,7 +7709,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_add(
     }
     if q_len != crypto_core_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7754,7 +7754,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_complement(
     }
     if s_len != crypto_core_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7798,7 +7798,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_invert(
     }
     if s_len != crypto_core_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7816,7 +7816,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_invert(
     {
         zend_string_efree(r as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );
@@ -7857,7 +7857,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_mul(
     }
     if x_len != crypto_core_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7866,7 +7866,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_mul(
     }
     if y_len != crypto_core_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7911,7 +7911,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_negate(
     }
     if s_len != crypto_core_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -7986,7 +7986,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_reduce(
     }
     if s_len != crypto_core_ristretto255_NONREDUCEDSCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_NONREDUCEDSCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8036,7 +8036,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_sub(
     }
     if p_len != crypto_core_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8045,7 +8045,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_scalar_sub(
     }
     if q_len != crypto_core_ristretto255_SCALARBYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_SCALARBYTES bytes long\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -8096,7 +8096,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_sub(
     }
     if p_len != crypto_core_ristretto255_BYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             1 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_BYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8105,7 +8105,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_sub(
     }
     if q_len != crypto_core_ristretto255_BYTES as size_t {
         zend_argument_error(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             2 as uint32_t,
             b"must be SODIUM_CRYPTO_CORE_RISTRETTO255_BYTES bytes long\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -8124,7 +8124,7 @@ pub unsafe fn zif_sodium_crypto_core_ristretto255_sub(
     {
         zend_string_efree(r as *mut zend_string);
         zend_throw_exception(
-            sodium_exception_ce,
+            sodium_exception_ce.get(),
             b"internal error\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );

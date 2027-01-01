@@ -850,9 +850,9 @@ unsafe fn socket_get_gc(
     *n = 1 as ::core::ffi::c_int;
     return zend_std_get_properties(object);
 }
-pub static mut address_info_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static address_info_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut address_info_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1226,12 +1226,12 @@ pub unsafe fn zm_startup_sockets(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    address_info_ce = register_class_AddressInfo();
-    (*address_info_ce).c2rust_unnamed_0.create_object = Some(
+    address_info_ce.set(register_class_AddressInfo());
+    (*address_info_ce.get()).c2rust_unnamed_0.create_object = Some(
         address_info_create_object
            ,
     );
-    (*address_info_ce).default_object_handlers = &raw mut address_info_object_handlers;
+    (*address_info_ce.get()).default_object_handlers = &raw mut address_info_object_handlers;
     memcpy(
         &raw mut address_info_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -10368,7 +10368,7 @@ pub unsafe fn zif_socket_addrinfo_lookup(
                 u1: C2RustUnnamed_0 { type_info: 0 },
                 u2: C2RustUnnamed { next: 0 },
             };
-            object_init_ex(&raw mut zaddr, address_info_ce);
+            object_init_ex(&raw mut zaddr, address_info_ce.get());
             res = address_info_from_obj(zaddr.value.obj as *mut zend_object);
             memcpy(
                 &raw mut (*res).addrinfo as *mut ::core::ffi::c_void,
@@ -10511,12 +10511,12 @@ pub unsafe fn zif_socket_addrinfo_bind(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    address_info_ce,
+                    address_info_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(address_info_ce.is_null()) {
-                        _error = &raw mut (*(*address_info_ce).name).val
+                    if php_zend_type_core::ptr_is_present(address_info_ce.get().is_null()) {
+                        _error = &raw mut (*(*address_info_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10652,12 +10652,12 @@ pub unsafe fn zif_socket_addrinfo_connect(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    address_info_ce,
+                    address_info_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(address_info_ce.is_null()) {
-                        _error = &raw mut (*(*address_info_ce).name).val
+                    if php_zend_type_core::ptr_is_present(address_info_ce.get().is_null()) {
+                        _error = &raw mut (*(*address_info_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -10798,12 +10798,12 @@ pub unsafe fn zif_socket_addrinfo_explain(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut arg1,
-                    address_info_ce,
+                    address_info_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(address_info_ce.is_null()) {
-                        _error = &raw mut (*(*address_info_ce).name).val
+                    if php_zend_type_core::ptr_is_present(address_info_ce.get().is_null()) {
+                        _error = &raw mut (*(*address_info_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL

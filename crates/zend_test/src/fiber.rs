@@ -403,9 +403,9 @@ use php_zend_helpers::zend_object_release;
 
 pub const ZEND_FIBER_VM_STACK_SIZE: usize = (1024 as usize)
     .wrapping_mul(::core::mem::size_of::<zval>() as usize);
-static mut zend_test_fiber_class: *mut zend_class_entry = ::core::ptr::null::<
+static zend_test_fiber_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut zend_test_fiber_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -597,7 +597,7 @@ unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
         let mut target: *mut zend_fiber_context = &raw mut (*(*fiber).target).context;
         zend_fiber_init_context(
             target,
-            zend_test_fiber_class as *mut ::core::ffi::c_void,
+            zend_test_fiber_class.get() as *mut ::core::ffi::c_void,
             Some(
                 zend_test_fiber_execute
                    ,
@@ -944,7 +944,7 @@ unsafe fn zim__ZendTestFiber_start(
     (*fiber).fci.named_params = named_params as *mut HashTable;
     zend_fiber_init_context(
         &raw mut (*fiber).context,
-        zend_test_fiber_class as *mut ::core::ffi::c_void,
+        zend_test_fiber_class.get() as *mut ::core::ffi::c_void,
         Some(
             zend_test_fiber_execute
                ,
@@ -1223,12 +1223,12 @@ unsafe fn zim__ZendTestFiber_pipeTo(
     }
     let mut fiber: *mut zend_test_fiber = (*execute_data).This.value.obj
         as *mut zend_test_fiber;
-    let mut target: *mut zend_test_fiber = (*zend_test_fiber_class)
+    let mut target: *mut zend_test_fiber = (*zend_test_fiber_class.get())
         .c2rust_unnamed_0
         .create_object
         .expect(
             "non-null function pointer",
-        )(zend_test_fiber_class as *mut zend_class_entry) as *mut zend_test_fiber;
+        )(zend_test_fiber_class.get() as *mut zend_class_entry) as *mut zend_test_fiber;
     (*target).fci = fci;
     (*target).fci_cache = fci_cache;
     let mut _pz: *mut zval = &raw mut (*target).fci.function_name;
@@ -1247,12 +1247,12 @@ unsafe fn zim__ZendTestFiber_pipeTo(
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
 pub unsafe fn zend_test_fiber_init() {
-    zend_test_fiber_class = register_class__ZendTestFiber();
-    (*zend_test_fiber_class).c2rust_unnamed_0.create_object = Some(
+    zend_test_fiber_class.set(register_class__ZendTestFiber());
+    (*zend_test_fiber_class.get()).c2rust_unnamed_0.create_object = Some(
         zend_test_fiber_object_create
            ,
     );
-    (*zend_test_fiber_class).default_object_handlers = &raw mut zend_test_fiber_handlers;
+    (*zend_test_fiber_class.get()).default_object_handlers = &raw mut zend_test_fiber_handlers;
     zend_test_fiber_handlers = std_object_handlers;
     zend_test_fiber_handlers.dtor_obj = Some(
         zend_test_fiber_object_destroy,

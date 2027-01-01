@@ -2213,9 +2213,9 @@ pub unsafe fn php_zip_pcre(
     }
     return files_cnt;
 }
-static mut zip_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+static zip_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut zip_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -7196,12 +7196,12 @@ pub unsafe fn zm_startup_zip(
         php_zip_write_property
            ,
     );
-    zip_class_entry = register_class_ZipArchive(zend_ce_countable);
-    (*zip_class_entry).c2rust_unnamed_0.create_object = Some(
+    zip_class_entry.set(register_class_ZipArchive(zend_ce_countable));
+    (*zip_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         php_zip_object_new
            ,
     );
-    (*zip_class_entry).default_object_handlers = &raw mut zip_object_handlers;
+    (*zip_class_entry.get()).default_object_handlers = &raw mut zip_object_handlers;
     _zend_hash_init(
         &raw mut zip_prop_handlers,
         0 as uint32_t,

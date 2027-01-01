@@ -434,9 +434,9 @@ pub static mut sysvmsg_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub static mut sysvmsg_queue_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static sysvmsg_queue_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut sysvmsg_queue_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -501,12 +501,12 @@ pub unsafe fn zm_startup_sysvmsg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    sysvmsg_queue_ce = register_class_SysvMessageQueue();
-    (*sysvmsg_queue_ce).c2rust_unnamed_0.create_object = Some(
+    sysvmsg_queue_ce.set(register_class_SysvMessageQueue());
+    (*sysvmsg_queue_ce.get()).c2rust_unnamed_0.create_object = Some(
         sysvmsg_queue_create_object
            ,
     );
-    (*sysvmsg_queue_ce).default_object_handlers = &raw mut sysvmsg_queue_object_handlers;
+    (*sysvmsg_queue_ce.get()).default_object_handlers = &raw mut sysvmsg_queue_object_handlers;
     memcpy(
         &raw mut sysvmsg_queue_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -573,7 +573,7 @@ pub unsafe fn zif_msg_set_queue(
         (*execute_data).This.u2.num_args,
         b"Oh\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut queue,
-        sysvmsg_queue_ce,
+        sysvmsg_queue_ce.get(),
         &raw mut data,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
@@ -662,7 +662,7 @@ pub unsafe fn zif_msg_stat_queue(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut queue,
-        sysvmsg_queue_ce,
+        sysvmsg_queue_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -774,7 +774,7 @@ pub unsafe fn zif_msg_get_queue(
     {
         return;
     }
-    object_init_ex(return_value, sysvmsg_queue_ce);
+    object_init_ex(return_value, sysvmsg_queue_ce.get());
     mq = sysvmsg_queue_from_obj((*return_value).value.obj as *mut zend_object);
     (*mq).key = key as key_t;
     (*mq).id = msgget(key as key_t, 0 as ::core::ffi::c_int) as zend_long;
@@ -807,7 +807,7 @@ pub unsafe fn zif_msg_remove_queue(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut queue,
-        sysvmsg_queue_ce,
+        sysvmsg_queue_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -844,7 +844,7 @@ pub unsafe fn zif_msg_receive(
         (*execute_data).This.u2.num_args,
         b"Olzlz|blz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut queue,
-        sysvmsg_queue_ce,
+        sysvmsg_queue_ce.get(),
         &raw mut desiredmsgtype,
         &raw mut out_msgtype,
         &raw mut maxsize,
@@ -1193,7 +1193,7 @@ pub unsafe fn zif_msg_send(
         (*execute_data).This.u2.num_args,
         b"Olz|bbz\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut queue,
-        sysvmsg_queue_ce,
+        sysvmsg_queue_ce.get(),
         &raw mut msgtype,
         &raw mut message,
         &raw mut do_serialize,

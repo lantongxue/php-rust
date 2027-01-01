@@ -4437,9 +4437,9 @@ pub static mut zlib_globals: zend_zlib_globals = _zend_zlib_globals {
     handler_registered: false,
     compression_coding: 0,
 };
-pub static mut inflate_context_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static inflate_context_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut inflate_context_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -4509,9 +4509,9 @@ unsafe fn inflate_context_free_obj(mut object: *mut zend_object) {
     zlib_rs::inflate::end(&mut (*intern).stream);
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-pub static mut deflate_context_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static deflate_context_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut deflate_context_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -14672,7 +14672,7 @@ pub unsafe fn zif_inflate_init(
     if !zlib_create_dictionary_string(options, &raw mut dict, &raw mut dictlen) {
         return;
     }
-    object_init_ex(return_value, inflate_context_ce);
+    object_init_ex(return_value, inflate_context_ce.get());
     ctx = inflate_context_from_obj((*return_value).value.obj as *mut zend_object);
     let stream = (*ctx).stream.as_mut_ptr();
     (*stream).zalloc = Some(
@@ -14767,7 +14767,7 @@ pub unsafe fn zif_inflate_add(
             (*execute_data).This.u2.num_args,
             b"Os|l\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut res,
-            inflate_context_ce,
+            inflate_context_ce.get(),
             &raw mut in_buf,
             &raw mut in_len,
             &raw mut flush_type,
@@ -14941,7 +14941,7 @@ pub unsafe fn zif_inflate_get_status(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut res,
-        inflate_context_ce,
+        inflate_context_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -14961,7 +14961,7 @@ pub unsafe fn zif_inflate_get_read_len(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut res,
-        inflate_context_ce,
+        inflate_context_ce.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -15102,7 +15102,7 @@ pub unsafe fn zif_deflate_init(
     if !zlib_create_dictionary_string(options, &raw mut dict, &raw mut dictlen) {
         return;
     }
-    object_init_ex(return_value, deflate_context_ce);
+    object_init_ex(return_value, deflate_context_ce.get());
     ctx = deflate_context_from_obj((*return_value).value.obj as *mut zend_object);
     (*ctx).Z.zalloc = Some(
         php_zlib_alloc,
@@ -15164,7 +15164,7 @@ pub unsafe fn zif_deflate_add(
             (*execute_data).This.u2.num_args,
             b"Os|l\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut res,
-            deflate_context_ce,
+            deflate_context_ce.get(),
             &raw mut in_buf,
             &raw mut in_len,
             &raw mut flush_type,
@@ -15506,12 +15506,12 @@ pub unsafe fn zm_startup_zlib(
                ,
         ),
     );
-    inflate_context_ce = register_class_InflateContext();
-    (*inflate_context_ce).c2rust_unnamed_0.create_object = Some(
+    inflate_context_ce.set(register_class_InflateContext());
+    (*inflate_context_ce.get()).c2rust_unnamed_0.create_object = Some(
         inflate_context_create_object
            ,
     );
-    (*inflate_context_ce).default_object_handlers = &raw mut inflate_context_object_handlers;
+    (*inflate_context_ce.get()).default_object_handlers = &raw mut inflate_context_object_handlers;
     memcpy(
         &raw mut inflate_context_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -15531,12 +15531,12 @@ pub unsafe fn zm_startup_zlib(
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
-    deflate_context_ce = register_class_DeflateContext();
-    (*deflate_context_ce).c2rust_unnamed_0.create_object = Some(
+    deflate_context_ce.set(register_class_DeflateContext());
+    (*deflate_context_ce.get()).c2rust_unnamed_0.create_object = Some(
         deflate_context_create_object
            ,
     );
-    (*deflate_context_ce).default_object_handlers = &raw mut deflate_context_object_handlers;
+    (*deflate_context_ce.get()).default_object_handlers = &raw mut deflate_context_object_handlers;
     memcpy(
         &raw mut deflate_context_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

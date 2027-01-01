@@ -412,7 +412,7 @@ unsafe fn uri_parser_php_parse_url_parse(
     let mut url: *mut php_url = php_url_parse_ex2(uri_str, uri_str_len, &raw mut has_port);
     if php_zend_type_core::ptr_is_absent(url.is_null()) && !silent {
         zend_throw_exception(
-            php_uri_ce_invalid_uri_exception,
+            php_uri_ce_invalid_uri_exception.get(),
             b"The specified URI is malformed\0" as *const u8 as *const ::core::ffi::c_char,
             0 as zend_long,
         );

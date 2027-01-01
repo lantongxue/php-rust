@@ -4465,14 +4465,14 @@ unsafe fn get_deprecation_suffix_from_attribute(
     if !(FAILURE as ::core::ffi::c_int
         == zend_get_attribute_object(
             &raw mut obj,
-            zend_ce_deprecated,
+            zend_ce_deprecated.get(),
             deprecated,
             scope,
             ::core::ptr::null_mut::<zend_string>(),
         ) as ::core::ffi::c_int)
     {
         z = zend_read_property_ex(
-            zend_ce_deprecated,
+            zend_ce_deprecated.get(),
             obj.value.obj as *mut zend_object,
             *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
@@ -4483,7 +4483,7 @@ unsafe fn get_deprecation_suffix_from_attribute(
             message = (*z).value.str_0 as *mut zend_string;
         }
         z = zend_read_property_ex(
-            zend_ce_deprecated,
+            zend_ce_deprecated.get(),
             obj.value.obj as *mut zend_object,
             *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
@@ -4590,14 +4590,14 @@ unsafe fn get_nodiscard_suffix_from_attribute(
     if !(FAILURE as ::core::ffi::c_int
         == zend_get_attribute_object(
             &raw mut obj,
-            zend_ce_nodiscard,
+            zend_ce_nodiscard.get(),
             nodiscard,
             scope,
             ::core::ptr::null_mut::<zend_string>(),
         ) as ::core::ffi::c_int)
     {
         z = zend_read_property_ex(
-            zend_ce_nodiscard,
+            zend_ce_nodiscard.get(),
             obj.value.obj as *mut zend_object,
             *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                 as *mut zend_string,

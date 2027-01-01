@@ -6396,7 +6396,7 @@ unsafe fn debug_backtrace_get_args(
                             u1: C2RustUnnamed_0 { type_info: 0 },
                             u2: C2RustUnnamed { next: 0 },
                         };
-                        object_init_ex(&raw mut redacted_arg, zend_ce_sensitive_parameter_value);
+                        object_init_ex(&raw mut redacted_arg, zend_ce_sensitive_parameter_value.get());
                         zend_sensitive_parameter_value_init(
                             redacted_arg.value.obj as *mut zend_object,
                             &raw mut original_arg,
@@ -6479,7 +6479,7 @@ unsafe fn debug_backtrace_get_args(
                             u1: C2RustUnnamed_0 { type_info: 0 },
                             u2: C2RustUnnamed { next: 0 },
                         };
-                        object_init_ex(&raw mut redacted_arg_0, zend_ce_sensitive_parameter_value);
+                        object_init_ex(&raw mut redacted_arg_0, zend_ce_sensitive_parameter_value.get());
                         zend_sensitive_parameter_value_init(
                             redacted_arg_0.value.obj as *mut zend_object,
                             &raw mut original_arg_0,
@@ -6592,7 +6592,7 @@ unsafe fn debug_backtrace_get_args(
                             u1: C2RustUnnamed_0 { type_info: 0 },
                             u2: C2RustUnnamed { next: 0 },
                         };
-                        object_init_ex(&raw mut redacted_arg_1, zend_ce_sensitive_parameter_value);
+                        object_init_ex(&raw mut redacted_arg_1, zend_ce_sensitive_parameter_value.get());
                         zend_sensitive_parameter_value_init(
                             redacted_arg_1.value.obj as *mut zend_object,
                             &raw mut original_arg_1,
@@ -6720,7 +6720,7 @@ unsafe fn debug_backtrace_get_args(
                             };
                             object_init_ex(
                                 &raw mut redacted_arg_2,
-                                zend_ce_sensitive_parameter_value,
+                                zend_ce_sensitive_parameter_value.get(),
                             );
                             zend_sensitive_parameter_value_init(
                                 redacted_arg_2.value.obj as *mut zend_object,

@@ -432,8 +432,8 @@ pub static mut shmop_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub static mut shmop_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
-    as *mut zend_class_entry;
+pub static shmop_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
+    as *mut zend_class_entry);
 static mut shmop_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -497,12 +497,12 @@ pub unsafe fn zm_startup_shmop(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    shmop_ce = register_class_Shmop();
-    (*shmop_ce).c2rust_unnamed_0.create_object = Some(
+    shmop_ce.set(register_class_Shmop());
+    (*shmop_ce.get()).c2rust_unnamed_0.create_object = Some(
         shmop_create_object
            ,
     );
-    (*shmop_ce).default_object_handlers = &raw mut shmop_object_handlers;
+    (*shmop_ce.get()).default_object_handlers = &raw mut shmop_object_handlers;
     memcpy(
         &raw mut shmop_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -588,7 +588,7 @@ pub unsafe fn zif_shmop_open(
         );
         return;
     }
-    object_init_ex(return_value, shmop_ce);
+    object_init_ex(return_value, shmop_ce.get());
     shmop = shmop_from_obj((*return_value).value.obj as *mut zend_object);
     (*shmop).key = key as key_t;
     (*shmop).shmflg = ((*shmop).shmflg as zend_long | mode) as ::core::ffi::c_int;
@@ -698,7 +698,7 @@ pub unsafe fn zif_shmop_read(
         (*execute_data).This.u2.num_args,
         b"Oll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut shmid,
-        shmop_ce,
+        shmop_ce.get(),
         &raw mut start,
         &raw mut count,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -748,7 +748,7 @@ pub unsafe fn zif_shmop_close(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut shmid,
-        shmop_ce,
+        shmop_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -764,7 +764,7 @@ pub unsafe fn zif_shmop_size(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut shmid,
-        shmop_ce,
+        shmop_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -787,7 +787,7 @@ pub unsafe fn zif_shmop_write(
         (*execute_data).This.u2.num_args,
         b"OSl\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut shmid,
-        shmop_ce,
+        shmop_ce.get(),
         &raw mut data,
         &raw mut offset,
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
@@ -834,7 +834,7 @@ pub unsafe fn zif_shmop_delete(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut shmid,
-        shmop_ce,
+        shmop_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

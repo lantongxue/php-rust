@@ -1046,12 +1046,12 @@ static mut php_snmp_object_handlers: zend_object_handlers = _zend_object_handler
     compare: None,
     get_properties_for: None,
 };
-pub static mut php_snmp_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static php_snmp_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut php_snmp_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static php_snmp_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut php_snmp_properties: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -1170,7 +1170,7 @@ unsafe extern "C" fn php_snmp_error(
     }
     if php_zend_type_core::ptr_is_present(object.is_null()) && (*snmp_object).exceptions_enabled & type_0 != 0 {
         zend_throw_exception_ex(
-            php_snmp_exception_ce,
+            php_snmp_exception_ce.get(),
             type_0 as zend_long,
             b"%s\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*snmp_object).snmp_errstr as *mut ::core::ffi::c_char,
@@ -6782,12 +6782,12 @@ pub unsafe fn zm_startup_snmp(
         php_snmp_get_gc
            ,
     );
-    php_snmp_ce = register_class_SNMP();
-    (*php_snmp_ce).c2rust_unnamed_0.create_object = Some(
+    php_snmp_ce.set(register_class_SNMP());
+    (*php_snmp_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_snmp_object_new
            ,
     );
-    (*php_snmp_ce).default_object_handlers = &raw mut php_snmp_object_handlers;
+    (*php_snmp_ce.get()).default_object_handlers = &raw mut php_snmp_object_handlers;
     php_snmp_object_handlers.offset = 296 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     php_snmp_object_handlers.clone_obj = None;
     php_snmp_object_handlers.free_obj = Some(
@@ -6810,7 +6810,7 @@ pub unsafe fn zm_startup_snmp(
         );
         i += 1;
     }
-    php_snmp_exception_ce = register_class_SNMPException(spl_ce_RuntimeException);
+    php_snmp_exception_ce.set(register_class_SNMPException(spl_ce_RuntimeException));
     register_snmp_symbols(module_number);
     return SUCCESS;
 }
