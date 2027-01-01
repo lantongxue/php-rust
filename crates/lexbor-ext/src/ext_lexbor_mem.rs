@@ -198,30 +198,28 @@ pub fn lexbor_mem_alloc(
     mut mem: *mut lexbor_mem_t,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     if php_zend_type_core::value_is_zero(length) {
         return NULL;
     }
     length = lexbor_mem_align(length);
-    if (*(*mem).chunk).length.wrapping_add(length) > (*(*mem).chunk).size {
-        if SIZE_MAX.wrapping_sub((*mem).chunk_length) == 0 as size_t {
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk).length.wrapping_add(length) > php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk).size {
+        if SIZE_MAX.wrapping_sub(php_zend_helpers::ptr_mut(mem).chunk_length) == 0 as size_t {
             return NULL;
         }
-        (*(*mem).chunk).next = lexbor_mem_chunk_make(mem, length);
-        if (*(*mem).chunk).next.is_null() {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk).next = lexbor_mem_chunk_make(mem, length);
+        if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk).next.is_null() {
             return NULL;
         }
-        (*(*(*mem).chunk).next).prev = (*mem).chunk;
-        (*mem).chunk = (*(*mem).chunk).next;
-        (*mem).chunk_length = (*mem).chunk_length.wrapping_add(1);
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk).next).prev = php_zend_helpers::ptr_mut(mem).chunk;
+        php_zend_helpers::ptr_mut(mem).chunk = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk).next;
+        php_zend_helpers::ptr_mut(mem).chunk_length = php_zend_helpers::ptr_mut(mem).chunk_length.wrapping_add(1);
     }
-    (*(*mem).chunk).length = (*(*mem).chunk).length.wrapping_add(length);
-    return (*(*mem).chunk)
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk).length = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk).length.wrapping_add(length);
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk)
         .data
-        .offset((*(*mem).chunk).length.wrapping_sub(length) as isize) as *mut uint8_t
+        .wrapping_offset(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mem).chunk).length.wrapping_sub(length) as isize) as *mut uint8_t
         as *mut ::core::ffi::c_void;
     }
-}
 
 
 

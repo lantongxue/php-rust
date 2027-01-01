@@ -355,18 +355,16 @@ pub extern "C" fn lxb_html_tokenizer_state_comment_before_start(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    if (*tkz).is_eof as ::core::ffi::c_int == false_0 {
-        (*tkz).pos = (*tkz).start;
-        (*(*tkz).token).begin = data;
-        (*(*tkz).token).line = (*tkz).current_line;
-        (*(*tkz).token).column = (*tkz).current_column;
-        (*(*tkz).token).end = data;
+    if php_zend_helpers::ptr_mut(tkz).is_eof as ::core::ffi::c_int == false_0 {
+        php_zend_helpers::ptr_mut(tkz).pos = php_zend_helpers::ptr_mut(tkz).start;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).begin = data;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).line = php_zend_helpers::ptr_mut(tkz).current_line;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).column = php_zend_helpers::ptr_mut(tkz).current_column;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).end = data;
     }
-    (*(*tkz).token).tag_id = LXB_TAG__EM_COMMENT as ::core::ffi::c_int as lxb_tag_id_t;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tkz).token).tag_id = LXB_TAG__EM_COMMENT as ::core::ffi::c_int as lxb_tag_id_t;
     return lxb_html_tokenizer_state_comment_start(tkz, data, end);
     }
-}
 fn lxb_html_tokenizer_state_comment_start(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,

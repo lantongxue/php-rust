@@ -444,27 +444,25 @@ fn strfilter_rot13_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
-    unsafe {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
-    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
-        bucket = php_stream_bucket_make_writeable((*buckets_in).head);
+    while php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(buckets_in).head.is_null()) {
+        bucket = php_stream_bucket_make_writeable(php_zend_helpers::ptr_mut(buckets_in).head);
         php_strtr(
-            (*bucket).buf,
-            (*bucket).buflen,
+            php_zend_helpers::ptr_mut(bucket).buf,
+            php_zend_helpers::ptr_mut(bucket).buflen,
             &raw const rot13_from as *const ::core::ffi::c_char,
             &raw const rot13_to as *const ::core::ffi::c_char,
             52 as size_t,
         );
-        consumed = consumed.wrapping_add((*bucket).buflen);
+        consumed = consumed.wrapping_add(php_zend_helpers::ptr_mut(bucket).buflen);
         php_stream_bucket_append(buckets_out, bucket);
     }
     if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
-        *bytes_consumed = consumed;
+        php_zend_helpers::ptr_write(bytes_consumed, consumed);
     }
     return PSFS_PASS_ON;
     }
-}
 static strfilter_rot13_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
         filter: Some(
@@ -506,27 +504,25 @@ fn strfilter_toupper_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
-    unsafe {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
-    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
-        bucket = php_stream_bucket_make_writeable((*buckets_in).head);
+    while php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(buckets_in).head.is_null()) {
+        bucket = php_stream_bucket_make_writeable(php_zend_helpers::ptr_mut(buckets_in).head);
         php_strtr(
-            (*bucket).buf,
-            (*bucket).buflen,
+            php_zend_helpers::ptr_mut(bucket).buf,
+            php_zend_helpers::ptr_mut(bucket).buflen,
             &raw const lowercase as *const ::core::ffi::c_char,
             &raw const uppercase as *const ::core::ffi::c_char,
             26 as size_t,
         );
-        consumed = consumed.wrapping_add((*bucket).buflen);
+        consumed = consumed.wrapping_add(php_zend_helpers::ptr_mut(bucket).buflen);
         php_stream_bucket_append(buckets_out, bucket);
     }
     if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
-        *bytes_consumed = consumed;
+        php_zend_helpers::ptr_write(bytes_consumed, consumed);
     }
     return PSFS_PASS_ON;
     }
-}
 fn strfilter_tolower_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
@@ -535,27 +531,25 @@ fn strfilter_tolower_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
-    unsafe {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     let mut consumed: size_t = 0 as size_t;
-    while php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
-        bucket = php_stream_bucket_make_writeable((*buckets_in).head);
+    while php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(buckets_in).head.is_null()) {
+        bucket = php_stream_bucket_make_writeable(php_zend_helpers::ptr_mut(buckets_in).head);
         php_strtr(
-            (*bucket).buf,
-            (*bucket).buflen,
+            php_zend_helpers::ptr_mut(bucket).buf,
+            php_zend_helpers::ptr_mut(bucket).buflen,
             &raw const uppercase as *const ::core::ffi::c_char,
             &raw const lowercase as *const ::core::ffi::c_char,
             26 as size_t,
         );
-        consumed = consumed.wrapping_add((*bucket).buflen);
+        consumed = consumed.wrapping_add(php_zend_helpers::ptr_mut(bucket).buflen);
         php_stream_bucket_append(buckets_out, bucket);
     }
     if php_zend_type_core::ptr_is_present(bytes_consumed.is_null()) {
-        *bytes_consumed = consumed;
+        php_zend_helpers::ptr_write(bytes_consumed, consumed);
     }
     return PSFS_PASS_ON;
     }
-}
 static strfilter_toupper_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
         filter: Some(

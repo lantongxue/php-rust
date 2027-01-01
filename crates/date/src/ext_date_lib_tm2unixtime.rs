@@ -550,22 +550,20 @@ pub extern "C" fn timelib_update_ts(
     mut time: *mut timelib_time,
     mut tzi: *mut timelib_tzinfo,
 ) {
-    unsafe {
     do_adjust_special_early(time);
     do_adjust_relative(time);
     do_adjust_special(time);
-    (*time).sse = timelib_hms_to_seconds((*time).h, (*time).i, (*time).s);
-    (*time).sse += timelib_epoch_days_from_time(time)
+    php_zend_helpers::ptr_mut(time).sse = timelib_hms_to_seconds(php_zend_helpers::ptr_mut(time).h, php_zend_helpers::ptr_mut(time).i, php_zend_helpers::ptr_mut(time).s);
+    php_zend_helpers::ptr_mut(time).sse += timelib_epoch_days_from_time(time)
         * (SECS_PER_DAY / 2 as ::core::ffi::c_int) as timelib_sll;
-    (*time).sse += timelib_epoch_days_from_time(time)
+    php_zend_helpers::ptr_mut(time).sse += timelib_epoch_days_from_time(time)
         * (SECS_PER_DAY / 2 as ::core::ffi::c_int) as timelib_sll;
     do_adjust_timezone(time, tzi);
-    (*time).sse_uptodate = 1 as ::core::ffi::c_uint;
-    (*time).relative.first_last_day_of = 0 as ::core::ffi::c_int;
-    (*time).relative.have_special_relative =
-        (*time).relative.first_last_day_of as ::core::ffi::c_uint;
-    (*time).relative.have_weekday_relative = (*time).relative.have_special_relative;
-    (*time).have_relative = (*time).relative.have_weekday_relative;
+    php_zend_helpers::ptr_mut(time).sse_uptodate = 1 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(time).relative.first_last_day_of = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(time).relative.have_special_relative =
+        php_zend_helpers::ptr_mut(time).relative.first_last_day_of as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(time).relative.have_weekday_relative = php_zend_helpers::ptr_mut(time).relative.have_special_relative;
+    php_zend_helpers::ptr_mut(time).have_relative = php_zend_helpers::ptr_mut(time).relative.have_weekday_relative;
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

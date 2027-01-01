@@ -165,34 +165,32 @@ pub fn lexbor_bst_remove_close(
     mut size: size_t,
     mut found_size: *mut size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    let mut entry: *mut lexbor_bst_entry_t = *scope;
+    let mut entry: *mut lexbor_bst_entry_t = php_zend_helpers::ptr_read(scope);
     let mut max: *mut lexbor_bst_entry_t = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
     while php_zend_type_core::ptr_is_present(entry.is_null()) {
-        if (*entry).size == size {
+        if php_zend_helpers::ptr_mut(entry).size == size {
             if php_zend_type_core::ptr_is_present(found_size.is_null()) {
-                *found_size = (*entry).size;
+                php_zend_helpers::ptr_write(found_size, php_zend_helpers::ptr_mut(entry).size);
             }
             return lexbor_bst_remove_by_pointer(bst, entry, scope);
-        } else if size > (*entry).size {
-            entry = (*entry).right;
+        } else if size > php_zend_helpers::ptr_mut(entry).size {
+            entry = php_zend_helpers::ptr_mut(entry).right;
         } else {
             max = entry;
-            entry = (*entry).left;
+            entry = php_zend_helpers::ptr_mut(entry).left;
         }
     }
     if php_zend_type_core::ptr_is_present(max.is_null()) {
         if php_zend_type_core::ptr_is_present(found_size.is_null()) {
-            *found_size = (*max).size;
+            php_zend_helpers::ptr_write(found_size, php_zend_helpers::ptr_mut(max).size);
         }
         return lexbor_bst_remove_by_pointer(bst, max, scope);
     }
     if php_zend_type_core::ptr_is_present(found_size.is_null()) {
-        *found_size = 0 as size_t;
+        php_zend_helpers::ptr_write(found_size, 0 as size_t);
     }
     return NULL;
     }
-}
 pub fn lexbor_bst_remove_by_pointer(
     mut bst: *mut lexbor_bst_t,
     mut entry: *mut lexbor_bst_entry_t,

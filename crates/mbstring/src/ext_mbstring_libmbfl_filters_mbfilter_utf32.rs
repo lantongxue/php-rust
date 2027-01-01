@@ -457,26 +457,24 @@ pub fn mbfl_filt_conv_utf32le_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*filter).status < 3 as ::core::ffi::c_int {
-        (*filter).cache = ((*filter).cache as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(filter).status < 3 as ::core::ffi::c_int {
+        php_zend_helpers::ptr_mut(filter).cache = (php_zend_helpers::ptr_mut(filter).cache as ::core::ffi::c_uint
             | (c as ::core::ffi::c_uint & 0xff as ::core::ffi::c_uint)
-                << 8 as ::core::ffi::c_int * (*filter).status)
+                << 8 as ::core::ffi::c_int * php_zend_helpers::ptr_mut(filter).status)
             as ::core::ffi::c_int;
-        (*filter).status += 1;
+        php_zend_helpers::ptr_mut(filter).status += 1;
     } else {
         let mut n: ::core::ffi::c_int =
             ((c as ::core::ffi::c_uint & 0xff as ::core::ffi::c_uint) << 24 as ::core::ffi::c_int
-                | (*filter).cache as ::core::ffi::c_uint) as ::core::ffi::c_int;
-        (*filter).status = 0 as ::core::ffi::c_int;
-        (*filter).cache = (*filter).status;
+                | php_zend_helpers::ptr_mut(filter).cache as ::core::ffi::c_uint) as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut(filter).status = 0 as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut(filter).cache = php_zend_helpers::ptr_mut(filter).status;
         if emit_char_if_valid(n, filter) < 0 as ::core::ffi::c_int {
             return -(1 as ::core::ffi::c_int);
         }
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn mbfl_filt_conv_wchar_utf32le(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

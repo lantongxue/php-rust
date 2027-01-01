@@ -348,7 +348,6 @@ fn lexbor_diyfp_normalize_boundaries(
     mut minus: *mut lexbor_diyfp_t,
     mut plus: *mut lexbor_diyfp_t,
 ) {
-    unsafe {
     let mut pl: lexbor_diyfp_t = lexbor_diyfp_t {
         significand: 0,
         exp: 0,
@@ -377,10 +376,9 @@ fn lexbor_diyfp_normalize_boundaries(
     }
     mi.significand <<= mi.exp - pl.exp;
     mi.exp = pl.exp;
-    *plus = pl;
-    *minus = mi;
+    php_zend_helpers::ptr_write(plus, pl);
+    php_zend_helpers::ptr_write(minus, mi);
     }
-}
 #[inline]
 fn lexbor_grisu2(
     mut value: ::core::ffi::c_double,

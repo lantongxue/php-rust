@@ -873,22 +873,20 @@ pub fn php_stream_bucket_append(
     php_zend_helpers::ptr_mut(bucket).brigade = brigade;
     }
 pub fn php_stream_bucket_unlink(mut bucket: *mut php_stream_bucket) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*bucket).prev.is_null()) {
-        (*(*bucket).prev).next = (*bucket).next;
-    } else if php_zend_type_core::ptr_is_present((*bucket).brigade.is_null()) {
-        (*(*bucket).brigade).head = (*bucket).next;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(bucket).prev.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(bucket).prev).next = php_zend_helpers::ptr_mut(bucket).next;
+    } else if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(bucket).brigade.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(bucket).brigade).head = php_zend_helpers::ptr_mut(bucket).next;
     }
-    if php_zend_type_core::ptr_is_present((*bucket).next.is_null()) {
-        (*(*bucket).next).prev = (*bucket).prev;
-    } else if php_zend_type_core::ptr_is_present((*bucket).brigade.is_null()) {
-        (*(*bucket).brigade).tail = (*bucket).prev;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(bucket).next.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(bucket).next).prev = php_zend_helpers::ptr_mut(bucket).prev;
+    } else if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(bucket).brigade.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(bucket).brigade).tail = php_zend_helpers::ptr_mut(bucket).prev;
     }
-    (*bucket).brigade = ::core::ptr::null_mut::<php_stream_bucket_brigade>();
-    (*bucket).prev = ::core::ptr::null_mut::<php_stream_bucket>();
-    (*bucket).next = (*bucket).prev;
+    php_zend_helpers::ptr_mut(bucket).brigade = ::core::ptr::null_mut::<php_stream_bucket_brigade>();
+    php_zend_helpers::ptr_mut(bucket).prev = ::core::ptr::null_mut::<php_stream_bucket>();
+    php_zend_helpers::ptr_mut(bucket).next = php_zend_helpers::ptr_mut(bucket).prev;
     }
-}
 #[no_mangle]
 pub extern "C" fn php_stream_filter_create(
     mut filtername: *const ::core::ffi::c_char,
@@ -1388,19 +1386,18 @@ pub fn php_stream_filter_remove(
     mut filter: *mut php_stream_filter,
     mut call_dtor: bool,
 ) -> *mut php_stream_filter {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*filter).prev.is_null()) {
-        (*(*filter).prev).next = (*filter).next;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(filter).prev.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(filter).prev).next = php_zend_helpers::ptr_mut(filter).next;
     } else {
-        (*(*filter).chain).head = (*filter).next;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(filter).chain).head = php_zend_helpers::ptr_mut(filter).next;
     }
-    if php_zend_type_core::ptr_is_present((*filter).next.is_null()) {
-        (*(*filter).next).prev = (*filter).prev;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(filter).next.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(filter).next).prev = php_zend_helpers::ptr_mut(filter).prev;
     } else {
-        (*(*filter).chain).tail = (*filter).prev;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(filter).chain).tail = php_zend_helpers::ptr_mut(filter).prev;
     }
-    if php_zend_type_core::ptr_is_present((*filter).res.is_null()) {
-        zend_list_delete((*filter).res);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(filter).res.is_null()) {
+        zend_list_delete(php_zend_helpers::ptr_mut(filter).res);
     }
     if call_dtor {
         php_stream_filter_free(filter);
@@ -1408,7 +1405,6 @@ pub fn php_stream_filter_remove(
     }
     return filter;
     }
-}
 pub const PHP_STREAM_FLAG_NO_READ_FILTER_REMOVE: ::core::ffi::c_int = 0x800 as ::core::ffi::c_int;
 pub const PHP_STREAM_FLAG_NO_WRITE_FILTER_REMOVE: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 pub const PSFS_FLAG_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

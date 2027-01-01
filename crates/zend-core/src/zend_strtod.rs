@@ -2545,7 +2545,6 @@ fn nrv_alloc(
     mut rve: *mut *mut ::core::ffi::c_char,
     mut n: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     let mut rv: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2554,19 +2553,18 @@ fn nrv_alloc(
     t = rv;
     loop {
         let fresh34 = s;
-        s = s.offset(1);
-        *t = *fresh34;
-        if !(*t != 0) {
+        s = s.wrapping_offset(1);
+        php_zend_helpers::ptr_write(t, php_zend_helpers::ptr_read(fresh34));
+        if !(php_zend_helpers::ptr_read(t) != 0) {
             break;
         }
-        t = t.offset(1);
+        t = t.wrapping_offset(1);
     }
     if crate::zend_type_core::ptr_is_present(rve.is_null()) {
-        *rve = t;
+        php_zend_helpers::ptr_write(rve, t);
     }
     return rv;
     }
-}
 pub fn zend_freedtoa(mut s: *mut ::core::ffi::c_char) {
     unsafe {
     let mut b: *mut _zend_strtod_bigint = (s as *mut ::core::ffi::c_int)

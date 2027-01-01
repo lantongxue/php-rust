@@ -4060,35 +4060,33 @@ fn ir_add_to_unhandled(
     unhandled: *mut *mut ir_live_interval,
     ival: *mut ir_live_interval,
 ) {
-    unsafe {
-    let pos = (*ival).range.start;
+    let pos = php_zend_helpers::ptr_mut(ival).range.start;
     let before = |a: *mut ir_live_interval, b: *mut ir_live_interval| -> bool {
-        pos < (*b).range.start
-            || (pos == (*b).range.start
-                && (*a).flags
+        pos < php_zend_helpers::ptr_mut(b).range.start
+            || (pos == php_zend_helpers::ptr_mut(b).range.start
+                && php_zend_helpers::ptr_mut(a).flags
                     & (IR_LIVE_INTERVAL_HAS_HINT_REGS | IR_LIVE_INTERVAL_HAS_HINT_REFS)
                     != 0
-                && (*b).flags
+                && php_zend_helpers::ptr_mut(b).flags
                     & (IR_LIVE_INTERVAL_HAS_HINT_REGS | IR_LIVE_INTERVAL_HAS_HINT_REFS)
                     == 0)
-            || (pos == (*b).range.start && (*a).vreg > (*b).vreg)
+            || (pos == php_zend_helpers::ptr_mut(b).range.start && php_zend_helpers::ptr_mut(a).vreg > php_zend_helpers::ptr_mut(b).vreg)
     };
-    if php_zend_type_core::ptr_is_absent((*unhandled).is_null()) || before(ival, *unhandled) {
-        (*ival).list_next = *unhandled;
-        *unhandled = ival;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(unhandled).is_null()) || before(ival, php_zend_helpers::ptr_read(unhandled)) {
+        php_zend_helpers::ptr_mut(ival).list_next = php_zend_helpers::ptr_read(unhandled);
+        php_zend_helpers::ptr_write(unhandled, ival);
     } else {
-        let mut prev = *unhandled;
-        while php_zend_type_core::ptr_is_present((*prev).list_next.is_null()) {
-            if before(ival, (*prev).list_next) {
+        let mut prev = php_zend_helpers::ptr_read(unhandled);
+        while php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(prev).list_next.is_null()) {
+            if before(ival, php_zend_helpers::ptr_mut(prev).list_next) {
                 break;
             }
-            prev = (*prev).list_next;
+            prev = php_zend_helpers::ptr_mut(prev).list_next;
         }
-        (*ival).list_next = (*prev).list_next;
-        (*prev).list_next = ival;
+        php_zend_helpers::ptr_mut(ival).list_next = php_zend_helpers::ptr_mut(prev).list_next;
+        php_zend_helpers::ptr_mut(prev).list_next = ival;
     }
     }
-}
 
 /// ir_merge_to_unhandled (ir_ra.c:2798-2831; IR_DEBUG
 /// sortedness assert maps to nothing).

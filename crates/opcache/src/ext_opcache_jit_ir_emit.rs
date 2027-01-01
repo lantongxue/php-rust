@@ -26487,62 +26487,58 @@ pub fn ir_emit_fp2fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 /// ir_emit_copy_int (ir_emit_x86.h:25743-25768).
 pub fn ir_emit_copy_int(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
-    unsafe {
-    let type_: ir_type = (*insn).type_ as ir_type;
-    let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
-    let mut op1_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[1];
+    let type_: ir_type = php_zend_helpers::ptr_mut(insn).type_ as ir_type;
+    let def_reg: ir_reg = ir_reg_num(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[0]);
+    let mut op1_reg: ir_reg = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[1];
 
     debug_assert!(def_reg != IR_REG_NONE || op1_reg != IR_REG_NONE);
     if op1_reg != IR_REG_NONE && ir_reg_spilled(op1_reg) {
         op1_reg = ir_reg_num(op1_reg);
-        ir_emit_load(ctx, type_, op1_reg, (*insn).op1);
+        ir_emit_load(ctx, type_, op1_reg, php_zend_helpers::ptr_mut(insn).op1);
     }
     if def_reg == op1_reg {
         /* same reg */
     } else if def_reg != IR_REG_NONE && op1_reg != IR_REG_NONE {
         ir_emit_mov(ctx, type_, def_reg, op1_reg);
     } else if def_reg != IR_REG_NONE {
-        ir_emit_load(ctx, type_, def_reg, (*insn).op1);
+        ir_emit_load(ctx, type_, def_reg, php_zend_helpers::ptr_mut(insn).op1);
     } else if op1_reg != IR_REG_NONE {
         ir_emit_store(ctx, type_, def, op1_reg);
     } else {
         debug_assert!(false);
     }
-    if def_reg != IR_REG_NONE && ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
+    if def_reg != IR_REG_NONE && ir_reg_spilled(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
     }
-}
 
 /// ir_emit_copy_fp (ir_emit_x86.h:25770-25795).
 pub fn ir_emit_copy_fp(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
 {
-    unsafe {
-    let type_: ir_type = (*insn).type_ as ir_type;
-    let def_reg: ir_reg = ir_reg_num((*(*ctx).regs.offset(def as isize))[0]);
-    let mut op1_reg: ir_reg = (*(*ctx).regs.offset(def as isize))[1];
+    let type_: ir_type = php_zend_helpers::ptr_mut(insn).type_ as ir_type;
+    let def_reg: ir_reg = ir_reg_num(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[0]);
+    let mut op1_reg: ir_reg = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[1];
 
     debug_assert!(def_reg != IR_REG_NONE || op1_reg != IR_REG_NONE);
     if op1_reg != IR_REG_NONE && ir_reg_spilled(op1_reg) {
         op1_reg = ir_reg_num(op1_reg);
-        ir_emit_load(ctx, type_, op1_reg, (*insn).op1);
+        ir_emit_load(ctx, type_, op1_reg, php_zend_helpers::ptr_mut(insn).op1);
     }
     if def_reg == op1_reg {
         /* same reg */
     } else if def_reg != IR_REG_NONE && op1_reg != IR_REG_NONE {
         ir_emit_fp_mov(ctx, type_, def_reg, op1_reg);
     } else if def_reg != IR_REG_NONE {
-        ir_emit_load(ctx, type_, def_reg, (*insn).op1);
+        ir_emit_load(ctx, type_, def_reg, php_zend_helpers::ptr_mut(insn).op1);
     } else if op1_reg != IR_REG_NONE {
         ir_emit_store(ctx, type_, def, op1_reg);
     } else {
         debug_assert!(false);
     }
-    if def_reg != IR_REG_NONE && ir_reg_spilled((*(*ctx).regs.offset(def as isize))[0]) {
+    if def_reg != IR_REG_NONE && ir_reg_spilled(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(def as isize))[0]) {
         ir_emit_store(ctx, type_, def, def_reg);
     }
     }
-}
 
 /// ir_emit_vaddr (ir_emit_x86.h:25797-25823).
 pub fn ir_emit_vaddr(ctx: *mut ir_ctx, def: ir_ref, insn: *mut ir_insn)
@@ -30521,35 +30517,33 @@ pub fn ir_get_free_reg(type_: ir_type, mut available: ir_regset) -> ir_reg
 /// ir_fix_dessa_tmps (ir_emit_x86.h:29865-29893).
 pub fn ir_fix_dessa_tmps(ctx: *mut ir_ctx, type_: u8, from: ir_ref, to: ir_ref, dessa_from_block: *mut c_void) -> c_int
 {
-    unsafe {
-    let ref_: ir_ref = (*(*ctx).cfg_blocks.offset(dessa_from_block as isize)).end;
+    let ref_: ir_ref = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).cfg_blocks.wrapping_offset(dessa_from_block as isize)).end;
 
     if php_zend_type_core::value_is_zero(to) {
         if ir_is_type_int(type_ as u8) {
-            if (*(*ctx).regs.offset(ref_ as isize))[0] == IR_REG_NONE {
-                (*(*ctx).regs.offset(ref_ as isize))[0] = IR_REG_RAX;
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(ref_ as isize))[0] == IR_REG_NONE {
+                php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(ref_ as isize))[0] = IR_REG_RAX;
             }
         } else {
             debug_assert!(ir_is_type_fp(type_ as u8));
-            if (*(*ctx).regs.offset(ref_ as isize))[1] == IR_REG_NONE {
-                (*(*ctx).regs.offset(ref_ as isize))[1] = IR_REG_XMM0;
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(ref_ as isize))[1] == IR_REG_NONE {
+                php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(ref_ as isize))[1] = IR_REG_XMM0;
             }
         }
     } else if php_zend_type_core::value_is_nonzero(from) {
         if ir_is_type_int(type_ as u8) {
-            if (*(*ctx).regs.offset(ref_ as isize))[0] == IR_REG_NONE {
-                (*(*ctx).regs.offset(ref_ as isize))[0] = IR_REG_RAX;
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(ref_ as isize))[0] == IR_REG_NONE {
+                php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(ref_ as isize))[0] = IR_REG_RAX;
             }
         } else {
             debug_assert!(ir_is_type_fp(type_ as u8));
-            if (*(*ctx).regs.offset(ref_ as isize))[1] == IR_REG_NONE {
-                (*(*ctx).regs.offset(ref_ as isize))[1] = IR_REG_XMM0;
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(ref_ as isize))[1] == IR_REG_NONE {
+                php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ctx).regs.wrapping_offset(ref_ as isize))[1] = IR_REG_XMM0;
             }
         }
     }
     return 1;
     }
-}
 
 /// ir_allocate_unique_spill_slots (ir_emit_x86.h:29980-30201).
 pub fn ir_allocate_unique_spill_slots(ctx: *mut ir_ctx)

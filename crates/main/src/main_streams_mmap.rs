@@ -257,7 +257,6 @@ pub fn _php_stream_mmap_range(
     mut mode: php_stream_mmap_access_t,
     mut mapped_len: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     let mut range: php_stream_mmap_range = php_stream_mmap_range {
         offset: 0,
         length: 0,
@@ -277,13 +276,12 @@ pub fn _php_stream_mmap_range(
         )
     {
         if php_zend_type_core::ptr_is_present(mapped_len.is_null()) {
-            *mapped_len = range.length;
+            php_zend_helpers::ptr_write(mapped_len, range.length);
         }
         return range.mapped;
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-}
 pub fn _php_stream_mmap_unmap(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return (_php_stream_set_option(
         stream,

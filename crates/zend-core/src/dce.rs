@@ -442,46 +442,44 @@ fn zend_ssa_rename_defs_of_instr(
     mut ssa: *mut zend_ssa,
     mut ssa_op: *mut zend_ssa_op,
 ) {
-    unsafe {
-    if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int {
-        if (*ssa_op).op1_use >= 0 as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut(ssa_op).op1_def >= 0 as ::core::ffi::c_int {
+        if php_zend_helpers::ptr_mut(ssa_op).op1_use >= 0 as ::core::ffi::c_int {
             zend_ssa_rename_var_uses(
                 ssa,
-                (*ssa_op).op1_def,
-                (*ssa_op).op1_use,
+                php_zend_helpers::ptr_mut(ssa_op).op1_def,
+                php_zend_helpers::ptr_mut(ssa_op).op1_use,
                 true,
             );
         }
-        (*(*ssa).vars.offset((*ssa_op).op1_def as isize)).definition = -(1 as ::core::ffi::c_int);
-        (*ssa_op).op1_def = -(1 as ::core::ffi::c_int);
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut(ssa_op).op1_def as isize)).definition = -(1 as ::core::ffi::c_int);
+        php_zend_helpers::ptr_mut(ssa_op).op1_def = -(1 as ::core::ffi::c_int);
     }
-    if (*ssa_op).op2_def >= 0 as ::core::ffi::c_int {
-        if (*ssa_op).op2_use >= 0 as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut(ssa_op).op2_def >= 0 as ::core::ffi::c_int {
+        if php_zend_helpers::ptr_mut(ssa_op).op2_use >= 0 as ::core::ffi::c_int {
             zend_ssa_rename_var_uses(
                 ssa,
-                (*ssa_op).op2_def,
-                (*ssa_op).op2_use,
+                php_zend_helpers::ptr_mut(ssa_op).op2_def,
+                php_zend_helpers::ptr_mut(ssa_op).op2_use,
                 true,
             );
         }
-        (*(*ssa).vars.offset((*ssa_op).op2_def as isize)).definition = -(1 as ::core::ffi::c_int);
-        (*ssa_op).op2_def = -(1 as ::core::ffi::c_int);
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut(ssa_op).op2_def as isize)).definition = -(1 as ::core::ffi::c_int);
+        php_zend_helpers::ptr_mut(ssa_op).op2_def = -(1 as ::core::ffi::c_int);
     }
-    if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {
-        if (*ssa_op).result_use >= 0 as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut(ssa_op).result_def >= 0 as ::core::ffi::c_int {
+        if php_zend_helpers::ptr_mut(ssa_op).result_use >= 0 as ::core::ffi::c_int {
             zend_ssa_rename_var_uses(
                 ssa,
-                (*ssa_op).result_def,
-                (*ssa_op).result_use,
+                php_zend_helpers::ptr_mut(ssa_op).result_def,
+                php_zend_helpers::ptr_mut(ssa_op).result_use,
                 true,
             );
         }
-        (*(*ssa).vars.offset((*ssa_op).result_def as isize)).definition =
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut(ssa_op).result_def as isize)).definition =
             -(1 as ::core::ffi::c_int);
-        (*ssa_op).result_def = -(1 as ::core::ffi::c_int);
+        php_zend_helpers::ptr_mut(ssa_op).result_def = -(1 as ::core::ffi::c_int);
     }
     }
-}
 pub const ZEND_FUNC_VARARG: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;

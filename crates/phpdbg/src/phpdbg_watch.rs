@@ -2213,7 +2213,6 @@ pub fn phpdbg_add_bucket_watch_element(
     mut element: *mut phpdbg_watch_element,
     mut is_new: *mut bool,
 ) -> *mut phpdbg_watch_element {
-    unsafe {
     let mut watch: phpdbg_watchpoint_t = _phpdbg_watchpoint_t {
         addr: C2RustUnnamed_37 {
             zv: ::core::ptr::null_mut::<zval>(),
@@ -2254,7 +2253,7 @@ pub fn phpdbg_add_bucket_watch_element(
             },
         },
     };
-    if phpdbg_zval_is_bucket_of((*element).parent_container, zv) {
+    if phpdbg_zval_is_bucket_of(php_zend_helpers::ptr_mut(element).parent_container, zv) {
         phpdbg_set_bucket_watchpoint(zv as *mut Bucket, &raw mut watch);
     } else {
         phpdbg_set_zval_watchpoint(zv, &raw mut watch);
@@ -2269,11 +2268,10 @@ pub fn phpdbg_add_bucket_watch_element(
         phpdbg_watch_parent_ht(added);
     }
     if php_zend_type_core::ptr_is_present(is_new.is_null()) {
-        *is_new = added_new;
+        php_zend_helpers::ptr_write(is_new, added_new);
     }
     return added;
     }
-}
 pub fn phpdbg_add_ht_watch_element(
     mut zv: *mut zval,
     mut element: *mut phpdbg_watch_element,

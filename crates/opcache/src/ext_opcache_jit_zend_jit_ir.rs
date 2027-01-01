@@ -2660,23 +2660,22 @@ pub fn zend_jit_use_reg(
     jit: *mut zend_jit_ctx,
     addr: zend_jit_addr,
 ) -> ir_ref {
-    unsafe {
     let var = z_ssa_var(addr) as c_int;
     debug_assert!(z_mode(addr) == IS_REG);
-    debug_assert!(php_zend_type_core::ptr_is_present((*jit).ra.is_null()) && (*(*jit).ra.add(var as usize)).ref_ != 0);
-    if (*(*jit).ra.add(var as usize)).ref_ == IR_NULL {
-        debug_assert!(php_zend_type_core::flags_any_set((*(*jit).ra.add(var as usize)).flags, ZREG_LOAD as u32));
+    debug_assert!(php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(jit).ra.is_null()) && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ra.wrapping_add(var as usize)).ref_ != 0);
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ra.wrapping_add(var as usize)).ref_ == IR_NULL {
+        debug_assert!(php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ra.wrapping_add(var as usize)).flags, ZREG_LOAD as u32));
         let mem_addr = zend_addr_mem_zval(
             ZREG_FP as i32,
-            ex_num_to_var((*(*(*jit).ssa).vars.add(var as usize)).var) as usize,
+            ex_num_to_var(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ssa).vars.wrapping_add(var as usize)).var) as usize,
         );
         let ref_: ir_ref;
-        if (*(*(*jit).ssa).var_info.add(var as usize)).type_ & MAY_BE_ANY
+        if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ssa).var_info.wrapping_add(var as usize)).type_ & MAY_BE_ANY
             == MAY_BE_LONG
         {
             let a = jit_zval_addr(jit, mem_addr);
             ref_ = jit_z_lval_ref(jit, a);
-        } else if (*(*(*jit).ssa).var_info.add(var as usize)).type_ & MAY_BE_ANY
+        } else if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ssa).var_info.wrapping_add(var as usize)).type_ & MAY_BE_ANY
             == MAY_BE_DOUBLE
         {
             let a = jit_zval_addr(jit, mem_addr);
@@ -2687,9 +2686,8 @@ pub fn zend_jit_use_reg(
         zend_jit_def_reg(jit, addr, ref_);
         return ref_;
     }
-    (*(*jit).ra.add(z_ssa_var(addr) as usize)).ref_
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ra.wrapping_add(z_ssa_var(addr) as usize)).ref_
     }
-}
 
 pub fn zend_jit_gen_pi(jit: *mut zend_jit_ctx, phi: *mut zend_ssa_phi) {
     unsafe {
@@ -6036,45 +6034,41 @@ pub fn zend_jit_recv_entry(jit: *mut zend_jit_ctx, b: c_int) {
 }
 
 pub fn zend_jit_osr_entry(jit: *mut zend_jit_ctx, b: c_int) {
-    unsafe {
-    let bb = (*(*jit).ssa).cfg.blocks.add(b as usize);
+    let bb = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ssa).cfg.blocks.wrapping_add(b as usize);
     let ref_ = _ir_end(jctx(jit));
 
     /* Insert a MERGE block with additional ENTRY input between predecessor and this one */
-    _ir_entry(jctx(jit), ref_, (*bb).start);
+    _ir_entry(jctx(jit), ref_, php_zend_helpers::ptr_mut(bb).start);
     if php_zend_type_core::value_is_zero(GCC_GLOBAL_REGS) && ZEND_VM_KIND != ZEND_VM_KIND_TAILCALL {
         /* 2 and 3 are hardcoded reference to IR_PARAMs */
-        debug_assert!((*(*jit).ctx.ir_base.add(2)).op == IR_PARAM);
-        debug_assert!((*(*jit).ctx.ir_base.add(2)).op3 == 1);
+        debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(2)).op == IR_PARAM);
+        debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(2)).op3 == 1);
         jit_store_fp(jit, 2);
-        debug_assert!((*(*jit).ctx.ir_base.add(3)).op == IR_PARAM);
-        debug_assert!((*(*jit).ctx.ir_base.add(3)).op3 == 2);
+        debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(3)).op == IR_PARAM);
+        debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(3)).op3 == 2);
         jit_store_ip(jit, 3);
     }
 
     merge_with(jit, ref_);
     }
-}
 
 pub fn zend_jit_continue_entry(
     jit: *mut zend_jit_ctx,
     src: ir_ref,
     label: u32,
 ) -> ir_ref {
-    unsafe {
     _ir_entry(jctx(jit), src, label as ir_ref);
     if php_zend_type_core::value_is_zero(GCC_GLOBAL_REGS) && ZEND_VM_KIND != ZEND_VM_KIND_TAILCALL {
         /* 2 and 3 are hardcoded reference to IR_PARAMs */
-        debug_assert!((*(*jit).ctx.ir_base.add(2)).op == IR_PARAM);
-        debug_assert!((*(*jit).ctx.ir_base.add(2)).op3 == 1);
+        debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(2)).op == IR_PARAM);
+        debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(2)).op3 == 1);
         jit_store_fp(jit, 2);
-        debug_assert!((*(*jit).ctx.ir_base.add(3)).op == IR_PARAM);
-        debug_assert!((*(*jit).ctx.ir_base.add(3)).op3 == 2);
+        debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(3)).op == IR_PARAM);
+        debug_assert!(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(jit).ctx.ir_base.wrapping_add(3)).op3 == 2);
         jit_store_ip(jit, 3);
     }
     _ir_end(jctx(jit))
     }
-}
 
 pub fn zend_jit_handler(
     jit: *mut zend_jit_ctx,

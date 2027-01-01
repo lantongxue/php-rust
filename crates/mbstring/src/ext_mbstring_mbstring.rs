@@ -1296,19 +1296,17 @@ fn mb_convert_buf_add3(
     mut c2: ::core::ffi::c_char,
     mut c3: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_uchar {
-    unsafe {
     let fresh4 = out;
-    out = out.offset(1);
-    *fresh4 = c1 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh4, c1 as ::core::ffi::c_uchar);
     let fresh5 = out;
-    out = out.offset(1);
-    *fresh5 = c2 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh5, c2 as ::core::ffi::c_uchar);
     let fresh6 = out;
-    out = out.offset(1);
-    *fresh6 = c3 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh6, c3 as ::core::ffi::c_uchar);
     return out;
     }
-}
 #[inline]
 fn mb_convert_buf_add4(
     mut out: *mut ::core::ffi::c_uchar,
@@ -1355,7 +1353,6 @@ fn mb_convert_buf_appendn(
     mut s: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_uchar {
-    unsafe {
     loop {
         let fresh13 = n;
         n = n.wrapping_sub(1);
@@ -1366,11 +1363,10 @@ fn mb_convert_buf_appendn(
         s = s.wrapping_offset(1);
         let fresh15 = out;
         out = out.wrapping_offset(1);
-        *fresh15 = *fresh14 as ::core::ffi::c_uchar;
+        php_zend_helpers::ptr_write(fresh15, php_zend_helpers::ptr_read(fresh14) as ::core::ffi::c_uchar);
     }
     return out;
     }
-}
 #[inline]
 fn mb_convert_buf_result_raw(mut buf: *mut mb_convert_buf) -> *mut zend_string {
     unsafe {

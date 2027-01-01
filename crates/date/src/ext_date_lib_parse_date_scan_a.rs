@@ -8043,10 +8043,9 @@ pub(crate) fn add_with_overflow(
     mut amount: timelib_sll,
     mut multiplier: ::core::ffi::c_int,
 ) {
-    unsafe {
     let mut current_block_1: u64;
-    let (fresh1, fresh2) = (*e).overflowing_add(amount * multiplier as timelib_sll);
-    *e = fresh1;
+    let (fresh1, fresh2) = php_zend_helpers::ptr_mut(e).overflowing_add(amount * multiplier as timelib_sll);
+    php_zend_helpers::ptr_write(e, fresh1);
     if fresh2 {
         current_block_1 = 18088007599891946824;
     } else {
@@ -8063,7 +8062,6 @@ pub(crate) fn add_with_overflow(
         _ => {}
     };
     }
-}
 fn timelib_set_relative(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut amount: timelib_sll,

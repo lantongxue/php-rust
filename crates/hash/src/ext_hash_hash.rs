@@ -1048,21 +1048,19 @@ fn one_to_buffer(
     mut buf: *mut ::core::ffi::c_uchar,
     mut val: uint64_t,
 ) {
-    unsafe {
     if sz == 2 as size_t {
         let mut x: *mut uint16_t = buf as *mut uint16_t;
-        *x = val as uint16_t;
+        php_zend_helpers::ptr_write(x, val as uint16_t);
     } else if sz == 4 as size_t {
         let mut x_0: *mut uint32_t = buf as *mut uint32_t;
-        *x_0 = val as uint32_t;
+        php_zend_helpers::ptr_write(x_0, val as uint32_t);
     } else if sz == 8 as size_t {
         let mut x_1: *mut uint64_t = buf as *mut uint64_t;
-        *x_1 = val;
+        php_zend_helpers::ptr_write(x_1, val);
     } else {
-        *buf = val as ::core::ffi::c_uchar;
+        php_zend_helpers::ptr_write(buf, val as ::core::ffi::c_uchar);
     };
     }
-}
 pub fn php_hash_serialize_spec(
     mut hash: *const php_hashcontext_object,
     mut zv: *mut zval,

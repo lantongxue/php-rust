@@ -1478,25 +1478,23 @@ fn write_octet_sequence(
     mut charset: entity_charset,
     mut code: ::core::ffi::c_uint,
 ) -> size_t {
-    unsafe {
     match charset as ::core::ffi::c_uint {
         0 => return php_utf32_utf8(buf, code),
         1 | 2 | 3 | 8 | 4 | 5 | 6 | 7 => {
-            *buf = code as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_write(buf, code as ::core::ffi::c_uchar);
             return 1 as size_t;
         }
         9 | 11 | 12 | 10 => {
-            *buf = code as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_write(buf, code as ::core::ffi::c_uchar);
             return 1 as size_t;
         }
         13 => {
-            *buf = code as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_write(buf, code as ::core::ffi::c_uchar);
             return 1 as size_t;
         }
         _ => return 0 as size_t,
     };
     }
-}
 fn traverse_for_entities(
     mut input: *const zend_string,
     mut output: *mut zend_string,

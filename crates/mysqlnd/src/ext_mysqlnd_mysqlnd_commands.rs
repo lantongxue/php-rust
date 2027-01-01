@@ -893,130 +893,124 @@ fn mysqlnd_mysqlnd_command_set_option_pub(
 fn mysqlnd_mysqlnd_command_debug_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
-    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
-        (*(*conn).payload_decoder_factory).m.send_command;
-    let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).payload_decoder_factory).m.send_command;
+    let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn)
         .payload_decoder_factory)
         .m
         .send_command_handle_response;
     let mut ret: enum_func_status = FAIL;
     DBG_ENTER(b"mysqlnd_command::debug\0" as *const u8 as *const ::core::ffi::c_char);
     ret = send_command.expect("non-null function pointer")(
-        (*conn).payload_decoder_factory,
+        php_zend_helpers::ptr_mut(conn).payload_decoder_factory,
         COM_DEBUG,
         ::core::ptr::null::<zend_uchar>(),
         0 as size_t,
         php_zend_type_core::value_is_nonzero(FALSE),
-        &raw mut (*conn).state,
-        (*conn).error_info,
-        (*conn).upsert_status,
-        (*conn).stats,
-        (*(*conn).m).send_close,
+        &raw mut php_zend_helpers::ptr_mut(conn).state,
+        php_zend_helpers::ptr_mut(conn).error_info,
+        php_zend_helpers::ptr_mut(conn).upsert_status,
+        php_zend_helpers::ptr_mut(conn).stats,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).m).send_close,
         conn as *mut ::core::ffi::c_void,
     );
     if PASS as ::core::ffi::c_int as ::core::ffi::c_uint == ret as ::core::ffi::c_uint {
         ret = send_command_handle_response.expect("non-null function pointer")(
-            (*conn).payload_decoder_factory,
+            php_zend_helpers::ptr_mut(conn).payload_decoder_factory,
             PROT_EOF_PACKET,
             php_zend_type_core::value_is_nonzero(FALSE),
             COM_DEBUG,
             php_zend_type_core::value_is_nonzero(TRUE),
-            (*conn).error_info,
-            (*conn).upsert_status,
-            &raw mut (*conn).last_message,
+            php_zend_helpers::ptr_mut(conn).error_info,
+            php_zend_helpers::ptr_mut(conn).upsert_status,
+            &raw mut php_zend_helpers::ptr_mut(conn).last_message,
         );
     }
     return ret;
     }
-}
 fn mysqlnd_mysqlnd_command_init_db_pub(
     conn: *mut MYSQLND_CONN_DATA,
     db: MYSQLND_CSTRING,
 ) -> enum_func_status {
-    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
-        (*(*conn).payload_decoder_factory).m.send_command;
-    let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).payload_decoder_factory).m.send_command;
+    let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn)
         .payload_decoder_factory)
         .m
         .send_command_handle_response;
     let mut ret: enum_func_status = FAIL;
     DBG_ENTER(b"mysqlnd_command::init_db\0" as *const u8 as *const ::core::ffi::c_char);
     ret = send_command.expect("non-null function pointer")(
-        (*conn).payload_decoder_factory,
+        php_zend_helpers::ptr_mut(conn).payload_decoder_factory,
         COM_INIT_DB,
         db.s as *const zend_uchar,
         db.l,
         php_zend_type_core::value_is_nonzero(FALSE),
-        &raw mut (*conn).state,
-        (*conn).error_info,
-        (*conn).upsert_status,
-        (*conn).stats,
-        (*(*conn).m).send_close,
+        &raw mut php_zend_helpers::ptr_mut(conn).state,
+        php_zend_helpers::ptr_mut(conn).error_info,
+        php_zend_helpers::ptr_mut(conn).upsert_status,
+        php_zend_helpers::ptr_mut(conn).stats,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).m).send_close,
         conn as *mut ::core::ffi::c_void,
     );
     if PASS as ::core::ffi::c_int as ::core::ffi::c_uint == ret as ::core::ffi::c_uint {
         ret = send_command_handle_response.expect("non-null function pointer")(
-            (*conn).payload_decoder_factory,
+            php_zend_helpers::ptr_mut(conn).payload_decoder_factory,
             PROT_OK_PACKET,
             php_zend_type_core::value_is_nonzero(FALSE),
             COM_INIT_DB,
             php_zend_type_core::value_is_nonzero(TRUE),
-            (*conn).error_info,
-            (*conn).upsert_status,
-            &raw mut (*conn).last_message,
+            php_zend_helpers::ptr_mut(conn).error_info,
+            php_zend_helpers::ptr_mut(conn).upsert_status,
+            &raw mut php_zend_helpers::ptr_mut(conn).last_message,
         );
     }
-    (*(*(*conn).upsert_status).m)
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).upsert_status).m)
         .set_affected_rows_to_error
-        .expect("non-null function pointer")((*conn).upsert_status);
+        .expect("non-null function pointer")(php_zend_helpers::ptr_mut(conn).upsert_status);
     return ret;
     }
-}
 fn mysqlnd_mysqlnd_command_ping_pub(
     conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
-    unsafe {
     let send_command: func_mysqlnd_protocol_payload_decoder_factory__send_command =
-        (*(*conn).payload_decoder_factory).m.send_command;
-    let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = (*(*conn)
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).payload_decoder_factory).m.send_command;
+    let send_command_handle_response: func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn)
         .payload_decoder_factory)
         .m
         .send_command_handle_response;
     let mut ret: enum_func_status = FAIL;
     DBG_ENTER(b"mysqlnd_command::ping\0" as *const u8 as *const ::core::ffi::c_char);
     ret = send_command.expect("non-null function pointer")(
-        (*conn).payload_decoder_factory,
+        php_zend_helpers::ptr_mut(conn).payload_decoder_factory,
         COM_PING,
         ::core::ptr::null::<zend_uchar>(),
         0 as size_t,
         php_zend_type_core::value_is_nonzero(TRUE),
-        &raw mut (*conn).state,
-        (*conn).error_info,
-        (*conn).upsert_status,
-        (*conn).stats,
-        (*(*conn).m).send_close,
+        &raw mut php_zend_helpers::ptr_mut(conn).state,
+        php_zend_helpers::ptr_mut(conn).error_info,
+        php_zend_helpers::ptr_mut(conn).upsert_status,
+        php_zend_helpers::ptr_mut(conn).stats,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).m).send_close,
         conn as *mut ::core::ffi::c_void,
     );
     if PASS as ::core::ffi::c_int as ::core::ffi::c_uint == ret as ::core::ffi::c_uint {
         ret = send_command_handle_response.expect("non-null function pointer")(
-            (*conn).payload_decoder_factory,
+            php_zend_helpers::ptr_mut(conn).payload_decoder_factory,
             PROT_OK_PACKET,
             php_zend_type_core::value_is_nonzero(TRUE),
             COM_PING,
             php_zend_type_core::value_is_nonzero(TRUE),
-            (*conn).error_info,
-            (*conn).upsert_status,
-            &raw mut (*conn).last_message,
+            php_zend_helpers::ptr_mut(conn).error_info,
+            php_zend_helpers::ptr_mut(conn).upsert_status,
+            &raw mut php_zend_helpers::ptr_mut(conn).last_message,
         );
     }
-    (*(*(*conn).upsert_status).m)
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).upsert_status).m)
         .set_affected_rows_to_error
-        .expect("non-null function pointer")((*conn).upsert_status);
+        .expect("non-null function pointer")(php_zend_helpers::ptr_mut(conn).upsert_status);
     return ret;
     }
-}
 fn mysqlnd_mysqlnd_command_statistics_pub(
     conn: *mut MYSQLND_CONN_DATA,
     mut message: *mut *mut zend_string,

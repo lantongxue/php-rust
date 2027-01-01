@@ -4622,30 +4622,28 @@ fn sccp_context_init(
     mut op_array: *mut zend_op_array,
     mut call_map: *mut *mut zend_call_info,
 ) {
-    unsafe {
     let mut i: ::core::ffi::c_int = 0;
-    (*sccp).call_map = call_map;
-    (*sccp).values = zend_arena_alloc(
-        &raw mut (*ctx).arena,
-        (::core::mem::size_of::<zval>() as size_t).wrapping_mul((*ssa).vars_count as size_t),
+    php_zend_helpers::ptr_mut(sccp).call_map = call_map;
+    php_zend_helpers::ptr_mut(sccp).values = zend_arena_alloc(
+        &raw mut php_zend_helpers::ptr_mut(ctx).arena,
+        (::core::mem::size_of::<zval>() as size_t).wrapping_mul(php_zend_helpers::ptr_mut(ssa).vars_count as size_t),
     ) as *mut zval;
-    (*sccp).top.u1.type_info = TOP as uint32_t;
-    (*sccp).bot.u1.type_info = BOT as uint32_t;
+    php_zend_helpers::ptr_mut(sccp).top.u1.type_info = TOP as uint32_t;
+    php_zend_helpers::ptr_mut(sccp).bot.u1.type_info = BOT as uint32_t;
     i = 0 as ::core::ffi::c_int;
-    while i < (*op_array).last_var {
-        (*(*sccp).values.offset(i as isize)).u1.type_info = BOT as uint32_t;
+    while i < php_zend_helpers::ptr_mut(op_array).last_var {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(sccp).values.wrapping_offset(i as isize)).u1.type_info = BOT as uint32_t;
         i += 1;
     }
-    while i < (*ssa).vars_count {
-        if (*(*ssa).vars.offset(i as isize)).alias() != 0 {
-            (*(*sccp).values.offset(i as isize)).u1.type_info = BOT as uint32_t;
+    while i < php_zend_helpers::ptr_mut(ssa).vars_count {
+        if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(i as isize)).alias() != 0 {
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(sccp).values.wrapping_offset(i as isize)).u1.type_info = BOT as uint32_t;
         } else {
-            (*(*sccp).values.offset(i as isize)).u1.type_info = TOP as uint32_t;
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(sccp).values.wrapping_offset(i as isize)).u1.type_info = TOP as uint32_t;
         }
         i += 1;
     }
     }
-}
 fn sccp_context_free(mut sccp: *mut sccp_ctx) {
     let mut i: ::core::ffi::c_int = 0;
     i = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(sccp).scdf.op_array).last_var;

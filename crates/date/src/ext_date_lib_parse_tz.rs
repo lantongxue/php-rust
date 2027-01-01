@@ -2291,58 +2291,54 @@ fn add_new_ttinfo_index(
     mut isdst: ::core::ffi::c_int,
     mut abbr: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*(*tz).type_0.offset((*tz).bit64.typecnt as isize)).offset = offset;
-    (*(*tz).type_0.offset((*tz).bit64.typecnt as isize)).isdst = isdst;
-    (*(*tz).type_0.offset((*tz).bit64.typecnt as isize)).abbr_idx = add_abbr(tz, abbr);
-    (*(*tz).type_0.offset((*tz).bit64.typecnt as isize)).isstdcnt = 0 as ::core::ffi::c_uint;
-    (*(*tz).type_0.offset((*tz).bit64.typecnt as isize)).isgmtcnt = 0 as ::core::ffi::c_uint;
-    (*tz).bit64.typecnt = (*tz).bit64.typecnt.wrapping_add(1);
-    return (*tz).bit64.typecnt.wrapping_sub(1 as uint64_t) as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).type_0.wrapping_offset(php_zend_helpers::ptr_mut(tz).bit64.typecnt as isize)).offset = offset;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).type_0.wrapping_offset(php_zend_helpers::ptr_mut(tz).bit64.typecnt as isize)).isdst = isdst;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).type_0.wrapping_offset(php_zend_helpers::ptr_mut(tz).bit64.typecnt as isize)).abbr_idx = add_abbr(tz, abbr);
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).type_0.wrapping_offset(php_zend_helpers::ptr_mut(tz).bit64.typecnt as isize)).isstdcnt = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).type_0.wrapping_offset(php_zend_helpers::ptr_mut(tz).bit64.typecnt as isize)).isgmtcnt = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(tz).bit64.typecnt = php_zend_helpers::ptr_mut(tz).bit64.typecnt.wrapping_add(1);
+    return php_zend_helpers::ptr_mut(tz).bit64.typecnt.wrapping_sub(1 as uint64_t) as ::core::ffi::c_int;
     }
-}
 fn integrate_posix_string(mut tz: *mut timelib_tzinfo) -> ::core::ffi::c_int {
-    unsafe {
-    (*tz).posix_info = timelib_parse_posix_str((*tz).posix_string);
-    if php_zend_type_core::ptr_is_absent((*tz).posix_info.is_null()) {
+    php_zend_helpers::ptr_mut(tz).posix_info = timelib_parse_posix_str(php_zend_helpers::ptr_mut(tz).posix_string);
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(tz).posix_info.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    (*(*tz).posix_info).type_index_std_type = find_ttinfo_index(
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_std_type = find_ttinfo_index(
         tz,
-        (*(*tz).posix_info).std_offset as int32_t,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).std_offset as int32_t,
         0 as ::core::ffi::c_int,
-        (*(*tz).posix_info).std,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).std,
     );
-    if (*(*tz).posix_info).type_index_std_type == TIMELIB_UNSET {
-        (*(*tz).posix_info).type_index_std_type = add_new_ttinfo_index(
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_std_type == TIMELIB_UNSET {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_std_type = add_new_ttinfo_index(
             tz,
-            (*(*tz).posix_info).std_offset as int32_t,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).std_offset as int32_t,
             0 as ::core::ffi::c_int,
-            (*(*tz).posix_info).std,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).std,
         );
         return 1 as ::core::ffi::c_int;
     }
-    if (*(*tz).posix_info).dst.is_null() {
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst.is_null() {
         return 1 as ::core::ffi::c_int;
     }
-    (*(*tz).posix_info).type_index_dst_type = find_ttinfo_index(
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_dst_type = find_ttinfo_index(
         tz,
-        (*(*tz).posix_info).dst_offset as int32_t,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst_offset as int32_t,
         1 as ::core::ffi::c_int,
-        (*(*tz).posix_info).dst,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst,
     );
-    if (*(*tz).posix_info).type_index_dst_type == TIMELIB_UNSET {
-        (*(*tz).posix_info).type_index_dst_type = add_new_ttinfo_index(
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_dst_type == TIMELIB_UNSET {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_dst_type = add_new_ttinfo_index(
             tz,
-            (*(*tz).posix_info).dst_offset as int32_t,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst_offset as int32_t,
             1 as ::core::ffi::c_int,
-            (*(*tz).posix_info).dst,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst,
         );
         return 1 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
     }
-}
 fn read_location(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
@@ -3957,7 +3953,6 @@ pub fn timelib_get_time_zone_offset_info(
     mut transition_time: *mut timelib_sll,
     mut is_dst: *mut ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut to: *mut ttinfo = ::core::ptr::null_mut::<ttinfo>();
     let mut tmp_transition_time: timelib_sll = 0;
     if php_zend_type_core::ptr_is_absent(tz.is_null()) {
@@ -3966,19 +3961,18 @@ pub fn timelib_get_time_zone_offset_info(
     to = timelib_fetch_timezone_offset(tz, ts, &raw mut tmp_transition_time);
     if php_zend_type_core::ptr_is_present(to.is_null()) {
         if php_zend_type_core::ptr_is_present(offset.is_null()) {
-            *offset = (*to).offset;
+            php_zend_helpers::ptr_write(offset, php_zend_helpers::ptr_mut(to).offset);
         }
         if php_zend_type_core::ptr_is_present(is_dst.is_null()) {
-            *is_dst = (*to).isdst as ::core::ffi::c_uint;
+            php_zend_helpers::ptr_write(is_dst, php_zend_helpers::ptr_mut(to).isdst as ::core::ffi::c_uint);
         }
         if php_zend_type_core::ptr_is_present(transition_time.is_null()) {
-            *transition_time = tmp_transition_time;
+            php_zend_helpers::ptr_write(transition_time, tmp_transition_time);
         }
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 #[no_mangle]
 pub extern "C" fn timelib_get_current_offset(mut t: *mut timelib_time) -> timelib_sll {
     match php_zend_helpers::ptr_mut(t).zone_type {

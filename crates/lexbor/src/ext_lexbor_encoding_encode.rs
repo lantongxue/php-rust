@@ -4752,21 +4752,19 @@ pub fn lxb_encoding_encode_x_user_defined_single(
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
-    unsafe {
     if cp < 0x80 as lxb_codepoint_t {
-        let fresh224 = *data;
-        *data = (*data).offset(1);
-        *fresh224 = cp as lxb_char_t;
+        let fresh224 = php_zend_helpers::ptr_read(data);
+        php_zend_helpers::ptr_write(data, php_zend_helpers::ptr_mut(data).wrapping_offset(1));
+        php_zend_helpers::ptr_write(fresh224, cp as lxb_char_t);
         return 1 as int8_t;
     }
     if cp >= 0xf780 as lxb_codepoint_t && cp <= 0xf7ff as lxb_codepoint_t {
-        let fresh225 = *data;
-        *data = (*data).offset(1);
-        *fresh225 = cp
+        let fresh225 = php_zend_helpers::ptr_read(data);
+        php_zend_helpers::ptr_write(data, php_zend_helpers::ptr_mut(data).wrapping_offset(1));
+        php_zend_helpers::ptr_write(fresh225, cp
             .wrapping_sub(0xf780 as lxb_codepoint_t)
-            .wrapping_add(0x80 as lxb_codepoint_t) as lxb_char_t;
+            .wrapping_add(0x80 as lxb_codepoint_t) as lxb_char_t);
         return 1 as int8_t;
     }
     return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
-}

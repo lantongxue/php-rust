@@ -206,7 +206,6 @@ fn to64(
     mut v: int32_t,
     mut n: ::core::ffi::c_int,
 ) {
-    unsafe {
     loop {
         n -= 1;
         if !(n >= 0 as ::core::ffi::c_int) {
@@ -214,11 +213,10 @@ fn to64(
         }
         let fresh0 = s;
         s = s.wrapping_offset(1);
-        *fresh0 = itoa64[(v & 0x3f as int32_t) as usize] as ::core::ffi::c_char;
+        php_zend_helpers::ptr_write(fresh0, itoa64[(v & 0x3f as int32_t) as usize] as ::core::ffi::c_char);
         v >>= 6 as ::core::ffi::c_int;
     };
     }
-}
 pub fn php_md5_crypt_r(
     mut pw: *const ::core::ffi::c_char,
     mut salt: *const ::core::ffi::c_char,

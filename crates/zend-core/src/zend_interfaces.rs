@@ -733,20 +733,18 @@ pub fn zend_user_it_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
-    if zval_get_type(&raw const (*iter).value) as ::core::ffi::c_int == IS_UNDEF {
-        *table = &raw mut (*iter).it.data as *mut zval;
-        *n = 1 as ::core::ffi::c_int;
+    if zval_get_type(&raw const php_zend_helpers::ptr_mut(iter).value) as ::core::ffi::c_int == IS_UNDEF {
+        php_zend_helpers::ptr_write(table, &raw mut php_zend_helpers::ptr_mut(iter).it.data as *mut zval);
+        php_zend_helpers::ptr_write(n, 1 as ::core::ffi::c_int);
     } else {
         let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
-        zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*iter).it.data);
-        zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*iter).value);
+        zend_get_gc_buffer_add_zval(gc_buffer, &raw mut php_zend_helpers::ptr_mut(iter).it.data);
+        zend_get_gc_buffer_add_zval(gc_buffer, &raw mut php_zend_helpers::ptr_mut(iter).value);
         zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     }
     return ::core::ptr::null_mut::<HashTable>();
     }
-}
 static zend_interface_iterator_funcs_iterator: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(zend_user_it_dtor),

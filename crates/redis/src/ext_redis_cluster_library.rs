@@ -8191,29 +8191,27 @@ pub fn cluster_validate_args(
     mut nseeds: *mut uint32_t,
     mut errstr: *mut *const ::core::ffi::c_char,
 ) -> *mut *mut zend_string {
-    unsafe {
     let mut retval: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
     if timeout > INT_MAX as ::core::ffi::c_double {
         if php_zend_type_core::ptr_is_present(errstr.is_null()) {
-            *errstr = b"Invalid timeout\0" as *const u8 as *const ::core::ffi::c_char;
+            php_zend_helpers::ptr_write(errstr, b"Invalid timeout\0" as *const u8 as *const ::core::ffi::c_char);
         }
         return ::core::ptr::null_mut::<*mut zend_string>();
     }
     if read_timeout > INT_MAX as ::core::ffi::c_double {
         if php_zend_type_core::ptr_is_present(errstr.is_null()) {
-            *errstr = b"Invalid read timeout\0" as *const u8
-                as *const ::core::ffi::c_char;
+            php_zend_helpers::ptr_write(errstr, b"Invalid read timeout\0" as *const u8
+                as *const ::core::ffi::c_char);
         }
         return ::core::ptr::null_mut::<*mut zend_string>();
     }
     retval = get_valid_seeds(seeds, nseeds);
     if php_zend_type_core::ptr_is_absent(retval.is_null()) && php_zend_type_core::ptr_is_present(errstr.is_null()) {
-        *errstr = b"No valid seeds detected\0" as *const u8
-            as *const ::core::ffi::c_char;
+        php_zend_helpers::ptr_write(errstr, b"No valid seeds detected\0" as *const u8
+            as *const ::core::ffi::c_char);
     }
     return retval;
     }
-}
 fn cluster_cmp_seeds(
     mut a: *const ::core::ffi::c_void,
     mut b: *const ::core::ffi::c_void,
@@ -8231,17 +8229,15 @@ fn cluster_swap_seeds(
     mut a: *mut ::core::ffi::c_void,
     mut b: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut za: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
     let mut zb: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
     let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     za = a as *mut *mut zend_string;
     zb = b as *mut *mut zend_string;
-    tmp = *za;
-    *za = *zb;
-    *zb = tmp;
+    tmp = php_zend_helpers::ptr_read(za);
+    php_zend_helpers::ptr_write(za, php_zend_helpers::ptr_read(zb));
+    php_zend_helpers::ptr_write(zb, tmp);
     }
-}
 pub const SLOT_CACHE_PREFIX: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"phpredis_slots:\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub fn cluster_hash_seeds(
     mut seeds: *mut *mut zend_string,

@@ -1022,11 +1022,10 @@ fn uriOnExitOwnHostUserInfoA(
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
-    (*(*state).uri).hostText.first = (*(*state).uri).userInfo.first;
-    (*(*state).uri).userInfo.first = ::core::ptr::null::<::core::ffi::c_char>();
-    (*(*state).uri).hostText.afterLast = first;
-    (*(*state).uri).hostData.ip4 = (*memory)
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.first = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).userInfo.first;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).userInfo.first = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.afterLast = first;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 = php_zend_helpers::ptr_mut(memory)
         .malloc
         .expect(
             "non-null function pointer",
@@ -1034,28 +1033,27 @@ fn uriOnExitOwnHostUserInfoA(
         memory as *mut UriMemoryManagerStruct,
         (1 as size_t).wrapping_mul(::core::mem::size_of::<UriIp4>() as size_t),
     ) as *mut UriIp4;
-    if (*(*state).uri).hostData.ip4.is_null() {
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4.is_null() {
         return URI_FALSE;
     }
     if uriParseIpFourAddressA(
-        &raw mut (*(*(*state).uri).hostData.ip4).data as *mut ::core::ffi::c_uchar,
-        (*(*state).uri).hostText.first,
-        (*(*state).uri).hostText.afterLast,
+        &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4).data as *mut ::core::ffi::c_uchar,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.first,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.afterLast,
     ) != 0
     {
-        (*memory)
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*(*state).uri).hostData.ip4 as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 as *mut ::core::ffi::c_void,
         );
-        (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
     }
-}
 fn uriParseOwnHostUserInfoNzA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
@@ -1131,11 +1129,10 @@ fn uriOnExitOwnPortUserInfoA(
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
-    (*(*state).uri).hostText.first = (*(*state).uri).userInfo.first;
-    (*(*state).uri).userInfo.first = ::core::ptr::null::<::core::ffi::c_char>();
-    (*(*state).uri).portText.afterLast = first;
-    (*(*state).uri).hostData.ip4 = (*memory)
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.first = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).userInfo.first;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).userInfo.first = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).portText.afterLast = first;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 = php_zend_helpers::ptr_mut(memory)
         .malloc
         .expect(
             "non-null function pointer",
@@ -1143,28 +1140,27 @@ fn uriOnExitOwnPortUserInfoA(
         memory as *mut UriMemoryManagerStruct,
         (1 as size_t).wrapping_mul(::core::mem::size_of::<UriIp4>() as size_t),
     ) as *mut UriIp4;
-    if (*(*state).uri).hostData.ip4.is_null() {
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4.is_null() {
         return URI_FALSE;
     }
     if uriParseIpFourAddressA(
-        &raw mut (*(*(*state).uri).hostData.ip4).data as *mut ::core::ffi::c_uchar,
-        (*(*state).uri).hostText.first,
-        (*(*state).uri).hostText.afterLast,
+        &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4).data as *mut ::core::ffi::c_uchar,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.first,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.afterLast,
     ) != 0
     {
-        (*memory)
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*(*state).uri).hostData.ip4 as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 as *mut ::core::ffi::c_void,
         );
-        (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
     }
-}
 fn uriParseOwnPortUserInfoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
@@ -2034,7 +2030,6 @@ pub fn uriParseSingleUriExMmA(
     mut errorPos: *mut *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut state: UriParserStateA = UriParserStateStructA {
         uri: ::core::ptr::null_mut::<UriUriA>(),
         errorCode: 0,
@@ -2054,13 +2049,12 @@ pub fn uriParseSingleUriExMmA(
     res = uriParseUriExMmA(&raw mut state, first, afterLast, memory);
     if res != URI_SUCCESS {
         if php_zend_type_core::ptr_is_present(errorPos.is_null()) {
-            *errorPos = state.errorPos;
+            php_zend_helpers::ptr_write(errorPos, state.errorPos);
         }
         uriFreeUriMembersMmA(uri, memory);
     }
     return res;
     }
-}
 
 pub fn uriFreeUriMembersMmA(
     mut uri: *mut UriUriA,
@@ -3150,11 +3144,10 @@ fn uriOnExitOwnHostUserInfoW(
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
-    (*(*state).uri).hostText.first = (*(*state).uri).userInfo.first;
-    (*(*state).uri).userInfo.first = ::core::ptr::null::<wchar_t>();
-    (*(*state).uri).hostText.afterLast = first;
-    (*(*state).uri).hostData.ip4 = (*memory)
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.first = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).userInfo.first;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).userInfo.first = ::core::ptr::null::<wchar_t>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.afterLast = first;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 = php_zend_helpers::ptr_mut(memory)
         .malloc
         .expect(
             "non-null function pointer",
@@ -3162,28 +3155,27 @@ fn uriOnExitOwnHostUserInfoW(
         memory as *mut UriMemoryManagerStruct,
         (1 as size_t).wrapping_mul(::core::mem::size_of::<UriIp4>() as size_t),
     ) as *mut UriIp4;
-    if (*(*state).uri).hostData.ip4.is_null() {
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4.is_null() {
         return URI_FALSE;
     }
     if uriParseIpFourAddressW(
-        &raw mut (*(*(*state).uri).hostData.ip4).data as *mut ::core::ffi::c_uchar,
-        (*(*state).uri).hostText.first,
-        (*(*state).uri).hostText.afterLast,
+        &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4).data as *mut ::core::ffi::c_uchar,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.first,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.afterLast,
     ) != 0
     {
-        (*memory)
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*(*state).uri).hostData.ip4 as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 as *mut ::core::ffi::c_void,
         );
-        (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
     }
-}
 fn uriParseOwnHostUserInfoNzW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
@@ -3259,11 +3251,10 @@ fn uriOnExitOwnPortUserInfoW(
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
-    (*(*state).uri).hostText.first = (*(*state).uri).userInfo.first;
-    (*(*state).uri).userInfo.first = ::core::ptr::null::<wchar_t>();
-    (*(*state).uri).portText.afterLast = first;
-    (*(*state).uri).hostData.ip4 = (*memory)
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.first = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).userInfo.first;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).userInfo.first = ::core::ptr::null::<wchar_t>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).portText.afterLast = first;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 = php_zend_helpers::ptr_mut(memory)
         .malloc
         .expect(
             "non-null function pointer",
@@ -3271,28 +3262,27 @@ fn uriOnExitOwnPortUserInfoW(
         memory as *mut UriMemoryManagerStruct,
         (1 as size_t).wrapping_mul(::core::mem::size_of::<UriIp4>() as size_t),
     ) as *mut UriIp4;
-    if (*(*state).uri).hostData.ip4.is_null() {
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4.is_null() {
         return URI_FALSE;
     }
     if uriParseIpFourAddressW(
-        &raw mut (*(*(*state).uri).hostData.ip4).data as *mut ::core::ffi::c_uchar,
-        (*(*state).uri).hostText.first,
-        (*(*state).uri).hostText.afterLast,
+        &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4).data as *mut ::core::ffi::c_uchar,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.first,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostText.afterLast,
     ) != 0
     {
-        (*memory)
+        (php_zend_helpers::ptr_read(memory))
             .free
             .expect(
                 "non-null function pointer",
             )(
             memory as *mut UriMemoryManagerStruct,
-            (*(*state).uri).hostData.ip4 as *mut ::core::ffi::c_void,
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 as *mut ::core::ffi::c_void,
         );
-        (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
     }
-}
 fn uriParseOwnPortUserInfoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
@@ -4136,7 +4126,6 @@ pub fn uriParseSingleUriExMmW(
     mut errorPos: *mut *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut state: UriParserStateW = UriParserStateStructW {
         uri: ::core::ptr::null_mut::<UriUriW>(),
         errorCode: 0,
@@ -4156,13 +4145,12 @@ pub fn uriParseSingleUriExMmW(
     res = uriParseUriExMmW(&raw mut state, first, afterLast, memory);
     if res != URI_SUCCESS {
         if php_zend_type_core::ptr_is_present(errorPos.is_null()) {
-            *errorPos = state.errorPos;
+            php_zend_helpers::ptr_write(errorPos, state.errorPos);
         }
         uriFreeUriMembersMmW(uri, memory);
     }
     return res;
     }
-}
 
 pub fn uriFreeUriMembersMmW(
     mut uri: *mut UriUriW,

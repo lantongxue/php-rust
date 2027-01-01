@@ -878,7 +878,6 @@ pub extern "C" fn mb_fast_convert(
     }
 }
 fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut uint32_t {
-    unsafe {
     let mut nonzero: bool = php_zend_type_core::value_is_nonzero(false_0);
     let mut shift: ::core::ffi::c_int = 28 as ::core::ffi::c_int;
     while shift >= 0 as ::core::ffi::c_int {
@@ -887,18 +886,17 @@ fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut uint32_t 
             nonzero = php_zend_type_core::value_is_nonzero(true_0);
             let fresh8 = out;
             out = out.wrapping_offset(1);
-            *fresh8 = mbfl_hexchar_table[n as usize] as uint32_t;
+            php_zend_helpers::ptr_write(fresh8, mbfl_hexchar_table[n as usize] as uint32_t);
         }
         shift -= 4 as ::core::ffi::c_int;
     }
     if !nonzero {
         let fresh9 = out;
         out = out.wrapping_offset(1);
-        *fresh9 = '0' as i32 as uint32_t;
+        php_zend_helpers::ptr_write(fresh9, '0' as i32 as uint32_t);
     }
     return out;
     }
-}
 fn mb_illegal_marker(
     mut bad_cp: uint32_t,
     mut out: *mut uint32_t,

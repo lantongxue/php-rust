@@ -13337,37 +13337,35 @@ pub fn mbfilter_sjis_emoji_sb2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if s >= mb_tbl_code2uni_sb1_min && s <= mb_tbl_code2uni_sb1_max {
         if s == 0x2817 as ::core::ffi::c_int
             || s >= 0x2823 as ::core::ffi::c_int && s <= 0x282c as ::core::ffi::c_int
         {
-            *snd =
-                mb_tbl_code2uni_sb1[(s - mb_tbl_code2uni_sb1_min) as usize] as ::core::ffi::c_int;
+            php_zend_helpers::ptr_write(snd, mb_tbl_code2uni_sb1[(s - mb_tbl_code2uni_sb1_min) as usize] as ::core::ffi::c_int);
             return 0x20e3 as ::core::ffi::c_int;
         } else {
-            *snd = 0 as ::core::ffi::c_int;
+            php_zend_helpers::ptr_write(snd, 0 as ::core::ffi::c_int);
             return convert_emoji_cp(
                 mb_tbl_code2uni_sb1[(s - mb_tbl_code2uni_sb1_min) as usize] as ::core::ffi::c_int,
             );
         }
     } else if s >= mb_tbl_code2uni_sb2_min && s <= mb_tbl_code2uni_sb2_max {
-        *snd = 0 as ::core::ffi::c_int;
+        php_zend_helpers::ptr_write(snd, 0 as ::core::ffi::c_int);
         return convert_emoji_cp(
             mb_tbl_code2uni_sb2[(s - mb_tbl_code2uni_sb2_min) as usize] as ::core::ffi::c_int,
         );
     } else if s >= mb_tbl_code2uni_sb3_min && s <= mb_tbl_code2uni_sb3_max {
         if s >= 0x2b02 as ::core::ffi::c_int && s <= 0x2b0b as ::core::ffi::c_int {
-            *snd = (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
+            php_zend_helpers::ptr_write(snd, (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
                 nflags_sb[(s - 0x2b02 as ::core::ffi::c_int) as usize]
                     [0 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
-            ) as ::core::ffi::c_int;
+            ) as ::core::ffi::c_int);
             return (0x1f1a5 as ::core::ffi::c_int as ::core::ffi::c_uint).wrapping_add(
                 nflags_sb[(s - 0x2b02 as ::core::ffi::c_int) as usize]
                     [1 as ::core::ffi::c_int as usize] as ::core::ffi::c_uint,
             ) as ::core::ffi::c_int;
         } else {
-            *snd = 0 as ::core::ffi::c_int;
+            php_zend_helpers::ptr_write(snd, 0 as ::core::ffi::c_int);
             return convert_emoji_cp(
                 mb_tbl_code2uni_sb3[(s - mb_tbl_code2uni_sb3_min) as usize] as ::core::ffi::c_int,
             );
@@ -13375,7 +13373,6 @@ pub fn mbfilter_sjis_emoji_sb2unicode(
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn mbfilter_unicode2sjis_emoji_docomo(
     mut c: ::core::ffi::c_int,
     mut s1: *mut ::core::ffi::c_int,

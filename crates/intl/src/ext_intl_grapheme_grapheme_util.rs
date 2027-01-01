@@ -177,9 +177,8 @@ pub fn grapheme_substr_ascii(
     sub_str: *mut *mut ::core::ffi::c_char,
     sub_str_len: *mut i32,
 ) {
-    unsafe {
     let str_len2 = str_len as i32;
-    *sub_str = ::core::ptr::null_mut();
+    php_zend_helpers::ptr_write(sub_str, ::core::ptr::null_mut());
     if str_len > i32::MAX as usize {
         return;
     }
@@ -199,10 +198,9 @@ pub fn grapheme_substr_ascii(
     } else if l > str_len2 - f {
         l = str_len2 - f;
     }
-    *sub_str = str_.add(f as usize);
-    *sub_str_len = l;
+    php_zend_helpers::ptr_write(sub_str, str_.wrapping_add(f as usize));
+    php_zend_helpers::ptr_write(sub_str_len, l);
     }
-}
 
 /// grapheme_ascii_check
 #[no_mangle]

@@ -89,15 +89,14 @@ pub fn zend_stack_apply_with_argument(
     mut apply_function: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     match type_0 as ::core::ffi::c_uint {
         0 => {
-            i = (*stack).top - 1 as ::core::ffi::c_int;
+            i = php_zend_helpers::ptr_mut(stack).top - 1 as ::core::ffi::c_int;
             while i >= 0 as ::core::ffi::c_int {
                 if apply_function.expect("non-null function pointer")(
-                    ((*stack).elements as *mut ::core::ffi::c_char)
-                        .offset(((*stack).size * i) as isize)
+                    (php_zend_helpers::ptr_mut(stack).elements as *mut ::core::ffi::c_char)
+                        .wrapping_offset((php_zend_helpers::ptr_mut(stack).size * i) as isize)
                         as *mut ::core::ffi::c_void,
                     arg,
                 ) != 0
@@ -109,10 +108,10 @@ pub fn zend_stack_apply_with_argument(
         }
         1 => {
             i = 0 as ::core::ffi::c_int;
-            while i < (*stack).top {
+            while i < php_zend_helpers::ptr_mut(stack).top {
                 if apply_function.expect("non-null function pointer")(
-                    ((*stack).elements as *mut ::core::ffi::c_char)
-                        .offset(((*stack).size * i) as isize)
+                    (php_zend_helpers::ptr_mut(stack).elements as *mut ::core::ffi::c_char)
+                        .wrapping_offset((php_zend_helpers::ptr_mut(stack).size * i) as isize)
                         as *mut ::core::ffi::c_void,
                     arg,
                 ) != 0
@@ -125,7 +124,6 @@ pub fn zend_stack_apply_with_argument(
         _ => {}
     };
     }
-}
 pub fn zend_stack_clean(
     mut stack: *mut zend_stack,
     mut func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,

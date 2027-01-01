@@ -2860,8 +2860,7 @@ pub fn ir_sparse_set_add(set: *mut ir_sparse_set, n: u32) {
 
 
 pub fn ir_array_grow(a: *mut ir_array, mut size: u32) {
-    unsafe {
-    debug_assert!(size > (*a).size);
+    debug_assert!(size > php_zend_helpers::ptr_mut(a).size);
     if size >= 256 {
         size = ir_aligned_size(size as usize, 256) as u32;
     } else {
@@ -2871,13 +2870,12 @@ pub fn ir_array_grow(a: *mut ir_array, mut size: u32) {
         size |= size >> 4;
         size += 1;
     }
-    (*a).refs = ir_mem_realloc(
-        (*a).refs as *mut c_void,
+    php_zend_helpers::ptr_mut(a).refs = ir_mem_realloc(
+        php_zend_helpers::ptr_mut(a).refs as *mut c_void,
         size as usize * ::core::mem::size_of::<ir_ref>(),
     ) as *mut ir_ref;
-    (*a).size = size;
+    php_zend_helpers::ptr_mut(a).size = size;
     }
-}
 
 
 

@@ -2810,30 +2810,28 @@ fn dimension_common_helper(
     mut offset: *mut zval,
     mut prop_access_type: ::core::ffi::c_int,
 ) {
-    unsafe {
-    (*(&raw mut (*object).properties_table as *mut zval)
-        .offset(prop_access_type as isize))
+    php_zend_helpers::ptr_mut((&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
+        .wrapping_offset(prop_access_type as isize))
         .u1
         .type_info = (if true { IS_TRUE } else { IS_FALSE })
         as uint32_t;
-    (*(&raw mut (*object).properties_table as *mut zval)
-        .offset(5 as ::core::ffi::c_int as isize))
+    php_zend_helpers::ptr_mut((&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
+        .wrapping_offset(5 as ::core::ffi::c_int as isize))
         .u1
         .type_info = (if php_zend_type_core::ptr_is_present(offset.is_null()) { IS_TRUE } else { IS_FALSE }) as uint32_t;
     if php_zend_type_core::ptr_is_present(offset.is_null()) {
-        let mut _z1: *mut zval = (&raw mut (*object).properties_table as *mut zval)
-            .offset(7 as ::core::ffi::c_int as isize) as *mut zval;
+        let mut _z1: *mut zval = (&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
+            .wrapping_offset(7 as ::core::ffi::c_int as isize) as *mut zval;
         let mut _z2: *const zval = offset;
-        let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
-        let mut _t: uint32_t = (*_z2).u1.type_info;
-        (*_z1).value.counted = _gc;
-        (*_z1).u1.type_info = _t;
+        let mut _gc: *mut zend_refcounted = php_zend_helpers::ptr_mut(_z2).value.counted;
+        let mut _t: uint32_t = php_zend_helpers::ptr_mut(_z2).u1.type_info;
+        php_zend_helpers::ptr_mut(_z1).value.counted = _gc;
+        php_zend_helpers::ptr_mut(_z1).u1.type_info = _t;
         if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
-            zend_gc_addref(&mut (*_gc).gc);
+            zend_gc_addref(php_zend_helpers::ptr_mut(_gc).gc);
         }
     }
     }
-}
 fn dimension_handlers_no_ArrayAccess_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
