@@ -7417,3 +7417,56 @@ export_name 83、*mut 241,569；forbid
 3480 起。可并行分片：dl 登记表、handler
 按扩展、static mut 按 crate；应用验证
 推送单线。php-test 不刷新。
+
+第 197 轮（2027-01-01）：SyncCell 新杠杆
+整批。zend-helpers 新增 SyncCell<T>
+隔离包装（UnsafeCell + get/set/as_ptr，
+unsafe 收敛隔离层），运行时赋值全局
+（class_entry 指针/标量/指针/fn 指针，
+同 crate 使用、无 extern 声明、无导出）
+static mut 改 static SyncCell，使用处
+改 get/set/as_ptr。b1 包装 + class_entry
+a-d 71 处，0e6b6bb63 offset3520 双边同
+32 过/8 跳（首验保留：readonly 误转
+zend_extension_flags/default_mflags 复合
+赋值漏检整文件恢复、多行赋值漏转补
+set）。b2 class_entry e-l 62 处，
+f56305b28 offset3560 双边同 31 过/2 失败
+/7 跳（多行 use 块内名字误加 get 修复）。
+b3 class_entry m-r 75 处，88d422484
+offset3600 双边同 38 过/2 跳。b4
+class_entry s-z 145 处，a45354747
+offset3640 双边同 39 过/1 跳。b5 标量/
+指针型（zend_string/c_char/bool/size_t/
+usize）80 处，d90fb0abb offset3680 双边
+同 40 过（首验保留：NAME == 被赋值守卫
+误排、字符串内 ;/括号截断 stmt_end 两处
+手工修复、ansi_formats 数组定义未转登记）。
+b6 c_int/uint32_t/HashTable/OptRustFn 等
+74 处，8112fdc8f offset3720 双边同 40 过
+（同名 fn days_in_month 误加 get 修复）。
+各批 Rust 独有失败 0，php -m 79 行差仅
+oracle 缺 PECL，zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,184→26,188
+（+4 SyncCell 隔离包装字面量，SyncCell
+化不消 unsafe 定义、不冒充消除，unsafe
+收敛到 helpers 隔离层）；static mut
+1,980→1,477（-503）；extern "C" 2,962、
+no_mangle 2,663、transmute 1,908、
+transmute_const 975、export_name 83、
+*mut 241,570 持平；forbid 15+64、crate
+98；VPS 剩 12G/target 1.2G。尚未真正纯
+Rust。登记：dl 217 不变（静态 199/不做
+6/评估 12），get_module 仅 dl_test/
+skeleton；handler OptRustFn 2,475/
+NominalZifHandler 525；static mut 剩余
+多为 extern 声明/跨 crate/结构体型
+（handlers/module_entry/HashTable 本体）
+与复合赋值面，SyncCell 续转须先解
+extern 声明改 use 或结构体 DerefMut
+包装评估。下一轮 dl 集成、handler
+引用化、剩余 extern 值使用回调型
+Rust 化、static mut 剩余面；standard
+offset 3760 起。可并行分片：dl 登记表、
+handler 按扩展、static mut 按 crate；
+应用验证推送单线。php-test 不刷新。
