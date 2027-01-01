@@ -1315,22 +1315,20 @@ fn mb_convert_buf_add4(
     mut c3: ::core::ffi::c_char,
     mut c4: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_uchar {
-    unsafe {
     let fresh7 = out;
-    out = out.offset(1);
-    *fresh7 = c1 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh7, c1 as ::core::ffi::c_uchar);
     let fresh8 = out;
-    out = out.offset(1);
-    *fresh8 = c2 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh8, c2 as ::core::ffi::c_uchar);
     let fresh9 = out;
-    out = out.offset(1);
-    *fresh9 = c3 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh9, c3 as ::core::ffi::c_uchar);
     let fresh10 = out;
-    out = out.offset(1);
-    *fresh10 = c4 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh10, c4 as ::core::ffi::c_uchar);
     return out;
     }
-}
 #[inline]
 fn mb_convert_buf_appends(
     mut out: *mut ::core::ffi::c_uchar,
@@ -3271,50 +3269,48 @@ fn mbstring_internal_encoding_changed_hook() {
     }
 }
 pub fn zm_globals_ctor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
-    unsafe {
-    (*mbstring_globals_0).language = mbfl_no_language_uni;
-    (*mbstring_globals_0).internal_encoding = ::core::ptr::null::<mbfl_encoding>();
-    (*mbstring_globals_0).current_internal_encoding = (*mbstring_globals_0).internal_encoding;
-    (*mbstring_globals_0).http_output_encoding = &raw const mbfl_encoding_pass;
-    (*mbstring_globals_0).current_http_output_encoding = &raw const mbfl_encoding_pass;
-    (*mbstring_globals_0).http_input_identify = ::core::ptr::null::<mbfl_encoding>();
-    (*mbstring_globals_0).http_input_identify_get = ::core::ptr::null::<mbfl_encoding>();
-    (*mbstring_globals_0).http_input_identify_post = ::core::ptr::null::<mbfl_encoding>();
-    (*mbstring_globals_0).http_input_identify_cookie = ::core::ptr::null::<mbfl_encoding>();
-    (*mbstring_globals_0).http_input_identify_string = ::core::ptr::null::<mbfl_encoding>();
-    (*mbstring_globals_0).http_input_list = ::core::ptr::null_mut::<*const mbfl_encoding>();
-    (*mbstring_globals_0).http_input_list_size = 0 as size_t;
-    (*mbstring_globals_0).detect_order_list = ::core::ptr::null_mut::<*const mbfl_encoding>();
-    (*mbstring_globals_0).detect_order_list_size = 0 as size_t;
-    (*mbstring_globals_0).current_detect_order_list =
+    php_zend_helpers::ptr_mut(mbstring_globals_0).language = mbfl_no_language_uni;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).internal_encoding = ::core::ptr::null::<mbfl_encoding>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).current_internal_encoding = php_zend_helpers::ptr_mut(mbstring_globals_0).internal_encoding;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_output_encoding = &raw const mbfl_encoding_pass;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).current_http_output_encoding = &raw const mbfl_encoding_pass;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_input_identify = ::core::ptr::null::<mbfl_encoding>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_input_identify_get = ::core::ptr::null::<mbfl_encoding>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_input_identify_post = ::core::ptr::null::<mbfl_encoding>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_input_identify_cookie = ::core::ptr::null::<mbfl_encoding>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_input_identify_string = ::core::ptr::null::<mbfl_encoding>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_input_list = ::core::ptr::null_mut::<*const mbfl_encoding>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_input_list_size = 0 as size_t;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).detect_order_list = ::core::ptr::null_mut::<*const mbfl_encoding>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).detect_order_list_size = 0 as size_t;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).current_detect_order_list =
         ::core::ptr::null_mut::<*const mbfl_encoding>();
-    (*mbstring_globals_0).current_detect_order_list_size = 0 as size_t;
-    (*mbstring_globals_0).default_detect_order_list = (php_mb_default_identify_list_neut.as_ptr() as *const _)
+    php_zend_helpers::ptr_mut(mbstring_globals_0).current_detect_order_list_size = 0 as size_t;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).default_detect_order_list = (php_mb_default_identify_list_neut.as_ptr() as *const _)
         as *const mbfl_no_encoding
         as *mut mbfl_no_encoding;
-    (*mbstring_globals_0).default_detect_order_list_size =
+    php_zend_helpers::ptr_mut(mbstring_globals_0).default_detect_order_list_size =
         (::core::mem::size_of::<[mbfl_no_encoding; 2]>() as usize)
             .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as usize) as size_t;
-    (*mbstring_globals_0).filter_illegal_mode = MBFL_OUTPUTFILTER_ILLEGAL_MODE_CHAR;
-    (*mbstring_globals_0).filter_illegal_substchar = '?' as i32 as uint32_t;
-    (*mbstring_globals_0).current_filter_illegal_mode = MBFL_OUTPUTFILTER_ILLEGAL_MODE_CHAR;
-    (*mbstring_globals_0).current_filter_illegal_substchar = '?' as i32 as uint32_t;
-    (*mbstring_globals_0).illegalchars = 0 as size_t;
-    (*mbstring_globals_0).encoding_translation = false;
-    (*mbstring_globals_0).strict_detection = false;
-    (*mbstring_globals_0).outconv_enabled = php_zend_type_core::value_is_nonzero(false_0);
-    (*mbstring_globals_0).outconv_state = 0 as ::core::ffi::c_uint;
-    (*mbstring_globals_0).http_output_conv_mimetypes = NULL_0;
-    (*mbstring_globals_0).mb_regex_globals =
+    php_zend_helpers::ptr_mut(mbstring_globals_0).filter_illegal_mode = MBFL_OUTPUTFILTER_ILLEGAL_MODE_CHAR;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).filter_illegal_substchar = '?' as i32 as uint32_t;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).current_filter_illegal_mode = MBFL_OUTPUTFILTER_ILLEGAL_MODE_CHAR;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).current_filter_illegal_substchar = '?' as i32 as uint32_t;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).illegalchars = 0 as size_t;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).encoding_translation = false;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).strict_detection = false;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).outconv_enabled = php_zend_type_core::value_is_nonzero(false_0);
+    php_zend_helpers::ptr_mut(mbstring_globals_0).outconv_state = 0 as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_output_conv_mimetypes = NULL_0;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).mb_regex_globals =
         php_mb_regex_globals_alloc() as *mut _zend_mb_regex_globals;
-    (*mbstring_globals_0).last_used_encoding_name = ::core::ptr::null_mut::<zend_string>();
-    (*mbstring_globals_0).last_used_encoding = ::core::ptr::null::<mbfl_encoding>();
-    (*mbstring_globals_0).internal_encoding_set = false;
-    (*mbstring_globals_0).http_output_set = false;
-    (*mbstring_globals_0).http_input_set = false;
-    (*mbstring_globals_0).all_encodings_list = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).last_used_encoding_name = ::core::ptr::null_mut::<zend_string>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).last_used_encoding = ::core::ptr::null::<mbfl_encoding>();
+    php_zend_helpers::ptr_mut(mbstring_globals_0).internal_encoding_set = false;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_output_set = false;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).http_input_set = false;
+    php_zend_helpers::ptr_mut(mbstring_globals_0).all_encodings_list = ::core::ptr::null_mut::<HashTable>();
     }
-}
 fn zm_globals_dtor_mbstring(mut mbstring_globals_0: *mut zend_mbstring_globals) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*mbstring_globals_0).http_input_list.is_null()) {

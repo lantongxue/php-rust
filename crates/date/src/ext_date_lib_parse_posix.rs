@@ -473,36 +473,34 @@ pub extern "C" fn timelib_get_transitions_for_year(
     mut year: timelib_sll,
     mut transitions: *mut timelib_posix_transitions,
 ) {
-    unsafe {
     let mut trans_begin: timelib_sll = 0;
     let mut trans_end: timelib_sll = 0;
     let mut year_begin_ts: timelib_sll = timelib_ts_at_start_of_year(year);
     trans_begin = year_begin_ts;
-    trans_begin += calc_transition((*(*tz).posix_info).dst_begin, year);
-    trans_begin += (*(*(*tz).posix_info).dst_begin).hour as timelib_sll;
-    trans_begin -= (*(*tz).posix_info).std_offset;
+    trans_begin += calc_transition(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst_begin, year);
+    trans_begin += php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst_begin).hour as timelib_sll;
+    trans_begin -= php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).std_offset;
     trans_end = year_begin_ts;
-    trans_end += calc_transition((*(*tz).posix_info).dst_end, year);
-    trans_end += (*(*(*tz).posix_info).dst_end).hour as timelib_sll;
-    trans_end -= (*(*tz).posix_info).dst_offset;
+    trans_end += calc_transition(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst_end, year);
+    trans_end += php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst_end).hour as timelib_sll;
+    trans_end -= php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).dst_offset;
     if trans_begin < trans_end {
-        (*transitions).times[(*transitions).count as usize] = trans_begin;
-        (*transitions).times[(*transitions).count.wrapping_add(1 as size_t) as usize] = trans_end;
-        (*transitions).types[(*transitions).count as usize] =
-            (*(*tz).posix_info).type_index_dst_type as timelib_sll;
-        (*transitions).types[(*transitions).count.wrapping_add(1 as size_t) as usize] =
-            (*(*tz).posix_info).type_index_std_type as timelib_sll;
+        php_zend_helpers::ptr_mut(transitions).times[php_zend_helpers::ptr_mut(transitions).count as usize] = trans_begin;
+        php_zend_helpers::ptr_mut(transitions).times[php_zend_helpers::ptr_mut(transitions).count.wrapping_add(1 as size_t) as usize] = trans_end;
+        php_zend_helpers::ptr_mut(transitions).types[php_zend_helpers::ptr_mut(transitions).count as usize] =
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_dst_type as timelib_sll;
+        php_zend_helpers::ptr_mut(transitions).types[php_zend_helpers::ptr_mut(transitions).count.wrapping_add(1 as size_t) as usize] =
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_std_type as timelib_sll;
     } else {
-        (*transitions).times[(*transitions).count.wrapping_add(1 as size_t) as usize] = trans_begin;
-        (*transitions).times[(*transitions).count as usize] = trans_end;
-        (*transitions).types[(*transitions).count.wrapping_add(1 as size_t) as usize] =
-            (*(*tz).posix_info).type_index_dst_type as timelib_sll;
-        (*transitions).types[(*transitions).count as usize] =
-            (*(*tz).posix_info).type_index_std_type as timelib_sll;
+        php_zend_helpers::ptr_mut(transitions).times[php_zend_helpers::ptr_mut(transitions).count.wrapping_add(1 as size_t) as usize] = trans_begin;
+        php_zend_helpers::ptr_mut(transitions).times[php_zend_helpers::ptr_mut(transitions).count as usize] = trans_end;
+        php_zend_helpers::ptr_mut(transitions).types[php_zend_helpers::ptr_mut(transitions).count.wrapping_add(1 as size_t) as usize] =
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_dst_type as timelib_sll;
+        php_zend_helpers::ptr_mut(transitions).types[php_zend_helpers::ptr_mut(transitions).count as usize] =
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tz).posix_info).type_index_std_type as timelib_sll;
     }
-    (*transitions).count = (*transitions).count.wrapping_add(2 as size_t);
+    php_zend_helpers::ptr_mut(transitions).count = php_zend_helpers::ptr_mut(transitions).count.wrapping_add(2 as size_t);
     }
-}
 pub fn timelib_fetch_posix_timezone_offset(
     mut tz: *mut timelib_tzinfo,
     mut ts: timelib_sll,

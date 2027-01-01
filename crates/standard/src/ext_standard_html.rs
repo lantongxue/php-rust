@@ -1139,7 +1139,6 @@ fn map_from_unicode(
     mut charset: entity_charset,
     mut res: *mut ::core::ffi::c_uint,
 ) -> zend_result {
-    unsafe {
     let mut current_block: u64;
     let mut found: ::core::ffi::c_uchar = 0;
     let mut table: *const uni_to_enc = ::core::ptr::null::<uni_to_enc>();
@@ -1149,16 +1148,16 @@ fn map_from_unicode(
             if code > 0xff as ::core::ffi::c_uint {
                 return FAILURE;
             }
-            *res = code;
+            php_zend_helpers::ptr_write(res, code);
             current_block = 3546145585875536353;
         }
         5 => {
             if code <= 0xa0 as ::core::ffi::c_uint || code == 0xad as ::core::ffi::c_uint {
-                *res = code;
+                php_zend_helpers::ptr_write(res, code);
             } else if code == 0x2116 as ::core::ffi::c_uint {
-                *res = 0xf0 as ::core::ffi::c_uint;
+                php_zend_helpers::ptr_write(res, 0xf0 as ::core::ffi::c_uint);
             } else if code == 0xa7 as ::core::ffi::c_uint {
-                *res = 0xfd as ::core::ffi::c_uint;
+                php_zend_helpers::ptr_write(res, 0xfd as ::core::ffi::c_uint);
             } else if code >= 0x401 as ::core::ffi::c_uint && code <= 0x45f as ::core::ffi::c_uint {
                 if code == 0x40d as ::core::ffi::c_uint
                     || code == 0x450 as ::core::ffi::c_uint
@@ -1166,7 +1165,7 @@ fn map_from_unicode(
                 {
                     return FAILURE;
                 }
-                *res = code.wrapping_sub(0x360 as ::core::ffi::c_uint);
+                php_zend_helpers::ptr_write(res, code.wrapping_sub(0x360 as ::core::ffi::c_uint));
             } else {
                 return FAILURE;
             }
@@ -1176,7 +1175,7 @@ fn map_from_unicode(
             if code < 0xa4 as ::core::ffi::c_uint
                 || code > 0xbe as ::core::ffi::c_uint && code <= 0xff as ::core::ffi::c_uint
             {
-                *res = code;
+                php_zend_helpers::ptr_write(res, code);
             } else {
                 found = unimap_bsearch(
                     &raw const unimap_iso885915 as *const uni_to_enc,
@@ -1185,7 +1184,7 @@ fn map_from_unicode(
                         .wrapping_div(::core::mem::size_of::<uni_to_enc>() as size_t),
                 );
                 if php_zend_type_core::value_is_nonzero(found) {
-                    *res = found as ::core::ffi::c_uint;
+                    php_zend_helpers::ptr_write(res, found as ::core::ffi::c_uint);
                 } else {
                     return FAILURE;
                 }
@@ -1196,7 +1195,7 @@ fn map_from_unicode(
             if code <= 0x7f as ::core::ffi::c_uint
                 || code >= 0xa0 as ::core::ffi::c_uint && code <= 0xff as ::core::ffi::c_uint
             {
-                *res = code;
+                php_zend_helpers::ptr_write(res, code);
             } else {
                 found = unimap_bsearch(
                     &raw const unimap_win1252 as *const uni_to_enc,
@@ -1205,7 +1204,7 @@ fn map_from_unicode(
                         .wrapping_div(::core::mem::size_of::<uni_to_enc>() as size_t),
                 );
                 if php_zend_type_core::value_is_nonzero(found) {
-                    *res = found as ::core::ffi::c_uint;
+                    php_zend_helpers::ptr_write(res, found as ::core::ffi::c_uint);
                 } else {
                     return FAILURE;
                 }
@@ -1248,7 +1247,7 @@ fn map_from_unicode(
                 if code == 0x5c as ::core::ffi::c_uint {
                     return FAILURE;
                 }
-                *res = code;
+                php_zend_helpers::ptr_write(res, code);
             } else {
                 return FAILURE;
             }
@@ -1256,7 +1255,7 @@ fn map_from_unicode(
         }
         9 | 11 | 10 => {
             if code >= 0x20 as ::core::ffi::c_uint && code <= 0x7d as ::core::ffi::c_uint {
-                *res = code;
+                php_zend_helpers::ptr_write(res, code);
             } else {
                 return FAILURE;
             }
@@ -1267,11 +1266,11 @@ fn map_from_unicode(
     match current_block {
         3079538973991885602 => {
             if code <= 0x7f as ::core::ffi::c_uint {
-                *res = code;
+                php_zend_helpers::ptr_write(res, code);
             } else {
                 found = unimap_bsearch(table, code, table_size);
                 if php_zend_type_core::value_is_nonzero(found) {
-                    *res = found as ::core::ffi::c_uint;
+                    php_zend_helpers::ptr_write(res, found as ::core::ffi::c_uint);
                 } else {
                     return FAILURE;
                 }
@@ -1281,7 +1280,6 @@ fn map_from_unicode(
     }
     return SUCCESS;
     }
-}
 #[inline]
 fn map_to_unicode(
     mut code: ::core::ffi::c_uint,

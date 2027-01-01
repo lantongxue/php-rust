@@ -794,13 +794,12 @@ fn is_escape_use(
     mut use_0: ::core::ffi::c_int,
     mut var: ::core::ffi::c_int,
 ) -> bool {
-    unsafe {
-    let mut ssa_op: *mut zend_ssa_op = (*ssa).ops.offset(use_0 as isize);
-    let mut opline: *mut zend_op = (*op_array).opcodes.offset(use_0 as isize);
-    if (*ssa_op).op1_use == var {
-        match (*opline).opcode as ::core::ffi::c_int {
+    let mut ssa_op: *mut zend_ssa_op = php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize);
+    let mut opline: *mut zend_op = php_zend_helpers::ptr_mut(op_array).opcodes.wrapping_offset(use_0 as isize);
+    if php_zend_helpers::ptr_mut(ssa_op).op1_use == var {
+        match php_zend_helpers::ptr_mut(opline).opcode as ::core::ffi::c_int {
             ZEND_QM_ASSIGN => {
-                if (*opline).op1_type as ::core::ffi::c_int == IS_CV {
+                if php_zend_helpers::ptr_mut(opline).op1_type as ::core::ffi::c_int == IS_CV {
                     if crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t)
                     {
                         return true;
@@ -813,7 +812,7 @@ fn is_escape_use(
             | ZEND_ASSIGN_DIM_OP
             | ZEND_ASSIGN_DIM => {
                 if may_be_array_access(
-                    (*ssa).var_info.offset((*ssa_op).op1_use as isize) as *mut zend_ssa_var_info
+                    php_zend_helpers::ptr_mut(ssa).var_info.wrapping_offset(php_zend_helpers::ptr_mut(ssa_op).op1_use as isize) as *mut zend_ssa_var_info
                 ) {
                     return true;
                 }
@@ -832,7 +831,7 @@ fn is_escape_use(
             | ZEND_POST_INC_OBJ
             | ZEND_POST_DEC_OBJ => {}
             ZEND_INIT_ARRAY | ZEND_ADD_ARRAY_ELEMENT => {
-                if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t) {
+                if crate::zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(opline).extended_value, ZEND_ARRAY_ELEMENT_REF as uint32_t) {
                     return true;
                 }
                 if crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t) {
@@ -840,10 +839,10 @@ fn is_escape_use(
                 }
             }
             ZEND_OP_DATA => {
-                if (*opline.offset(-(1 as ::core::ffi::c_int as isize))).opcode
+                if php_zend_helpers::ptr_mut(opline.wrapping_offset(-(1 as ::core::ffi::c_int as isize))).opcode
                     as ::core::ffi::c_int
                     != ZEND_ASSIGN_DIM
-                    && (*opline.offset(-(1 as ::core::ffi::c_int as isize))).opcode
+                    && php_zend_helpers::ptr_mut(opline.wrapping_offset(-(1 as ::core::ffi::c_int as isize))).opcode
                         as ::core::ffi::c_int
                         != ZEND_ASSIGN_OBJ
                 {
@@ -852,12 +851,12 @@ fn is_escape_use(
                 if crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t) {
                     return true;
                 }
-                opline = opline.offset(-1);
-                ssa_op = ssa_op.offset(-1);
-                if (*opline).op1_type as ::core::ffi::c_int != IS_CV
+                opline = opline.wrapping_offset(-1);
+                ssa_op = ssa_op.wrapping_offset(-1);
+                if php_zend_helpers::ptr_mut(opline).op1_type as ::core::ffi::c_int != IS_CV
                     || crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_REF as uint32_t)
-                    || (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
-                        && (*(*ssa).vars.offset((*ssa_op).op1_def as isize)).alias()
+                    || php_zend_helpers::ptr_mut(ssa_op).op1_def >= 0 as ::core::ffi::c_int
+                        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut(ssa_op).op1_def as isize)).alias()
                             as ::core::ffi::c_int
                             != 0
                 {
@@ -867,20 +866,20 @@ fn is_escape_use(
             _ => return true,
         }
     }
-    if (*ssa_op).op2_use == var {
-        match (*opline).opcode as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut(ssa_op).op2_use == var {
+        match php_zend_helpers::ptr_mut(opline).opcode as ::core::ffi::c_int {
             ZEND_ASSIGN => {
-                if (*opline).op1_type as ::core::ffi::c_int != IS_CV
+                if php_zend_helpers::ptr_mut(opline).op1_type as ::core::ffi::c_int != IS_CV
                     || crate::zend_type_core::flags_any_set(_ssa_op1_info(op_array, ssa, opline, ssa_op), MAY_BE_REF as uint32_t)
-                    || (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
-                        && (*(*ssa).vars.offset((*ssa_op).op1_def as isize)).alias()
+                    || php_zend_helpers::ptr_mut(ssa_op).op1_def >= 0 as ::core::ffi::c_int
+                        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(php_zend_helpers::ptr_mut(ssa_op).op1_def as isize)).alias()
                             as ::core::ffi::c_int
                             != 0
                 {
                     return true;
                 }
-                if (*opline).op2_type as ::core::ffi::c_int == IS_CV
-                    || (*opline).result_type as ::core::ffi::c_int != IS_UNUSED
+                if php_zend_helpers::ptr_mut(opline).op2_type as ::core::ffi::c_int == IS_CV
+                    || php_zend_helpers::ptr_mut(opline).result_type as ::core::ffi::c_int != IS_UNUSED
                 {
                     if crate::zend_type_core::flags_any_set(_ssa_op2_info(op_array, ssa, opline, ssa_op), MAY_BE_OBJECT as uint32_t)
                     {
@@ -891,15 +890,14 @@ fn is_escape_use(
             _ => return true,
         }
     }
-    if (*ssa_op).result_use == var {
-        match (*opline).opcode as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut(ssa_op).result_use == var {
+        match php_zend_helpers::ptr_mut(opline).opcode as ::core::ffi::c_int {
             ZEND_ASSIGN | ZEND_QM_ASSIGN | ZEND_INIT_ARRAY | ZEND_ADD_ARRAY_ELEMENT => {}
             _ => return true,
         }
     }
     return false;
     }
-}
 pub fn zend_ssa_escape_analysis(
     mut script: *const zend_script,
     mut op_array: *mut zend_op_array,

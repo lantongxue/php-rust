@@ -1563,7 +1563,6 @@ fn php_conv_base64_decode_convert(
     mut out_pp: *mut *mut ::core::ffi::c_char,
     mut out_left_p: *mut size_t,
 ) -> php_conv_err_t {
-    unsafe {
     let mut err: php_conv_err_t = PHP_CONV_ERR_SUCCESS;
     let mut urem: ::core::ffi::c_uint = 0;
     let mut urem_nbits: ::core::ffi::c_uint = 0;
@@ -1576,19 +1575,19 @@ fn php_conv_base64_decode_convert(
     let mut ustat: ::core::ffi::c_uint = 0;
     static nbitsof_pack: ::core::ffi::c_uint = 8 as ::core::ffi::c_uint;
     if php_zend_type_core::ptr_is_absent(in_pp.is_null()) || php_zend_type_core::ptr_is_absent(in_left_p.is_null()) {
-        if php_zend_type_core::value_is_nonzero((*inst).eos) || (*inst).urem_nbits == 0 as ::core::ffi::c_uint {
+        if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(inst).eos) || php_zend_helpers::ptr_mut(inst).urem_nbits == 0 as ::core::ffi::c_uint {
             return PHP_CONV_ERR_SUCCESS;
         }
         return PHP_CONV_ERR_UNEXPECTED_EOS;
     }
     err = PHP_CONV_ERR_SUCCESS;
-    ps = *in_pp as *mut ::core::ffi::c_uchar;
-    pd = *out_pp as *mut ::core::ffi::c_uchar;
-    icnt = *in_left_p;
-    ocnt = *out_left_p;
-    urem = (*inst).urem;
-    urem_nbits = (*inst).urem_nbits;
-    ustat = (*inst).ustat;
+    ps = php_zend_helpers::ptr_read(in_pp) as *mut ::core::ffi::c_uchar;
+    pd = php_zend_helpers::ptr_read(out_pp) as *mut ::core::ffi::c_uchar;
+    icnt = php_zend_helpers::ptr_read(in_left_p);
+    ocnt = php_zend_helpers::ptr_read(out_left_p);
+    urem = php_zend_helpers::ptr_mut(inst).urem;
+    urem_nbits = php_zend_helpers::ptr_mut(inst).urem_nbits;
+    ustat = php_zend_helpers::ptr_mut(inst).ustat;
     pack = 0 as ::core::ffi::c_uint;
     pack_bcnt = nbitsof_pack;
     loop {
@@ -1610,8 +1609,8 @@ fn php_conv_base64_decode_convert(
                 break;
             }
             let fresh22 = ps;
-            ps = ps.offset(1);
-            i = b64_tbl_dec[*fresh22 as ::core::ffi::c_uint as usize];
+            ps = ps.wrapping_offset(1);
+            i = b64_tbl_dec[php_zend_helpers::ptr_read(fresh22) as ::core::ffi::c_uint as usize];
             icnt = icnt.wrapping_sub(1);
             ustat |= i & 0x80 as ::core::ffi::c_uint;
             if i & 0xc0 as ::core::ffi::c_uint == 0 {
@@ -1636,7 +1635,7 @@ fn php_conv_base64_decode_convert(
                     err = PHP_CONV_ERR_INVALID_SEQ;
                     break;
                 } else {
-                    (*inst).eos = 1 as ::core::ffi::c_int;
+                    php_zend_helpers::ptr_mut(inst).eos = 1 as ::core::ffi::c_int;
                 }
             }
         }
@@ -1648,8 +1647,8 @@ fn php_conv_base64_decode_convert(
             break;
         } else {
             let fresh23 = pd;
-            pd = pd.offset(1);
-            *fresh23 = pack as ::core::ffi::c_uchar;
+            pd = pd.wrapping_offset(1);
+            php_zend_helpers::ptr_write(fresh23, pack as ::core::ffi::c_uchar);
             ocnt = ocnt.wrapping_sub(1);
             pack = 0 as ::core::ffi::c_uint;
             pack_bcnt = nbitsof_pack;
@@ -1662,16 +1661,15 @@ fn php_conv_base64_decode_convert(
         urem |= pack >> pack_bcnt.wrapping_sub(urem_nbits);
         urem_nbits = urem_nbits.wrapping_add(nbitsof_pack.wrapping_sub(pack_bcnt));
     }
-    (*inst).urem = urem;
-    (*inst).urem_nbits = urem_nbits;
-    (*inst).ustat = ustat;
-    *in_pp = ps as *const ::core::ffi::c_char;
-    *in_left_p = icnt;
-    *out_pp = pd as *mut ::core::ffi::c_char;
-    *out_left_p = ocnt;
+    php_zend_helpers::ptr_mut(inst).urem = urem;
+    php_zend_helpers::ptr_mut(inst).urem_nbits = urem_nbits;
+    php_zend_helpers::ptr_mut(inst).ustat = ustat;
+    php_zend_helpers::ptr_write(in_pp, ps as *const ::core::ffi::c_char);
+    php_zend_helpers::ptr_write(in_left_p, icnt);
+    php_zend_helpers::ptr_write(out_pp, pd as *mut ::core::ffi::c_char);
+    php_zend_helpers::ptr_write(out_left_p, ocnt);
     return err;
     }
-}
 pub const PHP_CONV_QPRINT_OPT_BINARY: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_CONV_QPRINT_OPT_FORCE_ENCODE_FIRST: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 fn php_conv_qprint_encode_dtor(base: *mut php_conv) {

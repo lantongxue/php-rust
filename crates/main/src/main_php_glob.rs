@@ -133,7 +133,6 @@ pub extern "C" fn php_glob(
     mut errfunc: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
     mut pglob: *mut php_glob_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut patnext: *const uint8_t = ::core::ptr::null::<uint8_t>();
     let mut c: ::core::ffi::c_int = 0;
     let mut bufnext: *mut Char = ::core::ptr::null_mut::<Char>();
@@ -146,76 +145,75 @@ pub extern "C" fn php_glob(
     };
     patnext = pattern as *mut uint8_t;
     if php_zend_type_core::flags_are_clear(flags, PHP_GLOB_APPEND) {
-        (*pglob).gl_pathc = 0 as size_t;
-        (*pglob).gl_pathv = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
-        (*pglob).gl_statv = ::core::ptr::null_mut::<*mut zend_stat_t>();
+        php_zend_helpers::ptr_mut(pglob).gl_pathc = 0 as size_t;
+        php_zend_helpers::ptr_mut(pglob).gl_pathv = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
+        php_zend_helpers::ptr_mut(pglob).gl_statv = ::core::ptr::null_mut::<*mut zend_stat_t>();
         if php_zend_type_core::flags_are_clear(flags, PHP_GLOB_DOOFFS) {
-            (*pglob).gl_offs = 0 as size_t;
+            php_zend_helpers::ptr_mut(pglob).gl_offs = 0 as size_t;
         }
     }
-    (*pglob).gl_flags = flags & !PHP_GLOB_MAGCHAR;
-    (*pglob).gl_errfunc = errfunc;
-    (*pglob).gl_matchc = 0 as size_t;
+    php_zend_helpers::ptr_mut(pglob).gl_flags = flags & !PHP_GLOB_MAGCHAR;
+    php_zend_helpers::ptr_mut(pglob).gl_errfunc = errfunc;
+    php_zend_helpers::ptr_mut(pglob).gl_matchc = 0 as size_t;
     if zend_strnlen(pattern, PATH_MAX as size_t) == PATH_MAX as size_t {
         return -(3 as ::core::ffi::c_int);
     }
-    if (*pglob).gl_offs >= SSIZE_MAX as size_t
-        || (*pglob).gl_pathc >= SSIZE_MAX as size_t
-        || (*pglob).gl_pathc
+    if php_zend_helpers::ptr_mut(pglob).gl_offs >= SSIZE_MAX as size_t
+        || php_zend_helpers::ptr_mut(pglob).gl_pathc >= SSIZE_MAX as size_t
+        || php_zend_helpers::ptr_mut(pglob).gl_pathc
             >= (SSIZE_MAX as size_t)
-                .wrapping_sub((*pglob).gl_offs)
+                .wrapping_sub(php_zend_helpers::ptr_mut(pglob).gl_offs)
                 .wrapping_sub(1 as size_t)
     {
         return PHP_GLOB_NOSPACE;
     }
     bufnext = &raw mut patbuf as *mut Char;
     bufend = bufnext
-        .offset(PATH_MAX as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize));
+        .wrapping_offset(PATH_MAX as isize)
+        .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
     if php_zend_type_core::flags_any_set(flags, PHP_GLOB_NOESCAPE) {
         while bufnext < bufend && {
             let fresh0 = patnext;
-            patnext = patnext.offset(1);
-            c = *fresh0 as ::core::ffi::c_int;
+            patnext = patnext.wrapping_offset(1);
+            c = php_zend_helpers::ptr_read(fresh0) as ::core::ffi::c_int;
             c != EOS
         } {
             let fresh1 = bufnext;
-            bufnext = bufnext.offset(1);
-            *fresh1 = c as Char;
+            bufnext = bufnext.wrapping_offset(1);
+            php_zend_helpers::ptr_write(fresh1, c as Char);
         }
     } else {
         while bufnext < bufend && {
             let fresh2 = patnext;
-            patnext = patnext.offset(1);
-            c = *fresh2 as ::core::ffi::c_int;
+            patnext = patnext.wrapping_offset(1);
+            c = php_zend_helpers::ptr_read(fresh2) as ::core::ffi::c_int;
             c != EOS
         } {
             if c == QUOTE {
                 let fresh3 = patnext;
-                patnext = patnext.offset(1);
-                c = *fresh3 as ::core::ffi::c_int;
+                patnext = patnext.wrapping_offset(1);
+                c = php_zend_helpers::ptr_read(fresh3) as ::core::ffi::c_int;
                 if c == EOS {
                     c = QUOTE;
-                    patnext = patnext.offset(-1);
+                    patnext = patnext.wrapping_offset(-1);
                 }
                 let fresh4 = bufnext;
-                bufnext = bufnext.offset(1);
-                *fresh4 = (c | M_PROTECT) as Char;
+                bufnext = bufnext.wrapping_offset(1);
+                php_zend_helpers::ptr_write(fresh4, (c | M_PROTECT) as Char);
             } else {
                 let fresh5 = bufnext;
-                bufnext = bufnext.offset(1);
-                *fresh5 = c as Char;
+                bufnext = bufnext.wrapping_offset(1);
+                php_zend_helpers::ptr_write(fresh5, c as Char);
             }
         }
     }
-    *bufnext = EOS as Char;
+    php_zend_helpers::ptr_write(bufnext, EOS as Char);
     if php_zend_type_core::flags_any_set(flags, PHP_GLOB_BRACE) {
         return globexp1(&raw mut patbuf as *mut Char, pglob, &raw mut limit);
     } else {
         return glob0(&raw mut patbuf as *mut Char, pglob, &raw mut limit);
     };
     }
-}
 fn globexp1(
     mut pattern: *const Char,
     mut pglob: *mut php_glob_t,

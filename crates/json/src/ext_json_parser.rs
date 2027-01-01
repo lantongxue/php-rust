@@ -977,63 +977,61 @@ fn yydestruct(
     mut yyvaluep: *mut PHP_JSON_YYSTYPE,
     mut parser: *mut php_json_parser,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(yymsg.is_null()) {
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
     match yykind as ::core::ffi::c_int {
         3 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         4 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         5 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         6 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         7 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         8 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         9 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         19 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         20 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         23 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         24 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         25 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         28 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         29 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         30 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         31 => {
-            zval_ptr_dtor_nogc(&raw mut (*yyvaluep).value);
+            zval_ptr_dtor_nogc(&raw mut php_zend_helpers::ptr_mut(yyvaluep).value);
         }
         _ => {}
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> ::core::ffi::c_int {
     unsafe {

@@ -887,18 +887,17 @@ fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
     mut token: *mut lxb_html_token_t,
     mut is_html: bool,
 ) {
-    unsafe {
     let mut current_block: u64;
-    if !(*(*tree).document).iframe_srcdoc.is_null() {
+    if !php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tree).document).iframe_srcdoc.is_null() {
         return;
     }
     let mut quirks: bool = false;
-    let mut document: *mut lxb_dom_document_t = &raw mut (*(*tree).document)
+    let mut document: *mut lxb_dom_document_t = &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tree).document)
         .dom_document;
-    if !(php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS as ::core::ffi::c_int))
+    if !(php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_FORCE_QUIRKS as ::core::ffi::c_int))
     {
         if !(is_html as ::core::ffi::c_int == false_0) {
-            if php_zend_type_core::value_is_nonzero((*doc_type).public_id.length) {
+            if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(doc_type).public_id.length) {
                 quirks = lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
                     doc_type,
                 );
@@ -913,7 +912,7 @@ fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
             match current_block {
                 7406377112604033714 => {}
                 _ => {
-                    if php_zend_type_core::value_is_nonzero((*doc_type).system_id.length) {
+                    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(doc_type).system_id.length) {
                         quirks = lxb_html_tree_insertion_mode_initial_doctype_ckeck_system(
                             doc_type,
                         );
@@ -928,8 +927,8 @@ fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
                     match current_block {
                         7406377112604033714 => {}
                         _ => {
-                            if php_zend_type_core::value_is_nonzero((*doc_type).public_id.length)
-                                && php_zend_type_core::value_is_zero((*doc_type).system_id.length)
+                            if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(doc_type).public_id.length)
+                                && php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(doc_type).system_id.length)
                             {
                                 quirks = lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(
                                     doc_type,
@@ -945,12 +944,12 @@ fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
                             match current_block {
                                 7406377112604033714 => {}
                                 _ => {
-                                    if php_zend_type_core::value_is_nonzero((*doc_type).public_id.length) {
+                                    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(doc_type).public_id.length) {
                                         quirks = lxb_html_tree_insertion_mode_initial_doctype_check_limq(
                                             doc_type,
                                         );
                                         if quirks {
-                                            (*document).compat_mode = LXB_DOM_DOCUMENT_CMODE_LIMITED_QUIRKS;
+                                            php_zend_helpers::ptr_mut(document).compat_mode = LXB_DOM_DOCUMENT_CMODE_LIMITED_QUIRKS;
                                             return;
                                         }
                                     }
@@ -963,9 +962,8 @@ fn lxb_html_tree_insertion_mode_initial_doctype_ckeck(
             }
         }
     }
-    (*document).compat_mode = LXB_DOM_DOCUMENT_CMODE_QUIRKS;
+    php_zend_helpers::ptr_mut(document).compat_mode = LXB_DOM_DOCUMENT_CMODE_QUIRKS;
     }
-}
 fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
     mut doc_type: *mut lxb_dom_document_type_t,
 ) -> bool {

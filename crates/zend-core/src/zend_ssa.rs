@@ -6078,88 +6078,84 @@ pub fn zend_ssa_unlink_use_chain(
     mut op: ::core::ffi::c_int,
     mut var: ::core::ffi::c_int,
 ) {
-    unsafe {
-    if (*(*ssa).vars.offset(var as isize)).use_chain == op {
-        (*(*ssa).vars.offset(var as isize)).use_chain = zend_ssa_next_use((*ssa).ops, var, op);
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(var as isize)).use_chain == op {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(var as isize)).use_chain = zend_ssa_next_use(php_zend_helpers::ptr_mut(ssa).ops, var, op);
         return;
     }
-    let mut use_0: ::core::ffi::c_int = (*(*ssa).vars.offset(var as isize)).use_chain;
+    let mut use_0: ::core::ffi::c_int = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(var as isize)).use_chain;
     while use_0 >= 0 as ::core::ffi::c_int {
-        if (*(*ssa).ops.offset(use_0 as isize)).result_use == var {
-            if (*(*ssa).ops.offset(use_0 as isize)).res_use_chain == op {
-                (*(*ssa).ops.offset(use_0 as isize)).res_use_chain =
-                    zend_ssa_next_use((*ssa).ops, var, op);
+        if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).result_use == var {
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).res_use_chain == op {
+                php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).res_use_chain =
+                    zend_ssa_next_use(php_zend_helpers::ptr_mut(ssa).ops, var, op);
                 return;
             } else {
-                use_0 = (*(*ssa).ops.offset(use_0 as isize)).res_use_chain;
+                use_0 = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).res_use_chain;
             }
-        } else if (*(*ssa).ops.offset(use_0 as isize)).op1_use == var {
-            if (*(*ssa).ops.offset(use_0 as isize)).op1_use_chain == op {
-                (*(*ssa).ops.offset(use_0 as isize)).op1_use_chain =
-                    zend_ssa_next_use((*ssa).ops, var, op);
+        } else if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op1_use == var {
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op1_use_chain == op {
+                php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op1_use_chain =
+                    zend_ssa_next_use(php_zend_helpers::ptr_mut(ssa).ops, var, op);
                 return;
             } else {
-                use_0 = (*(*ssa).ops.offset(use_0 as isize)).op1_use_chain;
+                use_0 = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op1_use_chain;
             }
         } else {
-            if !((*(*ssa).ops.offset(use_0 as isize)).op2_use == var) {
+            if !(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op2_use == var) {
                 break;
             }
-            if (*(*ssa).ops.offset(use_0 as isize)).op2_use_chain == op {
-                (*(*ssa).ops.offset(use_0 as isize)).op2_use_chain =
-                    zend_ssa_next_use((*ssa).ops, var, op);
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op2_use_chain == op {
+                php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op2_use_chain =
+                    zend_ssa_next_use(php_zend_helpers::ptr_mut(ssa).ops, var, op);
                 return;
             } else {
-                use_0 = (*(*ssa).ops.offset(use_0 as isize)).op2_use_chain;
+                use_0 = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op2_use_chain;
             }
         }
     }
     unreachable!();
     }
-}
 pub fn zend_ssa_replace_use_chain(
     mut ssa: *mut zend_ssa,
     mut op: ::core::ffi::c_int,
     mut new_op: ::core::ffi::c_int,
     mut var: ::core::ffi::c_int,
 ) {
-    unsafe {
-    if (*(*ssa).vars.offset(var as isize)).use_chain == op {
-        (*(*ssa).vars.offset(var as isize)).use_chain = new_op;
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(var as isize)).use_chain == op {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(var as isize)).use_chain = new_op;
         return;
     } else {
-        let mut use_0: ::core::ffi::c_int = (*(*ssa).vars.offset(var as isize)).use_chain;
+        let mut use_0: ::core::ffi::c_int = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).vars.wrapping_offset(var as isize)).use_chain;
         while use_0 >= 0 as ::core::ffi::c_int {
-            if (*(*ssa).ops.offset(use_0 as isize)).result_use == var {
-                if (*(*ssa).ops.offset(use_0 as isize)).res_use_chain == op {
-                    (*(*ssa).ops.offset(use_0 as isize)).res_use_chain = new_op;
+            if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).result_use == var {
+                if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).res_use_chain == op {
+                    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).res_use_chain = new_op;
                     return;
                 } else {
-                    use_0 = (*(*ssa).ops.offset(use_0 as isize)).res_use_chain;
+                    use_0 = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).res_use_chain;
                 }
-            } else if (*(*ssa).ops.offset(use_0 as isize)).op1_use == var {
-                if (*(*ssa).ops.offset(use_0 as isize)).op1_use_chain == op {
-                    (*(*ssa).ops.offset(use_0 as isize)).op1_use_chain = new_op;
+            } else if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op1_use == var {
+                if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op1_use_chain == op {
+                    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op1_use_chain = new_op;
                     return;
                 } else {
-                    use_0 = (*(*ssa).ops.offset(use_0 as isize)).op1_use_chain;
+                    use_0 = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op1_use_chain;
                 }
             } else {
-                if !((*(*ssa).ops.offset(use_0 as isize)).op2_use == var) {
+                if !(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op2_use == var) {
                     break;
                 }
-                if (*(*ssa).ops.offset(use_0 as isize)).op2_use_chain == op {
-                    (*(*ssa).ops.offset(use_0 as isize)).op2_use_chain = new_op;
+                if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op2_use_chain == op {
+                    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op2_use_chain = new_op;
                     return;
                 } else {
-                    use_0 = (*(*ssa).ops.offset(use_0 as isize)).op2_use_chain;
+                    use_0 = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(ssa).ops.wrapping_offset(use_0 as isize)).op2_use_chain;
                 }
             }
         }
     }
     unreachable!();
     }
-}
 pub fn zend_ssa_remove_instr(
     mut ssa: *mut zend_ssa,
     mut opline: *mut zend_op,

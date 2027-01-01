@@ -1418,63 +1418,61 @@ fn xml_parser_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut parser: *mut xml_parser = xml_parser_from_obj(object);
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
-    if php_zend_type_core::ptr_is_present((*parser).object.is_null()) {
-        zend_get_gc_buffer_add_obj(gc_buffer, (*parser).object as *mut zend_object);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).object.is_null()) {
+        zend_get_gc_buffer_add_obj(gc_buffer, php_zend_helpers::ptr_mut(parser).object as *mut zend_object);
     }
-    if php_zend_type_core::ptr_is_present((*parser).startElementHandler.function_handler.is_null()) {
-        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).startElementHandler);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).startElementHandler.function_handler.is_null()) {
+        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut php_zend_helpers::ptr_mut(parser).startElementHandler);
     }
-    if php_zend_type_core::ptr_is_present((*parser).endElementHandler.function_handler.is_null()) {
-        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).endElementHandler);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).endElementHandler.function_handler.is_null()) {
+        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut php_zend_helpers::ptr_mut(parser).endElementHandler);
     }
-    if php_zend_type_core::ptr_is_present((*parser).characterDataHandler.function_handler.is_null()) {
-        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).characterDataHandler);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).characterDataHandler.function_handler.is_null()) {
+        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut php_zend_helpers::ptr_mut(parser).characterDataHandler);
     }
-    if php_zend_type_core::ptr_is_present((*parser).processingInstructionHandler.function_handler.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).processingInstructionHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
-            &raw mut (*parser).processingInstructionHandler,
+            &raw mut php_zend_helpers::ptr_mut(parser).processingInstructionHandler,
         );
     }
-    if php_zend_type_core::ptr_is_present((*parser).defaultHandler.function_handler.is_null()) {
-        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).defaultHandler);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).defaultHandler.function_handler.is_null()) {
+        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut php_zend_helpers::ptr_mut(parser).defaultHandler);
     }
-    if php_zend_type_core::ptr_is_present((*parser).unparsedEntityDeclHandler.function_handler.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).unparsedEntityDeclHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
-            &raw mut (*parser).unparsedEntityDeclHandler,
+            &raw mut php_zend_helpers::ptr_mut(parser).unparsedEntityDeclHandler,
         );
     }
-    if php_zend_type_core::ptr_is_present((*parser).notationDeclHandler.function_handler.is_null()) {
-        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*parser).notationDeclHandler);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).notationDeclHandler.function_handler.is_null()) {
+        zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut php_zend_helpers::ptr_mut(parser).notationDeclHandler);
     }
-    if php_zend_type_core::ptr_is_present((*parser).externalEntityRefHandler.function_handler.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).externalEntityRefHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
-            &raw mut (*parser).externalEntityRefHandler,
+            &raw mut php_zend_helpers::ptr_mut(parser).externalEntityRefHandler,
         );
     }
-    if php_zend_type_core::ptr_is_present((*parser).startNamespaceDeclHandler.function_handler.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).startNamespaceDeclHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
-            &raw mut (*parser).startNamespaceDeclHandler,
+            &raw mut php_zend_helpers::ptr_mut(parser).startNamespaceDeclHandler,
         );
     }
-    if php_zend_type_core::ptr_is_present((*parser).endNamespaceDeclHandler.function_handler.is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(parser).endNamespaceDeclHandler.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(
             gc_buffer,
-            &raw mut (*parser).endNamespaceDeclHandler,
+            &raw mut php_zend_helpers::ptr_mut(parser).endNamespaceDeclHandler,
         );
     }
-    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*parser).data);
-    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*parser).info);
+    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut php_zend_helpers::ptr_mut(parser).data);
+    zend_get_gc_buffer_add_zval(gc_buffer, &raw mut php_zend_helpers::ptr_mut(parser).info);
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(object);
     }
-}
 fn xml_parser_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {

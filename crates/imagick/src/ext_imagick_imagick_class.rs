@@ -17210,7 +17210,6 @@ fn s_calculate_crop(
     mut offset_y: *mut zend_long,
     mut legacy: zend_bool,
 ) {
-    unsafe {
     let mut ratio_x: ::core::ffi::c_double = 0.;
     let mut ratio_y: ::core::ffi::c_double = 0.;
     let mut temp_new_width: ::core::ffi::c_long = 0;
@@ -17240,14 +17239,13 @@ fn s_calculate_crop(
             ) as ::core::ffi::c_long;
         }
     }
-    *new_width = temp_new_width as zend_long;
-    *new_height = temp_new_height as zend_long;
-    *offset_x = ((temp_new_width as zend_long - desired_width) / 2 as zend_long)
-        as ::core::ffi::c_long as zend_long;
-    *offset_y = ((temp_new_height as zend_long - desired_height) / 2 as zend_long)
-        as ::core::ffi::c_long as zend_long;
+    php_zend_helpers::ptr_write(new_width, temp_new_width as zend_long);
+    php_zend_helpers::ptr_write(new_height, temp_new_height as zend_long);
+    php_zend_helpers::ptr_write(offset_x, ((temp_new_width as zend_long - desired_width) / 2 as zend_long)
+        as ::core::ffi::c_long as zend_long);
+    php_zend_helpers::ptr_write(offset_y, ((temp_new_height as zend_long - desired_height) / 2 as zend_long)
+        as ::core::ffi::c_long as zend_long);
     }
-}
 pub fn zim_Imagick_calculateCrop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

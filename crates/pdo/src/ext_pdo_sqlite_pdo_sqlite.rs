@@ -1027,72 +1027,70 @@ fn php_pdosqlite3_stream_seek(
     mut whence: ::core::ffi::c_int,
     mut newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut sqlite3_stream: *mut php_stream_pdosqlite3_data =
-        (*stream).abstract_0 as *mut php_stream_pdosqlite3_data;
+        php_zend_helpers::ptr_mut(stream).abstract_0 as *mut php_stream_pdosqlite3_data;
     match whence {
         SEEK_CUR => {
             if php_zend_type_core::value_is_negative(offset) {
-                if (*sqlite3_stream).position < -offset as size_t {
-                    (*sqlite3_stream).position = 0 as size_t;
-                    *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
+                if php_zend_helpers::ptr_mut(sqlite3_stream).position < -offset as size_t {
+                    php_zend_helpers::ptr_mut(sqlite3_stream).position = 0 as size_t;
+                    php_zend_helpers::ptr_write(newoffs, -(1 as ::core::ffi::c_int) as zend_off_t);
                     return -(1 as ::core::ffi::c_int);
                 } else {
-                    (*sqlite3_stream).position =
-                        (*sqlite3_stream).position.wrapping_add(offset as size_t);
-                    *newoffs = (*sqlite3_stream).position as zend_off_t;
-                    (*stream).set_eof(0 as uint16_t as uint16_t);
+                    php_zend_helpers::ptr_mut(sqlite3_stream).position =
+                        php_zend_helpers::ptr_mut(sqlite3_stream).position.wrapping_add(offset as size_t);
+                    php_zend_helpers::ptr_write(newoffs, php_zend_helpers::ptr_mut(sqlite3_stream).position as zend_off_t);
+                    php_zend_helpers::ptr_mut(stream).set_eof(0 as uint16_t as uint16_t);
                     return 0 as ::core::ffi::c_int;
                 }
-            } else if (*sqlite3_stream).position.wrapping_add(offset as size_t)
-                > (*sqlite3_stream).size
+            } else if php_zend_helpers::ptr_mut(sqlite3_stream).position.wrapping_add(offset as size_t)
+                > php_zend_helpers::ptr_mut(sqlite3_stream).size
             {
-                (*sqlite3_stream).position = (*sqlite3_stream).size;
-                *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
+                php_zend_helpers::ptr_mut(sqlite3_stream).position = php_zend_helpers::ptr_mut(sqlite3_stream).size;
+                php_zend_helpers::ptr_write(newoffs, -(1 as ::core::ffi::c_int) as zend_off_t);
                 return -(1 as ::core::ffi::c_int);
             } else {
-                (*sqlite3_stream).position =
-                    (*sqlite3_stream).position.wrapping_add(offset as size_t);
-                *newoffs = (*sqlite3_stream).position as zend_off_t;
-                (*stream).set_eof(0 as uint16_t as uint16_t);
+                php_zend_helpers::ptr_mut(sqlite3_stream).position =
+                    php_zend_helpers::ptr_mut(sqlite3_stream).position.wrapping_add(offset as size_t);
+                php_zend_helpers::ptr_write(newoffs, php_zend_helpers::ptr_mut(sqlite3_stream).position as zend_off_t);
+                php_zend_helpers::ptr_mut(stream).set_eof(0 as uint16_t as uint16_t);
                 return 0 as ::core::ffi::c_int;
             }
         }
         SEEK_SET => {
-            if (*sqlite3_stream).size < offset as size_t {
-                (*sqlite3_stream).position = (*sqlite3_stream).size;
-                *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
+            if php_zend_helpers::ptr_mut(sqlite3_stream).size < offset as size_t {
+                php_zend_helpers::ptr_mut(sqlite3_stream).position = php_zend_helpers::ptr_mut(sqlite3_stream).size;
+                php_zend_helpers::ptr_write(newoffs, -(1 as ::core::ffi::c_int) as zend_off_t);
                 return -(1 as ::core::ffi::c_int);
             } else {
-                (*sqlite3_stream).position = offset as size_t;
-                *newoffs = (*sqlite3_stream).position as zend_off_t;
-                (*stream).set_eof(0 as uint16_t as uint16_t);
+                php_zend_helpers::ptr_mut(sqlite3_stream).position = offset as size_t;
+                php_zend_helpers::ptr_write(newoffs, php_zend_helpers::ptr_mut(sqlite3_stream).position as zend_off_t);
+                php_zend_helpers::ptr_mut(stream).set_eof(0 as uint16_t as uint16_t);
                 return 0 as ::core::ffi::c_int;
             }
         }
         SEEK_END => {
             if php_zend_type_core::value_is_positive(offset) {
-                (*sqlite3_stream).position = (*sqlite3_stream).size;
-                *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
+                php_zend_helpers::ptr_mut(sqlite3_stream).position = php_zend_helpers::ptr_mut(sqlite3_stream).size;
+                php_zend_helpers::ptr_write(newoffs, -(1 as ::core::ffi::c_int) as zend_off_t);
                 return -(1 as ::core::ffi::c_int);
-            } else if (*sqlite3_stream).size < -offset as size_t {
-                (*sqlite3_stream).position = 0 as size_t;
-                *newoffs = -(1 as ::core::ffi::c_int) as zend_off_t;
+            } else if php_zend_helpers::ptr_mut(sqlite3_stream).size < -offset as size_t {
+                php_zend_helpers::ptr_mut(sqlite3_stream).position = 0 as size_t;
+                php_zend_helpers::ptr_write(newoffs, -(1 as ::core::ffi::c_int) as zend_off_t);
                 return -(1 as ::core::ffi::c_int);
             } else {
-                (*sqlite3_stream).position = (*sqlite3_stream).size.wrapping_add(offset as size_t);
-                *newoffs = (*sqlite3_stream).position as zend_off_t;
-                (*stream).set_eof(0 as uint16_t as uint16_t);
+                php_zend_helpers::ptr_mut(sqlite3_stream).position = php_zend_helpers::ptr_mut(sqlite3_stream).size.wrapping_add(offset as size_t);
+                php_zend_helpers::ptr_write(newoffs, php_zend_helpers::ptr_mut(sqlite3_stream).position as zend_off_t);
+                php_zend_helpers::ptr_mut(stream).set_eof(0 as uint16_t as uint16_t);
                 return 0 as ::core::ffi::c_int;
             }
         }
         _ => {
-            *newoffs = (*sqlite3_stream).position as zend_off_t;
+            php_zend_helpers::ptr_write(newoffs, php_zend_helpers::ptr_mut(sqlite3_stream).position as zend_off_t);
             return -(1 as ::core::ffi::c_int);
         }
     };
     }
-}
 fn php_pdosqlite3_stream_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,

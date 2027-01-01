@@ -108,31 +108,29 @@ pub extern "C" fn hash_si_ptr_find_or_insert(
     key: uintptr_t,
     mut value: uint32_t,
 ) -> size_t {
-    unsafe {
     let mut size: size_t = 0;
     let mut mask: size_t = 0;
     let mut hv: uint32_t = 0;
-    size = (*h).size;
+    size = php_zend_helpers::ptr_mut(h).size;
     mask = size.wrapping_sub(1 as size_t);
     hv = (inline_hash_of_address(key) as size_t & mask) as uint32_t;
     loop {
-        if (*(*h).data.offset(hv as isize)).key == HASH_PTR_KEY_INVALID as uintptr_t {
-            (*(*h).data.offset(hv as isize)).key = key;
-            (*(*h).data.offset(hv as isize)).value = value;
-            (*h).used = (*h).used.wrapping_add(1);
-            if (((*h).size >> 1 as ::core::ffi::c_int) < (*h).used) as ::core::ffi::c_int
+        if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(h).data.wrapping_offset(hv as isize)).key == HASH_PTR_KEY_INVALID as uintptr_t {
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(h).data.wrapping_offset(hv as isize)).key = key;
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(h).data.wrapping_offset(hv as isize)).value = value;
+            php_zend_helpers::ptr_mut(h).used = php_zend_helpers::ptr_mut(h).used.wrapping_add(1);
+            if ((php_zend_helpers::ptr_mut(h).size >> 1 as ::core::ffi::c_int) < php_zend_helpers::ptr_mut(h).used) as ::core::ffi::c_int
                 as ::core::ffi::c_long != 0
             {
                 hash_si_ptr_rehash(h);
             }
             return SIZE_MAX as size_t;
-        } else if (*(*h).data.offset(hv as isize)).key == key {
-            return (*(*h).data.offset(hv as isize)).value as size_t
+        } else if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(h).data.wrapping_offset(hv as isize)).key == key {
+            return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(h).data.wrapping_offset(hv as isize)).value as size_t
         }
         hv = (hv.wrapping_add(1 as uint32_t) as size_t & mask) as uint32_t;
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn hash_si_ptr_find(
     mut h: *const hash_si_ptr,

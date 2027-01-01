@@ -1086,50 +1086,48 @@ fn lxb_css_syntax_token_encode_utf_8(
     mut data: *mut lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
-    unsafe {
     if cp < 0x80 as lxb_codepoint_t {
-        *data = cp as lxb_char_t;
+        php_zend_helpers::ptr_write(data, cp as lxb_char_t);
         return 1 as int8_t;
     }
     if cp < 0x800 as lxb_codepoint_t {
         let fresh0 = data;
         data = data.wrapping_offset(1);
-        *fresh0 = (0xc0 as lxb_codepoint_t | cp >> 6 as ::core::ffi::c_int)
-            as lxb_char_t;
-        *data = (0x80 as lxb_codepoint_t | cp & 0x3f as lxb_codepoint_t) as lxb_char_t;
+        php_zend_helpers::ptr_write(fresh0, (0xc0 as lxb_codepoint_t | cp >> 6 as ::core::ffi::c_int)
+            as lxb_char_t);
+        php_zend_helpers::ptr_write(data, (0x80 as lxb_codepoint_t | cp & 0x3f as lxb_codepoint_t) as lxb_char_t);
         return 2 as int8_t;
     }
     if cp < 0x10000 as lxb_codepoint_t {
         let fresh1 = data;
         data = data.wrapping_offset(1);
-        *fresh1 = (0xe0 as lxb_codepoint_t | cp >> 12 as ::core::ffi::c_int)
-            as lxb_char_t;
+        php_zend_helpers::ptr_write(fresh1, (0xe0 as lxb_codepoint_t | cp >> 12 as ::core::ffi::c_int)
+            as lxb_char_t);
         let fresh2 = data;
         data = data.wrapping_offset(1);
-        *fresh2 = (0x80 as lxb_codepoint_t
-            | cp >> 6 as ::core::ffi::c_int & 0x3f as lxb_codepoint_t) as lxb_char_t;
-        *data = (0x80 as lxb_codepoint_t | cp & 0x3f as lxb_codepoint_t) as lxb_char_t;
+        php_zend_helpers::ptr_write(fresh2, (0x80 as lxb_codepoint_t
+            | cp >> 6 as ::core::ffi::c_int & 0x3f as lxb_codepoint_t) as lxb_char_t);
+        php_zend_helpers::ptr_write(data, (0x80 as lxb_codepoint_t | cp & 0x3f as lxb_codepoint_t) as lxb_char_t);
         return 3 as int8_t;
     }
     if cp < 0x110000 as lxb_codepoint_t {
         let fresh3 = data;
         data = data.wrapping_offset(1);
-        *fresh3 = (0xf0 as lxb_codepoint_t | cp >> 18 as ::core::ffi::c_int)
-            as lxb_char_t;
+        php_zend_helpers::ptr_write(fresh3, (0xf0 as lxb_codepoint_t | cp >> 18 as ::core::ffi::c_int)
+            as lxb_char_t);
         let fresh4 = data;
         data = data.wrapping_offset(1);
-        *fresh4 = (0x80 as lxb_codepoint_t
-            | cp >> 12 as ::core::ffi::c_int & 0x3f as lxb_codepoint_t) as lxb_char_t;
+        php_zend_helpers::ptr_write(fresh4, (0x80 as lxb_codepoint_t
+            | cp >> 12 as ::core::ffi::c_int & 0x3f as lxb_codepoint_t) as lxb_char_t);
         let fresh5 = data;
         data = data.wrapping_offset(1);
-        *fresh5 = (0x80 as lxb_codepoint_t
-            | cp >> 6 as ::core::ffi::c_int & 0x3f as lxb_codepoint_t) as lxb_char_t;
-        *data = (0x80 as lxb_codepoint_t | cp & 0x3f as lxb_codepoint_t) as lxb_char_t;
+        php_zend_helpers::ptr_write(fresh5, (0x80 as lxb_codepoint_t
+            | cp >> 6 as ::core::ffi::c_int & 0x3f as lxb_codepoint_t) as lxb_char_t);
+        php_zend_helpers::ptr_write(data, (0x80 as lxb_codepoint_t | cp & 0x3f as lxb_codepoint_t) as lxb_char_t);
         return 4 as int8_t;
     }
     return 0 as int8_t;
     }
-}
 
 
 

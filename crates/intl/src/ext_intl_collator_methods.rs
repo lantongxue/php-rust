@@ -703,7 +703,6 @@ pub fn collator_is_numeric(
     dval: *mut f64,
     allow_errors: bool,
 ) -> u8 {
-    unsafe {
     if php_zend_type_core::value_is_zero(length) {
         return 0;
     }
@@ -713,15 +712,15 @@ pub fn collator_is_numeric(
     let local_lval = collator_u_strtol(str_, &raw mut end_ptr_long, 10, &raw mut erange);
     if !erange {
         end_ptr_long = collator_skip_ws(end_ptr_long);
-        if end_ptr_long == str_.add(length as usize) {
+        if end_ptr_long == str_.wrapping_add(length as usize) {
             if php_zend_type_core::ptr_is_present(lval.is_null()) {
-                *lval = local_lval;
+                php_zend_helpers::ptr_write(lval, local_lval);
             }
             return IS_LONG as u8;
         } else if end_ptr_long == str_ as *const u16
-            && *end_ptr_long != 0
-            && *str_ != '.' as u16
-            && *str_ != '-' as u16
+            && php_zend_helpers::ptr_read(end_ptr_long) != 0
+            && php_zend_helpers::ptr_read(str_) != '.' as u16
+            && php_zend_helpers::ptr_read(str_) != '-' as u16
         {
             return 0;
         }
@@ -733,12 +732,12 @@ pub fn collator_is_numeric(
         end_ptr_double = ::core::ptr::null();
     } else {
         end_ptr_double = collator_skip_ws(end_ptr_double);
-        if end_ptr_double == str_.add(length as usize) {
+        if end_ptr_double == str_.wrapping_add(length as usize) {
             if !local_dval.is_finite() {
                 return 0;
             }
             if php_zend_type_core::ptr_is_present(dval.is_null()) {
-                *dval = local_dval;
+                php_zend_helpers::ptr_write(dval, local_dval);
             }
             return IS_DOUBLE_TYPE;
         }
@@ -747,15 +746,14 @@ pub fn collator_is_numeric(
         return 0;
     }
     if end_ptr_double > end_ptr_long && php_zend_type_core::ptr_is_present(dval.is_null()) {
-        *dval = local_dval;
+        php_zend_helpers::ptr_write(dval, local_dval);
         return IS_DOUBLE_TYPE;
     } else if php_zend_type_core::ptr_is_present(end_ptr_long.is_null()) && php_zend_type_core::ptr_is_present(lval.is_null()) {
-        *lval = local_lval;
+        php_zend_helpers::ptr_write(lval, local_lval);
         return IS_LONG as u8;
     }
     0
     }
-}
 
 // ---- collator_convert.c ----
 

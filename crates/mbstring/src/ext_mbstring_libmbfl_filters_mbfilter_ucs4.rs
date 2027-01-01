@@ -125,22 +125,20 @@ pub(crate) fn mb_convert_buf_add4(
     mut c3: ::core::ffi::c_char,
     mut c4: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_uchar {
-    unsafe {
     let fresh0 = out;
-    out = out.offset(1);
-    *fresh0 = c1 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh0, c1 as ::core::ffi::c_uchar);
     let fresh1 = out;
-    out = out.offset(1);
-    *fresh1 = c2 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh1, c2 as ::core::ffi::c_uchar);
     let fresh2 = out;
-    out = out.offset(1);
-    *fresh2 = c3 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh2, c3 as ::core::ffi::c_uchar);
     let fresh3 = out;
-    out = out.offset(1);
-    *fresh3 = c4 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh3, c4 as ::core::ffi::c_uchar);
     return out;
     }
-}
 static mbfl_encoding_ucs4_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 3]> = php_zend_helpers::SyncStatic([
     b"ISO-10646-UCS-4\0" as *const u8 as *const ::core::ffi::c_char,
     b"UCS4\0" as *const u8 as *const ::core::ffi::c_char,

@@ -2081,53 +2081,51 @@ pub fn lxb_css_selector_combinator(
     mut selector: *mut lxb_css_selector_t,
     mut out_length: *mut size_t,
 ) -> *mut lxb_char_t {
-    unsafe {
-    match (*selector).combinator as ::core::ffi::c_uint {
+    match php_zend_helpers::ptr_mut(selector).combinator as ::core::ffi::c_uint {
         0 => {
             if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                *out_length = 1 as size_t;
+                php_zend_helpers::ptr_write(out_length, 1 as size_t);
             }
             return b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         1 => {
             if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                *out_length = 0 as size_t;
+                php_zend_helpers::ptr_write(out_length, 0 as size_t);
             }
             return b"\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         2 => {
             if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                *out_length = 1 as size_t;
+                php_zend_helpers::ptr_write(out_length, 1 as size_t);
             }
             return b">\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         3 => {
             if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                *out_length = 1 as size_t;
+                php_zend_helpers::ptr_write(out_length, 1 as size_t);
             }
             return b"+\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         4 => {
             if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                *out_length = 1 as size_t;
+                php_zend_helpers::ptr_write(out_length, 1 as size_t);
             }
             return b"~\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         5 => {
             if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                *out_length = 2 as size_t;
+                php_zend_helpers::ptr_write(out_length, 2 as size_t);
             }
             return b"||\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t;
         }
         _ => {
             if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                *out_length = 0 as size_t;
+                php_zend_helpers::ptr_write(out_length, 0 as size_t);
             }
             return ::core::ptr::null_mut::<lxb_char_t>();
         }
     };
     }
-}
 
 pub fn lxb_css_selector_append_next(
     mut dist: *mut lxb_css_selector_t,

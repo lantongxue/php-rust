@@ -69,39 +69,38 @@ fn do_local_binary_search(
     mut local_path: *mut *mut xdebug_str,
     mut local_line: *mut size_t,
 ) -> bool {
-    unsafe {
     while low <= high {
         let mut mid: ::core::ffi::c_int = low + (high - low) / 2 as ::core::ffi::c_int;
         let mut ptr: *mut xdebug_path_map_range = xdebug_vector_element_get(
             line_ranges,
             mid as size_t,
         ) as *mut xdebug_path_map_range;
-        if (*ptr).remote_begin == (*ptr).remote_end
-            && (*ptr).local_begin == (*ptr).local_end
-            && remote_line == (*ptr).remote_begin as size_t
+        if php_zend_helpers::ptr_mut(ptr).remote_begin == php_zend_helpers::ptr_mut(ptr).remote_end
+            && php_zend_helpers::ptr_mut(ptr).local_begin == php_zend_helpers::ptr_mut(ptr).local_end
+            && remote_line == php_zend_helpers::ptr_mut(ptr).remote_begin as size_t
         {
-            *local_path = (*ptr).local_path;
-            *local_line = (*ptr).local_begin as size_t;
+            php_zend_helpers::ptr_write(local_path, php_zend_helpers::ptr_mut(ptr).local_path);
+            php_zend_helpers::ptr_write(local_line, php_zend_helpers::ptr_mut(ptr).local_begin as size_t);
             return true_0 != 0;
         }
-        if (*ptr).local_begin == (*ptr).local_end
-            && remote_line >= (*ptr).remote_begin as size_t
-            && remote_line <= (*ptr).remote_end as size_t
+        if php_zend_helpers::ptr_mut(ptr).local_begin == php_zend_helpers::ptr_mut(ptr).local_end
+            && remote_line >= php_zend_helpers::ptr_mut(ptr).remote_begin as size_t
+            && remote_line <= php_zend_helpers::ptr_mut(ptr).remote_end as size_t
         {
-            *local_path = (*ptr).local_path;
-            *local_line = (*ptr).local_begin as size_t;
+            php_zend_helpers::ptr_write(local_path, php_zend_helpers::ptr_mut(ptr).local_path);
+            php_zend_helpers::ptr_write(local_line, php_zend_helpers::ptr_mut(ptr).local_begin as size_t);
             return true_0 != 0;
         }
-        if remote_line >= (*ptr).remote_begin as size_t
-            && remote_line <= (*ptr).remote_end as size_t
+        if remote_line >= php_zend_helpers::ptr_mut(ptr).remote_begin as size_t
+            && remote_line <= php_zend_helpers::ptr_mut(ptr).remote_end as size_t
         {
-            *local_path = (*ptr).local_path;
-            *local_line = remote_line
-                .wrapping_sub((*ptr).remote_begin as size_t)
-                .wrapping_add((*ptr).local_begin as size_t);
+            php_zend_helpers::ptr_write(local_path, php_zend_helpers::ptr_mut(ptr).local_path);
+            php_zend_helpers::ptr_write(local_line, remote_line
+                .wrapping_sub(php_zend_helpers::ptr_mut(ptr).remote_begin as size_t)
+                .wrapping_add(php_zend_helpers::ptr_mut(ptr).local_begin as size_t));
             return true_0 != 0;
         }
-        if remote_line < (*ptr).remote_begin as size_t {
+        if remote_line < php_zend_helpers::ptr_mut(ptr).remote_begin as size_t {
             high = mid - 1 as ::core::ffi::c_int;
         } else {
             low = mid + 1 as ::core::ffi::c_int;
@@ -109,7 +108,6 @@ fn do_local_binary_search(
     }
     return false_0 != 0;
     }
-}
 fn find_local_line_number_from_ranges(
     mut remote_line: size_t,
     mut line_ranges: *mut xdebug_vector,
@@ -259,39 +257,38 @@ fn do_remote_binary_search(
     mut remote_path: *mut *mut xdebug_str,
     mut remote_line: *mut size_t,
 ) -> bool {
-    unsafe {
     while low <= high {
         let mut mid: ::core::ffi::c_int = low + (high - low) / 2 as ::core::ffi::c_int;
         let mut ptr: *mut xdebug_path_map_range = xdebug_vector_element_get(
             line_ranges,
             mid as size_t,
         ) as *mut xdebug_path_map_range;
-        if (*ptr).local_begin == (*ptr).local_end
-            && (*ptr).remote_begin == (*ptr).remote_end
-            && local_line == (*ptr).local_begin as size_t
+        if php_zend_helpers::ptr_mut(ptr).local_begin == php_zend_helpers::ptr_mut(ptr).local_end
+            && php_zend_helpers::ptr_mut(ptr).remote_begin == php_zend_helpers::ptr_mut(ptr).remote_end
+            && local_line == php_zend_helpers::ptr_mut(ptr).local_begin as size_t
         {
-            *remote_path = (*ptr).local_path;
-            *remote_line = (*ptr).remote_begin as size_t;
+            php_zend_helpers::ptr_write(remote_path, php_zend_helpers::ptr_mut(ptr).local_path);
+            php_zend_helpers::ptr_write(remote_line, php_zend_helpers::ptr_mut(ptr).remote_begin as size_t);
             return true_0 != 0;
         }
-        if (*ptr).remote_begin == (*ptr).remote_end
-            && local_line >= (*ptr).local_begin as size_t
-            && local_line <= (*ptr).local_end as size_t
+        if php_zend_helpers::ptr_mut(ptr).remote_begin == php_zend_helpers::ptr_mut(ptr).remote_end
+            && local_line >= php_zend_helpers::ptr_mut(ptr).local_begin as size_t
+            && local_line <= php_zend_helpers::ptr_mut(ptr).local_end as size_t
         {
-            *remote_path = (*ptr).local_path;
-            *remote_line = (*ptr).remote_begin as size_t;
+            php_zend_helpers::ptr_write(remote_path, php_zend_helpers::ptr_mut(ptr).local_path);
+            php_zend_helpers::ptr_write(remote_line, php_zend_helpers::ptr_mut(ptr).remote_begin as size_t);
             return true_0 != 0;
         }
-        if local_line >= (*ptr).local_begin as size_t
-            && local_line <= (*ptr).local_end as size_t
+        if local_line >= php_zend_helpers::ptr_mut(ptr).local_begin as size_t
+            && local_line <= php_zend_helpers::ptr_mut(ptr).local_end as size_t
         {
-            *remote_path = (*ptr).local_path;
-            *remote_line = local_line
-                .wrapping_sub((*ptr).local_begin as size_t)
-                .wrapping_add((*ptr).remote_begin as size_t);
+            php_zend_helpers::ptr_write(remote_path, php_zend_helpers::ptr_mut(ptr).local_path);
+            php_zend_helpers::ptr_write(remote_line, local_line
+                .wrapping_sub(php_zend_helpers::ptr_mut(ptr).local_begin as size_t)
+                .wrapping_add(php_zend_helpers::ptr_mut(ptr).remote_begin as size_t));
             return true_0 != 0;
         }
-        if local_line < (*ptr).local_begin as size_t {
+        if local_line < php_zend_helpers::ptr_mut(ptr).local_begin as size_t {
             high = mid - 1 as ::core::ffi::c_int;
         } else {
             low = mid + 1 as ::core::ffi::c_int;
@@ -299,7 +296,6 @@ fn do_remote_binary_search(
     }
     return false_0 != 0;
     }
-}
 fn find_remote_line_number_from_ranges(
     mut local_line: size_t,
     mut line_ranges: *mut xdebug_vector,

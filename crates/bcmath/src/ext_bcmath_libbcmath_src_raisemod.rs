@@ -36,43 +36,42 @@ pub fn bc_raisemod(
     mut result: *mut bc_num,
     mut scale: size_t,
 ) -> raise_mod_status {
-    unsafe {
     let mut power: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut exponent: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut modulus: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut parity: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut temp: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    if php_zend_type_core::value_is_nonzero((*base).n_scale) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(base).n_scale) {
         return BASE_HAS_FRACTIONAL;
     }
-    if php_zend_type_core::value_is_nonzero((*expo).n_scale) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(expo).n_scale) {
         return EXPO_HAS_FRACTIONAL;
     }
     if bc_is_neg(expo) {
         return EXPO_IS_NEGATIVE;
     }
-    if php_zend_type_core::value_is_nonzero((*mod_0).n_scale) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(mod_0).n_scale) {
         return MOD_HAS_FRACTIONAL;
     }
     if bc_is_zero(mod_0) {
         return MOD_IS_ZERO;
     }
-    if _bc_do_compare(mod_0, (*bcmath_globals.as_ptr())._one_, (*mod_0).n_scale, false_0 != 0)
+    if _bc_do_compare(mod_0, php_zend_helpers::ptr_mut(bcmath_globals.as_ptr())._one_, php_zend_helpers::ptr_mut(mod_0).n_scale, false_0 != 0)
         as ::core::ffi::c_int == BCMATH_EQUAL as ::core::ffi::c_int
     {
         _bc_free_num_ex(result, false);
-        *result = _bc_new_num_ex(1 as size_t, scale, false);
+        php_zend_helpers::ptr_write(result, _bc_new_num_ex(1 as size_t, scale, false));
         return OK;
     }
     power = bc_copy_num(base);
     exponent = bc_copy_num(expo);
     modulus = bc_copy_num(mod_0);
-    temp = bc_copy_num((*bcmath_globals.as_ptr())._one_);
+    temp = bc_copy_num(php_zend_helpers::ptr_mut(bcmath_globals.as_ptr())._one_);
     bc_init_num(&raw mut parity);
     while !bc_is_zero(exponent) {
         bc_divmod(
             exponent,
-            (*bcmath_globals.as_ptr())._two_,
+            php_zend_helpers::ptr_mut(bcmath_globals.as_ptr())._two_,
             &raw mut exponent,
             &raw mut parity,
             0 as size_t,
@@ -93,10 +92,9 @@ pub fn bc_raisemod(
     _bc_free_num_ex(&raw mut modulus, false);
     _bc_free_num_ex(result, false);
     _bc_free_num_ex(&raw mut parity, false);
-    *result = temp;
+    php_zend_helpers::ptr_write(result, temp);
     return OK;
     }
-}
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::bc_copy_num;
 

@@ -486,7 +486,6 @@ pub extern "C" fn xdebug_filter_run_internal(
     mut type_0: ::core::ffi::c_int,
     mut filters: *mut xdebug_llist,
 ) {
-    unsafe {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
@@ -540,14 +539,14 @@ pub extern "C" fn xdebug_filter_run_internal(
         soap_error_cb: None,
     };
     let mut filter_to_run: php_zend_layout::OptRustFn3<*mut function_stack_entry, *mut ::core::ffi::c_uchar, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
-    le = (*filters).head;
+    le = php_zend_helpers::ptr_mut(filters).head;
     match type_0 {
         XDEBUG_PATH_INCLUDE => {
-            *filtered_flag = 1 as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_write(filtered_flag, 1 as ::core::ffi::c_uchar);
             if group == XDEBUG_FILTER_CODE_COVERAGE
-                && php_zend_type_core::flags_any_set((*fse).function.type_0, XFUNC_INCLUDES)
+                && php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(fse).function.type_0, XFUNC_INCLUDES)
             {
-                tmp_fse.filename = (*fse).function.include_filename;
+                tmp_fse.filename = php_zend_helpers::ptr_mut(fse).function.include_filename;
                 fse = &raw mut tmp_fse;
             }
             filter_to_run = Some(
@@ -557,11 +556,11 @@ pub extern "C" fn xdebug_filter_run_internal(
                ;
         }
         XDEBUG_PATH_EXCLUDE => {
-            *filtered_flag = 0 as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_write(filtered_flag, 0 as ::core::ffi::c_uchar);
             if group == XDEBUG_FILTER_CODE_COVERAGE
-                && php_zend_type_core::flags_any_set((*fse).function.type_0, XFUNC_INCLUDES)
+                && php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(fse).function.type_0, XFUNC_INCLUDES)
             {
-                tmp_fse.filename = (*fse).function.include_filename;
+                tmp_fse.filename = php_zend_helpers::ptr_mut(fse).function.include_filename;
                 fse = &raw mut tmp_fse;
             }
             filter_to_run = Some(
@@ -571,7 +570,7 @@ pub extern "C" fn xdebug_filter_run_internal(
                ;
         }
         XDEBUG_NAMESPACE_INCLUDE => {
-            *filtered_flag = 1 as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_write(filtered_flag, 1 as ::core::ffi::c_uchar);
             filter_to_run = Some(
                 xdebug_filter_match_namespace_include
                    ,
@@ -579,7 +578,7 @@ pub extern "C" fn xdebug_filter_run_internal(
                ;
         }
         XDEBUG_NAMESPACE_EXCLUDE => {
-            *filtered_flag = 0 as ::core::ffi::c_uchar;
+            php_zend_helpers::ptr_write(filtered_flag, 0 as ::core::ffi::c_uchar);
             filter_to_run = Some(
                 xdebug_filter_match_namespace_exclude
                    ,
@@ -589,18 +588,17 @@ pub extern "C" fn xdebug_filter_run_internal(
         _ => return,
     }
     k = 0 as ::core::ffi::c_uint;
-    while (k as size_t) < (*filters).size {
-        let mut filter: *mut ::core::ffi::c_char = (*le).ptr as *mut ::core::ffi::c_char;
+    while (k as size_t) < php_zend_helpers::ptr_mut(filters).size {
+        let mut filter: *mut ::core::ffi::c_char = php_zend_helpers::ptr_mut(le).ptr as *mut ::core::ffi::c_char;
         if filter_to_run.expect("non-null function pointer")(fse, filtered_flag, filter)
             != 0
         {
             break;
         }
         k = k.wrapping_add(1);
-        le = (*le).next as *mut xdebug_llist_element;
+        le = php_zend_helpers::ptr_mut(le).next as *mut xdebug_llist_element;
     }
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_filter_run(mut fse: *mut function_stack_entry) {
     unsafe {

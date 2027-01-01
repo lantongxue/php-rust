@@ -12298,7 +12298,6 @@ fn zend_convert_type(
     mut type_0: zend_type,
     mut pce: *mut *mut zend_class_entry,
 ) -> uint32_t {
-    unsafe {
     let mut current_block_1: u64;
     if crate::zend_type_core::ptr_is_present(pce.is_null()) {
         current_block_1 = 18088007599891946824;
@@ -12307,7 +12306,7 @@ fn zend_convert_type(
     }
     match current_block_1 {
         18088007599891946824 => {
-            *pce = ::core::ptr::null_mut::<zend_class_entry>();
+            php_zend_helpers::ptr_write(pce, ::core::ptr::null_mut::<zend_class_entry>());
         }
         _ => {}
     }
@@ -12357,11 +12356,11 @@ fn zend_convert_type(
                             let mut lcname: *mut zend_string = zend_string_tolower(
                                 type_0.ptr as *mut zend_string,
                             );
-                            *pce = zend_optimizer_get_class_entry(
+                            php_zend_helpers::ptr_write(pce, zend_optimizer_get_class_entry(
                                 script,
                                 ::core::ptr::null::<zend_op_array>(),
                                 lcname,
-                            );
+                            ));
                             zend_string_release_ex(
                                 lcname as *mut zend_string,
                                 false,
@@ -12392,7 +12391,6 @@ fn zend_convert_type(
     }
     return tmp;
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_fetch_arg_info_type(
     mut script: *const zend_script,

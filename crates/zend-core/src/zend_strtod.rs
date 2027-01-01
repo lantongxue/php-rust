@@ -545,7 +545,6 @@ fn mult(
     mut a: *mut _zend_strtod_bigint,
     mut b: *mut _zend_strtod_bigint,
 ) -> *mut _zend_strtod_bigint {
-    unsafe {
     let mut c: *mut _zend_strtod_bigint = ::core::ptr::null_mut::<_zend_strtod_bigint>();
     let mut k: ::core::ffi::c_int = 0;
     let mut wa: ::core::ffi::c_int = 0;
@@ -561,71 +560,70 @@ fn mult(
     let mut y: uint32_t = 0;
     let mut carry: ::core::ffi::c_ulonglong = 0;
     let mut z: ::core::ffi::c_ulonglong = 0;
-    if (*a).wds < (*b).wds {
+    if php_zend_helpers::ptr_mut(a).wds < php_zend_helpers::ptr_mut(b).wds {
         c = a;
         a = b;
         b = c;
     }
-    k = (*a).k;
-    wa = (*a).wds;
-    wb = (*b).wds;
+    k = php_zend_helpers::ptr_mut(a).k;
+    wa = php_zend_helpers::ptr_mut(a).wds;
+    wb = php_zend_helpers::ptr_mut(b).wds;
     wc = wa + wb;
-    if wc > (*a).maxwds {
+    if wc > php_zend_helpers::ptr_mut(a).maxwds {
         k += 1;
     }
     c = Balloc(k);
-    x = &raw mut (*c).x as *mut uint32_t;
-    xa = x.offset(wc as isize);
+    x = &raw mut php_zend_helpers::ptr_mut(c).x as *mut uint32_t;
+    xa = x.wrapping_offset(wc as isize);
     while x < xa {
-        *x = 0 as uint32_t;
-        x = x.offset(1);
+        php_zend_helpers::ptr_write(x, 0 as uint32_t);
+        x = x.wrapping_offset(1);
     }
-    xa = &raw mut (*a).x as *mut uint32_t;
-    xae = xa.offset(wa as isize);
-    xb = &raw mut (*b).x as *mut uint32_t;
-    xbe = xb.offset(wb as isize);
-    xc0 = &raw mut (*c).x as *mut uint32_t;
+    xa = &raw mut php_zend_helpers::ptr_mut(a).x as *mut uint32_t;
+    xae = xa.wrapping_offset(wa as isize);
+    xb = &raw mut php_zend_helpers::ptr_mut(b).x as *mut uint32_t;
+    xbe = xb.wrapping_offset(wb as isize);
+    xc0 = &raw mut php_zend_helpers::ptr_mut(c).x as *mut uint32_t;
     while xb < xbe {
         let fresh30 = xb;
-        xb = xb.offset(1);
-        y = *fresh30;
+        xb = xb.wrapping_offset(1);
+        y = php_zend_helpers::ptr_read(fresh30);
         if crate::zend_type_core::value_is_nonzero(y) {
             x = xa;
             xc = xc0;
             carry = 0 as ::core::ffi::c_ulonglong;
             loop {
                 let fresh31 = x;
-                x = x.offset(1);
-                z = (*fresh31 as ::core::ffi::c_ulonglong)
+                x = x.wrapping_offset(1);
+                z = (php_zend_helpers::ptr_read(fresh31) as ::core::ffi::c_ulonglong)
                     .wrapping_mul(y as ::core::ffi::c_ulonglong)
-                    .wrapping_add(*xc as ::core::ffi::c_ulonglong)
+                    .wrapping_add(php_zend_helpers::ptr_read(xc) as ::core::ffi::c_ulonglong)
                     .wrapping_add(carry);
                 carry = z >> 32 as ::core::ffi::c_int;
                 let fresh32 = xc;
-                xc = xc.offset(1);
-                *fresh32 = (z & FFFFFFFF as ::core::ffi::c_ulonglong) as uint32_t;
+                xc = xc.wrapping_offset(1);
+                php_zend_helpers::ptr_write(fresh32, (z & FFFFFFFF as ::core::ffi::c_ulonglong) as uint32_t);
                 if !(x < xae) {
                     break;
                 }
             }
-            *xc = carry as uint32_t;
+            php_zend_helpers::ptr_write(xc, carry as uint32_t);
         }
-        xc0 = xc0.offset(1);
+        xc0 = xc0.wrapping_offset(1);
     }
-    xc0 = &raw mut (*c).x as *mut uint32_t;
-    xc = xc0.offset(wc as isize);
+    xc0 = &raw mut php_zend_helpers::ptr_mut(c).x as *mut uint32_t;
+    xc = xc0.wrapping_offset(wc as isize);
     while wc > 0 as ::core::ffi::c_int
         && {
-            xc = xc.offset(-1);
-            *xc == 0
+            xc = xc.wrapping_offset(-1);
+            php_zend_helpers::ptr_read(xc) == 0
         }
     {
         wc -= 1;
     }
-    (*c).wds = wc;
+    php_zend_helpers::ptr_mut(c).wds = wc;
     return c;
     }
-}
 fn pow5mult(
     mut b: *mut _zend_strtod_bigint,
     mut k: ::core::ffi::c_int,

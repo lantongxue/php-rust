@@ -7668,28 +7668,26 @@ fn preload_register_trait_methods(mut ce: *mut zend_class_entry) {
     }
 }
 fn preload_fix_trait_op_array(mut op_array: *mut zend_op_array) {
-    unsafe {
-    if php_zend_type_core::flags_are_clear((*op_array).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t) {
+    if php_zend_type_core::flags_are_clear(php_zend_helpers::ptr_mut(op_array).fn_flags, ZEND_ACC_TRAIT_CLONE as uint32_t) {
         return;
     }
     let mut orig_op_array: *mut zend_op_array =
-        zend_shared_alloc_get_xlat_entry((*op_array).refcount as *const ::core::ffi::c_void)
+        zend_shared_alloc_get_xlat_entry(php_zend_helpers::ptr_mut(op_array).refcount as *const ::core::ffi::c_void)
             as *mut zend_op_array;
-    let mut function_name: *mut zend_string = (*op_array).function_name;
-    let mut scope: *mut zend_class_entry = (*op_array).scope;
-    let mut fn_flags: uint32_t = (*op_array).fn_flags;
-    let mut prototype: *mut zend_function = (*op_array).prototype;
-    let mut ht: *mut HashTable = (*op_array).static_variables;
-    let mut prop_info: *const zend_property_info = (*op_array).prop_info;
-    *op_array = *orig_op_array;
-    (*op_array).function_name = function_name;
-    (*op_array).scope = scope;
-    (*op_array).fn_flags = fn_flags;
-    (*op_array).prototype = prototype;
-    (*op_array).static_variables = ht;
-    (*op_array).prop_info = prop_info;
+    let mut function_name: *mut zend_string = php_zend_helpers::ptr_mut(op_array).function_name;
+    let mut scope: *mut zend_class_entry = php_zend_helpers::ptr_mut(op_array).scope;
+    let mut fn_flags: uint32_t = php_zend_helpers::ptr_mut(op_array).fn_flags;
+    let mut prototype: *mut zend_function = php_zend_helpers::ptr_mut(op_array).prototype;
+    let mut ht: *mut HashTable = php_zend_helpers::ptr_mut(op_array).static_variables;
+    let mut prop_info: *const zend_property_info = php_zend_helpers::ptr_mut(op_array).prop_info;
+    php_zend_helpers::ptr_write(op_array, php_zend_helpers::ptr_read(orig_op_array));
+    php_zend_helpers::ptr_mut(op_array).function_name = function_name;
+    php_zend_helpers::ptr_mut(op_array).scope = scope;
+    php_zend_helpers::ptr_mut(op_array).fn_flags = fn_flags;
+    php_zend_helpers::ptr_mut(op_array).prototype = prototype;
+    php_zend_helpers::ptr_mut(op_array).static_variables = ht;
+    php_zend_helpers::ptr_mut(op_array).prop_info = prop_info;
     }
-}
 fn preload_fix_trait_methods(mut ce: *mut zend_class_entry) {
     unsafe {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();

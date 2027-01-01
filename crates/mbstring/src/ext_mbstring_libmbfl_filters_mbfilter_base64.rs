@@ -128,22 +128,20 @@ fn mb_convert_buf_add4(
     mut c3: ::core::ffi::c_char,
     mut c4: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_uchar {
-    unsafe {
     let fresh8 = out;
-    out = out.offset(1);
-    *fresh8 = c1 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh8, c1 as ::core::ffi::c_uchar);
     let fresh9 = out;
-    out = out.offset(1);
-    *fresh9 = c2 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh9, c2 as ::core::ffi::c_uchar);
     let fresh10 = out;
-    out = out.offset(1);
-    *fresh10 = c3 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh10, c3 as ::core::ffi::c_uchar);
     let fresh11 = out;
-    out = out.offset(1);
-    *fresh11 = c4 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh11, c4 as ::core::ffi::c_uchar);
     return out;
     }
-}
 #[no_mangle]
 pub static mbfl_encoding_base64: php_zend_helpers::SyncStatic<mbfl_encoding> = php_zend_helpers::SyncStatic({
     mbfl_encoding {

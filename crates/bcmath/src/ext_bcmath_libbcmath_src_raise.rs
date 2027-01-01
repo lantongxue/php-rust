@@ -81,7 +81,6 @@ fn bc_fast_raise(
     mut power_scale: size_t,
     mut power_full_len: size_t,
 ) -> bc_num {
-    unsafe {
     let mut base_vector: BC_VECTOR = 0 as BC_VECTOR;
     bc_convert_to_vector(&raw mut base_vector, base_end, base_len);
     while exponent & 1 as ::core::ffi::c_long == 0 as ::core::ffi::c_long {
@@ -102,19 +101,18 @@ fn bc_fast_raise(
         power_scale,
         false,
     );
-    let mut pptr: *mut ::core::ffi::c_char = (*power).n_value;
+    let mut pptr: *mut ::core::ffi::c_char = php_zend_helpers::ptr_mut(power).n_value;
     let mut pend: *mut ::core::ffi::c_char = pptr
-        .offset(power_full_len as isize)
-        .offset(-(1 as ::core::ffi::c_int as isize));
+        .wrapping_offset(power_full_len as isize)
+        .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
     while pend >= pptr {
         let fresh1 = pend;
-        pend = pend.offset(-1);
-        *fresh1 = power_vector.wrapping_rem(BASE as BC_VECTOR) as ::core::ffi::c_char;
+        pend = pend.wrapping_offset(-1);
+        php_zend_helpers::ptr_write(fresh1, power_vector.wrapping_rem(BASE as BC_VECTOR) as ::core::ffi::c_char);
         power_vector = power_vector.wrapping_div(BASE as BC_VECTOR);
     }
     return power;
     }
-}
 fn bc_standard_raise(
     mut base_ptr: *const ::core::ffi::c_char,
     mut base_end: *const ::core::ffi::c_char,

@@ -212,53 +212,51 @@ fn ir_sccp_split_partition(
     worklist: *mut ir_bitqueue,
     ref_: ir_ref,
 ) {
-    unsafe {
     make_bottom(values, ref_);
-    (*val_at(values, ref_)).op1 = ref_;
+    php_zend_helpers::ptr_mut(val_at(values, ref_)).op1 = ref_;
 
-    let mut member = (*val_at(values, ref_)).op2;
+    let mut member = php_zend_helpers::ptr_mut(val_at(values, ref_)).op2;
     let mut head: ir_ref = IR_UNUSED;
     let mut tail: ir_ref = IR_UNUSED;
     while member != ref_ {
-        if (*val_at(values, member)).op != IR_BOTTOM {
+        if php_zend_helpers::ptr_mut(val_at(values, member)).op != IR_BOTTOM {
             ir_bitqueue_add(worklist, member as u32);
         }
         ir_sccp_add_uses(ctx, values, worklist, member);
 
-        let next = (*val_at(values, member)).op2;
+        let next = php_zend_helpers::ptr_mut(val_at(values, member)).op2;
         if ir_sccp_identity(ctx, values, member) == ref_ {
-            let prev = (*val_at(values, member)).op3;
-            (*val_at(values, prev)).op2 = next;
-            (*val_at(values, next)).op3 = prev;
+            let prev = php_zend_helpers::ptr_mut(val_at(values, member)).op3;
+            php_zend_helpers::ptr_mut(val_at(values, prev)).op2 = next;
+            php_zend_helpers::ptr_mut(val_at(values, next)).op3 = prev;
 
             if php_zend_type_core::value_is_zero(head) {
                 head = member;
                 tail = member;
             } else {
-                (*val_at(values, tail)).op2 = member;
-                (*val_at(values, member)).op3 = tail;
+                php_zend_helpers::ptr_mut(val_at(values, tail)).op2 = member;
+                php_zend_helpers::ptr_mut(val_at(values, member)).op3 = tail;
                 tail = member;
             }
         }
         member = next;
     }
 
-    let next = (*val_at(values, ref_)).op2;
-    let prev = (*val_at(values, ref_)).op3;
-    (*val_at(values, prev)).op2 = next;
-    (*val_at(values, next)).op3 = prev;
+    let next = php_zend_helpers::ptr_mut(val_at(values, ref_)).op2;
+    let prev = php_zend_helpers::ptr_mut(val_at(values, ref_)).op3;
+    php_zend_helpers::ptr_mut(val_at(values, prev)).op2 = next;
+    php_zend_helpers::ptr_mut(val_at(values, next)).op3 = prev;
 
     if php_zend_type_core::value_is_nonzero(head) {
-        (*val_at(values, ref_)).op2 = head;
-        (*val_at(values, ref_)).op3 = tail;
-        (*val_at(values, tail)).op2 = ref_;
-        (*val_at(values, head)).op3 = ref_;
+        php_zend_helpers::ptr_mut(val_at(values, ref_)).op2 = head;
+        php_zend_helpers::ptr_mut(val_at(values, ref_)).op3 = tail;
+        php_zend_helpers::ptr_mut(val_at(values, tail)).op2 = ref_;
+        php_zend_helpers::ptr_mut(val_at(values, head)).op3 = ref_;
     } else {
-        (*val_at(values, ref_)).op2 = ref_;
-        (*val_at(values, ref_)).op3 = ref_;
+        php_zend_helpers::ptr_mut(val_at(values, ref_)).op2 = ref_;
+        php_zend_helpers::ptr_mut(val_at(values, ref_)).op3 = ref_;
     }
     }
-}
 
 // ir_sccp_make_bottom_ex (ir_sccp.c:214-221).
 fn ir_sccp_make_bottom_ex(

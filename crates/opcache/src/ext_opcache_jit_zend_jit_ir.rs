@@ -33736,9 +33736,8 @@ pub fn zend_jit_fetch_indirect_var(
     var_addr_ptr: *mut zend_jit_addr,
     add_indirect_guard: bool,
 ) -> bool {
-    unsafe {
-    let mut var_addr = *var_addr_ptr;
-    let mut var_info = *var_info_ptr;
+    let mut var_addr = php_zend_helpers::ptr_read(var_addr_ptr);
+    let mut var_info = php_zend_helpers::ptr_read(var_info_ptr);
     // Outer exit_point/exit_addr are uninitialised in
     // C until the type-guard block below assigns them.
     let mut exit_point: u32 = 0;
@@ -33762,9 +33761,9 @@ pub fn zend_jit_fetch_indirect_var(
     }
     // NB: the local var_info is NOT updated here,
     // verbatim upstream.
-    *var_info_ptr &= !MAY_BE_INDIRECT;
+    *php_zend_helpers::ptr_mut(var_info_ptr) &= !MAY_BE_INDIRECT;
     var_addr = zend_addr_ref_zval(ref_);
-    *var_addr_ptr = var_addr;
+    php_zend_helpers::ptr_write(var_addr_ptr, var_addr);
 
     if var_type != IS_UNKNOWN {
         var_type &= !(IS_TRACE_INDIRECT | IS_TRACE_PACKED);
@@ -33799,12 +33798,11 @@ pub fn zend_jit_fetch_indirect_var(
                         | MAY_BE_RCN));
         }
 
-        *var_info_ptr = var_info;
+        php_zend_helpers::ptr_write(var_info_ptr, var_info);
     }
 
     true
     }
-}
 
 // zend_jit_ir.c:17214-17395.
 pub fn zend_jit_trace_handler(

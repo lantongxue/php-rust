@@ -1686,41 +1686,40 @@ fn zend_mm_delete_chunk(
     mut heap: *mut zend_mm_heap,
     mut chunk: *mut zend_mm_chunk,
 ) {
-    unsafe {
-    if !((*(*chunk).next).prev == chunk)
+    if !(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(chunk).next).prev == chunk)
     {
         zend_mm_panic(
             b"zend_mm_heap corrupted\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if !((*(*chunk).prev).next == chunk)
+    if !(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(chunk).prev).next == chunk)
     {
         zend_mm_panic(
             b"zend_mm_heap corrupted\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    (*(*chunk).next).prev = (*chunk).prev;
-    (*(*chunk).prev).next = (*chunk).next;
-    (*heap).chunks_count -= 1;
-    if (((*heap).chunks_count + (*heap).cached_chunks_count) as ::core::ffi::c_double)
-        < (*heap).avg_chunks_count + 0.1f64
-        || (*heap).chunks_count == (*heap).last_chunks_delete_boundary
-            && (*heap).last_chunks_delete_count >= 4 as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(chunk).next).prev = php_zend_helpers::ptr_mut(chunk).prev;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(chunk).prev).next = php_zend_helpers::ptr_mut(chunk).next;
+    php_zend_helpers::ptr_mut(heap).chunks_count -= 1;
+    if ((php_zend_helpers::ptr_mut(heap).chunks_count + php_zend_helpers::ptr_mut(heap).cached_chunks_count) as ::core::ffi::c_double)
+        < php_zend_helpers::ptr_mut(heap).avg_chunks_count + 0.1f64
+        || php_zend_helpers::ptr_mut(heap).chunks_count == php_zend_helpers::ptr_mut(heap).last_chunks_delete_boundary
+            && php_zend_helpers::ptr_mut(heap).last_chunks_delete_count >= 4 as ::core::ffi::c_int
     {
-        (*heap).cached_chunks_count += 1;
-        (*chunk).next = (*heap).cached_chunks;
-        (*heap).cached_chunks = chunk;
+        php_zend_helpers::ptr_mut(heap).cached_chunks_count += 1;
+        php_zend_helpers::ptr_mut(chunk).next = php_zend_helpers::ptr_mut(heap).cached_chunks;
+        php_zend_helpers::ptr_mut(heap).cached_chunks = chunk;
     } else {
-        (*heap).real_size = (*heap).real_size.wrapping_sub(ZEND_MM_CHUNK_SIZE);
-        if crate::zend_type_core::ptr_is_absent((*heap).cached_chunks.is_null()) {
-            if (*heap).chunks_count != (*heap).last_chunks_delete_boundary {
-                (*heap).last_chunks_delete_boundary = (*heap).chunks_count;
-                (*heap).last_chunks_delete_count = 0 as ::core::ffi::c_int;
+        php_zend_helpers::ptr_mut(heap).real_size = php_zend_helpers::ptr_mut(heap).real_size.wrapping_sub(ZEND_MM_CHUNK_SIZE);
+        if crate::zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(heap).cached_chunks.is_null()) {
+            if php_zend_helpers::ptr_mut(heap).chunks_count != php_zend_helpers::ptr_mut(heap).last_chunks_delete_boundary {
+                php_zend_helpers::ptr_mut(heap).last_chunks_delete_boundary = php_zend_helpers::ptr_mut(heap).chunks_count;
+                php_zend_helpers::ptr_mut(heap).last_chunks_delete_count = 0 as ::core::ffi::c_int;
             } else {
-                (*heap).last_chunks_delete_count += 1;
+                php_zend_helpers::ptr_mut(heap).last_chunks_delete_count += 1;
             }
         }
-        if crate::zend_type_core::ptr_is_absent((*heap).cached_chunks.is_null()) || (*chunk).num > (*(*heap).cached_chunks).num
+        if crate::zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(heap).cached_chunks.is_null()) || php_zend_helpers::ptr_mut(chunk).num > php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(heap).cached_chunks).num
         {
             zend_mm_chunk_free(
                 heap,
@@ -1728,17 +1727,16 @@ fn zend_mm_delete_chunk(
                 ZEND_MM_CHUNK_SIZE,
             );
         } else {
-            (*chunk).next = (*(*heap).cached_chunks).next;
+            php_zend_helpers::ptr_mut(chunk).next = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(heap).cached_chunks).next;
             zend_mm_chunk_free(
                 heap,
-                (*heap).cached_chunks as *mut ::core::ffi::c_void,
+                php_zend_helpers::ptr_mut(heap).cached_chunks as *mut ::core::ffi::c_void,
                 ZEND_MM_CHUNK_SIZE,
             );
-            (*heap).cached_chunks = chunk;
+            php_zend_helpers::ptr_mut(heap).cached_chunks = chunk;
         }
     };
     }
-}
 #[inline(always)]
 fn zend_mm_free_pages_ex(
     mut heap: *mut zend_mm_heap,

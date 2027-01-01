@@ -186,22 +186,20 @@ fn mb_convert_buf_add4(
     mut c3: ::core::ffi::c_char,
     mut c4: ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_uchar {
-    unsafe {
     let fresh2 = out;
-    out = out.offset(1);
-    *fresh2 = c1 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh2, c1 as ::core::ffi::c_uchar);
     let fresh3 = out;
-    out = out.offset(1);
-    *fresh3 = c2 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh3, c2 as ::core::ffi::c_uchar);
     let fresh4 = out;
-    out = out.offset(1);
-    *fresh4 = c3 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh4, c3 as ::core::ffi::c_uchar);
     let fresh5 = out;
-    out = out.offset(1);
-    *fresh5 = c4 as ::core::ffi::c_uchar;
+    out = out.wrapping_offset(1);
+    php_zend_helpers::ptr_write(fresh5, c4 as ::core::ffi::c_uchar);
     return out;
     }
-}
 static utf16be_to_wchar_ptr: php_zend_helpers::SyncCell<mb_to_wchar_fn> = php_zend_helpers::SyncCell::new(None);
 static wchar_to_utf16be_ptr: php_zend_helpers::SyncCell<mb_from_wchar_fn> = php_zend_helpers::SyncCell::new(None);
 static utf16le_to_wchar_ptr: php_zend_helpers::SyncCell<mb_to_wchar_fn> = php_zend_helpers::SyncCell::new(None);
