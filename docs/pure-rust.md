@@ -7282,3 +7282,48 @@ standard offset 2880。php-test
   起。可并行分片：dl 登记表、handler 按
   扩展、声明改 use 按 crate；应用验证推送
   单线。php-test 不刷新。
+
+第194轮（2027-01-01）：赋值表 SyncStatic 化 +
+clean unsafe 签名 safe 化，5 批（b3/b4 净 0
+登记）。b1 ext_functions/ini_entries 104 处
+（零初始化 static mut + run_static_initializers
+赋值数组改为 SyncStatic 静态初始化，intl 整
+文件波恢复），offset2880 双边同 39 过/1 跳，
+1eead87b4。b2 通用赋值表 298 处/96 文件逐波
+恢复净 70 文件（zend_execute/zend_hash、lexbor
+系、mbstring 标量 SyncStatic cast、intl/soap/
+phpdbg 恢复；首验保留；推送 seg2 大文件 422，
+拆 3 文件段续推、reset 误删本地 seg2 后重生成
+核对恰 10 文件再推），offset2920 双边同 40 过，
+d050ce6c3。b3 全树声明改 use 2,217/206 逐波
+恢复净 0、strip 38 后 redis 值使用型不一致
+恢复净剥 0（首验保留，登记耗尽）。b4
+transmute_const 解包 525/57 逐名回包净 0
+（重启丢锁一次，树完整、重获锁续跑；验证
+offset2960 双边同 39 过/1 跳）。b5 dead
+fixpoint 0、clean unsafe 剥离 123/116 逐波
+恢复净 73/73 文件真签名 safe 化（SIMD
+target_feature 等恢复，首验保留），offset3000
+双边同 37 过/2 失败/1 跳，87b6b940e。各批
+Rust 独有失败 0，php -m 79 行差仅 oracle 缺
+PECL，zend-type-core 测试 239。度量拆分
+（git grep 口径）：unsafe 本身 26,321→26,248
+（-73 b5 真签名 safe 化；SyncStatic 化不消
+unsafe 定义，不冒充消除）；static mut
+2,602→2,261（赋值表改只读 SyncStatic）；
+extern "C" 2,964、no_mangle 2,665、
+transmute 1,908、transmute_const 969、
+export_name 83、*mut 241,581 持平；forbid
+15+64、crate 98。VPS 剩 12G/target 920M。
+尚未真正纯 Rust。登记：声明改 use/strip/
+transmute_const 解包三杠杆本轮净 0 耗尽，
+勿盲重试（须新过滤/前提+capped pilot）；
+dl 217 登记不变（静态 199/不做 6/评估 12），
+get_module 导出仅 dl_test/skeleton；handler
+表型 OptRustFn 2,475/NominalZifHandler 525；
+下一轮 dl 集成、handler 表型/引用化、剩余
+extern 值使用回调型 Rust 化、static mut
+剩余赋值表（lexbor/phpdbg/mbstring 恢复面）；
+standard offset 3040 起。可并行分片：dl
+登记表、handler 按扩展、static mut 按 crate；
+应用验证推送单线。php-test 不刷新。
