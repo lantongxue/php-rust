@@ -7754,3 +7754,44 @@ NominalZifHandler 525；cast 桥（.get() as *mut _）解锁
 回调型 Rust 化、globals SyncCell 续；standard offset
 1200 起。可并行分片：dl 登记表、handler 按扩展、
 globals 按名；应用验证推送单线。php-test 不刷新。
+
+### 第 204 轮（2027-01-01，globals SyncCell 整批续）
+b1 私有 globals SyncCell 48 处/35 文件 722672dd4
+offset1240 双边同 40 过；首验 fpm limit_extensions 局部
+参数同名误转手工回退留存。synccell_names 改：NAMES 时
+跳 type 检查、跨 crate 注释提及不再挡候选（只变换定义
+crate 文件）。
+b2 fn-local static SyncCell 24 处/18 文件 1a8d9a84e
+offset1280 双边同 31 过/9 跳；只读去 mut 净 0 登记
+（&raw mut 使用普遍）；首验 page_size/ini_directives/
+optchr 同名参数误转恢复留存。local_synccell.py 新增。
+b3 ext globals SyncCell 6 名（ffi/intl/mbstring/
+fpm_global_config/accel/jit）30 文件 af25c4d7c
+offset1320 双边同 32 过/8 跳；language_scanner_globals
+因 scanner 文件 CRLF 全文件重写整批回退登记；首验
+jit_vm_helpers/mbregex 声明导入型变体恢复留存。
+b4 zend-core/sapi globals SyncCell 12 名 76 文件
+59d5c6136+076c34062 offset1360 双边同 35 过/5 跳；
+首验 mod 同名污染、harness 注释赋值误转吞代码、
+fopen_wrapper 多行字段漏转+cast 桥、fpm_log &raw mut
+多行字段手工修复均留存。
+b5 mysqlnd methods+xdebug_handler_dbgp SyncCell 9 名
+21803cd54 offset1400 双边同 37 过/1 失败/2 跳；首验
+driver/ext_plugin/debugger_com 声明导入恢复、服务重启
+丢锁一次树完好重获 HELD 只续 b5。
+各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,165 持平（SyncCell 化不消
+unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
+static mut 407→302（-105）；extern "C" 2,961、
+no_mangle 2,606、transmute 1,908、transmute_const 975、
+export_name 83、*mut 241,540；forbid 15+64、crate 98；
+VPS 剩 9.7G/target 2.4G。尚未真正纯 Rust。
+登记：dl 217 不变（静态 199/不做 6/评估 12），
+get_module 仅 dl_test/skeleton；handler OptRustFn 2,475/
+NominalZifHandler 525；static mut 剩余以 extern 声明
+（系统库隔离面）与锚点变体为主。
+下一轮 dl 集成、handler 引用化、剩余 extern 值使用
+回调型 Rust 化、globals SyncCell 续；standard offset
+1440 起。可并行分片：dl 登记表、handler 按扩展、
+globals 按名；应用验证推送单线。php-test 不刷新。
