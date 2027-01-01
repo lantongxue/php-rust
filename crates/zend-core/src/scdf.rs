@@ -275,11 +275,12 @@ use php_zend_helpers::zend_bitset_empty;
 use crate::dce::zend_bitset_first as zend_bitset_first;
 use crate::dce::zend_bitset_pop_first as zend_bitset_pop_first;
 #[no_mangle]
-pub unsafe extern "C" fn scdf_mark_edge_feasible(
+pub extern "C" fn scdf_mark_edge_feasible(
     mut scdf: *mut scdf_ctx,
     mut from: ::core::ffi::c_int,
     mut to: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut edge: uint32_t = scdf_edge(&raw const (*(*scdf).ssa).cfg, from, to);
     if zend_bitset_in((*scdf).feasible_edges, edge) {
         return;
@@ -302,14 +303,16 @@ pub unsafe extern "C" fn scdf_mark_edge_feasible(
             phi = (*phi).next;
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn scdf_init(
+pub extern "C" fn scdf_init(
     mut ctx: *mut zend_optimizer_ctx,
     mut scdf: *mut scdf_ctx,
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
 ) {
+    unsafe {
     (*scdf).op_array = op_array;
     (*scdf).ssa = ssa;
     (*scdf).instr_worklist_len = zend_bitset_len((*op_array).last);
@@ -338,9 +341,11 @@ pub unsafe extern "C" fn scdf_init(
         .offset((*scdf).block_worklist_len as isize);
     zend_bitset_incl((*scdf).block_worklist, 0 as uint32_t);
     zend_bitset_incl((*scdf).executable_blocks, 0 as uint32_t);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn scdf_solve(mut scdf: *mut scdf_ctx, mut name: *const ::core::ffi::c_char) {
+pub extern "C" fn scdf_solve(mut scdf: *mut scdf_ctx, mut name: *const ::core::ffi::c_char) {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*scdf).ssa;
     while !zend_bitset_empty((*scdf).instr_worklist, (*scdf).instr_worklist_len)
         || !zend_bitset_empty((*scdf).phi_var_worklist, (*scdf).phi_var_worklist_len)
@@ -492,6 +497,7 @@ pub unsafe extern "C" fn scdf_solve(mut scdf: *mut scdf_ctx, mut name: *const ::
             }
         }
     }
+    }
 }
 fn is_live_loop_var_free(
     mut scdf: *mut scdf_ctx,
@@ -580,7 +586,8 @@ fn cleanup_loop_var_free_block(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn scdf_remove_unreachable_blocks(mut scdf: *mut scdf_ctx) -> uint32_t {
+pub extern "C" fn scdf_remove_unreachable_blocks(mut scdf: *mut scdf_ctx) -> uint32_t {
+    unsafe {
     let mut ssa: *mut zend_ssa = (*scdf).ssa;
     let mut i: ::core::ffi::c_int = 0;
     let mut removed_ops: uint32_t = 0 as uint32_t;
@@ -601,6 +608,7 @@ pub unsafe extern "C" fn scdf_remove_unreachable_blocks(mut scdf: *mut scdf_ctx)
         i += 1;
     }
     return removed_ops;
+    }
 }
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

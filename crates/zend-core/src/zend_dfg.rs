@@ -582,21 +582,24 @@ fn _zend_dfg_add_use_def_op(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_dfg_add_use_def_op(
+pub extern "C" fn zend_dfg_add_use_def_op(
     mut op_array: *const zend_op_array,
     mut opline: *const zend_op,
     mut build_flags: uint32_t,
     mut use_0: zend_bitset,
     mut def: zend_bitset,
 ) {
+    unsafe {
     _zend_dfg_add_use_def_op(op_array, opline, build_flags, use_0, def);
+    }
 }
-pub unsafe fn zend_build_dfg(
+pub fn zend_build_dfg(
     mut op_array: *const zend_op_array,
     mut cfg: *const zend_cfg,
     mut dfg: *mut zend_dfg,
     mut build_flags: uint32_t,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut set_size: ::core::ffi::c_int = 0;
     let mut blocks: *mut zend_basic_block = (*cfg).blocks;
@@ -892,6 +895,7 @@ pub unsafe fn zend_build_dfg(
     }
     if use_heap {
         _efree(worklist as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;

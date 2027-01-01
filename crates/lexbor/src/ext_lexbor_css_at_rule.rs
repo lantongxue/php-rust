@@ -658,12 +658,13 @@ pub fn lxb_css_at_rule_by_id(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_create(
+pub extern "C" fn lxb_css_at_rule_create(
     mut parser: *mut lxb_css_parser_t,
     mut name: *const lxb_char_t,
     mut length: size_t,
     mut out_entry: *mut *const lxb_css_entry_at_rule_data_t,
 ) -> *mut lxb_css_rule_at_t {
+    unsafe {
     let mut current_block: u64;
     let mut prop: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
@@ -738,6 +739,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_create(
             return at;
         }
     };
+    }
 }
 pub fn lxb_css_at_rule_destroy(
     mut memory: *mut lxb_css_memory_t,

@@ -1162,9 +1162,10 @@ static lxb_selector_serialize_map: php_zend_helpers::SyncStatic<[lxb_css_selecto
     ]
 });
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_create(
+pub extern "C" fn lxb_css_selector_create(
     mut list: *mut lxb_css_selector_list_t,
 ) -> *mut lxb_css_selector_t {
+    unsafe {
     let mut selector: *mut lxb_css_selector_t = lexbor_dobject_calloc(
         (*(*list).memory).objs,
     ) as *mut lxb_css_selector_t;
@@ -1173,17 +1174,20 @@ pub unsafe extern "C" fn lxb_css_selector_create(
     }
     (*selector).list = list;
     return selector;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_destroy(
+pub extern "C" fn lxb_css_selector_destroy(
     mut selector: *mut lxb_css_selector_t,
 ) {
+    unsafe {
     let mut memory: *mut lxb_css_memory_t = ::core::ptr::null_mut::<lxb_css_memory_t>();
     if php_zend_type_core::ptr_is_present(selector.is_null()) {
         memory = (*(*selector).list).memory;
         lxb_selector_destroy_map[(*selector).type_0 as usize]
             .expect("non-null function pointer")(selector, memory);
         lexbor_dobject_free((*memory).objs, selector as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn lxb_css_selector_destroy_chain(
@@ -1217,9 +1221,10 @@ pub fn lxb_css_selector_remove(mut selector: *mut lxb_css_selector_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_list_create(
+pub extern "C" fn lxb_css_selector_list_create(
     mut mem: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_selector_list_t {
+    unsafe {
     let mut list: *mut lxb_css_selector_list_t = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
@@ -1229,6 +1234,7 @@ pub unsafe extern "C" fn lxb_css_selector_list_create(
     }
     (*list).memory = mem;
     return list;
+    }
 }
 pub fn lxb_css_selector_list_remove(
     mut list: *mut lxb_css_selector_list_t,
@@ -1257,18 +1263,21 @@ pub fn lxb_css_selector_list_selectors_remove(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_list_destroy(
+pub extern "C" fn lxb_css_selector_list_destroy(
     mut list: *mut lxb_css_selector_list_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(list.is_null()) {
         lxb_css_selector_destroy_chain((*list).first);
         lexbor_dobject_free((*(*list).memory).objs, list as *mut ::core::ffi::c_void);
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_list_destroy_chain(
+pub extern "C" fn lxb_css_selector_list_destroy_chain(
     mut list: *mut lxb_css_selector_list_t,
 ) {
+    unsafe {
     let mut next: *mut lxb_css_selector_list_t = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
@@ -1277,13 +1286,16 @@ pub unsafe extern "C" fn lxb_css_selector_list_destroy_chain(
         lxb_css_selector_list_destroy(list);
         list = next;
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_list_destroy_memory(
+pub extern "C" fn lxb_css_selector_list_destroy_memory(
     mut list: *mut lxb_css_selector_list_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(list.is_null()) {
         lxb_css_memory_destroy((*list).memory, true_0 != 0);
+    }
     }
 }
 fn lxb_css_selector_destroy_undef(

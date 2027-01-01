@@ -1837,7 +1837,7 @@ fn attr_free(mut v: *mut zval) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_add_attribute(
+pub extern "C" fn zend_add_attribute(
     mut attributes: *mut *mut HashTable,
     mut name: *mut zend_string,
     mut argc: uint32_t,
@@ -1845,6 +1845,7 @@ pub unsafe extern "C" fn zend_add_attribute(
     mut offset: uint32_t,
     mut lineno: uint32_t,
 ) -> *mut zend_attribute {
+    unsafe {
     let mut persistent: bool = crate::zend_type_core::attribute_persistent(flags);
     if crate::zend_type_core::ptr_is_absent((*attributes).is_null()) {
         *attributes = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
@@ -2233,6 +2234,7 @@ pub unsafe extern "C" fn zend_add_attribute(
     }
     zend_hash_next_index_insert_ptr(*attributes, attr as *mut ::core::ffi::c_void);
     return attr;
+    }
 }
 fn free_internal_attribute(mut v: *mut zval) {
     unsafe {

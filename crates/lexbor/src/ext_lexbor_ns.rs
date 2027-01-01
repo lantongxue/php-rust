@@ -717,11 +717,12 @@ pub fn lxb_ns_data_by_link(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_ns_prefix_append(
+pub extern "C" fn lxb_ns_prefix_append(
     mut hash: *mut lexbor_hash_t,
     mut prefix: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_ns_prefix_data_t {
+    unsafe {
     let mut data: *mut lxb_ns_prefix_data_t = ::core::ptr::null_mut::<
         lxb_ns_prefix_data_t,
     >();
@@ -746,6 +747,7 @@ pub unsafe extern "C" fn lxb_ns_prefix_append(
     }
     (*data).prefix_id = data as lxb_ns_prefix_id_t;
     return data;
+    }
 }
 pub fn lxb_ns_prefix_data_by_id(
     mut hash: *mut lexbor_hash_t,

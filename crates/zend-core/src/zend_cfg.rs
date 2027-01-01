@@ -1055,12 +1055,13 @@ fn initialize_block(block: &mut zend_basic_block) {
     (*block).next_child = -(1 as ::core::ffi::c_int);
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_build_cfg(
+pub extern "C" fn zend_build_cfg(
     mut arena: *mut *mut zend_arena,
     mut op_array: *const zend_op_array,
     mut build_flags: uint32_t,
     mut cfg: *mut zend_cfg,
 ) {
+    unsafe {
     let mut flags: uint32_t = 0 as uint32_t;
     let mut i: uint32_t = 0;
     let mut j: ::core::ffi::c_int = 0;
@@ -1776,12 +1777,14 @@ pub unsafe extern "C" fn zend_build_cfg(
     }
     (*cfg).flags |= flags;
     zend_mark_reachable_blocks(op_array, cfg, 0 as ::core::ffi::c_int);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_cfg_build_predecessors(
+pub extern "C" fn zend_cfg_build_predecessors(
     mut arena: *mut *mut zend_arena,
     mut cfg: *mut zend_cfg,
 ) {
+    unsafe {
     let mut j: ::core::ffi::c_int = 0;
     let mut s: ::core::ffi::c_int = 0;
     let mut edges: ::core::ffi::c_int = 0;
@@ -1863,6 +1866,7 @@ pub unsafe extern "C" fn zend_cfg_build_predecessors(
         }
         j += 1;
     }
+    }
 }
 fn compute_postnum_recursive(
     mut postnum: *mut ::core::ffi::c_int,
@@ -1889,10 +1893,11 @@ fn compute_postnum_recursive(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
+pub extern "C" fn zend_cfg_compute_dominators_tree(
     mut op_array: *const zend_op_array,
     mut cfg: *mut zend_cfg,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut blocks: *mut zend_basic_block = (*cfg).blocks;
     let mut blocks_count: ::core::ffi::c_int = (*cfg).blocks_count;
@@ -2188,6 +2193,7 @@ pub unsafe extern "C" fn zend_cfg_compute_dominators_tree(
     if use_heap {
         _efree(postnum as *mut ::core::ffi::c_void);
     }
+    }
 }
 fn dominates(
     mut blocks: *mut zend_basic_block,
@@ -2202,10 +2208,11 @@ fn dominates(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_cfg_identify_loops(
+pub extern "C" fn zend_cfg_identify_loops(
     mut op_array: *const zend_op_array,
     mut cfg: *mut zend_cfg,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut i: ::core::ffi::c_int = 0;
     let mut j: ::core::ffi::c_int = 0;
@@ -2998,6 +3005,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
         _efree(work.stack.buf as *mut ::core::ffi::c_void);
     }
     (*cfg).flags |= flag as uint32_t;
+    }
 }
 pub const ZEND_FUNC_INDIRECT_VAR_ACCESS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

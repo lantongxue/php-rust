@@ -113,9 +113,10 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 use php_lexbor_helpers::lxb_dom_document_owner;
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_text_interface_create(
+pub extern "C" fn lxb_dom_text_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_text_t {
+    unsafe {
     let mut element: *mut lxb_dom_text_t = ::core::ptr::null_mut::<lxb_dom_text_t>();
     element = lexbor_mraw_calloc(
         (*document).mraw,
@@ -128,12 +129,14 @@ pub unsafe extern "C" fn lxb_dom_text_interface_create(
     (*node).owner_document = lxb_dom_document_owner(document);
     (*node).type_0 = LXB_DOM_NODE_TYPE_TEXT;
     return element;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_text_interface_clone(
+pub extern "C" fn lxb_dom_text_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut text: *const lxb_dom_text_t,
 ) -> *mut lxb_dom_text_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut new: *mut lxb_dom_text_t = ::core::ptr::null_mut::<lxb_dom_text_t>();
     new = lxb_dom_text_interface_create(document);
@@ -145,20 +148,25 @@ pub unsafe extern "C" fn lxb_dom_text_interface_clone(
         return lxb_dom_text_interface_destroy(new);
     }
     return new;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_text_interface_destroy(
+pub extern "C" fn lxb_dom_text_interface_destroy(
     mut text: *mut lxb_dom_text_t,
 ) -> *mut lxb_dom_text_t {
+    unsafe {
     lxb_dom_character_data_interface_destroy(text as *mut lxb_dom_character_data_t);
     return ::core::ptr::null_mut::<lxb_dom_text_t>();
+    }
 }
-pub unsafe fn lxb_dom_text_interface_copy(
+pub fn lxb_dom_text_interface_copy(
     mut dst: *mut lxb_dom_text_t,
     mut src: *const lxb_dom_text_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_dom_character_data_interface_copy(
         &raw mut (*dst).char_data,
         &raw const (*src).char_data,
     );
+    }
 }

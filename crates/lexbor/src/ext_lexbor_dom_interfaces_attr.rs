@@ -1079,9 +1079,10 @@ static lxb_dom_attr_res_shs_data: php_zend_helpers::SyncStatic<[lexbor_shs_entry
         },
     ]);
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_interface_create(
+pub extern "C" fn lxb_dom_attr_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_attr_t {
+    unsafe {
     let mut attr: *mut lxb_dom_attr_t = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     attr = lexbor_mraw_calloc(
         (*document).mraw,
@@ -1094,6 +1095,7 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_create(
     (*node).owner_document = lxb_dom_document_owner(document);
     (*node).type_0 = LXB_DOM_NODE_TYPE_ATTRIBUTE;
     return attr;
+    }
 }
 pub fn lxb_dom_attr_interface_clone(
     mut document: *mut lxb_dom_document_t,
@@ -1169,9 +1171,10 @@ pub fn lxb_dom_attr_interface_clone(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_interface_destroy(
+pub extern "C" fn lxb_dom_attr_interface_destroy(
     mut attr: *mut lxb_dom_attr_t,
 ) -> *mut lxb_dom_attr_t {
+    unsafe {
     let mut value: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
         .owner_document;
@@ -1184,6 +1187,7 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_destroy(
         lexbor_mraw_free((*doc).mraw, value as *mut ::core::ffi::c_void);
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
+    }
 }
 
 
@@ -1248,11 +1252,12 @@ pub fn lxb_dom_attr_set_value(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_set_value_wo_copy(
+pub extern "C" fn lxb_dom_attr_set_value_wo_copy(
     mut attr: *mut lxb_dom_attr_t,
     mut value: *mut lxb_char_t,
     mut value_len: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*attr).value.is_null()) {
         let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
             .owner_document;
@@ -1268,20 +1273,24 @@ pub unsafe extern "C" fn lxb_dom_attr_set_value_wo_copy(
     (*(*attr).value).data = value;
     (*(*attr).value).length = value_len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_set_existing_value(
+pub extern "C" fn lxb_dom_attr_set_existing_value(
     mut attr: *mut lxb_dom_attr_t,
     mut value: *const lxb_char_t,
     mut value_len: size_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_dom_attr_set_value(attr, value, value_len);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_clone_name_value(
+pub extern "C" fn lxb_dom_attr_clone_name_value(
     mut attr_from: *mut lxb_dom_attr_t,
     mut attr_to: *mut lxb_dom_attr_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut value: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     (*attr_to).node.local_name = (*attr_from).node.local_name;
     (*attr_to).qualified_name = (*attr_from).qualified_name;
@@ -1290,6 +1299,7 @@ pub unsafe extern "C" fn lxb_dom_attr_clone_name_value(
         return lxb_dom_attr_set_value(attr_to, (*value).data, (*value).length);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lxb_dom_attr_compare(
     mut first: *mut lxb_dom_attr_t,
@@ -1351,11 +1361,12 @@ pub fn lxb_dom_attr_remove(mut attr: *mut lxb_dom_attr_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_local_name_append(
+pub extern "C" fn lxb_dom_attr_local_name_append(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_dom_attr_data_t {
+    unsafe {
     let mut data: *mut lxb_dom_attr_data_t = ::core::ptr::null_mut::<
         lxb_dom_attr_data_t,
     >();
@@ -1378,13 +1389,15 @@ pub unsafe extern "C" fn lxb_dom_attr_local_name_append(
     }
     (*data).attr_id = data as uintptr_t as lxb_dom_attr_id_t;
     return data;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_qualified_name_append(
+pub extern "C" fn lxb_dom_attr_qualified_name_append(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_dom_attr_data_t {
+    unsafe {
     let mut data: *mut lxb_dom_attr_data_t = ::core::ptr::null_mut::<
         lxb_dom_attr_data_t,
     >();
@@ -1398,13 +1411,15 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name_append(
     }
     (*data).attr_id = data as uintptr_t as lxb_dom_attr_id_t;
     return data;
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_data_by_id(
+pub extern "C" fn lxb_dom_attr_data_by_id(
     mut hash: *mut lexbor_hash_t,
     mut attr_id: lxb_dom_attr_id_t,
 ) -> *const lxb_dom_attr_data_t {
+    unsafe {
     if attr_id >= LXB_DOM_ATTR__LAST_ENTRY as ::core::ffi::c_int as lxb_dom_attr_id_t {
         if attr_id == LXB_DOM_ATTR__LAST_ENTRY as ::core::ffi::c_int as lxb_dom_attr_id_t
         {
@@ -1414,13 +1429,15 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_id(
     }
     return (&raw const lxb_dom_attr_res_data_default as *const lxb_dom_attr_data_t)
         .wrapping_offset(attr_id as isize) as *const lxb_dom_attr_data_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_data_by_local_name(
+pub extern "C" fn lxb_dom_attr_data_by_local_name(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_dom_attr_data_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_dom_attr_data_t>();
@@ -1435,13 +1452,15 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_local_name(
     }
     return lexbor_hash_search(hash, *lexbor_hash_search_lower as *const _, name, length)
         as *const lxb_dom_attr_data_t;
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
+pub extern "C" fn lxb_dom_attr_qualified_name(
     mut attr: *mut lxb_dom_attr_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
         lxb_dom_attr_data_t,
     >();
@@ -1460,6 +1479,7 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
+    }
 }
 
 

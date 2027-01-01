@@ -561,12 +561,13 @@ pub(crate) fn lxb_css_rule_declaration_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_declaration_create(
+pub extern "C" fn lxb_css_declaration_create(
     mut parser: *mut lxb_css_parser_t,
     mut name: *const lxb_char_t,
     mut length: size_t,
     mut out_entry: *mut *const lxb_css_entry_data_t,
 ) -> *mut lxb_css_rule_declaration_t {
+    unsafe {
     let mut current_block: u64;
     let mut prop: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
@@ -643,5 +644,6 @@ pub unsafe extern "C" fn lxb_css_declaration_create(
             return declar;
         }
     };
+    }
 }
 

@@ -422,11 +422,12 @@ static mut func_info: HashTable = _zend_array {
 };
 #[no_mangle]
 pub static zend_func_info_rid: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
-pub unsafe fn zend_get_internal_func_info(
+pub fn zend_get_internal_func_info(
     mut callee_func: *const zend_function,
     mut call_info: *const zend_call_info,
     mut ssa: *const zend_ssa,
 ) -> uint32_t {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*callee_func).common.scope.is_null()) {
         return 0 as uint32_t;
     }
@@ -452,14 +453,16 @@ pub unsafe fn zend_get_internal_func_info(
         }
         return ret;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_get_func_info(
+pub extern "C" fn zend_get_func_info(
     mut call_info: *const zend_call_info,
     mut ssa: *const zend_ssa,
     mut ce: *mut *mut zend_class_entry,
     mut ce_is_instanceof: *mut bool,
 ) -> uint32_t {
+    unsafe {
     let mut ret: uint32_t = 0 as uint32_t;
     let mut callee_func: *const zend_function = (*call_info).callee_func;
     *ce = ::core::ptr::null_mut::<zend_class_entry>();
@@ -504,6 +507,7 @@ pub unsafe extern "C" fn zend_get_func_info(
         }
     }
     return ret;
+    }
 }
 fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t) {
     unsafe {

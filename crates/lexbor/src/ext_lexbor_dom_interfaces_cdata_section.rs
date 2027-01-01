@@ -117,9 +117,11 @@ use php_lexbor_helpers::lxb_dom_document_owner;
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_cdata_section_interface_destroy(
+pub extern "C" fn lxb_dom_cdata_section_interface_destroy(
     mut cdata_section: *mut lxb_dom_cdata_section_t,
 ) -> *mut lxb_dom_cdata_section_t {
+    unsafe {
     lxb_dom_text_interface_destroy(cdata_section as *mut lxb_dom_text_t);
     return ::core::ptr::null_mut::<lxb_dom_cdata_section_t>();
+    }
 }

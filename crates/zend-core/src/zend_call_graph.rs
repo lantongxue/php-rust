@@ -313,13 +313,14 @@ fn zend_op_array_collect(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_analyze_calls(
+pub extern "C" fn zend_analyze_calls(
     mut arena: *mut *mut zend_arena,
     mut script: *mut zend_script,
     mut build_flags: uint32_t,
     mut op_array: *mut zend_op_array,
     mut func_info: *mut zend_func_info,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut opline: *mut zend_op = (*op_array).opcodes;
     let mut end: *mut zend_op = opline.offset((*op_array).last as isize);
@@ -648,6 +649,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
     if use_heap {
         _efree(call_stack as *mut ::core::ffi::c_void);
     }
+    }
 }
 fn zend_is_indirectly_recursive(
     mut root: *mut zend_op_array,
@@ -874,11 +876,12 @@ fn zend_analyze_recursion(mut call_graph: *mut zend_call_graph) {
 }
 fn zend_sort_op_arrays(mut call_graph: *mut zend_call_graph) {}
 #[no_mangle]
-pub unsafe extern "C" fn zend_build_call_graph(
+pub extern "C" fn zend_build_call_graph(
     mut arena: *mut *mut zend_arena,
     mut script: *mut zend_script,
     mut call_graph: *mut zend_call_graph,
 ) {
+    unsafe {
     (*call_graph).op_arrays_count = 0 as ::core::ffi::c_int;
     zend_foreach_op_array(
         script,
@@ -907,13 +910,15 @@ pub unsafe extern "C" fn zend_build_call_graph(
         ),
         call_graph as *mut ::core::ffi::c_void,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_analyze_call_graph(
+pub extern "C" fn zend_analyze_call_graph(
     mut arena: *mut *mut zend_arena,
     mut script: *mut zend_script,
     mut call_graph: *mut zend_call_graph,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*call_graph).op_arrays_count {
@@ -928,13 +933,15 @@ pub unsafe extern "C" fn zend_analyze_call_graph(
     }
     zend_analyze_recursion(call_graph);
     zend_sort_op_arrays(call_graph);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_build_call_map(
+pub extern "C" fn zend_build_call_map(
     mut arena: *mut *mut zend_arena,
     mut info: *mut zend_func_info,
     mut op_array: *const zend_op_array,
 ) -> *mut *mut zend_call_info {
+    unsafe {
     let mut map: *mut *mut zend_call_info = ::core::ptr::null_mut::<*mut zend_call_info>();
     let mut call: *mut zend_call_info = ::core::ptr::null_mut::<zend_call_info>();
     if crate::zend_type_core::ptr_is_absent((*info).callee_info.is_null()) {
@@ -979,6 +986,7 @@ pub unsafe extern "C" fn zend_build_call_map(
         call = (*call).next_callee;
     }
     return map;
+    }
 }
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

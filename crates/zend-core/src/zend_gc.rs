@@ -665,7 +665,8 @@ pub fn gc_reset() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn gc_enable(mut enable: bool) -> bool {
+pub extern "C" fn gc_enable(mut enable: bool) -> bool {
+    unsafe {
     let mut old_enabled: bool = (*gc_globals.as_ptr()).gc_enabled;
     (*gc_globals.as_ptr()).gc_enabled = enable;
     if crate::zend_type_core::value_is_nonzero(enable as ::core::ffi::c_int) && !old_enabled && crate::zend_type_core::ptr_is_absent((*gc_globals.as_ptr()).buf.is_null()) {
@@ -856,15 +857,20 @@ pub unsafe extern "C" fn gc_enable(mut enable: bool) -> bool {
         gc_reset();
     }
     return old_enabled;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn gc_enabled() -> bool {
+pub extern "C" fn gc_enabled() -> bool {
+    unsafe {
     return (*gc_globals.as_ptr()).gc_enabled;
+    }
 }
-pub unsafe fn gc_protect(mut protect: bool) -> bool {
+pub fn gc_protect(mut protect: bool) -> bool {
+    unsafe {
     let mut old_protected: bool = (*gc_globals.as_ptr()).gc_protected;
     (*gc_globals.as_ptr()).gc_protected = protect;
     return old_protected;
+    }
 }
 pub fn gc_protected() -> bool {
     unsafe {
@@ -986,7 +992,8 @@ fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn gc_possible_root(mut ref_0: *mut zend_refcounted) {
+pub extern "C" fn gc_possible_root(mut ref_0: *mut zend_refcounted) {
+    unsafe {
     let mut idx: uint32_t = 0;
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     if (*gc_globals.as_ptr()).gc_protected {
@@ -1009,6 +1016,7 @@ pub unsafe extern "C" fn gc_possible_root(mut ref_0: *mut zend_refcounted) {
     (*ref_0).gc.u.type_info = (*ref_0).gc.u.type_info & (GC_TYPE_MASK | GC_FLAGS_MASK) as uint32_t
         | (idx | 0x300000 as uint32_t) << GC_INFO_SHIFT;
     (*gc_globals.as_ptr()).num_roots = (*gc_globals.as_ptr()).num_roots.wrapping_add(1);
+    }
 }
 fn gc_extra_root(mut ref_0: *mut zend_refcounted) {
     unsafe {
@@ -1050,7 +1058,8 @@ fn gc_remove_compressed(mut ref_0: *mut zend_refcounted, mut idx: uint32_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn gc_remove_from_buffer(mut ref_0: *mut zend_refcounted) {
+pub extern "C" fn gc_remove_from_buffer(mut ref_0: *mut zend_refcounted) {
+    unsafe {
     let mut root: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     let mut idx: uint32_t =
         ((*ref_0).gc.u.type_info & (GC_ADDRESS as uint32_t) << GC_INFO_SHIFT) >> GC_INFO_SHIFT;
@@ -1066,6 +1075,7 @@ pub unsafe extern "C" fn gc_remove_from_buffer(mut ref_0: *mut zend_refcounted) 
     }
     root = (*gc_globals.as_ptr()).buf.offset(idx as isize);
     gc_remove_from_roots(root);
+    }
 }
 fn gc_scan_black(mut ref_0: *mut zend_refcounted, mut stack: *mut gc_stack) {
     unsafe {
@@ -3028,7 +3038,8 @@ pub fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_get_gc_buffer_grow(mut gc_buffer: *mut zend_get_gc_buffer) {
+pub extern "C" fn zend_get_gc_buffer_grow(mut gc_buffer: *mut zend_get_gc_buffer) {
+    unsafe {
     let mut old_capacity: size_t =
         (*gc_buffer).end.offset_from((*gc_buffer).start) as ::core::ffi::c_long as size_t;
     let mut new_capacity: size_t = if crate::zend_type_core::value_is_zero(old_capacity) {
@@ -3042,6 +3053,7 @@ pub unsafe extern "C" fn zend_get_gc_buffer_grow(mut gc_buffer: *mut zend_get_gc
     ) as *mut zval;
     (*gc_buffer).end = (*gc_buffer).start.offset(new_capacity as isize);
     (*gc_buffer).cur = (*gc_buffer).start.offset(old_capacity as isize);
+    }
 }
 fn zend_get_gc_buffer_release() {
     unsafe {

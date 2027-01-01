@@ -394,14 +394,18 @@ fn iter_wrapper_get_gc(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_iterator_init(mut iter: *mut zend_object_iterator) {
+pub extern "C" fn zend_iterator_init(mut iter: *mut zend_object_iterator) {
+    unsafe {
     zend_object_std_init(&raw mut (*iter).std, zend_iterator_class_entry.as_ptr());
+    }
 }
-pub unsafe fn zend_iterator_dtor(mut iter: *mut zend_object_iterator) {
+pub fn zend_iterator_dtor(mut iter: *mut zend_object_iterator) {
+    unsafe {
     if zend_gc_delref(&mut (*iter).std.gc) > 0 as uint32_t {
         return;
     }
     zend_objects_store_del((&raw mut (*iter).std) as *mut _);
+    }
 }
 pub fn zend_iterator_unwrap(
     mut array_ptr: *mut zval,

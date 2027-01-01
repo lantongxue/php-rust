@@ -381,12 +381,13 @@ pub fn lxb_css_syntax_parse_list_rules(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_parse_declarations(
+pub extern "C" fn lxb_css_syntax_parse_declarations(
     mut parser: *mut lxb_css_parser_t,
     mut cb: *const lxb_css_syntax_cb_declarations_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_css_rule_declaration_list_t {
+    unsafe {
     let mut list: *mut lxb_css_rule_declaration_list_t = ::core::ptr::null_mut::<
         lxb_css_rule_declaration_list_t,
     >();
@@ -430,6 +431,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_declarations(
     }
     (*parser).stage = LXB_CSS_PARSER_END;
     return ::core::ptr::null_mut::<lxb_css_rule_declaration_list_t>();
+    }
 }
 
 
@@ -438,13 +440,14 @@ pub unsafe extern "C" fn lxb_css_syntax_parse_declarations(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_consume_function(
+pub extern "C" fn lxb_css_syntax_consume_function(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut func: *const lxb_css_syntax_cb_function_t,
     mut back: lxb_css_parser_state_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> *mut lxb_css_syntax_rule_t {
+    unsafe {
     if (*token).type_0 as ::core::ffi::c_uint
         != LXB_CSS_SYNTAX_TOKEN_FUNCTION as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -463,12 +466,14 @@ pub unsafe extern "C" fn lxb_css_syntax_consume_function(
     }
     lxb_css_syntax_parser_consume(parser);
     return lxb_css_syntax_parser_function_push(parser, func, back, ctx);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_stack_expand(
+pub extern "C" fn lxb_css_syntax_stack_expand(
     mut parser: *mut lxb_css_parser_t,
     mut count: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut length: size_t = 0;
     let mut cur_len: size_t = 0;
     let mut size: size_t = 0;
@@ -489,6 +494,7 @@ pub unsafe extern "C" fn lxb_css_syntax_stack_expand(
     (*parser).rules_end = p.offset(length as isize);
     (*parser).rules = p.offset(cur_len as isize);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lxb_css_syntax_codepoint_to_ascii(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,

@@ -138,10 +138,11 @@ pub fn lxb_dom_processing_instruction_interface_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_clone(
+pub extern "C" fn lxb_dom_processing_instruction_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut pinstr: *const lxb_dom_processing_instruction_t,
 ) -> *mut lxb_dom_processing_instruction_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut new: *mut lxb_dom_processing_instruction_t = ::core::ptr::null_mut::<
         lxb_dom_processing_instruction_t,
@@ -155,11 +156,13 @@ pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_clone(
         return lxb_dom_processing_instruction_interface_destroy(new);
     }
     return new;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_destroy(
+pub extern "C" fn lxb_dom_processing_instruction_interface_destroy(
     mut processing_instruction: *mut lxb_dom_processing_instruction_t,
 ) -> *mut lxb_dom_processing_instruction_t {
+    unsafe {
     let mut text: *mut lexbor_mraw_t = ::core::ptr::null_mut::<lexbor_mraw_t>();
     let mut target: lexbor_str_t = lexbor_str_t {
         data: ::core::ptr::null_mut::<lxb_char_t>(),
@@ -172,6 +175,7 @@ pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_destroy(
     );
     lexbor_str_destroy(&raw mut target, text, false_0 != 0);
     return ::core::ptr::null_mut::<lxb_dom_processing_instruction_t>();
+    }
 }
 pub fn lxb_dom_processing_instruction_copy(
     mut dst: *mut lxb_dom_processing_instruction_t,

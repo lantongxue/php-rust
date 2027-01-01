@@ -518,7 +518,7 @@ static zend_internal_iterator_handlers: php_zend_helpers::SyncCell<zend_object_h
     get_properties_for: None,
 });
 #[no_mangle]
-pub unsafe extern "C" fn zend_call_method(
+pub extern "C" fn zend_call_method(
     mut object: *mut zend_object,
     mut obj_ce: *mut zend_class_entry,
     mut fn_proxy: *mut *mut zend_function,
@@ -529,6 +529,7 @@ pub unsafe extern "C" fn zend_call_method(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut fn_0: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut called_scope: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut params: [zval; 2] = [_zval_struct {
@@ -609,6 +610,7 @@ pub unsafe extern "C" fn zend_call_method(
         ::core::ptr::null_mut::<HashTable>(),
     );
     return retval_ptr;
+    }
 }
 pub fn zend_user_it_new_iterator(
     mut ce: *mut zend_class_entry,
@@ -1653,10 +1655,11 @@ fn zend_internal_iterator_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_create_internal_iterator_zval(
+pub extern "C" fn zend_create_internal_iterator_zval(
     mut return_value: *mut zval,
     mut obj: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut scope: *mut zend_class_entry = (*(*(*executor_globals.as_ptr()).current_execute_data).func)
         .common
         .scope;
@@ -1677,6 +1680,7 @@ pub unsafe extern "C" fn zend_create_internal_iterator_zval(
     (*__z).value.obj = &raw mut (*intern).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return SUCCESS;
+    }
 }
 fn zend_internal_iterator_free(mut obj: *mut zend_object) {
     unsafe {

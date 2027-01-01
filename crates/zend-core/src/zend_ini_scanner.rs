@@ -339,12 +339,13 @@ pub static ini_scanner_globals: php_zend_helpers::SyncCell<zend_ini_scanner_glob
     lineno: 0,
     scanner_mode: 0,
 });
-unsafe fn zend_ini_copy_typed_value(
+fn zend_ini_copy_typed_value(
     mut retval: *mut zval,
     type_0: ::core::ffi::c_int,
     mut str: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) {
+    unsafe {
     match type_0 {
         271 | 270 => {
             (*retval).u1.type_info = (if type_0 == BOOL_TRUE as ::core::ffi::c_int {
@@ -367,32 +368,40 @@ unsafe fn zend_ini_copy_typed_value(
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         }
     };
+    }
 }
-unsafe fn _yy_push_state(mut new_state: ::core::ffi::c_int) {
+fn _yy_push_state(mut new_state: ::core::ffi::c_int) {
+    unsafe {
     zend_stack_push(
         &raw mut (*ini_scanner_globals.as_ptr()).state_stack,
         &raw mut (*ini_scanner_globals.as_ptr()).yy_state as *mut ::core::ffi::c_void,
     );
     (*ini_scanner_globals.as_ptr()).yy_state = new_state;
+    }
 }
-unsafe fn yy_pop_state() {
+fn yy_pop_state() {
+    unsafe {
     let mut stack_state: *mut ::core::ffi::c_int =
         zend_stack_top(&raw mut (*ini_scanner_globals.as_ptr()).state_stack) as *mut ::core::ffi::c_int;
     (*ini_scanner_globals.as_ptr()).yy_state = *stack_state;
     zend_stack_del_top(&raw mut (*ini_scanner_globals.as_ptr()).state_stack);
+    }
 }
-unsafe fn yy_scan_buffer(
+fn yy_scan_buffer(
     mut str: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
 ) {
+    unsafe {
     (*ini_scanner_globals.as_ptr()).yy_cursor = str as *const ::core::ffi::c_uchar;
     (*ini_scanner_globals.as_ptr()).yy_start = (*ini_scanner_globals.as_ptr()).yy_cursor;
     (*ini_scanner_globals.as_ptr()).yy_limit = (*ini_scanner_globals.as_ptr()).yy_cursor.offset(len as isize);
+    }
 }
-unsafe fn init_ini_scanner(
+fn init_ini_scanner(
     mut scanner_mode: ::core::ffi::c_int,
     mut fh: *mut zend_file_handle,
 ) -> zend_result {
+    unsafe {
     if scanner_mode != ZEND_INI_SCANNER_NORMAL
         && scanner_mode != ZEND_INI_SCANNER_RAW
         && scanner_mode != ZEND_INI_SCANNER_TYPED
@@ -417,28 +426,36 @@ unsafe fn init_ini_scanner(
     );
     (*ini_scanner_globals.as_ptr()).yy_state = yycINITIAL as ::core::ffi::c_int;
     return SUCCESS;
+    }
 }
-pub unsafe fn shutdown_ini_scanner() {
+pub fn shutdown_ini_scanner() {
+    unsafe {
     zend_stack_destroy(&raw mut (*ini_scanner_globals.as_ptr()).state_stack);
     if crate::zend_type_core::ptr_is_present((*ini_scanner_globals.as_ptr()).filename.is_null()) {
         zend_string_release((*ini_scanner_globals.as_ptr()).filename as *mut zend_string);
     }
+    }
 }
-pub unsafe fn zend_ini_scanner_get_lineno() -> ::core::ffi::c_int {
+pub fn zend_ini_scanner_get_lineno() -> ::core::ffi::c_int {
+    unsafe {
     return (*ini_scanner_globals.as_ptr()).lineno;
+    }
 }
-pub unsafe fn zend_ini_scanner_get_filename() -> *const ::core::ffi::c_char {
+pub fn zend_ini_scanner_get_filename() -> *const ::core::ffi::c_char {
+    unsafe {
     return if crate::zend_type_core::ptr_is_present((*ini_scanner_globals.as_ptr()).filename.is_null()) {
         &raw mut (*(*ini_scanner_globals.as_ptr()).filename).val as *mut ::core::ffi::c_char
             as *const ::core::ffi::c_char
     } else {
         b"Unknown\0" as *const u8 as *const ::core::ffi::c_char
     };
+    }
 }
-pub unsafe fn zend_ini_open_file_for_scanning(
+pub fn zend_ini_open_file_for_scanning(
     mut fh: *mut zend_file_handle,
     mut scanner_mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut size: size_t = 0;
     if zend_stream_fixup(fh as *mut zend_file_handle, &raw mut buf, &raw mut size)
@@ -452,11 +469,13 @@ pub unsafe fn zend_ini_open_file_for_scanning(
     }
     yy_scan_buffer(buf, size as ::core::ffi::c_uint);
     return SUCCESS;
+    }
 }
-pub unsafe fn zend_ini_prepare_string_for_scanning(
+pub fn zend_ini_prepare_string_for_scanning(
     mut str: *const ::core::ffi::c_char,
     mut scanner_mode: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut len: ::core::ffi::c_int = strlen(str) as ::core::ffi::c_int;
     if init_ini_scanner(scanner_mode, ::core::ptr::null_mut::<zend_file_handle>())
         as ::core::ffi::c_int
@@ -466,13 +485,15 @@ pub unsafe fn zend_ini_prepare_string_for_scanning(
     }
     yy_scan_buffer(str, len as ::core::ffi::c_uint);
     return SUCCESS;
+    }
 }
-unsafe fn zend_ini_escape_string(
+fn zend_ini_escape_string(
     mut lval: *mut zval,
     mut str: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
     mut quote_type: ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut t: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut end: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -548,8 +569,10 @@ unsafe fn zend_ini_escape_string(
         s = s.offset(1);
     }
     *t = 0 as ::core::ffi::c_char;
+    }
 }
-pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
+pub fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
     static yybm_INITIAL: [::core::ffi::c_uchar; 256] = [
@@ -44907,6 +44930,7 @@ pub unsafe fn ini_lex(mut ini_lval: *mut zval) -> ::core::ffi::c_int {
                 return TC_OFFSET as ::core::ffi::c_int;
             }
         }
+    }
     }
 }
 pub const ZEND_INI_SCANNER_NORMAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

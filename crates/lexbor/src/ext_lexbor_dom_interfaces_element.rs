@@ -547,9 +547,10 @@ fn lxb_dom_element_class_attribute(element: &lxb_dom_element_t) -> *mut lxb_dom_
     return element.attr_class;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_interface_create(
+pub extern "C" fn lxb_dom_element_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_element_t {
+    unsafe {
     let mut element: *mut lxb_dom_element_t = ::core::ptr::null_mut::<
         lxb_dom_element_t,
     >();
@@ -564,12 +565,14 @@ pub unsafe extern "C" fn lxb_dom_element_interface_create(
     (*node).owner_document = lxb_dom_document_owner(document);
     (*node).type_0 = LXB_DOM_NODE_TYPE_ELEMENT;
     return element;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_interface_clone(
+pub extern "C" fn lxb_dom_element_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut element: *const lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {
+    unsafe {
     let mut new: *mut lxb_dom_element_t = ::core::ptr::null_mut::<lxb_dom_element_t>();
     new = lxb_dom_element_interface_create(document);
     if php_zend_type_core::ptr_is_absent(new.is_null()) {
@@ -581,11 +584,13 @@ pub unsafe extern "C" fn lxb_dom_element_interface_clone(
         return lxb_dom_element_interface_destroy(new);
     }
     return new;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_interface_destroy(
+pub extern "C" fn lxb_dom_element_interface_destroy(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {
+    unsafe {
     let mut attr_next: *mut lxb_dom_attr_t = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     let mut attr: *mut lxb_dom_attr_t = (*element).first_attr;
     lxb_dom_node_interface_destroy(element as *mut lxb_dom_node_t);
@@ -595,12 +600,14 @@ pub unsafe extern "C" fn lxb_dom_element_interface_destroy(
         attr = attr_next;
     }
     return ::core::ptr::null_mut::<lxb_dom_element_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_interface_copy(
+pub extern "C" fn lxb_dom_element_interface_copy(
     mut dst: *mut lxb_dom_element_t,
     mut src: *const lxb_dom_element_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut document: *mut lxb_dom_document_t = ::core::ptr::null_mut::<
         lxb_dom_document_t,
@@ -627,15 +634,17 @@ pub unsafe extern "C" fn lxb_dom_element_interface_copy(
         attr = (*attr).next;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_qualified_name_set(
+pub extern "C" fn lxb_dom_element_qualified_name_set(
     mut element: *mut lxb_dom_element_t,
     mut prefix: *const lxb_char_t,
     mut prefix_len: size_t,
     mut lname: *const lxb_char_t,
     mut lname_len: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut key: *mut lxb_char_t = lname as *mut lxb_char_t;
     let mut tag_data: *const lxb_tag_data_t = ::core::ptr::null::<lxb_tag_data_t>();
     if php_zend_type_core::ptr_is_present(prefix.is_null()) && php_zend_type_core::value_is_nonzero(prefix_len) {
@@ -674,6 +683,7 @@ pub unsafe extern "C" fn lxb_dom_element_qualified_name_set(
     }
     (*element).qualified_name = tag_data as lxb_tag_id_t as lxb_dom_attr_id_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lxb_dom_element_create(
     mut document: *mut lxb_dom_document_t,
@@ -768,10 +778,11 @@ pub fn lxb_dom_element_destroy(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_attr_append(
+pub extern "C" fn lxb_dom_element_attr_append(
     mut element: *mut lxb_dom_element_t,
     mut attr: *mut lxb_dom_attr_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut exist: *mut lxb_dom_attr_t = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     let mut doc: *mut lxb_dom_document_t = (*(element as *mut lxb_dom_node_t))
         .owner_document;
@@ -807,6 +818,7 @@ pub unsafe extern "C" fn lxb_dom_element_attr_append(
             .expect("non-null function pointer")(attr as *mut lxb_dom_node_t);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lxb_dom_element_attr_remove(
     mut element: *mut lxb_dom_element_t,
@@ -817,10 +829,11 @@ pub fn lxb_dom_element_attr_remove(
     }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_attr_by_local_name_data(
+pub extern "C" fn lxb_dom_element_attr_by_local_name_data(
     mut element: *mut lxb_dom_element_t,
     mut data: *const lxb_dom_attr_data_t,
 ) -> *mut lxb_dom_attr_t {
+    unsafe {
     let mut attr: *mut lxb_dom_attr_t = (*element).first_attr;
     while php_zend_type_core::ptr_is_present(attr.is_null()) {
         if (*attr).node.local_name == (*data).attr_id
@@ -831,12 +844,14 @@ pub unsafe extern "C" fn lxb_dom_element_attr_by_local_name_data(
         attr = (*attr).next;
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_attr_by_id(
+pub extern "C" fn lxb_dom_element_attr_by_id(
     mut element: *mut lxb_dom_element_t,
     mut attr_id: lxb_dom_attr_id_t,
 ) -> *mut lxb_dom_attr_t {
+    unsafe {
     let mut attr: *mut lxb_dom_attr_t = (*element).first_attr;
     while php_zend_type_core::ptr_is_present(attr.is_null()) {
         if (*attr).node.local_name == attr_id {
@@ -845,12 +860,14 @@ pub unsafe extern "C" fn lxb_dom_element_attr_by_id(
         attr = (*attr).next;
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_compare(
+pub extern "C" fn lxb_dom_element_compare(
     mut first: *mut lxb_dom_element_t,
     mut second: *mut lxb_dom_element_t,
 ) -> bool {
+    unsafe {
     let mut f_attr: *mut lxb_dom_attr_t = (*first).first_attr;
     let mut s_attr: *mut lxb_dom_attr_t = (*second).first_attr;
     if (*first).node.local_name != (*second).node.local_name
@@ -881,13 +898,15 @@ pub unsafe extern "C" fn lxb_dom_element_compare(
         f_attr = (*f_attr).next;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_attr_is_exist(
+pub extern "C" fn lxb_dom_element_attr_is_exist(
     mut element: *mut lxb_dom_element_t,
     mut qualified_name: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_dom_attr_t {
+    unsafe {
     let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
         lxb_dom_attr_data_t,
     >();
@@ -909,6 +928,7 @@ pub unsafe extern "C" fn lxb_dom_element_attr_is_exist(
         attr = (*attr).next;
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
+    }
 }
 pub fn lxb_dom_element_is_set(
     mut element: *mut lxb_dom_element_t,
@@ -960,10 +980,11 @@ pub fn lxb_dom_element_is_set(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_qualified_name(
+pub extern "C" fn lxb_dom_element_qualified_name(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut data: *const lxb_tag_data_t = ::core::ptr::null::<lxb_tag_data_t>();
     if php_zend_type_core::value_is_nonzero((*element).qualified_name) {
         data = lxb_tag_data_by_id((*element).qualified_name as lxb_tag_id_t);
@@ -974,6 +995,7 @@ pub unsafe extern "C" fn lxb_dom_element_qualified_name(
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
+    }
 }
 pub fn lxb_dom_element_qualified_name_upper(
     mut element: *mut lxb_dom_element_t,
@@ -1025,10 +1047,11 @@ fn lxb_dom_element_upper_update(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_element_tag_name(
+pub extern "C" fn lxb_dom_element_tag_name(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut doc: *mut lxb_dom_document_t = (*(element as *mut lxb_dom_node_t))
         .owner_document;
     if (*element).node.ns != LXB_NS_HTML as ::core::ffi::c_int as uintptr_t
@@ -1038,6 +1061,7 @@ pub unsafe extern "C" fn lxb_dom_element_tag_name(
         return lxb_dom_element_qualified_name(element, len);
     }
     return lxb_dom_element_qualified_name_upper(element, len);
+    }
 }
 
 

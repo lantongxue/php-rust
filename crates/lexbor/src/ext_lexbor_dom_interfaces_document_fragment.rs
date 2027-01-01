@@ -86,9 +86,10 @@ use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
 use php_lexbor_helpers::decl::{lxb_dom_node_interface_destroy};
 use php_lexbor_helpers::lxb_dom_document_owner;
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_fragment_interface_create(
+pub extern "C" fn lxb_dom_document_fragment_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_fragment_t {
+    unsafe {
     let mut element: *mut lxb_dom_document_fragment_t = ::core::ptr::null_mut::<
         lxb_dom_document_fragment_t,
     >();
@@ -103,11 +104,14 @@ pub unsafe extern "C" fn lxb_dom_document_fragment_interface_create(
     (*node).owner_document = lxb_dom_document_owner(document);
     (*node).type_0 = LXB_DOM_NODE_TYPE_DOCUMENT_FRAGMENT;
     return element;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_fragment_interface_destroy(
+pub extern "C" fn lxb_dom_document_fragment_interface_destroy(
     mut document_fragment: *mut lxb_dom_document_fragment_t,
 ) -> *mut lxb_dom_document_fragment_t {
+    unsafe {
     lxb_dom_node_interface_destroy(document_fragment as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_dom_document_fragment_t>();
+    }
 }

@@ -5066,11 +5066,12 @@ pub fn lxb_tag_append(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_tag_append_lower(
+pub extern "C" fn lxb_tag_append_lower(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_tag_data_t {
+    unsafe {
     let mut data: *mut lxb_tag_data_t = ::core::ptr::null_mut::<lxb_tag_data_t>();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = lexbor_shs_entry_get_lower_static(
@@ -5088,6 +5089,7 @@ pub unsafe extern "C" fn lxb_tag_append_lower(
     }
     (*data).tag_id = data as lxb_tag_id_t;
     return data;
+    }
 }
 pub fn lxb_tag_data_by_id(
     mut tag_id: lxb_tag_id_t,

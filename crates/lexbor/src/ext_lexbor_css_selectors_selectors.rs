@@ -309,9 +309,10 @@ pub fn lxb_css_selectors_init(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_clean(
+pub fn lxb_css_selectors_clean(
     mut selectors: *mut lxb_css_selectors_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(selectors.is_null()) {
         (*selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
         (*selectors).list_last = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -321,6 +322,7 @@ pub unsafe fn lxb_css_selectors_clean(
         (*selectors).error = 0 as uintptr_t;
         (*selectors).err_in_function = false_0 != 0;
         (*selectors).failed = false_0 != 0;
+    }
     }
 }
 pub fn lxb_css_selectors_destroy(
@@ -339,24 +341,28 @@ pub fn lxb_css_selectors_destroy(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_parse(
+pub extern "C" fn lxb_css_selectors_parse(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_css_selector_list_t {
+    unsafe {
     return lxb_css_selectors_parse_complex_list(parser, data, length);
+    }
 }
-pub unsafe fn lxb_css_selectors_parse_complex_list(
+pub fn lxb_css_selectors_parse_complex_list(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_css_selector_list_t {
+    unsafe {
     return lxb_css_selectors_parse_list(
         parser,
         &raw const lxb_css_selectors_complex_list_cb as *const _,
         data,
         length,
     );
+    }
 }
 
 

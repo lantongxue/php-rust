@@ -253,37 +253,44 @@ fn lxb_encoding_multi_jis0208_index(
     return UINT16_MAX as uint16_t;
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_default(
+pub fn lxb_encoding_encode_default(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_encoding_encode_utf_8(ctx, cps, end);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_auto(
+pub fn lxb_encoding_encode_auto(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     *cps = end;
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_undefined(
+pub fn lxb_encoding_encode_undefined(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     *cps = end;
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_big5(
+pub fn lxb_encoding_encode_big5(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut index: uint16_t = 0;
     let mut cp: lxb_codepoint_t = 0;
     while *cps < end {
@@ -342,13 +349,15 @@ pub unsafe fn lxb_encoding_encode_big5(
         *cps = (*cps).offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_euc_jp(
+pub fn lxb_encoding_encode_euc_jp(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut index: uint16_t = 0;
     let mut cp: lxb_codepoint_t = 0;
     while *cps < end {
@@ -431,13 +440,15 @@ pub unsafe fn lxb_encoding_encode_euc_jp(
         *cps = (*cps).offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_euc_kr(
+pub fn lxb_encoding_encode_euc_kr(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut index: uint16_t = 0;
     let mut cp: lxb_codepoint_t = 0;
     while *cps < end {
@@ -486,13 +497,15 @@ pub unsafe fn lxb_encoding_encode_euc_kr(
         *cps = (*cps).offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_gbk(
+pub fn lxb_encoding_encode_gbk(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut index: uint16_t = 0;
     let mut cp: lxb_codepoint_t = 0;
     while *cps < end {
@@ -574,13 +587,15 @@ pub unsafe fn lxb_encoding_encode_gbk(
         *cps = (*cps).offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_ibm866(
+pub fn lxb_encoding_encode_ibm866(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -632,13 +647,15 @@ pub unsafe fn lxb_encoding_encode_ibm866(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_2022_jp(
+pub fn lxb_encoding_encode_iso_2022_jp(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut size: int8_t = 0;
     let mut index: uint16_t = 0;
@@ -930,11 +947,13 @@ pub unsafe fn lxb_encoding_encode_iso_2022_jp(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_2022_jp_eof(
+pub extern "C" fn lxb_encoding_encode_iso_2022_jp_eof(
     mut ctx: *mut lxb_encoding_encode_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*ctx).state
         != LXB_ENCODING_ENCODE_2022_JP_ASCII as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -951,13 +970,15 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_2022_jp_eof(
         (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(3 as size_t);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_10(
+pub fn lxb_encoding_encode_iso_8859_10(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1010,13 +1031,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_10(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_13(
+pub fn lxb_encoding_encode_iso_8859_13(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1069,13 +1092,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_13(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_14(
+pub fn lxb_encoding_encode_iso_8859_14(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1128,13 +1153,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_14(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_15(
+pub fn lxb_encoding_encode_iso_8859_15(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1187,13 +1214,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_15(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_16(
+pub fn lxb_encoding_encode_iso_8859_16(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1246,13 +1275,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_16(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_2(
+pub fn lxb_encoding_encode_iso_8859_2(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1305,13 +1336,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_2(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_3(
+pub fn lxb_encoding_encode_iso_8859_3(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1364,13 +1397,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_3(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_4(
+pub fn lxb_encoding_encode_iso_8859_4(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1423,13 +1458,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_4(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_5(
+pub fn lxb_encoding_encode_iso_8859_5(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1482,13 +1519,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_5(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_6(
+pub fn lxb_encoding_encode_iso_8859_6(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1541,13 +1580,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_6(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_7(
+pub fn lxb_encoding_encode_iso_8859_7(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1600,13 +1641,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_7(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_8(
+pub fn lxb_encoding_encode_iso_8859_8(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1659,13 +1702,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_8(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_8_i(
+pub fn lxb_encoding_encode_iso_8859_8_i(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1718,13 +1763,15 @@ pub unsafe fn lxb_encoding_encode_iso_8859_8_i(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_koi8_r(
+pub fn lxb_encoding_encode_koi8_r(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1776,13 +1823,15 @@ pub unsafe fn lxb_encoding_encode_koi8_r(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_koi8_u(
+pub fn lxb_encoding_encode_koi8_u(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -1834,6 +1883,7 @@ pub unsafe fn lxb_encoding_encode_koi8_u(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_encoding_encode_shift_jis_index(
@@ -1850,11 +1900,12 @@ fn lxb_encoding_encode_shift_jis_index(
     }) as uint16_t;
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_shift_jis(
+pub fn lxb_encoding_encode_shift_jis(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut index: uint16_t = 0;
     let mut lead: uint32_t = 0;
     let mut trail: uint32_t = 0;
@@ -1975,6 +2026,7 @@ pub unsafe fn lxb_encoding_encode_shift_jis(
         *cps = (*cps).offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_encoding_encode_utf_16_write(
@@ -2034,27 +2086,32 @@ fn lxb_encoding_encode_utf_16(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_utf_16be(
+pub fn lxb_encoding_encode_utf_16be(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_encoding_encode_utf_16(ctx, true_0 != 0, cps, end) as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_utf_16le(
+pub fn lxb_encoding_encode_utf_16le(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_encoding_encode_utf_16(ctx, false_0 != 0, cps, end) as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_utf_8(
+pub fn lxb_encoding_encode_utf_8(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     while p < end {
@@ -2140,6 +2197,7 @@ pub unsafe fn lxb_encoding_encode_utf_8(
     }
     *cps = p;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_encoding_encode_gb18030_range(
@@ -2186,11 +2244,12 @@ fn lxb_encoding_encode_gb18030_range(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_gb18030(
+pub fn lxb_encoding_encode_gb18030(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut index: uint32_t = 0;
     let mut cp: lxb_codepoint_t = 0;
     while *cps < end {
@@ -2290,13 +2349,15 @@ pub unsafe fn lxb_encoding_encode_gb18030(
         *cps = (*cps).offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_macintosh(
+pub fn lxb_encoding_encode_macintosh(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2349,22 +2410,26 @@ pub unsafe fn lxb_encoding_encode_macintosh(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_replacement(
+pub fn lxb_encoding_encode_replacement(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     *cps = end;
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1250(
+pub fn lxb_encoding_encode_windows_1250(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2417,13 +2482,15 @@ pub unsafe fn lxb_encoding_encode_windows_1250(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1251(
+pub fn lxb_encoding_encode_windows_1251(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2476,13 +2543,15 @@ pub unsafe fn lxb_encoding_encode_windows_1251(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1252(
+pub fn lxb_encoding_encode_windows_1252(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2535,13 +2604,15 @@ pub unsafe fn lxb_encoding_encode_windows_1252(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1253(
+pub fn lxb_encoding_encode_windows_1253(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2594,13 +2665,15 @@ pub unsafe fn lxb_encoding_encode_windows_1253(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1254(
+pub fn lxb_encoding_encode_windows_1254(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2653,13 +2726,15 @@ pub unsafe fn lxb_encoding_encode_windows_1254(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1255(
+pub fn lxb_encoding_encode_windows_1255(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2712,13 +2787,15 @@ pub unsafe fn lxb_encoding_encode_windows_1255(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1256(
+pub fn lxb_encoding_encode_windows_1256(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2771,13 +2848,15 @@ pub unsafe fn lxb_encoding_encode_windows_1256(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1257(
+pub fn lxb_encoding_encode_windows_1257(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2830,13 +2909,15 @@ pub unsafe fn lxb_encoding_encode_windows_1257(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1258(
+pub fn lxb_encoding_encode_windows_1258(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2889,13 +2970,15 @@ pub unsafe fn lxb_encoding_encode_windows_1258(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_874(
+pub fn lxb_encoding_encode_windows_874(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -2948,13 +3031,15 @@ pub unsafe fn lxb_encoding_encode_windows_874(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_x_mac_cyrillic(
+pub fn lxb_encoding_encode_x_mac_cyrillic(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_codepoint_t = *cps;
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
@@ -3007,13 +3092,15 @@ pub unsafe fn lxb_encoding_encode_x_mac_cyrillic(
         p = p.offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_x_user_defined(
+pub fn lxb_encoding_encode_x_user_defined(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     while *cps < end {
         cp = **cps;
@@ -3052,15 +3139,18 @@ pub unsafe fn lxb_encoding_encode_x_user_defined(
         *cps = (*cps).offset(1);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_default_single(
+pub fn lxb_encoding_encode_default_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     return lxb_encoding_encode_utf_8_single(ctx, data, end, cp);
+    }
 }
 #[no_mangle]
 pub fn lxb_encoding_encode_auto_single(
@@ -3081,12 +3171,13 @@ pub fn lxb_encoding_encode_undefined_single(
     return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_big5_single(
+pub fn lxb_encoding_encode_big5_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut index: uint16_t = 0;
     if cp < 0x80 as lxb_codepoint_t {
         let fresh123 = *data;
@@ -3119,14 +3210,16 @@ pub unsafe fn lxb_encoding_encode_big5_single(
             + 0x62 as ::core::ffi::c_int) as lxb_char_t;
     }
     return 2 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_euc_jp_single(
+pub fn lxb_encoding_encode_euc_jp_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut index: uint16_t = 0;
     if cp < 0x80 as lxb_codepoint_t {
         let fresh127 = *data;
@@ -3179,14 +3272,16 @@ pub unsafe fn lxb_encoding_encode_euc_jp_single(
     *fresh133 = (index as ::core::ffi::c_int % 94 as ::core::ffi::c_int
         + 0xa1 as ::core::ffi::c_int) as lxb_char_t;
     return 2 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_euc_kr_single(
+pub fn lxb_encoding_encode_euc_kr_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut index: uint16_t = 0;
     if cp < 0x80 as lxb_codepoint_t {
         let fresh134 = *data;
@@ -3210,14 +3305,16 @@ pub unsafe fn lxb_encoding_encode_euc_kr_single(
     *fresh136 = (index as ::core::ffi::c_int % 190 as ::core::ffi::c_int
         + 0x41 as ::core::ffi::c_int) as lxb_char_t;
     return 2 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_gbk_single(
+pub fn lxb_encoding_encode_gbk_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut index: uint16_t = 0;
     if cp < 0x80 as lxb_codepoint_t {
         let fresh137 = *data;
@@ -3259,14 +3356,16 @@ pub unsafe fn lxb_encoding_encode_gbk_single(
         return 2 as int8_t;
     }
     return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_ibm866_single(
+pub fn lxb_encoding_encode_ibm866_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh142 = *data;
@@ -3286,14 +3385,16 @@ pub unsafe fn lxb_encoding_encode_ibm866_single(
     *data = (*data).offset(1);
     *fresh143 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_2022_jp_single(
+pub fn lxb_encoding_encode_iso_2022_jp_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut current_block: u64;
     let mut size: int8_t = 0;
     let mut index: uint16_t = 0;
@@ -3531,13 +3632,15 @@ pub unsafe fn lxb_encoding_encode_iso_2022_jp_single(
             return (size as ::core::ffi::c_int + 4 as ::core::ffi::c_int) as int8_t;
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_2022_jp_eof_single(
+pub extern "C" fn lxb_encoding_encode_iso_2022_jp_eof_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> int8_t {
+    unsafe {
     if (*ctx).state
         != LXB_ENCODING_ENCODE_2022_JP_ASCII as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -3556,14 +3659,16 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_2022_jp_eof_single(
         return 3 as int8_t;
     }
     return 0 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_10_single(
+pub fn lxb_encoding_encode_iso_8859_10_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh152 = *data;
@@ -3583,14 +3688,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_10_single(
     *data = (*data).offset(1);
     *fresh153 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_13_single(
+pub fn lxb_encoding_encode_iso_8859_13_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh154 = *data;
@@ -3610,14 +3717,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_13_single(
     *data = (*data).offset(1);
     *fresh155 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_14_single(
+pub fn lxb_encoding_encode_iso_8859_14_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh156 = *data;
@@ -3637,14 +3746,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_14_single(
     *data = (*data).offset(1);
     *fresh157 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_15_single(
+pub fn lxb_encoding_encode_iso_8859_15_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh158 = *data;
@@ -3664,14 +3775,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_15_single(
     *data = (*data).offset(1);
     *fresh159 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_16_single(
+pub fn lxb_encoding_encode_iso_8859_16_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh160 = *data;
@@ -3691,14 +3804,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_16_single(
     *data = (*data).offset(1);
     *fresh161 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_2_single(
+pub fn lxb_encoding_encode_iso_8859_2_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh162 = *data;
@@ -3718,14 +3833,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_2_single(
     *data = (*data).offset(1);
     *fresh163 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_3_single(
+pub fn lxb_encoding_encode_iso_8859_3_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh164 = *data;
@@ -3745,14 +3862,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_3_single(
     *data = (*data).offset(1);
     *fresh165 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_4_single(
+pub fn lxb_encoding_encode_iso_8859_4_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh166 = *data;
@@ -3772,14 +3891,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_4_single(
     *data = (*data).offset(1);
     *fresh167 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_5_single(
+pub fn lxb_encoding_encode_iso_8859_5_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh168 = *data;
@@ -3799,14 +3920,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_5_single(
     *data = (*data).offset(1);
     *fresh169 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_6_single(
+pub fn lxb_encoding_encode_iso_8859_6_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh170 = *data;
@@ -3826,14 +3949,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_6_single(
     *data = (*data).offset(1);
     *fresh171 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_7_single(
+pub fn lxb_encoding_encode_iso_8859_7_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh172 = *data;
@@ -3853,14 +3978,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_7_single(
     *data = (*data).offset(1);
     *fresh173 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_8_single(
+pub fn lxb_encoding_encode_iso_8859_8_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh174 = *data;
@@ -3880,14 +4007,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_8_single(
     *data = (*data).offset(1);
     *fresh175 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_iso_8859_8_i_single(
+pub fn lxb_encoding_encode_iso_8859_8_i_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh176 = *data;
@@ -3907,14 +4036,16 @@ pub unsafe fn lxb_encoding_encode_iso_8859_8_i_single(
     *data = (*data).offset(1);
     *fresh177 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_koi8_r_single(
+pub fn lxb_encoding_encode_koi8_r_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh178 = *data;
@@ -3934,14 +4065,16 @@ pub unsafe fn lxb_encoding_encode_koi8_r_single(
     *data = (*data).offset(1);
     *fresh179 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_koi8_u_single(
+pub fn lxb_encoding_encode_koi8_u_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh180 = *data;
@@ -3961,14 +4094,16 @@ pub unsafe fn lxb_encoding_encode_koi8_u_single(
     *data = (*data).offset(1);
     *fresh181 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_shift_jis_single(
+pub fn lxb_encoding_encode_shift_jis_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut index: uint16_t = 0;
     let mut lead: uint32_t = 0;
     let mut trail: uint32_t = 0;
@@ -4037,6 +4172,7 @@ pub unsafe fn lxb_encoding_encode_shift_jis_single(
             }) as uint32_t,
         ) as lxb_char_t;
     return 2 as int8_t;
+    }
 }
 #[inline]
 fn lxb_encoding_encode_utf_16_write_single(
@@ -4088,30 +4224,35 @@ fn lxb_encoding_encode_utf_16_single(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_utf_16be_single(
+pub fn lxb_encoding_encode_utf_16be_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     return lxb_encoding_encode_utf_16_single(ctx, true_0 != 0, data, end, cp);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_utf_16le_single(
+pub fn lxb_encoding_encode_utf_16le_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     return lxb_encoding_encode_utf_16_single(ctx, false_0 != 0, data, end, cp);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_utf_8_single(
+pub fn lxb_encoding_encode_utf_8_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     if cp < 0x80 as lxb_codepoint_t {
         let fresh113 = *data;
         *data = (*data).offset(1);
@@ -4173,6 +4314,7 @@ pub unsafe fn lxb_encoding_encode_utf_8_single(
         return 4 as int8_t;
     }
     return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
+    }
 }
 pub fn lxb_encoding_encode_utf_8_length(
     mut cp: lxb_codepoint_t,
@@ -4180,12 +4322,13 @@ pub fn lxb_encoding_encode_utf_8_length(
     return crate::lexbor_core::encode_utf8_length(cp);
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_gb18030_single(
+pub fn lxb_encoding_encode_gb18030_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut index: uint32_t = 0;
     if cp < 0x80 as lxb_codepoint_t {
         let fresh192 = *data;
@@ -4258,14 +4401,16 @@ pub unsafe fn lxb_encoding_encode_gb18030_single(
     *fresh199 = index.wrapping_rem(10 as uint32_t).wrapping_add(0x30 as uint32_t)
         as lxb_char_t;
     return 4 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_macintosh_single(
+pub fn lxb_encoding_encode_macintosh_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh200 = *data;
@@ -4285,24 +4430,28 @@ pub unsafe fn lxb_encoding_encode_macintosh_single(
     *data = (*data).offset(1);
     *fresh201 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_replacement_single(
+pub fn lxb_encoding_encode_replacement_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     *data = (*data).offset(1);
     return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1250_single(
+pub fn lxb_encoding_encode_windows_1250_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh202 = *data;
@@ -4322,14 +4471,16 @@ pub unsafe fn lxb_encoding_encode_windows_1250_single(
     *data = (*data).offset(1);
     *fresh203 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1251_single(
+pub fn lxb_encoding_encode_windows_1251_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh204 = *data;
@@ -4349,14 +4500,16 @@ pub unsafe fn lxb_encoding_encode_windows_1251_single(
     *data = (*data).offset(1);
     *fresh205 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1252_single(
+pub fn lxb_encoding_encode_windows_1252_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh206 = *data;
@@ -4376,14 +4529,16 @@ pub unsafe fn lxb_encoding_encode_windows_1252_single(
     *data = (*data).offset(1);
     *fresh207 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1253_single(
+pub fn lxb_encoding_encode_windows_1253_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh208 = *data;
@@ -4403,14 +4558,16 @@ pub unsafe fn lxb_encoding_encode_windows_1253_single(
     *data = (*data).offset(1);
     *fresh209 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1254_single(
+pub fn lxb_encoding_encode_windows_1254_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh210 = *data;
@@ -4430,14 +4587,16 @@ pub unsafe fn lxb_encoding_encode_windows_1254_single(
     *data = (*data).offset(1);
     *fresh211 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1255_single(
+pub fn lxb_encoding_encode_windows_1255_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh212 = *data;
@@ -4457,14 +4616,16 @@ pub unsafe fn lxb_encoding_encode_windows_1255_single(
     *data = (*data).offset(1);
     *fresh213 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1256_single(
+pub fn lxb_encoding_encode_windows_1256_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh214 = *data;
@@ -4484,14 +4645,16 @@ pub unsafe fn lxb_encoding_encode_windows_1256_single(
     *data = (*data).offset(1);
     *fresh215 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1257_single(
+pub fn lxb_encoding_encode_windows_1257_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh216 = *data;
@@ -4511,14 +4674,16 @@ pub unsafe fn lxb_encoding_encode_windows_1257_single(
     *data = (*data).offset(1);
     *fresh217 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_1258_single(
+pub fn lxb_encoding_encode_windows_1258_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh218 = *data;
@@ -4538,14 +4703,16 @@ pub unsafe fn lxb_encoding_encode_windows_1258_single(
     *data = (*data).offset(1);
     *fresh219 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_windows_874_single(
+pub fn lxb_encoding_encode_windows_874_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh220 = *data;
@@ -4565,14 +4732,16 @@ pub unsafe fn lxb_encoding_encode_windows_874_single(
     *data = (*data).offset(1);
     *fresh221 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_x_mac_cyrillic_single(
+pub fn lxb_encoding_encode_x_mac_cyrillic_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     let mut hash: *const lexbor_shs_hash_t = ::core::ptr::null::<lexbor_shs_hash_t>();
     if cp < 0x80 as lxb_codepoint_t {
         let fresh222 = *data;
@@ -4592,14 +4761,16 @@ pub unsafe fn lxb_encoding_encode_x_mac_cyrillic_single(
     *data = (*data).offset(1);
     *fresh223 = (*hash).value as uintptr_t as lxb_char_t;
     return 1 as int8_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_encode_x_user_defined_single(
+pub fn lxb_encoding_encode_x_user_defined_single(
     mut ctx: *mut lxb_encoding_encode_t,
     mut data: *mut *mut lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     if cp < 0x80 as lxb_codepoint_t {
         let fresh224 = *data;
         *data = (*data).offset(1);
@@ -4615,4 +4786,5 @@ pub unsafe fn lxb_encoding_encode_x_user_defined_single(
         return 1 as int8_t;
     }
     return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
+    }
 }

@@ -6600,10 +6600,11 @@ static lxb_css_property_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 1
         },
     ]);
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_property_by_name(
+pub extern "C" fn lxb_css_property_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_css_entry_data_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     entry = lexbor_shs_entry_get_lower_static(
         &raw const lxb_css_property_shs as *const lexbor_shs_entry_t,
@@ -6614,13 +6615,16 @@ pub unsafe extern "C" fn lxb_css_property_by_name(
         return ::core::ptr::null::<lxb_css_entry_data_t>();
     }
     return (*entry).value as *const lxb_css_entry_data_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_property_by_id(
+pub extern "C" fn lxb_css_property_by_id(
     mut id: uintptr_t,
 ) -> *const lxb_css_entry_data_t {
+    unsafe {
     return (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
         .wrapping_offset(id as isize) as *const lxb_css_entry_data_t;
+    }
 }
 
 pub fn lxb_css_property_destroy(
@@ -6647,19 +6651,22 @@ pub fn lxb_css_property_destroy(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_property__undef_create(
+pub extern "C" fn lxb_css_property__undef_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return lexbor_mraw_calloc(
         (*memory).mraw,
         ::core::mem::size_of::<lxb_css_property__undef_t>() as size_t,
     );
+    }
 }
-pub unsafe fn lxb_css_property__undef_destroy(
+pub fn lxb_css_property__undef_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut style: *mut ::core::ffi::c_void,
     mut self_destroy: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(style.is_null()) {
         return NULL;
     }
@@ -6667,6 +6674,7 @@ pub unsafe fn lxb_css_property__undef_destroy(
         return lexbor_mraw_free((*memory).mraw, style);
     }
     return style;
+    }
 }
 pub fn lxb_css_property__undef_serialize(
     mut style: *const ::core::ffi::c_void,

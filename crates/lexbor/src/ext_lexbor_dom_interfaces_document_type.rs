@@ -296,9 +296,10 @@ fn lxb_dom_document_type_system_id(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_type_interface_create(
+pub extern "C" fn lxb_dom_document_type_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_type_t {
+    unsafe {
     let mut element: *mut lxb_dom_document_type_t = ::core::ptr::null_mut::<
         lxb_dom_document_type_t,
     >();
@@ -314,12 +315,14 @@ pub unsafe extern "C" fn lxb_dom_document_type_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_DOCUMENT_TYPE;
     (*element).name = LXB_DOM_ATTR_HTML as ::core::ffi::c_int as lxb_dom_attr_id_t;
     return element;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_type_interface_clone(
+pub extern "C" fn lxb_dom_document_type_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut dtype: *const lxb_dom_document_type_t,
 ) -> *mut lxb_dom_document_type_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut new: *mut lxb_dom_document_type_t = ::core::ptr::null_mut::<
         lxb_dom_document_type_t,
@@ -378,11 +381,13 @@ pub unsafe extern "C" fn lxb_dom_document_type_interface_clone(
         return lxb_dom_document_type_interface_destroy(new);
     }
     return new;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_type_interface_destroy(
+pub extern "C" fn lxb_dom_document_type_interface_destroy(
     mut document_type: *mut lxb_dom_document_type_t,
 ) -> *mut lxb_dom_document_type_t {
+    unsafe {
     let mut text: *mut lexbor_mraw_t = ::core::ptr::null_mut::<lexbor_mraw_t>();
     let mut public_id: lexbor_str_t = lexbor_str_t {
         data: ::core::ptr::null_mut::<lxb_char_t>(),
@@ -399,6 +404,7 @@ pub unsafe extern "C" fn lxb_dom_document_type_interface_destroy(
     lexbor_str_destroy(&raw mut public_id, text, false_0 != 0);
     lexbor_str_destroy(&raw mut system_id, text, false_0 != 0);
     return ::core::ptr::null_mut::<lxb_dom_document_type_t>();
+    }
 }
 
 

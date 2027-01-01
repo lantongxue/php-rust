@@ -412,9 +412,10 @@ static lxb_dom_document_node_cbs: php_zend_helpers::SyncStatic<lxb_dom_document_
     set_value: None,
 });
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_interface_create(
+pub extern "C" fn lxb_dom_document_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
+    unsafe {
     let mut doc: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     doc = lexbor_mraw_calloc(
         (*document).mraw,
@@ -442,12 +443,14 @@ pub unsafe extern "C" fn lxb_dom_document_interface_create(
         0 as ::core::ffi::c_uint,
     );
     return doc;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_interface_clone(
+pub extern "C" fn lxb_dom_document_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut doc: *const lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
+    unsafe {
     let mut new: *mut lxb_dom_document_t = ::core::ptr::null_mut::<lxb_dom_document_t>();
     new = lxb_dom_document_interface_create(document);
     if php_zend_type_core::ptr_is_absent(new.is_null()) {
@@ -458,17 +461,20 @@ pub unsafe extern "C" fn lxb_dom_document_interface_clone(
     (*new).type_0 = (*doc).type_0;
     (*new).user = (*doc).user;
     return new;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_interface_destroy(
+pub extern "C" fn lxb_dom_document_interface_destroy(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
+    unsafe {
     lxb_dom_node_interface_destroy(document as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_dom_document_t>();
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_init(
+pub extern "C" fn lxb_dom_document_init(
     mut document: *mut lxb_dom_document_t,
     mut owner: *mut lxb_dom_document_t,
     mut create_interface: lxb_dom_interface_create_f,
@@ -477,6 +483,7 @@ pub unsafe extern "C" fn lxb_dom_document_init(
     mut type_0: lxb_dom_document_dtype_t,
     mut ns: ::core::ffi::c_uint,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     if php_zend_type_core::ptr_is_absent(document.is_null()) {
@@ -566,11 +573,13 @@ pub unsafe extern "C" fn lxb_dom_document_init(
     (*document).attrs = lexbor_hash_destroy((*document).attrs, true_0 != 0);
     (*document).prefix = lexbor_hash_destroy((*document).prefix, true_0 != 0);
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_clean(
+pub extern "C" fn lxb_dom_document_clean(
     mut document: *mut lxb_dom_document_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*(document as *mut lxb_dom_node_t)).owner_document == document {
         lexbor_mraw_clean((*document).mraw);
         lexbor_mraw_clean((*document).text);
@@ -584,11 +593,13 @@ pub unsafe extern "C" fn lxb_dom_document_clean(
     (*document).element = ::core::ptr::null_mut::<lxb_dom_element_t>();
     (*document).doctype = ::core::ptr::null_mut::<lxb_dom_document_type_t>();
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_destroy(
+pub extern "C" fn lxb_dom_document_destroy(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(document.is_null()) {
         return ::core::ptr::null_mut::<lxb_dom_document_t>();
     }
@@ -607,28 +618,34 @@ pub unsafe extern "C" fn lxb_dom_document_destroy(
     lexbor_hash_destroy((*document).attrs, true_0 != 0);
     lexbor_hash_destroy((*document).prefix, true_0 != 0);
     return lexbor_free(document as *mut ::core::ffi::c_void) as *mut lxb_dom_document_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_attach_doctype(
+pub extern "C" fn lxb_dom_document_attach_doctype(
     mut document: *mut lxb_dom_document_t,
     mut doctype: *mut lxb_dom_document_type_t,
 ) {
+    unsafe {
     (*document).doctype = doctype;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_attach_element(
+pub extern "C" fn lxb_dom_document_attach_element(
     mut document: *mut lxb_dom_document_t,
     mut element: *mut lxb_dom_element_t,
 ) {
+    unsafe {
     (*document).element = element;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_create_element(
+pub extern "C" fn lxb_dom_document_create_element(
     mut document: *mut lxb_dom_document_t,
     mut local_name: *const lxb_char_t,
     mut lname_len: size_t,
     mut reserved_for_opt: *mut ::core::ffi::c_void,
 ) -> *mut lxb_dom_element_t {
+    unsafe {
     let mut ns_link: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut ns_len: size_t = 0;
     if (*document).type_0 as ::core::ffi::c_uint
@@ -653,20 +670,24 @@ pub unsafe extern "C" fn lxb_dom_document_create_element(
         0 as size_t,
         true_0 != 0,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_destroy_element(
+pub extern "C" fn lxb_dom_document_destroy_element(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {
+    unsafe {
     return lxb_dom_element_destroy(element);
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_create_text_node(
+pub extern "C" fn lxb_dom_document_create_text_node(
     mut document: *mut lxb_dom_document_t,
     mut data: *const lxb_char_t,
     mut len: size_t,
 ) -> *mut lxb_dom_text_t {
+    unsafe {
     let mut text: *mut lxb_dom_text_t = ::core::ptr::null_mut::<lxb_dom_text_t>();
     text = lxb_dom_document_create_interface(document, LXB_TAG__TEXT as ::core::ffi::c_int as lxb_tag_id_t, LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t) as *mut lxb_dom_text_t;
     if php_zend_type_core::ptr_is_absent(text.is_null()) {
@@ -679,17 +700,19 @@ pub unsafe extern "C" fn lxb_dom_document_create_text_node(
     }
     lexbor_str_append(&raw mut (*text).char_data.data, (*document).text, data, len);
     return text;
+    }
 }
 
 
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_document_import_node(
+pub extern "C" fn lxb_dom_document_import_node(
     mut doc: *mut lxb_dom_document_t,
     mut node: *mut lxb_dom_node_t,
     mut deep: bool,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut new: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut curr: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut cnode: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
@@ -731,6 +754,7 @@ pub unsafe extern "C" fn lxb_dom_document_import_node(
         }
     }
     return new;
+    }
 }
 
 

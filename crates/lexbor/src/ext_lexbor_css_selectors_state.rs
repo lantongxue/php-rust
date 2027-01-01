@@ -610,11 +610,12 @@ fn lxb_css_selectors_state_func_specificity(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_complex_list(
+pub fn lxb_css_selectors_state_complex_list(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     let mut states: *mut lxb_css_parser_state_t = ::core::ptr::null_mut::<
         lxb_css_parser_state_t,
     >();
@@ -635,6 +636,7 @@ pub unsafe fn lxb_css_selectors_state_complex_list(
         return lxb_css_parser_memory_fail(parser);
     }
     return false_0 != 0;
+    }
 }
 fn lxb_css_selectors_state_complex_list_end(
     mut parser: *mut lxb_css_parser_t,
@@ -3082,12 +3084,13 @@ fn lxb_css_selectors_state_restore_combinator(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_function_end(
+pub fn lxb_css_selectors_state_function_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut cy: bool = false;
     let mut selector: *mut lxb_css_selector_t = ::core::ptr::null_mut::<
         lxb_css_selector_t,
@@ -3138,14 +3141,16 @@ pub unsafe fn lxb_css_selectors_state_function_end(
         );
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     };
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_function_forgiving(
+pub fn lxb_css_selectors_state_function_forgiving(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_css_selectors_state_forgiving_cb(
         parser,
         token,
@@ -3156,14 +3161,16 @@ pub unsafe fn lxb_css_selectors_state_function_forgiving(
         ),
         failed,
     );
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_function_forgiving_relative(
+pub fn lxb_css_selectors_state_function_forgiving_relative(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_css_selectors_state_forgiving_cb(
         parser,
         token,
@@ -3174,6 +3181,7 @@ pub unsafe fn lxb_css_selectors_state_function_forgiving_relative(
         ),
         failed,
     );
+    }
 }
 fn lxb_css_selectors_state_forgiving_cb(
     mut parser: *mut lxb_css_parser_t,

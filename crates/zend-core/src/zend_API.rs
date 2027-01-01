@@ -1055,10 +1055,11 @@ static modules_dl_loaded: php_zend_helpers::SyncCell<*mut *mut zend_module_entry
 static class_cleanup_handlers: php_zend_helpers::SyncCell<*mut *mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<*mut zend_class_entry>() as *mut *mut zend_class_entry);
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_get_parameters_array_ex(
+pub extern "C" fn zend_get_parameters_array_ex(
     mut param_count: uint32_t,
     mut argument_array: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut param_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg_count: uint32_t = 0;
     param_ptr = ((*executor_globals.as_ptr()).current_execute_data as *mut zval).offset(
@@ -1084,6 +1085,7 @@ pub unsafe extern "C" fn zend_get_parameters_array_ex(
         param_ptr = param_ptr.offset(1);
     }
     return SUCCESS;
+    }
 }
 pub fn zend_copy_parameters_array(
     mut param_count: uint32_t,
@@ -1155,7 +1157,8 @@ pub extern "C" fn zend_get_type_by_const(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_zval_value_name(mut arg: *const zval) -> *const ::core::ffi::c_char {
+pub extern "C" fn zend_zval_value_name(mut arg: *const zval) -> *const ::core::ffi::c_char {
+    unsafe {
     // pure-Rust line: dispatch in forbid zend_type_core.
     if crate::zend_type_core::value_name_unwrap_reference(zval_get_type(arg) as i32) {
         arg = &raw mut (*(*arg).value.ref_0).val;
@@ -1177,9 +1180,11 @@ pub unsafe extern "C" fn zend_zval_value_name(mut arg: *const zval) -> *const ::
             zend_get_type_by_const(zval_get_type(arg) as ::core::ffi::c_int)
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_zval_type_name(mut arg: *const zval) -> *const ::core::ffi::c_char {
+pub extern "C" fn zend_zval_type_name(mut arg: *const zval) -> *const ::core::ffi::c_char {
+    unsafe {
     // pure-Rust line: dispatch in forbid zend_type_core.
     if crate::zend_type_core::value_name_unwrap_reference(zval_get_type(arg) as i32) {
         arg = &raw mut (*(*arg).value.ref_0).val;
@@ -1193,9 +1198,11 @@ pub unsafe extern "C" fn zend_zval_type_name(mut arg: *const zval) -> *const ::c
         }
         _ => zend_get_type_by_const(zval_get_type(arg) as ::core::ffi::c_int),
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_zval_get_legacy_type(mut arg: *const zval) -> *mut zend_string {
+pub extern "C" fn zend_zval_get_legacy_type(mut arg: *const zval) -> *mut zend_string {
+    unsafe {
     // pure-Rust line: known-string selection in forbid zend_type_core.
     let resource_open = zval_get_type(arg) as ::core::ffi::c_int == IS_RESOURCE
         && !zend_rsrc_list_get_rsrc_type((*arg).value.res).is_null();
@@ -1206,9 +1213,11 @@ pub unsafe extern "C" fn zend_zval_get_legacy_type(mut arg: *const zval) -> *mut
         Some(id) => *(*zend_known_strings.as_ptr()).offset(id as isize) as *mut zend_string,
         None => ::core::ptr::null_mut::<zend_string>(),
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_wrong_parameters_none_error() {
+pub extern "C" fn zend_wrong_parameters_none_error() {
+    unsafe {
     let mut num_args: ::core::ffi::c_int =
         (*(*executor_globals.as_ptr()).current_execute_data).This.u2.num_args as ::core::ffi::c_int;
     let mut func_name: *mut zend_string = get_active_function_or_method_name();
@@ -1218,12 +1227,14 @@ pub unsafe extern "C" fn zend_wrong_parameters_none_error() {
         num_args,
     );
     zend_string_release(func_name as *mut zend_string);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_wrong_parameters_count_error(
+pub extern "C" fn zend_wrong_parameters_count_error(
     mut min_num_args: uint32_t,
     mut max_num_args: uint32_t,
 ) {
+    unsafe {
     let mut num_args: uint32_t = (*(*executor_globals.as_ptr()).current_execute_data).This.u2.num_args;
     let mut func_name: *mut zend_string = get_active_function_or_method_name();
     // pure-Rust line: wording decision in forbid zend_type_core.
@@ -1239,15 +1250,17 @@ pub unsafe extern "C" fn zend_wrong_parameters_count_error(
         num_args,
     );
     zend_string_release(func_name as *mut zend_string);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_wrong_parameter_error(
+pub extern "C" fn zend_wrong_parameter_error(
     mut error_code: ::core::ffi::c_int,
     mut num: uint32_t,
     mut name: *mut ::core::ffi::c_char,
     mut expected_type: zend_expected_type,
     mut arg: *mut zval,
 ) {
+    unsafe {
     // pure-Rust line: dispatch decision in forbid zend_type_core.
     use crate::zend_type_core::WrongParameterDispatch as D;
     match crate::zend_type_core::wrong_parameter_dispatch(error_code) {
@@ -1286,13 +1299,15 @@ pub unsafe extern "C" fn zend_wrong_parameter_error(
             unreachable!();
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_wrong_parameter_type_error(
+pub extern "C" fn zend_wrong_parameter_type_error(
     mut num: uint32_t,
     mut expected_type: zend_expected_type,
     mut arg: *mut zval,
 ) {
+    unsafe {
     // pure-Rust line: expected-type table + path decision in
     // forbid zend_type_core.
     if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
@@ -1321,6 +1336,7 @@ pub unsafe extern "C" fn zend_wrong_parameter_type_error(
         },
         zend_zval_value_name(arg),
     );
+    }
 }
 pub fn zend_wrong_parameter_class_error(
     mut num: uint32_t,
@@ -1537,18 +1553,21 @@ pub unsafe extern "C" fn zend_argument_value_error(
     zend_argument_error_variadic(zend_ce_value_error.get(), arg_num, format, va.as_va_list());
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_argument_must_not_be_empty_error(mut arg_num: uint32_t) {
+pub extern "C" fn zend_argument_must_not_be_empty_error(mut arg_num: uint32_t) {
+    unsafe {
     zend_argument_value_error(
         arg_num,
         crate::zend_type_core::must_not_be_empty_format().as_ptr() as *const ::core::ffi::c_char,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_class_redeclaration_error_ex(
+pub extern "C" fn zend_class_redeclaration_error_ex(
     mut type_0: ::core::ffi::c_int,
     mut new_name: *mut zend_string,
     mut old_ce: *mut zend_class_entry,
 ) {
+    unsafe {
     if (*old_ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
         zend_error(
             type_0,
@@ -1567,20 +1586,24 @@ pub unsafe extern "C" fn zend_class_redeclaration_error_ex(
             (*old_ce).info.user.line_start,
         );
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_class_redeclaration_error(
+pub extern "C" fn zend_class_redeclaration_error(
     mut type_0: ::core::ffi::c_int,
     mut old_ce: *mut zend_class_entry,
 ) {
+    unsafe {
     zend_class_redeclaration_error_ex(type_0, (*old_ce).name, old_ce);
+    }
 }
-pub unsafe fn zend_parse_arg_class(
+pub fn zend_parse_arg_class(
     mut arg: *mut zval,
     mut pce: *mut *mut zend_class_entry,
     mut num: uint32_t,
     mut check_null: bool,
 ) -> bool {
+    unsafe {
     let mut ce_base: *mut zend_class_entry = *pce;
     if crate::zend_type_core::parse_arg_class_null_ok(
         check_null,
@@ -1618,6 +1641,7 @@ pub unsafe fn zend_parse_arg_class(
         return false;
     }
     return true;
+    }
 }
 fn zend_null_arg_deprecated(
     mut fallback_type: *const ::core::ffi::c_char,
@@ -1688,11 +1712,12 @@ pub fn zend_parse_arg_bool_weak(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_parse_arg_bool_slow(
+pub extern "C" fn zend_parse_arg_bool_slow(
     mut arg: *const zval,
     mut dest: *mut bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::parse_strict_slow_reject(
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
@@ -1709,13 +1734,15 @@ pub unsafe extern "C" fn zend_parse_arg_bool_slow(
         return false;
     }
     return zend_parse_arg_bool_weak(arg, dest, arg_num);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_flf_parse_arg_bool_slow(
+pub extern "C" fn zend_flf_parse_arg_bool_slow(
     mut arg: *const zval,
     mut dest: *mut bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::parse_strict_slow_reject(
         crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()),
         crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
@@ -1730,13 +1757,15 @@ pub unsafe extern "C" fn zend_flf_parse_arg_bool_slow(
         return false;
     }
     return zend_parse_arg_bool_weak(arg, dest, arg_num);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_parse_arg_long_weak(
+pub extern "C" fn zend_parse_arg_long_weak(
     mut arg: *const zval,
     mut dest: *mut zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::parse_arg_long_weak_decision(zval_get_type(arg) as ::core::ffi::c_int) == crate::zend_type_core::ParseWeakDecision::Double
     {
         if crate::zend_type_core::parse_arg_long_double_rejected((*arg).value.dval) {
@@ -1811,13 +1840,15 @@ pub unsafe extern "C" fn zend_parse_arg_long_weak(
         return false;
     }
     return true;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_parse_arg_long_slow(
+pub extern "C" fn zend_parse_arg_long_slow(
     mut arg: *const zval,
     mut dest: *mut zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::parse_strict_slow_reject(
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
@@ -1834,13 +1865,15 @@ pub unsafe extern "C" fn zend_parse_arg_long_slow(
         return false;
     }
     return zend_parse_arg_long_weak(arg, dest, arg_num);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_flf_parse_arg_long_slow(
+pub extern "C" fn zend_flf_parse_arg_long_slow(
     mut arg: *const zval,
     mut dest: *mut zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::parse_strict_slow_reject(
         crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()),
         crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
@@ -1855,6 +1888,7 @@ pub unsafe extern "C" fn zend_flf_parse_arg_long_slow(
         return false;
     }
     return zend_parse_arg_long_weak(arg, dest, arg_num);
+    }
 }
 pub fn zend_parse_arg_double_weak(
     mut arg: *const zval,
@@ -1903,11 +1937,12 @@ pub fn zend_parse_arg_double_weak(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_parse_arg_double_slow(
+pub extern "C" fn zend_parse_arg_double_slow(
     mut arg: *const zval,
     mut dest: *mut ::core::ffi::c_double,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1929,13 +1964,15 @@ pub unsafe extern "C" fn zend_parse_arg_double_slow(
         return false;
     }
     return zend_parse_arg_double_weak(arg, dest, arg_num);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_parse_arg_number_slow(
+pub extern "C" fn zend_parse_arg_number_slow(
     mut arg: *mut zval,
     mut dest: *mut *mut zval,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::parse_strict_slow_reject(
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
@@ -1989,6 +2026,7 @@ pub unsafe extern "C" fn zend_parse_arg_number_slow(
     }
     *dest = arg;
     return true;
+    }
 }
 pub fn zend_parse_arg_number_or_str_slow(
     mut arg: *mut zval,
@@ -2111,11 +2149,12 @@ pub fn zend_parse_arg_str_weak(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_parse_arg_str_slow(
+pub extern "C" fn zend_parse_arg_str_slow(
     mut arg: *mut zval,
     mut dest: *mut *mut zend_string,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::parse_strict_slow_reject(
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
@@ -2132,13 +2171,15 @@ pub unsafe extern "C" fn zend_parse_arg_str_slow(
         return false;
     }
     return zend_parse_arg_str_weak(arg, dest, arg_num);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_flf_parse_arg_str_slow(
+pub extern "C" fn zend_flf_parse_arg_str_slow(
     mut arg: *mut zval,
     mut dest: *mut *mut zend_string,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::parse_strict_slow_reject(
         crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()),
         crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
@@ -2153,14 +2194,16 @@ pub unsafe extern "C" fn zend_flf_parse_arg_str_slow(
         return false;
     }
     return zend_parse_arg_str_weak(arg, dest, arg_num);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_parse_arg_str_or_long_slow(
+pub extern "C" fn zend_parse_arg_str_or_long_slow(
     mut arg: *mut zval,
     mut dest_str: *mut *mut zend_string,
     mut dest_long: *mut zend_long,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if crate::zend_type_core::parse_strict_slow_reject(
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
         crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
@@ -2190,6 +2233,7 @@ pub unsafe extern "C" fn zend_parse_arg_str_or_long_slow(
         crate::zend_type_core::StrOrLongDecision::Fail => {
             return false;
         }
+    }
     }
 }
 fn zend_parse_arg_impl(
@@ -2881,9 +2925,10 @@ fn zend_allocate_mutable_data(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_separate_class_constants_table(
+pub extern "C" fn zend_separate_class_constants_table(
     mut class_type: *mut zend_class_entry,
 ) -> *mut HashTable {
+    unsafe {
     let mut mutable_data: *mut zend_class_mutable_data =
         ::core::ptr::null_mut::<zend_class_mutable_data>();
     let mut constants_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -2962,6 +3007,7 @@ pub unsafe extern "C" fn zend_separate_class_constants_table(
     }
     (*mutable_data).constants_table = constants_table;
     return constants_table;
+    }
 }
 fn update_property(
     mut val: *mut zval,
@@ -3009,11 +3055,12 @@ fn update_property(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_update_class_constant(
+pub extern "C" fn zend_update_class_constant(
     mut c: *mut zend_class_constant,
     mut name: *const zend_string,
     mut scope: *mut zend_class_entry,
 ) -> zend_result {
+    unsafe {
     if (!((*c).type_0.type_mask
         & ((1 as uint32_t) << 25 as ::core::ffi::c_int).wrapping_sub(1 as uint32_t)
         != 0 as uint32_t)
@@ -3065,11 +3112,13 @@ pub unsafe extern "C" fn zend_update_class_constant(
     (*_z1_0).value.counted = _gc_0;
     (*_z1_0).u1.type_info = _t_0;
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_update_class_constants(
+pub extern "C" fn zend_update_class_constants(
     mut class_type: *mut zend_class_entry,
 ) -> zend_result {
+    unsafe {
     let mut mutable_data: *mut zend_class_mutable_data =
         ::core::ptr::null_mut::<zend_class_mutable_data>();
     let mut default_properties_table: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3318,6 +3367,7 @@ pub unsafe extern "C" fn zend_update_class_constants(
         (*class_type).ce_flags = ce_flags;
     }
     return SUCCESS;
+    }
 }
 #[inline(always)]
 fn _object_properties_init(
@@ -3362,17 +3412,20 @@ fn _object_properties_init(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn object_properties_init(
+pub extern "C" fn object_properties_init(
     mut object: *mut zend_object,
     mut class_type: *mut zend_class_entry,
 ) {
+    unsafe {
     (*object).properties = ::core::ptr::null_mut::<HashTable>();
     _object_properties_init(object, class_type);
+    }
 }
-pub unsafe fn object_properties_init_ex(
+pub fn object_properties_init_ex(
     mut object: *mut zend_object,
     mut properties: *mut HashTable,
 ) {
+    unsafe {
     (*object).properties = properties;
     if (*(*object).ce).default_properties_count != 0 {
         let mut prop: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3459,6 +3512,7 @@ pub unsafe fn object_properties_init_ex(
             }
             _p = _p.offset(1);
         }
+    }
     }
 }
 pub fn object_properties_load(
@@ -3772,20 +3826,23 @@ pub fn object_and_properties_init(
     return _object_and_properties_init(arg, class_type, properties);
     }
 #[no_mangle]
-pub unsafe extern "C" fn object_init_ex(
+pub extern "C" fn object_init_ex(
     mut arg: *mut zval,
     mut class_type: *mut zend_class_entry,
 ) -> zend_result {
+    unsafe {
     return _object_and_properties_init(arg, class_type, ::core::ptr::null_mut::<HashTable>());
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn object_init_with_constructor(
+pub extern "C" fn object_init_with_constructor(
     mut arg: *mut zval,
     mut class_type: *mut zend_class_entry,
     mut param_count: uint32_t,
     mut params: *mut zval,
     mut named_params: *mut HashTable,
 ) -> zend_result {
+    unsafe {
     let mut status: zend_result =
         _object_and_properties_init(arg, class_type, ::core::ptr::null_mut::<HashTable>());
     if (status as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -3884,6 +3941,7 @@ pub unsafe extern "C" fn object_init_with_constructor(
         zval_ptr_dtor(&raw mut retval);
         return SUCCESS;
     };
+    }
 }
 pub fn object_init(mut arg: *mut zval) {
     unsafe {
@@ -3908,12 +3966,13 @@ pub fn object_finit(mut arg: *mut zval) -> bool {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_assoc_long_ex(
+pub extern "C" fn add_assoc_long_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut n: zend_long,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3928,13 +3987,15 @@ pub unsafe extern "C" fn add_assoc_long_ex(
         key_len,
         &raw mut tmp,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_assoc_null_ex(
+pub extern "C" fn add_assoc_null_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3947,14 +4008,16 @@ pub unsafe extern "C" fn add_assoc_null_ex(
         key_len,
         &raw mut tmp,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_assoc_bool_ex(
+pub extern "C" fn add_assoc_bool_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut b: bool,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3971,15 +4034,17 @@ pub unsafe extern "C" fn add_assoc_bool_ex(
         key_len,
         &raw mut tmp,
     );
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn add_assoc_double_ex(
+pub extern "C" fn add_assoc_double_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut d: ::core::ffi::c_double,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3994,14 +4059,16 @@ pub unsafe extern "C" fn add_assoc_double_ex(
         key_len,
         &raw mut tmp,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_assoc_str_ex(
+pub extern "C" fn add_assoc_str_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut str: *mut zend_string,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4022,14 +4089,16 @@ pub unsafe extern "C" fn add_assoc_str_ex(
         key_len,
         &raw mut tmp,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_assoc_string_ex(
+pub extern "C" fn add_assoc_string_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut str: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4047,15 +4116,17 @@ pub unsafe extern "C" fn add_assoc_string_ex(
         key_len,
         &raw mut tmp,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_assoc_stringl_ex(
+pub extern "C" fn add_assoc_stringl_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4072,6 +4143,7 @@ pub unsafe extern "C" fn add_assoc_stringl_ex(
         key_len,
         &raw mut tmp,
     );
+    }
 }
 
 pub fn add_assoc_object_ex(
@@ -4099,18 +4171,20 @@ pub fn add_assoc_object_ex(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn add_assoc_zval_ex(
+pub extern "C" fn add_assoc_zval_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut value: *mut zval,
 ) {
+    unsafe {
     zend_symtable_str_update(
         (*arg).value.arr as *mut HashTable,
         key,
         key_len,
         value as *mut zval,
     );
+    }
 }
 pub fn add_index_long(
     mut arg: *mut zval,
@@ -4240,7 +4314,8 @@ pub fn add_index_stringl(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn add_next_index_long(mut arg: *mut zval, mut n: zend_long) -> zend_result {
+pub extern "C" fn add_next_index_long(mut arg: *mut zval, mut n: zend_long) -> zend_result {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4256,6 +4331,7 @@ pub unsafe extern "C" fn add_next_index_long(mut arg: *mut zval, mut n: zend_lon
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 pub fn add_next_index_null(mut arg: *mut zval) -> zend_result {
     unsafe {
@@ -4340,10 +4416,11 @@ pub fn add_next_index_double(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_next_index_str(
+pub extern "C" fn add_next_index_str(
     mut arg: *mut zval,
     mut str: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4365,12 +4442,14 @@ pub unsafe extern "C" fn add_next_index_str(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_next_index_string(
+pub extern "C" fn add_next_index_string(
     mut arg: *mut zval,
     mut str: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4389,13 +4468,15 @@ pub unsafe extern "C" fn add_next_index_string(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_next_index_stringl(
+pub extern "C" fn add_next_index_stringl(
     mut arg: *mut zval,
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> zend_result {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4413,6 +4494,7 @@ pub unsafe extern "C" fn add_next_index_stringl(
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
 
 pub fn add_next_index_object(
@@ -4517,12 +4599,13 @@ pub fn array_set_zval_key(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_property_long_ex(
+pub extern "C" fn add_property_long_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut n: zend_long,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4532,6 +4615,7 @@ pub unsafe extern "C" fn add_property_long_ex(
     (*__z).value.lval = n;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     add_property_zval_ex(arg, key, key_len, &raw mut tmp);
+    }
 }
 
 pub fn add_property_null_ex(
@@ -4595,12 +4679,13 @@ pub fn add_property_str_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn add_property_string_ex(
+pub extern "C" fn add_property_string_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut str: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4614,6 +4699,7 @@ pub unsafe extern "C" fn add_property_string_ex(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     add_property_zval_ex(arg, key, key_len, &raw mut tmp);
     zval_ptr_dtor(&raw mut tmp);
+    }
 }
 pub fn add_property_stringl_ex(
     mut arg: *mut zval,
@@ -4661,7 +4747,8 @@ pub fn add_property_zval_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_startup_module_ex(mut module: *mut zend_module_entry) -> zend_result {
+pub extern "C" fn zend_startup_module_ex(mut module: *mut zend_module_entry) -> zend_result {
+    unsafe {
     let mut name_len: size_t = 0;
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if crate::zend_type_core::value_is_nonzero((*module).module_started) {
@@ -4725,6 +4812,7 @@ pub unsafe extern "C" fn zend_startup_module_ex(mut module: *mut zend_module_ent
         (*executor_globals.as_ptr()).current_module = ::core::ptr::null_mut::<_zend_module_entry>();
     }
     return SUCCESS;
+    }
 }
 fn zend_startup_module_zval(mut zv: *mut zval) -> ::core::ffi::c_int {
     unsafe {
@@ -5002,10 +5090,11 @@ pub fn zend_destroy_modules() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_register_module_ex(
+pub extern "C" fn zend_register_module_ex(
     mut module: *mut zend_module_entry,
     mut module_type: ::core::ffi::c_int,
 ) -> *mut zend_module_entry {
+    unsafe {
     let mut name_len: size_t = 0;
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut module_ptr: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
@@ -5096,19 +5185,23 @@ pub unsafe extern "C" fn zend_register_module_ex(
     (*executor_globals.as_ptr()).current_module = ::core::ptr::null_mut::<_zend_module_entry>();
     zend_string_release(lcname as *mut zend_string);
     return module;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_register_internal_module(
+pub extern "C" fn zend_register_internal_module(
     mut module: *mut zend_module_entry,
 ) -> *mut zend_module_entry {
+    unsafe {
     return zend_register_module_ex(module, MODULE_PERSISTENT);
+    }
 }
-unsafe fn zend_check_magic_method_args(
+fn zend_check_magic_method_args(
     mut num_args: uint32_t,
     mut ce: *const zend_class_entry,
     mut fptr: *const zend_function,
     mut error_type: ::core::ffi::c_int,
 ) {
+    unsafe {
     if (*fptr).common.num_args != num_args {
         if crate::zend_type_core::value_is_zero(num_args) {
             zend_error(
@@ -5157,6 +5250,7 @@ unsafe fn zend_check_magic_method_args(
             return;
         }
         i = i.wrapping_add(1);
+    }
     }
 }
 fn zend_check_magic_method_arg_type(
@@ -5763,12 +5857,13 @@ fn fast_existing_class(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_register_functions(
+pub extern "C" fn zend_register_functions(
     mut scope: *mut zend_class_entry,
     mut functions: *const zend_function_entry,
     mut function_table: *mut HashTable,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if fast_registration() {
         return SUCCESS;
     }
@@ -6291,6 +6386,7 @@ pub unsafe extern "C" fn zend_register_functions(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 pub fn zend_unregister_functions(
     mut functions: *const zend_function_entry,
@@ -6839,11 +6935,12 @@ pub fn zend_register_internal_class_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_register_internal_class_with_flags(
+pub extern "C" fn zend_register_internal_class_with_flags(
     mut class_entry: *mut zend_class_entry,
     mut parent_ce: *mut zend_class_entry,
     mut ce_flags: uint32_t,
 ) -> *mut zend_class_entry {
+    unsafe {
     if fast_registration() {
         let existing = fast_existing_class((*class_entry).name);
         if !existing.is_null() {
@@ -6857,6 +6954,7 @@ pub unsafe extern "C" fn zend_register_internal_class_with_flags(
         zend_build_properties_info_table(register_class);
     }
     return register_class;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_class_implements(
@@ -6914,12 +7012,13 @@ pub fn zend_register_internal_interface(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_register_class_alias_ex(
+pub extern "C" fn zend_register_class_alias_ex(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut ce: *mut zend_class_entry,
     mut persistent: bool,
 ) -> zend_result {
+    unsafe {
     if fast_registration() {
         // Round 620: alias already in the restored class table.
         if name_len > 255 {
@@ -6991,6 +7090,7 @@ pub unsafe extern "C" fn zend_register_class_alias_ex(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 
 fn zend_disable_function(
@@ -7533,7 +7633,8 @@ fn zend_is_callable_check_class(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_release_fcall_info_cache(mut fcc: *mut zend_fcall_info_cache) {
+pub extern "C" fn zend_release_fcall_info_cache(mut fcc: *mut zend_fcall_info_cache) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*fcc).function_handler.is_null())
         && crate::zend_type_core::flags_any_set((*(*fcc).function_handler).common.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t)
     {
@@ -7551,6 +7652,7 @@ pub unsafe extern "C" fn zend_release_fcall_info_cache(mut fcc: *mut zend_fcall_
             _efree((*fcc).function_handler as *mut ::core::ffi::c_void);
         }
         (*fcc).function_handler = ::core::ptr::null_mut::<zend_function>();
+    }
     }
 }
 #[inline(always)]
@@ -8875,7 +8977,7 @@ pub fn zend_is_callable_at_frame(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_is_callable_ex(
+pub extern "C" fn zend_is_callable_ex(
     mut callable: *mut zval,
     mut object: *mut zend_object,
     mut check_flags: uint32_t,
@@ -8883,6 +8985,7 @@ pub unsafe extern "C" fn zend_is_callable_ex(
     mut fcc: *mut zend_fcall_info_cache,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut frame: *mut zend_execute_data =
         (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
     while crate::zend_type_core::ptr_is_present(frame.is_null())
@@ -8896,13 +8999,15 @@ pub unsafe extern "C" fn zend_is_callable_ex(
         *callable_name = zend_get_callable_name_ex(callable, object);
     }
     return ret;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_is_callable(
+pub extern "C" fn zend_is_callable(
     mut callable: *mut zval,
     mut check_flags: uint32_t,
     mut callable_name: *mut *mut zend_string,
 ) -> bool {
+    unsafe {
     return zend_is_callable_ex(
         callable,
         ::core::ptr::null_mut::<zend_object>(),
@@ -8911,10 +9016,11 @@ pub unsafe extern "C" fn zend_is_callable(
         ::core::ptr::null_mut::<zend_fcall_info_cache>(),
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
     );
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_fcall_info_init(
+pub extern "C" fn zend_fcall_info_init(
     mut callable: *mut zval,
     mut check_flags: uint32_t,
     mut fci: *mut zend_fcall_info,
@@ -8922,6 +9028,7 @@ pub unsafe extern "C" fn zend_fcall_info_init(
     mut callable_name: *mut *mut zend_string,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     if !zend_is_callable_ex(
         callable,
         ::core::ptr::null_mut::<zend_object>(),
@@ -8945,6 +9052,7 @@ pub unsafe extern "C" fn zend_fcall_info_init(
     (*fci).params = ::core::ptr::null_mut::<zval>();
     (*fci).named_params = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
+    }
 }
 
 
@@ -9038,7 +9146,7 @@ fn is_persistent_class(mut ce: *mut zend_class_entry) -> bool {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_declare_typed_property(
+pub extern "C" fn zend_declare_typed_property(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
     mut property: *mut zval,
@@ -9046,6 +9154,7 @@ pub unsafe extern "C" fn zend_declare_typed_property(
     mut doc_comment: *mut zend_string,
     mut type_0: zend_type,
 ) -> *mut zend_property_info {
+    unsafe {
     if fast_registration() {
         let existing = zend_hash_find_ptr(
             &raw mut (*ce).properties_info,
@@ -9434,6 +9543,7 @@ pub unsafe extern "C" fn zend_declare_typed_property(
         property_info as *mut ::core::ffi::c_void,
     );
     return property_info;
+    }
 }
 pub fn zend_try_assign_typed_ref_ex(
     mut ref_0: *mut zend_reference,
@@ -9485,10 +9595,11 @@ pub fn zend_try_assign_typed_ref_null(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_try_assign_typed_ref_bool(
+pub extern "C" fn zend_try_assign_typed_ref_bool(
     mut ref_0: *mut zend_reference,
     mut val: bool,
 ) -> zend_result {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9500,12 +9611,14 @@ pub unsafe extern "C" fn zend_try_assign_typed_ref_bool(
         IS_FALSE
     }) as uint32_t;
     return zend_try_assign_typed_ref(ref_0, &raw mut tmp);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_try_assign_typed_ref_long(
+pub extern "C" fn zend_try_assign_typed_ref_long(
     mut ref_0: *mut zend_reference,
     mut lval: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9515,6 +9628,7 @@ pub unsafe extern "C" fn zend_try_assign_typed_ref_long(
     (*__z).value.lval = lval;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return zend_try_assign_typed_ref(ref_0, &raw mut tmp);
+    }
 }
 pub fn zend_try_assign_typed_ref_double(
     mut ref_0: *mut zend_reference,
@@ -9549,10 +9663,11 @@ pub fn zend_try_assign_typed_ref_empty_string(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_try_assign_typed_ref_str(
+pub extern "C" fn zend_try_assign_typed_ref_str(
     mut ref_0: *mut zend_reference,
     mut str: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9568,6 +9683,7 @@ pub unsafe extern "C" fn zend_try_assign_typed_ref_str(
             IS_STRING_EX
         }) as uint32_t;
     return zend_try_assign_typed_ref(ref_0, &raw mut tmp);
+    }
 }
 pub fn zend_try_assign_typed_ref_string(
     mut ref_0: *mut zend_reference,
@@ -9608,10 +9724,11 @@ pub fn zend_try_assign_typed_ref_stringl(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_try_assign_typed_ref_arr(
+pub extern "C" fn zend_try_assign_typed_ref_arr(
     mut ref_0: *mut zend_reference,
     mut arr: *mut zend_array,
 ) -> zend_result {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9622,6 +9739,7 @@ pub unsafe extern "C" fn zend_try_assign_typed_ref_arr(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     return zend_try_assign_typed_ref(ref_0, &raw mut tmp);
+    }
 }
 
 
@@ -9717,7 +9835,7 @@ pub fn zend_declare_property_null(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn zend_declare_typed_class_constant(
+pub extern "C" fn zend_declare_typed_class_constant(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -9725,6 +9843,7 @@ pub unsafe extern "C" fn zend_declare_typed_class_constant(
     mut doc_comment: *mut zend_string,
     mut type_0: zend_type,
 ) -> *mut zend_class_constant {
+    unsafe {
     if fast_registration() {
         let existing = zend_hash_find_ptr(
             &raw mut (*ce).constants_table,
@@ -9891,15 +10010,17 @@ pub unsafe extern "C" fn zend_declare_typed_class_constant(
         );
     }
     return c;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_declare_class_constant_ex(
+pub extern "C" fn zend_declare_class_constant_ex(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,
     mut value: *mut zval,
     mut flags: ::core::ffi::c_int,
     mut doc_comment: *mut zend_string,
 ) -> *mut zend_class_constant {
+    unsafe {
     if fast_registration() {
         return zend_hash_find_ptr(&raw mut (*ce).constants_table, name)
             as *mut zend_class_constant;
@@ -9915,6 +10036,7 @@ pub unsafe extern "C" fn zend_declare_class_constant_ex(
             type_mask: 0 as uint32_t,
         },
     );
+    }
 }
 pub fn zend_declare_class_constant(
     mut ce: *mut zend_class_entry,
@@ -10031,13 +10153,14 @@ pub fn zend_update_property_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_update_property(
+pub extern "C" fn zend_update_property(
     mut scope: *const zend_class_entry,
     mut object: *mut zend_object,
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut value: *mut zval,
 ) {
+    unsafe {
     let mut property: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
     (*executor_globals.as_ptr()).fake_scope = scope;
@@ -10053,6 +10176,7 @@ pub unsafe extern "C" fn zend_update_property(
     );
     zend_string_release_ex(property as *mut zend_string, false);
     (*executor_globals.as_ptr()).fake_scope = old_scope;
+    }
 }
 pub fn zend_update_property_null(
     mut scope: *const zend_class_entry,
@@ -10270,13 +10394,14 @@ pub fn zend_update_static_property_ex(
 
 
 #[no_mangle]
-pub unsafe fn zend_read_property_ex(
+pub fn zend_read_property_ex(
     mut scope: *mut zend_class_entry,
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut silent: bool,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
     (*executor_globals.as_ptr()).fake_scope = scope;
@@ -10295,6 +10420,7 @@ pub unsafe fn zend_read_property_ex(
     ) as *mut zval;
     (*executor_globals.as_ptr()).fake_scope = old_scope;
     return value;
+    }
 }
 pub fn zend_read_property(
     mut scope: *mut zend_class_entry,
@@ -10394,7 +10520,8 @@ pub fn zend_get_object_type_case(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_is_iterable(mut iterable: *const zval) -> bool {
+pub extern "C" fn zend_is_iterable(mut iterable: *const zval) -> bool {
+    unsafe {
     match zval_get_type(iterable) as ::core::ffi::c_int {
         IS_ARRAY => return true,
         IS_OBJECT => {
@@ -10405,6 +10532,7 @@ pub unsafe extern "C" fn zend_is_iterable(mut iterable: *const zval) -> bool {
         }
         _ => return false,
     };
+    }
 }
 pub fn zend_is_countable(mut countable: *const zval) -> bool {
     unsafe {
@@ -10525,10 +10653,11 @@ fn try_parse_string(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_get_default_from_internal_arg_info(
+pub extern "C" fn zend_get_default_from_internal_arg_info(
     mut default_value_zval: *mut zval,
     mut arg_info: *mut zend_internal_arg_info,
 ) -> zend_result {
+    unsafe {
     let mut default_value: *const ::core::ffi::c_char = (*arg_info).default_value;
     if crate::zend_type_core::ptr_is_absent(default_value.is_null()) {
         return FAILURE;
@@ -10614,6 +10743,7 @@ pub unsafe extern "C" fn zend_get_default_from_internal_arg_info(
         return SUCCESS;
     }
     return get_default_via_ast(default_value_zval, default_value);
+    }
 }
 use php_zend_helpers::zend_safe_address;
 

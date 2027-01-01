@@ -341,12 +341,13 @@ pub fn lxb_css_memory_destroy(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_make_data(
+pub extern "C" fn lxb_css_make_data(
     mut parser: *mut lxb_css_parser_t,
     mut str: *mut lexbor_str_t,
     mut begin: size_t,
     mut end: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut length: size_t = 0;
     let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     p = (*(*parser).tkz).in_begin;
@@ -366,6 +367,7 @@ pub unsafe extern "C" fn lxb_css_make_data(
     (*str).length = length;
     *(*str).data.offset((*str).length as isize) = '\0' as i32 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 pub fn lxb_css_serialize_str_handler(

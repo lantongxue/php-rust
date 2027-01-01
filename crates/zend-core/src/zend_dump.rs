@@ -662,11 +662,12 @@ fn zend_dump_unused_op(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_dump_var(
+pub extern "C" fn zend_dump_var(
     mut op_array: *const zend_op_array,
     mut var_type: uint8_t,
     mut var_num: uint32_t,
 ) {
+    unsafe {
     if var_type as ::core::ffi::c_int == IS_CV && var_num < (*op_array).last_var as uint32_t {
         fprintf(
             stderr,
@@ -693,6 +694,7 @@ pub unsafe extern "C" fn zend_dump_var(
             var_num,
         );
     };
+    }
 }
 fn zend_dump_range(mut r: *const zend_ssa_range) {
     unsafe {
@@ -1153,7 +1155,7 @@ fn zend_dump_ssa_var_info(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_dump_ssa_var(
+pub extern "C" fn zend_dump_ssa_var(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut ssa_var_num: ::core::ffi::c_int,
@@ -1161,6 +1163,7 @@ pub unsafe extern "C" fn zend_dump_ssa_var(
     mut var_num: uint32_t,
     mut dump_flags: uint32_t,
 ) {
+    unsafe {
     if ssa_var_num >= 0 as ::core::ffi::c_int {
         fprintf(
             stderr,
@@ -1200,6 +1203,7 @@ pub unsafe extern "C" fn zend_dump_ssa_var(
                 zend_dump_range(&raw mut (*(*ssa).var_info.offset(ssa_var_num as isize)).range);
             }
         }
+    }
     }
 }
 fn zend_dump_type_constraint(
@@ -1319,7 +1323,7 @@ fn zend_dump_range_constraint(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_dump_op(
+pub extern "C" fn zend_dump_op(
     mut op_array: *const zend_op_array,
     mut b: *const zend_basic_block,
     mut opline: *const zend_op,
@@ -1327,6 +1331,7 @@ pub unsafe extern "C" fn zend_dump_op(
     mut ssa: *const zend_ssa,
     mut ssa_op: *const zend_ssa_op,
 ) {
+    unsafe {
     let mut name: *const ::core::ffi::c_char = zend_get_opcode_name((*opline).opcode);
     let mut flags: uint32_t = zend_get_opcode_flags((*opline).opcode);
     let mut n: uint32_t = 0 as uint32_t;
@@ -2025,6 +2030,7 @@ pub unsafe extern "C" fn zend_dump_op(
             }
         }
     }
+    }
 }
 pub fn zend_dump_op_line(
     mut op_array: *const zend_op_array,
@@ -2377,12 +2383,13 @@ pub fn zend_dump_op_array_name(mut op_array: *const zend_op_array) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_dump_op_array(
+pub extern "C" fn zend_dump_op_array(
     mut op_array: *const zend_op_array,
     mut dump_flags: uint32_t,
     mut msg: *const ::core::ffi::c_char,
     mut data: *const ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut cfg: *const zend_cfg = ::core::ptr::null::<zend_cfg>();
     let mut ssa: *const zend_ssa = ::core::ptr::null::<zend_ssa>();
     let mut func_info: *mut zend_func_info = ::core::ptr::null_mut::<zend_func_info>();
@@ -2762,6 +2769,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
             }
         }
     };
+    }
 }
 pub fn zend_dump_dominators(
     mut op_array: *const zend_op_array,

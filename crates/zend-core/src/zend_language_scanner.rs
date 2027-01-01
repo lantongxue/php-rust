@@ -645,10 +645,11 @@ use php_zend_helpers::zend_arena_create;
 use crate::zend_API::zend_arena_destroy as zend_arena_destroy;
 pub const PTR_STACK_BLOCK_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn zend_ptr_stack_push(
+fn zend_ptr_stack_push(
     mut stack: *mut zend_ptr_stack,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if (*stack).top + 1 as ::core::ffi::c_int > (*stack).max {
         loop {
             (*stack).max += PTR_STACK_BLOCK_SIZE;
@@ -677,22 +678,27 @@ unsafe fn zend_ptr_stack_push(
     let fresh0 = (*stack).top_element;
     (*stack).top_element = (*stack).top_element.offset(1);
     *fresh0 = ptr;
+    }
 }
 #[inline(always)]
-unsafe fn zend_ptr_stack_pop(
+fn zend_ptr_stack_pop(
     mut stack: *mut zend_ptr_stack,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     (*stack).top -= 1;
     (*stack).top_element = (*stack).top_element.wrapping_offset(-1);
     return *(*stack).top_element;
+    }
 }
 #[inline(always)]
-unsafe fn zend_ptr_stack_top(
+fn zend_ptr_stack_top(
     mut stack: *mut zend_ptr_stack,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return *(*stack)
         .elements
         .offset(((*stack).top - 1 as ::core::ffi::c_int) as isize);
+    }
 }
 #[no_mangle]
 pub static mut language_scanner_globals: zend_php_scanner_globals = _zend_php_scanner_globals {
@@ -739,7 +745,8 @@ pub static mut language_scanner_globals: zend_php_scanner_globals = _zend_php_sc
     on_event: None,
     on_event_context: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
 };
-unsafe fn strip_underscores(mut str: *mut ::core::ffi::c_char, mut len: *mut size_t) {
+fn strip_underscores(mut str: *mut ::core::ffi::c_char, mut len: *mut size_t) {
+    unsafe {
     let mut src: *mut ::core::ffi::c_char = str;
     let mut dest: *mut ::core::ffi::c_char = str;
     while *src as ::core::ffi::c_int != '\0' as i32 {
@@ -752,13 +759,15 @@ unsafe fn strip_underscores(mut str: *mut ::core::ffi::c_char, mut len: *mut siz
         src = src.wrapping_offset(1);
     }
     *dest = '\0' as i32 as ::core::ffi::c_char;
+    }
 }
-unsafe fn encoding_filter_script_to_internal(
+fn encoding_filter_script_to_internal(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
     mut from_length: size_t,
 ) -> size_t {
+    unsafe {
     let mut internal_encoding: *const zend_encoding = zend_multibyte_get_internal_encoding();
     return zend_multibyte_encoding_converter(
         to,
@@ -768,13 +777,15 @@ unsafe fn encoding_filter_script_to_internal(
         internal_encoding,
         language_scanner_globals.script_encoding,
     );
+    }
 }
-unsafe fn encoding_filter_script_to_intermediate(
+fn encoding_filter_script_to_intermediate(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
     mut from_length: size_t,
 ) -> size_t {
+    unsafe {
     return zend_multibyte_encoding_converter(
         to,
         to_length,
@@ -783,13 +794,15 @@ unsafe fn encoding_filter_script_to_intermediate(
         zend_multibyte_encoding_utf8.get(),
         language_scanner_globals.script_encoding,
     );
+    }
 }
-unsafe fn encoding_filter_intermediate_to_script(
+fn encoding_filter_intermediate_to_script(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
     mut from_length: size_t,
 ) -> size_t {
+    unsafe {
     return zend_multibyte_encoding_converter(
         to,
         to_length,
@@ -798,13 +811,15 @@ unsafe fn encoding_filter_intermediate_to_script(
         language_scanner_globals.script_encoding,
         zend_multibyte_encoding_utf8.get(),
     );
+    }
 }
-unsafe fn encoding_filter_intermediate_to_internal(
+fn encoding_filter_intermediate_to_internal(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
     mut from_length: size_t,
 ) -> size_t {
+    unsafe {
     let mut internal_encoding: *const zend_encoding = zend_multibyte_get_internal_encoding();
     return zend_multibyte_encoding_converter(
         to,
@@ -814,28 +829,36 @@ unsafe fn encoding_filter_intermediate_to_internal(
         internal_encoding,
         zend_multibyte_encoding_utf8.get(),
     );
+    }
 }
-unsafe fn _yy_push_state(mut new_state: ::core::ffi::c_int) {
+fn _yy_push_state(mut new_state: ::core::ffi::c_int) {
+    unsafe {
     zend_stack_push(
         &raw mut language_scanner_globals.state_stack,
         &raw mut language_scanner_globals.yy_state as *mut ::core::ffi::c_void,
     );
     language_scanner_globals.yy_state = new_state;
+    }
 }
-unsafe fn yy_pop_state() {
+fn yy_pop_state() {
+    unsafe {
     let mut stack_state: *mut ::core::ffi::c_int =
         zend_stack_top(&raw mut language_scanner_globals.state_stack) as *mut ::core::ffi::c_int;
     language_scanner_globals.yy_state = *stack_state;
     zend_stack_del_top(&raw mut language_scanner_globals.state_stack);
+    }
 }
-unsafe fn yy_scan_buffer(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
+fn yy_scan_buffer(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
+    unsafe {
     language_scanner_globals.yy_cursor = str as *mut ::core::ffi::c_uchar;
     language_scanner_globals.yy_limit = language_scanner_globals.yy_cursor.offset(len as isize);
     if crate::zend_type_core::ptr_is_absent(language_scanner_globals.yy_start.is_null()) {
         language_scanner_globals.yy_start = language_scanner_globals.yy_cursor;
     }
+    }
 }
-pub unsafe fn startup_scanner() {
+pub fn startup_scanner() {
+    unsafe {
     (*compiler_globals.as_ptr()).parse_error = 0 as uint8_t;
     (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
     (*compiler_globals.as_ptr()).extra_fn_flags = 0 as uint32_t;
@@ -849,11 +872,15 @@ pub unsafe fn startup_scanner() {
     );
     zend_ptr_stack_init(&raw mut language_scanner_globals.heredoc_label_stack);
     language_scanner_globals.heredoc_scan_ahead = false;
+    }
 }
-unsafe fn heredoc_label_dtor(mut heredoc_label: *mut zend_heredoc_label) {
+fn heredoc_label_dtor(mut heredoc_label: *mut zend_heredoc_label) {
+    unsafe {
     _efree((*heredoc_label).label as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn shutdown_scanner() {
+pub fn shutdown_scanner() {
+    unsafe {
     (*compiler_globals.as_ptr()).parse_error = 0 as uint8_t;
     if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).doc_comment.is_null()) {
         zend_string_release_ex(
@@ -878,8 +905,10 @@ pub unsafe fn shutdown_scanner() {
     language_scanner_globals.heredoc_scan_ahead = false;
     language_scanner_globals.on_event = None;
     language_scanner_globals.on_event_context = NULL_0;
+    }
 }
-pub unsafe fn zend_save_lexical_state(mut lex_state: *mut zend_lex_state) {
+pub fn zend_save_lexical_state(mut lex_state: *mut zend_lex_state) {
+    unsafe {
     (*lex_state).yy_leng = language_scanner_globals.yy_leng;
     (*lex_state).yy_start = language_scanner_globals.yy_start;
     (*lex_state).yy_text = language_scanner_globals.yy_text;
@@ -914,8 +943,10 @@ pub unsafe fn zend_save_lexical_state(mut lex_state: *mut zend_lex_state) {
     (*lex_state).on_event_context = language_scanner_globals.on_event_context;
     (*lex_state).ast = (*compiler_globals.as_ptr()).ast;
     (*lex_state).ast_arena = (*compiler_globals.as_ptr()).ast_arena;
+    }
 }
-pub unsafe fn zend_restore_lexical_state(mut lex_state: *mut zend_lex_state) {
+pub fn zend_restore_lexical_state(mut lex_state: *mut zend_lex_state) {
+    unsafe {
     language_scanner_globals.yy_leng = (*lex_state).yy_leng;
     language_scanner_globals.yy_start = (*lex_state).yy_start;
     language_scanner_globals.yy_text = (*lex_state).yy_text;
@@ -966,11 +997,13 @@ pub unsafe fn zend_restore_lexical_state(mut lex_state: *mut zend_lex_state) {
         );
         (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
+    }
 }
-pub unsafe fn zend_lex_tstring(
+pub fn zend_lex_tstring(
     mut zv: *mut zval,
     mut ident: *mut ::core::ffi::c_uchar,
 ) -> zend_result {
+    unsafe {
     let mut end: *mut ::core::ffi::c_uchar = ident;
     while *end as ::core::ffi::c_int >= 'a' as i32 && *end as ::core::ffi::c_int <= 'z' as i32
         || *end as ::core::ffi::c_int >= 'A' as i32 && *end as ::core::ffi::c_int <= 'Z' as i32
@@ -1008,6 +1041,7 @@ pub unsafe fn zend_lex_tstring(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
 pub const BOM_UTF32_BE: [::core::ffi::c_char; 5] =
     { const __S: &[u8; 5] = b"\0\0\xFE\xFF\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -1019,10 +1053,11 @@ pub const BOM_UTF16_LE: [::core::ffi::c_char; 3] =
     { const __S: &[u8; 3] = b"\xFF\xFE\0"; let mut __a = [0 as ::core::ffi::c_char; 3]; let mut __i = 0usize; while __i < 3 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const BOM_UTF8: [::core::ffi::c_char; 4] =
     { const __S: &[u8; 4] = b"\xEF\xBB\xBF\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn zend_multibyte_detect_utf_encoding(
+fn zend_multibyte_detect_utf_encoding(
     mut script: *const ::core::ffi::c_uchar,
     mut script_size: size_t,
 ) -> *const zend_encoding {
+    unsafe {
     let mut p: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
     let mut offset: size_t = 0 as size_t;
     let mut wchar_size: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -1082,8 +1117,10 @@ unsafe fn zend_multibyte_detect_utf_encoding(
             zend_multibyte_encoding_utf32be.get()
         };
     };
+    }
 }
-unsafe fn zend_multibyte_detect_unicode() -> *const zend_encoding {
+fn zend_multibyte_detect_unicode() -> *const zend_encoding {
+    unsafe {
     let mut script_encoding: *const zend_encoding = ::core::ptr::null::<zend_encoding>();
     let mut bom_size: ::core::ffi::c_int = 0;
     let mut pos1: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -1217,8 +1254,10 @@ unsafe fn zend_multibyte_detect_unicode() -> *const zend_encoding {
         );
     }
     return ::core::ptr::null::<zend_encoding>();
+    }
 }
-unsafe fn zend_multibyte_find_script_encoding() -> *const zend_encoding {
+fn zend_multibyte_find_script_encoding() -> *const zend_encoding {
+    unsafe {
     let mut script_encoding: *const zend_encoding = ::core::ptr::null::<zend_encoding>();
     if (*compiler_globals.as_ptr()).detect_unicode {
         script_encoding = zend_multibyte_detect_unicode();
@@ -1242,10 +1281,12 @@ unsafe fn zend_multibyte_find_script_encoding() -> *const zend_encoding {
     return *compiler_globals.get()
         .script_encoding_list
         .offset(0 as ::core::ffi::c_int as isize);
+    }
 }
-pub unsafe fn zend_multibyte_set_filter(
+pub fn zend_multibyte_set_filter(
     mut onetime_encoding: *const zend_encoding,
 ) -> zend_result {
+    unsafe {
     let mut internal_encoding: *const zend_encoding = zend_multibyte_get_internal_encoding();
     let mut script_encoding: *const zend_encoding = if crate::zend_type_core::ptr_is_present(onetime_encoding.is_null()) {
         onetime_encoding
@@ -1300,10 +1341,12 @@ pub unsafe fn zend_multibyte_set_filter(
         );
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn open_file_for_scanning(
+pub fn open_file_for_scanning(
     mut file_handle: *mut zend_file_handle,
 ) -> zend_result {
+    unsafe {
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut size: size_t = 0;
     let mut compiled_filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1390,8 +1433,10 @@ pub unsafe fn open_file_for_scanning(
     (*compiler_globals.as_ptr()).zend_lineno = 1 as ::core::ffi::c_int;
     (*compiler_globals.as_ptr()).increment_lineno = false;
     return SUCCESS;
+    }
 }
-unsafe fn zend_compile(mut type_0: ::core::ffi::c_int) -> *mut zend_op_array {
+fn zend_compile(mut type_0: ::core::ffi::c_int) -> *mut zend_op_array {
+    unsafe {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     let mut original_in_compilation: bool = (*compiler_globals.as_ptr()).in_compilation;
     (*compiler_globals.as_ptr()).in_compilation = true;
@@ -1543,12 +1588,14 @@ unsafe fn zend_compile(mut type_0: ::core::ffi::c_int) -> *mut zend_op_array {
     zend_arena_destroy((*compiler_globals.as_ptr()).ast_arena);
     (*compiler_globals.as_ptr()).in_compilation = original_in_compilation;
     return op_array;
+    }
 }
 #[no_mangle]
-pub unsafe fn compile_file(
+pub fn compile_file(
     mut file_handle: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
+    unsafe {
     let mut original_lex_state: zend_lex_state = _zend_lex_state {
         yy_leng: 0,
         yy_start: ::core::ptr::null_mut::<::core::ffi::c_uchar>(),
@@ -1624,12 +1671,14 @@ pub unsafe fn compile_file(
     }
     zend_restore_lexical_state(&raw mut original_lex_state);
     return op_array;
+    }
 }
-pub unsafe fn zend_compile_string_to_ast(
+pub fn zend_compile_string_to_ast(
     mut code: *mut zend_string,
     mut ast_arena: *mut *mut zend_arena,
     mut filename: *mut zend_string,
 ) -> *mut zend_ast {
+    unsafe {
     let mut code_zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1709,11 +1758,13 @@ pub unsafe fn zend_compile_string_to_ast(
     (*compiler_globals.as_ptr()).in_compilation = original_in_compilation;
     zval_ptr_dtor_str(&raw mut code_zv);
     return ast;
+    }
 }
-pub unsafe fn compile_filename(
+pub fn compile_filename(
     mut type_0: ::core::ffi::c_int,
     mut filename: *mut zend_string,
 ) -> *mut zend_op_array {
+    unsafe {
     let mut file_handle: zend_file_handle = _zend_file_handle {
         handle: C2RustUnnamed_15 {
             fp: ::core::ptr::null_mut::<FILE>(),
@@ -1748,11 +1799,13 @@ pub unsafe fn compile_filename(
     }
     zend_destroy_file_handle((&raw mut file_handle) as *mut _);
     return retval;
+    }
 }
-pub unsafe fn zend_prepare_string_for_scanning(
+pub fn zend_prepare_string_for_scanning(
     mut str: *mut zval,
     mut filename: *mut zend_string,
 ) {
+    unsafe {
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut size: size_t = 0;
     let mut old_len: size_t = 0;
@@ -1815,8 +1868,10 @@ pub unsafe fn zend_prepare_string_for_scanning(
         );
         (*compiler_globals.as_ptr()).doc_comment = ::core::ptr::null_mut::<zend_string>();
     }
+    }
 }
-pub unsafe fn zend_get_scanned_file_offset() -> size_t {
+pub fn zend_get_scanned_file_offset() -> size_t {
+    unsafe {
     let mut offset: size_t = language_scanner_globals
         .yy_cursor
         .offset_from(language_scanner_globals.yy_start)
@@ -1850,13 +1905,15 @@ pub unsafe fn zend_get_scanned_file_offset() -> size_t {
         }
     }
     return offset;
+    }
 }
 #[no_mangle]
-pub unsafe fn compile_string(
+pub fn compile_string(
     mut source_string: *mut zend_string,
     mut filename: *const ::core::ffi::c_char,
     mut position: zend_compile_position,
 ) -> *mut zend_op_array {
+    unsafe {
     let mut original_lex_state: zend_lex_state = _zend_lex_state {
         yy_leng: 0,
         yy_start: ::core::ptr::null_mut::<::core::ffi::c_uchar>(),
@@ -1941,11 +1998,13 @@ pub unsafe fn compile_string(
     zend_restore_lexical_state(&raw mut original_lex_state);
     zval_ptr_dtor(&raw mut tmp);
     return op_array;
+    }
 }
-pub unsafe fn highlight_file(
+pub fn highlight_file(
     mut filename: *const ::core::ffi::c_char,
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
 ) -> zend_result {
+    unsafe {
     let mut original_lex_state: zend_lex_state = _zend_lex_state {
         yy_leng: 0,
         yy_start: ::core::ptr::null_mut::<::core::ffi::c_uchar>(),
@@ -2023,12 +2082,14 @@ pub unsafe fn highlight_file(
     zend_destroy_file_handle((&raw mut file_handle) as *mut _);
     zend_restore_lexical_state(&raw mut original_lex_state);
     return SUCCESS;
+    }
 }
-pub unsafe fn highlight_string(
+pub fn highlight_string(
     mut str: *mut zend_string,
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
     mut filename: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut original_lex_state: zend_lex_state = _zend_lex_state {
         yy_leng: 0,
         yy_start: ::core::ptr::null_mut::<::core::ffi::c_uchar>(),
@@ -2101,11 +2162,13 @@ pub unsafe fn highlight_string(
     }
     zend_restore_lexical_state(&raw mut original_lex_state);
     zval_ptr_dtor(&raw mut str_zv);
+    }
 }
-pub unsafe fn zend_multibyte_yyinput_again(
+pub fn zend_multibyte_yyinput_again(
     mut old_input_filter: zend_encoding_filter,
     mut old_encoding: *const zend_encoding,
 ) {
+    unsafe {
     let mut length: size_t = 0;
     let mut new_yy_start: *mut ::core::ffi::c_uchar =
         ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -2161,13 +2224,15 @@ pub unsafe fn zend_multibyte_yyinput_again(
     );
     language_scanner_globals.yy_limit = new_yy_start.offset(length as isize);
     language_scanner_globals.yy_start = new_yy_start;
+    }
 }
-unsafe fn zend_scan_escape_string(
+fn zend_scan_escape_string(
     mut zendlval: *mut zval,
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut quote_type: ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut t: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2600,14 +2665,16 @@ unsafe fn zend_scan_escape_string(
         _efree(str_0 as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
+    }
 }
 pub const HEREDOC_USING_SPACES: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const HEREDOC_USING_TABS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe fn next_newline(
+fn next_newline(
     mut str: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
     mut newline_len: *mut size_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     while str < end {
         if *str as ::core::ffi::c_int == '\r' as i32 {
             *newline_len = (if str.wrapping_offset(1 as ::core::ffi::c_int as isize) < end
@@ -2627,14 +2694,16 @@ unsafe fn next_newline(
     }
     *newline_len = 0 as size_t;
     return ::core::ptr::null::<::core::ffi::c_char>();
+    }
 }
-unsafe fn strip_multiline_string_indentation(
+fn strip_multiline_string_indentation(
     mut zendlval: *mut zval,
     mut indentation: ::core::ffi::c_int,
     mut using_spaces: bool,
     mut newline_at_start: bool,
     mut newline_at_end: bool,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut str: *const ::core::ffi::c_char =
         &raw mut (*(*zendlval).value.str_0).val as *mut ::core::ffi::c_char;
@@ -2734,8 +2803,10 @@ unsafe fn strip_multiline_string_indentation(
             return true;
         }
     };
+    }
 }
-unsafe fn copy_heredoc_label_stack(mut void_heredoc_label: *mut ::core::ffi::c_void) {
+fn copy_heredoc_label_stack(mut void_heredoc_label: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut heredoc_label: *mut zend_heredoc_label = void_heredoc_label as *mut zend_heredoc_label;
     let mut new_heredoc_label: *mut zend_heredoc_label = (if false {
         if ::core::mem::size_of::<zend_heredoc_label>() as usize <= 8 as usize {
@@ -2813,12 +2884,14 @@ unsafe fn copy_heredoc_label_stack(mut void_heredoc_label: *mut ::core::ffi::c_v
         &raw mut language_scanner_globals.heredoc_label_stack,
         new_heredoc_label as *mut ::core::ffi::c_void,
     );
+    }
 }
-unsafe fn report_bad_nesting(
+fn report_bad_nesting(
     mut opening: ::core::ffi::c_char,
     mut opening_lineno: ::core::ffi::c_int,
     mut closing: ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 256] = [0; 256];
     let mut used: size_t = 0 as size_t;
     used = snprintf(
@@ -2848,8 +2921,10 @@ unsafe fn report_bad_nesting(
         &raw mut buf as *mut ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
-unsafe fn enter_nesting(mut opening: ::core::ffi::c_char) {
+fn enter_nesting(mut opening: ::core::ffi::c_char) {
+    unsafe {
     let mut nest_loc: zend_nest_location = _zend_nest_location {
         text: opening,
         lineno: (*compiler_globals.as_ptr()).zend_lineno,
@@ -2858,8 +2933,10 @@ unsafe fn enter_nesting(mut opening: ::core::ffi::c_char) {
         &raw mut language_scanner_globals.nest_location_stack,
         &raw mut nest_loc as *const ::core::ffi::c_void,
     );
+    }
 }
-unsafe fn exit_nesting(mut closing: ::core::ffi::c_char) -> zend_result {
+fn exit_nesting(mut closing: ::core::ffi::c_char) -> zend_result {
+    unsafe {
     if zend_stack_is_empty(&raw mut language_scanner_globals.nest_location_stack) {
         zend_throw_exception_ex(
             zend_ce_parse_error.get(),
@@ -2884,8 +2961,10 @@ unsafe fn exit_nesting(mut closing: ::core::ffi::c_char) -> zend_result {
     }
     zend_stack_del_top(&raw mut language_scanner_globals.nest_location_stack);
     return SUCCESS;
+    }
 }
-unsafe fn check_nesting_at_end() -> zend_result {
+fn check_nesting_at_end() -> zend_result {
+    unsafe {
     if !zend_stack_is_empty(&raw mut language_scanner_globals.nest_location_stack) {
         let mut nest_loc: *mut zend_nest_location =
             zend_stack_top(&raw mut language_scanner_globals.nest_location_stack)
@@ -2898,12 +2977,14 @@ unsafe fn check_nesting_at_end() -> zend_result {
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lex_scan(
+pub extern "C" fn lex_scan(
     mut zendlval: *mut zval,
     mut elem: *mut zend_parser_stack_elem,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut doc_com: ::core::ffi::c_int = 0;
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
@@ -96871,6 +96952,7 @@ pub unsafe extern "C" fn lex_scan(
         }
     }
     return token;
+    }
 }
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

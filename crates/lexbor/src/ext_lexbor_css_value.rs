@@ -5894,11 +5894,12 @@ pub fn lxb_css_value_integer_sr(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_value_length_percentage_sr(
+pub extern "C" fn lxb_css_value_length_percentage_sr(
     mut lp: *const lxb_css_value_length_percentage_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     match (*lp).type_0 {
         20 | 264 => return lxb_css_value_length_sr(&raw const (*lp).u.length, cb, ctx),
         21 => return lxb_css_value_percentage_sr(&raw const (*lp).u.percentage, cb, ctx),
@@ -5906,24 +5907,28 @@ pub unsafe extern "C" fn lxb_css_value_length_percentage_sr(
         _ => return lxb_css_value_serialize((*lp).type_0, cb, ctx),
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_value_number_length_sr(
+pub extern "C" fn lxb_css_value_number_length_sr(
     mut nl: *const lxb_css_value_number_length_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     match (*nl).type_0 {
         20 | 264 => return lxb_css_value_length_sr(&raw const (*nl).u.length, cb, ctx),
         _ => return lxb_css_value_serialize((*nl).type_0, cb, ctx),
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_value_number_percentage_sr(
+pub extern "C" fn lxb_css_value_number_percentage_sr(
     mut np: *const lxb_css_value_number_percentage_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     match (*np).type_0 {
         264 => return lxb_css_value_number_sr(&raw const (*np).u.number, cb, ctx),
         21 => return lxb_css_value_percentage_sr(&raw const (*np).u.percentage, cb, ctx),
@@ -5931,6 +5936,7 @@ pub unsafe extern "C" fn lxb_css_value_number_percentage_sr(
         _ => return lxb_css_value_serialize((*np).type_0, cb, ctx),
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lxb_css_value_length_type_sr(
     mut lt: *const lxb_css_value_length_type_t,
@@ -5961,52 +5967,60 @@ pub fn lxb_css_value_percentage_type_sr(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_value_number_type_sr(
+pub extern "C" fn lxb_css_value_number_type_sr(
     mut num: *const lxb_css_value_number_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     match (*num).type_0 {
         264 => return lxb_css_value_number_sr(&raw const (*num).number, cb, ctx),
         _ => return lxb_css_value_serialize((*num).type_0, cb, ctx),
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_value_integer_type_sr(
+pub extern "C" fn lxb_css_value_integer_type_sr(
     mut num: *const lxb_css_value_integer_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     match (*num).type_0 {
         273 => return lxb_css_value_integer_sr(&raw const (*num).integer, cb, ctx),
         _ => return lxb_css_value_serialize((*num).type_0, cb, ctx),
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_value_length_percentage_type_sr(
+pub extern "C" fn lxb_css_value_length_percentage_type_sr(
     mut lpt: *const lxb_css_value_length_percentage_type_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     match (*lpt).type_0 {
         20 => {
             return lxb_css_value_length_percentage_sr(&raw const (*lpt).length, cb, ctx);
         }
         _ => return lxb_css_value_serialize((*lpt).type_0, cb, ctx),
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_value_number_length_percentage_type_sr(
+pub extern "C" fn lxb_css_value_number_length_percentage_type_sr(
     mut nlp: *const lxb_css_value_number_length_percentage_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     match (*nlp).type_0 {
         264 => return lxb_css_value_number_sr(&raw const (*nlp).u.number, cb, ctx),
         20 => return lxb_css_value_length_sr(&raw const (*nlp).u.length, cb, ctx),
         21 => return lxb_css_value_percentage_sr(&raw const (*nlp).u.percentage, cb, ctx),
         _ => return lxb_css_value_serialize((*nlp).type_0, cb, ctx),
     };
+    }
 }
 pub fn lxb_css_value_angle_sr(
     mut angle: *const lxb_css_value_angle_t,
@@ -6460,11 +6474,12 @@ fn lxb_css_value_color_lch_sr(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_value_color_serialize(
+pub extern "C" fn lxb_css_value_color_serialize(
     mut color: *const lxb_css_value_color_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     match (*color).type_0 {
         51 => return lxb_css_value_color_hex_sr(&raw const (*color).u.hex, cb, ctx),
         219 | 220 => {
@@ -6503,6 +6518,7 @@ pub unsafe extern "C" fn lxb_css_value_color_serialize(
         _ => return lxb_css_value_serialize((*color).type_0, cb, ctx),
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 fn run_static_initializers() {
     unsafe {

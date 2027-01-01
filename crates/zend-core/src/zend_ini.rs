@@ -877,12 +877,13 @@ pub fn zend_unregister_ini_entries(mut module_number: ::core::ffi::c_int) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_alter_ini_entry(
+pub extern "C" fn zend_alter_ini_entry(
     mut name: *mut zend_string,
     mut new_value: *mut zend_string,
     mut modify_type: ::core::ffi::c_int,
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     return zend_alter_ini_entry_ex(
         name,
         new_value,
@@ -890,6 +891,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry(
         stage,
         false,
     );
+    }
 }
 pub fn zend_alter_ini_entry_chars(
     mut name: *mut zend_string,

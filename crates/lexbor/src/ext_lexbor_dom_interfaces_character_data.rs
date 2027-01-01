@@ -170,13 +170,14 @@ pub fn lxb_dom_character_data_interface_copy(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_character_data_replace(
+pub extern "C" fn lxb_dom_character_data_replace(
     mut ch_data: *mut lxb_dom_character_data_t,
     mut data: *const lxb_char_t,
     mut len: size_t,
     mut offset: size_t,
     mut count: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*ch_data).data.data.is_null()) {
         lexbor_str_init(
             &raw mut (*ch_data).data,
@@ -207,4 +208,5 @@ pub unsafe extern "C" fn lxb_dom_character_data_replace(
     *(*ch_data).data.data.offset(len as isize) = 0 as lxb_char_t;
     (*ch_data).data.length = len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }

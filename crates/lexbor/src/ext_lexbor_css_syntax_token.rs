@@ -252,24 +252,29 @@ fn lxb_css_syntax_token_type(token: &lxb_css_syntax_token_t) -> lxb_css_syntax_t
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_token(
+pub extern "C" fn lxb_css_syntax_token(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_token_t {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*tkz).first.is_null()) {
         return (*tkz).first;
     }
     return lxb_css_syntax_tokenizer_token(tkz);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_token_next(
+pub extern "C" fn lxb_css_syntax_token_next(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_token_t {
+    unsafe {
     return lxb_css_syntax_tokenizer_token(tkz);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_syntax_token_consume(
+pub fn lxb_css_syntax_token_consume(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) {
+    unsafe {
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_t,
     >();
@@ -281,6 +286,7 @@ pub unsafe fn lxb_css_syntax_token_consume(
         }
         lxb_css_syntax_token_string_free(tkz, token);
         lexbor_dobject_free((*tkz).tokens, token as *mut ::core::ffi::c_void);
+    }
     }
 }
 
@@ -1054,11 +1060,12 @@ pub fn lxb_css_syntax_token_serialize_char(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_token_error(
+pub extern "C" fn lxb_css_syntax_token_error(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut module_name: *const ::core::ffi::c_char,
 ) -> *mut lxb_css_log_message_t {
+    unsafe {
     let mut name: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut msg: *mut lxb_css_log_message_t = ::core::ptr::null_mut::<
         lxb_css_log_message_t,
@@ -1077,6 +1084,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_error(
     );
     lexbor_free(name as *mut ::core::ffi::c_void);
     return msg;
+    }
 }
 fn lxb_css_syntax_token_encode_utf_8(
     mut data: *mut lxb_char_t,

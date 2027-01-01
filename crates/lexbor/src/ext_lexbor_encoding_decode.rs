@@ -127,37 +127,44 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LXB_ENCODING_RANGE_INDEX_GB18030_SIZE: ::core::ffi::c_int = 207
     as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_default(
+pub fn lxb_encoding_decode_default(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_encoding_decode_utf_8(ctx, data, end);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_auto(
+pub fn lxb_encoding_decode_auto(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     *data = end;
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_undefined(
+pub fn lxb_encoding_decode_undefined(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     *data = end;
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_big5(
+pub fn lxb_encoding_decode_big5(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut index: uint32_t = 0;
     let mut lead: lxb_char_t = 0;
@@ -445,13 +452,15 @@ pub unsafe fn lxb_encoding_decode_big5(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_euc_jp(
+pub fn lxb_encoding_decode_euc_jp(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut is_jis0212: bool = false;
     let mut byte: lxb_char_t = 0;
@@ -756,13 +765,15 @@ pub unsafe fn lxb_encoding_decode_euc_jp(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_euc_kr(
+pub fn lxb_encoding_decode_euc_kr(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut lead: lxb_char_t = 0;
     let mut byte: lxb_char_t = 0;
@@ -977,21 +988,25 @@ pub unsafe fn lxb_encoding_decode_euc_kr(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_gbk(
+pub fn lxb_encoding_decode_gbk(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_encoding_decode_gb18030(ctx, data, end);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_ibm866(
+pub fn lxb_encoding_decode_ibm866(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -1044,13 +1059,15 @@ pub unsafe fn lxb_encoding_decode_ibm866(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_2022_jp(
+pub fn lxb_encoding_decode_iso_2022_jp(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut byte: lxb_char_t = 0;
     let mut iso: *mut lxb_encoding_ctx_2022_jp_t = &raw mut (*ctx).u.iso_2022_jp;
@@ -1601,13 +1618,15 @@ pub unsafe fn lxb_encoding_decode_iso_2022_jp(
             }
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_10(
+pub fn lxb_encoding_decode_iso_8859_10(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -1660,13 +1679,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_10(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_13(
+pub fn lxb_encoding_decode_iso_8859_13(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -1719,13 +1740,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_13(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_14(
+pub fn lxb_encoding_decode_iso_8859_14(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -1778,13 +1801,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_14(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_15(
+pub fn lxb_encoding_decode_iso_8859_15(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -1837,13 +1862,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_15(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_16(
+pub fn lxb_encoding_decode_iso_8859_16(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -1896,13 +1923,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_16(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_2(
+pub fn lxb_encoding_decode_iso_8859_2(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -1955,13 +1984,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_2(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_3(
+pub fn lxb_encoding_decode_iso_8859_3(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -2014,13 +2045,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_3(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_4(
+pub fn lxb_encoding_decode_iso_8859_4(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -2073,13 +2106,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_4(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_5(
+pub fn lxb_encoding_decode_iso_8859_5(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -2132,13 +2167,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_5(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_6(
+pub fn lxb_encoding_decode_iso_8859_6(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -2191,13 +2228,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_6(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_7(
+pub fn lxb_encoding_decode_iso_8859_7(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -2250,13 +2289,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_7(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_8(
+pub fn lxb_encoding_decode_iso_8859_8(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -2309,13 +2350,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_8(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_8_i(
+pub fn lxb_encoding_decode_iso_8859_8_i(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -2368,13 +2411,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_8_i(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_koi8_r(
+pub fn lxb_encoding_decode_koi8_r(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -2427,13 +2472,15 @@ pub unsafe fn lxb_encoding_decode_koi8_r(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_koi8_u(
+pub fn lxb_encoding_decode_koi8_u(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -2486,13 +2533,15 @@ pub unsafe fn lxb_encoding_decode_koi8_u(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_shift_jis(
+pub fn lxb_encoding_decode_shift_jis(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut byte: lxb_char_t = 0;
     let mut lead: lxb_char_t = 0;
@@ -2747,6 +2796,7 @@ pub unsafe fn lxb_encoding_decode_shift_jis(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_encoding_decode_utf_16(
@@ -2936,27 +2986,32 @@ fn lxb_encoding_decode_utf_16(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_utf_16be(
+pub fn lxb_encoding_decode_utf_16be(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_encoding_decode_utf_16(ctx, true_0 != 0, data, end);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_utf_16le(
+pub fn lxb_encoding_decode_utf_16le(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_encoding_decode_utf_16(ctx, false_0 != 0, data, end);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_utf_8(
+pub fn lxb_encoding_decode_utf_8(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut need: ::core::ffi::c_uint = 0;
     let mut ch: lxb_char_t = 0;
@@ -3367,6 +3422,7 @@ pub unsafe fn lxb_encoding_decode_utf_8(
     }
     *data = p;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_encoding_decode_gb18030_range(
@@ -3421,11 +3477,12 @@ fn lxb_encoding_decode_gb18030_range(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_gb18030(
+pub fn lxb_encoding_decode_gb18030(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut pointer: uint32_t = 0;
     let mut first: lxb_char_t = 0;
@@ -3830,13 +3887,15 @@ pub unsafe fn lxb_encoding_decode_gb18030(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_macintosh(
+pub fn lxb_encoding_decode_macintosh(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -3889,22 +3948,26 @@ pub unsafe fn lxb_encoding_decode_macintosh(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_replacement(
+pub fn lxb_encoding_decode_replacement(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     *data = end;
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1250(
+pub fn lxb_encoding_decode_windows_1250(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -3957,13 +4020,15 @@ pub unsafe fn lxb_encoding_decode_windows_1250(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1251(
+pub fn lxb_encoding_decode_windows_1251(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4016,13 +4081,15 @@ pub unsafe fn lxb_encoding_decode_windows_1251(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1252(
+pub fn lxb_encoding_decode_windows_1252(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4075,13 +4142,15 @@ pub unsafe fn lxb_encoding_decode_windows_1252(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1253(
+pub fn lxb_encoding_decode_windows_1253(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4134,13 +4203,15 @@ pub unsafe fn lxb_encoding_decode_windows_1253(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1254(
+pub fn lxb_encoding_decode_windows_1254(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4193,13 +4264,15 @@ pub unsafe fn lxb_encoding_decode_windows_1254(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1255(
+pub fn lxb_encoding_decode_windows_1255(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4252,13 +4325,15 @@ pub unsafe fn lxb_encoding_decode_windows_1255(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1256(
+pub fn lxb_encoding_decode_windows_1256(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4311,13 +4386,15 @@ pub unsafe fn lxb_encoding_decode_windows_1256(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1257(
+pub fn lxb_encoding_decode_windows_1257(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4370,13 +4447,15 @@ pub unsafe fn lxb_encoding_decode_windows_1257(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1258(
+pub fn lxb_encoding_decode_windows_1258(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4429,13 +4508,15 @@ pub unsafe fn lxb_encoding_decode_windows_1258(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_874(
+pub fn lxb_encoding_decode_windows_874(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4488,13 +4569,15 @@ pub unsafe fn lxb_encoding_decode_windows_874(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_x_mac_cyrillic(
+pub fn lxb_encoding_decode_x_mac_cyrillic(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut p: *const lxb_char_t = *data;
     while p < end {
         if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -4547,13 +4630,15 @@ pub unsafe fn lxb_encoding_decode_x_mac_cyrillic(
         *data = p;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_x_user_defined(
+pub fn lxb_encoding_decode_x_user_defined(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     while *data < end {
         if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
             if (*ctx).buffer_used >= (*ctx).buffer_length {
@@ -4578,14 +4663,17 @@ pub unsafe fn lxb_encoding_decode_x_user_defined(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_default_single(
+pub fn lxb_encoding_decode_default_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     return lxb_encoding_decode_utf_8_single(ctx, data, end);
+    }
 }
 #[no_mangle]
 pub fn lxb_encoding_decode_auto_single(
@@ -4604,11 +4692,12 @@ pub fn lxb_encoding_decode_undefined_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_big5_single(
+pub fn lxb_encoding_decode_big5_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut index: uint32_t = 0;
     let mut lead: lxb_char_t = 0;
     let mut byte: lxb_char_t = 0;
@@ -4697,13 +4786,15 @@ pub unsafe fn lxb_encoding_decode_big5_single(
         *data = (*data).offset(1);
     }
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_euc_jp_single(
+pub fn lxb_encoding_decode_euc_jp_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut current_block: u64;
     let mut is_jis0212: bool = false;
     let mut byte: lxb_char_t = 0;
@@ -4826,13 +4917,15 @@ pub unsafe fn lxb_encoding_decode_euc_jp_single(
         *data = (*data).offset(-1);
     }
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_euc_kr_single(
+pub fn lxb_encoding_decode_euc_kr_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut lead: lxb_char_t = 0;
     let mut byte: lxb_char_t = 0;
     if (*ctx).u.lead != 0 as ::core::ffi::c_uint {
@@ -4884,21 +4977,25 @@ pub unsafe fn lxb_encoding_decode_euc_kr_single(
         *data = (*data).offset(-1);
     }
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_gbk_single(
+pub fn lxb_encoding_decode_gbk_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     return lxb_encoding_decode_gb18030_single(ctx, data, end);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_ibm866_single(
+pub fn lxb_encoding_decode_ibm866_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh185 = *data;
         *data = (*data).offset(1);
@@ -4909,13 +5006,15 @@ pub unsafe fn lxb_encoding_decode_ibm866_single(
     return lxb_encoding_single_index_ibm866[(*fresh186 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_2022_jp_single(
+pub fn lxb_encoding_decode_iso_2022_jp_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut current_block: u64;
     let mut byte: lxb_char_t = 0;
     let mut iso: *mut lxb_encoding_ctx_2022_jp_t = &raw mut (*ctx).u.iso_2022_jp;
@@ -5134,13 +5233,15 @@ pub unsafe fn lxb_encoding_decode_iso_2022_jp_single(
         }
     }
     return LXB_ENCODING_DECODE_CONTINUE as ::core::ffi::c_int as lxb_codepoint_t;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_10_single(
+pub fn lxb_encoding_decode_iso_8859_10_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh188 = *data;
         *data = (*data).offset(1);
@@ -5151,13 +5252,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_10_single(
     return lxb_encoding_single_index_iso_8859_10[(*fresh189 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_13_single(
+pub fn lxb_encoding_decode_iso_8859_13_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh190 = *data;
         *data = (*data).offset(1);
@@ -5168,13 +5271,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_13_single(
     return lxb_encoding_single_index_iso_8859_13[(*fresh191 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_14_single(
+pub fn lxb_encoding_decode_iso_8859_14_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh192 = *data;
         *data = (*data).offset(1);
@@ -5185,13 +5290,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_14_single(
     return lxb_encoding_single_index_iso_8859_14[(*fresh193 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_15_single(
+pub fn lxb_encoding_decode_iso_8859_15_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh194 = *data;
         *data = (*data).offset(1);
@@ -5202,13 +5309,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_15_single(
     return lxb_encoding_single_index_iso_8859_15[(*fresh195 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_16_single(
+pub fn lxb_encoding_decode_iso_8859_16_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh196 = *data;
         *data = (*data).offset(1);
@@ -5219,13 +5328,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_16_single(
     return lxb_encoding_single_index_iso_8859_16[(*fresh197 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_2_single(
+pub fn lxb_encoding_decode_iso_8859_2_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh198 = *data;
         *data = (*data).offset(1);
@@ -5236,13 +5347,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_2_single(
     return lxb_encoding_single_index_iso_8859_2[(*fresh199 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_3_single(
+pub fn lxb_encoding_decode_iso_8859_3_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh200 = *data;
         *data = (*data).offset(1);
@@ -5253,13 +5366,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_3_single(
     return lxb_encoding_single_index_iso_8859_3[(*fresh201 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_4_single(
+pub fn lxb_encoding_decode_iso_8859_4_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh202 = *data;
         *data = (*data).offset(1);
@@ -5270,13 +5385,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_4_single(
     return lxb_encoding_single_index_iso_8859_4[(*fresh203 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_5_single(
+pub fn lxb_encoding_decode_iso_8859_5_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh204 = *data;
         *data = (*data).offset(1);
@@ -5287,13 +5404,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_5_single(
     return lxb_encoding_single_index_iso_8859_5[(*fresh205 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_6_single(
+pub fn lxb_encoding_decode_iso_8859_6_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh206 = *data;
         *data = (*data).offset(1);
@@ -5304,13 +5423,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_6_single(
     return lxb_encoding_single_index_iso_8859_6[(*fresh207 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_7_single(
+pub fn lxb_encoding_decode_iso_8859_7_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh208 = *data;
         *data = (*data).offset(1);
@@ -5321,13 +5442,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_7_single(
     return lxb_encoding_single_index_iso_8859_7[(*fresh209 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_8_single(
+pub fn lxb_encoding_decode_iso_8859_8_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh210 = *data;
         *data = (*data).offset(1);
@@ -5338,13 +5461,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_8_single(
     return lxb_encoding_single_index_iso_8859_8[(*fresh211 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_iso_8859_8_i_single(
+pub fn lxb_encoding_decode_iso_8859_8_i_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh212 = *data;
         *data = (*data).offset(1);
@@ -5355,13 +5480,15 @@ pub unsafe fn lxb_encoding_decode_iso_8859_8_i_single(
     return lxb_encoding_single_index_iso_8859_8[(*fresh213 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_koi8_r_single(
+pub fn lxb_encoding_decode_koi8_r_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh214 = *data;
         *data = (*data).offset(1);
@@ -5372,13 +5499,15 @@ pub unsafe fn lxb_encoding_decode_koi8_r_single(
     return lxb_encoding_single_index_koi8_r[(*fresh215 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_koi8_u_single(
+pub fn lxb_encoding_decode_koi8_u_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh216 = *data;
         *data = (*data).offset(1);
@@ -5389,13 +5518,15 @@ pub unsafe fn lxb_encoding_decode_koi8_u_single(
     return lxb_encoding_single_index_koi8_u[(*fresh217 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_shift_jis_single(
+pub fn lxb_encoding_decode_shift_jis_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut byte: lxb_char_t = 0;
     let mut lead: lxb_char_t = 0;
     if (*ctx).u.lead != 0 as ::core::ffi::c_uint {
@@ -5481,6 +5612,7 @@ pub unsafe fn lxb_encoding_decode_shift_jis_single(
         *data = (*data).offset(-1);
     }
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
+    }
 }
 #[inline]
 fn lxb_encoding_decode_utf_16_single(
@@ -5576,27 +5708,32 @@ fn lxb_encoding_decode_utf_16_single(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_utf_16be_single(
+pub fn lxb_encoding_decode_utf_16be_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     return lxb_encoding_decode_utf_16_single(ctx, true_0 != 0, data, end);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_utf_16le_single(
+pub fn lxb_encoding_decode_utf_16le_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     return lxb_encoding_decode_utf_16_single(ctx, false_0 != 0, data, end);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_utf_8_single(
+pub fn lxb_encoding_decode_utf_8_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut current_block: u64;
     let mut needed: ::core::ffi::c_uint = 0;
     let mut ch: lxb_char_t = 0;
@@ -5777,12 +5914,14 @@ pub unsafe fn lxb_encoding_decode_utf_8_single(
             return LXB_ENCODING_DECODE_CONTINUE as ::core::ffi::c_int as lxb_codepoint_t;
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_valid_utf_8_single(
+pub extern "C" fn lxb_encoding_decode_valid_utf_8_single(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut p: *const lxb_char_t = *data;
     if (*p as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
@@ -5863,6 +6002,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_valid_utf_8_single(
         return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
     }
     return cp;
+    }
 }
 pub fn lxb_encoding_decode_valid_utf_8_single_reverse(
     mut end: *mut *const lxb_char_t,
@@ -5972,11 +6112,12 @@ pub extern "C" fn lxb_encoding_decode_utf_8_length(
     return crate::lexbor_core::decode_utf8_length(data);
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_gb18030_single(
+pub fn lxb_encoding_decode_gb18030_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     let mut current_block: u64;
     let mut pointer: uint32_t = 0;
     let mut first: lxb_char_t = 0;
@@ -6150,13 +6291,15 @@ pub unsafe fn lxb_encoding_decode_gb18030_single(
             * 10 as ::core::ffi::c_int + *fresh184 as ::core::ffi::c_int
         - 0x30 as ::core::ffi::c_int) as uint32_t;
     return lxb_encoding_decode_gb18030_range(pointer);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_macintosh_single(
+pub fn lxb_encoding_decode_macintosh_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh223 = *data;
         *data = (*data).offset(1);
@@ -6167,6 +6310,7 @@ pub unsafe fn lxb_encoding_decode_macintosh_single(
     return lxb_encoding_single_index_macintosh[(*fresh224 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
 pub fn lxb_encoding_decode_replacement_single(
@@ -6177,11 +6321,12 @@ pub fn lxb_encoding_decode_replacement_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1250_single(
+pub fn lxb_encoding_decode_windows_1250_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh225 = *data;
         *data = (*data).offset(1);
@@ -6192,13 +6337,15 @@ pub unsafe fn lxb_encoding_decode_windows_1250_single(
     return lxb_encoding_single_index_windows_1250[(*fresh226 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1251_single(
+pub fn lxb_encoding_decode_windows_1251_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh227 = *data;
         *data = (*data).offset(1);
@@ -6209,13 +6356,15 @@ pub unsafe fn lxb_encoding_decode_windows_1251_single(
     return lxb_encoding_single_index_windows_1251[(*fresh228 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1252_single(
+pub fn lxb_encoding_decode_windows_1252_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh229 = *data;
         *data = (*data).offset(1);
@@ -6226,13 +6375,15 @@ pub unsafe fn lxb_encoding_decode_windows_1252_single(
     return lxb_encoding_single_index_windows_1252[(*fresh230 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1253_single(
+pub fn lxb_encoding_decode_windows_1253_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh231 = *data;
         *data = (*data).offset(1);
@@ -6243,13 +6394,15 @@ pub unsafe fn lxb_encoding_decode_windows_1253_single(
     return lxb_encoding_single_index_windows_1253[(*fresh232 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1254_single(
+pub fn lxb_encoding_decode_windows_1254_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh233 = *data;
         *data = (*data).offset(1);
@@ -6260,13 +6413,15 @@ pub unsafe fn lxb_encoding_decode_windows_1254_single(
     return lxb_encoding_single_index_windows_1254[(*fresh234 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1255_single(
+pub fn lxb_encoding_decode_windows_1255_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh235 = *data;
         *data = (*data).offset(1);
@@ -6277,13 +6432,15 @@ pub unsafe fn lxb_encoding_decode_windows_1255_single(
     return lxb_encoding_single_index_windows_1255[(*fresh236 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1256_single(
+pub fn lxb_encoding_decode_windows_1256_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh237 = *data;
         *data = (*data).offset(1);
@@ -6294,13 +6451,15 @@ pub unsafe fn lxb_encoding_decode_windows_1256_single(
     return lxb_encoding_single_index_windows_1256[(*fresh238 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1257_single(
+pub fn lxb_encoding_decode_windows_1257_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh239 = *data;
         *data = (*data).offset(1);
@@ -6311,13 +6470,15 @@ pub unsafe fn lxb_encoding_decode_windows_1257_single(
     return lxb_encoding_single_index_windows_1257[(*fresh240 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_1258_single(
+pub fn lxb_encoding_decode_windows_1258_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh241 = *data;
         *data = (*data).offset(1);
@@ -6328,13 +6489,15 @@ pub unsafe fn lxb_encoding_decode_windows_1258_single(
     return lxb_encoding_single_index_windows_1258[(*fresh242 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_windows_874_single(
+pub fn lxb_encoding_decode_windows_874_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh243 = *data;
         *data = (*data).offset(1);
@@ -6345,13 +6508,15 @@ pub unsafe fn lxb_encoding_decode_windows_874_single(
     return lxb_encoding_single_index_windows_874[(*fresh244 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_x_mac_cyrillic_single(
+pub fn lxb_encoding_decode_x_mac_cyrillic_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh245 = *data;
         *data = (*data).offset(1);
@@ -6362,13 +6527,15 @@ pub unsafe fn lxb_encoding_decode_x_mac_cyrillic_single(
     return lxb_encoding_single_index_x_mac_cyrillic[(*fresh246 as ::core::ffi::c_int
             - 0x80 as ::core::ffi::c_int) as usize]
         .codepoint;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_encoding_decode_x_user_defined_single(
+pub fn lxb_encoding_decode_x_user_defined_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
+    unsafe {
     if (**data as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         let fresh247 = *data;
         *data = (*data).offset(1);
@@ -6378,4 +6545,5 @@ pub unsafe fn lxb_encoding_decode_x_user_defined_single(
     *data = (*data).offset(1);
     return (0xf780 as ::core::ffi::c_int + *fresh248 as ::core::ffi::c_int
         - 0x80 as ::core::ffi::c_int) as lxb_codepoint_t;
+    }
 }

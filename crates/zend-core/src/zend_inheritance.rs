@@ -10236,11 +10236,12 @@ fn zend_lazy_class_load(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_do_link_class(
+pub extern "C" fn zend_do_link_class(
     mut ce: *mut zend_class_entry,
     mut lc_parent_name: *mut zend_string,
     mut key: *const zend_string,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut parent: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut traits_and_interfaces: *mut *mut zend_class_entry =
@@ -11431,6 +11432,7 @@ pub unsafe extern "C" fn zend_do_link_class(
         }
     }
     return ce;
+    }
 }
 fn zend_can_early_bind(
     mut ce: *mut zend_class_entry,
@@ -11631,12 +11633,13 @@ fn register_early_bound_ce(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_try_early_bind(
+pub extern "C" fn zend_try_early_bind(
     mut ce: *mut zend_class_entry,
     mut parent_ce: *mut zend_class_entry,
     mut lcname: *mut zend_string,
     mut delayed_early_binding: *mut zval,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut status: inheritance_status = INHERITANCE_ERROR;
     let mut proto: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut orig_linking_class: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -11871,6 +11874,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
         return ce;
     }
     return ::core::ptr::null_mut::<zend_class_entry>();
+    }
 }
 use crate::zend_API::zend_do_inheritance as zend_do_inheritance;
 use php_zend_helpers::smart_str_falloc;

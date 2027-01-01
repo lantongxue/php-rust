@@ -303,22 +303,25 @@ fn lxb_css_selectors_state_pseudo_anb_begin(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function__undef(
+pub fn lxb_css_selectors_state_pseudo_class_function__undef(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_parser_fail(
         parser,
         LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_current(
+pub fn lxb_css_selectors_state_pseudo_class_function_current(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_complex_list
                ,
@@ -328,24 +331,28 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_current(
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_dir(
+pub fn lxb_css_selectors_state_pseudo_class_function_dir(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_parser_fail(
         parser,
         LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_has(
+pub fn lxb_css_selectors_state_pseudo_class_function_has(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_relative_list
                ,
@@ -355,13 +362,15 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_has(
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_is(
+pub fn lxb_css_selectors_state_pseudo_class_function_is(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_complex_list
                ,
@@ -371,24 +380,28 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_is(
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_lang(
+pub fn lxb_css_selectors_state_pseudo_class_function_lang(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_parser_fail(
         parser,
         LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_not(
+pub fn lxb_css_selectors_state_pseudo_class_function_not(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_complex_list
                ,
@@ -398,61 +411,75 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_not(
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_child(
+pub fn lxb_css_selectors_state_pseudo_class_function_nth_child(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_selectors_state_pseudo_of_begin(parser, token, ctx);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_col(
+pub fn lxb_css_selectors_state_pseudo_class_function_nth_col(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_last_child(
+pub fn lxb_css_selectors_state_pseudo_class_function_nth_last_child(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_selectors_state_pseudo_of_begin(parser, token, ctx);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_last_col(
+pub fn lxb_css_selectors_state_pseudo_class_function_nth_last_col(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_last_of_type(
+pub fn lxb_css_selectors_state_pseudo_class_function_nth_last_of_type(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_of_type(
+pub fn lxb_css_selectors_state_pseudo_class_function_nth_of_type(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
+    }
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_where(
+pub fn lxb_css_selectors_state_pseudo_class_function_where(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     lxb_css_parser_state_set(parser, Some(
             lxb_css_selectors_state_complex_list
                ,
@@ -462,6 +489,7 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_where(
         lxb_css_selector_list_t,
     >();
     return true_0 != 0;
+    }
 }
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_element_function__undef(
@@ -472,11 +500,12 @@ pub fn lxb_css_selectors_state_pseudo_element_function__undef(
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe fn lxb_css_selectors_state_pseudo_class_function_lexbor_contains(
+pub fn lxb_css_selectors_state_pseudo_class_function_lexbor_contains(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut selectors: *mut lxb_css_selectors_t = ::core::ptr::null_mut::<
         lxb_css_selectors_t,
@@ -622,6 +651,7 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_lexbor_contains(
             return lxb_css_parser_success(parser);
         }
     };
+    }
 }
 fn lxb_css_selectors_state_pseudo_anb(
     mut parser: *mut lxb_css_parser_t,

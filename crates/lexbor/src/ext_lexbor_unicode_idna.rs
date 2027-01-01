@@ -214,18 +214,22 @@ fn lxb_unicode_flush_count_set(uc: &mut lxb_unicode_normalizer_t, mut count: siz
     uc.flush_cp = count;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_unicode_idna_create() -> *mut lxb_unicode_idna_t {
+pub extern "C" fn lxb_unicode_idna_create() -> *mut lxb_unicode_idna_t {
+    unsafe {
     return lexbor_malloc(::core::mem::size_of::<lxb_unicode_idna_t>() as size_t)
         as *mut lxb_unicode_idna_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_unicode_idna_init(
+pub extern "C" fn lxb_unicode_idna_init(
     mut idna: *mut lxb_unicode_idna_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(idna.is_null()) {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     return lxb_unicode_normalizer_init(&raw mut (*idna).normalizer, LXB_UNICODE_NFC);
+    }
 }
 pub fn lxb_unicode_idna_clean(mut idna: *mut lxb_unicode_idna_t) {
     unsafe {
@@ -233,10 +237,11 @@ pub fn lxb_unicode_idna_clean(mut idna: *mut lxb_unicode_idna_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_unicode_idna_destroy(
+pub extern "C" fn lxb_unicode_idna_destroy(
     mut idna: *mut lxb_unicode_idna_t,
     mut self_destroy: bool,
 ) -> *mut lxb_unicode_idna_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(idna.is_null()) {
         return ::core::ptr::null_mut::<lxb_unicode_idna_t>();
     }
@@ -245,6 +250,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_destroy(
         return lexbor_free(idna as *mut ::core::ffi::c_void) as *mut lxb_unicode_idna_t;
     }
     return idna;
+    }
 }
 pub fn lxb_unicode_idna_realloc(
     mut buf: *mut lxb_codepoint_t,
@@ -625,7 +631,7 @@ fn lxb_unicode_idna_punycode_cb(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_unicode_idna_to_ascii(
+pub extern "C" fn lxb_unicode_idna_to_ascii(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
@@ -633,6 +639,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_ascii(
     mut ctx: *mut ::core::ffi::c_void,
     mut flags: lxb_unicode_idna_flag_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_unicode_idna_to_ascii_body(
         idna,
         data as *const ::core::ffi::c_void,
@@ -642,6 +649,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_ascii(
         flags,
         false_0 != 0,
     );
+    }
 }
 
 fn lxb_unicode_idna_to_ascii_body(
@@ -947,7 +955,7 @@ fn lxb_unicode_idna_validity_criteria_h(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_unicode_idna_to_unicode(
+pub extern "C" fn lxb_unicode_idna_to_unicode(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
@@ -955,6 +963,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_unicode(
     mut ctx: *mut ::core::ffi::c_void,
     mut flags: lxb_unicode_idna_flag_t,
 ) -> lxb_status_t {
+    unsafe {
     return lxb_unicode_idna_to_unicode_body(
         idna,
         data as *const ::core::ffi::c_void,
@@ -964,6 +973,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_unicode(
         flags,
         false_0 != 0,
     );
+    }
 }
 
 fn lxb_unicode_idna_to_unicode_body(

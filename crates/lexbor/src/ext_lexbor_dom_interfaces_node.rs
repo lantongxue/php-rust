@@ -698,11 +698,12 @@ pub fn lxb_dom_node_interface_create(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_interface_clone(
+pub extern "C" fn lxb_dom_node_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut node: *const lxb_dom_node_t,
     mut is_attr: bool,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut new: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     new = lxb_dom_node_interface_create(document);
     if php_zend_type_core::ptr_is_absent(new.is_null()) {
@@ -715,24 +716,28 @@ pub unsafe extern "C" fn lxb_dom_node_interface_clone(
             as *mut lxb_dom_node_t;
     }
     return new;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_interface_destroy(
+pub extern "C" fn lxb_dom_node_interface_destroy(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut doc: *mut lxb_dom_document_t = (*node).owner_document;
     if (*(*doc).node_cb).destroy.is_some() {
         (*(*doc).node_cb).destroy.expect("non-null function pointer")(node);
     }
     return lexbor_mraw_free((*doc).mraw, node as *mut ::core::ffi::c_void)
         as *mut lxb_dom_node_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_interface_copy(
+pub extern "C" fn lxb_dom_node_interface_copy(
     mut dst: *mut lxb_dom_node_t,
     mut src: *const lxb_dom_node_t,
     mut is_attr: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut from: *mut lxb_dom_document_t = ::core::ptr::null_mut::<
         lxb_dom_document_t,
     >();
@@ -841,19 +846,23 @@ pub unsafe extern "C" fn lxb_dom_node_interface_copy(
         (*dst).prefix = prefix as lxb_ns_prefix_id_t as uintptr_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_destroy(
+pub extern "C" fn lxb_dom_node_destroy(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     lxb_dom_node_remove(node);
     return lxb_dom_document_destroy_interface(node as *mut ::core::ffi::c_void)
         as *mut lxb_dom_node_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_destroy_deep(
+pub extern "C" fn lxb_dom_node_destroy_deep(
     mut root: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut tmp: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut node: *mut lxb_dom_node_t = root;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
@@ -876,20 +885,24 @@ pub unsafe extern "C" fn lxb_dom_node_destroy_deep(
         }
     }
     return ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_clone(
+pub extern "C" fn lxb_dom_node_clone(
     mut node: *mut lxb_dom_node_t,
     mut deep: bool,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     return lxb_dom_document_import_node((*node).owner_document, node, deep);
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_insert_child_wo_events(
+pub extern "C" fn lxb_dom_node_insert_child_wo_events(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*to).last_child.is_null()) {
         (*(*to).last_child).next = node;
     } else {
@@ -899,24 +912,28 @@ pub unsafe extern "C" fn lxb_dom_node_insert_child_wo_events(
     (*node).next = ::core::ptr::null_mut::<lxb_dom_node_t>();
     (*node).prev = (*to).last_child;
     (*to).last_child = node;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_insert_child(
+pub extern "C" fn lxb_dom_node_insert_child(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) {
+    unsafe {
     lxb_dom_node_insert_child_wo_events(to, node);
     if (*(*(*node).owner_document).node_cb).insert.is_some() {
         (*(*(*node).owner_document).node_cb)
             .insert
             .expect("non-null function pointer")(node);
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_insert_before_wo_events(
+pub extern "C" fn lxb_dom_node_insert_before_wo_events(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*to).prev.is_null()) {
         (*(*to).prev).next = node;
     } else if php_zend_type_core::ptr_is_present((*to).parent.is_null()) {
@@ -926,6 +943,7 @@ pub unsafe extern "C" fn lxb_dom_node_insert_before_wo_events(
     (*node).next = to;
     (*node).prev = (*to).prev;
     (*to).prev = node;
+    }
 }
 pub fn lxb_dom_node_insert_before(
     mut to: *mut lxb_dom_node_t,
@@ -1184,10 +1202,11 @@ pub fn lxb_dom_node_append_child(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_replace_all_spec(
+pub extern "C" fn lxb_dom_node_replace_all_spec(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_dom_exception_code_t {
+    unsafe {
     let mut child: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut next: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
     let mut code: lxb_dom_exception_code_t = LXB_DOM_EXCEPTION_ERR;
@@ -1201,6 +1220,7 @@ pub unsafe extern "C" fn lxb_dom_node_replace_all_spec(
         child = next;
     }
     return lxb_dom_node_append_child(parent, node);
+    }
 }
 pub fn lxb_dom_node_remove_spec(
     mut node: *mut lxb_dom_node_t,
@@ -1215,7 +1235,8 @@ pub fn lxb_dom_node_remove_spec(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_remove_wo_events(mut node: *mut lxb_dom_node_t) {
+pub extern "C" fn lxb_dom_node_remove_wo_events(mut node: *mut lxb_dom_node_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*node).parent.is_null()) {
         if (*(*node).parent).first_child == node {
             (*(*node).parent).first_child = (*node).next;
@@ -1233,15 +1254,18 @@ pub unsafe extern "C" fn lxb_dom_node_remove_wo_events(mut node: *mut lxb_dom_no
     (*node).parent = ::core::ptr::null_mut::<lxb_dom_node_t>();
     (*node).next = ::core::ptr::null_mut::<lxb_dom_node_t>();
     (*node).prev = ::core::ptr::null_mut::<lxb_dom_node_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_remove(mut node: *mut lxb_dom_node_t) {
+pub extern "C" fn lxb_dom_node_remove(mut node: *mut lxb_dom_node_t) {
+    unsafe {
     if (*(*(*node).owner_document).node_cb).remove.is_some() {
         (*(*(*node).owner_document).node_cb)
             .remove
             .expect("non-null function pointer")(node);
     }
     lxb_dom_node_remove_wo_events(node);
+    }
 }
 pub fn lxb_dom_node_replace_all(
     mut parent: *mut lxb_dom_node_t,
@@ -1256,11 +1280,12 @@ pub fn lxb_dom_node_replace_all(
     }
 }
 #[no_mangle]
-pub unsafe fn lxb_dom_node_simple_walk(
+pub fn lxb_dom_node_simple_walk(
     mut root: *mut lxb_dom_node_t,
     mut walker_cb: lxb_dom_node_simple_walker_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut action: lexbor_action_t = LEXBOR_ACTION_OK;
     let mut node: *mut lxb_dom_node_t = (*root).first_child;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
@@ -1284,6 +1309,7 @@ pub unsafe fn lxb_dom_node_simple_walk(
             }
             node = (*node).next;
         }
+    }
     }
 }
 #[inline]
@@ -1373,11 +1399,12 @@ fn lxb_dom_node_prepare_by(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_by_id(
+pub extern "C" fn lxb_dom_node_by_id(
     mut root: *mut lxb_dom_node_t,
     mut qualified_name: *const lxb_char_t,
     mut len: size_t,
 ) -> *mut lxb_dom_node_t {
+    unsafe {
     let mut ctx: lxb_dom_node_id_cb_ctx_t = lxb_dom_node_id_cb_ctx_t {
         node: ::core::ptr::null_mut::<lxb_dom_node_t>(),
         value: ::core::ptr::null::<lxb_char_t>(),
@@ -1395,6 +1422,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_id(
         &raw mut ctx as *mut ::core::ffi::c_void,
     );
     return ctx.node;
+    }
 }
 fn lxb_dom_node_by_id_cb(
     mut node: *mut lxb_dom_node_t,
@@ -1427,12 +1455,13 @@ fn lxb_dom_node_by_id_cb(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_by_tag_name(
+pub extern "C" fn lxb_dom_node_by_tag_name(
     mut root: *mut lxb_dom_node_t,
     mut collection: *mut lxb_dom_collection_t,
     mut qualified_name: *const lxb_char_t,
     mut len: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut cb_ctx: lxb_dom_node_cb_ctx_t = lxb_dom_node_cb_ctx {
         col: ::core::ptr::null_mut::<lxb_dom_collection_t>(),
@@ -1478,6 +1507,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_tag_name(
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
     return cb_ctx.status;
+    }
 }
 fn lxb_dom_node_by_tag_name_cb_all(
     mut node: *mut lxb_dom_node_t,
@@ -1524,12 +1554,13 @@ fn lxb_dom_node_by_tag_name_cb(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_by_class_name(
+pub extern "C" fn lxb_dom_node_by_class_name(
     mut root: *mut lxb_dom_node_t,
     mut collection: *mut lxb_dom_collection_t,
     mut class_name: *const lxb_char_t,
     mut len: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(class_name.is_null()) || php_zend_type_core::value_is_zero(len) {
         return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
@@ -1554,6 +1585,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_class_name(
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
     return cb_ctx.status;
+    }
 }
 fn lxb_dom_node_by_class_name_cb(
     mut node: *mut lxb_dom_node_t,
@@ -1653,7 +1685,7 @@ fn lxb_dom_node_by_class_name_cb(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_by_attr(
+pub extern "C" fn lxb_dom_node_by_attr(
     mut root: *mut lxb_dom_node_t,
     mut collection: *mut lxb_dom_collection_t,
     mut qualified_name: *const lxb_char_t,
@@ -1662,6 +1694,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr(
     mut value_len: size_t,
     mut case_insensitive: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut cb_ctx: lxb_dom_node_cb_ctx_t = lxb_dom_node_cb_ctx {
         col: ::core::ptr::null_mut::<lxb_dom_collection_t>(),
@@ -1707,9 +1740,10 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr(
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
     return cb_ctx.status;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_by_attr_begin(
+pub extern "C" fn lxb_dom_node_by_attr_begin(
     mut root: *mut lxb_dom_node_t,
     mut collection: *mut lxb_dom_collection_t,
     mut qualified_name: *const lxb_char_t,
@@ -1718,6 +1752,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_begin(
     mut value_len: size_t,
     mut case_insensitive: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut cb_ctx: lxb_dom_node_cb_ctx_t = lxb_dom_node_cb_ctx {
         col: ::core::ptr::null_mut::<lxb_dom_collection_t>(),
@@ -1763,9 +1798,10 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_begin(
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
     return cb_ctx.status;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_by_attr_end(
+pub extern "C" fn lxb_dom_node_by_attr_end(
     mut root: *mut lxb_dom_node_t,
     mut collection: *mut lxb_dom_collection_t,
     mut qualified_name: *const lxb_char_t,
@@ -1774,6 +1810,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_end(
     mut value_len: size_t,
     mut case_insensitive: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut cb_ctx: lxb_dom_node_cb_ctx_t = lxb_dom_node_cb_ctx {
         col: ::core::ptr::null_mut::<lxb_dom_collection_t>(),
@@ -1819,9 +1856,10 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_end(
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
     return cb_ctx.status;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_by_attr_contain(
+pub extern "C" fn lxb_dom_node_by_attr_contain(
     mut root: *mut lxb_dom_node_t,
     mut collection: *mut lxb_dom_collection_t,
     mut qualified_name: *const lxb_char_t,
@@ -1830,6 +1868,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_contain(
     mut value_len: size_t,
     mut case_insensitive: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut cb_ctx: lxb_dom_node_cb_ctx_t = lxb_dom_node_cb_ctx {
         col: ::core::ptr::null_mut::<lxb_dom_collection_t>(),
@@ -1875,6 +1914,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_contain(
         &raw mut cb_ctx as *mut ::core::ffi::c_void,
     );
     return cb_ctx.status;
+    }
 }
 fn lxb_dom_node_by_attr_cb(
     mut node: *mut lxb_dom_node_t,
@@ -2047,11 +2087,12 @@ fn lxb_dom_node_by_attr_cmp_contain_case(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_text_content_set(
+pub extern "C" fn lxb_dom_node_text_content_set(
     mut node: *mut lxb_dom_node_t,
     mut content: *const lxb_char_t,
     mut len: size_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     match (*node).type_0 as ::core::ffi::c_uint {
         11 | 1 => {
@@ -2092,6 +2133,7 @@ pub unsafe extern "C" fn lxb_dom_node_text_content_set(
         _ => return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t,
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 pub fn lxb_dom_node_host_including_inclusive_ancestor(

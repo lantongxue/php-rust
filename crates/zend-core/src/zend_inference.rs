@@ -2070,10 +2070,11 @@ fn zend_ssa_check_scc_var(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ssa_find_sccs(
+pub extern "C" fn zend_ssa_find_sccs(
     mut op_array: *const zend_op_array,
     mut ssa: *mut zend_ssa,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut index: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut stack: zend_worklist_stack = _zend_worklist_stack {
@@ -3110,12 +3111,14 @@ pub unsafe extern "C" fn zend_ssa_find_sccs(
         }
         _ => {}
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
+pub extern "C" fn zend_ssa_find_false_dependencies(
     mut op_array: *const zend_op_array,
     mut ssa: *mut zend_ssa,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut ssa_vars: *mut zend_ssa_var = (*ssa).vars;
     let mut ssa_ops: *mut zend_ssa_op = (*ssa).ops;
@@ -3501,6 +3504,7 @@ pub unsafe extern "C" fn zend_ssa_find_false_dependencies(
         }
         _ => {}
     };
+    }
 }
 fn minOR(
     mut a: zend_ulong,
@@ -5669,7 +5673,7 @@ fn zend_inference_calc_range(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_inference_propagate_range(
+pub extern "C" fn zend_inference_propagate_range(
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
     mut opline: *const zend_op,
@@ -5677,6 +5681,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
     mut var: ::core::ffi::c_int,
     mut tmp: *mut zend_ssa_range,
 ) -> bool {
+    unsafe {
     (*tmp).underflow = false;
     (*tmp).overflow = false;
     let mut current_block_218: u64;
@@ -6907,6 +6912,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
         _ => {}
     }
     return false;
+    }
 }
 fn zend_inference_init_range(
     mut op_array: *const zend_op_array,
@@ -11275,7 +11281,8 @@ fn emit_type_narrowing_warning(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_array_type_info(mut zv: *const zval) -> uint32_t {
+pub extern "C" fn zend_array_type_info(mut zv: *const zval) -> uint32_t {
+    unsafe {
     let mut ht: *mut HashTable = (*zv).value.arr as *mut HashTable;
     let mut tmp: uint32_t = MAY_BE_ARRAY as uint32_t;
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -11416,6 +11423,7 @@ pub unsafe extern "C" fn zend_array_type_info(mut zv: *const zval) -> uint32_t {
         }
     }
     return tmp;
+    }
 }
 #[no_mangle]
 pub extern "C" fn zend_array_element_type(
@@ -12388,18 +12396,21 @@ fn zend_convert_type(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_fetch_arg_info_type(
+pub extern "C" fn zend_fetch_arg_info_type(
     mut script: *const zend_script,
     mut arg_info: *const zend_arg_info,
     mut pce: *mut *mut zend_class_entry,
 ) -> uint32_t {
+    unsafe {
     return zend_convert_type(script, (*arg_info).type_0, pce);
+    }
 }
-unsafe fn lookup_prop_info(
+fn lookup_prop_info(
     mut ce: *const zend_class_entry,
     mut name: *mut zend_string,
     mut scope: *mut zend_class_entry,
 ) -> *const zend_property_info {
+    unsafe {
     let mut prop_info: *const zend_property_info = ::core::ptr::null::<
         zend_property_info,
     >();
@@ -12451,6 +12462,7 @@ unsafe fn lookup_prop_info(
         _ => return prop_info,
     }
     return ::core::ptr::null::<zend_property_info>();
+    }
 }
 fn zend_fetch_prop_info(
     mut op_array: *const zend_op_array,
@@ -39459,7 +39471,7 @@ fn _zend_update_type_info(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_update_type_info(
+pub extern "C" fn zend_update_type_info(
     mut op_array: *const zend_op_array,
     mut ssa: *mut zend_ssa,
     mut script: *const zend_script,
@@ -39468,6 +39480,7 @@ pub unsafe extern "C" fn zend_update_type_info(
     mut ssa_opcodes: *mut *const zend_op,
     mut optimization_level: zend_long,
 ) -> zend_result {
+    unsafe {
     return _zend_update_type_info(
         op_array,
         ssa,
@@ -39479,6 +39492,7 @@ pub unsafe extern "C" fn zend_update_type_info(
         optimization_level,
         false,
     );
+    }
 }
 fn get_class_entry_rank(mut ce: *mut zend_class_entry) -> uint32_t {
     unsafe {
@@ -41400,11 +41414,12 @@ pub fn zend_get_return_info_from_signature_only(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_init_func_return_info(
+pub extern "C" fn zend_init_func_return_info(
     mut op_array: *const zend_op_array,
     mut script: *const zend_script,
     mut ret: *mut zend_ssa_var_info,
 ) {
+    unsafe {
     let mut tmp_range: zend_ssa_range = _zend_ssa_range {
         min: 0 as zend_long,
         max: 0 as zend_long,
@@ -41422,6 +41437,7 @@ pub unsafe extern "C" fn zend_init_func_return_info(
     (*ret).set_is_instanceof(is_instanceof as bool);
     (*ret).range = tmp_range;
     (*ret).set_has_range((false) as bool);
+    }
 }
 fn zend_func_return_info(
     mut op_array: *const zend_op_array,
@@ -42889,13 +42905,14 @@ fn zend_mark_cv_references(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ssa_inference(
+pub extern "C" fn zend_ssa_inference(
     mut arena: *mut *mut zend_arena,
     mut op_array: *const zend_op_array,
     mut script: *const zend_script,
     mut ssa: *mut zend_ssa,
     mut optimization_level: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut ssa_var_info: *mut zend_ssa_var_info = ::core::ptr::null_mut::<
         zend_ssa_var_info,
     >();
@@ -42987,11 +43004,12 @@ pub unsafe extern "C" fn zend_ssa_inference(
         _ => return FAILURE,
     }
     return SUCCESS;
+    }
 }
 pub const MAY_BE_THROWING_KEY: ::core::ffi::c_int = MAY_BE_NULL | MAY_BE_DOUBLE
     | MAY_BE_ARRAY | MAY_BE_OBJECT | MAY_BE_RESOURCE;
 #[no_mangle]
-pub unsafe extern "C" fn zend_may_throw_ex(
+pub extern "C" fn zend_may_throw_ex(
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
     mut op_array: *const zend_op_array,
@@ -42999,6 +43017,7 @@ pub unsafe extern "C" fn zend_may_throw_ex(
     mut t1: uint32_t,
     mut t2: uint32_t,
 ) -> bool {
+    unsafe {
     let mut current_block_11: u64;
     if (*opline).op1_type as ::core::ffi::c_int == IS_CV {
         current_block_11 = 18088007599891946824;
@@ -44378,14 +44397,16 @@ pub unsafe extern "C" fn zend_may_throw_ex(
                         as uint32_t != 0;
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_may_throw(
+pub extern "C" fn zend_may_throw(
     mut opline: *const zend_op,
     mut ssa_op: *const zend_ssa_op,
     mut op_array: *const zend_op_array,
     mut ssa: *const zend_ssa,
 ) -> bool {
+    unsafe {
     return zend_may_throw_ex(
         opline,
         ssa_op,
@@ -44394,6 +44415,7 @@ pub unsafe extern "C" fn zend_may_throw(
         _ssa_op1_info(op_array, ssa, opline, ssa_op),
         _ssa_op2_info(op_array, ssa, opline, ssa_op),
     );
+    }
 }
 #[inline]
 fn zend_worklist_stack_push(

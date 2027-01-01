@@ -697,13 +697,14 @@ pub fn zend_register_bool_constant(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_register_long_constant(
+pub extern "C" fn zend_register_long_constant(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut lval: zend_long,
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
+    unsafe {
     if fast_registration() {
         return fast_existing_constant(name, name_len);
     }
@@ -728,6 +729,7 @@ pub unsafe extern "C" fn zend_register_long_constant(
         crate::zend_type_core::const_flags_persistent_arg(flags),
     ) as *mut zend_string;
     return zend_register_constant(&raw mut c);
+    }
 }
 pub fn zend_register_double_constant(
     mut name: *const ::core::ffi::c_char,

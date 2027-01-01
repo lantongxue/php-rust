@@ -318,9 +318,10 @@ pub fn lxb_css_syntax_parser_run(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_parser_token(
+pub extern "C" fn lxb_css_syntax_parser_token(
     mut parser: *mut lxb_css_parser_t,
 ) -> *const lxb_css_syntax_token_t {
+    unsafe {
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<
         lxb_css_syntax_token_t,
     >();
@@ -330,6 +331,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_token(
         return lxb_css_syntax_parser_failed(&mut *(parser), (*(*parser).tkz).status);
     }
     return (*rule).phase.expect("non-null function pointer")(parser, token, rule);
+    }
 }
 pub fn lxb_css_syntax_parser_token_wo_ws(
     mut parser: *mut lxb_css_parser_t,
@@ -351,20 +353,23 @@ pub fn lxb_css_syntax_parser_token_wo_ws(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_parser_consume(
+pub extern "C" fn lxb_css_syntax_parser_consume(
     mut parser: *mut lxb_css_parser_t,
 ) {
+    unsafe {
     if !(*(*parser).rules).skip_consume {
         lxb_css_syntax_token_consume((*parser).tkz);
     }
+    }
 }
-pub unsafe fn lxb_css_syntax_parser_list_rules_push(
+pub fn lxb_css_syntax_parser_list_rules_push(
     mut parser: *mut lxb_css_parser_t,
     mut cb_rules: *const lxb_css_syntax_cb_list_rules_t,
     mut back: lxb_css_parser_state_f,
     mut ctx: *mut ::core::ffi::c_void,
     mut stop: lxb_css_syntax_token_type_t,
 ) -> *mut lxb_css_syntax_rule_t {
+    unsafe {
     let mut rule: *mut lxb_css_syntax_rule_t = ::core::ptr::null_mut::<
         lxb_css_syntax_rule_t,
     >();
@@ -407,6 +412,7 @@ pub unsafe fn lxb_css_syntax_parser_list_rules_push(
         failed: false,
     };
     return rule;
+    }
 }
 pub fn lxb_css_syntax_parser_at_rule_push(
     mut parser: *mut lxb_css_parser_t,

@@ -344,10 +344,11 @@ fn lxb_encoding_data_encoding(data: &lxb_encoding_data_t) -> lxb_encoding_t {
     return data.encoding;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_data_by_pre_name(
+pub extern "C" fn lxb_encoding_data_by_pre_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_encoding_data_t {
+    unsafe {
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     if php_zend_type_core::value_is_zero(length) {
@@ -387,6 +388,7 @@ pub unsafe extern "C" fn lxb_encoding_data_by_pre_name(
         return ::core::ptr::null::<lxb_encoding_data_t>();
     }
     return (*entry).value as *const lxb_encoding_data_t;
+    }
 }
 
 
@@ -395,10 +397,11 @@ pub unsafe extern "C" fn lxb_encoding_data_by_pre_name(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_data_by_name(
+pub extern "C" fn lxb_encoding_data_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
 ) -> *const lxb_encoding_data_t {
+    unsafe {
     let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
     if php_zend_type_core::value_is_zero(length) {
         return ::core::ptr::null::<lxb_encoding_data_t>();
@@ -412,11 +415,13 @@ pub unsafe extern "C" fn lxb_encoding_data_by_name(
         return ::core::ptr::null::<lxb_encoding_data_t>();
     }
     return (*entry).value as *const lxb_encoding_data_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_data(
+pub extern "C" fn lxb_encoding_data(
     mut encoding: lxb_encoding_t,
 ) -> *const lxb_encoding_data_t {
+    unsafe {
     if encoding as ::core::ffi::c_uint
         >= LXB_ENCODING_LAST_ENTRY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -424,6 +429,7 @@ pub unsafe extern "C" fn lxb_encoding_data(
     }
     return (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
         .offset(encoding as isize) as *const lxb_encoding_data_t;
+    }
 }
 
 

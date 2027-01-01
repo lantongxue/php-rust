@@ -806,11 +806,12 @@ pub fn lxb_css_rule_list_destroy(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_rule_list_serialize(
+pub extern "C" fn lxb_css_rule_list_serialize(
     mut list: *const lxb_css_rule_list_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut rule: *mut lxb_css_rule_t = ::core::ptr::null_mut::<lxb_css_rule_t>();
     static nl_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"\n\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
@@ -843,12 +844,14 @@ pub unsafe extern "C" fn lxb_css_rule_list_serialize(
         rule = (*rule).next;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_rule_at_destroy(
+pub extern "C" fn lxb_css_rule_at_destroy(
     mut at: *mut lxb_css_rule_at_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_at_t {
+    unsafe {
     let mut memory: *mut lxb_css_memory_t = (*(at as *mut lxb_css_rule_t)).memory;
     match (*at).type_0 {
         0 => {
@@ -879,6 +882,7 @@ pub unsafe extern "C" fn lxb_css_rule_at_destroy(
             as *mut lxb_css_rule_at_t;
     }
     return at;
+    }
 }
 pub fn lxb_css_rule_at_serialize(
     mut at: *const lxb_css_rule_at_t,
@@ -948,10 +952,11 @@ pub fn lxb_css_rule_at_serialize(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_rule_style_destroy(
+pub extern "C" fn lxb_css_rule_style_destroy(
     mut style: *mut lxb_css_rule_style_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_style_t {
+    unsafe {
     let mut memory: *mut lxb_css_memory_t = (*(style as *mut lxb_css_rule_t)).memory;
     lxb_css_selector_list_destroy((*style).selector);
     lxb_css_rule_declaration_list_destroy((*style).declarations, true_0 != 0);
@@ -964,6 +969,7 @@ pub unsafe extern "C" fn lxb_css_rule_style_destroy(
             as *mut lxb_css_rule_style_t;
     }
     return style;
+    }
 }
 pub fn lxb_css_rule_style_serialize(
     mut style: *const lxb_css_rule_style_t,
@@ -1181,10 +1187,11 @@ pub fn lxb_css_rule_declaration_list_serialize(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_rule_declaration_destroy(
+pub extern "C" fn lxb_css_rule_declaration_destroy(
     mut declr: *mut lxb_css_rule_declaration_t,
     mut self_destroy: bool,
 ) -> *mut lxb_css_rule_declaration_t {
+    unsafe {
     let mut memory: *mut lxb_css_memory_t = (*(declr as *mut lxb_css_rule_t)).memory;
     if php_zend_type_core::ptr_is_present((*declr).u.user.is_null()) {
         (*declr).u.user = lxb_css_property_destroy(
@@ -1199,6 +1206,7 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_destroy(
             as *mut lxb_css_rule_declaration_t;
     }
     return declr;
+    }
 }
 pub fn lxb_css_rule_declaration_serialize(
     mut declaration: *const lxb_css_rule_declaration_t,

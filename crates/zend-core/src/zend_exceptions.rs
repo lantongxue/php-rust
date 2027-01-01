@@ -2546,11 +2546,12 @@ fn zend_throw_exception_zstr(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_throw_exception(
+pub extern "C" fn zend_throw_exception(
     mut exception_ce: *mut zend_class_entry,
     mut message: *const ::core::ffi::c_char,
     mut code: zend_long,
 ) -> *mut zend_object {
+    unsafe {
     let mut msg_str: *mut zend_string = if crate::zend_type_core::throw_make_message(crate::zend_type_core::ptr_is_present(message.is_null())) {
         zend_string_init(message, strlen(message), false) as *mut zend_string
     } else {
@@ -2561,6 +2562,7 @@ pub unsafe extern "C" fn zend_throw_exception(
         zend_string_release(msg_str as *mut zend_string);
     }
     return ex;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_throw_exception_ex(
@@ -2584,12 +2586,13 @@ pub unsafe extern "C" fn zend_throw_exception_ex(
     return obj;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_throw_error_exception(
+pub extern "C" fn zend_throw_error_exception(
     mut exception_ce: *mut zend_class_entry,
     mut message: *mut zend_string,
     mut code: zend_long,
     mut severity: ::core::ffi::c_int,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut zend_object = zend_throw_exception_zstr(exception_ce, message, code);
     if crate::zend_type_core::throw_error_update_severity(
         crate::zend_type_core::ptr_is_present(exception_ce.is_null()),
@@ -2613,6 +2616,7 @@ pub unsafe extern "C" fn zend_throw_error_exception(
         );
     }
     return obj;
+    }
 }
 unsafe extern "C" fn zend_error_va(
     mut type_0: ::core::ffi::c_int,
