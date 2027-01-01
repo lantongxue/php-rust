@@ -114,9 +114,10 @@ use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lxb_dom_node_destroy, lxb_dom
 use php_lexbor_helpers::lxb_html_document_original_ref;
 #[no_mangle]
 
-pub unsafe fn lxb_html_element_interface_create(
+pub fn lxb_html_element_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_element_t {
+    unsafe {
     let mut element: *mut lxb_html_element_t = ::core::ptr::null_mut::<
         lxb_html_element_t,
     >();
@@ -131,6 +132,7 @@ pub unsafe fn lxb_html_element_interface_create(
     (*node).owner_document = lxb_html_document_original_ref(document);
     (*node).type_0 = LXB_DOM_NODE_TYPE_ELEMENT;
     return element;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_element_interface_destroy(

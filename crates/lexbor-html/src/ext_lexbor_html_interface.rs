@@ -6454,10 +6454,11 @@ pub unsafe extern "C" fn lxb_html_interface_create(
     (*node).ns = ns as uintptr_t;
     return node as *mut ::core::ffi::c_void;
 }
-pub unsafe fn lxb_html_interface_clone(
+pub fn lxb_html_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut intrfc: *const ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut node: *const lxb_dom_node_t = intrfc as *const lxb_dom_node_t;
     if php_zend_type_core::ptr_is_absent(document.is_null()) {
         document = (*node).owner_document;
@@ -6504,6 +6505,7 @@ pub unsafe fn lxb_html_interface_clone(
                 as *mut ::core::ffi::c_void;
         }
     };
+    }
 }
 unsafe fn lxb_html_interface_clone_element(
     mut document: *mut lxb_dom_document_t,
@@ -6526,9 +6528,10 @@ unsafe fn lxb_html_interface_clone_element(
     }
     return new;
 }
-pub unsafe fn lxb_html_interface_destroy(
+pub fn lxb_html_interface_destroy(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(intrfc.is_null()) {
         return NULL as *mut ::core::ffi::c_void;
     }
@@ -6580,4 +6583,5 @@ pub unsafe fn lxb_html_interface_destroy(
         }
         _ => return NULL as *mut ::core::ffi::c_void,
     };
+    }
 }

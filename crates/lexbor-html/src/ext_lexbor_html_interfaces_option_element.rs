@@ -409,9 +409,10 @@ use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lxb_dom_element_attr_by_id, l
 use php_lexbor_helpers::lxb_html_document_original_ref;
 #[no_mangle]
 
-pub unsafe fn lxb_html_option_element_interface_create(
+pub fn lxb_html_option_element_interface_create(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_html_option_element_t {
+    unsafe {
     let mut element: *mut lxb_html_option_element_t = ::core::ptr::null_mut::<
         lxb_html_option_element_t,
     >();
@@ -426,6 +427,7 @@ pub unsafe fn lxb_html_option_element_interface_create(
     (*node).owner_document = lxb_html_document_original_ref(document);
     (*node).type_0 = LXB_DOM_NODE_TYPE_ELEMENT;
     return element;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_option_element_interface_destroy(
@@ -469,13 +471,15 @@ pub unsafe extern "C" fn lxb_html_option_maybe_clone_to_selectedcontent(
     }
     return lxb_html_selectedcontent_clone_option(sel_content, option);
 }
-pub unsafe fn lxb_html_option_element_selectedness(
+pub fn lxb_html_option_element_selectedness(
     mut option: *mut lxb_html_option_element_t,
 ) -> bool {
+    unsafe {
     let mut selected: *mut lxb_dom_attr_t = ::core::ptr::null_mut::<lxb_dom_attr_t>();
     selected = lxb_dom_element_attr_by_id(
         option as *mut lxb_dom_element_t,
         LXB_DOM_ATTR_SELECTED as ::core::ffi::c_int as lxb_dom_attr_id_t,
     );
     return php_zend_type_core::ptr_is_present(selected.is_null());
+    }
 }

@@ -420,11 +420,12 @@ unsafe fn lxb_html_encoding_meta(
     }
     return data;
 }
-pub unsafe fn lxb_html_encoding_content(
+pub fn lxb_html_encoding_content(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut name_end: *mut *const lxb_char_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut current_block: u64;
     let mut name: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     loop {
@@ -508,6 +509,7 @@ pub unsafe fn lxb_html_encoding_content(
     }
     *name_end = data;
     return name;
+    }
 }
 unsafe fn lxb_html_get_attribute(
     mut data: *const lxb_char_t,
