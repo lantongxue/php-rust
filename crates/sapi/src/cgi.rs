@@ -73,7 +73,8 @@ unsafe fn user_config_cache_entry_dtor(el: *mut crate::zend_hash::zval) {
 /// in the static above; the cache hash inits here. Once per
 /// process (the harness calls it before registering the ini
 /// table, like readline's globals init).
-pub unsafe fn cgi_globals_ctor() {
+pub fn cgi_globals_ctor() {
+    unsafe {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
         crate::zend_hash::_zend_hash_init(
@@ -83,6 +84,7 @@ pub unsafe fn cgi_globals_ctor() {
             true,
         );
     });
+    }
 }
 
 /// The cgi-fcgi ini table (cgi_main.c:1569-1583). modifiable:
@@ -192,20 +194,26 @@ pub static CGI_INI_ENTRIES: php_zend_helpers::SyncStatic<[crate::zend_ini::zend_
 pub static FCGI_REQUEST: php_zend_helpers::SyncCell<*mut crate::main_fastcgi::fcgi_request> = php_zend_helpers::SyncCell::new(std::ptr::null_mut());
 pub static FCGI_PARENT: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true);
 
-pub unsafe fn set_fcgi_request(
+pub fn set_fcgi_request(
     req: *mut crate::main_fastcgi::fcgi_request,
 ) {
+    unsafe {
     FCGI_REQUEST.set(req);
+    }
 }
-pub unsafe fn set_fcgi_parent(parent: bool) {
+pub fn set_fcgi_parent(parent: bool) {
+    unsafe {
     FCGI_PARENT.set(parent);
+    }
 }
 /// fcgi_is_fastcgi() (main/fastcgi.c): a listening socket on
 /// stdin, or fcgi_listen() has run. The driver calls this at
 /// startup exactly like cgi_main.c main, so the init (stdin
 /// probe + signal setup) has happened before any callback.
-pub unsafe fn is_fastcgi() -> bool {
+pub fn is_fastcgi() -> bool {
+    unsafe {
     crate::main_fastcgi::fcgi_is_fastcgi() != 0
+    }
 }
 fn fcgi_request() -> *mut crate::main_fastcgi::fcgi_request {
     unsafe { FCGI_REQUEST.get() }
@@ -244,9 +252,10 @@ pub fn fcgi_ub_write(bytes: &[u8]) -> bool {
 }
 
 /// sapi_fcgi_flush (cgi_main.c:356-366).
-pub unsafe fn sapi_fcgi_flush(
+pub fn sapi_fcgi_flush(
     server_context: *mut c_void,
 ) {
+    unsafe {
     let request =
         server_context as *mut crate::main_fastcgi::fcgi_request;
     if !FCGI_PARENT.get() && crate::zend_type_core::ptr_is_present(request.is_null()) {
@@ -255,13 +264,15 @@ pub unsafe fn sapi_fcgi_flush(
             crate::main_main::php_handle_aborted_connection();
         }
     }
+    }
 }
 
 /// sapi_fcgi_read_post (cgi_main.c:505-526).
-pub unsafe fn sapi_fcgi_read_post(
+pub fn sapi_fcgi_read_post(
     buffer: *mut c_char,
     count_bytes: usize,
 ) -> usize {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     let request =
         (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
@@ -284,14 +295,16 @@ pub unsafe fn sapi_fcgi_read_post(
         read_bytes += tmp as usize;
     }
     read_bytes
+    }
 }
 
 /// sapi_fcgi_getenv (cgi_main.c:571-596, non-Windows): the
 /// FastCGI params first, then the regular environment.
-pub unsafe fn sapi_fcgi_getenv(
+pub fn sapi_fcgi_getenv(
     name: *const c_char,
     name_len: usize,
 ) -> *mut c_char {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     let request =
         (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
@@ -304,10 +317,12 @@ pub unsafe fn sapi_fcgi_getenv(
         return ret;
     }
     libc::getenv(name)
+    }
 }
 
 /// sapi_fcgi_read_cookies (cgi_main.c:648-653).
-pub unsafe fn sapi_fcgi_read_cookies() -> *mut c_char {
+pub fn sapi_fcgi_read_cookies() -> *mut c_char {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     let request =
         (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
@@ -316,16 +331,23 @@ pub unsafe fn sapi_fcgi_read_cookies() -> *mut c_char {
         b"HTTP_COOKIE\0".as_ptr() as *const c_char,
         11,
     )
+    }
 }
 
-pub unsafe fn check_shebang_line() -> bool {
+pub fn check_shebang_line() -> bool {
+    unsafe {
     (*CGI_GLOBALS.as_ptr()).check_shebang_line
+    }
 }
-pub unsafe fn force_redirect() -> bool {
+pub fn force_redirect() -> bool {
+    unsafe {
     (*CGI_GLOBALS.as_ptr()).force_redirect
+    }
 }
-pub unsafe fn redirect_status_env() -> *mut c_char {
+pub fn redirect_status_env() -> *mut c_char {
+    unsafe {
     (*CGI_GLOBALS.as_ptr()).redirect_status_env
+    }
 }
 
 /// PHPWRITE_H (main/php_output.h:159): unbuffered output write.
@@ -401,9 +423,10 @@ const SAPI_CGI_MAX_HEADER_LENGTH: usize = 1024;
 /// bug80849 201 + 1014 A's case); the header list then prints
 /// with the first Status: line winning (ignore_status), and a
 /// 304 response drops Content-Type.
-pub unsafe fn sapi_cgi_send_headers(
+pub fn sapi_cgi_send_headers(
     sapi_headers: *mut sapi_headers_struct,
 ) -> c_int {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     let mut ignore_status = false;
     let mut response_status = (*sg).sapi_headers.http_response_code;
@@ -541,25 +564,29 @@ pub unsafe fn sapi_cgi_send_headers(
     phpwrite_h(b"\r\n");
     // SAPI_HEADER_SENT_SUCCESSFULLY
     1
+    }
 }
 
 /// sapi_cgi_flush (cgi_main.c:351-356): fflush(stdout); on EOF
 /// the connection counts as aborted. The harness streams script
 /// output to the real stdout already, so this is the C fflush.
-pub unsafe fn sapi_cgi_flush(_server_context: *mut c_void) {
+pub fn sapi_cgi_flush(_server_context: *mut c_void) {
+    unsafe {
     use std::io::Write;
     let _ = std::io::stdout().flush();
     if libc::fflush(std::ptr::null_mut()) == libc::EOF {
         crate::main_main::php_handle_aborted_connection();
     }
+    }
 }
 
 /// sapi_cgi_read_post (cgi_main.c:486-510): read(STDIN) bounded
 /// by the remaining content_length.
-pub unsafe fn sapi_cgi_read_post(
+pub fn sapi_cgi_read_post(
     buffer: *mut c_char,
     count_bytes: usize,
 ) -> usize {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     let remaining =
         ((*sg).request_info.content_length - (*sg).read_post_bytes)
@@ -578,14 +605,17 @@ pub unsafe fn sapi_cgi_read_post(
         read_bytes += tmp as usize;
     }
     read_bytes
+    }
 }
 
 /// sapi_cgi_getenv (cgi_main.c:545-552, non-Windows).
-pub unsafe fn sapi_cgi_getenv(
+pub fn sapi_cgi_getenv(
     name: *const c_char,
     _name_len: usize,
 ) -> *mut c_char {
+    unsafe {
     libc::getenv(name)
+    }
 }
 
 /// _sapi_cgi_putenv (cgi_main.c:576-603, HAVE_SETENV +
@@ -606,17 +636,20 @@ unsafe fn sapi_cgi_putenv(
 }
 
 /// sapi_cgi_read_cookies (cgi_main.c:605-608).
-pub unsafe fn sapi_cgi_read_cookies() -> *mut c_char {
+pub fn sapi_cgi_read_cookies() -> *mut c_char {
+    unsafe {
     libc::getenv(b"HTTP_COOKIE\0".as_ptr() as *const c_char)
+    }
 }
 
 /// sapi_cgi_log_message (cgi_main.c:756-780): under FastCGI
 /// with fastcgi.logging, the message goes to the client as an
 /// FCGI_STDERR record; otherwise fprintf(stderr, "%s\n", ...).
-pub unsafe fn sapi_cgi_log_message(
+pub fn sapi_cgi_log_message(
     message: *const c_char,
     _syslog_type: c_int,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent(message.is_null()) {
         return;
     }
@@ -644,6 +677,7 @@ pub unsafe fn sapi_cgi_log_message(
         "{}",
         std::ffi::CStr::from_ptr(message).to_string_lossy()
     );
+    }
 }
 
 /// The original php_import_environment_variables.get(), saved before
@@ -766,19 +800,22 @@ unsafe fn cgi_php_load_env_var(
 
 /// Install the CGI import override (cgi_main.c:1978-1980). The
 /// harness calls this in CGI mode before php_hash_environment.
-pub unsafe fn install_import_env_override() {
+pub fn install_import_env_override() {
+    unsafe {
     if ORIG_IMPORT_ENV.is_none() {
         ORIG_IMPORT_ENV = php_zend_helpers::transmute_const(crate::main_variables::php_import_environment_variables.get());
     }
     crate::main_variables::php_import_environment_variables.set(Some(cgi_import_environment_variables));
+    }
 }
 
 /// sapi_cgi_register_variables (cgi_main.c:649-753): import the
 /// environment, then register PHP_SELF (request_uri + PATH_INFO
 /// under fix_pathinfo, request_uri alone otherwise).
-pub unsafe fn sapi_cgi_register_variables(
+pub fn sapi_cgi_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
+    unsafe {
     if let Some(import_env) =
         crate::main_variables::php_import_environment_variables.get()
     {
@@ -850,6 +887,7 @@ pub unsafe fn sapi_cgi_register_variables(
             len,
             std::mem::transmute(track_vars_array),
         );
+    }
     }
 }
 
@@ -969,7 +1007,8 @@ unsafe fn php_cgi_ini_activate_user_config(
 /// sapi_cgi_activate (cgi_main.c:865-940): per-host config,
 /// per-dir config and .user.ini activation. FAILURE (-1) when
 /// path_translated is NULL (sapi_activate ignores the result).
-pub unsafe fn sapi_cgi_activate() -> c_int {
+pub fn sapi_cgi_activate() -> c_int {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     if crate::zend_type_core::ptr_is_absent((*sg).request_info.path_translated.is_null()) {
         return -1;
@@ -1053,6 +1092,7 @@ pub unsafe fn sapi_cgi_activate() -> c_int {
         }
     }
     0
+    }
 }
 
 /// sapi_cgi_deactivate (cgi_main.c:950-968): flush only when
@@ -1063,7 +1103,8 @@ pub unsafe fn sapi_cgi_activate() -> c_int {
 /// keep-alive); plain CGI fflushes stdout. The driver calls
 /// this at request end through sapi_deactivate_module, like
 /// C's php_request_shutdown.
-pub unsafe fn sapi_cgi_deactivate() -> c_int {
+pub fn sapi_cgi_deactivate() -> c_int {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     if (*sg).sapi_started {
         if is_fastcgi() {
@@ -1081,6 +1122,7 @@ pub unsafe fn sapi_cgi_deactivate() -> c_int {
         }
     }
     0
+    }
 }
 
 /// is_valid_path (cgi_main.c:1120-1148): refuse ".." components.
@@ -1165,9 +1207,10 @@ unsafe fn putenv_c(
 /// extraction. Runs after module startup (the ini values it
 /// reads are registered) and before request startup. Plain
 /// CGI passes a NULL request (fcgi_has_env(NULL) is 0).
-pub unsafe fn init_request_info(
+pub fn init_request_info(
     request: *mut crate::main_fastcgi::fcgi_request,
 ) {
+    unsafe {
     let sg = sapi_globals.as_ptr();
     let has_env =
         crate::main_fastcgi::fcgi_has_env(request) != 0;
@@ -1473,6 +1516,7 @@ pub unsafe fn init_request_info(
 
     let auth = getenv_c(request, has_env, b"HTTP_AUTHORIZATION\0");
     crate::main_main::php_handle_auth_data(auth);
+    }
 }
 
 /// PHP_FUNCTION(apache_child_terminate) (cgi_main.c:1564-1573):

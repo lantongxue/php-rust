@@ -732,12 +732,13 @@ pub const SQLITE_BLOB: ::core::ffi::c_int = 4;
 pub const SQLITE_NULL: ::core::ffi::c_int = 5;
 pub const SQLITE3_TEXT: ::core::ffi::c_int = 3;
 pub const SQLITE_UTF8: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe fn _pdo_sqlite_error(
+pub fn _pdo_sqlite_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut file: *const ::core::ffi::c_char,
     mut line: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     let mut pdo_err: *mut pdo_error_type = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         &raw mut (*stmt).error_code
@@ -817,6 +818,7 @@ pub unsafe fn _pdo_sqlite_error(
         pdo_throw_exception((*einfo).errcode, (*einfo).errmsg, pdo_err);
     }
     return (*einfo).errcode as ::core::ffi::c_int;
+    }
 }
 unsafe fn pdo_sqlite_fetch_error_func(
     mut dbh: *mut pdo_dbh_t,
@@ -1536,10 +1538,11 @@ unsafe fn php_sqlite3_func_callback(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe fn pdo_sqlite_create_function_internal(
+pub fn pdo_sqlite_create_function_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut func: *mut pdo_sqlite_func = ::core::ptr::null_mut::<pdo_sqlite_func>();
     let mut fci: zend_fcall_info = empty_fcall_info;
     let mut fcc: zend_fcall_info_cache = empty_fcall_info_cache;
@@ -1774,6 +1777,7 @@ pub unsafe fn pdo_sqlite_create_function_internal(
     }
     zend_release_fcall_info_cache(&raw mut fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 pub fn zim_PDO_SQLite_Ext_sqliteCreateFunction(
     mut execute_data: *mut zend_execute_data,
@@ -1783,10 +1787,11 @@ pub fn zim_PDO_SQLite_Ext_sqliteCreateFunction(
     pdo_sqlite_create_function_internal(execute_data, return_value);
     }
 }
-pub unsafe fn pdo_sqlite_create_aggregate_internal(
+pub fn pdo_sqlite_create_aggregate_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut func: *mut pdo_sqlite_func = ::core::ptr::null_mut::<pdo_sqlite_func>();
     let mut step_fci: zend_fcall_info = empty_fcall_info;
     let mut fini_fci: zend_fcall_info = empty_fcall_info;
@@ -2036,6 +2041,7 @@ pub unsafe fn pdo_sqlite_create_aggregate_internal(
     zend_release_fcall_info_cache(&raw mut step_fcc);
     zend_release_fcall_info_cache(&raw mut fini_fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 pub fn zim_PDO_SQLite_Ext_sqliteCreateAggregate(
     mut execute_data: *mut zend_execute_data,
@@ -2045,11 +2051,12 @@ pub fn zim_PDO_SQLite_Ext_sqliteCreateAggregate(
     pdo_sqlite_create_aggregate_internal(execute_data, return_value);
     }
 }
-pub unsafe fn pdo_sqlite_create_collation_internal(
+pub fn pdo_sqlite_create_collation_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut callback: Option<pdo_sqlite_create_collation_callback>,
 ) {
+    unsafe {
     let mut collation: *mut pdo_sqlite_collation = ::core::ptr::null_mut::<pdo_sqlite_collation>();
     let mut fci: zend_fcall_info = empty_fcall_info;
     let mut fcc: zend_fcall_info_cache = empty_fcall_info_cache;
@@ -2201,6 +2208,7 @@ pub unsafe fn pdo_sqlite_create_collation_internal(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 pub fn zim_PDO_SQLite_Ext_sqliteCreateCollation(
     mut execute_data: *mut zend_execute_data,

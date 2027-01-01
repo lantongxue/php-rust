@@ -1345,10 +1345,11 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
     zend_string_release_ex(prompt as *mut zend_string, false);
     return (*executor_globals.as_ptr()).exit_status;
 }
-pub unsafe fn zm_startup_cli_readline(
+pub fn zm_startup_cli_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -1396,11 +1397,13 @@ pub unsafe fn zm_startup_cli_readline(
         );
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_cli_readline(
+pub fn zm_shutdown_cli_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut cb: *mut cli_shell_callbacks_t = ::core::ptr::null_mut::<
         cli_shell_callbacks_t,
     >();
@@ -1425,8 +1428,10 @@ pub unsafe fn zm_shutdown_cli_readline(
         (*cb).cli_shell_run = None;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_cli_readline(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_cli_readline(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1444,6 +1449,7 @@ pub unsafe fn zm_info_cli_readline(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

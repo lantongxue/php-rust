@@ -2664,17 +2664,22 @@ pub fn zif_phar_stat(
     };
     }
 }
-pub unsafe fn phar_intercept_functions() {
+pub fn phar_intercept_functions() {
+    unsafe {
     if !(*phar_globals.as_ptr()).request_init {
         (*phar_globals.as_ptr()).cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
         (*phar_globals.as_ptr()).cwd_len = 0 as uint32_t;
     }
     (*phar_globals.as_ptr()).intercepted = true;
+    }
 }
-pub unsafe fn phar_release_functions() {
+pub fn phar_release_functions() {
+    unsafe {
     (*phar_globals.as_ptr()).intercepted = false;
+    }
 }
-pub unsafe fn phar_intercept_functions_init() {
+pub fn phar_intercept_functions_init() {
+    unsafe {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     (*phar_globals.as_ptr()).orig_fopen = None;
     orig = zend_hash_str_find_ptr(
@@ -2985,8 +2990,10 @@ pub unsafe fn phar_intercept_functions_init() {
         );
     }
     (*phar_globals.as_ptr()).intercepted = false;
+    }
 }
-pub unsafe fn phar_intercept_functions_shutdown() {
+pub fn phar_intercept_functions_shutdown() {
+    unsafe {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (*phar_globals.as_ptr()).orig_fopen.is_some()
         && {
@@ -3297,6 +3304,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     }
     (*phar_globals.as_ptr()).orig_readfile = None;
     (*phar_globals.as_ptr()).intercepted = false;
+    }
 }
 static phar_orig_functions: php_zend_helpers::SyncCell<_phar_orig_functions> = php_zend_helpers::SyncCell::new(_phar_orig_functions {
     orig_fopen: None,
@@ -3322,7 +3330,8 @@ static phar_orig_functions: php_zend_helpers::SyncCell<_phar_orig_functions> = p
     orig_readfile: None,
     orig_stat: None,
 });
-pub unsafe fn phar_save_orig_functions() {
+pub fn phar_save_orig_functions() {
+    unsafe {
     (*phar_orig_functions.as_ptr()).orig_fopen = (*phar_globals.as_ptr()).orig_fopen;
     (*phar_orig_functions.as_ptr()).orig_file_get_contents = (*phar_globals.as_ptr()).orig_file_get_contents;
     (*phar_orig_functions.as_ptr()).orig_is_file = (*phar_globals.as_ptr()).orig_is_file;
@@ -3345,8 +3354,10 @@ pub unsafe fn phar_save_orig_functions() {
     (*phar_orig_functions.as_ptr()).orig_lstat = (*phar_globals.as_ptr()).orig_lstat;
     (*phar_orig_functions.as_ptr()).orig_readfile = (*phar_globals.as_ptr()).orig_readfile;
     (*phar_orig_functions.as_ptr()).orig_stat = (*phar_globals.as_ptr()).orig_stat;
+    }
 }
-pub unsafe fn phar_restore_orig_functions() {
+pub fn phar_restore_orig_functions() {
+    unsafe {
     (*phar_globals.as_ptr()).orig_fopen = (*phar_orig_functions.as_ptr()).orig_fopen;
     (*phar_globals.as_ptr()).orig_file_get_contents = (*phar_orig_functions.as_ptr()).orig_file_get_contents;
     (*phar_globals.as_ptr()).orig_is_file = (*phar_orig_functions.as_ptr()).orig_is_file;
@@ -3369,6 +3380,7 @@ pub unsafe fn phar_restore_orig_functions() {
     (*phar_globals.as_ptr()).orig_lstat = (*phar_orig_functions.as_ptr()).orig_lstat;
     (*phar_globals.as_ptr()).orig_readfile = (*phar_orig_functions.as_ptr()).orig_readfile;
     (*phar_globals.as_ptr()).orig_stat = (*phar_orig_functions.as_ptr()).orig_stat;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

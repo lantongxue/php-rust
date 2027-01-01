@@ -692,7 +692,7 @@ unsafe fn pdo_odbc_fetch_error_func(
         &raw mut (*einfo).last_state as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe fn pdo_odbc_error(
+pub fn pdo_odbc_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut statement: HSTMT,
@@ -700,6 +700,7 @@ pub unsafe fn pdo_odbc_error(
     mut file: *const ::core::ffi::c_char,
     mut line: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut rc: SQLRETURN = 0;
     let mut errmsgsize: SQLSMALLINT = 0 as SQLSMALLINT;
     let mut eh: SQLHANDLE = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -788,6 +789,7 @@ pub unsafe fn pdo_odbc_error(
                 as SQLSMALLINT,
             &raw mut errmsgsize,
         );
+    }
     }
 }
 unsafe fn odbc_handle_closer(mut dbh: *mut pdo_dbh_t) {

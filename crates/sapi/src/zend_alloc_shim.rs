@@ -1031,28 +1031,32 @@ pub fn sapi_cli_send_headers(
 /// the static dispatch when it declines to a static file
 /// (probed on the oracle; the harness previously left flush()
 /// a no-op, so the block was missing).
-pub unsafe fn sapi_server_flush(
+pub fn sapi_server_flush(
     _server_context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if crate::zend_type_core::value_is_zero((*sg).headers_sent) {
         sapi_send_headers();
         (*sg).headers_sent = 1;
+    }
     }
 }
 
 /// `sapi_cli_log_message` (sapi/cli/php_cli.c): fprintf(stderr,
 /// "%s\n", message). Set as (*sapi_module.as_ptr()).log_message so the log_errors
 /// path (php_log_err_with_severity) has somewhere to go.
-pub unsafe fn sapi_cli_log_message(
+pub fn sapi_cli_log_message(
     message: *const ::core::ffi::c_char,
     _syslog_type: ::core::ffi::c_int,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present(message.is_null()) {
         eprintln!(
             "{}",
             std::ffi::CStr::from_ptr(message).to_string_lossy()
         );
+    }
     }
 }
 
@@ -1111,9 +1115,10 @@ unsafe fn register_one(
 /// before run_script_named. The CStrings are per-pair temporaries:
 /// php_register_variable copies the value, so they only need to
 /// live for the call.
-pub unsafe fn sapi_cli_server_register_variables(
+pub fn sapi_cli_server_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
+    unsafe {
     let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let input_filter = (*module).input_filter;
     // Round 53: C registers the known vars length-aware and without
@@ -1171,6 +1176,7 @@ pub unsafe fn sapi_cli_server_register_variables(
             );
         }
     }
+    }
 }
 
 /// `sapi_cli_register_variables` (sapi/cli/php_cli.c:317): the CLI's
@@ -1179,9 +1185,10 @@ pub unsafe fn sapi_cli_server_register_variables(
 /// (= the script path) and DOCUMENT_ROOT (""). PARSE_SERVER is 5
 /// (main/php_variables.h:29); the translated module only defines the
 /// POST/GET/COOKIE/STRING consts, so it is spelled out here.
-pub unsafe fn sapi_cli_register_variables(
+pub fn sapi_cli_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
+    unsafe {
     // php_import_environment_variables.get()(track_vars_array) — via the
     // function-pointer static in main_variables.rs. The SG zval type
     // is the ext_opcache module's copy; transmute to the
@@ -1228,6 +1235,7 @@ pub unsafe fn sapi_cli_register_variables(
         b"\0" as *const u8 as *mut ::core::ffi::c_char,
         track_vars_array,
     );
+    }
 }
 
 
@@ -1362,9 +1370,10 @@ pub unsafe extern "C" fn sapi_read_post_block(
 
 /// `sapi_register_post_entry` (main/SAPI.c:970): add one entry to
 /// SG(known_post_content_types), keyed by its content type.
-pub unsafe fn sapi_register_post_entry(
+pub fn sapi_register_post_entry(
     post_entry: *const crate::main_content_types::sapi_post_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     // C uses zend_hash_add_mem (SAPI.c:978): the entry is copied
     // into a malloc'd block the hash owns (sapi_globals_dtor's
@@ -1390,6 +1399,7 @@ pub unsafe fn sapi_register_post_entry(
         -1
     } else {
         0
+    }
     }
 }
 
@@ -2151,39 +2161,55 @@ pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
 // JIT_G(on)-guarded), and with the JIT off dasm_ptr.get() is NULL so the C
 // body (zend_jit.c:4130) does nothing.
 // ---------------------------------------------------------------------------
-pub unsafe fn zend_jit_init() {
+pub fn zend_jit_init() {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_init()
+    }
 }
 
-pub unsafe fn zend_jit_activate() {
+pub fn zend_jit_activate() {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_activate()
+    }
 }
 
-pub unsafe fn zend_jit_deactivate() {
+pub fn zend_jit_deactivate() {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_deactivate()
+    }
 }
 
-pub unsafe fn zend_jit_restart() {
+pub fn zend_jit_restart() {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_restart()
+    }
 }
 
-pub unsafe fn zend_jit_shutdown() {
+pub fn zend_jit_shutdown() {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_shutdown()
+    }
 }
 
-pub unsafe fn zend_jit_protect() {
+pub fn zend_jit_protect() {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_protect()
+    }
 }
 
-pub unsafe fn zend_jit_unprotect() {
+pub fn zend_jit_unprotect() {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_unprotect()
+    }
 }
 
 // zend_jit_trace_execute real body: round 601
 // vm_helpers module (abort stub deleted).
 
-pub unsafe fn zend_jit_save_restart_point() {
+pub fn zend_jit_save_restart_point() {
+    unsafe {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_save_restart_point()
+    }
 }
 
 #[no_mangle]

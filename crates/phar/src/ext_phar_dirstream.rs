@@ -921,7 +921,7 @@ unsafe fn phar_make_dirstream(
         )
     };
 }
-pub unsafe fn phar_wrapper_open_dir(
+pub fn phar_wrapper_open_dir(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -929,6 +929,7 @@ pub unsafe fn phar_wrapper_open_dir(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut resource: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1097,14 +1098,16 @@ pub unsafe fn phar_wrapper_open_dir(
     }
     php_url_free(resource);
     return ::core::ptr::null_mut::<php_stream>();
+    }
 }
-pub unsafe fn phar_wrapper_mkdir(
+pub fn phar_wrapper_mkdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
     mut mode: ::core::ffi::c_int,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut entry: phar_entry_info = _phar_entry_info {
         uncompressed_filesize: 0,
         timestamp: 0,
@@ -1402,13 +1405,15 @@ pub unsafe fn phar_wrapper_mkdir(
         (*entry.filename).len,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phar_wrapper_rmdir(
+pub fn phar_wrapper_rmdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut entry: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
     let mut phar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1686,6 +1691,7 @@ pub unsafe fn phar_wrapper_rmdir(
     }
     php_url_free(resource);
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -777,24 +777,30 @@ unsafe fn zm_info_posix(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zm_globals_ctor_posix(
+pub fn zm_globals_ctor_posix(
     mut posix_globals_0: *mut zend_posix_globals,
 ) {
+    unsafe {
     (*posix_globals_0).last_error = 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn zm_startup_posix(
+pub fn zm_startup_posix(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     register_posix_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_posix(
+pub fn zm_deactivate_posix(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*posix_globals.as_ptr()).last_error = 0 as ::core::ffi::c_int;
     return SUCCESS;
+    }
 }
 pub static posix_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {

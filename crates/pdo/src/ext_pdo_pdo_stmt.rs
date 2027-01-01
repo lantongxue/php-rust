@@ -1078,10 +1078,11 @@ unsafe fn pdo_stmt_reset_columns(mut stmt: *mut pdo_stmt_t) {
     (*stmt).columns = ::core::ptr::null_mut::<pdo_column_data>();
     (*stmt).column_count = 0 as ::core::ffi::c_int as int32_t;
 }
-pub unsafe fn php_pdo_stmt_set_column_count(
+pub fn php_pdo_stmt_set_column_count(
     mut stmt: *mut pdo_stmt_t,
     mut new_count: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*stmt).columns.is_null()) {
         (*stmt).column_count = new_count as int32_t;
         return;
@@ -1091,6 +1092,7 @@ pub unsafe fn php_pdo_stmt_set_column_count(
     }
     pdo_stmt_reset_columns(stmt);
     (*stmt).column_count = new_count as int32_t;
+    }
 }
 unsafe fn pdo_get_lazy_object(mut stmt: *mut pdo_stmt_t, mut return_value: *mut zval) {
     if php_zend_type_core::ptr_is_absent((*stmt).lazy_object_ref.is_null()) {
@@ -4640,7 +4642,8 @@ pub fn zim_PDOStatement_getColumnMeta(
     );
     }
 }
-pub unsafe fn pdo_stmt_free_default_fetch_mode(mut stmt: *mut pdo_stmt_t) {
+pub fn pdo_stmt_free_default_fetch_mode(mut stmt: *mut pdo_stmt_t) {
+    unsafe {
     let mut default_fetch_mode: pdo_fetch_type =
         ((*stmt).default_fetch_type as ::core::ffi::c_uint & !PDO_FETCH_FLAGS) as pdo_fetch_type;
     if default_fetch_mode as ::core::ffi::c_uint
@@ -4661,6 +4664,7 @@ pub unsafe fn pdo_stmt_free_default_fetch_mode(mut stmt: *mut pdo_stmt_t) {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<C2RustUnnamed_15>() as size_t,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn pdo_stmt_setup_fetch_mode(
@@ -5534,7 +5538,8 @@ pub static pdo_row_object_handlers: php_zend_helpers::SyncCell<zend_object_handl
     compare: None,
     get_properties_for: None,
 });
-pub unsafe fn php_pdo_free_statement(mut stmt: *mut pdo_stmt_t) {
+pub fn php_pdo_free_statement(mut stmt: *mut pdo_stmt_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*stmt).bound_params.is_null()) {
         zend_hash_destroy((*stmt).bound_params);
         if false {
@@ -5788,17 +5793,22 @@ pub unsafe fn php_pdo_free_statement(mut stmt: *mut pdo_stmt_t) {
         (*stmt).database_object_handle = ::core::ptr::null_mut::<zend_object>();
     }
     zend_object_std_dtor(&raw mut (*stmt).std);
+    }
 }
-pub unsafe fn pdo_dbstmt_free_storage(mut std: *mut zend_object) {
+pub fn pdo_dbstmt_free_storage(mut std: *mut zend_object) {
+    unsafe {
     let mut stmt: *mut pdo_stmt_t = php_pdo_stmt_fetch_object(&mut *(std));
     php_pdo_free_statement(stmt);
+    }
 }
-pub unsafe fn pdo_dbstmt_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+pub fn pdo_dbstmt_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+    unsafe {
     let mut stmt: *mut pdo_stmt_t = ::core::ptr::null_mut::<pdo_stmt_t>();
     stmt = zend_object_alloc(::core::mem::size_of::<pdo_stmt_t>() as size_t, ce) as *mut pdo_stmt_t;
     zend_object_std_init(&raw mut (*stmt).std, ce);
     object_properties_init(&raw mut (*stmt).std, ce);
     return &raw mut (*stmt).std;
+    }
 }
 unsafe fn pdo_stmt_iter_dtor(mut iter: *mut zend_object_iterator) {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
@@ -5886,11 +5896,12 @@ static pdo_stmt_iter_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_fu
         get_gc: None,
     }
 });
-pub unsafe fn pdo_stmt_iter_get(
+pub fn pdo_stmt_iter_get(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5938,6 +5949,7 @@ pub unsafe fn pdo_stmt_iter_get(
         (*I).fetch_ahead.u1.type_info = IS_UNDEF as uint32_t;
     }
     return &raw mut (*I).iter;
+    }
 }
 unsafe fn row_read_column_name(
     mut stmt: *mut pdo_stmt_t,
@@ -6272,7 +6284,8 @@ unsafe fn pdo_row_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     object_properties_init(&raw mut (*row).std, ce);
     return &raw mut (*row).std;
 }
-pub unsafe fn pdo_stmt_init() {
+pub fn pdo_stmt_init() {
+    unsafe {
     pdo_dbstmt_ce.set(register_class_PDOStatement(zend_ce_aggregate.get()));
     (*pdo_dbstmt_ce.get()).get_iterator = Some(
         pdo_stmt_iter_get
@@ -6368,6 +6381,7 @@ pub unsafe fn pdo_stmt_init() {
         php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
+    }
 }
 static arginfo_class_PDOStatement_bindColumn: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 6]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

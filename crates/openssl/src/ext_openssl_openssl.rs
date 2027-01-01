@@ -1710,9 +1710,11 @@ static php_openssl_certificate_object_handlers: php_zend_helpers::SyncCell<zend_
     compare: None,
     get_properties_for: None,
 });
-pub unsafe fn php_openssl_is_certificate_ce(mut val: *mut zval) -> bool {
+pub fn php_openssl_is_certificate_ce(mut val: *mut zval) -> bool {
+    unsafe {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_certificate_ce.get();
+    }
 }
 unsafe fn php_openssl_certificate_create_object(
     mut class_type: *mut zend_class_entry,
@@ -1833,21 +1835,25 @@ static php_openssl_pkey_object_handlers: php_zend_helpers::SyncCell<zend_object_
     compare: None,
     get_properties_for: None,
 });
-pub unsafe fn php_openssl_is_pkey_ce(mut val: *mut zval) -> bool {
+pub fn php_openssl_is_pkey_ce(mut val: *mut zval) -> bool {
+    unsafe {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_pkey_ce.get();
+    }
 }
-pub unsafe fn php_openssl_pkey_object_init(
+pub fn php_openssl_pkey_object_init(
     mut zv: *mut zval,
     mut pkey: *mut EVP_PKEY,
     mut is_private: bool,
 ) {
+    unsafe {
     object_init_ex(zv, php_openssl_pkey_ce.get());
     let mut obj: *mut php_openssl_pkey_object = php_openssl_pkey_from_obj(
         (*zv).value.obj as *mut zend_object,
     );
     (*obj).pkey = pkey;
     (*obj).is_private = is_private;
+    }
 }
 unsafe fn php_openssl_pkey_create_object(
     mut class_type: *mut zend_class_entry,
@@ -1928,7 +1934,8 @@ pub static openssl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> =
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn php_openssl_store_errors() {
+pub fn php_openssl_store_errors() {
+    unsafe {
     let mut errors: *mut php_openssl_errors = ::core::ptr::null_mut::<
         php_openssl_errors,
     >();
@@ -1960,8 +1967,10 @@ pub unsafe fn php_openssl_store_errors() {
             break;
         }
     };
+    }
 }
-pub unsafe fn php_openssl_errors_set_mark() {
+pub fn php_openssl_errors_set_mark() {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*openssl_globals.as_ptr()).errors.is_null()) {
         return;
     }
@@ -1980,8 +1989,10 @@ pub unsafe fn php_openssl_errors_set_mark() {
         (*openssl_globals.as_ptr()).errors as *const ::core::ffi::c_void,
         ::core::mem::size_of::<php_openssl_errors>() as size_t,
     );
+    }
 }
-pub unsafe fn php_openssl_errors_restore_mark() {
+pub fn php_openssl_errors_restore_mark() {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*openssl_globals.as_ptr()).errors.is_null()) {
         return;
     }
@@ -1996,6 +2007,7 @@ pub unsafe fn php_openssl_errors_restore_mark() {
             ::core::mem::size_of::<php_openssl_errors>() as size_t,
         );
     };
+    }
 }
 unsafe extern "C" fn php_openssl_check_path_error(
     mut arg_num: uint32_t,
@@ -2026,7 +2038,7 @@ unsafe extern "C" fn php_openssl_check_path_error(
         );
     };
 }
-pub unsafe fn php_openssl_check_path_ex(
+pub fn php_openssl_check_path_ex(
     mut file_path: *const ::core::ffi::c_char,
     mut file_path_len: size_t,
     mut real_path: *mut ::core::ffi::c_char,
@@ -2035,6 +2047,7 @@ pub unsafe fn php_openssl_check_path_ex(
     mut is_from_array: bool,
     mut option_name: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut fs_file_path: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -2128,15 +2141,20 @@ pub unsafe fn php_openssl_check_path_ex(
         return true_0 != 0
     }
     return false_0 != 0;
+    }
 }
 static ssl_stream_data_index: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-pub unsafe fn php_openssl_get_stream_from_ssl_handle(
+pub fn php_openssl_get_stream_from_ssl_handle(
     mut ssl: *const SSL,
 ) -> *mut php_stream {
+    unsafe {
     return SSL_get_ex_data(ssl, ssl_stream_data_index.get()) as *mut php_stream;
+    }
 }
-pub unsafe fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int {
+pub fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int {
+    unsafe {
     return ssl_stream_data_index.get();
+    }
 }
 unsafe fn OnUpdateLibCtx(
     mut entry: *mut zend_ini_entry,
@@ -2238,10 +2256,11 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_startup_openssl(
+pub fn zm_startup_openssl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -2401,17 +2420,21 @@ pub unsafe fn zm_startup_openssl(
     // Round 496: REGISTER_INI_ENTRIES stripped — the harness
     // registers the openssl ini table Once (round-20 pattern).
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_globals_ctor_openssl(
+pub fn zm_globals_ctor_openssl(
     mut openssl_globals_0: *mut zend_openssl_globals,
 ) {
+    unsafe {
     (*openssl_globals_0).errors = ::core::ptr::null_mut::<php_openssl_errors>();
     (*openssl_globals_0).errors_mark = ::core::ptr::null_mut::<php_openssl_errors>();
     php_openssl_backend_init_libctx(&raw mut (*openssl_globals_0).ctx);
+    }
 }
-pub unsafe fn zm_globals_dtor_openssl(
+pub fn zm_globals_dtor_openssl(
     mut openssl_globals_0: *mut zend_openssl_globals,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*openssl_globals_0).errors.is_null()) {
         if true {
             free((*openssl_globals_0).errors as *mut ::core::ffi::c_void);
@@ -2427,8 +2450,10 @@ pub unsafe fn zm_globals_dtor_openssl(
         };
     }
     php_openssl_backend_destroy_libctx(&raw mut (*openssl_globals_0).ctx);
+    }
 }
-pub unsafe fn zm_info_openssl(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_openssl(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -2452,11 +2477,13 @@ pub unsafe fn zm_info_openssl(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
-pub unsafe fn zm_shutdown_openssl(
+pub fn zm_shutdown_openssl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_openssl_backend_shutdown();
     php_unregister_url_stream_wrapper(
         b"https\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2479,6 +2506,7 @@ pub unsafe fn zm_shutdown_openssl(
     );
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
 pub fn zif_openssl_get_cert_locations(
     mut execute_data: *mut zend_execute_data,

@@ -493,10 +493,11 @@ unsafe fn shmop_free_obj(mut object: *mut zend_object) {
     shmdt((*shmop).addr as *const ::core::ffi::c_void);
     zend_object_std_dtor(&raw mut (*shmop).std);
 }
-pub unsafe fn zm_startup_shmop(
+pub fn zm_startup_shmop(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     shmop_ce.set(register_class_Shmop());
     (*shmop_ce.get()).c2rust_unnamed_0.create_object = Some(
         shmop_create_object
@@ -523,8 +524,10 @@ pub unsafe fn zm_startup_shmop(
     );
     register_shmop_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_shmop(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_shmop(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -532,6 +535,7 @@ pub unsafe fn zm_info_shmop(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_shmop_open(
     mut execute_data: *mut zend_execute_data,

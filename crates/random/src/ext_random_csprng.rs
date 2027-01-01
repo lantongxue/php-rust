@@ -513,12 +513,13 @@ pub unsafe extern "C" fn php_random_bytes(
     }
     return result;
 }
-pub unsafe fn php_random_int(
+pub fn php_random_int(
     mut min: zend_long,
     mut max: zend_long,
     mut result: *mut zend_long,
     mut should_throw: bool,
 ) -> zend_result {
+    unsafe {
     let mut umax: zend_ulong = 0;
     let mut trial: zend_ulong = 0;
     let mut current_block_2: u64;
@@ -597,8 +598,10 @@ pub unsafe fn php_random_int(
     }
     *result = trial.wrapping_rem(umax).wrapping_add(min as zend_ulong) as zend_long;
     return SUCCESS;
+    }
 }
-pub unsafe fn php_random_csprng_shutdown() {
+pub fn php_random_csprng_shutdown() {
+    unsafe {
     let mut fd: ::core::ffi::c_int = zend_atomic_int_exchange(
         random_fd.as_ptr(),
         -(1 as ::core::ffi::c_int),
@@ -615,6 +618,7 @@ pub unsafe fn php_random_csprng_shutdown() {
         }
         _ => {}
     };
+    }
 }
 pub const __S_IFMT: ::core::ffi::c_int = 0o170000 as ::core::ffi::c_int;
 pub const ENOSYS: ::core::ffi::c_int = 38 as ::core::ffi::c_int;

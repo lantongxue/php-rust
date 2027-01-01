@@ -775,27 +775,33 @@ static mysqlnd_api_ext_ht: php_zend_helpers::SyncCell<HashTable> = php_zend_help
     nNextFreeElement: 0,
     pDestructor: None,
 });
-pub unsafe fn mysqlnd_reverse_api_init() {
+pub fn mysqlnd_reverse_api_init() {
+    unsafe {
     _zend_hash_init(
         mysqlnd_api_ext_ht.as_ptr(),
         3 as uint32_t,
         None,
         true,
     );
+    }
 }
-pub unsafe fn mysqlnd_reverse_api_end() {
+pub fn mysqlnd_reverse_api_end() {
+    unsafe {
     zend_hash_destroy(mysqlnd_api_ext_ht.as_ptr());
+    }
 }
 pub fn mysqlnd_reverse_api_get_api_list() -> *mut HashTable {
     return mysqlnd_api_ext_ht.as_ptr();
 }
-pub unsafe fn mysqlnd_reverse_api_register_api(mut apiext: *const MYSQLND_REVERSE_API) {
+pub fn mysqlnd_reverse_api_register_api(mut apiext: *const MYSQLND_REVERSE_API) {
+    unsafe {
     zend_hash_str_add_ptr(
         mysqlnd_api_ext_ht.as_ptr(),
         (*(*apiext).module).name,
         strlen((*(*apiext).module).name),
         apiext as *mut ::core::ffi::c_void,
     );
+    }
 }
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

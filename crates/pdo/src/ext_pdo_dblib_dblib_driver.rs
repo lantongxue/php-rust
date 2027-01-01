@@ -792,10 +792,11 @@ unsafe fn dblib_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
         dbh,
     );
 }
-pub unsafe fn dblib_handle_last_id(
+pub fn dblib_handle_last_id(
     mut dbh: *mut pdo_dbh_t,
     mut name: *const zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
     let mut ret: RETCODE = 0;
     let mut id: [BYTE; 40] = [0; 40];
@@ -844,6 +845,7 @@ pub unsafe fn dblib_handle_last_id(
         len as size_t,
         false,
     ) as *mut zend_string;
+    }
 }
 unsafe fn dblib_set_attr(
     mut dbh: *mut pdo_dbh_t,

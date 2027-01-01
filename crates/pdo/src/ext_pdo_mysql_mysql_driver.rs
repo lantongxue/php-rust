@@ -1059,12 +1059,13 @@ fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
 unsafe extern "C" fn PDO_DBG_INF_FMT(mut format: *mut ::core::ffi::c_char, mut args: ...) {}
 #[inline]
 fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
-pub unsafe fn _pdo_mysql_error(
+pub fn _pdo_mysql_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut file: *const ::core::ffi::c_char,
     mut line: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
     let mut pdo_err: *mut pdo_error_type = ::core::ptr::null_mut::<pdo_error_type>();
     let mut einfo: *mut pdo_mysql_error_info = ::core::ptr::null_mut::<pdo_mysql_error_info>();
@@ -1206,6 +1207,7 @@ pub unsafe fn _pdo_mysql_error(
         pdo_throw_exception((*einfo).errcode, (*einfo).errmsg, pdo_err);
     }
     return (*einfo).errcode as ::core::ffi::c_int;
+    }
 }
 unsafe fn pdo_mysql_fetch_error_func(
     mut dbh: *mut pdo_dbh_t,

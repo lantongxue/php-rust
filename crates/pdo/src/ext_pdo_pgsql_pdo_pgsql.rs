@@ -1103,10 +1103,11 @@ pub fn zim_Pdo_Pgsql_setNoticeCallback(
     };
     }
 }
-pub unsafe fn zm_startup_pdo_pgsql(
+pub fn zm_startup_pdo_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     pdo_declare_deprecated_class_constant_long(
         php_pdo_get_dbh_ce(),
         b"PGSQL_ATTR_DISABLE_PREPARES\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1166,15 +1167,19 @@ pub unsafe fn zm_startup_pdo_pgsql(
         return FAILURE;
     }
     return php_pdo_register_driver_specific_ce(&raw const pdo_pgsql_driver, PdoPgsql_ce.get());
+    }
 }
-pub unsafe fn zm_shutdown_pdo_pgsql(
+pub fn zm_shutdown_pdo_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_pdo_unregister_driver(&raw const pdo_pgsql_driver);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_pdo_pgsql(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_pdo_pgsql(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 16] = [0; 16];
     php_info_print_table_start();
     php_info_print_table_row(
@@ -1192,6 +1197,7 @@ pub unsafe fn zm_info_pdo_pgsql(mut zend_module: *mut zend_module_entry) {
         &raw mut buf as *mut ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub const PHP_PDO_PGSQL_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 static arginfo_class_Pdo_Pgsql_escapeIdentifier: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([

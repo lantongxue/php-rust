@@ -3795,10 +3795,11 @@ unsafe fn _function_check_flag(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe fn zend_reflection_class_factory(
+pub fn zend_reflection_class_factory(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut reflection_ce: *mut zend_class_entry =
         if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
@@ -3820,6 +3821,7 @@ pub unsafe fn zend_reflection_class_factory(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
 unsafe fn reflection_extension_factory_ex(
     mut object: *mut zval,
@@ -12493,12 +12495,13 @@ pub fn zim_ReflectionClass_newInstanceArgs(
     }
     }
 }
-pub unsafe fn reflection_class_new_lazy(
+pub fn reflection_class_new_lazy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut strategy: ::core::ffi::c_int,
     mut is_reset: bool,
 ) {
+    unsafe {
     let mut intern: *mut reflection_object = ::core::ptr::null_mut::<reflection_object>();
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -12878,6 +12881,7 @@ pub unsafe fn reflection_class_new_lazy(
         (*__z_4).value.obj = obj as *mut zend_object;
         (*__z_4).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
+    }
     }
 }
 pub fn zim_ReflectionClass_newLazyGhost(
@@ -20726,10 +20730,11 @@ pub fn zim_ReflectionConstant___toString(
         }) as uint32_t;
     }
 }
-pub unsafe fn zm_startup_reflection(
+pub fn zm_startup_reflection(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     memcpy(
         reflection_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -20900,8 +20905,10 @@ pub unsafe fn zm_startup_reflection(
     reflection_property_hook_type_ptr.set(register_class_PropertyHookType());
     (*reflection_globals.as_ptr()).key_initialized = false;
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_reflection(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_reflection(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -20909,6 +20916,7 @@ pub unsafe fn zm_info_reflection(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub static reflection_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {

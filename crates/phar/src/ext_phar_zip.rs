@@ -851,7 +851,7 @@ unsafe fn phar_find_eocd(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe fn phar_parse_zipfile(
+pub fn phar_parse_zipfile(
     mut fp: *mut php_stream,
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -860,6 +860,7 @@ pub unsafe fn phar_parse_zipfile(
     mut pphar: *mut *mut phar_archive_data,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut locator: phar_zip_dir_end = _phar_zip_dir_end {
         signature: [0; 4],
         disknumber: [0; 2],
@@ -3747,8 +3748,9 @@ pub unsafe fn phar_parse_zipfile(
         }
         return FAILURE as ::core::ffi::c_int;
     };
+    }
 }
-pub unsafe fn phar_open_or_create_zip(
+pub fn phar_open_or_create_zip(
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
     mut alias: *mut ::core::ffi::c_char,
@@ -3758,6 +3760,7 @@ pub unsafe fn phar_open_or_create_zip(
     mut pphar: *mut *mut phar_archive_data,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut phar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     let mut ret: ::core::ffi::c_int = phar_create_or_parse_filename(
         fname,
@@ -3794,6 +3797,7 @@ pub unsafe fn phar_open_or_create_zip(
         );
     }
     return FAILURE as ::core::ffi::c_int;
+    }
 }
 unsafe fn phar_zip_changed_apply_int(
     mut entry: *mut phar_entry_info,
@@ -5226,12 +5230,13 @@ unsafe fn phar_zip_applysignature(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn phar_zip_flush(
+pub fn phar_zip_flush(
     mut phar: *mut phar_archive_data,
     mut user_stub: *mut zend_string,
     mut is_default_stub: bool,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     static newstub: [::core::ffi::c_char; 61] = { const __S: &[u8; 61] = b"<?php // zip-based phar archive stub file\n__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 61]; let mut __i = 0usize; while __i < 61 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static halt_stub: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -5824,6 +5829,7 @@ pub unsafe fn phar_zip_flush(
         );
     }
     return EOF;
+    }
 }
 static crc32tab: [::core::ffi::c_uint; 256] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uint,

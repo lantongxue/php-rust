@@ -439,12 +439,13 @@ pub static php_stream_phar_wrapper: php_zend_helpers::SyncStatic<php_stream_wrap
         is_url: 0 as ::core::ffi::c_int,
     }
 });
-pub unsafe fn phar_parse_url(
+pub fn phar_parse_url(
     mut wrapper: *mut php_stream_wrapper,
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
 ) -> *mut php_url {
+    unsafe {
     let mut resource: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut arch: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -643,6 +644,7 @@ pub unsafe fn phar_parse_url(
         return ::core::ptr::null_mut::<php_url>();
     }
     return resource;
+    }
 }
 unsafe fn phar_wrapper_open_url(
     mut wrapper: *mut php_stream_wrapper,
@@ -1248,12 +1250,13 @@ unsafe fn phar_stream_flush(
         return EOF
     };
 }
-pub unsafe fn phar_dostat(
+pub fn phar_dostat(
     mut phar: *mut phar_archive_data,
     mut data: *mut phar_entry_info,
     mut ssb: *mut php_stream_statbuf,
     mut is_temp_dir: bool,
 ) {
+    unsafe {
     memset(
         ssb as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -1293,6 +1296,7 @@ pub unsafe fn phar_dostat(
     }
     (*ssb).sb.st_blksize = -(1 as ::core::ffi::c_int) as __blksize_t;
     (*ssb).sb.st_blocks = -(1 as ::core::ffi::c_int) as __blkcnt_t;
+    }
 }
 unsafe fn phar_stream_stat(
     mut stream: *mut php_stream,

@@ -1181,10 +1181,11 @@ static packet_type_to_statistic_packet_count: php_zend_helpers::SyncStatic<[enum
     STAT_BYTES_SENT,
     STAT_BYTES_SENT,
 ]);
-pub unsafe fn php_mysqlnd_net_field_length(
+pub fn php_mysqlnd_net_field_length(
     mut packet: *mut *const zend_uchar,
     mut remaining_size: size_t,
 ) -> zend_ulong {
+    unsafe {
     let mut p: *const zend_uchar = *packet;
     if (php_zend_type_core::value_is_zero(remaining_size)) {
         return MYSQLND_INVALID_NET_FIELD_LENGTH;
@@ -1263,11 +1264,13 @@ pub unsafe fn php_mysqlnd_net_field_length(
             return MYSQLND_INVALID_NET_FIELD_LENGTH;
         }
     };
+    }
 }
-pub unsafe fn php_mysqlnd_net_field_length_ll(
+pub fn php_mysqlnd_net_field_length_ll(
     mut packet: *mut *const zend_uchar,
     mut remaining_size: size_t,
 ) -> MYSQLND_OPTIONAL_UINT64_T {
+    unsafe {
     let mut p: *const zend_uchar = *packet as *mut zend_uchar;
     let mut result: MYSQLND_OPTIONAL_UINT64_T = st_mysqlnd_optional_uint64_t {
         value: 0,
@@ -1383,11 +1386,13 @@ pub unsafe fn php_mysqlnd_net_field_length_ll(
             return result;
         }
     };
+    }
 }
-pub unsafe fn php_mysqlnd_net_store_length(
+pub fn php_mysqlnd_net_store_length(
     mut packet: *mut zend_uchar,
     length: uint64_t,
 ) -> *mut zend_uchar {
+    unsafe {
     if length < 251 as ::core::ffi::c_longlong as uint64_t {
         *packet = length as zend_uchar;
         return packet.offset(1 as ::core::ffi::c_int as isize);
@@ -1441,6 +1446,7 @@ pub unsafe fn php_mysqlnd_net_store_length(
         .offset(3 as ::core::ffi::c_int as isize) =
         (def_temp2 >> 24 as ::core::ffi::c_int) as ::core::ffi::c_char;
     return packet.offset(8 as ::core::ffi::c_int as isize);
+    }
 }
 pub fn php_mysqlnd_net_store_length_size(mut length: uint64_t) -> size_t {
     if length < 251 as ::core::ffi::c_longlong as uint64_t {
@@ -3451,10 +3457,11 @@ unsafe fn php_mysqlnd_eof_read(
     );
     return FAIL;
 }
-pub unsafe fn php_mysqlnd_cmd_write(
+pub fn php_mysqlnd_cmd_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     let mut packet: *mut MYSQLND_PACKET_COMMAND = _packet as *mut MYSQLND_PACKET_COMMAND;
     let mut error_info: *mut MYSQLND_ERROR_INFO = (*conn).error_info;
     let mut pfc: *mut MYSQLND_PFC = (*conn).protocol_frame_codec;
@@ -3561,6 +3568,7 @@ pub unsafe fn php_mysqlnd_cmd_write(
             .expect("non-null function pointer")(connection_state, CONN_QUIT_SENT);
     }
     return sent;
+    }
 }
 unsafe fn php_mysqlnd_rset_header_read(
     mut conn: *mut MYSQLND_CONN_DATA,
@@ -4449,7 +4457,7 @@ unsafe fn php_mysqlnd_read_row_ex(
     }
     return ret;
 }
-pub unsafe fn php_mysqlnd_rowp_read_binary_protocol(
+pub fn php_mysqlnd_rowp_read_binary_protocol(
     mut row_buffer: *mut MYSQLND_ROW_BUFFER,
     mut fields: *mut zval,
     field_count: ::core::ffi::c_uint,
@@ -4457,6 +4465,7 @@ pub unsafe fn php_mysqlnd_rowp_read_binary_protocol(
     as_int_or_float: bool,
     stats: *mut MYSQLND_STATS,
 ) -> enum_func_status {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut j: ::core::ffi::c_uint = 0;
     let mut rbs: size_t = (*row_buffer).size;
@@ -4691,8 +4700,9 @@ pub unsafe fn php_mysqlnd_rowp_read_binary_protocol(
         i = i.wrapping_add(1);
     }
     return PASS;
+    }
 }
-pub unsafe fn php_mysqlnd_rowp_read_text_protocol(
+pub fn php_mysqlnd_rowp_read_text_protocol(
     mut row_buffer: *mut MYSQLND_ROW_BUFFER,
     mut fields: *mut zval,
     mut field_count: ::core::ffi::c_uint,
@@ -4700,6 +4710,7 @@ pub unsafe fn php_mysqlnd_rowp_read_text_protocol(
     mut as_int_or_float: bool,
     mut stats: *mut MYSQLND_STATS,
 ) -> enum_func_status {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut j: ::core::ffi::c_uint = 0;
     let mut current_field: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4976,6 +4987,7 @@ pub unsafe fn php_mysqlnd_rowp_read_text_protocol(
         i = i.wrapping_add(1);
     }
     return PASS;
+    }
 }
 unsafe fn php_mysqlnd_rowp_read(
     mut conn: *mut MYSQLND_CONN_DATA,
@@ -7058,9 +7070,10 @@ pub unsafe extern "C" fn mysqlnd_protocol_payload_decoder_factory_init(
         .expect("non-null function pointer")(conn, persistent);
     return ret;
 }
-pub unsafe fn mysqlnd_protocol_payload_decoder_factory_free(
+pub fn mysqlnd_protocol_payload_decoder_factory_free(
     factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
 ) {
+    unsafe {
     DBG_ENTER(
         b"mysqlnd_protocol_payload_decoder_factory_free\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -7070,6 +7083,7 @@ pub unsafe fn mysqlnd_protocol_payload_decoder_factory_free(
         mysqlnd_allocator
             .m_pefree
             .expect("non-null function pointer")(factory as *mut ::core::ffi::c_void, pers);
+    }
     }
 }
 use php_zend_helpers::mysqlnd_set_string;

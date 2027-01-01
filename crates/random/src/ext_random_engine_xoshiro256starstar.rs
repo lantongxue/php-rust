@@ -401,15 +401,19 @@ pub static php_random_algo_xoshiro256starstar: php_random_algo = {
         ),
     }
 };
-pub unsafe fn php_random_xoshiro256starstar_jump(
+pub fn php_random_xoshiro256starstar_jump(
     mut state: *mut php_random_status_state_xoshiro256starstar,
 ) {
+    unsafe {
     xoshiro256starstar::jump(&mut (*state).state);
+    }
 }
-pub unsafe fn php_random_xoshiro256starstar_jump_long(
+pub fn php_random_xoshiro256starstar_jump_long(
     mut state: *mut php_random_status_state_xoshiro256starstar,
 ) {
+    unsafe {
     xoshiro256starstar::jump_long(&mut (*state).state);
+    }
 }
 pub fn zim_Random_Engine_Xoshiro256StarStar_jump(
     mut execute_data: *mut zend_execute_data,

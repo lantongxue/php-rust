@@ -512,7 +512,7 @@ pub static pdo_dblib_module_entry: php_zend_helpers::SyncCell<zend_module_entry>
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn pdo_dblib_error_handler(
+pub fn pdo_dblib_error_handler(
     mut dbproc: *mut DBPROCESS,
     mut severity: ::core::ffi::c_int,
     mut dberr: ::core::ffi::c_int,
@@ -520,6 +520,7 @@ pub unsafe fn pdo_dblib_error_handler(
     mut dberrstr: *mut ::core::ffi::c_char,
     mut oserrstr: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut einfo: *mut pdo_dblib_err = ::core::ptr::null_mut::<pdo_dblib_err>();
     let mut state: *mut ::core::ffi::c_char = b"HY000\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -567,6 +568,7 @@ pub unsafe fn pdo_dblib_error_handler(
     }
     strcpy((*einfo).sqlstate, state);
     return INT_CANCEL;
+    }
 }
 #[no_mangle]
 pub unsafe fn pdo_dblib_msg_handler(
@@ -592,7 +594,8 @@ pub unsafe fn pdo_dblib_msg_handler(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn pdo_dblib_err_dtor(mut err: *mut pdo_dblib_err) {
+pub fn pdo_dblib_err_dtor(mut err: *mut pdo_dblib_err) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(err.is_null()) {
         return;
     }
@@ -608,10 +611,12 @@ pub unsafe fn pdo_dblib_err_dtor(mut err: *mut pdo_dblib_err) {
         _efree((*err).oserrstr as *mut ::core::ffi::c_void);
         (*err).oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn zm_globals_ctor_dblib(
+pub fn zm_globals_ctor_dblib(
     mut dblib_globals_0: *mut zend_dblib_globals,
 ) {
+    unsafe {
     memset(
         dblib_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -619,11 +624,13 @@ pub unsafe fn zm_globals_ctor_dblib(
     );
     (*dblib_globals_0).err.sqlstate = &raw mut (*dblib_globals_0).sqlstate
         as *mut ::core::ffi::c_char;
+    }
 }
-pub unsafe fn zm_deactivate_pdo_dblib(
+pub fn zm_deactivate_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*dblib_globals.as_ptr()).err.oserrstr.is_null()) {
         _efree((*dblib_globals.as_ptr()).err.oserrstr as *mut ::core::ffi::c_void);
         (*dblib_globals.as_ptr()).err.oserrstr = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -637,11 +644,13 @@ pub unsafe fn zm_deactivate_pdo_dblib(
         (*dblib_globals.as_ptr()).err.lastmsg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_startup_pdo_dblib(
+pub fn zm_startup_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     pdo_declare_deprecated_class_constant_long(
         php_pdo_get_dbh_ce(),
         b"DBLIB_ATTR_CONNECTION_TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -747,16 +756,20 @@ pub unsafe fn zm_startup_pdo_dblib(
         ),
     );
     return php_pdo_register_driver_specific_ce(&raw const pdo_dblib_driver, PdoDblib_ce.get());
+    }
 }
-pub unsafe fn zm_shutdown_pdo_dblib(
+pub fn zm_shutdown_pdo_dblib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_pdo_unregister_driver(&raw const pdo_dblib_driver);
     dbexit();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_pdo_dblib(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_pdo_dblib(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -770,6 +783,7 @@ pub unsafe fn zm_info_pdo_dblib(mut zend_module: *mut zend_module_entry) {
         PDO_DBLIB_FLAVOUR.as_ptr(),
     );
     php_info_print_table_end();
+    }
 }
 pub const PHP_PDO_DBLIB_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const INT_CANCEL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

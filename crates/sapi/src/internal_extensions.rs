@@ -74,7 +74,8 @@ use php_c2rust_xmlwriter::ext_xmlwriter_php_xmlwriter::xmlwriter_module_entry;
 use php_c2rust_xsl::ext_xsl_php_xsl::xsl_module_entry;
 use php_c2rust_zip::ext_zip_php_zip::zip_module_entry;
 
-pub unsafe fn php_register_internal_extensions() -> c_int {
+pub fn php_register_internal_extensions() -> c_int {
+    unsafe {
     static mut BUILTIN: [*mut c_void; 67] = [
         date_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_date_ptr
         libxml_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_libxml_ptr
@@ -145,4 +146,5 @@ pub unsafe fn php_register_internal_extensions() -> c_int {
         zip_module_entry.as_ptr() as *mut ::core::ffi::c_void, // phpext_zip_ptr
     ];
     php_register_extensions((&raw mut BUILTIN) as *mut *mut c_void, 67)
+    }
 }

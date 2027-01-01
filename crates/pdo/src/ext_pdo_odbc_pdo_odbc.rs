@@ -477,10 +477,11 @@ pub static pdo_odbc_module_entry: php_zend_helpers::SyncCell<zend_module_entry> 
 });
 pub static pdo_odbc_pool_on: php_zend_helpers::SyncCell<zend_ulong> = php_zend_helpers::SyncCell::new(SQL_CP_OFF as zend_ulong);
 pub static pdo_odbc_pool_mode: php_zend_helpers::SyncCell<zend_ulong> = php_zend_helpers::SyncCell::new(SQL_CP_ONE_PER_HENV as zend_ulong);
-pub unsafe fn zm_startup_pdo_odbc(
+pub fn zm_startup_pdo_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut pooling_val: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -585,15 +586,19 @@ pub unsafe fn zm_startup_pdo_odbc(
         php_zend_helpers::transmute_const(pdo_dbh_new as *const ()),
     );
     return php_pdo_register_driver_specific_ce(&raw const pdo_odbc_driver, pdo_odbc_ce.get());
+    }
 }
-pub unsafe fn zm_shutdown_pdo_odbc(
+pub fn zm_shutdown_pdo_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_pdo_unregister_driver(&raw const pdo_odbc_driver);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_pdo_odbc(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_pdo_odbc(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -612,6 +617,7 @@ pub unsafe fn zm_info_pdo_odbc(mut zend_module: *mut zend_module_entry) {
         },
     );
     php_info_print_table_end();
+    }
 }
 pub const PHP_PDO_ODBC_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const SQL_NULL_HANDLE: ::core::ffi::c_long = 0 as ::core::ffi::c_long;

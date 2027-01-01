@@ -494,10 +494,11 @@ pub static pdo_firebird_module_entry: php_zend_helpers::SyncCell<zend_module_ent
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zm_startup_pdo_firebird(
+pub fn zm_startup_pdo_firebird(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     pdo_declare_deprecated_class_constant_long(
         php_pdo_get_dbh_ce(),
         b"FB_ATTR_DATE_FORMAT\0" as *const u8 as *const ::core::ffi::c_char,
@@ -539,15 +540,19 @@ pub unsafe fn zm_startup_pdo_firebird(
         &raw const pdo_firebird_driver,
         PdoFirebird_ce.get(),
     );
+    }
 }
-pub unsafe fn zm_shutdown_pdo_firebird(
+pub fn zm_shutdown_pdo_firebird(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_pdo_unregister_driver(&raw const pdo_firebird_driver);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_pdo_firebird(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_pdo_firebird(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut version: [::core::ffi::c_char; 64] = [0; 64];
     let mut api_version: [::core::ffi::c_char; 8] = [0; 8];
     isc_get_client_version(&raw mut version as *mut ISC_SCHAR);
@@ -574,6 +579,7 @@ pub unsafe fn zm_info_pdo_firebird(mut zend_module: *mut zend_module_entry) {
         &raw mut api_version as *mut ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zim_Pdo_Firebird_getApiVersion(
     mut execute_data: *mut zend_execute_data,

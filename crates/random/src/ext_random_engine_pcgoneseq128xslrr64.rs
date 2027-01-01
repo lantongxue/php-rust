@@ -336,14 +336,16 @@ fn step(s: &mut php_random_status_state_pcgoneseq128xslrr64) {
 #[inline]
 // Round 489: non-static in C (ext/random/php_random.h); ext/session
 // calls it, so export it like the other cross-TU symbols.
-pub unsafe fn php_random_pcgoneseq128xslrr64_seed128(
+pub fn php_random_pcgoneseq128xslrr64_seed128(
     mut s: *mut php_random_status_state_pcgoneseq128xslrr64,
     mut seed: php_random_uint128_t,
 ) {
+    unsafe {
     (*s).state = php_random_uint128_constant(0 as uint64_t, 0 as uint64_t);
     step(&mut *(s));
     (*s).state = php_random_uint128_add((*s).state, seed);
     step(&mut *(s));
+    }
 }
 unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     let mut s: *mut php_random_status_state_pcgoneseq128xslrr64 =
@@ -464,10 +466,11 @@ pub static php_random_algo_pcgoneseq128xslrr64: php_random_algo = {
         ),
     }
 };
-pub unsafe fn php_random_pcgoneseq128xslrr64_advance(
+pub fn php_random_pcgoneseq128xslrr64_advance(
     mut state: *mut php_random_status_state_pcgoneseq128xslrr64,
     mut advance: uint64_t,
 ) {
+    unsafe {
     let mut cur_mult: php_random_uint128_t = php_random_uint128_constant(
         2549297995355413924 as uint64_t,
         4865540595714422341 as uint64_t,
@@ -500,6 +503,7 @@ pub unsafe fn php_random_pcgoneseq128xslrr64_advance(
         php_random_uint128_multiply(acc_mult, (*state).state),
         acc_plus,
     );
+    }
 }
 pub fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
     mut execute_data: *mut zend_execute_data,

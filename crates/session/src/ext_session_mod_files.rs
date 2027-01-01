@@ -529,11 +529,12 @@ unsafe fn ps_files_key_exists(
     }
     return SUCCESS;
 }
-pub unsafe fn ps_open_files(
+pub fn ps_open_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
     mut session_name: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut data: *mut ps_files = ::core::ptr::null_mut::<ps_files>();
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut last: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -614,10 +615,12 @@ pub unsafe fn ps_open_files(
     }
     *mod_data = data as *mut ::core::ffi::c_void;
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_close_files(
+pub fn ps_close_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
     ps_files_close(data);
     if php_zend_type_core::ptr_is_present((*data).last_key.is_null()) {
@@ -628,13 +631,15 @@ pub unsafe fn ps_close_files(
     _efree(data as *mut ::core::ffi::c_void);
     *mod_data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_read_files(
+pub fn ps_read_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut n: zend_long = 0 as zend_long;
     let mut sbuf: zend_stat_t = stat {
         st_dev: 0 as __dev_t,
@@ -698,22 +703,26 @@ pub unsafe fn ps_read_files(
     *(&raw mut (**val).val as *mut ::core::ffi::c_char).offset((**val).len as isize) = '\0'
         as i32 as ::core::ffi::c_char;
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_write_files(
+pub fn ps_write_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
     return ps_files_write(data, key, val);
+    }
 }
-pub unsafe fn ps_update_timestamp_files(
+pub fn ps_update_timestamp_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut ret: ::core::ffi::c_int = 0;
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
@@ -735,11 +744,13 @@ pub unsafe fn ps_update_timestamp_files(
         return ps_files_write(data, key, val);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_delete_files(
+pub fn ps_delete_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
     if ps_files_path_create(
@@ -764,12 +775,14 @@ pub unsafe fn ps_delete_files(
         }
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn ps_gc_files(
+pub fn ps_gc_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
     mut nrdels: *mut zend_long,
 ) -> zend_long {
+    unsafe {
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
     if php_zend_type_core::value_is_zero((*data).dirdepth) {
         *nrdels = ps_files_cleanup_dir((*data).basedir, maxlifetime) as zend_long;
@@ -777,10 +790,12 @@ pub unsafe fn ps_gc_files(
         *nrdels = -(1 as ::core::ffi::c_int) as zend_long;
     }
     return *nrdels;
+    }
 }
-pub unsafe fn ps_create_sid_files(
+pub fn ps_create_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
+    unsafe {
     let mut sid: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut maxfail: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
@@ -810,13 +825,16 @@ pub unsafe fn ps_create_sid_files(
         }
     }
     return sid;
+    }
 }
-pub unsafe fn ps_validate_sid_files(
+pub fn ps_validate_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
     return ps_files_key_exists(data, key);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

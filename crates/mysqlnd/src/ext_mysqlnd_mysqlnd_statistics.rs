@@ -1161,11 +1161,12 @@ pub static mysqlnd_stats_values_names: php_zend_helpers::SyncStatic<[MYSQLND_STR
                 .wrapping_sub(1 as size_t),
         },
     ]);
-pub unsafe fn mysqlnd_fill_stats_hash(
+pub fn mysqlnd_fill_stats_hash(
     stats: *const MYSQLND_STATS,
     mut names: *const MYSQLND_STRING,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut __arr: *mut zend_array = if false {
         if (*stats).count as uint32_t <= 8 as uint32_t {
@@ -1196,12 +1197,14 @@ pub unsafe fn mysqlnd_fill_stats_hash(
         );
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn mysqlnd_stats_init(
+pub fn mysqlnd_stats_init(
     mut stats: *mut *mut MYSQLND_STATS,
     statistic_count: size_t,
     persistent: bool,
 ) {
+    unsafe {
     let mut size: size_t = zend_safe_address_guarded(
         statistic_count,
         ::core::mem::size_of::<uint64_t>() as size_t,
@@ -1213,18 +1216,22 @@ pub unsafe fn mysqlnd_stats_init(
         _ecalloc(1 as size_t, size)
     }) as *mut MYSQLND_STATS;
     (**stats).count = statistic_count;
+    }
 }
-pub unsafe fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persistent: bool) {
+pub fn mysqlnd_stats_end(mut stats: *mut MYSQLND_STATS, persistent: bool) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         free(stats as *mut ::core::ffi::c_void);
     } else {
         _efree(stats as *mut ::core::ffi::c_void);
     };
+    }
 }
-pub unsafe fn _mysqlnd_get_client_stats(
+pub fn _mysqlnd_get_client_stats(
     mut stats_ptr: *mut MYSQLND_STATS,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     DBG_ENTER(b"_mysqlnd_get_client_stats\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(stats_ptr.is_null()) {
         mysqlnd_fill_stats_hash(
@@ -1246,6 +1253,7 @@ pub unsafe fn _mysqlnd_get_client_stats(
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     };
+    }
 }
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
 fn run_static_initializers() {

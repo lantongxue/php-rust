@@ -762,10 +762,11 @@ static random_randomizer_object_handlers: php_zend_helpers::SyncCell<zend_object
     compare: None,
     get_properties_for: None,
 });
-pub unsafe fn php_random_range32(
+pub fn php_random_range32(
     mut engine: php_random_algo_with_state,
     mut umax: uint32_t,
 ) -> uint32_t {
+    unsafe {
     let mut algo: *const php_random_algo = engine.algo;
     let mut state: *mut ::core::ffi::c_void = engine.state;
     let mut result: uint32_t = 0;
@@ -821,11 +822,13 @@ pub unsafe fn php_random_range32(
         }
     }
     return result.wrapping_rem(umax);
+    }
 }
-pub unsafe fn php_random_range64(
+pub fn php_random_range64(
     mut engine: php_random_algo_with_state,
     mut umax: uint64_t,
 ) -> uint64_t {
+    unsafe {
     let mut algo: *const php_random_algo = engine.algo;
     let mut state: *mut ::core::ffi::c_void = engine.state;
     let mut result: uint64_t = 0;
@@ -882,6 +885,7 @@ pub unsafe fn php_random_range64(
         }
     }
     return result.wrapping_rem(umax);
+    }
 }
 unsafe fn php_random_engine_mt19937_new(
     mut ce: *mut zend_class_entry,
@@ -931,10 +935,11 @@ unsafe fn randomizer_free_obj(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*randomizer).std);
 }
-pub unsafe fn php_random_status_alloc(
+pub fn php_random_status_alloc(
     mut algo: *const php_random_algo,
     persistent: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if php_zend_type_core::value_is_positive((*algo).state_size) {
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             __zend_calloc(1 as size_t, (*algo).state_size)
@@ -944,28 +949,34 @@ pub unsafe fn php_random_status_alloc(
     } else {
         NULL_0
     };
+    }
 }
-pub unsafe fn php_random_status_copy(
+pub fn php_random_status_copy(
     mut algo: *const php_random_algo,
     mut old_status: *mut ::core::ffi::c_void,
     mut new_status: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return memcpy(new_status, old_status, (*algo).state_size);
+    }
 }
-pub unsafe fn php_random_status_free(
+pub fn php_random_status_free(
     mut status: *mut ::core::ffi::c_void,
     persistent: bool,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         free(status);
     } else {
         _efree(status);
     };
+    }
 }
-pub unsafe fn php_random_engine_common_init(
+pub fn php_random_engine_common_init(
     mut ce: *mut zend_class_entry,
     mut algo: *const php_random_algo,
 ) -> *mut php_random_engine {
+    unsafe {
     let mut engine: *mut php_random_engine =
         zend_object_alloc(::core::mem::size_of::<php_random_engine>() as size_t, ce)
             as *mut php_random_engine;
@@ -976,15 +987,19 @@ pub unsafe fn php_random_engine_common_init(
         state: php_random_status_alloc(algo, false_0 != 0),
     };
     return engine;
+    }
 }
-pub unsafe fn php_random_engine_common_free_object(mut object: *mut zend_object) {
+pub fn php_random_engine_common_free_object(mut object: *mut zend_object) {
+    unsafe {
     let mut engine: *mut php_random_engine = php_random_engine_from_obj(object);
     php_random_status_free((*engine).engine.state, false_0 != 0);
     zend_object_std_dtor(object);
+    }
 }
-pub unsafe fn php_random_engine_common_clone_object(
+pub fn php_random_engine_common_clone_object(
     mut object: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut old_engine: *mut php_random_engine = php_random_engine_from_obj(object);
     let mut new_engine: *mut php_random_engine =
         php_random_engine_from_obj((*(*old_engine).std.ce)
@@ -1003,18 +1018,21 @@ pub unsafe fn php_random_engine_common_clone_object(
     }
     zend_objects_clone_members(&raw mut (*new_engine).std, &raw mut (*old_engine).std);
     return &raw mut (*new_engine).std;
+    }
 }
-pub unsafe fn php_random_range(
+pub fn php_random_range(
     mut engine: php_random_algo_with_state,
     mut min: zend_long,
     mut max: zend_long,
 ) -> zend_long {
+    unsafe {
     let mut umax: zend_ulong = (max as zend_ulong).wrapping_sub(min as zend_ulong);
     if umax > UINT32_MAX as zend_ulong {
         return php_random_range64(engine, umax as uint64_t).wrapping_add(min as uint64_t)
             as zend_long;
     }
     return php_random_range32(engine, umax as uint32_t) as zend_long + min;
+    }
 }
 #[no_mangle]
 pub extern "C" fn php_random_default_algo() -> *const php_random_algo {
@@ -1031,10 +1049,11 @@ pub unsafe extern "C" fn php_random_default_status() -> *mut ::core::ffi::c_void
     return state as *mut ::core::ffi::c_void;
 }
 static hexconvtab: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe fn php_random_bin2hex_le(
+pub fn php_random_bin2hex_le(
     mut ptr: *const ::core::ffi::c_void,
     len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut i: size_t = 0;
     str = zend_string_safe_alloc(
@@ -1061,11 +1080,13 @@ pub unsafe fn php_random_bin2hex_le(
     *(&raw mut (*str).val as *mut ::core::ffi::c_char).offset(i as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     return str;
+    }
 }
-pub unsafe fn php_random_hex2bin_le(
+pub fn php_random_hex2bin_le(
     mut hexstr: *mut zend_string,
     mut dest: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     let mut len: size_t = (*hexstr).len >> 1 as ::core::ffi::c_int;
     let mut str: *mut ::core::ffi::c_uchar =
         &raw mut (*hexstr).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar;
@@ -1130,8 +1151,10 @@ pub unsafe fn php_random_hex2bin_le(
         j = j.wrapping_add(1);
     }
     return true_0 != 0;
+    }
 }
-pub unsafe fn php_combined_lcg() -> ::core::ffi::c_double {
+pub fn php_combined_lcg() -> ::core::ffi::c_double {
+    unsafe {
     let mut state: *mut int32_t = &raw mut (*random_globals.as_ptr()).combined_lcg as *mut int32_t;
     if !(*random_globals.as_ptr()).combined_lcg_seeded {
         let mut seed: uint64_t = 0 as uint64_t;
@@ -1173,20 +1196,26 @@ pub unsafe fn php_combined_lcg() -> ::core::ffi::c_double {
         z = (z as ::core::ffi::c_int + 2147483562 as ::core::ffi::c_int) as int32_t;
     }
     return z as uint64_t as ::core::ffi::c_double * 4.656613e-10f64;
+    }
 }
 
-pub unsafe fn php_mt_rand() -> uint32_t {
+pub fn php_mt_rand() -> uint32_t {
+    unsafe {
     return php_random_algo_mt19937
         .generate
         .expect("non-null function pointer")(php_random_default_status())
     .result as uint32_t;
+    }
 }
-pub unsafe fn php_mt_rand_range(mut min: zend_long, mut max: zend_long) -> zend_long {
+pub fn php_mt_rand_range(mut min: zend_long, mut max: zend_long) -> zend_long {
+    unsafe {
     return php_random_algo_mt19937
         .range
         .expect("non-null function pointer")(php_random_default_status(), min, max);
+    }
 }
-pub unsafe fn php_mt_rand_common(mut min: zend_long, mut max: zend_long) -> zend_long {
+pub fn php_mt_rand_common(mut min: zend_long, mut max: zend_long) -> zend_long {
+    unsafe {
     let mut s: *mut php_random_status_state_mt19937 =
         php_random_default_status() as *mut php_random_status_state_mt19937;
     if (*s).mode as ::core::ffi::c_uint
@@ -1204,6 +1233,7 @@ pub unsafe fn php_mt_rand_common(mut min: zend_long, mut max: zend_long) -> zend
         * (r as ::core::ffi::c_double / (PHP_MT_RAND_MAX as ::core::ffi::c_double + 1.0f64)))
         as zend_ulong;
     return offset.wrapping_add(min as zend_ulong) as zend_long;
+    }
 }
 pub fn zif_lcg_value(
     mut execute_data: *mut zend_execute_data,
@@ -1980,7 +2010,8 @@ unsafe fn zm_globals_ctor_random(mut random_globals_0: *mut zend_random_globals)
 /// re-registered each time (the handler-struct setup is
 /// idempotent). zm_startup_random keeps calling this for
 /// fidelity; the harness calls it directly per request.
-pub unsafe fn random_register_classes() {
+pub fn random_register_classes() {
+    unsafe {
     random_ce_Random_Engine.set(register_class_Random_Engine());
     random_ce_Random_CryptoSafeEngine.set(register_class_Random_CryptoSafeEngine(random_ce_Random_Engine.get()));
     random_ce_Random_RandomError.set(register_class_Random_RandomError(zend_ce_error.get()));
@@ -2093,12 +2124,14 @@ pub unsafe fn random_register_classes() {
         Some(randomizer_free_obj);
     (*random_randomizer_object_handlers.as_ptr()).clone_obj = None;
     random_ce_Random_IntervalBoundary.set(register_class_Random_IntervalBoundary());
+    }
 }
 
-pub unsafe fn zm_startup_random(
+pub fn zm_startup_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     random_register_classes();
     // NOTE (round 14): register_random_symbols() is NOT called
     // here — the harness calls it per request (same split as
@@ -2106,21 +2139,26 @@ pub unsafe fn zm_startup_random(
     // constants table is rebuilt per request, but the MINIT
     // runs Once).
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_random(
+pub fn zm_shutdown_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_random_csprng_shutdown();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_random(
+pub fn zm_activate_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*random_globals.as_ptr()).combined_lcg_seeded = false_0 != 0;
     (*random_globals.as_ptr()).mt19937_seeded = false_0 != 0;
     return SUCCESS;
+    }
 }
 pub static random_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
@@ -4376,7 +4414,8 @@ static class_Random_Randomizer_methods: php_zend_helpers::SyncStatic<[zend_funct
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
+pub fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"MT_RAND_MT19937\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t).wrapping_sub(1 as size_t),
@@ -4511,6 +4550,7 @@ pub unsafe fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
     .name;
     *fresh9 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
 unsafe fn register_class_Random_Engine_Mt19937(
     mut class_entry_Random_Engine: *mut zend_class_entry,

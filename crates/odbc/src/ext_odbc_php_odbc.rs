@@ -1698,7 +1698,8 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 8]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_globals_ctor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
+pub fn zm_globals_ctor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
+    unsafe {
     (*odbc_globals_0).num_persistent = 0 as zend_long;
     _zend_hash_init(
         &raw mut (*odbc_globals_0).connections,
@@ -1706,14 +1707,16 @@ pub unsafe fn zm_globals_ctor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
         None,
         true,
     );
+    }
 }
 unsafe fn zm_globals_dtor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
     zend_hash_destroy(&raw mut (*odbc_globals_0).connections);
 }
-pub unsafe fn zm_startup_odbc(
+pub fn zm_startup_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -1798,11 +1801,13 @@ pub unsafe fn zm_startup_odbc(
            ,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_odbc(
+pub fn zm_activate_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*odbc_globals.as_ptr()).num_links = (*odbc_globals.as_ptr()).num_persistent;
     memset(
         &raw mut (*odbc_globals.as_ptr()).laststate as *mut ::core::ffi::c_char
@@ -1817,6 +1822,7 @@ pub unsafe fn zm_activate_odbc(
         SQL_MAX_MESSAGE_LENGTH as size_t,
     );
     return SUCCESS;
+    }
 }
 pub fn zm_deactivate_odbc(
     mut type_0: ::core::ffi::c_int,
@@ -1824,14 +1830,17 @@ pub fn zm_deactivate_odbc(
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe fn zm_shutdown_odbc(
+pub fn zm_shutdown_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
     php_info_print_table_row(
@@ -1883,12 +1892,14 @@ pub unsafe fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
-pub unsafe fn odbc_sql_error(
+pub fn odbc_sql_error(
     mut conn_resource: *mut odbc_connection,
     mut stmt: SQLHANDLE,
     mut func: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut error: SQLINTEGER = 0;
     let mut errormsgsize: SQLSMALLINT = 0;
     let mut rc: RETCODE = 0;
@@ -1961,12 +1972,14 @@ pub unsafe fn odbc_sql_error(
             &raw mut (*odbc_globals.as_ptr()).laststate as *mut ::core::ffi::c_char,
         );
     };
+    }
 }
-pub unsafe fn php_odbc_fetch_attribs(
+pub fn php_odbc_fetch_attribs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut result: *mut odbc_result = ::core::ptr::null_mut::<odbc_result>();
     let mut pv_res: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut flag: zend_long = 0;
@@ -1995,8 +2008,10 @@ pub unsafe fn php_odbc_fetch_attribs(
         (*result).binmode = flag as ::core::ffi::c_int;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn odbc_bindcols(mut result: *mut odbc_result) {
+pub fn odbc_bindcols(mut result: *mut odbc_result) {
+    unsafe {
     let mut rc: RETCODE = 0;
     let mut i: ::core::ffi::c_int = 0;
     let mut colnamelen: SQLSMALLINT = 0;
@@ -2231,12 +2246,14 @@ pub unsafe fn odbc_bindcols(mut result: *mut odbc_result) {
         }
         i += 1;
     }
+    }
 }
-pub unsafe fn odbc_transact(
+pub fn odbc_transact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut rc: RETCODE = 0;
     let mut pv_conn: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -2278,6 +2295,7 @@ pub unsafe fn odbc_transact(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn odbc_colattribute_failed(
     mut result: *mut odbc_result,
@@ -2331,11 +2349,12 @@ unsafe fn odbc_colattribute_failed(
         pv_num as ::core::ffi::c_int,
     );
 }
-pub unsafe fn odbc_column_lengths(
+pub fn odbc_column_lengths(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut result: *mut odbc_result = ::core::ptr::null_mut::<odbc_result>();
     let mut rc: RETCODE = 0;
     let mut len: SQLLEN = 0;
@@ -2406,6 +2425,7 @@ pub unsafe fn odbc_column_lengths(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = len as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub fn zif_odbc_close_all(
     mut execute_data: *mut zend_execute_data,
@@ -5300,7 +5320,7 @@ pub fn zif_odbc_pconnect(
     odbc_do_connect(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
 }
-pub unsafe fn odbc_sqlconnect(
+pub fn odbc_sqlconnect(
     mut zv: *mut zval,
     mut db: *mut ::core::ffi::c_char,
     mut uid: *mut ::core::ffi::c_char,
@@ -5310,6 +5330,7 @@ pub unsafe fn odbc_sqlconnect(
     mut hash: *mut ::core::ffi::c_char,
     mut hash_len: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let mut rc: RETCODE = 0;
     let mut ret: SQLRETURN = 0;
     let mut link: *mut odbc_link = ::core::ptr::null_mut::<odbc_link>();
@@ -5735,12 +5756,14 @@ pub unsafe fn odbc_sqlconnect(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-pub unsafe fn odbc_do_connect(
+pub fn odbc_do_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut persistent: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut le: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
     let mut current_block: u64;
     let mut db: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -6180,6 +6203,7 @@ pub unsafe fn odbc_do_connect(
         _ => {}
     }
     _efree(hashed_details as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zif_odbc_close(
     mut execute_data: *mut zend_execute_data,

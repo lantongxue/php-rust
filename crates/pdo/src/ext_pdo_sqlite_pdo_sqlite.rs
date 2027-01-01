@@ -1524,10 +1524,11 @@ pub fn zim_Pdo_Sqlite_createCollation(
     );
     }
 }
-pub unsafe fn zm_startup_pdo_sqlite(
+pub fn zm_startup_pdo_sqlite(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     pdo_declare_deprecated_class_constant_long(
         php_pdo_get_dbh_ce(),
         b"SQLITE_DETERMINISTIC\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1596,15 +1597,19 @@ pub unsafe fn zm_startup_pdo_sqlite(
         return FAILURE;
     }
     return php_pdo_register_driver_specific_ce(&raw const pdo_sqlite_driver, pdosqlite_ce.get());
+    }
 }
-pub unsafe fn zm_shutdown_pdo_sqlite(
+pub fn zm_shutdown_pdo_sqlite(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_pdo_unregister_driver(&raw const pdo_sqlite_driver);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_pdo_sqlite(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_pdo_sqlite(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1617,6 +1622,7 @@ pub unsafe fn zm_info_pdo_sqlite(mut zend_module: *mut zend_module_entry) {
         sqlite3_libversion(),
     );
     php_info_print_table_end();
+    }
 }
 pub const PHP_PDO_SQLITE_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const SQLITE_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

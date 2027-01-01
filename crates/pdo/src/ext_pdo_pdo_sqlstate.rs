@@ -1307,10 +1307,13 @@ static err_initializer: php_zend_helpers::SyncStatic<[pdo_sqlstate_info; 266]> =
         },
     ]
 });
-pub unsafe fn pdo_sqlstate_fini_error_table() {
+pub fn pdo_sqlstate_fini_error_table() {
+    unsafe {
     zend_hash_destroy(err_hash.as_ptr());
+    }
 }
-pub unsafe fn pdo_sqlstate_init_error_table() {
+pub fn pdo_sqlstate_init_error_table() {
+    unsafe {
     let mut i: size_t = 0;
     let mut info: *const pdo_sqlstate_info = ::core::ptr::null::<pdo_sqlstate_info>();
     _zend_hash_init(
@@ -1335,10 +1338,12 @@ pub unsafe fn pdo_sqlstate_init_error_table() {
         );
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn pdo_sqlstate_state_to_description(
+pub fn pdo_sqlstate_state_to_description(
     mut state: *mut ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut info: *const pdo_sqlstate_info = ::core::ptr::null::<pdo_sqlstate_info>();
     info = zend_hash_str_find_ptr(
         err_hash.as_ptr(),
@@ -1349,6 +1354,7 @@ pub unsafe fn pdo_sqlstate_state_to_description(
         return (*info).desc;
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

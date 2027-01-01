@@ -1426,12 +1426,14 @@ fn log_line(msg: &str) {
 /// calls it when error_log is unset, so -S log lines (startup
 /// warnings with display_startup_errors=0, request-time warnings
 /// with log_errors=1) carry the [date] prefix like the oracle's.
-pub unsafe fn sapi_cli_server_log_message(
+pub fn sapi_cli_server_log_message(
     message: *const ::core::ffi::c_char,
     _syslog_type: ::core::ffi::c_int,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present(message.is_null()) {
         log_line(&{ std::ffi::CStr::from_ptr(message) }.to_string_lossy());
+    }
     }
 }
 
@@ -3726,9 +3728,10 @@ pub fn server_ub_write(bytes: &[u8]) -> bool {
 /// (C's NULL server_context), no_headers, already-written, or
 /// the decline-to-static discard swap (harness
 /// SERVER_DISCARD_HEADERS) all report success without writing.
-pub unsafe fn sapi_cli_server_send_headers(
+pub fn sapi_cli_server_send_headers(
     _sapi_headers: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if crate::harness::server_discard_headers() {
         return 1;
     }
@@ -3761,6 +3764,7 @@ pub unsafe fn sapi_cli_server_send_headers(
         1
     } else {
         3
+    }
     }
 }
 

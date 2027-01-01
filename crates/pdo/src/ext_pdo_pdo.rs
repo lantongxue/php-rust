@@ -520,8 +520,10 @@ pub static pdo_driver_specific_ce_hash: php_zend_helpers::SyncCell<HashTable> = 
     pDestructor: None,
 });
 static le_ppdo: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-pub unsafe fn php_pdo_list_entry() -> ::core::ffi::c_int {
+pub fn php_pdo_list_entry() -> ::core::ffi::c_int {
+    unsafe {
     return le_ppdo.get();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
@@ -975,10 +977,11 @@ pub unsafe fn php_pdo_parse_data_source(
     }
     return n_matches;
 }
-pub unsafe fn zm_startup_pdo(
+pub fn zm_startup_pdo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     pdo_sqlstate_init_error_table();
     _zend_hash_init(
         pdo_driver_hash.as_ptr(),
@@ -1002,17 +1005,21 @@ pub unsafe fn zm_startup_pdo(
     pdo_dbh_init(module_number);
     pdo_stmt_init();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_pdo(
+pub fn zm_shutdown_pdo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_hash_destroy(pdo_driver_hash.as_ptr());
     zend_hash_destroy(pdo_driver_specific_ce_hash.as_ptr());
     pdo_sqlstate_fini_error_table();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_pdo(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_pdo(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut drivers: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut ldrivers: *mut ::core::ffi::c_char =
         _estrdup(b"\0" as *const u8 as *const ::core::ffi::c_char);
@@ -1067,6 +1074,7 @@ pub unsafe fn zm_info_pdo(mut zend_module: *mut zend_module_entry) {
         _efree(ldrivers as *mut ::core::ffi::c_void);
     }
     php_info_print_table_end();
+    }
 }
 pub const PHP_PDO_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PDO_DRIVER_API: ::core::ffi::c_int = 20240423 as ::core::ffi::c_int;

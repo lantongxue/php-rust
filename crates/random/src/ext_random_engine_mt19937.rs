@@ -453,10 +453,11 @@ unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
     (*state).count = 0 as uint32_t;
 }
 #[inline]
-pub unsafe fn php_random_mt19937_seed32(
+pub fn php_random_mt19937_seed32(
     mut state: *mut php_random_status_state_mt19937,
     mut seed: uint32_t,
 ) {
+    unsafe {
     let mut i: uint32_t = 0;
     let mut prev_state: uint32_t = 0;
     (*state).state[0 as ::core::ffi::c_int as usize] = seed;
@@ -471,6 +472,7 @@ pub unsafe fn php_random_mt19937_seed32(
     }
     (*state).count = i;
     mt19937_reload(state);
+    }
 }
 unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     let mut s: *mut php_random_status_state_mt19937 = state as *mut php_random_status_state_mt19937;
@@ -613,9 +615,10 @@ pub static php_random_algo_mt19937: php_random_algo = {
         ),
     }
 };
-pub unsafe fn php_random_mt19937_seed_default(
+pub fn php_random_mt19937_seed_default(
     mut state: *mut php_random_status_state_mt19937,
 ) {
+    unsafe {
     let mut seed: uint32_t = 0 as uint32_t;
     if php_random_bytes_silent(
         &raw mut seed as *mut ::core::ffi::c_void,
@@ -626,6 +629,7 @@ pub unsafe fn php_random_mt19937_seed_default(
         seed = php_random_generate_fallback_seed() as uint32_t;
     }
     php_random_mt19937_seed32(state, seed);
+    }
 }
 pub fn zim_Random_Engine_Mt19937___construct(
     mut execute_data: *mut zend_execute_data,

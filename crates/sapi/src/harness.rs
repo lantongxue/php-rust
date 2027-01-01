@@ -843,8 +843,10 @@ static CLI_SERVER_GLOBALS: php_zend_helpers::SyncCell<CliServerGlobals> = php_ze
 /// (php_cli_server_log_response colors the line when
 /// CLI_SERVER_G(color) is on AND stdout is a tty —
 /// sapi/cli/php_cli_server.c:1208).
-pub unsafe fn cli_server_color() -> bool {
+pub fn cli_server_color() -> bool {
+    unsafe {
     (*CLI_SERVER_GLOBALS.as_ptr()).color
+    }
 }
 
 /// Round 35: the cli_server ini table (sapi/cli/php_cli_server.c:469-471):
@@ -1305,10 +1307,12 @@ unsafe fn cli_register_file_handles() {
 /// path, so this only differs for a bare `php` invocation. For the
 /// e2e tests (run_script) it is never called, so PHP_BINARY stays ""
 /// as in round 16.
-pub unsafe fn set_executable_location(path: &str) {
+pub fn set_executable_location(path: &str) {
+    unsafe {
     let c = CString::new(path).unwrap().into_raw();
     (*shim::sapi_module.as_ptr()).executable_location = c;
     (*mm::core_globals.as_ptr()).php_binary = c;
+    }
 }
 
 /// Round 19: php.ini wiring (main/php_ini.c `php_init_config`,
@@ -1330,18 +1334,24 @@ pub unsafe fn set_executable_location(path: &str) {
 ///   so `php_init_config` runs with a NULL override / NULL entries
 ///   there and only fills `configuration_hash.get()` if a php.ini happens
 ///   to be found on the search path (none is, in this tree).
-pub unsafe fn set_ini_file(path: &str) {
+pub fn set_ini_file(path: &str) {
+    unsafe {
     let c = CString::new(path).unwrap().into_raw();
     (*shim::sapi_module.as_ptr()).php_ini_path_override = c;
+    }
 }
 
-pub unsafe fn set_no_ini() {
+pub fn set_no_ini() {
+    unsafe {
     (*shim::sapi_module.as_ptr()).php_ini_ignore = 1;
+    }
 }
 
-pub unsafe fn set_ini_entries(entries: &str) {
+pub fn set_ini_entries(entries: &str) {
+    unsafe {
     let c = CString::new(entries).unwrap().into_raw();
     (*shim::sapi_module.as_ptr()).ini_entries = c;
+    }
 }
 
 /// Round 19: format raw `-d` args the way C's `php_ini_builder_define`
@@ -1893,7 +1903,8 @@ unsafe fn restore_registration_snapshot() -> bool {
     true
 }
 
-pub unsafe fn request_startup() {
+pub fn request_startup() {
+    unsafe {
     // Round 605: the harness re-runs the MINIT region every
     // request; C runs MINIT under permanent interned storage
     // and switches to request storage at RINIT. A preload
@@ -8024,6 +8035,7 @@ pub unsafe fn request_startup() {
     // Must be LAST: the registrations above need current_module
     // set (round-13 rule).
     set_current_module(std::ptr::null_mut());
+    }
 }
 
 // Round 14 (rest): the ce-cache (ZSTR_VALID_CE_CACHE) lives in
@@ -8058,10 +8070,12 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// callback. Tests that need error text in the output (e.g. the
 /// date_sunrise deprecation notices) must use `run_script_named`
 /// instead (round 24 lesson).
-pub unsafe fn run_script(code: &str) -> Vec<u8> {
+pub fn run_script(code: &str) -> Vec<u8> {
+    unsafe {
     let (out, _exit_code) =
         run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false, None, None, false, None, false);
     out
+    }
 }
 
 /// Compile `code` from `filename` and run it, returning the captured
@@ -8076,25 +8090,29 @@ pub unsafe fn run_script(code: &str) -> Vec<u8> {
 /// invalid values fail inside their own on_modify (which warns).
 /// Round 17: `argv` is the full request argv ([script path, args...]);
 /// when empty it defaults to `[filename]`.
-pub unsafe fn run_script_named(
+pub fn run_script_named(
     code: &str,
     filename: &str,
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
+    unsafe {
     run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, None, false, None, false)
+    }
 }
 
 /// Round 88: like `run_script_named`, but the code is raw user code
 /// (-r) compiled AFTER_OPEN_TAG (see compile_string_path) — no
 /// `<?php ` wrap, so `__COMPILER_HALT_OFFSET__` matches the oracle.
-pub unsafe fn run_script_named_raw(
+pub fn run_script_named_raw(
     code: &str,
     filename: &str,
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
+    unsafe {
     run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, None, false, None, true)
+    }
 }
 
 /// Round 40: like `run_script_named`, but the code is raw stdin
@@ -8107,11 +8125,12 @@ pub unsafe fn run_script_named_raw(
 /// non-UTF-8 scripts (EUC-JP, ISO-8859-1) survive and the
 /// multibyte filter converts them, and an empty stdin compiles
 /// to an empty op_array instead of NULL (rc 0, not 255).
-pub unsafe fn run_script_stdin(
+pub fn run_script_stdin(
     bytes: &[u8],
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
+    unsafe {
     run_script_inner(
         "",
         "Standard input code",
@@ -8126,6 +8145,7 @@ pub unsafe fn run_script_stdin(
         None,
         false,
     )
+    }
 }
 
 /// Round 33: like `run_script_named`, but the code was read from a
@@ -8151,11 +8171,12 @@ pub unsafe fn run_script_stdin(
 /// is php_self (the -f/positional file when one was opened, else
 /// "Standard input code"); C opens the file but never executes
 /// it in interactive mode (probed).
-pub unsafe fn run_interactive_shell(
+pub fn run_interactive_shell(
     filename: &str,
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
+    unsafe {
     run_script_inner(
         "",
         filename,
@@ -8170,6 +8191,7 @@ pub unsafe fn run_interactive_shell(
         None,
         false,
     )
+    }
 }
 
 /// Round 549: process-exit MSHUTDOWN for shared modules (see
@@ -8177,8 +8199,10 @@ pub unsafe fn run_interactive_shell(
 /// call this after main's work and output printing, mirroring
 /// C's php_module_shutdown at process exit; lib-test callers
 /// never call it (their process runs many requests).
-pub unsafe fn shared_module_shutdown() {
+pub fn shared_module_shutdown() {
+    unsafe {
     api::zend_shutdown_shared_modules();
+    }
 }
 
 pub unsafe fn run_script_file(
@@ -8210,12 +8234,13 @@ pub unsafe fn run_script_file(
 /// relative path, not the docroot-joined one the dispatch resolved
 /// for the read attempt. `chdir_to_script` is false: the router
 /// dispatch sets SAPI_OPTION_NO_CHDIR.
-pub unsafe fn run_script_file_by_name(
+pub fn run_script_file_by_name(
     filename: &str,
     ini: &[(&str, &str)],
     argv: &[String],
     decline: Option<DeclineTarget<'_>>,
 ) -> (Vec<u8>, i32) {
+    unsafe {
     run_script_inner(
         "",
         filename,
@@ -8230,6 +8255,7 @@ pub unsafe fn run_script_file_by_name(
         decline,
         false,
     )
+    }
 }
 
 /// Round 31: one `php -l` input: either a file the CLI could not
@@ -8281,11 +8307,12 @@ enum CliRunMode<'a> {
 /// linted clean, 255 when the last failure was a parse error, 1
 /// when it was an unopenable file (C's do_repeat loop overwrites
 /// the code per failure and never resets it on success).
-pub unsafe fn lint_sources(
+pub fn lint_sources(
     sources: &[LintSource],
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
+    unsafe {
     run_script_inner(
         "",
         "Standard input code",
@@ -8300,17 +8327,21 @@ pub unsafe fn lint_sources(
         None,
         false,
     )
+    }
 }
 
 /// Round 31: `php --ini=diff` — print the INI entries whose
 /// current value differs from the compiled-in default.
-pub unsafe fn print_ini_diff(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
+pub fn print_ini_diff(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
+    unsafe {
     run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false, None, None, false, None, false)
+    }
 }
 
 /// Round 31: `php --ri main` — print the Core (module 0) ini
 /// table via the translated display_ini_entries(NULL).
-pub unsafe fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
+pub fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
+    unsafe {
     run_script_inner(
         "",
         "Standard input code",
@@ -8325,11 +8356,12 @@ pub unsafe fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (
         None,
         false,
     )
+    }
 }
 
 /// Round 32: `php -B/-R/-F/-E` — process stdin line by line in ONE
 /// request (C's do_cli PROCESS_STDIN case, php_cli.c:997-1052).
-pub unsafe fn process_stdin(
+pub fn process_stdin(
     begin: Option<&str>,
     run: Option<&str>,
     file: Option<(&str, &str)>,
@@ -8337,6 +8369,7 @@ pub unsafe fn process_stdin(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
+    unsafe {
     // Round 33: the -F file is the script file (C opens it via
     // cli_seek_file_begin, so php_self/script_filename are the
     // file path); without -F the filename is the stdin literal
@@ -8362,6 +8395,7 @@ pub unsafe fn process_stdin(
         None,
         false,
     )
+    }
 }
 
 /// Round 31: `php --ini=diff` body — C (sapi/cli/php_cli.c,
@@ -8513,7 +8547,8 @@ unsafe fn zstr_bytes<'a>(s: *mut z::zend_string) -> &'a [u8] {
 /// never start a PHP request, so the startup clear would not run
 /// for them and a previous request's fatal would leak into their
 /// log lines).
-pub unsafe fn clear_last_error() {
+pub fn clear_last_error() {
+    unsafe {
     let cg = mm::core_globals.as_ptr();
     if crate::zend_type_core::ptr_is_present((*cg).last_error_message.is_null()) {
         zend_string_release(std::mem::transmute((*cg).last_error_message));
@@ -8522,6 +8557,7 @@ pub unsafe fn clear_last_error() {
     if crate::zend_type_core::ptr_is_present((*cg).last_error_file.is_null()) {
         zend_string_release(std::mem::transmute((*cg).last_error_file));
         (*cg).last_error_file = std::ptr::null_mut();
+    }
     }
 }
 
@@ -8537,7 +8573,8 @@ pub unsafe fn clear_last_error() {
 /// uncaught exception that is "Uncaught Error: ... in file:1\nStack
 /// trace:\n#0 {main}\n  thrown", so the log line ends with
 /// "...#0 {main}\n  thrown in file on line 1", exactly like C.
-pub unsafe fn last_fatal_error() -> Option<(String, String, i32)> {
+pub fn last_fatal_error() -> Option<(String, String, i32)> {
+    unsafe {
     let cg = mm::core_globals.as_ptr();
     if crate::zend_type_core::ptr_is_absent((*cg).last_error_message.is_null()) || (*cg).last_error_type & z::E_FATAL_ERRORS == 0
     {
@@ -8554,6 +8591,7 @@ pub unsafe fn last_fatal_error() -> Option<(String, String, i32)> {
             .into_owned()
     };
     Some((msg, file, (*cg).last_error_lineno))
+    }
 }
 
 /// CLI error callback: mirror main/main.c php_error_cb's plain-text
@@ -12932,15 +12970,18 @@ static MODULE_STARTUP_ONLY: std::sync::atomic::AtomicBool =
 /// start, so cli_error_cb's tail cannot longjmp, and the only
 /// E_CORE_ERROR there (browscap MINIT failure) exits -2 directly
 /// in cli_error_cb, matching the oracle's 254.
-pub unsafe fn server_module_startup() {
+pub fn server_module_startup() {
+    unsafe {
     module_startup_only();
+    }
 }
 
 /// Round 547: the module-startup-only call shared by the -S
 /// server (server_module_startup above) and the php-cgi driver
 /// (C's php_module_startup before the force_redirect check /
 /// usage / request loop in cgi_main.c main).
-pub unsafe fn module_startup_only() {
+pub fn module_startup_only() {
+    unsafe {
     // Round 67: run_script_inner's pre-request_startup setup,
     // which the early call otherwise skips. The MM must be
     // started (start_memory_manager + interned_strings_init)
@@ -12990,6 +13031,7 @@ pub unsafe fn module_startup_only() {
     (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
     MODULE_STARTUP_ONLY.store(false, std::sync::atomic::Ordering::SeqCst);
     SUPPRESS_FATAL_BACKTRACE.store(false, std::sync::atomic::Ordering::SeqCst);
+    }
 }
 
 /// Round 41: reflection mode for the CLI's --rf/--rc/--re/--rz/
@@ -13161,8 +13203,10 @@ pub fn server_discard_headers() -> bool {
 /// translated in main_main.rs) for cli_server::server_ub_write
 /// — marks PG(connection_status) aborted, disables output,
 /// and bails out of the script unless ignore_user_abort.
-pub unsafe fn handle_aborted_connection() {
+pub fn handle_aborted_connection() {
+    unsafe {
     mm::php_handle_aborted_connection();
+    }
 }
 
 /// Round 49: whether any output was written to the capture during
@@ -13297,7 +13341,7 @@ fn cstr_trunc(s: &str) -> std::ffi::CString {
 }
 
 #[allow(clippy::too_many_arguments)]
-pub unsafe fn set_server_request(
+pub fn set_server_request(
     method: &str,
     request_uri: &str,
     path_translated: &str,
@@ -13308,6 +13352,7 @@ pub unsafe fn set_server_request(
     headers_only: bool,
     body: &[u8],
 ) {
+    unsafe {
     // Round 625: free the previous request's CStrings.
     free_tracked_cstrings(&SERVER_CSTRINGS);
     let ri = &raw mut (*shim::sapi_globals.as_ptr()).request_info;
@@ -13348,6 +13393,7 @@ pub unsafe fn set_server_request(
     static SERVER_CONTEXT_SENTINEL: php_zend_helpers::SyncCell<u8> = php_zend_helpers::SyncCell::new(0);
     (*shim::sapi_globals.as_ptr()).server_context =
         SERVER_CONTEXT_SENTINEL.as_ptr() as *mut ::core::ffi::c_void;
+    }
 }
 
 /// Round 55: the custom status line a served script set with
@@ -13406,7 +13452,8 @@ pub(crate) unsafe fn snapshot_status_line() {
 /// (see SENT_STATUS_LINE): the snapshot if sapi_send_headers
 /// already ran, else the live line. None when the script never
 /// set one.
-pub unsafe fn server_status_line() -> Option<String> {
+pub fn server_status_line() -> Option<String> {
+    unsafe {
     if let Some(s) = SENT_STATUS_LINE.lock().unwrap().clone() {
         return Some(s);
     }
@@ -13419,6 +13466,7 @@ pub unsafe fn server_status_line() -> Option<String> {
             .to_string_lossy()
             .into_owned(),
     )
+    }
 }
 
 /// Round 55: clear SENT_STATUS_LINE for the next request.
@@ -13437,10 +13485,12 @@ pub(crate) fn clear_sent_status_line() {
 /// "Date : x" (space before the colon, no suppress) are handled
 /// exactly like C. Called by the -S server after run_script_file
 /// returns, next to server_response_headers.
-pub unsafe fn server_has_date_header() -> bool {
+pub fn server_has_date_header() -> bool {
+    unsafe {
     server_response_header_lines().iter().any(|l| {
         l.len() > 5 && l.as_bytes()[..5].eq_ignore_ascii_case(b"Date:")
     })
+    }
 }
 
 /// Round 19: read the response back after run_script_named
@@ -13451,7 +13501,8 @@ pub unsafe fn server_has_date_header() -> bool {
 /// harness never runs sapi_deactivate), and the next request's
 /// sapi_activate re-inits it — so this must be called before the
 /// next request starts, which the server does.
-pub unsafe fn server_response_headers() -> (i32, Vec<(String, String)>) {
+pub fn server_response_headers() -> (i32, Vec<(String, String)>) {
+    unsafe {
     let sg = shim::sapi_globals.as_ptr();
     let code = (*sg).sapi_headers.http_response_code;
     // Walk the llist with the zend_llist.rs type (same transmute as
@@ -13480,6 +13531,7 @@ pub unsafe fn server_response_headers() -> (i32, Vec<(String, String)>) {
         el = (*el).next;
     }
     (code, out)
+    }
 }
 
 /// Round 36: the same llist walk as `server_response_headers`, but
@@ -13488,7 +13540,8 @@ pub unsafe fn server_response_headers() -> (i32, Vec<(String, String)>) {
 /// (`add_response_header`, sapi/cli/php_cli_server.c:426-448) does its
 /// own splitting: name to the first ':' with trailing spaces/tabs
 /// trimmed, value with leading spaces/tabs skipped (trailing kept).
-pub unsafe fn server_response_header_lines() -> Vec<String> {
+pub fn server_response_header_lines() -> Vec<String> {
+    unsafe {
     let sg = shim::sapi_globals.as_ptr();
     let list = std::mem::transmute::<
         *mut crate::ext_opcache_zend_accelerator::zend_llist,
@@ -13507,6 +13560,7 @@ pub unsafe fn server_response_header_lines() -> Vec<String> {
         el = (*el).next;
     }
     out
+    }
 }
 
 /// Round 19: per-request cleanup the server runs after every
@@ -13516,6 +13570,8 @@ pub unsafe fn server_response_header_lines() -> Vec<String> {
 /// open into the next — GH-24308's scandir(/proc/self/fd) still
 /// listed it in the following request. Deactivate is a no-op when
 /// openlog was never called, so this is safe for every request.
-pub unsafe fn server_after_request() {
+pub fn server_after_request() {
+    unsafe {
     php_c2rust_standard::ext_standard_syslog::zm_deactivate_syslog(0, 0);
+    }
 }

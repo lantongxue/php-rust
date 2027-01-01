@@ -11574,7 +11574,8 @@ pub fn zim_PharFileInfo_decompress(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-pub unsafe fn phar_object_init() {
+pub fn phar_object_init() {
+    unsafe {
     phar_ce_PharException.set(register_class_PharException(zend_ce_exception.get()));
     phar_ce_archive.set(register_class_Phar(
         spl_ce_RecursiveDirectoryIterator.get(),
@@ -11587,6 +11588,7 @@ pub unsafe fn phar_object_init() {
         zend_ce_arrayaccess.get(),
     ));
     phar_ce_entry.set(register_class_PharFileInfo(spl_ce_SplFileInfo.get()));
+    }
 }
 static arginfo_class_Phar___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

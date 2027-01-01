@@ -578,10 +578,11 @@ unsafe fn phar_tar_checksum(
     }
     return sum;
 }
-pub unsafe fn phar_is_tar(
+pub fn phar_is_tar(
     mut buf: *mut ::core::ffi::c_char,
     mut fname: *mut ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut header: *mut tar_header = buf as *mut tar_header;
     let mut checksum: uint32_t = phar_tar_number(&raw const (*header).checksum as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t);
     let mut is_tar: bool = false;
@@ -634,8 +635,9 @@ pub unsafe fn phar_is_tar(
         return true_0 != 0;
     }
     return is_tar;
+    }
 }
-pub unsafe fn phar_open_or_create_tar(
+pub fn phar_open_or_create_tar(
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
     mut alias: *mut ::core::ffi::c_char,
@@ -645,6 +647,7 @@ pub unsafe fn phar_open_or_create_tar(
     mut pphar: *mut *mut phar_archive_data,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut phar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     let mut ret: zend_result = phar_create_or_parse_filename(
         fname,
@@ -681,6 +684,7 @@ pub unsafe fn phar_open_or_create_tar(
         );
     }
     return FAILURE;
+    }
 }
 unsafe fn phar_tar_process_metadata(
     mut entry: *mut phar_entry_info,
@@ -769,7 +773,7 @@ unsafe fn phar_tar_process_metadata(
     _php_stream_seek(fp, save as zend_off_t, 0 as ::core::ffi::c_int);
     return SUCCESS;
 }
-pub unsafe fn phar_parse_tarfile(
+pub fn phar_parse_tarfile(
     mut fp: *mut php_stream,
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -779,6 +783,7 @@ pub unsafe fn phar_parse_tarfile(
     mut compression: uint32_t,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut entry_mode: uint32_t = 0;
     let mut current_block: u64;
     let mut buf: [::core::ffi::c_char; 512] = [0; 512];
@@ -1736,6 +1741,7 @@ pub unsafe fn phar_parse_tarfile(
         *pphar = myphar;
     }
     return SUCCESS;
+    }
 }
 unsafe fn phar_tar_writeheaders_int(
     mut entry: *mut phar_entry_info,
@@ -2268,12 +2274,13 @@ unsafe fn phar_tar_setupmetadata(
     }
     return phar_tar_setmetadata(&raw mut (*entry).metadata_tracker, metadata, error);
 }
-pub unsafe fn phar_tar_flush(
+pub fn phar_tar_flush(
     mut phar: *mut phar_archive_data,
     mut user_stub: *mut zend_string,
     mut is_default_stub: bool,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     static newstub: [::core::ffi::c_char; 61] = { const __S: &[u8; 61] = b"<?php // tar-based phar archive stub file\n__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 61]; let mut __i = 0usize; while __i < 61 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static halt_stub: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -3455,6 +3462,7 @@ pub unsafe fn phar_tar_flush(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const MAX_WBITS: ::core::ffi::c_int = 15 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

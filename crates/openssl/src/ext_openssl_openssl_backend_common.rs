@@ -1086,12 +1086,13 @@ pub const X509_L_FILE_LOAD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const X509_L_ADD_DIR: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const OPENSSL_EC_NAMED_CURVE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 static default_ssl_conf_filename: php_zend_helpers::SyncCell<[::core::ffi::c_char; 4096]> = php_zend_helpers::SyncCell::new([0; 4096]);
-pub unsafe fn php_openssl_add_assoc_name_entry(
+pub fn php_openssl_add_assoc_name_entry(
     mut val: *mut zval,
     mut key: *mut ::core::ffi::c_char,
     mut name: *const X509_NAME,
     mut shortname: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut subitem: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1226,22 +1227,26 @@ pub unsafe fn php_openssl_add_assoc_name_entry(
             &raw mut subitem,
         );
     }
+    }
 }
-pub unsafe fn php_openssl_add_assoc_asn1_string(
+pub fn php_openssl_add_assoc_asn1_string(
     mut val: *mut zval,
     mut key: *mut ::core::ffi::c_char,
     mut str: *const ASN1_STRING,
 ) {
+    unsafe {
     add_assoc_stringl(
         val,
         key,
         ASN1_STRING_get0_data(str) as *const ::core::ffi::c_char,
         ASN1_STRING_length(str) as size_t,
     );
+    }
 }
-pub unsafe fn php_openssl_asn1_time_to_time_t(
+pub fn php_openssl_asn1_time_to_time_t(
     mut timestr: *mut ASN1_UTCTIME,
 ) -> time_t {
+    unsafe {
     let mut ret: time_t = 0;
     let mut thetime: tm = tm {
         tm_sec: 0,
@@ -1356,13 +1361,15 @@ pub unsafe fn php_openssl_asn1_time_to_time_t(
     ret += gmadjust;
     _efree(strbuf as *mut ::core::ffi::c_void);
     return ret;
+    }
 }
-pub unsafe fn php_openssl_config_check_syntax(
+pub fn php_openssl_config_check_syntax(
     mut section_label: *const ::core::ffi::c_char,
     mut config_filename: *const ::core::ffi::c_char,
     mut section: *const ::core::ffi::c_char,
     mut config: *mut CONF,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ctx: X509V3_CTX = v3_ext_ctx {
         flags: 0,
         issuer_cert: ::core::ptr::null_mut::<X509>(),
@@ -1402,31 +1409,37 @@ pub unsafe fn php_openssl_config_check_syntax(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_openssl_conf_get_string(
+pub fn php_openssl_conf_get_string(
     mut conf: *mut CONF,
     mut group: *const ::core::ffi::c_char,
     mut name: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     ERR_set_mark();
     let mut str: *mut ::core::ffi::c_char = NCONF_get_string(conf, group, name);
     ERR_pop_to_mark();
     return str;
+    }
 }
-pub unsafe fn php_openssl_conf_get_number(
+pub fn php_openssl_conf_get_number(
     mut conf: *mut CONF,
     mut group: *const ::core::ffi::c_char,
     mut name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_long {
+    unsafe {
     let mut res: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
     ERR_set_mark();
     NCONF_get_number_e(conf, group, name, &raw mut res);
     ERR_pop_to_mark();
     return res;
+    }
 }
-pub unsafe fn php_openssl_add_oid_section(
+pub fn php_openssl_add_oid_section(
     mut req: *mut php_x509_request,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1476,11 +1489,13 @@ pub unsafe fn php_openssl_add_oid_section(
         i += 1;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_openssl_spki_cleanup(
+pub fn php_openssl_spki_cleanup(
     mut src: *const ::core::ffi::c_char,
     mut dest: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut removed: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while *src != 0 {
         if *src as ::core::ffi::c_int != '\n' as i32
@@ -1496,6 +1511,7 @@ pub unsafe fn php_openssl_spki_cleanup(
     }
     *dest = 0 as ::core::ffi::c_char;
     return removed;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_parse_config(
@@ -1874,11 +1890,12 @@ pub unsafe extern "C" fn php_openssl_dispose_config(mut req: *mut php_x509_reque
     }
     php_openssl_release_evp_cipher((*req).priv_key_encrypt_cipher);
 }
-pub unsafe fn php_openssl_load_rand_file(
+pub fn php_openssl_load_rand_file(
     mut file: *const ::core::ffi::c_char,
     mut egdsocket: *mut ::core::ffi::c_int,
     mut seeded: *mut ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 4096] = [0; 4096];
     *egdsocket = 0 as ::core::ffi::c_int;
     *seeded = 0 as ::core::ffi::c_int;
@@ -1906,12 +1923,14 @@ pub unsafe fn php_openssl_load_rand_file(
     }
     *seeded = 1 as ::core::ffi::c_int;
     return SUCCESS;
+    }
 }
-pub unsafe fn php_openssl_write_rand_file(
+pub fn php_openssl_write_rand_file(
     mut file: *const ::core::ffi::c_char,
     mut egdsocket: ::core::ffi::c_int,
     mut seeded: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 4096] = [0; 4096];
     if php_zend_type_core::value_is_nonzero(egdsocket) || php_zend_type_core::value_is_zero(seeded) {
         return FAILURE;
@@ -1932,8 +1951,10 @@ pub unsafe fn php_openssl_write_rand_file(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_openssl_backend_init_common() {
+pub fn php_openssl_backend_init_common() {
+    unsafe {
     let mut config_filename: *mut ::core::ffi::c_char = getenv(
         b"OPENSSL_CONF\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -1957,11 +1978,13 @@ pub unsafe fn php_openssl_backend_init_common() {
             ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
         );
     };
+    }
 }
 pub fn php_openssl_get_conf_filename() -> *const ::core::ffi::c_char {
     return default_ssl_conf_filename.as_ptr() as *mut ::core::ffi::c_char;
 }
-pub unsafe fn php_openssl_set_cert_locations(mut return_value: *mut zval) {
+pub fn php_openssl_set_cert_locations(mut return_value: *mut zval) {
+    unsafe {
     add_assoc_string(
         return_value,
         b"default_cert_file\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2012,13 +2035,15 @@ pub unsafe fn php_openssl_set_cert_locations(mut return_value: *mut zval) {
             0 as ::core::ffi::c_int,
         ),
     );
+    }
 }
-pub unsafe fn php_openssl_x509_from_str(
+pub fn php_openssl_x509_from_str(
     mut cert_str: *mut zend_string,
     mut arg_num: uint32_t,
     mut is_from_array: bool,
     mut option_name: *const ::core::ffi::c_char,
 ) -> *mut X509 {
+    unsafe {
     let mut cert: *mut X509 = ::core::ptr::null_mut::<X509>();
     let mut cert_path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut in_0: *mut BIO = ::core::ptr::null_mut::<BIO>();
@@ -2071,12 +2096,14 @@ pub unsafe fn php_openssl_x509_from_str(
         return ::core::ptr::null_mut::<X509>();
     }
     return cert;
+    }
 }
-pub unsafe fn php_openssl_x509_from_param(
+pub fn php_openssl_x509_from_param(
     mut cert_obj: *mut zend_object,
     mut cert_str: *mut zend_string,
     mut arg_num: uint32_t,
 ) -> *mut X509 {
+    unsafe {
     if php_zend_type_core::ptr_is_present(cert_obj.is_null()) {
         return (*php_openssl_certificate_from_obj(cert_obj)).x509;
     }
@@ -2086,14 +2113,16 @@ pub unsafe fn php_openssl_x509_from_param(
         false_0 != 0,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
+    }
 }
-pub unsafe fn php_openssl_x509_from_zval(
+pub fn php_openssl_x509_from_zval(
     mut val: *mut zval,
     mut free_cert: *mut bool,
     mut arg_num: uint32_t,
     mut is_from_array: bool,
     mut option_name: *const ::core::ffi::c_char,
 ) -> *mut X509 {
+    unsafe {
     if php_openssl_is_certificate_ce(val) {
         *free_cert = false;
         return (*php_openssl_certificate_from_obj((*val).value.obj as *mut zend_object))
@@ -2112,12 +2141,14 @@ pub unsafe fn php_openssl_x509_from_zval(
     );
     zend_string_release(str as *mut zend_string);
     return cert;
+    }
 }
-pub unsafe fn php_openssl_x509_fingerprint(
+pub fn php_openssl_x509_fingerprint(
     mut peer: *mut X509,
     mut method: *const ::core::ffi::c_char,
     mut raw: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut md: [::core::ffi::c_uchar; 64] = [0; 64];
     let mut mdtype: *const EVP_MD = ::core::ptr::null::<EVP_MD>();
     let mut n: ::core::ffi::c_uint = 0;
@@ -2168,6 +2199,7 @@ pub unsafe fn php_openssl_x509_fingerprint(
     }
     php_openssl_release_evp_md(mdtype);
     return ret;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn openssl_x509v3_subjectAltName(
@@ -2263,11 +2295,12 @@ pub unsafe extern "C" fn openssl_x509v3_subjectAltName(
     );
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn php_openssl_load_all_certs_from_file(
+pub fn php_openssl_load_all_certs_from_file(
     mut cert_file: *mut ::core::ffi::c_char,
     mut cert_file_len: size_t,
     mut arg_num: uint32_t,
 ) -> *mut stack_st_X509 {
+    unsafe {
     let mut current_block: u64;
     let mut sk: *mut stack_st_X509_INFO = ::core::ptr::null_mut::<stack_st_X509_INFO>();
     let mut stack: *mut stack_st_X509 = ::core::ptr::null_mut::<stack_st_X509>();
@@ -2377,13 +2410,15 @@ pub unsafe fn php_openssl_load_all_certs_from_file(
         ),
     );
     return ret;
+    }
 }
-pub unsafe fn php_openssl_check_cert(
+pub fn php_openssl_check_cert(
     mut ctx: *mut X509_STORE,
     mut x: *mut X509,
     mut untrustedchain: *mut stack_st_X509,
     mut purpose: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut csc: *mut X509_STORE_CTX = ::core::ptr::null_mut::<X509_STORE_CTX>();
     csc = X509_STORE_CTX_new();
@@ -2418,11 +2453,13 @@ pub unsafe fn php_openssl_check_cert(
     }
     X509_STORE_CTX_free(csc);
     return ret;
+    }
 }
-pub unsafe fn php_openssl_setup_verify(
+pub fn php_openssl_setup_verify(
     mut calist: *mut zval,
     mut arg_num: uint32_t,
 ) -> *mut X509_STORE {
+    unsafe {
     let mut store: *mut X509_STORE = ::core::ptr::null_mut::<X509_STORE>();
     let mut dir_lookup: *mut X509_LOOKUP = ::core::ptr::null_mut::<X509_LOOKUP>();
     let mut file_lookup: *mut X509_LOOKUP = ::core::ptr::null_mut::<X509_LOOKUP>();
@@ -2580,8 +2617,10 @@ pub unsafe fn php_openssl_setup_verify(
         }
     }
     return store;
+    }
 }
-pub unsafe fn php_openssl_sk_X509_free(mut sk: *mut stack_st_X509) {
+pub fn php_openssl_sk_X509_free(mut sk: *mut stack_st_X509) {
+    unsafe {
     loop {
         let mut x: *mut X509 = OPENSSL_sk_pop(ossl_check_X509_sk_type(sk)) as *mut X509;
         if php_zend_type_core::ptr_is_absent(x.is_null()) {
@@ -2590,12 +2629,14 @@ pub unsafe fn php_openssl_sk_X509_free(mut sk: *mut stack_st_X509) {
         X509_free(x);
     }
     OPENSSL_sk_free(ossl_check_X509_sk_type(sk));
+    }
 }
-pub unsafe fn php_openssl_array_to_X509_sk(
+pub fn php_openssl_array_to_X509_sk(
     mut zcerts: *mut zval,
     mut arg_num: uint32_t,
     mut option_name: *const ::core::ffi::c_char,
 ) -> *mut stack_st_X509 {
+    unsafe {
     let mut current_block: u64;
     let mut zcertval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut sk: *mut stack_st_X509 = ::core::ptr::null_mut::<stack_st_X509>();
@@ -2706,12 +2747,14 @@ pub unsafe fn php_openssl_array_to_X509_sk(
         }
     }
     return sk;
+    }
 }
-pub unsafe fn php_openssl_csr_add_subj_entry(
+pub fn php_openssl_csr_add_subj_entry(
     mut item: *mut zval,
     mut subj: *mut X509_NAME,
     mut nid: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut str_item: *mut zend_string = zval_try_get_string(item as *mut zval);
     if php_zend_type_core::ptr_is_absent(str_item.is_null()) {
         return FAILURE;
@@ -2741,6 +2784,7 @@ pub unsafe fn php_openssl_csr_add_subj_entry(
     }
     zend_string_release(str_item as *mut zend_string);
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_csr_make(
@@ -3164,10 +3208,11 @@ pub unsafe extern "C" fn php_openssl_csr_make(
     }
     return SUCCESS;
 }
-pub unsafe fn php_openssl_csr_from_str(
+pub fn php_openssl_csr_from_str(
     mut csr_str: *mut zend_string,
     mut arg_num: uint32_t,
 ) -> *mut X509_REQ {
+    unsafe {
     let mut csr: *mut X509_REQ = ::core::ptr::null_mut::<X509_REQ>();
     let mut file_path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut in_0: *mut BIO = ::core::ptr::null_mut::<BIO>();
@@ -3209,20 +3254,24 @@ pub unsafe fn php_openssl_csr_from_str(
     }
     BIO_free(in_0);
     return csr;
+    }
 }
-pub unsafe fn php_openssl_csr_from_param(
+pub fn php_openssl_csr_from_param(
     mut csr_obj: *mut zend_object,
     mut csr_str: *mut zend_string,
     mut arg_num: uint32_t,
 ) -> *mut X509_REQ {
+    unsafe {
     if php_zend_type_core::ptr_is_present(csr_obj.is_null()) {
         return (*php_openssl_request_from_obj(csr_obj)).csr;
     }
     return php_openssl_csr_from_str(csr_str, arg_num);
+    }
 }
-pub unsafe fn php_openssl_extract_public_key(
+pub fn php_openssl_extract_public_key(
     mut priv_key: *mut EVP_PKEY,
 ) -> *mut EVP_PKEY {
+    unsafe {
     let mut bio: *mut BIO = BIO_new(BIO_s_mem());
     if php_zend_type_core::ptr_is_absent(bio.is_null()) || PEM_write_bio_PUBKEY(bio, priv_key) == 0 {
         BIO_free(bio);
@@ -3231,6 +3280,7 @@ pub unsafe fn php_openssl_extract_public_key(
     let mut pub_key: *mut EVP_PKEY = php_openssl_pem_read_bio_public_key(bio);
     BIO_free(bio);
     return pub_key;
+    }
 }
 unsafe extern "C" fn php_openssl_pem_password_cb(
     mut buf: *mut ::core::ffi::c_char,
@@ -3487,11 +3537,12 @@ pub unsafe extern "C" fn php_openssl_pkey_from_zval(
     }
     return key;
 }
-pub unsafe fn php_openssl_pkey_derive(
+pub fn php_openssl_pkey_derive(
     mut key: *mut EVP_PKEY,
     mut peer_key: *mut EVP_PKEY,
     mut requested_key_size: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut key_size: size_t = requested_key_size;
     let mut ctx: *mut EVP_PKEY_CTX = EVP_PKEY_CTX_new(
         key,
@@ -3533,6 +3584,7 @@ pub unsafe fn php_openssl_pkey_derive(
         as ::core::ffi::c_char;
     EVP_PKEY_CTX_free(ctx);
     return result;
+    }
 }
 fn php_openssl_get_evp_pkey_type(
     mut key_type: ::core::ffi::c_int,
@@ -3699,11 +3751,12 @@ pub unsafe extern "C" fn php_openssl_generate_private_key(
     EVP_PKEY_CTX_free(ctx);
     return key;
 }
-pub unsafe fn php_openssl_add_bn_to_array(
+pub fn php_openssl_add_bn_to_array(
     mut ary: *mut zval,
     mut bn: *const BIGNUM,
     mut name: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(bn.is_null()) {
         let mut len: ::core::ffi::c_int = (BN_num_bits(bn) + 7 as ::core::ffi::c_int)
             / 8 as ::core::ffi::c_int;
@@ -3719,12 +3772,14 @@ pub unsafe fn php_openssl_add_bn_to_array(
             as ::core::ffi::c_char;
         add_assoc_str(ary, name, str);
     }
+    }
 }
-pub unsafe fn php_openssl_dh_pub_from_priv(
+pub fn php_openssl_dh_pub_from_priv(
     mut priv_key: *mut BIGNUM,
     mut g: *mut BIGNUM,
     mut p: *mut BIGNUM,
 ) -> *mut BIGNUM {
+    unsafe {
     let mut pub_key: *mut BIGNUM = ::core::ptr::null_mut::<BIGNUM>();
     let mut priv_key_const_time: *mut BIGNUM = ::core::ptr::null_mut::<BIGNUM>();
     let mut ctx: *mut BN_CTX = ::core::ptr::null_mut::<BN_CTX>();
@@ -3763,6 +3818,7 @@ pub unsafe fn php_openssl_dh_pub_from_priv(
     BN_free(priv_key_const_time);
     BN_CTX_free(ctx);
     return pub_key;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_bio_new_file(
@@ -3788,27 +3844,32 @@ pub unsafe extern "C" fn php_openssl_bio_new_file(
     }
     return bio;
 }
-pub unsafe fn php_openssl_add_method_or_alias(
+pub fn php_openssl_add_method_or_alias(
     mut name: *const OBJ_NAME,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     add_next_index_string(arg as *mut zval, (*name).name as *mut ::core::ffi::c_char);
+    }
 }
-pub unsafe fn php_openssl_add_method(
+pub fn php_openssl_add_method(
     mut name: *const OBJ_NAME,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if (*name).alias == 0 as ::core::ffi::c_int {
         add_next_index_string(
             arg as *mut zval,
             (*name).name as *mut ::core::ffi::c_char,
         );
     }
+    }
 }
-pub unsafe fn php_openssl_get_md_methods(
+pub fn php_openssl_get_md_methods(
     mut return_value: *mut zval,
     mut aliases: bool,
 ) {
+    unsafe {
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -3836,11 +3897,13 @@ pub unsafe fn php_openssl_get_md_methods(
         },
         return_value as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn php_openssl_load_cipher_mode(
+pub fn php_openssl_load_cipher_mode(
     mut mode: *mut php_openssl_cipher_mode,
     mut cipher_type: *const EVP_CIPHER,
 ) {
+    unsafe {
     let mut cipher_mode: ::core::ffi::c_int = EVP_CIPHER_get_mode(cipher_type);
     memset(
         mode as *mut ::core::ffi::c_void,
@@ -3860,8 +3923,9 @@ pub unsafe fn php_openssl_load_cipher_mode(
             }
         }
     };
+    }
 }
-pub unsafe fn php_openssl_validate_iv(
+pub fn php_openssl_validate_iv(
     mut piv: *mut *const ::core::ffi::c_char,
     mut piv_len: *mut size_t,
     mut iv_required_len: size_t,
@@ -3869,6 +3933,7 @@ pub unsafe fn php_openssl_validate_iv(
     mut cipher_ctx: *mut EVP_CIPHER_CTX,
     mut mode: *mut php_openssl_cipher_mode,
 ) -> zend_result {
+    unsafe {
     let mut iv_new: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -3937,8 +4002,9 @@ pub unsafe fn php_openssl_validate_iv(
     *piv = iv_new;
     *free_iv = true;
     return SUCCESS;
+    }
 }
-pub unsafe fn php_openssl_cipher_init(
+pub fn php_openssl_cipher_init(
     mut cipher_type: *const EVP_CIPHER,
     mut cipher_ctx: *mut EVP_CIPHER_CTX,
     mut mode: *mut php_openssl_cipher_mode,
@@ -3953,6 +4019,7 @@ pub unsafe fn php_openssl_cipher_init(
     mut options: zend_long,
     mut enc: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut key: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -4148,8 +4215,9 @@ pub unsafe fn php_openssl_cipher_init(
         EVP_CIPHER_CTX_set_padding(cipher_ctx, 0 as ::core::ffi::c_int);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_openssl_cipher_update(
+pub fn php_openssl_cipher_update(
     mut cipher_type: *const EVP_CIPHER,
     mut cipher_ctx: *mut EVP_CIPHER_CTX,
     mut mode: *mut php_openssl_cipher_mode,
@@ -4161,6 +4229,7 @@ pub unsafe fn php_openssl_cipher_update(
     mut aad_len: size_t,
     mut enc: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut outlen: size_t = data_len
         .wrapping_add(EVP_CIPHER_get_block_size(cipher_type) as size_t);
@@ -4218,8 +4287,9 @@ pub unsafe fn php_openssl_cipher_update(
     }
     *poutlen = i;
     return SUCCESS;
+    }
 }
-pub unsafe fn php_openssl_encrypt(
+pub fn php_openssl_encrypt(
     mut data: *const ::core::ffi::c_char,
     mut data_len: size_t,
     mut method: *const ::core::ffi::c_char,
@@ -4234,6 +4304,7 @@ pub unsafe fn php_openssl_encrypt(
     mut aad: *const ::core::ffi::c_char,
     mut aad_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut cipher_type: *const EVP_CIPHER = ::core::ptr::null::<EVP_CIPHER>();
     let mut cipher_ctx: *mut EVP_CIPHER_CTX = ::core::ptr::null_mut::<EVP_CIPHER_CTX>();
     let mut mode: php_openssl_cipher_mode = php_openssl_cipher_mode {
@@ -4481,8 +4552,9 @@ pub unsafe fn php_openssl_encrypt(
     EVP_CIPHER_CTX_free(cipher_ctx);
     php_openssl_release_evp_cipher(cipher_type);
     return outbuf;
+    }
 }
-pub unsafe fn php_openssl_decrypt(
+pub fn php_openssl_decrypt(
     mut data: *const ::core::ffi::c_char,
     mut data_len: size_t,
     mut method: *const ::core::ffi::c_char,
@@ -4497,6 +4569,7 @@ pub unsafe fn php_openssl_decrypt(
     mut aad: *const ::core::ffi::c_char,
     mut aad_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut cipher_type: *const EVP_CIPHER = ::core::ptr::null::<EVP_CIPHER>();
     let mut cipher_ctx: *mut EVP_CIPHER_CTX = ::core::ptr::null_mut::<EVP_CIPHER_CTX>();
     let mut mode: php_openssl_cipher_mode = php_openssl_cipher_mode {
@@ -4644,10 +4717,12 @@ pub unsafe fn php_openssl_decrypt(
     EVP_CIPHER_CTX_free(cipher_ctx);
     php_openssl_release_evp_cipher(cipher_type);
     return outbuf;
+    }
 }
-pub unsafe fn php_openssl_get_evp_cipher_by_name_with_warning(
+pub fn php_openssl_get_evp_cipher_by_name_with_warning(
     mut method: *const ::core::ffi::c_char,
 ) -> *const EVP_CIPHER {
+    unsafe {
     let mut cipher_type: *const EVP_CIPHER = ::core::ptr::null::<EVP_CIPHER>();
     cipher_type = php_openssl_get_evp_cipher_by_name(method);
     if php_zend_type_core::ptr_is_absent(cipher_type.is_null()) {
@@ -4659,10 +4734,12 @@ pub unsafe fn php_openssl_get_evp_cipher_by_name_with_warning(
         return ::core::ptr::null::<EVP_CIPHER>();
     }
     return cipher_type;
+    }
 }
-pub unsafe fn php_openssl_cipher_iv_length(
+pub fn php_openssl_cipher_iv_length(
     mut method: *const ::core::ffi::c_char,
 ) -> zend_long {
+    unsafe {
     let mut cipher_type: *const EVP_CIPHER = php_openssl_get_evp_cipher_by_name_with_warning(
         method,
     );
@@ -4672,10 +4749,12 @@ pub unsafe fn php_openssl_cipher_iv_length(
     let mut iv_length: ::core::ffi::c_int = EVP_CIPHER_get_iv_length(cipher_type);
     php_openssl_release_evp_cipher(cipher_type);
     return iv_length as zend_long;
+    }
 }
-pub unsafe fn php_openssl_cipher_key_length(
+pub fn php_openssl_cipher_key_length(
     mut method: *const ::core::ffi::c_char,
 ) -> zend_long {
+    unsafe {
     let mut cipher_type: *const EVP_CIPHER = php_openssl_get_evp_cipher_by_name_with_warning(
         method,
     );
@@ -4685,10 +4764,12 @@ pub unsafe fn php_openssl_cipher_key_length(
     let mut key_length: ::core::ffi::c_int = EVP_CIPHER_get_key_length(cipher_type);
     php_openssl_release_evp_cipher(cipher_type);
     return key_length as zend_long;
+    }
 }
-pub unsafe fn php_openssl_random_pseudo_bytes(
+pub fn php_openssl_random_pseudo_bytes(
     mut buffer_length: zend_long,
 ) -> *mut zend_string {
+    unsafe {
     let mut buffer: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::value_is_nonpositive(buffer_length) {
         zend_argument_value_error(
@@ -4735,6 +4816,7 @@ pub unsafe fn php_openssl_random_pseudo_bytes(
         return ::core::ptr::null_mut::<zend_string>();
     }
     return buffer;
+    }
 }
 pub const MIN_KEY_LENGTH: ::core::ffi::c_int = 384 as ::core::ffi::c_int;
 #[inline]

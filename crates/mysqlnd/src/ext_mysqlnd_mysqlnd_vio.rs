@@ -2230,14 +2230,16 @@ pub unsafe extern "C" fn mysqlnd_vio_init(
     vio = (*factory).get_vio.expect("non-null function pointer")(persistent, stats, error_info);
     return vio;
 }
-pub unsafe fn mysqlnd_vio_free(
+pub fn mysqlnd_vio_free(
     vio: *mut MYSQLND_VIO,
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) {
+    unsafe {
     DBG_ENTER(b"mysqlnd_vio_free\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(vio.is_null()) {
         (*(*vio).data).m.dtor.expect("non-null function pointer")(vio, stats, error_info);
+    }
     }
 }
 pub const TCP_NODELAY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

@@ -1254,10 +1254,11 @@ static mysqlnd_mysqlnd_res_meta_methods: php_zend_helpers::SyncCell<st_mysqlnd_r
         ),
     }
 });
-pub unsafe fn mysqlnd_result_meta_init(
+pub fn mysqlnd_result_meta_init(
     mut result: *mut MYSQLND_RES,
     mut field_count: ::core::ffi::c_uint,
 ) -> *mut MYSQLND_RES_METADATA {
+    unsafe {
     let mut alloc_size: size_t = (::core::mem::size_of::<MYSQLND_RES_METADATA>() as size_t)
         .wrapping_add(
             (mysqlnd_plugin_count() as size_t)
@@ -1289,12 +1290,14 @@ pub unsafe fn mysqlnd_result_meta_init(
     );
     DBG_INF_FMT(b"meta=%p\0" as *const u8 as *const ::core::ffi::c_char, ret);
     return ret;
+    }
 }
 
-pub unsafe fn _mysqlnd_plugin_get_plugin_result_metadata_data(
+pub fn _mysqlnd_plugin_get_plugin_result_metadata_data(
     mut meta: *const MYSQLND_RES_METADATA,
     mut plugin_id: ::core::ffi::c_uint,
 ) -> *mut *mut ::core::ffi::c_void {
+    unsafe {
     DBG_ENTER(
         b"_mysqlnd_plugin_get_plugin_result_metadata_data\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -1313,6 +1316,7 @@ pub unsafe fn _mysqlnd_plugin_get_plugin_result_metadata_data(
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
                 as isize,
         ) as *mut ::core::ffi::c_void as *mut *mut ::core::ffi::c_void;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

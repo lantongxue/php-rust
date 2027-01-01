@@ -2035,9 +2035,10 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_globals_ctor_pgsql(
+pub fn zm_globals_ctor_pgsql(
     mut pgsql_globals_0: *mut zend_pgsql_globals,
 ) {
+    unsafe {
     let mut i: size_t = 0 as size_t;
     memset(
         pgsql_globals_0 as *mut ::core::ffi::c_void,
@@ -2162,6 +2163,7 @@ pub unsafe fn zm_globals_ctor_pgsql(
         ),
         true_0 != 0,
     ) as *mut zend_string;
+    }
 }
 unsafe fn php_libpq_version(
     mut buf: *mut ::core::ffi::c_char,
@@ -2192,10 +2194,11 @@ unsafe fn php_libpq_version(
         );
     };
 }
-pub unsafe fn zm_startup_pgsql(
+pub fn zm_startup_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -2297,11 +2300,13 @@ pub unsafe fn zm_startup_pgsql(
     );
     register_pgsql_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_pgsql(
+pub fn zm_shutdown_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     zend_hash_destroy(&raw mut (*pgsql_globals.as_ptr()).connections);
     let mut i: size_t = 0 as size_t;
@@ -2310,11 +2315,13 @@ pub unsafe fn zm_shutdown_pgsql(
         i = i.wrapping_add(1);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_pgsql(
+pub fn zm_activate_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*pgsql_globals.as_ptr()).default_link = ::core::ptr::null_mut::<zend_object>();
     (*pgsql_globals.as_ptr()).num_links = (*pgsql_globals.as_ptr()).num_persistent;
     _zend_hash_init(
@@ -2330,11 +2337,13 @@ pub unsafe fn zm_activate_pgsql(
         false,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_pgsql(
+pub fn zm_deactivate_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*pgsql_globals.as_ptr()).default_link.is_null()) {
         zend_object_release((*pgsql_globals.as_ptr()).default_link);
         (*pgsql_globals.as_ptr()).default_link = ::core::ptr::null_mut::<zend_object>();
@@ -2354,8 +2363,10 @@ pub unsafe fn zm_deactivate_pgsql(
         ),
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_pgsql(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_pgsql(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 256] = [0; 256];
     php_info_print_table_start();
     php_info_print_table_row(
@@ -2397,6 +2408,7 @@ pub unsafe fn zm_info_pgsql(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 unsafe fn php_pgsql_do_connect(
     mut execute_data: *mut zend_execute_data,
@@ -17138,12 +17150,13 @@ pub fn zif_pg_flush(
     };
     }
 }
-pub unsafe fn php_pgsql_meta_data(
+pub fn php_pgsql_meta_data(
     mut pg_link: *mut PGconn,
     mut table_name: *const zend_string,
     mut meta: *mut zval,
     mut extended: bool,
 ) -> zend_result {
+    unsafe {
     let mut pg_result: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     let mut src: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -17393,6 +17406,7 @@ pub unsafe fn php_pgsql_meta_data(
     }
     PQclear(pg_result);
     return SUCCESS;
+    }
 }
 pub fn zif_pg_meta_data(
     mut execute_data: *mut zend_execute_data,
@@ -18010,13 +18024,14 @@ unsafe fn php_pgsql_add_quotes(
         strlen(b"'\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zend_string;
 }
-pub unsafe fn php_pgsql_convert(
+pub fn php_pgsql_convert(
     mut pg_link: *mut PGconn,
     mut table_name: *const zend_string,
     mut values: *const zval,
     mut result: *mut zval,
     mut opt: zend_ulong,
 ) -> zend_result {
+    unsafe {
     let mut field: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut meta: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -19867,6 +19882,7 @@ pub unsafe fn php_pgsql_convert(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 pub fn zif_pg_convert(
     mut execute_data: *mut zend_execute_data,
@@ -20224,13 +20240,14 @@ unsafe fn build_tablename(
     }
     return SUCCESS;
 }
-pub unsafe fn php_pgsql_insert(
+pub fn php_pgsql_insert(
     mut pg_link: *mut PGconn,
     mut table: *const zend_string,
     mut var_array: *mut zval,
     mut opt: zend_ulong,
     mut sql: *mut *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut converted: zval = _zval_struct {
@@ -20591,6 +20608,7 @@ pub unsafe fn php_pgsql_insert(
         smart_str_free(&raw mut querystr);
     }
     return ret;
+    }
 }
 pub fn zif_pg_insert(
     mut execute_data: *mut zend_execute_data,
@@ -21102,7 +21120,7 @@ unsafe fn build_assignment_string(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn php_pgsql_update(
+pub fn php_pgsql_update(
     mut pg_link: *mut PGconn,
     mut table: *const zend_string,
     mut var_array: *mut zval,
@@ -21110,6 +21128,7 @@ pub unsafe fn php_pgsql_update(
     mut opt: zend_ulong,
     mut sql: *mut *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut var_converted: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -21253,6 +21272,7 @@ pub unsafe fn php_pgsql_update(
         smart_str_free(&raw mut querystr);
     }
     return ret;
+    }
 }
 pub fn zif_pg_update(
     mut execute_data: *mut zend_execute_data,
@@ -21536,13 +21556,14 @@ pub fn zif_pg_update(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-pub unsafe fn php_pgsql_delete(
+pub fn php_pgsql_delete(
     mut pg_link: *mut PGconn,
     mut table: *const zend_string,
     mut ids_array: *mut zval,
     mut opt: zend_ulong,
     mut sql: *mut *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut ids_converted: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -21638,6 +21659,7 @@ pub unsafe fn php_pgsql_delete(
         smart_str_free(&raw mut querystr);
     }
     return ret;
+    }
 }
 pub fn zif_pg_delete(
     mut execute_data: *mut zend_execute_data,
@@ -21886,11 +21908,12 @@ pub fn zif_pg_delete(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-pub unsafe fn php_pgsql_result2array(
+pub fn php_pgsql_result2array(
     mut pg_result: *mut PGresult,
     mut ret_array: *mut zval,
     mut result_type: ::core::ffi::c_long,
 ) {
+    unsafe {
     let mut row: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -21955,8 +21978,9 @@ pub unsafe fn php_pgsql_result2array(
         add_index_zval(ret_array, pg_row as zend_ulong, &raw mut row);
         pg_row += 1;
     }
+    }
 }
-pub unsafe fn php_pgsql_select(
+pub fn php_pgsql_select(
     mut pg_link: *mut PGconn,
     mut table: *const zend_string,
     mut ids_array: *mut zval,
@@ -21965,6 +21989,7 @@ pub unsafe fn php_pgsql_select(
     mut result_type: ::core::ffi::c_long,
     mut sql: *mut *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut ids_converted: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -22091,6 +22116,7 @@ pub unsafe fn php_pgsql_select(
         smart_str_free(&raw mut querystr);
     }
     return ret;
+    }
 }
 pub fn zif_pg_select(
     mut execute_data: *mut zend_execute_data,

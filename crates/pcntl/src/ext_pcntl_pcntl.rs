@@ -1026,19 +1026,22 @@ pub static pcntl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = p
     }
 });
 static orig_interrupt_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
-pub unsafe fn zm_globals_ctor_pcntl(
+pub fn zm_globals_ctor_pcntl(
     mut pcntl_globals_0: *mut zend_pcntl_globals,
 ) {
+    unsafe {
     memset(
         pcntl_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_pcntl_globals>() as size_t,
     );
+    }
 }
-pub unsafe fn zm_activate_pcntl(
+pub fn zm_activate_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_add_tick_function(
         Some(
             pcntl_signal_dispatch_tick_function
@@ -1063,11 +1066,13 @@ pub unsafe fn zm_activate_pcntl(
             as uint16_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_startup_pcntl(
+pub fn zm_startup_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     QosClass_ce.set(register_class_Pcntl_QosClass());
     register_pcntl_symbols(module_number);
     // Round 526: C runs MINIT once per process; the harness
@@ -1084,11 +1089,13 @@ pub unsafe fn zm_startup_pcntl(
         pcntl_interrupt_function,
     ));
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_pcntl(
+pub fn zm_deactivate_pcntl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut sig: *mut php_pcntl_pending_signal = ::core::ptr::null_mut::<
         php_pcntl_pending_signal,
     >();
@@ -1164,8 +1171,10 @@ pub unsafe fn zm_deactivate_pcntl(
         _efree(sig as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_pcntl(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_pcntl(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1173,6 +1182,7 @@ pub unsafe fn zm_info_pcntl(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zif_pcntl_fork(
     mut execute_data: *mut zend_execute_data,

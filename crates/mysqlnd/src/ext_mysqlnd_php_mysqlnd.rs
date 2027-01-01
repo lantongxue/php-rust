@@ -834,7 +834,8 @@ unsafe fn mysqlnd_minfo_dump_api_plugins(mut buffer: *mut smart_str) {
         _p = _p.offset(1);
     }
 }
-pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 32] = [0; 32];
     php_info_print_table_start();
     php_info_print_table_row(
@@ -957,6 +958,7 @@ pub unsafe fn zm_info_mysqlnd(mut zend_module: *mut zend_module_entry) {
     );
     smart_str_free(&raw mut tmp_str);
     php_info_print_table_end();
+    }
 }
 pub static mysqlnd_globals: php_zend_helpers::SyncCell<zend_mysqlnd_globals> = php_zend_helpers::SyncCell::new(_zend_mysqlnd_globals {
     debug: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
@@ -973,7 +975,8 @@ pub static mysqlnd_globals: php_zend_helpers::SyncCell<zend_mysqlnd_globals> = p
     collect_statistics: false,
     collect_memory_statistics: false,
 });
-pub unsafe fn zm_globals_ctor_mysqlnd(mut mysqlnd_globals_0: *mut zend_mysqlnd_globals) {
+pub fn zm_globals_ctor_mysqlnd(mut mysqlnd_globals_0: *mut zend_mysqlnd_globals) {
+    unsafe {
     (*mysqlnd_globals_0).collect_statistics = php_zend_type_core::value_is_nonzero(TRUE);
     (*mysqlnd_globals_0).collect_memory_statistics = php_zend_type_core::value_is_nonzero(FALSE);
     (*mysqlnd_globals_0).debug = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -986,6 +989,7 @@ pub unsafe fn zm_globals_ctor_mysqlnd(mut mysqlnd_globals_0: *mut zend_mysqlnd_g
     (*mysqlnd_globals_0).log_mask = 0 as zend_long;
     (*mysqlnd_globals_0).mempool_default_size = 16000 as zend_long;
     (*mysqlnd_globals_0).sha256_server_public_key = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
 unsafe fn OnUpdateNetCmdBufferSize(
     mut entry: *mut zend_ini_entry,
@@ -1211,10 +1215,11 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 11]> =
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_startup_mysqlnd(
+pub fn zm_startup_mysqlnd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -1230,6 +1235,7 @@ pub unsafe fn zm_startup_mysqlnd(
     }
     mysqlnd_library_init();
     return SUCCESS;
+    }
 }
 unsafe fn zm_shutdown_mysqlnd(
     mut type_0: ::core::ffi::c_int,

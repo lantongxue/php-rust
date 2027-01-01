@@ -406,11 +406,12 @@ unsafe fn verify_bool_return_type_userland_calls(
     }
     return FAILURE;
 }
-pub unsafe fn ps_open_user(
+pub fn ps_open_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
     mut session_name: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut args: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -475,10 +476,12 @@ pub unsafe fn ps_open_user(
     ret = verify_bool_return_type_userland_calls(&raw mut retval);
     zval_ptr_dtor(&raw mut retval);
     return ret;
+    }
 }
-pub unsafe fn ps_close_user(
+pub fn ps_close_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     let mut bailout: bool = false;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -524,13 +527,15 @@ pub unsafe fn ps_close_user(
     ret = verify_bool_return_type_userland_calls(&raw mut retval);
     zval_ptr_dtor(&raw mut retval);
     return ret;
+    }
 }
-pub unsafe fn ps_read_user(
+pub fn ps_read_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut args: [zval; 1] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -567,13 +572,15 @@ pub unsafe fn ps_read_user(
         zval_ptr_dtor(&raw mut retval);
     }
     return ret;
+    }
 }
-pub unsafe fn ps_write_user(
+pub fn ps_write_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut args: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -614,11 +621,13 @@ pub unsafe fn ps_write_user(
     ret = verify_bool_return_type_userland_calls(&raw mut retval);
     zval_ptr_dtor(&raw mut retval);
     return ret;
+    }
 }
-pub unsafe fn ps_delete_user(
+pub fn ps_delete_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut args: [zval; 1] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -649,12 +658,14 @@ pub unsafe fn ps_delete_user(
     ret = verify_bool_return_type_userland_calls(&raw mut retval);
     zval_ptr_dtor(&raw mut retval);
     return ret;
+    }
 }
-pub unsafe fn ps_gc_user(
+pub fn ps_gc_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
     mut nrdels: *mut zend_long,
 ) -> zend_long {
+    unsafe {
     let mut args: [zval; 1] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -684,10 +695,12 @@ pub unsafe fn ps_gc_user(
     }
     zval_ptr_dtor(&raw mut retval);
     return *nrdels;
+    }
 }
-pub unsafe fn ps_create_sid_user(
+pub fn ps_create_sid_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
+    unsafe {
     if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_create_sid)
         as ::core::ffi::c_int == IS_UNDEF)
     {
@@ -732,11 +745,13 @@ pub unsafe fn ps_create_sid_user(
         return id;
     }
     return php_session_create_id(mod_data);
+    }
 }
-pub unsafe fn ps_validate_sid_user(
+pub fn ps_validate_sid_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).mod_user_names.ps_validate_sid)
         as ::core::ffi::c_int == IS_UNDEF)
     {
@@ -772,13 +787,15 @@ pub unsafe fn ps_validate_sid_user(
         return ret;
     }
     return php_session_validate_sid(mod_data, key);
+    }
 }
-pub unsafe fn ps_update_timestamp_user(
+pub fn ps_update_timestamp_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
     mut maxlifetime: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut args: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -830,6 +847,7 @@ pub unsafe fn ps_update_timestamp_user(
     ret = verify_bool_return_type_userland_calls(&raw mut retval);
     zval_ptr_dtor(&raw mut retval);
     return ret;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

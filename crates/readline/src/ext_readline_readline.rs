@@ -360,26 +360,31 @@ pub static readline_module_entry: php_zend_helpers::SyncCell<zend_module_entry> 
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zm_startup_readline(
+pub fn zm_startup_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     using_history();
     (*_readline_completion.as_ptr()).u1.type_info = IS_UNDEF as uint32_t;
     (*_prepped_callback.as_ptr()).u1.type_info = IS_UNDEF as uint32_t;
     register_readline_symbols(module_number);
     return zm_startup_cli_readline(type_0, module_number);
+    }
 }
-pub unsafe fn zm_shutdown_readline(
+pub fn zm_shutdown_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     return zm_shutdown_cli_readline(type_0, module_number);
+    }
 }
-pub unsafe fn zm_deactivate_readline(
+pub fn zm_deactivate_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zval_ptr_dtor(_readline_completion.as_ptr());
     (*_readline_completion.as_ptr()).u1.type_info = IS_UNDEF as uint32_t;
     if zval_get_type(_prepped_callback.as_ptr()) as ::core::ffi::c_int != IS_UNDEF {
@@ -388,9 +393,12 @@ pub unsafe fn zm_deactivate_readline(
         (*_prepped_callback.as_ptr()).u1.type_info = IS_UNDEF as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_readline(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_readline(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     zm_info_cli_readline(zend_module);
+    }
 }
 pub fn zif_readline(
     mut execute_data: *mut zend_execute_data,

@@ -208,11 +208,12 @@ unsafe fn ceilint(
 ) -> uint64_t {
     return crate::random_core::ceilint(a, b, g);
 }
-pub unsafe fn php_random_gammasection_closed_open(
+pub fn php_random_gammasection_closed_open(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
     if (max <= min || hi < 1 as uint64_t) {
@@ -239,12 +240,14 @@ pub unsafe fn php_random_gammasection_closed_open(
         );
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
+    }
 }
-pub unsafe fn php_random_gammasection_closed_closed(
+pub fn php_random_gammasection_closed_closed(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
     if (max < min) {
@@ -268,12 +271,14 @@ pub unsafe fn php_random_gammasection_closed_closed(
         splitint64(k, &raw mut k_hi_0, &raw mut k_lo_0);
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
+    }
 }
-pub unsafe fn php_random_gammasection_open_closed(
+pub fn php_random_gammasection_open_closed(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
     if (max <= min || hi < 1 as uint64_t) {
@@ -297,12 +302,14 @@ pub unsafe fn php_random_gammasection_open_closed(
         );
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
+    }
 }
-pub unsafe fn php_random_gammasection_open_open(
+pub fn php_random_gammasection_open_open(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
     mut max: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut g: ::core::ffi::c_double = gamma_max(min, max);
     let mut hi: uint64_t = ceilint(min, max, g);
     if (max <= min || hi < 2 as uint64_t) {
@@ -321,6 +328,7 @@ pub unsafe fn php_random_gammasection_open_open(
         splitint64(k, &raw mut k_hi_0, &raw mut k_lo_0);
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
+    }
 }
 pub const DBL_MAX: ::core::ffi::c_double = __DBL_MAX__;
 pub const __DBL_MAX__: ::core::ffi::c_double = 1.7976931348623157e+308f64;

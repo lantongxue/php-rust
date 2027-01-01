@@ -1234,7 +1234,7 @@ unsafe fn php_firebird_preprocess(
     *sql_out_len = sql_out_p.offset_from(sql_out) as ::core::ffi::c_long as size_t;
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn php_firebird_set_error(
+pub fn php_firebird_set_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut state: *const ::core::ffi::c_char,
@@ -1242,6 +1242,7 @@ pub unsafe fn php_firebird_set_error(
     mut msg: *const ::core::ffi::c_char,
     msg_len: size_t,
 ) {
+    unsafe {
     let mut current_block: u64;
     let error_code: *mut pdo_error_type = if php_zend_type_core::ptr_is_present(stmt.is_null()) {
         &raw mut (*stmt).error_code
@@ -1353,6 +1354,7 @@ pub unsafe fn php_firebird_set_error(
     (*einfo).sqlcode = sqlcode;
     if php_zend_type_core::ptr_is_absent((*dbh).methods.is_null()) {
         pdo_throw_exception(0 as ::core::ffi::c_uint, (*einfo).errmsg, error_code);
+    }
     }
 }
 unsafe fn firebird_handle_closer(mut dbh: *mut pdo_dbh_t) {
@@ -2079,10 +2081,11 @@ unsafe fn firebird_handle_manually_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     (*H).in_manually_txn = true;
     return true_0 != 0;
 }
-pub unsafe fn php_firebird_commit_transaction(
+pub fn php_firebird_commit_transaction(
     mut dbh: *mut pdo_dbh_t,
     mut retain: bool,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
         as *mut pdo_firebird_db_handle;
     if retain {
@@ -2117,6 +2120,7 @@ pub unsafe fn php_firebird_commit_transaction(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 unsafe fn firebird_handle_manually_commit(mut dbh: *mut pdo_dbh_t) -> bool {
     let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data

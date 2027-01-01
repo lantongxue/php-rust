@@ -9,11 +9,12 @@ pub const pcr_err_up_dir: phar_path_check_result = 3;
 pub const pcr_err_double_slash: phar_path_check_result = 2;
 pub const pcr_is_ok: phar_path_check_result = 1;
 pub const pcr_use_query: phar_path_check_result = 0;
-pub unsafe fn phar_path_check(
+pub fn phar_path_check(
     mut s: *mut *mut ::core::ffi::c_char,
     mut len: *mut size_t,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> phar_path_check_result {
+    unsafe {
     let mut yych: ::core::ffi::c_uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
     let mut current_block: u64;
@@ -338,6 +339,7 @@ pub unsafe fn phar_path_check(
     }
     *error = b"illegal character\0" as *const u8 as *const ::core::ffi::c_char;
     return pcr_err_illegal_char;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
