@@ -2138,7 +2138,8 @@ unsafe fn php_handle_avif(mut stream: *mut php_stream) -> *mut php_gfxinfo {
     }
     return result;
 }
-pub unsafe fn php_is_image_avif(mut stream: *mut php_stream) -> bool {
+pub fn php_is_image_avif(mut stream: *mut php_stream) -> bool {
+    unsafe {
     let mut avif_stream: php_avif_stream = php_avif_stream {
         stream: ::core::ptr::null_mut::<php_stream>(),
         buffer: [0; 64],
@@ -2153,10 +2154,12 @@ pub unsafe fn php_is_image_avif(mut stream: *mut php_stream) -> bool {
         Some(php_avif_stream_skip),
     ) as ::core::ffi::c_uint
         == kAvifInfoOk as ::core::ffi::c_int as ::core::ffi::c_uint;
+    }
 }
-pub unsafe fn php_image_type_to_mime_type(
+pub fn php_image_type_to_mime_type(
     mut image_type: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if let Some(mime) = crate::image_core::image_type_mime(image_type) {
         return mime.as_ptr() as *const ::core::ffi::c_char;
     }
@@ -2169,6 +2172,7 @@ pub unsafe fn php_image_type_to_mime_type(
         }
     }
     return b"application/octet-stream\0" as *const u8 as *const ::core::ffi::c_char;
+    }
 }
 pub fn zif_image_type_to_mime_type(
     mut execute_data: *mut zend_execute_data,
@@ -2382,11 +2386,12 @@ pub fn zif_image_type_to_extension(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
 }
-pub unsafe fn php_getimagetype(
+pub fn php_getimagetype(
     mut stream: *mut php_stream,
     mut input: *const ::core::ffi::c_char,
     mut filetype: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tmp: [::core::ffi::c_char; 12] = [0; 12];
     let mut twelve_bytes_read: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent(filetype.is_null()) {
@@ -2671,6 +2676,7 @@ pub unsafe fn php_getimagetype(
         _count = _count.wrapping_sub(1);
     }
     return IMAGE_FILETYPE_UNKNOWN as ::core::ffi::c_int;
+    }
 }
 unsafe fn php_getimagesize_from_stream(
     mut stream: *mut php_stream,
@@ -3018,10 +3024,11 @@ pub fn zif_getimagesizefromstring(
     php_getimagesize_from_any(execute_data, return_value, FROM_DATA);
     }
 }
-pub unsafe fn zm_startup_image(
+pub fn zm_startup_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     _zend_hash_init(
         php_image_handlers.as_ptr(),
         4 as uint32_t,
@@ -3029,17 +3036,21 @@ pub unsafe fn zm_startup_image(
         true,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_image(
+pub fn zm_shutdown_image(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_hash_destroy(php_image_handlers.as_ptr());
     return SUCCESS;
+    }
 }
-pub unsafe fn php_image_register_handler(
+pub fn php_image_register_handler(
     mut handler: *const php_image_handler,
 ) -> ::core::ffi::c_int {
+    unsafe {
     zend_hash_index_add_ptr(
         php_image_handlers.as_ptr(),
         php_image_handler_next_id.get() as zend_ulong,
@@ -3062,11 +3073,14 @@ pub unsafe fn php_image_register_handler(
     let fresh1 = php_image_handler_next_id.get();
     php_image_handler_next_id.set(php_image_handler_next_id.get() + 1);
     return fresh1;
+    }
 }
-pub unsafe fn php_image_unregister_handler(
+pub fn php_image_unregister_handler(
     mut image_type: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     return zend_hash_index_del(php_image_handlers.as_ptr(), image_type as zend_ulong);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

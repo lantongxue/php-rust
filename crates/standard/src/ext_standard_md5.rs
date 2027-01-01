@@ -343,17 +343,20 @@ pub const PHP_STREAM_FREE_CALL_DTOR: ::core::ffi::c_int = 1 as ::core::ffi::c_in
 pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
-pub unsafe fn make_digest(
+pub fn make_digest(
     mut md5str: *mut ::core::ffi::c_char,
     mut digest: *const ::core::ffi::c_uchar,
 ) {
+    unsafe {
     make_digest_ex(md5str, digest, 16 as size_t);
+    }
 }
-pub unsafe fn make_digest_ex(
+pub fn make_digest_ex(
     mut md5str: *mut ::core::ffi::c_char,
     mut digest: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
+    unsafe {
     static hexits: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789abcdef\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut i: size_t = 0 as size_t;
     while i < len {
@@ -366,6 +369,7 @@ pub unsafe fn make_digest_ex(
         i = i.wrapping_add(1);
     }
     *md5str.offset(len.wrapping_mul(2 as size_t) as isize) = '\0' as i32 as ::core::ffi::c_char;
+    }
 }
 pub fn zif_md5(
     mut execute_data: *mut zend_execute_data,

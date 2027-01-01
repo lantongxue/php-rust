@@ -399,7 +399,8 @@ unsafe fn php_create_incomplete_object(
     object_properties_init(object, class_type);
     return object;
 }
-pub unsafe fn php_register_incomplete_class_handlers() {
+pub fn php_register_incomplete_class_handlers() {
+    unsafe {
     memcpy(
         php_incomplete_object_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -434,8 +435,10 @@ pub unsafe fn php_register_incomplete_class_handlers() {
            ,
     )
        ;
+    }
 }
-pub unsafe fn php_lookup_class_name(mut object: *mut zend_object) -> *mut zend_string {
+pub fn php_lookup_class_name(mut object: *mut zend_object) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*object).properties.is_null()) {
         let mut val: *mut zval = zend_hash_str_find(
             (*object).properties,
@@ -448,8 +451,10 @@ pub unsafe fn php_lookup_class_name(mut object: *mut zend_object) -> *mut zend_s
         }
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
-pub unsafe fn php_store_class_name(mut object: *mut zval, mut name: *mut zend_string) {
+pub fn php_store_class_name(mut object: *mut zval, mut name: *mut zend_string) {
+    unsafe {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -472,6 +477,7 @@ pub unsafe fn php_store_class_name(mut object: *mut zval, mut name: *mut zend_st
         (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t).wrapping_sub(1 as size_t),
         &raw mut val,
     );
+    }
 }
 pub const MAGIC_MEMBER: [::core::ffi::c_char; 28] = { const __S: &[u8; 28] = b"__PHP_Incomplete_Class_Name\0"; let mut __a = [0 as ::core::ffi::c_char; 28]; let mut __i = 0usize; while __i < 28 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

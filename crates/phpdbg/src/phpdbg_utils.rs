@@ -881,9 +881,10 @@ static elements: php_zend_helpers::SyncStatic<[phpdbg_element_t; 4]> = php_zend_
 
 
 
-pub unsafe fn phpdbg_resolve_path(
+pub fn phpdbg_resolve_path(
     mut path: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut resolved_name: [::core::ffi::c_char; 4096] = [0; 4096];
     if expand_filepath(path, &raw mut resolved_name as *mut ::core::ffi::c_char)
         .is_null()
@@ -891,8 +892,10 @@ pub unsafe fn phpdbg_resolve_path(
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return strdup(&raw mut resolved_name as *mut ::core::ffi::c_char);
+    }
 }
-pub unsafe fn phpdbg_current_file() -> *const ::core::ffi::c_char {
+pub fn phpdbg_current_file() -> *const ::core::ffi::c_char {
+    unsafe {
     let mut file: *const ::core::ffi::c_char = zend_get_executed_filename();
     if memcmp(
         file as *const ::core::ffi::c_void,
@@ -904,11 +907,13 @@ pub unsafe fn phpdbg_current_file() -> *const ::core::ffi::c_char {
         return (*phpdbg_globals.as_ptr()).exec;
     }
     return file;
+    }
 }
-pub unsafe fn phpdbg_get_function(
+pub fn phpdbg_get_function(
     mut fname: *const ::core::ffi::c_char,
     mut cname: *const ::core::ffi::c_char,
 ) -> *const zend_function {
+    unsafe {
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut lfname: *mut zend_string = zend_string_init(
         fname,
@@ -944,12 +949,14 @@ pub unsafe fn phpdbg_get_function(
     }
     zend_string_release(lfname as *mut zend_string);
     return func;
+    }
 }
 
-pub unsafe fn phpdbg_get_color(
+pub fn phpdbg_get_color(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
 ) -> *const phpdbg_color_t {
+    unsafe {
     let mut color: *const phpdbg_color_t = &raw const colors as *const phpdbg_color_t;
     while php_zend_type_core::ptr_is_present(color.is_null()) && php_zend_type_core::ptr_is_present((*color).name.is_null()) {
         if name_length == (*color).name_length
@@ -964,18 +971,22 @@ pub unsafe fn phpdbg_get_color(
         color = color.offset(1);
     }
     return ::core::ptr::null::<phpdbg_color_t>();
+    }
 }
-pub unsafe fn phpdbg_set_color(
+pub fn phpdbg_set_color(
     mut element: ::core::ffi::c_int,
     mut color: *const phpdbg_color_t,
 ) {
+    unsafe {
     (*phpdbg_globals.as_ptr()).colors[element as usize] = color;
+    }
 }
-pub unsafe fn phpdbg_set_color_ex(
+pub fn phpdbg_set_color_ex(
     mut element: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
 ) {
+    unsafe {
     let mut color: *const phpdbg_color_t = phpdbg_get_color(name, name_length);
     if php_zend_type_core::ptr_is_present(color.is_null()) {
         phpdbg_set_color(element, color);
@@ -983,12 +994,14 @@ pub unsafe fn phpdbg_set_color_ex(
         (*phpdbg_globals.as_ptr()).colors[element as usize] = &raw const colors
             as *const phpdbg_color_t;
     };
+    }
 }
 
-pub unsafe fn phpdbg_get_element(
+pub fn phpdbg_get_element(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut element: *const phpdbg_element_t = &raw const elements
         as *const phpdbg_element_t;
     while php_zend_type_core::ptr_is_present(element.is_null()) && php_zend_type_core::ptr_is_present((*element).name.is_null()) {
@@ -1000,8 +1013,10 @@ pub unsafe fn phpdbg_get_element(
         element = element.offset(1);
     }
     return PHPDBG_COLOR_INVALID;
+    }
 }
-pub unsafe fn phpdbg_set_prompt(mut prompt: *const ::core::ffi::c_char) {
+pub fn phpdbg_set_prompt(mut prompt: *const ::core::ffi::c_char) {
+    unsafe {
     if !(*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize].is_null() {
         free(
             (*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize]
@@ -1021,8 +1036,10 @@ pub unsafe fn phpdbg_set_prompt(mut prompt: *const ::core::ffi::c_char) {
         >();
     }
     (*phpdbg_globals.as_ptr()).prompt[0 as ::core::ffi::c_int as usize] = strdup(prompt);
+    }
 }
-pub unsafe fn phpdbg_get_prompt() -> *const ::core::ffi::c_char {
+pub fn phpdbg_get_prompt() -> *const ::core::ffi::c_char {
+    unsafe {
     if !(*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize].is_null() {
         return (*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize];
     }
@@ -1075,8 +1092,10 @@ pub unsafe fn phpdbg_get_prompt() -> *const ::core::ffi::c_char {
         });
     }
     return (*phpdbg_globals.as_ptr()).prompt[1 as ::core::ffi::c_int as usize];
+    }
 }
-pub unsafe fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int {
+pub fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null())
         || php_zend_type_core::ptr_is_absent((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
     {
@@ -1096,8 +1115,10 @@ pub unsafe fn phpdbg_rebuild_symtable() -> ::core::ffi::c_int {
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_get_terminal_width() -> uint32_t {
+pub fn phpdbg_get_terminal_width() -> uint32_t {
+    unsafe {
     let mut columns: uint32_t = 0;
     let mut w: winsize = winsize {
         ws_row: 0,
@@ -1113,8 +1134,10 @@ pub unsafe fn phpdbg_get_terminal_width() -> uint32_t {
         80 as ::core::ffi::c_int
     }) as uint32_t;
     return columns;
+    }
 }
-pub unsafe fn phpdbg_get_terminal_height() -> uint32_t {
+pub fn phpdbg_get_terminal_height() -> uint32_t {
+    unsafe {
     let mut lines: uint32_t = 0;
     let mut w: winsize = winsize {
         ws_row: 0,
@@ -1130,13 +1153,15 @@ pub unsafe fn phpdbg_get_terminal_height() -> uint32_t {
         40 as ::core::ffi::c_int
     }) as uint32_t;
     return lines;
+    }
 }
 
-pub unsafe fn phpdbg_safe_class_lookup(
+pub fn phpdbg_safe_class_lookup(
     mut name: *const ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_int,
     mut ce: *mut *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IN_SIGNAL_HANDLER) {
         if php_zend_type_core::ptr_is_absent(name.is_null()) || php_zend_type_core::value_is_zero(name_length) {
             return FAILURE as ::core::ffi::c_int;
@@ -1188,15 +1213,18 @@ pub unsafe fn phpdbg_safe_class_lookup(
     } else {
         FAILURE as ::core::ffi::c_int
     };
+    }
 }
-pub unsafe fn phpdbg_get_property_key(
+pub fn phpdbg_get_property_key(
     mut key: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(*key as ::core::ffi::c_int) {
         return key;
     }
     return strchr(key.offset(1 as ::core::ffi::c_int as isize), 0 as ::core::ffi::c_int)
         .offset(1 as ::core::ffi::c_int as isize);
+    }
 }
 unsafe fn phpdbg_parse_variable_arg_wrapper(
     mut name: *mut ::core::ffi::c_char,
@@ -1210,7 +1238,7 @@ unsafe fn phpdbg_parse_variable_arg_wrapper(
     return callback
         .expect("non-null function pointer")(name, len, keyname, keylen, parent, zv);
 }
-pub unsafe fn phpdbg_parse_variable(
+pub fn phpdbg_parse_variable(
     mut input: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut parent: *mut HashTable,
@@ -1218,6 +1246,7 @@ pub unsafe fn phpdbg_parse_variable(
     mut callback: phpdbg_parse_var_func,
     mut silent: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return phpdbg_parse_variable_with_arg(
         input,
         len,
@@ -1239,8 +1268,9 @@ pub unsafe fn phpdbg_parse_variable(
             *mut ::core::ffi::c_void,
         >(callback),
     );
+    }
 }
-pub unsafe fn phpdbg_parse_variable_with_arg(
+pub fn phpdbg_parse_variable_with_arg(
     mut input: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut parent: *mut HashTable,
@@ -1250,6 +1280,7 @@ pub unsafe fn phpdbg_parse_variable_with_arg(
     mut silent: bool,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut ret: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int;
     let mut new_index: bool = true;
@@ -1853,17 +1884,21 @@ pub unsafe fn phpdbg_parse_variable_with_arg(
             }
         }
     };
+    }
 }
-pub unsafe fn phpdbg_is_auto_global(
+pub fn phpdbg_is_auto_global(
     mut name: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return zend_is_auto_global_str(name, len as size_t) as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_check_caught_ex(
+pub fn phpdbg_check_caught_ex(
     mut execute_data: *mut zend_execute_data,
     mut exception: *mut zend_object,
 ) -> bool {
+    unsafe {
     let mut op: *const zend_op = ::core::ptr::null::<zend_op>();
     let mut cur: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut op_num: uint32_t = 0;
@@ -1948,11 +1983,13 @@ pub unsafe fn phpdbg_check_caught_ex(
         i = i.wrapping_add(1);
     }
     return (*op).opcode as ::core::ffi::c_int == ZEND_CATCH;
+    }
 }
-pub unsafe fn phpdbg_short_zval_print(
+pub fn phpdbg_short_zval_print(
     mut zv: *mut zval,
     mut maxlen: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut decode: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2343,6 +2380,7 @@ pub unsafe fn phpdbg_short_zval_print(
         }
     }
     return decode;
+    }
 }
 pub const PHPDBG_COLOR_INVALID: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const PHPDBG_IS_COLOURED: ::core::ffi::c_ulonglong = (1 as ::core::ffi::c_ulonglong)

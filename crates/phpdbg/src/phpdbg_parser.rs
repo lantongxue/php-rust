@@ -1349,7 +1349,8 @@ fn yydestruct(
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
 }
-pub unsafe fn phpdbg_parse() -> ::core::ffi::c_int {
+pub fn phpdbg_parse() -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
     static yyval_default: php_zend_helpers::SyncStatic<PHPDBG_STYPE> = php_zend_helpers::SyncStatic(_phpdbg_param {
@@ -1999,5 +2000,6 @@ pub unsafe fn phpdbg_parse() -> ::core::ffi::c_int {
         free(yymsg as *mut ::core::ffi::c_void);
     }
     return yyresult;
+    }
 }
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

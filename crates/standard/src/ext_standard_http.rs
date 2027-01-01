@@ -623,7 +623,7 @@ unsafe fn php_url_encode_scalar(
 unsafe fn php_url_check_stack_limit() -> bool {
     return zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit);
 }
-pub unsafe fn php_url_encode_hash_ex(
+pub fn php_url_encode_hash_ex(
     mut ht: *mut HashTable,
     mut formstr: *mut smart_str,
     mut num_prefix: *const ::core::ffi::c_char,
@@ -633,6 +633,7 @@ pub unsafe fn php_url_encode_hash_ex(
     mut arg_sep: *const zend_string,
     mut enc_type: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut prop_len: size_t = 0;
@@ -950,6 +951,7 @@ pub unsafe fn php_url_encode_hash_ex(
             }
         }
         _count = _count.wrapping_sub(1);
+    }
     }
 }
 pub fn zif_http_build_query(

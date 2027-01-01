@@ -330,9 +330,10 @@ pub const PHPDBG_HAS_PAGINATION: ::core::ffi::c_ulonglong = (1
     as ::core::ffi::c_ulonglong) << 33 as ::core::ffi::c_int;
 pub const PHPDBG_STDIN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe fn phpdbg_consume_stdin_line(
+pub fn phpdbg_consume_stdin_line(
     mut buf: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut bytes: ::core::ffi::c_int = (*phpdbg_globals.as_ptr()).input_buflen;
     let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::value_is_nonzero((*phpdbg_globals.as_ptr()).input_buflen) {
@@ -406,13 +407,15 @@ pub unsafe fn phpdbg_consume_stdin_line(
         );
     }
     return bytes;
+    }
 }
-pub unsafe fn phpdbg_mixed_read(
+pub fn phpdbg_mixed_read(
     mut fd: ::core::ffi::c_int,
     mut ptr: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
     mut tmo: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     loop {
         ret = read(fd, ptr as *mut ::core::ffi::c_void, len as size_t)
@@ -422,6 +425,7 @@ pub unsafe fn phpdbg_mixed_read(
         }
     }
     return ret;
+    }
 }
 unsafe fn phpdbg_output_pager(
     mut fd: ::core::ffi::c_int,
@@ -504,11 +508,12 @@ unsafe fn phpdbg_output_pager(
     }
     return bytes;
 }
-pub unsafe fn phpdbg_mixed_write(
+pub fn phpdbg_mixed_write(
     mut fd: ::core::ffi::c_int,
     mut ptr: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_any_set((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_HAS_PAGINATION)
         && (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd == fd
         && php_zend_type_core::value_is_positive((*phpdbg_globals.as_ptr()).lines)
@@ -517,5 +522,6 @@ pub unsafe fn phpdbg_mixed_write(
     }
     return write(fd, ptr as *const ::core::ffi::c_void, len as size_t)
         as ::core::ffi::c_int;
+    }
 }
 pub const EINTR: ::core::ffi::c_int = 4 as ::core::ffi::c_int;

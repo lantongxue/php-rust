@@ -357,12 +357,13 @@ pub unsafe extern "C" fn _phpdbg_asprintf(
     ret = vasprintf(buf, format, va.as_va_list());
     return ret;
 }
-pub unsafe fn phpdbg_process_print(
+pub fn phpdbg_process_print(
     mut fd: ::core::ffi::c_int,
     mut type_0: ::core::ffi::c_int,
     mut msg: *const ::core::ffi::c_char,
     mut msglen: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut msgout: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -498,13 +499,15 @@ pub unsafe fn phpdbg_process_print(
         free(msgout as *mut ::core::ffi::c_void);
     }
     return msgoutlen;
+    }
 }
-pub unsafe fn phpdbg_vprint(
+pub fn phpdbg_vprint(
     mut type_0: ::core::ffi::c_int,
     mut fd: ::core::ffi::c_int,
     mut strfmt: *const ::core::ffi::c_char,
     mut args: ::core::ffi::VaList,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -536,6 +539,7 @@ pub unsafe fn phpdbg_vprint(
         free(msg as *mut ::core::ffi::c_void);
     }
     return len;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_free_err_buf() {

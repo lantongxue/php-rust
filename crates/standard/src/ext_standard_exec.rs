@@ -668,15 +668,17 @@ pub const PHP_STREAM_FREE_RELEASE_STREAM: ::core::ffi::c_int = 2 as ::core::ffi:
 pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int =
     PHP_STREAM_FREE_CALL_DTOR | PHP_STREAM_FREE_RELEASE_STREAM;
 static cmd_max_len: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
-pub unsafe fn zm_startup_exec(
+pub fn zm_startup_exec(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     cmd_max_len.set(sysconf(_SC_ARG_MAX as ::core::ffi::c_int) as size_t);
     if -(1 as ::core::ffi::c_int) as size_t == cmd_max_len.get() {
         cmd_max_len.set(_POSIX_ARG_MAX as size_t);
     }
     return SUCCESS;
+    }
 }
 unsafe fn strip_trailing_whitespace(
     mut buf: *mut ::core::ffi::c_char,
@@ -719,12 +721,13 @@ unsafe fn handle_line(
     }
     return bufl;
 }
-pub unsafe fn php_exec(
+pub fn php_exec(
     mut type_0: ::core::ffi::c_int,
     mut cmd: *const ::core::ffi::c_char,
     mut array: *mut zval,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fp: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut pclose_return: ::core::ffi::c_int = 0;
@@ -886,6 +889,7 @@ pub unsafe fn php_exec(
         _efree(d as *mut ::core::ffi::c_void);
     }
     return pclose_return;
+    }
 }
 unsafe fn php_exec_ex(
     mut execute_data: *mut zend_execute_data,
@@ -1116,9 +1120,10 @@ unsafe fn exec_string_slice<'a>(str: *const zend_string) -> &'a [u8] {
         ::core::slice::from_raw_parts(&raw const (*str).val as *const u8, (*str).len)
     }
 }
-pub unsafe fn php_escape_shell_cmd(
+pub fn php_escape_shell_cmd(
     mut unescaped_cmd: *const zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut l: size_t = (*unescaped_cmd).len;
     let mut estimate: uint64_t = (2 as uint64_t)
         .wrapping_mul(l as uint64_t)
@@ -1164,10 +1169,12 @@ pub unsafe fn php_escape_shell_cmd(
     }
     (*cmd).len = y;
     return cmd;
+    }
 }
-pub unsafe fn php_escape_shell_arg(
+pub fn php_escape_shell_arg(
     mut unescaped_arg: *const zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut l: size_t = (*unescaped_arg).len;
     let mut estimate: uint64_t = (4 as uint64_t)
         .wrapping_mul(l as uint64_t)
@@ -1213,6 +1220,7 @@ pub unsafe fn php_escape_shell_arg(
     }
     (*cmd).len = y;
     return cmd;
+    }
 }
 pub fn zif_escapeshellcmd(
     mut execute_data: *mut zend_execute_data,

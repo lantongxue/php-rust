@@ -431,7 +431,8 @@ fn zend_mm_mem_free(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) {}
-pub unsafe fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_char) {
+pub fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_char) {
+    unsafe {
     let mut mem: *mut phpdbg_signal_safe_mem = &raw mut (*phpdbg_globals.as_ptr()).sigsafe_mem;
     let phpdbg_handlers: zend_mm_handlers = _zend_mm_handlers {
         chunk_alloc: Some(
@@ -449,13 +450,18 @@ pub unsafe fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_char) {
     (*mem).allocated = false;
     (*mem).heap = zend_mm_startup_ex(&raw const phpdbg_handlers, NULL, 0 as size_t);
     (*mem).old_heap = zend_mm_set_heap((*mem).heap);
+    }
 }
-pub unsafe fn phpdbg_original_heap_sigsafe_mem() -> *mut zend_mm_heap {
+pub fn phpdbg_original_heap_sigsafe_mem() -> *mut zend_mm_heap {
+    unsafe {
     return (*phpdbg_globals.as_ptr()).sigsafe_mem.old_heap;
+    }
 }
-pub unsafe fn phpdbg_clear_sigsafe_mem() {
+pub fn phpdbg_clear_sigsafe_mem() {
+    unsafe {
     zend_mm_set_heap(phpdbg_original_heap_sigsafe_mem());
     (*phpdbg_globals.as_ptr()).sigsafe_mem.mem = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

@@ -395,11 +395,12 @@ use php_zend_helpers::zval_get_double;
 pub static rounding_mode_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 
 
-pub unsafe fn _php_math_round(
+pub fn _php_math_round(
     value: ::core::ffi::c_double,
     places: ::core::ffi::c_int,
     mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
+    unsafe {
     crate::math_core::math_round(value, places, mode, |tmp_value, places| {
         // |places| >= 23 rescale stays here: snprintf + zend_strtod
         // format/locale machinery, C fallback to value on
@@ -423,6 +424,7 @@ pub unsafe fn _php_math_round(
             value
         }
     })
+    }
 }
 pub fn zif_abs(
     mut execute_data: *mut zend_execute_data,
@@ -682,9 +684,10 @@ pub fn zif_floor(
     };
     }
 }
-pub unsafe fn php_math_round_mode_from_enum(
+pub fn php_math_round_mode_from_enum(
     mut mode: *mut zend_object,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut case_name: *mut zval = zend_enum_fetch_case_name(&mut *(mode));
     let mut mode_name: *mut zend_string = (*case_name).value.str_0 as *mut zend_string;
     match *(&raw mut (*mode_name).val as *mut ::core::ffi::c_char)
@@ -704,6 +707,7 @@ pub unsafe fn php_math_round_mode_from_enum(
             unreachable!();
         }
     };
+    }
 }
 pub fn zif_round(
     mut execute_data: *mut zend_execute_data,
@@ -3013,11 +3017,12 @@ pub fn zif_rad2deg(
     }
 }
 
-pub unsafe fn _php_math_basetozval(
+pub fn _php_math_basetozval(
     str: *mut zend_string,
     base: ::core::ffi::c_int,
     ret: *mut zval,
 ) {
+    unsafe {
     // SAFETY: str is a live zend_string; the space predicate
     // reads the same locale ctype table as the C original.
     let bytes = ::core::slice::from_raw_parts(
@@ -3046,11 +3051,13 @@ pub unsafe fn _php_math_basetozval(
             (*ret).u1.type_info = IS_LONG as uint32_t;
         }
     }
+    }
 }
-pub unsafe fn _php_math_longtobase(
+pub fn _php_math_longtobase(
     arg: zend_long,
     base: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     if !crate::math_core::base_valid(base as i64) {
         return zend_empty_string.get() as *mut zend_string;
     }
@@ -3058,6 +3065,7 @@ pub unsafe fn _php_math_longtobase(
     let len = crate::math_core::long_to_base(arg as zend_ulong, base as u64, &mut buf);
     zend_string_init(buf.as_ptr().cast(), len, false)
         as *mut zend_string
+    }
 }
 #[inline(always)]
 unsafe fn _php_math_longtobase_pwr2(
@@ -3073,10 +3081,11 @@ unsafe fn _php_math_longtobase_pwr2(
     out[len] = 0;
     ret
 }
-pub unsafe fn _php_math_zvaltobase(
+pub fn _php_math_zvaltobase(
     arg: *mut zval,
     base: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     if zval_get_type(arg) as ::core::ffi::c_int != IS_LONG
         && zval_get_type(arg) as ::core::ffi::c_int != IS_DOUBLE
         || !crate::math_core::base_valid(base as i64)
@@ -3101,6 +3110,7 @@ pub unsafe fn _php_math_zvaltobase(
             as *mut zend_string;
     }
     _php_math_longtobase((*arg).value.lval, base)
+    }
 }
 pub fn zif_bindec(
     mut execute_data: *mut zend_execute_data,
@@ -3540,7 +3550,8 @@ pub fn zif_dechex(
         }) as uint32_t;
     }
 }
-pub unsafe fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+pub fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+    unsafe {
     let mut arg: zend_long = 0;
     if !zend_parse_arg_long_ex(
         arg1,
@@ -3562,6 +3573,7 @@ pub unsafe fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *mut zval) {
                 IS_STRING_EX
             }) as uint32_t;
     };
+    }
 }
 pub fn zif_base_convert(
     mut execute_data: *mut zend_execute_data,
@@ -3739,7 +3751,7 @@ pub fn zif_base_convert(
     }
 }
 
-pub unsafe fn _php_math_number_format_ex(
+pub fn _php_math_number_format_ex(
     mut d: ::core::ffi::c_double,
     mut dec: ::core::ffi::c_int,
     mut dec_point: *const ::core::ffi::c_char,
@@ -3747,6 +3759,7 @@ pub unsafe fn _php_math_number_format_ex(
     mut thousand_sep: *const ::core::ffi::c_char,
     mut thousand_sep_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut res: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmpbuf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -3855,8 +3868,9 @@ pub unsafe fn _php_math_number_format_ex(
     );
     zend_string_release_ex(tmpbuf as *mut zend_string, false);
     return res;
+    }
 }
-pub unsafe fn _php_math_number_format_long(
+pub fn _php_math_number_format_long(
     mut num: zend_long,
     mut dec: zend_long,
     mut dec_point: *const ::core::ffi::c_char,
@@ -3864,6 +3878,7 @@ pub unsafe fn _php_math_number_format_long(
     mut thousand_sep: *const ::core::ffi::c_char,
     mut thousand_sep_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     // Zend integers are 64-bit even where the C long is only 32-bit.
     const powers: [zend_ulong; 20] = [
         1,
@@ -3976,6 +3991,7 @@ pub unsafe fn _php_math_number_format_long(
     );
     zend_string_release_ex(tmpbuf as *mut zend_string, false);
     return res;
+    }
 }
 pub fn zif_number_format(
     mut execute_data: *mut zend_execute_data,

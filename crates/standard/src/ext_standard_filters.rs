@@ -3729,10 +3729,11 @@ static standard_filters: php_zend_helpers::SyncStatic<[C2RustUnnamed_16; 7]> = p
         },
     ]
 });
-pub unsafe fn zm_startup_standard_filters(
+pub fn zm_startup_standard_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while !standard_filters[i as usize].ops.is_null() {
@@ -3747,11 +3748,13 @@ pub unsafe fn zm_startup_standard_filters(
         i += 1;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_standard_filters(
+pub fn zm_shutdown_standard_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while !standard_filters[i as usize].ops.is_null() {
@@ -3759,6 +3762,7 @@ pub unsafe fn zm_shutdown_standard_filters(
         i += 1;
     }
     return SUCCESS;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

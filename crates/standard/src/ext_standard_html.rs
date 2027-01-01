@@ -1013,13 +1013,15 @@ unsafe fn get_next_char(
     *cursor = pos;
     return this_char;
 }
-pub unsafe fn php_next_utf8_char(
+pub fn php_next_utf8_char(
     mut str: *const ::core::ffi::c_uchar,
     mut str_len: size_t,
     mut cursor: *mut size_t,
     mut status: *mut zend_result,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     return get_next_char(cs_utf_8, str, str_len, cursor, status);
+    }
 }
 unsafe fn determine_charset(
     mut charset_hint: *const ::core::ffi::c_char,
@@ -1750,12 +1752,13 @@ fn determine_entity_table(
     }
     return retval;
 }
-pub unsafe fn php_unescape_html_entities(
+pub fn php_unescape_html_entities(
     mut str: *mut zend_string,
     mut all: ::core::ffi::c_int,
     mut flags: ::core::ffi::c_int,
     mut hint_charset: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut charset: entity_charset = cs_utf_8;
     let mut inverse_map: *const entity_ht = ::core::ptr::null::<entity_ht>();
@@ -1785,14 +1788,16 @@ pub unsafe fn php_unescape_html_entities(
     inverse_map = unescape_inverse_map(all, flags);
     traverse_for_entities(str, ret, all, flags, inverse_map, charset);
     return ret;
+    }
 }
-pub unsafe fn php_escape_html_entities(
+pub fn php_escape_html_entities(
     mut old: *const ::core::ffi::c_uchar,
     mut oldlen: size_t,
     mut all: ::core::ffi::c_int,
     mut flags: ::core::ffi::c_int,
     mut hint_charset: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     return php_escape_html_entities_ex(
         old,
         oldlen,
@@ -1802,6 +1807,7 @@ pub unsafe fn php_escape_html_entities(
         true,
         false,
     );
+    }
 }
 #[inline]
 unsafe fn find_entity_for_char(

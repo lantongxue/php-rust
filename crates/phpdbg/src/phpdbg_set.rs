@@ -582,9 +582,10 @@ pub static phpdbg_set_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t; 
             flags: false,
         },
     ]);
-pub unsafe fn phpdbg_do_set_prompt(
+pub fn phpdbg_do_set_prompt(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -599,10 +600,12 @@ pub unsafe fn phpdbg_do_set_prompt(
         phpdbg_set_prompt((*param).str_0);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_set_pagination(
+pub fn phpdbg_do_set_pagination(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -641,10 +644,12 @@ pub unsafe fn phpdbg_do_set_pagination(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_set_lines(
+pub fn phpdbg_do_set_lines(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -671,10 +676,12 @@ pub unsafe fn phpdbg_do_set_lines(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_set_break(
+pub fn phpdbg_do_set_break(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     match (*param).type_0 as ::core::ffi::c_uint {
         6 => {
             if php_zend_type_core::ptr_is_present((*param).next.is_null()) {
@@ -721,10 +728,12 @@ pub unsafe fn phpdbg_do_set_break(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_set_breaks(
+pub fn phpdbg_do_set_breaks(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -760,10 +769,12 @@ pub unsafe fn phpdbg_do_set_breaks(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_set_color(
+pub fn phpdbg_do_set_color(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut color: *const phpdbg_color_t = phpdbg_get_color(
         (*(*param).next).str_0,
         (*(*param).next).len,
@@ -832,10 +843,12 @@ pub unsafe fn phpdbg_do_set_color(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_set_colors(
+pub fn phpdbg_do_set_colors(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -873,10 +886,12 @@ pub unsafe fn phpdbg_do_set_colors(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_set_quiet(
+pub fn phpdbg_do_set_quiet(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -914,10 +929,12 @@ pub unsafe fn phpdbg_do_set_quiet(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_set_stepping(
+pub fn phpdbg_do_set_stepping(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -981,10 +998,12 @@ pub unsafe fn phpdbg_do_set_stepping(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_set_refcount(
+pub fn phpdbg_do_set_refcount(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(param.is_null())
         || (*param).type_0 as ::core::ffi::c_uint
             == EMPTY_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1023,6 +1042,7 @@ pub unsafe fn phpdbg_do_set_refcount(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

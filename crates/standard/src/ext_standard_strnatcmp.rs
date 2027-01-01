@@ -11,13 +11,14 @@ extern "C" {
 
 /// # Safety
 /// Each nonempty input must be readable for its stated length.
-pub unsafe fn strnatcmp_ex(
+pub fn strnatcmp_ex(
     a: *const c_char,
     a_len: usize,
     b: *const c_char,
     b_len: usize,
     is_case_insensitive: bool,
 ) -> c_int {
+    unsafe {
     let order = if php_zend_type_core::value_is_zero(a_len) || php_zend_type_core::value_is_zero(b_len) {
         a_len.cmp(&b_len)
     } else {
@@ -41,5 +42,6 @@ pub unsafe fn strnatcmp_ex(
         Ordering::Less => -1,
         Ordering::Equal => 0,
         Ordering::Greater => 1,
+    }
     }
 }

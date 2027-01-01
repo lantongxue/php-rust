@@ -2909,7 +2909,7 @@ unsafe fn php_stream_url_wrap_http_ex(
     return stream;
 }
 pub const _UA_HEADER: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"User-Agent: %s\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe fn php_stream_url_wrap_http(
+pub fn php_stream_url_wrap_http(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -2917,6 +2917,7 @@ pub unsafe fn php_stream_url_wrap_http(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut headers: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2959,6 +2960,7 @@ pub unsafe fn php_stream_url_wrap_http(
         }
     }
     return stream;
+    }
 }
 fn php_stream_http_stream_stat(
     mut wrapper: *mut php_stream_wrapper,

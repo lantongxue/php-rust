@@ -841,7 +841,8 @@ unsafe fn php_var_dump_object_prefix(
     )
     .as_ptr() as *const ::core::ffi::c_char;
 }
-pub unsafe fn php_var_dump(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
+pub fn php_var_dump(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
+    unsafe {
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut is_ref: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1189,6 +1190,7 @@ pub unsafe fn php_var_dump(mut struc: *mut zval, mut level: ::core::ffi::c_int) 
             }
         }
     }
+    }
 }
 pub fn zif_var_dump(
     mut execute_data: *mut zend_execute_data,
@@ -1377,7 +1379,8 @@ unsafe fn zval_object_property_dump(
         php_debug_zval_dump(zv, level + 2 as ::core::ffi::c_int);
     };
 }
-pub unsafe fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
+pub fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
+    unsafe {
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut index: zend_ulong = 0;
@@ -1706,6 +1709,7 @@ pub unsafe fn php_debug_zval_dump(mut struc: *mut zval, mut level: ::core::ffi::
             php_output_write(__str_8, strlen(__str_8));
         }
     };
+    }
 }
 pub fn zif_debug_zval_dump(
     mut execute_data: *mut zend_execute_data,
@@ -1899,11 +1903,12 @@ unsafe fn php_object_element_export(
     smart_str_appendc(buf, '\n' as i32 as ::core::ffi::c_char);
     return result;
 }
-pub unsafe fn php_var_export_ex(
+pub fn php_var_export_ex(
     mut struc: *mut zval,
     mut level: ::core::ffi::c_int,
     mut buf: *mut smart_str,
 ) -> zend_result {
+    unsafe {
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut ztmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ztmp2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2418,6 +2423,7 @@ pub unsafe fn php_var_export_ex(
         _ => {}
     }
     return SUCCESS;
+    }
 }
 
 pub fn zif_var_export(
@@ -4003,13 +4009,14 @@ pub fn zif_serialize(
         }) as uint32_t;
     }
 }
-pub unsafe fn php_unserialize_with_options(
+pub fn php_unserialize_with_options(
     mut return_value: *mut zval,
     mut buf: *const ::core::ffi::c_char,
     buf_len: size_t,
     mut options: *mut HashTable,
     mut function_name: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut p: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
     let mut var_hash: php_unserialize_data_t = ::core::ptr::null_mut::<php_unserialize_data>();
@@ -4398,6 +4405,7 @@ pub unsafe fn php_unserialize_with_options(
     if zval_get_type(return_value) as ::core::ffi::c_int == IS_REFERENCE {
         zend_unwrap_reference(return_value as *mut zval);
     }
+    }
 }
 pub fn zif_unserialize(
     mut execute_data: *mut zend_execute_data,
@@ -4715,16 +4723,18 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_startup_var(
+pub fn zm_startup_var(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
         module_number,
         type_0,
     );
     return SUCCESS;
+    }
 }
 pub const INCOMPLETE_CLASS: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"__PHP_Incomplete_Class\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MAGIC_MEMBER_SERIALIZED: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"__PHP_Incomplete_Class_Serialized\0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

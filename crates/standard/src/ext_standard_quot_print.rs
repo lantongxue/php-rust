@@ -285,11 +285,12 @@ use php_zend_helpers::zend_string_ftruncate;
 
 use php_zend_helpers::zend_string_truncate;
 
-pub unsafe fn php_quot_print_decode(
+pub fn php_quot_print_decode(
     input: *const ::core::ffi::c_uchar,
     length: size_t,
     replace_us_by_ws: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let src = if php_zend_type_core::value_is_zero(length) {
         &[]
     } else {
@@ -311,13 +312,15 @@ pub unsafe fn php_quot_print_decode(
             core::ptr::null_mut()
         }
     }
+    }
 }
 
 
-pub unsafe fn php_quot_print_encode(
+pub fn php_quot_print_encode(
     input: *const ::core::ffi::c_uchar,
     length: size_t,
 ) -> *mut zend_string {
+    unsafe {
     use php_quoted_printable::{allocation_units, encode};
 
     let units = allocation_units(length);
@@ -333,6 +336,7 @@ pub unsafe fn php_quot_print_encode(
     let dst = core::slice::from_raw_parts_mut(output, 3 * units + 1);
     let written = encode(src, dst);
     zend_string_truncate(ret, written, false)
+    }
 }
 
 pub fn zif_quoted_printable_decode(

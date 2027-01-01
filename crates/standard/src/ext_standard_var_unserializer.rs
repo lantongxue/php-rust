@@ -1124,7 +1124,8 @@ unsafe fn var_access(
     }
     return (*var_hash).data[id as usize];
 }
-pub unsafe fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
+pub fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
+    unsafe {
     let mut next: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut i: zend_long = 0;
     let mut var_hash: *mut var_entries = (**var_hashx).entries.next as *mut var_entries;
@@ -1469,6 +1470,7 @@ pub unsafe fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
         } else {
             _efree((**var_hashx).ref_props as *mut ::core::ffi::c_void);
         }
+    }
     }
 }
 unsafe fn unserialize_str(

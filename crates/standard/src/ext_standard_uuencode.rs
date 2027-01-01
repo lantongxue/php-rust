@@ -271,10 +271,11 @@ use php_zend_helpers::zend_string_truncate;
 
 use php_zend_helpers::zend_string_efree;
 
-pub unsafe fn php_uuencode(
+pub fn php_uuencode(
     src: *const ::core::ffi::c_char,
     src_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let units = src_len / 2;
     let dest = zend_string_safe_alloc(units, 3, 46, false);
     // Zend owns the input string and allocates a separate output string.
@@ -290,11 +291,13 @@ pub unsafe fn php_uuencode(
     );
     let written = php_uuencode::encode(input, output);
     zend_string_truncate(dest, written, false)
+    }
 }
-pub unsafe fn php_uudecode(
+pub fn php_uudecode(
     src: *const ::core::ffi::c_char,
     src_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::value_is_zero(src_len) {
         return core::ptr::null_mut();
     }
@@ -317,6 +320,7 @@ pub unsafe fn php_uudecode(
             zend_string_efree(dest);
             core::ptr::null_mut()
         }
+    }
     }
 }
 pub fn zif_convert_uuencode(

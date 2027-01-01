@@ -1135,12 +1135,14 @@ unsafe fn php_array_init_globals(mut array_globals_0: *mut zend_array_globals) {
         ::core::mem::size_of::<zend_array_globals>() as size_t,
     );
 }
-pub unsafe fn zm_startup_array(
+pub fn zm_startup_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_array_init_globals(array_globals.as_ptr());
     return SUCCESS;
+    }
 }
 pub fn zm_shutdown_array(
     mut type_0: ::core::ffi::c_int,
@@ -2555,7 +2557,8 @@ pub fn zif_ksort(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-pub unsafe fn php_count_recursive(mut ht: *mut HashTable) -> zend_long {
+pub fn php_count_recursive(mut ht: *mut HashTable) -> zend_long {
+    unsafe {
     let mut cnt: zend_long = 0 as zend_long;
     let mut element: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
@@ -2617,6 +2620,7 @@ pub unsafe fn php_count_recursive(mut ht: *mut HashTable) -> zend_long {
         (*ht).gc.u.type_info = php_zend_type_core::TypeInfo::new((*ht).gc.u.type_info).with_gc_flags_cleared(1 << 5).bits();
     }
     return cnt;
+    }
 }
 #[inline(always)]
 unsafe fn php_get_long(mut zv: *mut zval) -> zend_long {
@@ -4807,11 +4811,12 @@ pub fn zif_min(
     };
     }
 }
-pub unsafe fn zflf_min_2(
+pub fn zflf_min_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut lhs: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rhs: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4899,6 +4904,7 @@ pub unsafe fn zflf_min_2(
             return;
         }
     };
+    }
 }
 pub fn zif_max(
     mut execute_data: *mut zend_execute_data,
@@ -5127,11 +5133,12 @@ pub fn zif_max(
     };
     }
 }
-pub unsafe fn zflf_max_2(
+pub fn zflf_max_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut lhs: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut rhs: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5219,6 +5226,7 @@ pub unsafe fn zflf_max_2(
             return;
         }
     };
+    }
 }
 unsafe fn php_array_walk(
     mut context: *mut php_array_walk_context,
@@ -6541,11 +6549,12 @@ pub fn zif_in_array(
     php_search_array(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
 }
-pub unsafe fn zflf_in_array_2(
+pub fn zflf_in_array_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     value = arg1;
@@ -6560,13 +6569,15 @@ pub unsafe fn zflf_in_array_2(
             0 as ::core::ffi::c_int,
         );
     };
+    }
 }
-pub unsafe fn zflf_in_array_3(
+pub fn zflf_in_array_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut strict: bool = false;
@@ -6585,6 +6596,7 @@ pub unsafe fn zflf_in_array_3(
     } else {
         _php_search_array(return_value, value, array, strict, 0 as ::core::ffi::c_int);
     };
+    }
 }
 pub fn zif_array_search(
     mut execute_data: *mut zend_execute_data,
@@ -6662,13 +6674,14 @@ unsafe fn php_valid_var_name(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn php_prefix_varname(
+pub fn php_prefix_varname(
     mut result: *mut zval,
     mut prefix: *mut zend_string,
     mut var_name: *const ::core::ffi::c_char,
     mut var_name_len: size_t,
     mut add_underscore: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut __z: *mut zval = result;
     let mut __s: *mut zend_string = zend_string_alloc(
         (*prefix)
@@ -6709,6 +6722,7 @@ pub unsafe fn php_prefix_varname(
         var_name_len.wrapping_add(1 as size_t),
     );
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 unsafe fn php_extract_ref_if_exists(
     mut arr: *mut zend_array,
@@ -12488,10 +12502,11 @@ pub fn zif_range(
     };
     }
 }
-pub unsafe fn php_array_data_shuffle(
+pub fn php_array_data_shuffle(
     mut engine: php_random_algo_with_state,
     mut array: *mut zval,
 ) -> bool {
+    unsafe {
     let mut algo: *const php_random_algo = engine.algo;
     let mut state: *mut ::core::ffi::c_void = engine.state;
     let mut idx: int64_t = 0;
@@ -12668,6 +12683,7 @@ pub unsafe fn php_array_data_shuffle(
         }
     }
     return php_zend_type_core::value_is_nonzero(true_0);
+    }
 }
 pub fn zif_shuffle(
     mut execute_data: *mut zend_execute_data,
@@ -14543,10 +14559,11 @@ pub fn zif_array_slice(
     };
     }
 }
-pub unsafe fn php_array_merge_recursive(
+pub fn php_array_merge_recursive(
     mut dest: *mut HashTable,
     mut src: *mut HashTable,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut src_entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dest_entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -14895,11 +14912,13 @@ pub unsafe fn php_array_merge_recursive(
         _count = _count.wrapping_sub(1);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_array_merge(
+pub fn php_array_merge(
     mut dest: *mut HashTable,
     mut src: *mut HashTable,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut src_entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::flags_any_set((*dest).u.flags, HASH_FLAG_PACKED as uint32_t)
@@ -15015,11 +15034,13 @@ pub unsafe fn php_array_merge(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn php_array_replace_recursive(
+pub fn php_array_replace_recursive(
     mut dest: *mut HashTable,
     mut src: *mut HashTable,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut src_entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dest_entry: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut src_zval: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -15356,6 +15377,7 @@ pub unsafe fn php_array_replace_recursive(
         _count = _count.wrapping_sub(1);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[inline(always)]
 unsafe fn php_array_replace_wrapper(
@@ -21179,10 +21201,11 @@ pub fn zif_array_udiff_uassoc(
 pub const MULTISORT_ORDER: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTISORT_TYPE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MULTISORT_LAST: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe fn php_multisort_compare(
+pub fn php_multisort_compare(
     mut a: *const ::core::ffi::c_void,
     mut b: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ab: *mut Bucket = *(a as *mut *mut Bucket);
     let mut bb: *mut Bucket = *(b as *mut *mut Bucket);
     let mut r: ::core::ffi::c_int = 0;
@@ -21208,6 +21231,7 @@ pub unsafe fn php_multisort_compare(
         }
     }
     return stable_sort_fallback(ab.offset(r as isize) as *mut Bucket, bb.offset(r as isize) as *mut Bucket);
+    }
 }
 unsafe fn array_bucket_p_sawp(
     mut p: *mut ::core::ffi::c_void,
@@ -21589,13 +21613,14 @@ pub fn zif_array_multisort(
     (*array_globals.as_ptr()).multisort_func = old_multisort_func;
     }
 }
-pub unsafe fn php_array_pick_keys(
+pub fn php_array_pick_keys(
     mut engine: php_random_algo_with_state,
     mut input: *mut zval,
     mut num_req: zend_long,
     mut retval: *mut zval,
     mut silent: bool,
 ) -> bool {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut current_block: u64;
     let mut algo: *const php_random_algo = engine.algo;
@@ -21880,6 +21905,7 @@ pub unsafe fn php_array_pick_keys(
             (*__fill_ht).nInternalPointer = 0 as uint32_t;
             return php_zend_type_core::value_is_nonzero(true_0);
         }
+    }
     }
 }
 pub fn zif_array_rand(

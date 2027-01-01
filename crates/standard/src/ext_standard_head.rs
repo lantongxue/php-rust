@@ -725,7 +725,7 @@ pub unsafe extern "C" fn php_header() -> bool {
         return php_zend_type_core::value_is_nonzero(true_0);
     };
 }
-pub unsafe fn php_setcookie(
+pub fn php_setcookie(
     mut name: *mut zend_string,
     mut value: *mut zend_string,
     mut expires: time_t,
@@ -737,6 +737,7 @@ pub unsafe fn php_setcookie(
     mut partitioned: bool,
     mut url_encode: bool,
 ) -> zend_result {
+    unsafe {
     let mut dt: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ctr: sapi_header_line = sapi_header_line {
         line: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -922,6 +923,7 @@ pub unsafe fn php_setcookie(
     ) as zend_result;
     zend_string_release(buf.s as *mut zend_string);
     return result;
+    }
 }
 unsafe fn php_head_parse_cookie_options_array(
     mut options: *mut HashTable,

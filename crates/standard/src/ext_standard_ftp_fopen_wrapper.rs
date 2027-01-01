@@ -1086,7 +1086,7 @@ unsafe fn php_fopen_do_pasv(
     }
     return portno;
 }
-pub unsafe fn php_stream_url_wrap_ftp(
+pub fn php_stream_url_wrap_ftp(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1094,6 +1094,7 @@ pub unsafe fn php_stream_url_wrap_ftp(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut current_block: u64;
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut datastream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -1497,6 +1498,7 @@ pub unsafe fn php_stream_url_wrap_ftp(
         zend_string_release(error_message as *mut zend_string);
     }
     return ::core::ptr::null_mut::<php_stream>();
+    }
 }
 unsafe fn php_ftp_dirstream_read(
     mut stream: *mut php_stream,

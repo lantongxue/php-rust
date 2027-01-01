@@ -175,7 +175,8 @@ pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type PHP_MD5_CTX = php_zend_layout::PhpMd5Ctx;
 pub fn php_init_crypt_r() {}
 pub fn php_shutdown_crypt_r() {}
-pub unsafe fn _crypt_extended_init_r() {
+pub fn _crypt_extended_init_r() {
+    unsafe {
     static mut initialized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut current_block_2: u64;
     if php_zend_type_core::value_is_zero(initialized) {
@@ -190,6 +191,7 @@ pub unsafe fn _crypt_extended_init_r() {
         }
         _ => {}
     };
+    }
 }
 pub const MD5_MAGIC: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"$1$\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MD5_MAGIC_LEN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
@@ -215,11 +217,12 @@ unsafe fn to64(
         v >>= 6 as ::core::ffi::c_int;
     };
 }
-pub unsafe fn php_md5_crypt_r(
+pub fn php_md5_crypt_r(
     mut pw: *const ::core::ffi::c_char,
     mut salt: *const ::core::ffi::c_char,
     mut out: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     static mut passwd: [::core::ffi::c_char; 120] = [0; 120];
     static mut p: *mut ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char;
@@ -496,6 +499,7 @@ pub unsafe fn php_md5_crypt_r(
         ::core::mem::size_of::<[::core::ffi::c_uchar; 16]>() as size_t,
     );
     return &raw mut passwd as *mut ::core::ffi::c_char;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

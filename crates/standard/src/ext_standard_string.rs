@@ -1332,9 +1332,11 @@ unsafe fn php_hex2bin(
         '\0' as i32 as ::core::ffi::c_char;
     str
 }
-pub unsafe fn localeconv_r(mut out: *mut lconv) -> *mut lconv {
+pub fn localeconv_r(mut out: *mut lconv) -> *mut lconv {
+    unsafe {
     *out = *localeconv();
     return out as *mut lconv;
+    }
 }
 pub fn zif_bin2hex(
     mut execute_data: *mut zend_execute_data,
@@ -2034,13 +2036,15 @@ unsafe fn php_trim_int(
         zend_string_init(trimmed.as_ptr().cast(), trimmed.len(), false)
     }
 }
-pub unsafe fn php_trim(
+pub fn php_trim(
     mut str: *mut zend_string,
     mut what: *const ::core::ffi::c_char,
     mut what_len: size_t,
     mut mode: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     return php_trim_int(str, what, what_len, mode);
+    }
 }
 #[inline(always)]
 unsafe fn php_do_trim(
@@ -2174,7 +2178,8 @@ pub fn zif_trim(
     php_do_trim(execute_data, return_value, 3 as ::core::ffi::c_int);
     }
 }
-pub unsafe fn zflf_trim_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+pub fn zflf_trim_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+    unsafe {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2225,12 +2230,14 @@ pub unsafe fn zflf_trim_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     if (arg1 == &raw mut str_tmp) {
         zval_ptr_dtor(arg1 as *mut zval);
     }
+    }
 }
-pub unsafe fn zflf_trim_2(
+pub fn zflf_trim_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2322,6 +2329,7 @@ pub unsafe fn zflf_trim_2(
     }
     if (arg2 == &raw mut what_tmp) {
         zval_ptr_dtor(arg2 as *mut zval);
+    }
     }
 }
 pub fn zif_rtrim(
@@ -2625,12 +2633,13 @@ pub fn zif_wordwrap(
     (*return_value).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-pub unsafe fn php_explode(
+pub fn php_explode(
     delim: *const zend_string,
     str: *mut zend_string,
     return_value: *mut zval,
     limit: zend_long,
 ) {
+    unsafe {
     // Pure-Rust line: splitting logic lives in string_codec_core;
     // this adapter only materialises zend_strings into the array.
     let delim_bytes = ::core::slice::from_raw_parts(
@@ -2682,13 +2691,15 @@ pub unsafe fn php_explode(
             }) as uint32_t;
         zend_hash_next_index_insert_new((*return_value).value.arr as *mut HashTable, &raw mut tmp);
     }
+    }
 }
-pub unsafe fn php_explode_negative_limit(
+pub fn php_explode_negative_limit(
     delim: *const zend_string,
     str: *mut zend_string,
     return_value: *mut zval,
     limit: zend_long,
 ) {
+    unsafe {
     // Pure-Rust line: splitting logic lives in string_codec_core.
     let delim_bytes = ::core::slice::from_raw_parts(
         &raw const (*delim).val as *const u8,
@@ -2718,6 +2729,7 @@ pub unsafe fn php_explode_negative_limit(
         tmp.value.str_0 = __s as *mut zend_string;
         tmp.u1.type_info = IS_STRING_EX as uint32_t;
         zend_hash_next_index_insert_new((*return_value).value.arr as *mut HashTable, &raw mut tmp);
+    }
     }
 }
 
@@ -2917,11 +2929,12 @@ pub fn zif_explode(
     };
     }
 }
-pub unsafe fn php_implode(
+pub fn php_implode(
     mut glue: *const zend_string,
     mut pieces: *mut HashTable,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut numelems: uint32_t = 0;
@@ -3279,6 +3292,7 @@ pub unsafe fn php_implode(
     let mut __s_1: *mut zend_string = str;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub fn zif_implode(
     mut execute_data: *mut zend_execute_data,
@@ -3409,7 +3423,8 @@ pub fn zif_implode(
     php_implode(arg1_str, pieces as *mut HashTable, return_value);
     }
 }
-pub unsafe fn zflf_implode_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+pub fn zflf_implode_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+    unsafe {
     let mut pieces: *mut zval = ::core::ptr::null_mut::<zval>();
     if !zend_parse_arg_array(arg1, &raw mut pieces, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(false_0)) {
         zend_type_error(
@@ -3421,12 +3436,14 @@ pub unsafe fn zflf_implode_1(mut return_value: *mut zval, mut arg1: *mut zval) {
         let mut str: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         php_implode(str, (*pieces).value.arr as *mut HashTable, return_value);
     };
+    }
 }
-pub unsafe fn zflf_implode_2(
+pub fn zflf_implode_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -3474,6 +3491,7 @@ pub unsafe fn zflf_implode_2(
     }
     if (arg1 == &raw mut str_tmp) {
         zval_ptr_dtor(arg1 as *mut zval);
+    }
     }
 }
 pub fn zif_strtok(
@@ -3998,12 +4016,13 @@ pub fn zif_str_decrement(
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-pub unsafe fn php_basename(
+pub fn php_basename(
     s: *const ::core::ffi::c_char,
     len: size_t,
     suffix: *const ::core::ffi::c_char,
     suffix_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     // Safe kernel in crates/standard string_codec_core; this
     // adapter only marshals slices and the mblen locale calls.
     let path: &[u8] = if php_zend_type_core::value_is_zero(len) {
@@ -4033,6 +4052,7 @@ pub unsafe fn php_basename(
             (end - start) as size_t,
             false,
         ) as *mut zend_string,
+    }
     }
 }
 pub fn zif_basename(
@@ -4155,11 +4175,13 @@ pub fn zif_basename(
         }) as uint32_t;
     }
 }
-pub unsafe fn php_dirname(
+pub fn php_dirname(
     mut path: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {
+    unsafe {
     return zend_dirname(path, len);
+    }
 }
 #[inline]
 unsafe fn _zend_dirname(
@@ -4306,7 +4328,8 @@ pub fn zif_dirname(
     _zend_dirname(return_value, str, levels);
     }
 }
-pub unsafe fn zflf_dirname_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+pub fn zflf_dirname_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+    unsafe {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -4344,12 +4367,14 @@ pub unsafe fn zflf_dirname_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     if (arg1 == &raw mut str_tmp) {
         zval_ptr_dtor(arg1 as *mut zval);
     }
+    }
 }
-pub unsafe fn zflf_dirname_2(
+pub fn zflf_dirname_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -4398,6 +4423,7 @@ pub unsafe fn zflf_dirname_2(
     }
     if (arg1 == &raw mut str_tmp) {
         zval_ptr_dtor(arg1 as *mut zval);
+    }
     }
 }
 pub fn zif_pathinfo(
@@ -4652,13 +4678,15 @@ pub fn zif_pathinfo(
     };
     }
 }
-pub unsafe fn php_stristr(
+pub fn php_stristr(
     mut s: *const ::core::ffi::c_char,
     mut t: *const ::core::ffi::c_char,
     mut s_len: size_t,
     mut t_len: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return zend_memnistr(s, t, t_len, s.offset(s_len as isize)) as *mut ::core::ffi::c_char;
+    }
 }
 use crate::byte_span_core;
 
@@ -4687,12 +4715,13 @@ unsafe fn php_strspn_strcspn_common(
         byte_span_core::prefix_len(haystack, mask, must_match)
     }
 }
-pub unsafe fn php_strspn(
+pub fn php_strspn(
     mut haystack: *const ::core::ffi::c_char,
     mut characters: *const ::core::ffi::c_char,
     mut haystack_end: *const ::core::ffi::c_char,
     mut characters_end: *const ::core::ffi::c_char,
 ) -> size_t {
+    unsafe {
     return php_strspn_strcspn_common(
         haystack,
         characters,
@@ -4700,13 +4729,15 @@ pub unsafe fn php_strspn(
         characters_end,
         php_zend_type_core::value_is_nonzero(true_0),
     );
+    }
 }
-pub unsafe fn php_strcspn(
+pub fn php_strcspn(
     mut haystack: *const ::core::ffi::c_char,
     mut characters: *const ::core::ffi::c_char,
     mut haystack_end: *const ::core::ffi::c_char,
     mut characters_end: *const ::core::ffi::c_char,
 ) -> size_t {
+    unsafe {
     return php_strspn_strcspn_common(
         haystack,
         characters,
@@ -4714,6 +4745,7 @@ pub unsafe fn php_strcspn(
         characters_end,
         php_zend_type_core::value_is_nonzero(false_0),
     );
+    }
 }
 pub fn zif_stristr(
     mut execute_data: *mut zend_execute_data,
@@ -5072,11 +5104,12 @@ pub fn zif_strstr(
     _zend_strstr(return_value, haystack, needle, part);
     }
 }
-pub unsafe fn zflf_strstr_2(
+pub fn zflf_strstr_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut haystack_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -5161,13 +5194,15 @@ pub unsafe fn zflf_strstr_2(
     if (arg2 == &raw mut needle_tmp) {
         zval_ptr_dtor(arg2 as *mut zval);
     }
+    }
 }
-pub unsafe fn zflf_strstr_3(
+pub fn zflf_strstr_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut haystack_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -5263,6 +5298,7 @@ pub unsafe fn zflf_strstr_3(
     }
     if (arg2 == &raw mut needle_tmp) {
         zval_ptr_dtor(arg2 as *mut zval);
+    }
     }
 }
 pub fn zif_str_contains(
@@ -5378,11 +5414,12 @@ pub fn zif_str_contains(
     }) as uint32_t;
     }
 }
-pub unsafe fn zflf_str_contains_2(
+pub fn zflf_str_contains_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut haystack_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -5478,6 +5515,7 @@ pub unsafe fn zflf_str_contains_2(
     }
     if (arg2 == &raw mut needle_tmp) {
         zval_ptr_dtor(arg2 as *mut zval);
+    }
     }
 }
 pub fn zif_str_starts_with(
@@ -5587,11 +5625,12 @@ pub fn zif_str_starts_with(
         }) as uint32_t;
     }
 }
-pub unsafe fn zflf_str_starts_with_2(
+pub fn zflf_str_starts_with_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut haystack_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -5680,6 +5719,7 @@ pub unsafe fn zflf_str_starts_with_2(
     }
     if (arg2 == &raw mut needle_tmp) {
         zval_ptr_dtor(arg2 as *mut zval);
+    }
     }
 }
 pub fn zif_str_ends_with(
@@ -5975,11 +6015,12 @@ pub fn zif_strpos(
     _zend_strpos(return_value, haystack, needle, offset);
     }
 }
-pub unsafe fn zflf_strpos_2(
+pub fn zflf_strpos_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut haystack_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -6064,13 +6105,15 @@ pub unsafe fn zflf_strpos_2(
     if (arg2 == &raw mut needle_tmp) {
         zval_ptr_dtor(arg2 as *mut zval);
     }
+    }
 }
-pub unsafe fn zflf_strpos_3(
+pub fn zflf_strpos_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut haystack_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -6166,6 +6209,7 @@ pub unsafe fn zflf_strpos_3(
     }
     if (arg2 == &raw mut needle_tmp) {
         zval_ptr_dtor(arg2 as *mut zval);
+    }
     }
 }
 pub fn zif_stripos(
@@ -7401,11 +7445,12 @@ pub fn zif_substr(
     _zend_substr(return_value, str, f, len_is_null, l);
     }
 }
-pub unsafe fn zflf_substr_2(
+pub fn zflf_substr_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -7455,13 +7500,15 @@ pub unsafe fn zflf_substr_2(
     if (arg1 == &raw mut str_tmp) {
         zval_ptr_dtor(arg1 as *mut zval);
     }
+    }
 }
-pub unsafe fn zflf_substr_3(
+pub fn zflf_substr_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -7521,6 +7568,7 @@ pub unsafe fn zflf_substr_3(
     }
     if (arg1 == &raw mut str_tmp) {
         zval_ptr_dtor(arg1 as *mut zval);
+    }
     }
 }
 pub fn zif_substr_replace(
@@ -8686,13 +8734,14 @@ unsafe fn php_byte_translation(
     }
 }
 
-pub unsafe fn php_strtr(
+pub fn php_strtr(
     str: *mut ::core::ffi::c_char,
     len: size_t,
     str_from: *const ::core::ffi::c_char,
     str_to: *const ::core::ffi::c_char,
     trlen: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::value_is_zero(len) || php_zend_type_core::value_is_zero(trlen) {
         return str;
     }
@@ -8702,6 +8751,7 @@ pub unsafe fn php_strtr(
     // SAFETY: the caller provides writable, initialized string bytes.
     mapping.translate_in_place({ ::core::slice::from_raw_parts_mut(str.cast::<u8>(), len) });
     str
+    }
 }
 
 unsafe fn php_strtr_ex(
@@ -9471,7 +9521,7 @@ unsafe fn php_str_to_str_i_ex(
     }
     return zend_string_copy(haystack as *mut zend_string) as *mut zend_string;
 }
-pub unsafe fn php_str_to_str(
+pub fn php_str_to_str(
     haystack: *const ::core::ffi::c_char,
     length: size_t,
     needle: *const ::core::ffi::c_char,
@@ -9479,6 +9529,7 @@ pub unsafe fn php_str_to_str(
     str: *const ::core::ffi::c_char,
     str_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     // Pure-Rust line: search/replace logic lives in
     // string_codec_core; this adapter owns allocation sizing
     // (including the safe_alloc overflow check) as the C
@@ -9526,6 +9577,7 @@ pub unsafe fn php_str_to_str(
     *(&raw mut (*new_str).val as *mut ::core::ffi::c_char).offset(written as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     zend_string_truncate(new_str, written, false) as *mut zend_string
+    }
 }
 unsafe fn php_strtr_array(
     mut return_value: *mut zval,
@@ -9966,11 +10018,12 @@ pub fn zif_strtr(
     };
     }
 }
-pub unsafe fn zflf_strtr_2(
+pub fn zflf_strtr_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -10018,13 +10071,15 @@ pub unsafe fn zflf_strtr_2(
     if (arg1 == &raw mut str_tmp) {
         zval_ptr_dtor(arg1 as *mut zval);
     }
+    }
 }
-pub unsafe fn zflf_strtr_3(
+pub fn zflf_strtr_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut str_tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -10169,6 +10224,7 @@ pub unsafe fn zflf_strtr_3(
     }
     if (arg3 == &raw mut to_tmp) {
         zval_ptr_dtor(arg3 as *mut zval);
+    }
     }
 }
 
@@ -10824,7 +10880,8 @@ pub fn zif_stripslashes(
 }
 
 
-pub unsafe fn php_stripcslashes(str: *mut zend_string) {
+pub fn php_stripcslashes(str: *mut zend_string) {
+    unsafe {
     let len = (*str).len;
     // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
     let bytes = ::core::slice::from_raw_parts_mut((&raw mut (*str).val).cast::<u8>(), len + 1);
@@ -10833,15 +10890,17 @@ pub unsafe fn php_stripcslashes(str: *mut zend_string) {
         bytes[decoded_len] = 0;
     }
     (*str).len = decoded_len;
+    }
 }
 
 
-pub unsafe fn php_addcslashes_str(
+pub fn php_addcslashes_str(
     str: *const ::core::ffi::c_char,
     len: size_t,
     what: *const ::core::ffi::c_char,
     wlength: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let new_str = zend_string_safe_alloc(4, len, 0, false);
     let mut flags = [0u8; 256];
     php_charmask(what.cast(), wlength, &mut flags);
@@ -10864,22 +10923,27 @@ pub unsafe fn php_addcslashes_str(
     } else {
         new_str
     }
+    }
 }
-pub unsafe fn php_addcslashes(
+pub fn php_addcslashes(
     mut str: *mut zend_string,
     mut what: *const ::core::ffi::c_char,
     mut wlength: size_t,
 ) -> *mut zend_string {
+    unsafe {
     return php_addcslashes_str(
         &raw mut (*str).val as *mut ::core::ffi::c_char,
         (*str).len,
         what,
         wlength,
     );
+    }
 }
 static php_addslashes_ptr: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
-pub unsafe fn php_addslashes(mut str: *mut zend_string) -> *mut zend_string {
+pub fn php_addslashes(mut str: *mut zend_string) -> *mut zend_string {
+    unsafe {
     return (*php_addslashes_ptr.as_ptr()).expect("non-null function pointer")(str);
+    }
 }
 #[inline(always)]
 fn zend_cpu_supports_sse42() -> ::core::ffi::c_int {
@@ -10891,10 +10955,11 @@ fn zend_cpu_supports_sse42() -> ::core::ffi::c_int {
     let cpuid = ::core::arch::x86_64::__cpuid_count(1, 0);
     ((cpuid.ecx >> 20) & 1) as ::core::ffi::c_int
 }
-pub unsafe fn zm_startup_string_intrin(
+pub fn zm_startup_string_intrin(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if zend_cpu_supports_sse42() != 0 {
         php_addslashes_ptr.set(Some(
             php_addslashes_sse42,
@@ -10907,16 +10972,21 @@ pub unsafe fn zm_startup_string_intrin(
            );
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn php_addslashes_sse42(mut str: *mut zend_string) -> *mut zend_string {
+pub fn php_addslashes_sse42(mut str: *mut zend_string) -> *mut zend_string {
+    unsafe {
     // Safe kernel in crates/standard string_codec_core; the
     // SSE4.2 variant's aligned _mm_load_si128 of the
     // slashchars table segfaulted on long inputs, so both
     // entry points share the scalar kernel.
     php_addslashes_impl(str)
+    }
 }
-pub unsafe fn php_addslashes_default(mut str: *mut zend_string) -> *mut zend_string {
+pub fn php_addslashes_default(mut str: *mut zend_string) -> *mut zend_string {
+    unsafe {
     php_addslashes_impl(str)
+    }
 }
 unsafe fn php_addslashes_impl(str: *mut zend_string) -> *mut zend_string {
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
@@ -10954,7 +11024,8 @@ unsafe fn php_addslashes_impl(str: *mut zend_string) -> *mut zend_string {
 }
 
 
-pub unsafe fn php_stripslashes(str: *mut zend_string) {
+pub fn php_stripslashes(str: *mut zend_string) {
+    unsafe {
     let original_len = (*str).len;
     // SAFETY: Zend supplies a writable string with len initialized bytes and a NUL.
     let bytes =
@@ -10963,6 +11034,7 @@ pub unsafe fn php_stripslashes(str: *mut zend_string) {
     if written != original_len {
         bytes[written] = 0;
         (*str).len = written;
+    }
     }
 }
 
@@ -11656,12 +11728,13 @@ pub fn zif_str_replace(
     php_str_replace_common(execute_data, return_value, true);
     }
 }
-pub unsafe fn zflf_str_replace_3(
+pub fn zflf_str_replace_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut search_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut replace_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -11810,6 +11883,7 @@ pub unsafe fn zflf_str_replace_3(
     }
     if (arg3 == &raw mut subject_tmp) {
         zval_ptr_dtor(arg3 as *mut zval);
+    }
     }
 }
 pub fn zif_str_ireplace(
@@ -12858,13 +12932,14 @@ pub fn zif_parse_str(
 }
 
 
-pub unsafe fn php_strip_tags_ex(
+pub fn php_strip_tags_ex(
     mut rbuf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut allow: *const ::core::ffi::c_char,
     mut allow_len: size_t,
     mut allow_tag_spaces: bool,
 ) -> size_t {
+    unsafe {
     // Safe kernel in crates/standard string_codec_core; this
     // adapter only marshals slices.
     let buf = if php_zend_type_core::value_is_zero(len) {
@@ -12880,6 +12955,7 @@ pub unsafe fn php_strip_tags_ex(
         Some(::core::slice::from_raw_parts(allow as *const u8, allow_len))
     };
     crate::string_codec_core::strip_tags(buf, allow_slice, allow_tag_spaces)
+    }
 }
 pub fn zif_str_getcsv(
     mut execute_data: *mut zend_execute_data,
@@ -14433,11 +14509,12 @@ pub fn zif_str_rot13(
         }) as uint32_t;
     }
 }
-pub unsafe fn php_binary_string_shuffle(
+pub fn php_binary_string_shuffle(
     mut engine: php_random_algo_with_state,
     mut str: *mut ::core::ffi::c_char,
     mut len: zend_long,
 ) -> bool {
+    unsafe {
     let mut algo: *const php_random_algo = engine.algo;
     let mut state: *mut ::core::ffi::c_void = engine.state;
     let mut n_elems: int64_t = 0;
@@ -14469,6 +14546,7 @@ pub unsafe fn php_binary_string_shuffle(
         }
     }
     return php_zend_type_core::value_is_nonzero(true_0);
+    }
 }
 pub fn zif_str_shuffle(
     mut execute_data: *mut zend_execute_data,

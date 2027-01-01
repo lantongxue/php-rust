@@ -1,11 +1,12 @@
 use php_zend_helpers::sys::{__errno_location};
 
-pub unsafe fn php_crypt_blowfish_rn(
+pub fn php_crypt_blowfish_rn(
     key: *const ::core::ffi::c_char,
     setting: *const ::core::ffi::c_char,
     output: *mut ::core::ffi::c_char,
     size: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     // Thin adapter: bcrypt lives in the forbid(unsafe_code)
     // crypt_core. Here we keep the C contract: the "*0"/"*1"
     // failure magic is written first, an undersized buffer fails
@@ -50,5 +51,6 @@ pub unsafe fn php_crypt_blowfish_rn(
             *__errno_location() = 22;
             ::core::ptr::null_mut()
         }
+    }
     }
 }

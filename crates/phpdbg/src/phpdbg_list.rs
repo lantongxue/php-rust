@@ -645,11 +645,13 @@ pub unsafe fn phpdbg_do_list_lines(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn phpdbg_do_list_func(
+pub fn phpdbg_do_list_func(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     phpdbg_list_function_byname((*param).str_0, (*param).len);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe fn phpdbg_do_list_method(
@@ -694,9 +696,10 @@ pub unsafe fn phpdbg_do_list_method(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn phpdbg_do_list_class(
+pub fn phpdbg_do_list_class(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if phpdbg_safe_class_lookup(
         (*param).str_0,
@@ -745,13 +748,15 @@ pub unsafe fn phpdbg_do_list_class(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_list_file(
+pub fn phpdbg_list_file(
     mut filename: *mut zend_string,
     mut count: uint32_t,
     mut offset: ::core::ffi::c_int,
     mut highlight: uint32_t,
 ) {
+    unsafe {
     let mut line: uint32_t = 0;
     let mut lastline: uint32_t = 0;
     let mut data: *mut phpdbg_file_source = ::core::ptr::null_mut::<
@@ -827,8 +832,10 @@ pub unsafe fn phpdbg_list_file(
             );
         }
     }
+    }
 }
-pub unsafe fn phpdbg_list_function(mut fbc: *const zend_function) {
+pub fn phpdbg_list_function(mut fbc: *const zend_function) {
+    unsafe {
     let mut ops: *const zend_op_array = ::core::ptr::null::<zend_op_array>();
     if (*fbc).type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION {
         phpdbg_print(
@@ -847,6 +854,7 @@ pub unsafe fn phpdbg_list_function(mut fbc: *const zend_function) {
         (*ops).line_start as ::core::ffi::c_int,
         0 as uint32_t,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_list_function_byname(
@@ -919,10 +927,11 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
     (*phpdbg_globals.as_ptr()).sigsegv_bailout = __orig_bailout;
     _efree(func_name as *mut ::core::ffi::c_void);
 }
-pub unsafe fn phpdbg_compile_file(
+pub fn phpdbg_compile_file(
     mut file: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
+    unsafe {
     let mut data: phpdbg_file_source = phpdbg_file_source {
         buf: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         len: 0,
@@ -1287,11 +1296,13 @@ pub unsafe fn phpdbg_compile_file(
         &raw mut (*(*ret).filename).val as *mut ::core::ffi::c_char,
     );
     return ret;
+    }
 }
-pub unsafe fn phpdbg_init_compile_file(
+pub fn phpdbg_init_compile_file(
     mut file: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
+    unsafe {
     let mut filename: *mut zend_string = if php_zend_type_core::ptr_is_present((*file).opened_path.is_null()) {
         (*file).opened_path as *mut zend_string
     } else {
@@ -1336,12 +1347,14 @@ pub unsafe fn phpdbg_init_compile_file(
         *(*dataptr).op_array.refcount = (*(*dataptr).op_array.refcount).wrapping_add(1);
     }
     return op_array;
+    }
 }
-pub unsafe fn phpdbg_compile_string(
+pub fn phpdbg_compile_string(
     mut source_string: *mut zend_string,
     mut filename: *const ::core::ffi::c_char,
     mut position: zend_compile_position,
 ) -> *mut zend_op_array {
+    unsafe {
     let mut fake_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     let mut dataptr: *mut phpdbg_file_source = ::core::ptr::null_mut::<
@@ -1661,8 +1674,10 @@ pub unsafe fn phpdbg_compile_string(
         *(*dataptr).op_array.refcount = (*(*dataptr).op_array.refcount).wrapping_add(1);
     }
     return op_array;
+    }
 }
-pub unsafe fn phpdbg_init_list() {
+pub fn phpdbg_init_list() {
+    unsafe {
     (*phpdbg_globals.as_ptr()).compile_file = php_zend_helpers::transmute_const(zend_compile_file.get())
        ;
     (*phpdbg_globals.as_ptr()).compile_string = php_zend_helpers::transmute_const(zend_compile_string.get());
@@ -1674,13 +1689,16 @@ pub unsafe fn phpdbg_init_list() {
            ,
     )
        );
+    }
 }
-pub unsafe fn phpdbg_list_update() {
+pub fn phpdbg_list_update() {
+    unsafe {
     (*phpdbg_globals.as_ptr()).init_compile_file = php_zend_helpers::transmute_const(zend_compile_file.get())
        ;
     zend_compile_file.set(php_zend_helpers::transmute_const(Some(
         phpdbg_init_compile_file,
     )));
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

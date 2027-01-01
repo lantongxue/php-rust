@@ -2463,7 +2463,8 @@ pub static basic_functions_module: php_zend_helpers::SyncCell<zend_module_entry>
 // Round 18: made pub — the harness inits (*basic_globals.as_ptr()).putenv_ht
 // per request (the RINIT equivalent, PHP_RINIT_FUNCTION(basic))
 // and passes this destructor to _zend_hash_init.
-pub unsafe fn php_putenv_destructor(mut zv: *mut zval) {
+pub fn php_putenv_destructor(mut zv: *mut zval) {
+    unsafe {
     let mut pe: *mut putenv_entry = (*zv).value.ptr as *mut putenv_entry;
     if php_zend_type_core::ptr_is_present((*pe).previous_value.is_null()) {
         putenv((*pe).previous_value);
@@ -2485,6 +2486,7 @@ pub unsafe fn php_putenv_destructor(mut zv: *mut zval) {
     free((*pe).putenv_string as *mut ::core::ffi::c_void);
     zend_string_release((*pe).key as *mut zend_string);
     _efree(pe as *mut ::core::ffi::c_void);
+    }
 }
 unsafe fn basic_globals_ctor(mut basic_globals_p: *mut php_basic_globals) {
     memset(
@@ -2527,10 +2529,11 @@ pub fn php_get_nan() -> ::core::ffi::c_double {
 pub fn php_get_inf() -> ::core::ffi::c_double {
     return ::core::f32::INFINITY as ::core::ffi::c_double;
 }
-pub unsafe fn zm_startup_basic(
+pub fn zm_startup_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     basic_globals_ctor(basic_globals.as_ptr());
     register_basic_functions_symbols(module_number);
     php_ce_incomplete_class.set(register_class___PHP_Incomplete_Class());
@@ -2653,11 +2656,13 @@ pub unsafe fn zm_startup_basic(
         &raw const php_stream_ftp_wrapper as *const _,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_basic(
+pub fn zm_shutdown_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     basic_globals_dtor(basic_globals.as_ptr());
     php_unregister_url_stream_wrapper(b"php\0" as *const u8 as *const ::core::ffi::c_char);
     php_unregister_url_stream_wrapper(b"http\0" as *const u8 as *const ::core::ffi::c_char);
@@ -2672,11 +2677,13 @@ pub unsafe fn zm_shutdown_basic(
     zm_shutdown_password(type_0, module_number);
     zm_shutdown_image(type_0, module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_activate_basic(
+pub fn zm_activate_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     memset(
         &raw mut (*basic_globals.as_ptr()).strtok_table as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2718,11 +2725,13 @@ pub unsafe fn zm_activate_basic(
     (*file_globals.as_ptr()).stream_wrappers = ::core::ptr::null_mut::<HashTable>();
     (*file_globals.as_ptr()).stream_filters = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_basic(
+pub fn zm_deactivate_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).strtok_string.is_null()) {
         zend_string_release((*basic_globals.as_ptr()).strtok_string as *mut zend_string);
         (*basic_globals.as_ptr()).strtok_string = ::core::ptr::null_mut::<zend_string>();
@@ -2758,6 +2767,7 @@ pub unsafe fn zm_deactivate_basic(
     (*basic_globals.as_ptr()).page_uid = -(1 as ::core::ffi::c_int) as zend_long;
     (*basic_globals.as_ptr()).page_gid = -(1 as ::core::ffi::c_int) as zend_long;
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_basic_early_rinit() {
@@ -2774,12 +2784,14 @@ pub unsafe extern "C" fn php_basic_early_rinit() {
     );
     php_url_scanner_early_rinit();
 }
-pub unsafe fn zm_info_basic(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_basic(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     zm_info_dl(zend_module);
     zm_info_mail(zend_module);
     php_info_print_table_end();
     zm_info_assert(zend_module);
+    }
 }
 pub fn zif_constant(
     mut execute_data: *mut zend_execute_data,
@@ -3250,10 +3262,11 @@ pub fn zif_long2ip(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-pub unsafe fn php_getenv(
+pub fn php_getenv(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut ptr: *mut ::core::ffi::c_char = getenv(str);
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
@@ -3261,6 +3274,7 @@ pub unsafe fn php_getenv(
             zend_string_init(ptr, strlen(ptr), false) as *mut zend_string;
     }
     return result;
+    }
 }
 pub fn zif_getenv(
     mut execute_data: *mut zend_execute_data,
@@ -5063,13 +5077,14 @@ pub fn zif_error_log(
     }
 }
 
-pub unsafe fn _php_error_log_ex(
+pub fn _php_error_log_ex(
     mut opt_err: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,
     mut message_len: size_t,
     mut opt: *const ::core::ffi::c_char,
     mut headers: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut nbytes: size_t = 0;
     match opt_err {
@@ -5123,6 +5138,7 @@ pub unsafe fn _php_error_log_ex(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn zif_error_get_last(
     mut execute_data: *mut zend_execute_data,
@@ -6446,10 +6462,11 @@ pub unsafe extern "C" fn register_user_shutdown_function(
     );
     return true;
 }
-pub unsafe fn remove_user_shutdown_function(
+pub fn remove_user_shutdown_function(
     mut function_name: *const ::core::ffi::c_char,
     mut function_len: size_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).user_shutdown_function_names.is_null()) {
         return zend_hash_str_del(
             (*basic_globals.as_ptr()).user_shutdown_function_names,
@@ -6459,6 +6476,7 @@ pub unsafe fn remove_user_shutdown_function(
             != FAILURE as ::core::ffi::c_int;
     }
     return false;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn append_user_shutdown_function(
@@ -6548,9 +6566,10 @@ pub unsafe extern "C" fn append_user_shutdown_function(
     )
     .is_null();
 }
-pub unsafe fn php_get_highlight_struct(
+pub fn php_get_highlight_struct(
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
 ) {
+    unsafe {
     (*syntax_highlighter_ini).highlight_comment = zend_ini_string_ex(
         b"highlight.comment\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"highlight.comment\0" as *const u8 as *const ::core::ffi::c_char),
@@ -6581,6 +6600,7 @@ pub unsafe fn php_get_highlight_struct(
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<bool>(),
     );
+    }
 }
 pub fn zif_highlight_file(
     mut execute_data: *mut zend_execute_data,
@@ -57711,7 +57731,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c_int) {
+pub fn register_basic_functions_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"EXTR_OVERWRITE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t).wrapping_sub(1 as size_t),
@@ -60158,8 +60179,10 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
     .name;
     *fresh18 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
-pub unsafe fn register_class___PHP_Incomplete_Class() -> *mut zend_class_entry {
+pub fn register_class___PHP_Incomplete_Class() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -60327,10 +60350,12 @@ pub unsafe fn register_class___PHP_Incomplete_Class() -> *mut zend_class_entry {
         attribute_name_AllowDynamicProperties_class___PHP_Incomplete_Class_0 as *mut zend_string,
     );
     return class_entry;
+    }
 }
-pub unsafe fn register_class_AssertionError(
+pub fn register_class_AssertionError(
     mut class_entry_Error: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -60480,8 +60505,10 @@ pub unsafe fn register_class_AssertionError(
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);
     return class_entry;
+    }
 }
-pub unsafe fn register_class_RoundingMode() -> *mut zend_class_entry {
+pub fn register_class_RoundingMode() -> *mut zend_class_entry {
+    unsafe {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"RoundingMode\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,
@@ -60528,6 +60555,7 @@ pub unsafe fn register_class_RoundingMode() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zval>(),
     );
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

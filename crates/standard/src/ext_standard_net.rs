@@ -267,7 +267,8 @@ pub const INET_ADDRSTRLEN: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const INET6_ADDRSTRLEN: ::core::ffi::c_int = 46 as ::core::ffi::c_int;
 pub const NI_MAXHOST: ::core::ffi::c_int = 1025 as ::core::ffi::c_int;
 pub const NI_NUMERICHOST: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_string {
+pub fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_string {
+    unsafe {
     let mut addrlen: socklen_t = ::core::mem::size_of::<sockaddr_in>() as socklen_t;
     if php_zend_type_core::ptr_is_absent(addr.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
@@ -352,6 +353,7 @@ pub unsafe fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_string {
         _ => {}
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 unsafe fn iface_append_unicast(
     mut unicast: *mut zval,

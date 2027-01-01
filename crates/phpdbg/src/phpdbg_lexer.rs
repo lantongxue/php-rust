@@ -353,15 +353,17 @@ use php_zend_helpers::sys::{strtoul};
 use php_zend_helpers::sys::{strlen};
 #[no_mangle]
 
-pub unsafe fn phpdbg_init_lexer(
+pub fn phpdbg_init_lexer(
     mut stack: *mut phpdbg_param_t,
     mut input: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     phpdbg_globals.parser_stack = stack;
     phpdbg_globals.lexer.state = 3 as ::core::ffi::c_int;
     phpdbg_globals.lexer.cursor = input as *mut ::core::ffi::c_uchar;
     phpdbg_globals.lexer.text = phpdbg_globals.lexer.cursor;
     phpdbg_globals.lexer.len = strlen(input) as ::core::ffi::c_uint;
+    }
 }
 unsafe fn unescape_string(
     mut s: *mut ::core::ffi::c_char,

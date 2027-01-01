@@ -2,7 +2,8 @@ use php_zend_helpers::core_api2::{php_output_write};
 use php_zend_helpers::sys::{strlen};
 
 pub type size_t = usize;
-pub unsafe fn php_info_print_css() {
+pub fn php_info_print_css() {
+    unsafe {
     let mut __str: *const ::core::ffi::c_char =
         b"body {background-color: #fff; color: #222; font-family: sans-serif;}\n\0" as *const u8
             as *const ::core::ffi::c_char;
@@ -80,4 +81,5 @@ pub unsafe fn php_info_print_css() {
     let mut __str_21: *const ::core::ffi::c_char = b"@media (prefers-color-scheme: dark) {\n  body {background: var(--php-dark-grey); color: var(--php-light-blue)}\n  .h td, td.e, th {border-color: #606A90}\n  td {border-color: #505153}\n  .e {background-color: #404A77}\n  .h {background-color: var(--php-dark-blue)}\n  .v {background-color: var(--php-dark-grey)}\n  hr {background-color: #505153}\n}\n\0"
         as *const u8 as *const ::core::ffi::c_char;
     php_output_write(__str_21, strlen(__str_21));
+    }
 }

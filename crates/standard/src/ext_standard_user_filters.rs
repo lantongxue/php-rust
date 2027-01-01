@@ -671,10 +671,11 @@ unsafe fn php_bucket_dtor(mut res: *mut zend_resource) {
         bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     }
 }
-pub unsafe fn zm_startup_user_filters(
+pub fn zm_startup_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     user_filter_class_entry.set(register_class_php_user_filter());
     stream_bucket_class_entry.set(register_class_StreamBucket());
     le_bucket_brigade.set(zend_register_list_destructors_ex(
@@ -694,17 +695,20 @@ pub unsafe fn zm_startup_user_filters(
     }
     register_user_filters_symbols(module_number);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_user_filters(
+pub fn zm_deactivate_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).user_filter_map.is_null()) {
         zend_hash_destroy((*basic_globals.as_ptr()).user_filter_map);
         _efree((*basic_globals.as_ptr()).user_filter_map as *mut ::core::ffi::c_void);
         (*basic_globals.as_ptr()).user_filter_map = ::core::ptr::null_mut::<HashTable>();
     }
     return SUCCESS;
+    }
 }
 unsafe fn userfilter_release_brigade(mut brigade: *mut php_stream_bucket_brigade) {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();

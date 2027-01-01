@@ -683,7 +683,8 @@ unsafe fn php_mail_build_headers_elems(
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_string {
+pub fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_string {
+    unsafe {
     let mut idx: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1164,6 +1165,7 @@ pub unsafe fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_s
     }
     smart_str_0(&raw mut s);
     return s.s;
+    }
 }
 pub fn zif_mail(
     mut execute_data: *mut zend_execute_data,
@@ -1625,13 +1627,14 @@ unsafe fn php_mail_detect_multiple_crlf(
     };
     crate::mail_core::detect_multiple_crlf(bytes) as ::core::ffi::c_int
 }
-pub unsafe fn php_mail(
+pub fn php_mail(
     mut to: *const ::core::ffi::c_char,
     mut subject: *const ::core::ffi::c_char,
     mut message: *const ::core::ffi::c_char,
     mut headers: *const ::core::ffi::c_char,
     mut extra_cmd: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut sendmail: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut sendmail_path: *mut ::core::ffi::c_char = zend_ini_string_ex(
         b"sendmail_path\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2135,8 +2138,10 @@ pub unsafe fn php_mail(
         }
         return false;
     };
+    }
 }
-pub unsafe fn zm_info_mail(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_mail(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut sendmail_path: *mut ::core::ffi::c_char = zend_ini_string_ex(
         b"sendmail_path\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"sendmail_path\0" as *const u8 as *const ::core::ffi::c_char),
@@ -2148,6 +2153,7 @@ pub unsafe fn zm_info_mail(mut zend_module: *mut zend_module_entry) {
         b"Path to sendmail\0" as *const u8 as *const ::core::ffi::c_char,
         sendmail_path,
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

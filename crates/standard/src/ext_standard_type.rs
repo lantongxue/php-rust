@@ -2765,13 +2765,15 @@ pub fn zif_is_numeric(
     _zend_is_numeric(return_value, arg);
     }
 }
-pub unsafe fn zflf_is_numeric_1(
+pub fn zflf_is_numeric_1(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     arg = arg1;
     _zend_is_numeric(return_value, arg);
+    }
 }
 pub fn zif_is_scalar(
     mut execute_data: *mut zend_execute_data,

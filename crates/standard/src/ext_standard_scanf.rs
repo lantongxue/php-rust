@@ -337,11 +337,12 @@ unsafe fn ReleaseCharSet(mut cset: *mut CharSet) {
         _efree((*cset).ranges as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn ValidateFormat(
+pub fn ValidateFormat(
     mut format: *mut ::core::ffi::c_char,
     mut numVars: ::core::ffi::c_int,
     mut totalSubs: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     use crate::scanf_core::ValidateError;
     let fmt = scanf_format_slice(format);
     let table = *__ctype_b_loc();
@@ -410,9 +411,10 @@ pub unsafe fn ValidateFormat(
             SCAN_ERROR_INVALID_FORMAT
         }
     }
+    }
 }
 pub const STATIC_LIST_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-pub unsafe fn php_sscanf_internal(
+pub fn php_sscanf_internal(
     mut string: *mut ::core::ffi::c_char,
     mut format: *mut ::core::ffi::c_char,
     mut argCount: ::core::ffi::c_int,
@@ -420,6 +422,7 @@ pub unsafe fn php_sscanf_internal(
     mut varStart: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut numVars: ::core::ffi::c_int = 0;
     let mut nconversions: ::core::ffi::c_int = 0;
@@ -1390,6 +1393,7 @@ pub unsafe fn php_sscanf_internal(
         nconversions < totalVars;
     }
     return result;
+    }
 }
 #[inline]
 unsafe fn scan_set_error_return(

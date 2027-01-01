@@ -582,7 +582,8 @@ pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;
-pub unsafe fn php_url_free(mut theurl: *mut php_url) {
+pub fn php_url_free(mut theurl: *mut php_url) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*theurl).scheme.is_null()) {
         zend_string_release_ex(
             (*theurl).scheme as *mut zend_string,
@@ -626,6 +627,7 @@ pub unsafe fn php_url_free(mut theurl: *mut php_url) {
         );
     }
     _efree(theurl as *mut ::core::ffi::c_void);
+    }
 }
 unsafe fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
     let buf = ::core::slice::from_raw_parts_mut(str as *mut u8, len);
@@ -636,18 +638,21 @@ unsafe fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char, mut len: s
     });
 }
 
-pub unsafe fn php_url_parse_ex(
+pub fn php_url_parse_ex(
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> *mut php_url {
+    unsafe {
     let mut has_port: bool = false;
     return php_url_parse_ex2(str, length, &raw mut has_port);
+    }
 }
-pub unsafe fn php_url_parse_ex2(
+pub fn php_url_parse_ex2(
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
     mut has_port: *mut bool,
 ) -> *mut php_url {
+    unsafe {
     // State machine lives in the forbid url_core; this adapter owns
     // allocation and materialises each range into a zend_string,
     // running php_replace_controlchars on it exactly as C does.
@@ -724,6 +729,7 @@ pub unsafe fn php_url_parse_ex2(
     (*ret).query = init_part2(str, parts.query);
     (*ret).fragment = init_part2(str, parts.fragment);
     return ret;
+    }
 }
 pub fn zif_parse_url(
     mut execute_data: *mut zend_execute_data,
@@ -1122,11 +1128,13 @@ unsafe fn php_url_encode_helper(
     return zend_string_truncate(result as *mut zend_string, length, php_zend_type_core::value_is_nonzero(false_0))
         as *mut zend_string;
 }
-pub unsafe fn php_url_encode(
+pub fn php_url_encode(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     return php_url_encode_helper(s, len, php_zend_type_core::value_is_nonzero(false_0));
+    }
 }
 pub fn zif_urlencode(
     mut execute_data: *mut zend_execute_data,
@@ -1276,11 +1284,12 @@ pub fn zif_urldecode(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-pub unsafe fn php_url_decode_ex(
+pub fn php_url_decode_ex(
     mut dest: *mut ::core::ffi::c_char,
     mut src: *const ::core::ffi::c_char,
     mut src_len: size_t,
 ) -> size_t {
+    unsafe {
     if dest as *const ::core::ffi::c_char != src {
         ::core::ptr::copy_nonoverlapping(src, dest, src_len);
     }
@@ -1290,6 +1299,7 @@ pub unsafe fn php_url_decode_ex(
             & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
             != 0
     }) as size_t
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_url_decode(
@@ -1304,17 +1314,19 @@ pub unsafe fn php_raw_url_encode(
 ) -> *mut zend_string {
     return php_url_encode_helper(s, len, php_zend_type_core::value_is_nonzero(true_0));
 }
-pub unsafe fn php_url_encode_to_smart_str(
+pub fn php_url_encode_to_smart_str(
     mut buf: *mut smart_str,
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut raw: bool,
 ) {
+    unsafe {
     let mut start_length: size_t = smart_str_get_len(buf);
     let mut extend: size_t = zend_safe_address_guarded(3 as size_t, len, 0 as size_t);
     let mut dest: *mut ::core::ffi::c_char = smart_str_extend(buf, extend);
     let mut length: size_t = php_url_encode_impl(dest as *mut ::core::ffi::c_uchar, s, len, raw);
     (*(*buf).s).len = start_length.wrapping_add(length);
+    }
 }
 pub fn zif_rawurlencode(
     mut execute_data: *mut zend_execute_data,
@@ -1464,11 +1476,12 @@ pub fn zif_rawurldecode(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-pub unsafe fn php_raw_url_decode_ex(
+pub fn php_raw_url_decode_ex(
     mut dest: *mut ::core::ffi::c_char,
     mut src: *const ::core::ffi::c_char,
     mut src_len: size_t,
 ) -> size_t {
+    unsafe {
     if dest as *const ::core::ffi::c_char != src {
         ::core::ptr::copy_nonoverlapping(src, dest, src_len);
     }
@@ -1478,6 +1491,7 @@ pub unsafe fn php_raw_url_decode_ex(
             & _ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
             != 0
     }) as size_t
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_raw_url_decode(

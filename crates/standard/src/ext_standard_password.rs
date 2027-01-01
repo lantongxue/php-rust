@@ -444,10 +444,11 @@ static php_password_algos: php_zend_helpers::SyncCell<zend_array> = php_zend_hel
     nNextFreeElement: 0,
     pDestructor: None,
 });
-pub unsafe fn php_password_algo_register(
+pub fn php_password_algo_register(
     mut ident: *const ::core::ffi::c_char,
     mut algo: *const php_password_algo,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut key: *mut zend_string = zend_string_init_interned.get()
         .expect(
             "non-null function pointer",
@@ -463,6 +464,7 @@ pub unsafe fn php_password_algo_register(
     } else {
         FAILURE as ::core::ffi::c_int
     };
+    }
 }
 
 unsafe fn php_password_salt_to64(
@@ -1137,10 +1139,11 @@ pub static php_password_algo_argon2id: php_zend_helpers::SyncStatic<php_password
         valid: None,
     }
 });
-pub unsafe fn zm_startup_password(
+pub fn zm_startup_password(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     _zend_hash_init(
         php_password_algos.as_ptr(),
         4 as uint32_t,
@@ -1177,20 +1180,24 @@ pub unsafe fn zm_startup_password(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_password(
+pub fn zm_shutdown_password(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_hash_destroy(php_password_algos.as_ptr());
     return SUCCESS;
+    }
 }
 pub fn php_password_algo_default() -> *const php_password_algo {
     return &raw const php_password_algo_bcrypt as *const _;
 }
-pub unsafe fn php_password_algo_find(
+pub fn php_password_algo_find(
     mut ident: *const zend_string,
 ) -> *const php_password_algo {
+    unsafe {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::ptr_is_absent(ident.is_null()) {
         return ::core::ptr::null::<php_password_algo>();
@@ -1201,6 +1208,7 @@ pub unsafe fn php_password_algo_find(
         return ::core::ptr::null::<php_password_algo>();
     }
     return (*tmp).value.ptr as *const php_password_algo;
+    }
 }
 unsafe fn php_password_algo_find_zval(
     mut arg_str: *mut zend_string,
@@ -1222,9 +1230,10 @@ unsafe fn php_password_algo_find_zval(
     }
     return ::core::ptr::null::<php_password_algo>();
 }
-pub unsafe fn php_password_algo_extract_ident(
+pub fn php_password_algo_extract_ident(
     mut hash: *const zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut ident: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1245,11 +1254,13 @@ pub unsafe fn php_password_algo_extract_ident(
         ident_end.offset_from(ident) as ::core::ffi::c_long as size_t,
         false,
     ) as *mut zend_string;
+    }
 }
-pub unsafe fn php_password_algo_identify_ex(
+pub fn php_password_algo_identify_ex(
     mut hash: *const zend_string,
     mut default_algo: *const php_password_algo,
 ) -> *const php_password_algo {
+    unsafe {
     let mut algo: *const php_password_algo = ::core::ptr::null::<php_password_algo>();
     let mut ident: *mut zend_string = php_password_algo_extract_ident(hash);
     if php_zend_type_core::ptr_is_absent(ident.is_null()) {
@@ -1265,6 +1276,7 @@ pub unsafe fn php_password_algo_identify_ex(
     } else {
         algo
     };
+    }
 }
 pub fn zif_password_get_info(
     mut execute_data: *mut zend_execute_data,
@@ -1969,7 +1981,8 @@ unsafe fn php_random_bytes_throw(
 ) -> zend_result {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(true_0));
 }
-pub unsafe fn register_password_symbols(mut module_number: ::core::ffi::c_int) {
+pub fn register_password_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_string_constant(
         b"PASSWORD_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
@@ -2044,6 +2057,7 @@ pub unsafe fn register_password_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
 pub const ARGON2_MIN_MEMORY: ::core::ffi::c_uint = (2 as ::core::ffi::c_uint)
     .wrapping_mul(4 as ::core::ffi::c_uint);

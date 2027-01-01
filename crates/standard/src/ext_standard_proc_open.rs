@@ -1104,10 +1104,11 @@ unsafe fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
     zend_string_release_ex((*proc_0).command as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
     _efree(proc_0 as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zm_startup_proc_open(
+pub fn zm_startup_proc_open(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     le_proc_open.set(zend_register_list_destructors_ex(
         Some(proc_open_rsrc_dtor),
         None,
@@ -1115,6 +1116,7 @@ pub unsafe fn zm_startup_proc_open(
         module_number,
     ));
     return SUCCESS;
+    }
 }
 pub fn zif_proc_terminate(
     mut execute_data: *mut zend_execute_data,

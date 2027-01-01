@@ -1868,10 +1868,11 @@ pub unsafe fn OnChangeBrowscap(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-pub unsafe fn zm_startup_browscap(
+pub fn zm_startup_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut browscap: *mut ::core::ffi::c_char = zend_ini_string_ex(
         b"browscap\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"browscap\0" as *const u8 as *const ::core::ffi::c_char),
@@ -1888,23 +1889,28 @@ pub unsafe fn zm_startup_browscap(
         }
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_browscap(
+pub fn zm_deactivate_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut bdata: *mut browser_data = &raw mut (*browscap_globals.as_ptr()).activation_bdata;
     if (*bdata).filename[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != '\0' as i32 {
         browscap_bdata_dtor(bdata, false);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_browscap(
+pub fn zm_shutdown_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     browscap_bdata_dtor(global_bdata.as_ptr(), true);
     return SUCCESS;
+    }
 }
 #[inline]
 unsafe fn browscap_get_minimum_length(mut entry: *const browscap_entry) -> size_t {

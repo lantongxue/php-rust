@@ -1023,11 +1023,12 @@ unsafe fn phpdbg_check_zval_watch_diff(
         ::core::mem::size_of::<zend_value>() as size_t,
     ) != 0 as ::core::ffi::c_int;
 }
-pub unsafe fn phpdbg_check_watch_diff(
+pub fn phpdbg_check_watch_diff(
     mut type_0: phpdbg_watchtype,
     mut oldPtr: *mut ::core::ffi::c_void,
     mut newPtr: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     's_40: {
         match type_0 as ::core::ffi::c_uint {
             5 => {
@@ -1074,13 +1075,15 @@ pub unsafe fn phpdbg_check_watch_diff(
         return phpdbg_check_zval_watch_diff(oldPtr as *mut zval, newPtr as *mut zval);
     }
     return false_0 != 0;
+    }
 }
-pub unsafe fn phpdbg_print_watch_diff(
+pub fn phpdbg_print_watch_diff(
     mut type_0: phpdbg_watchtype,
     mut name: *mut zend_string,
     mut oldPtr: *mut ::core::ffi::c_void,
     mut newPtr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut elementDiff: int32_t = 0;
     phpdbg_globals.watchpoint_hit = true;
     phpdbg_print(
@@ -1222,6 +1225,7 @@ pub unsafe fn phpdbg_print_watch_diff(
         }
         _ => {}
     };
+    }
 }
 unsafe fn phpdbg_check_for_watchpoint(
     mut tree: *mut phpdbg_btree,
@@ -1325,9 +1329,10 @@ pub unsafe extern "C" fn phpdbg_watchpoint_segfault_handler(
     zend_hash_index_add_empty_element(phpdbg_globals.watchlist_mem, page as zend_ulong);
     return SUCCESS;
 }
-pub unsafe fn phpdbg_watchpoint_userfaultfd_thread(
+pub fn phpdbg_watchpoint_userfaultfd_thread(
     mut phpdbg_globals_ptr: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     pthread_setcanceltype(
         PTHREAD_CANCEL_ASYNCHRONOUS as ::core::ffi::c_int,
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
@@ -1372,6 +1377,7 @@ pub unsafe fn phpdbg_watchpoint_userfaultfd_thread(
         );
     }
     return NULL_0;
+    }
 }
 #[inline]
 unsafe fn phpdbg_store_watchpoint_btree(mut watch: *mut phpdbg_watchpoint_t) {
@@ -1391,11 +1397,12 @@ unsafe fn phpdbg_remove_watchpoint_btree(
         (*watch).addr.ptr as zend_ulong,
     );
 }
-pub unsafe fn phpdbg_set_addr_watchpoint(
+pub fn phpdbg_set_addr_watchpoint(
     mut addr: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
+    unsafe {
     (*watch).addr.ptr = addr;
     (*watch).size = size;
     (*watch).ref_0 = ::core::ptr::null_mut::<zend_refcounted>();
@@ -1406,11 +1413,13 @@ pub unsafe fn phpdbg_set_addr_watchpoint(
         None,
         false,
     );
+    }
 }
-pub unsafe fn phpdbg_set_zval_watchpoint(
+pub fn phpdbg_set_zval_watchpoint(
     mut zv: *mut zval,
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
+    unsafe {
     phpdbg_set_addr_watchpoint(
         zv as *mut ::core::ffi::c_void,
         (::core::mem::size_of::<zval>() as size_t)
@@ -1418,22 +1427,26 @@ pub unsafe fn phpdbg_set_zval_watchpoint(
         watch,
     );
     (*watch).type_0 = WATCH_ON_ZVAL;
+    }
 }
-pub unsafe fn phpdbg_set_bucket_watchpoint(
+pub fn phpdbg_set_bucket_watchpoint(
     mut bucket: *mut Bucket,
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
+    unsafe {
     phpdbg_set_addr_watchpoint(
         bucket as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<Bucket>() as size_t,
         watch,
     );
     (*watch).type_0 = WATCH_ON_BUCKET;
+    }
 }
-pub unsafe fn phpdbg_set_ht_watchpoint(
+pub fn phpdbg_set_ht_watchpoint(
     mut ht: *mut HashTable,
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
+    unsafe {
     phpdbg_set_addr_watchpoint(
         (ht as *mut ::core::ffi::c_char).wrapping_offset(HT_WATCH_OFFSET as isize)
             as *mut ::core::ffi::c_void,
@@ -1441,8 +1454,10 @@ pub unsafe fn phpdbg_set_ht_watchpoint(
         watch,
     );
     (*watch).type_0 = WATCH_ON_HASHTABLE;
+    }
 }
-pub unsafe fn phpdbg_watch_backup_data(mut watch: *mut phpdbg_watchpoint_t) {
+pub fn phpdbg_watch_backup_data(mut watch: *mut phpdbg_watchpoint_t) {
+    unsafe {
     match (*watch).type_0 as ::core::ffi::c_uint {
         5 | 0 | 2 => {
             memcpy(
@@ -1473,10 +1488,12 @@ pub unsafe fn phpdbg_watch_backup_data(mut watch: *mut phpdbg_watchpoint_t) {
         }
         4 | _ => {}
     };
+    }
 }
-pub unsafe fn phpdbg_delete_watch_collision(
+pub fn phpdbg_delete_watch_collision(
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
+    unsafe {
     let mut coll: *mut phpdbg_watch_collision = ::core::ptr::null_mut::<
         phpdbg_watch_collision,
     >();
@@ -1513,8 +1530,10 @@ pub unsafe fn phpdbg_delete_watch_collision(
             _efree(coll as *mut ::core::ffi::c_void);
         }
     }
+    }
 }
-pub unsafe fn phpdbg_update_watch_ref(mut watch: *mut phpdbg_watchpoint_t) {
+pub fn phpdbg_update_watch_ref(mut watch: *mut phpdbg_watchpoint_t) {
+    unsafe {
     let mut coll: *mut phpdbg_watch_collision = ::core::ptr::null_mut::<
         phpdbg_watch_collision,
     >();
@@ -1903,6 +1922,7 @@ pub unsafe fn phpdbg_update_watch_ref(mut watch: *mut phpdbg_watchpoint_t) {
         phpdbg_delete_watch_collision(watch);
         (*watch).ref_0 = ::core::ptr::null_mut::<zend_refcounted>();
     }
+    }
 }
 unsafe fn phpdbg_watch_element_collides(
     mut addr: *mut ::core::ffi::c_void,
@@ -1970,11 +1990,12 @@ unsafe fn phpdbg_bucket_watch_element_collides(
         element,
     );
 }
-pub unsafe fn phpdbg_add_watch_element(
+pub fn phpdbg_add_watch_element(
     mut watch: *mut phpdbg_watchpoint_t,
     mut element: *mut phpdbg_watch_element,
     mut is_new: *mut bool,
 ) -> *mut phpdbg_watch_element {
+    unsafe {
     let mut res: *mut phpdbg_btree_result = ::core::ptr::null_mut::<
         phpdbg_btree_result,
     >();
@@ -2156,6 +2177,7 @@ pub unsafe fn phpdbg_add_watch_element(
         phpdbg_recurse_watch_element(element);
     }
     return element;
+    }
 }
 unsafe fn phpdbg_zval_is_bucket_of(
     mut ht: *mut HashTable,
@@ -2172,11 +2194,12 @@ unsafe fn phpdbg_zval_is_bucket_of(
     }
     return true_0 != 0;
 }
-pub unsafe fn phpdbg_add_bucket_watch_element(
+pub fn phpdbg_add_bucket_watch_element(
     mut zv: *mut zval,
     mut element: *mut phpdbg_watch_element,
     mut is_new: *mut bool,
 ) -> *mut phpdbg_watch_element {
+    unsafe {
     let mut watch: phpdbg_watchpoint_t = _phpdbg_watchpoint_t {
         addr: C2RustUnnamed_37 {
             zv: ::core::ptr::null_mut::<zval>(),
@@ -2235,12 +2258,14 @@ pub unsafe fn phpdbg_add_bucket_watch_element(
         *is_new = added_new;
     }
     return added;
+    }
 }
-pub unsafe fn phpdbg_add_ht_watch_element(
+pub fn phpdbg_add_ht_watch_element(
     mut zv: *mut zval,
     mut element: *mut phpdbg_watch_element,
     mut is_new: *mut bool,
 ) -> *mut phpdbg_watch_element {
+    unsafe {
     let mut watch: phpdbg_watchpoint_t = _phpdbg_watchpoint_t {
         addr: C2RustUnnamed_37 {
             zv: ::core::ptr::null_mut::<zval>(),
@@ -2305,11 +2330,13 @@ pub unsafe fn phpdbg_add_ht_watch_element(
         }) as ::core::ffi::c_char;
     phpdbg_set_ht_watchpoint(ht, &raw mut watch);
     return phpdbg_add_watch_element(&raw mut watch, element, is_new);
+    }
 }
-pub unsafe fn phpdbg_is_recursively_watched(
+pub fn phpdbg_is_recursively_watched(
     mut ptr: *mut ::core::ffi::c_void,
     mut element: *mut phpdbg_watch_element,
 ) -> bool {
+    unsafe {
     let mut next: *mut phpdbg_watch_element = element;
     loop {
         element = next;
@@ -2322,13 +2349,15 @@ pub unsafe fn phpdbg_is_recursively_watched(
         }
     }
     return false_0 != 0;
+    }
 }
-pub unsafe fn phpdbg_add_recursive_watch_from_ht(
+pub fn phpdbg_add_recursive_watch_from_ht(
     mut element: *mut phpdbg_watch_element,
     mut idx: zend_long,
     mut str: *mut zend_string,
     mut zv: *mut zval,
 ) {
+    unsafe {
     let mut child: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
     >();
@@ -2492,10 +2521,12 @@ pub unsafe fn phpdbg_add_recursive_watch_from_ht(
             child as *mut ::core::ffi::c_void,
         );
     }
+    }
 }
-pub unsafe fn phpdbg_recurse_watch_element(
+pub fn phpdbg_recurse_watch_element(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     let mut child: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
     >();
@@ -2760,8 +2791,10 @@ pub unsafe fn phpdbg_recurse_watch_element(
             _count = _count.wrapping_sub(1);
         }
     }
+    }
 }
-pub unsafe fn phpdbg_watch_parent_ht(mut element: *mut phpdbg_watch_element) {
+pub fn phpdbg_watch_parent_ht(mut element: *mut phpdbg_watch_element) {
+    unsafe {
     if (*(*element).watch).type_0 as ::core::ffi::c_uint
         == WATCH_ON_BUCKET as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*(*element).watch).type_0 as ::core::ffi::c_uint
@@ -2953,10 +2986,12 @@ pub unsafe fn phpdbg_watch_parent_ht(mut element: *mut phpdbg_watch_element) {
                 | PHPDBG_WATCH_HT_REGISTERED) as ::core::ffi::c_char;
         }
     }
+    }
 }
-pub unsafe fn phpdbg_unwatch_parent_ht(
+pub fn phpdbg_unwatch_parent_ht(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_HT_REGISTERED) {
         let mut res: *mut phpdbg_btree_result = phpdbg_btree_find(
             &raw mut phpdbg_globals.watch_HashTables,
@@ -2984,10 +3019,12 @@ pub unsafe fn phpdbg_unwatch_parent_ht(
             }
         }
     }
+    }
 }
-pub unsafe fn phpdbg_queue_element_for_recreation(
+pub fn phpdbg_queue_element_for_recreation(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     let mut prev: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
     >();
@@ -3019,11 +3056,13 @@ pub unsafe fn phpdbg_queue_element_for_recreation(
             (*element).parent_container as zend_ulong,
         );
     }
+    }
 }
-pub unsafe fn phpdbg_try_re_adding_watch_element(
+pub fn phpdbg_try_re_adding_watch_element(
     mut parent: *mut zval,
     mut element: *mut phpdbg_watch_element,
 ) -> bool {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ht: *mut HashTable = if zval_get_type(parent) as ::core::ffi::c_int
         == IS_OBJECT
@@ -3116,6 +3155,7 @@ pub unsafe fn phpdbg_try_re_adding_watch_element(
         }
     }
     return true_0 != 0;
+    }
 }
 unsafe fn phpdbg_forget_queued_watch_element(
     mut element: *mut phpdbg_watch_element,
@@ -3146,9 +3186,10 @@ unsafe fn phpdbg_dequeue_watch_element_tree(
     }
     phpdbg_forget_queued_watch_element(element);
 }
-pub unsafe fn phpdbg_automatic_dequeue_free(
+pub fn phpdbg_automatic_dequeue_free(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     let mut child: *mut phpdbg_watch_element = element;
     phpdbg_dequeue_watch_element_tree(element);
     while php_zend_type_core::ptr_is_present((*child).child.is_null())
@@ -3177,8 +3218,10 @@ pub unsafe fn phpdbg_automatic_dequeue_free(
         );
     }
     phpdbg_free_watch_element_tree(element);
+    }
 }
-pub unsafe fn phpdbg_dequeue_elements_for_recreation() {
+pub fn phpdbg_dequeue_elements_for_recreation() {
+    unsafe {
     let mut element: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
     >();
@@ -3245,19 +3288,23 @@ pub unsafe fn phpdbg_dequeue_elements_for_recreation() {
     }
     zend_hash_clean(&raw mut phpdbg_globals.watch_recreation);
     zend_hash_clean(&raw mut phpdbg_globals.watch_free);
+    }
 }
-pub unsafe fn phpdbg_free_watch_element(
+pub fn phpdbg_free_watch_element(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     zend_string_release((*element).str_0 as *mut zend_string);
     if php_zend_type_core::ptr_is_present((*element).name_in_parent.is_null()) {
         zend_string_release((*element).name_in_parent as *mut zend_string);
     }
     _efree(element as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn phpdbg_remove_watch_element_recursively(
+pub fn phpdbg_remove_watch_element_recursively(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*element).child.is_null()) {
         phpdbg_remove_watch_element_recursively(
             (*element).child as *mut phpdbg_watch_element,
@@ -3297,10 +3344,12 @@ pub unsafe fn phpdbg_remove_watch_element_recursively(
         zend_hash_destroy(&raw mut (*element).child_container);
     }
     phpdbg_clean_watch_element(element);
+    }
 }
-pub unsafe fn phpdbg_remove_watch_element(
+pub fn phpdbg_remove_watch_element(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     let mut parent: *mut phpdbg_watch_element = (*element).parent
         as *mut phpdbg_watch_element;
     let mut child: *mut phpdbg_watch_element = (*element).child
@@ -3332,20 +3381,24 @@ pub unsafe fn phpdbg_remove_watch_element(
         (*element).id as zend_ulong,
     );
     phpdbg_free_watch_element(element);
+    }
 }
-pub unsafe fn phpdbg_backup_watch_element(
+pub fn phpdbg_backup_watch_element(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     memcpy(
         &raw mut (*element).backup as *mut ::core::ffi::c_void,
         &raw mut (*(*element).watch).backup as *const ::core::ffi::c_void,
         ::core::mem::size_of::<C2RustUnnamed_35>() as size_t,
     );
+    }
 }
-pub unsafe fn phpdbg_dissociate_watch_element(
+pub fn phpdbg_dissociate_watch_element(
     mut element: *mut phpdbg_watch_element,
     mut until: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     let mut child: *mut phpdbg_watch_element = element;
     if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_RECURSIVE_ROOT) {
         phpdbg_backup_watch_element(element);
@@ -3372,10 +3425,12 @@ pub unsafe fn phpdbg_dissociate_watch_element(
         phpdbg_backup_watch_element(element);
     }
     phpdbg_clean_watch_element(element);
+    }
 }
-pub unsafe fn phpdbg_free_watch_element_tree(
+pub fn phpdbg_free_watch_element_tree(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     let mut parent: *mut phpdbg_watch_element = (*element).parent
         as *mut phpdbg_watch_element;
     let mut child: *mut phpdbg_watch_element = (*element).child
@@ -3392,10 +3447,12 @@ pub unsafe fn phpdbg_free_watch_element_tree(
         phpdbg_free_watch_element(cur_0);
     }
     phpdbg_free_watch_element(element);
+    }
 }
-pub unsafe fn phpdbg_update_watch_element_watch(
+pub fn phpdbg_update_watch_element_watch(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     if php_zend_type_core::flags_any_set((*element).flags as ::core::ffi::c_int, PHPDBG_WATCH_IMPLICIT) {
         let mut child: *mut phpdbg_watch_element = (*element).child
             as *mut phpdbg_watch_element;
@@ -3423,10 +3480,12 @@ pub unsafe fn phpdbg_update_watch_element_watch(
         }
         phpdbg_free_watch_element(element);
     }
+    }
 }
-pub unsafe fn phpdbg_update_watch_collision_elements(
+pub fn phpdbg_update_watch_collision_elements(
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
+    unsafe {
     let mut parent: *mut phpdbg_watchpoint_t = ::core::ptr::null_mut::<
         phpdbg_watchpoint_t,
     >();
@@ -3484,8 +3543,10 @@ pub unsafe fn phpdbg_update_watch_collision_elements(
         }
         _p = _p.wrapping_offset(1);
     }
+    }
 }
-pub unsafe fn phpdbg_remove_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
+pub fn phpdbg_remove_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
+    unsafe {
     let mut element: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
     >();
@@ -3522,10 +3583,12 @@ pub unsafe fn phpdbg_remove_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
     }
     zend_hash_destroy(&raw mut (*watch).elements);
     _efree(watch as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn phpdbg_clean_watch_element(
+pub fn phpdbg_clean_watch_element(
     mut element: *mut phpdbg_watch_element,
 ) {
+    unsafe {
     phpdbg_unwatch_parent_ht(element);
     if php_zend_type_core::ptr_is_present((*element).watch.is_null()) {
         let mut elements: *mut HashTable = &raw mut (*(*element).watch).elements;
@@ -3534,10 +3597,12 @@ pub unsafe fn phpdbg_clean_watch_element(
             phpdbg_remove_watchpoint((*element).watch);
         }
     }
+    }
 }
-pub unsafe fn phpdbg_watchpoint_change_collision_name(
+pub fn phpdbg_watchpoint_change_collision_name(
     mut watch: *mut phpdbg_watchpoint_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut parent: *mut phpdbg_watchpoint_t = ::core::ptr::null_mut::<
         phpdbg_watchpoint_t,
     >();
@@ -3616,8 +3681,10 @@ pub unsafe fn phpdbg_watchpoint_change_collision_name(
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
+    }
 }
-pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
+pub fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut comparePtr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
@@ -3918,8 +3985,10 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
         }
     }
     phpdbg_watch_backup_data(watch);
+    }
 }
-pub unsafe fn phpdbg_reenable_memory_watches() {
+pub fn phpdbg_reenable_memory_watches() {
+    unsafe {
     let mut page: zend_ulong = 0;
     let mut res: *mut phpdbg_btree_result = ::core::ptr::null_mut::<
         phpdbg_btree_result,
@@ -3984,8 +4053,10 @@ pub unsafe fn phpdbg_reenable_memory_watches() {
         _p = _p.wrapping_offset(1);
     }
     zend_hash_clean(phpdbg_globals.watchlist_mem);
+    }
 }
-pub unsafe fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
+pub fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut page: zend_ulong = 0;
     let mut watch: *mut phpdbg_watchpoint_t = ::core::ptr::null_mut::<
@@ -4063,8 +4134,10 @@ pub unsafe fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
     };
     phpdbg_globals.watchpoint_hit = false;
     return ret;
+    }
 }
-pub unsafe fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
+pub fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut result: *mut phpdbg_btree_result = ::core::ptr::null_mut::<
         phpdbg_btree_result,
     >();
@@ -4134,6 +4207,7 @@ pub unsafe fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
     }
     if phpdbg_globals.original_free_function.is_some() {
         phpdbg_globals.original_free_function.expect("non-null function pointer")(ptr);
+    }
     }
 }
 #[no_mangle]
@@ -4358,7 +4432,7 @@ unsafe fn phpdbg_watchpoint_parse_wrapper(
     phpdbg_globals.watch_tmp = ::core::ptr::null_mut::<phpdbg_watch_element>();
     return ret;
 }
-pub unsafe fn phpdbg_watchpoint_parse_input(
+pub fn phpdbg_watchpoint_parse_input(
     mut input: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut parent: *mut HashTable,
@@ -4366,6 +4440,7 @@ pub unsafe fn phpdbg_watchpoint_parse_input(
     mut info: *mut phpdbg_watch_parse_struct,
     mut silent: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return phpdbg_parse_variable_with_arg(
         input,
         len,
@@ -4384,6 +4459,7 @@ pub unsafe fn phpdbg_watchpoint_parse_input(
         false,
         info as *mut ::core::ffi::c_void,
     );
+    }
 }
 unsafe fn phpdbg_watchpoint_parse_step(
     mut name: *mut ::core::ffi::c_char,
@@ -4518,9 +4594,10 @@ unsafe fn phpdbg_watchpoint_parse_symtables(
     zend_string_release(info.str_0 as *mut zend_string);
     return ret;
 }
-pub unsafe fn phpdbg_do_watch_delete(
+pub fn phpdbg_do_watch_delete(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut element: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
     >();
@@ -4559,6 +4636,7 @@ pub unsafe fn phpdbg_do_watch_delete(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_create_var_watchpoint(
@@ -4577,9 +4655,10 @@ pub unsafe extern "C" fn phpdbg_create_var_watchpoint(
         ),
     );
 }
-pub unsafe fn phpdbg_do_watch_recursive(
+pub fn phpdbg_do_watch_recursive(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if phpdbg_rebuild_symtable() == FAILURE as ::core::ffi::c_int {
         return SUCCESS as ::core::ffi::c_int;
     }
@@ -4605,10 +4684,12 @@ pub unsafe fn phpdbg_do_watch_recursive(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_do_watch_array(
+pub fn phpdbg_do_watch_array(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if phpdbg_rebuild_symtable() == FAILURE as ::core::ffi::c_int {
         return SUCCESS as ::core::ffi::c_int;
     }
@@ -4634,8 +4715,10 @@ pub unsafe fn phpdbg_do_watch_array(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn phpdbg_setup_watchpoints() {
+pub fn phpdbg_setup_watchpoints() {
+    unsafe {
     phpdbg_pagesize.set(sysconf(_SC_PAGESIZE as ::core::ffi::c_int));
     phpdbg_btree_init(
         &raw mut phpdbg_globals.watchpoint_tree,
@@ -4743,8 +4826,10 @@ pub unsafe fn phpdbg_setup_watchpoints() {
             phpdbg_globals.watch_userfaultfd = 0 as ::core::ffi::c_int;
         }
     };
+    }
 }
-pub unsafe fn phpdbg_destroy_watchpoints() {
+pub fn phpdbg_destroy_watchpoints() {
+    unsafe {
     let mut element: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
     >();
@@ -4787,8 +4872,10 @@ pub unsafe fn phpdbg_destroy_watchpoints() {
     free(phpdbg_globals.original_watchlist_mem as *mut ::core::ffi::c_void);
     zend_hash_destroy(phpdbg_globals.watchlist_mem_backup);
     free(phpdbg_globals.watchlist_mem_backup as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn phpdbg_release_watch_elements() {
+pub fn phpdbg_release_watch_elements() {
+    unsafe {
     let mut element: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
         phpdbg_watch_element,
     >();
@@ -4884,8 +4971,10 @@ pub unsafe fn phpdbg_release_watch_elements() {
         None,
         false,
     );
+    }
 }
-pub unsafe fn phpdbg_purge_watchpoint_tree() {
+pub fn phpdbg_purge_watchpoint_tree() {
+    unsafe {
     let mut pos: phpdbg_btree_position = phpdbg_btree_position {
         tree: ::core::ptr::null_mut::<phpdbg_btree>(),
         cur: 0,
@@ -4906,6 +4995,7 @@ pub unsafe fn phpdbg_purge_watchpoint_tree() {
         }
         phpdbg_deactivate_watchpoint((*res).ptr as *mut phpdbg_watchpoint_t);
     };
+    }
 }
 pub const PHPDBG_WATCH_SIMPLE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHPDBG_WATCH_RECURSIVE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;

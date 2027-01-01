@@ -655,17 +655,20 @@ unsafe fn php_set_default_dir(mut res: *mut zend_resource) {
     }
     (*dir_globals.as_ptr()).default_dir = res;
 }
-pub unsafe fn zm_activate_dir(
+pub fn zm_activate_dir(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*dir_globals.as_ptr()).default_dir = ::core::ptr::null_mut::<zend_resource>();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_startup_dir(
+pub fn zm_startup_dir(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*dirsep_str.as_ptr())[0 as ::core::ffi::c_int as usize] = DEFAULT_SLASH as ::core::ffi::c_char;
     (*dirsep_str.as_ptr())[1 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
     (*pathsep_str.as_ptr())[0 as ::core::ffi::c_int as usize] = ZEND_PATHS_SEPARATOR as ::core::ffi::c_char;
@@ -687,6 +690,7 @@ pub unsafe fn zm_startup_dir(
            ,
     );
     return SUCCESS;
+    }
 }
 unsafe fn _php_do_opendir(
     mut execute_data: *mut zend_execute_data,

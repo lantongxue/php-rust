@@ -449,9 +449,10 @@ pub unsafe extern "C" fn php_load_shlib(
 // resolve dl()/extension= names against the static module registry
 // before falling back to dlopen. Returns the registered module name
 // when the requested library is already statically loaded.
-pub unsafe fn php_static_module_name(
+pub fn php_static_module_name(
     filename: *const ::core::ffi::c_char,
 ) -> Option<::std::ffi::CString> {
+    unsafe {
     let raw = ::std::ffi::CStr::from_ptr(filename).to_bytes();
     let base = match raw.iter().rposition(|b| *b == b'/') {
         Some(i) => &raw[i + 1..],
@@ -486,6 +487,7 @@ pub unsafe fn php_static_module_name(
         }
     }
     None
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_load_extension(
@@ -736,24 +738,28 @@ pub unsafe extern "C" fn php_load_extension(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn php_dl(
+pub fn php_dl(
     mut file: *const ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_int,
     mut return_value: *mut zval,
     mut start_now: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_load_extension(file, type_0, start_now) == FAILURE as ::core::ffi::c_int {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     } else {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
     };
+    }
 }
-pub unsafe fn zm_info_dl(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_dl(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Dynamic Library Support\0" as *const u8 as *const ::core::ffi::c_char,
         PHP_DL_SUPPORT_STATUS.as_ptr(),
     );
+    }
 }
 pub const PHP_DL_SUPPORT_STATUS: [::core::ffi::c_char; 8] =
     { const __S: &[u8; 8] = b"enabled\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

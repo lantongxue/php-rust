@@ -588,7 +588,8 @@ unsafe fn php_info_print_stream_hash(
         );
     };
 }
-pub unsafe fn php_info_print_module(mut zend_module: *mut zend_module_entry) {
+pub fn php_info_print_module(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     if (*zend_module).info_func.is_some() || php_zend_type_core::ptr_is_present((*zend_module).version.is_null()) {
         if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
             let mut url_name: *mut zend_string =
@@ -633,6 +634,7 @@ pub unsafe fn php_info_print_module(mut zend_module: *mut zend_module_entry) {
             (*zend_module).name,
         );
     };
+    }
 }
 unsafe fn php_print_gpcse_array(
     mut name: *mut ::core::ffi::c_char,
@@ -768,10 +770,12 @@ unsafe fn php_print_gpcse_array(
     }
     zend_string_efree(key as *mut zend_string);
 }
-pub unsafe fn php_info_print_style() {
+pub fn php_info_print_style() {
+    unsafe {
     php_info_printf(b"<style type=\"text/css\">\n\0" as *const u8 as *const ::core::ffi::c_char);
     php_info_print_css();
     php_info_printf(b"</style>\n\0" as *const u8 as *const ::core::ffi::c_char);
+    }
 }
 #[inline]
 fn php_is_valid_uname_mode(mut mode: ::core::ffi::c_char) -> bool {
@@ -782,7 +786,8 @@ fn php_is_valid_uname_mode(mut mode: ::core::ffi::c_char) -> bool {
         || mode as ::core::ffi::c_int == 's' as i32
         || mode as ::core::ffi::c_int == 'v' as i32;
 }
-pub unsafe fn php_get_uname(mut mode: ::core::ffi::c_char) -> *mut zend_string {
+pub fn php_get_uname(mut mode: ::core::ffi::c_char) -> *mut zend_string {
+    unsafe {
     let mut php_uname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut buf: utsname = utsname {
         sysname: [0; 65],
@@ -817,8 +822,10 @@ pub unsafe fn php_get_uname(mut mode: ::core::ffi::c_char) -> *mut zend_string {
     }
     return zend_string_init(php_uname, strlen(php_uname), false)
         as *mut zend_string;
+    }
 }
-pub unsafe fn php_print_info_htmlhead() {
+pub fn php_print_info_htmlhead() {
+    unsafe {
     php_info_print(
         b"<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"DTD/xhtml1-transitional.dtd\">\n\0"
             as *const u8 as *const ::core::ffi::c_char,
@@ -839,6 +846,7 @@ pub unsafe fn php_print_info_htmlhead() {
     );
     php_info_print(b"</head>\n\0" as *const u8 as *const ::core::ffi::c_char);
     php_info_print(b"<body><div class=\"center\">\n\0" as *const u8 as *const ::core::ffi::c_char);
+    }
 }
 unsafe fn module_name_cmp(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
     return strcasecmp(
@@ -846,7 +854,8 @@ unsafe fn module_name_cmp(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi
         (*((*s).val.value.ptr as *mut zend_module_entry)).name,
     );
 }
-pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
+pub fn php_print_info(mut flag: ::core::ffi::c_int) {
+    unsafe {
     let mut env: *mut *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     let mut tmp1: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1530,6 +1539,7 @@ pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
     if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_print(b"</div></body></html>\0" as *const u8 as *const ::core::ffi::c_char);
     }
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_info_print_table_start() {
@@ -1557,13 +1567,16 @@ pub unsafe fn php_info_print_box_start(mut flag: ::core::ffi::c_int) {
         php_info_print(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
     };
 }
-pub unsafe fn php_info_print_box_end() {
+pub fn php_info_print_box_end() {
+    unsafe {
     if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_print(b"</td></tr>\n\0" as *const u8 as *const ::core::ffi::c_char);
     }
     php_info_print_table_end();
+    }
 }
-pub unsafe fn php_info_print_hr() {
+pub fn php_info_print_hr() {
+    unsafe {
     if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_print(b"<hr />\n\0" as *const u8 as *const ::core::ffi::c_char);
     } else {
@@ -1572,11 +1585,13 @@ pub unsafe fn php_info_print_hr() {
                 as *const u8 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
-pub unsafe fn php_info_print_table_colspan_header(
+pub fn php_info_print_table_colspan_header(
     mut num_cols: ::core::ffi::c_int,
     mut header: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut spaces: ::core::ffi::c_int = 0;
     if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_printf(
@@ -1596,6 +1611,7 @@ pub unsafe fn php_info_print_table_colspan_header(
             b" \0" as *const u8 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_info_print_table_header(

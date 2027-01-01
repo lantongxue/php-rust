@@ -394,33 +394,41 @@ pub static php_base64_decode_ex_ptr: php_zend_helpers::SyncCell<php_zend_layout:
 // delegating to the _default implementations: identical output,
 // only the SIMD acceleration is missing (same approach as the
 // crc32_x86 scalar fallback in this round).
-pub unsafe fn php_base64_encode_avx512(
+pub fn php_base64_encode_avx512(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
+    unsafe {
     php_base64_encode_default(str, length, flags)
+    }
 }
-pub unsafe fn php_base64_decode_ex_avx512(
+pub fn php_base64_decode_ex_avx512(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut strict: bool,
 ) -> *mut zend_string {
+    unsafe {
     php_base64_decode_ex_default(str, length, strict)
+    }
 }
-pub unsafe fn php_base64_encode_avx512_vbmi(
+pub fn php_base64_encode_avx512_vbmi(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
+    unsafe {
     php_base64_encode_default(str, length, flags)
+    }
 }
-pub unsafe fn php_base64_decode_ex_avx512_vbmi(
+pub fn php_base64_decode_ex_avx512_vbmi(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut strict: bool,
 ) -> *mut zend_string {
+    unsafe {
     php_base64_decode_ex_default(str, length, strict)
+    }
 }
 
 #[no_mangle]
@@ -717,11 +725,12 @@ fn php_base64_encode_ssse3_translate(mut in_0: __m128i) -> __m128i {
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
-pub unsafe fn php_base64_encode_avx2(
+pub fn php_base64_encode_avx2(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
+    unsafe {
     let mut c: *const ::core::ffi::c_uchar = str;
     let mut o: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -781,14 +790,16 @@ pub unsafe fn php_base64_encode_avx2(
                 as *mut ::core::ffi::c_uchar,
         ) as ::core::ffi::c_long as size_t;
     return result;
+    }
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
-pub unsafe fn php_base64_encode_ssse3(
+pub fn php_base64_encode_ssse3(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
+    unsafe {
     let mut c: *const ::core::ffi::c_uchar = str;
     let mut o: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -818,6 +829,7 @@ pub unsafe fn php_base64_encode_ssse3(
                 as *mut ::core::ffi::c_uchar,
         ) as ::core::ffi::c_long as size_t;
     return result;
+    }
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
@@ -917,11 +929,12 @@ fn php_base64_decode_ssse3_reshuffle(mut in_0: __m128i) -> __m128i {
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "avx2")]
-pub unsafe fn php_base64_decode_ex_avx2(
+pub fn php_base64_decode_ex_avx2(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut strict: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut c: *const ::core::ffi::c_uchar = str;
     let mut o: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -1091,14 +1104,16 @@ pub unsafe fn php_base64_decode_ex_avx2(
     }
     (*result).len = outl;
     return result;
+    }
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[target_feature(enable = "ssse3")]
-pub unsafe fn php_base64_decode_ex_ssse3(
+pub fn php_base64_decode_ex_ssse3(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut strict: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut c: *const ::core::ffi::c_uchar = str;
     let mut o: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
@@ -1223,12 +1238,14 @@ pub unsafe fn php_base64_decode_ex_ssse3(
     }
     (*result).len = outl;
     return result;
+    }
 }
-pub unsafe fn php_base64_encode_default(
+pub fn php_base64_encode_default(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut flags: zend_long,
 ) -> *mut zend_string {
+    unsafe {
     let mut p: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -1248,12 +1265,14 @@ pub unsafe fn php_base64_encode_default(
                 as *mut ::core::ffi::c_uchar,
         ) as ::core::ffi::c_long as size_t;
     return result;
+    }
 }
-pub unsafe fn php_base64_decode_ex_default(
+pub fn php_base64_decode_ex_default(
     mut str: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut strict: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut outl: size_t = 0 as size_t;
     result = zend_string_alloc(length, false) as *mut zend_string;
@@ -1279,6 +1298,7 @@ pub unsafe fn php_base64_decode_ex_default(
     }
     (*result).len = outl;
     return result;
+    }
 }
 pub fn zif_base64_encode(
     mut execute_data: *mut zend_execute_data,

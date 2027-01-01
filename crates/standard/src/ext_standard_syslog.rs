@@ -305,10 +305,11 @@ pub fn zm_startup_syslog(
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe fn zm_deactivate_syslog(
+pub fn zm_deactivate_syslog(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if (*core_globals.as_ptr()).have_called_openlog {
         php_closelog();
     }
@@ -317,6 +318,7 @@ pub unsafe fn zm_deactivate_syslog(
         (*basic_globals.as_ptr()).syslog_device = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return SUCCESS;
+    }
 }
 pub fn zif_openlog(
     mut execute_data: *mut zend_execute_data,

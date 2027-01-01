@@ -873,10 +873,11 @@ unsafe fn php_sprintf_getnumber(
 }
 pub const ARG_NUM_NEXT: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const ARG_NUM_INVALID: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
-pub unsafe fn php_sprintf_get_argnum(
+pub fn php_sprintf_get_argnum(
     mut format: *mut *mut ::core::ffi::c_char,
     mut format_len: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut temppos: *mut ::core::ffi::c_char = *format;
     while *(*__ctype_b_loc())
         .offset(*temppos as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
@@ -901,6 +902,7 @@ pub unsafe fn php_sprintf_get_argnum(
     *format = (*format).offset(1);
     *format_len = (*format_len).wrapping_sub(1);
     return argnum - 1 as ::core::ffi::c_int;
+    }
 }
 unsafe fn php_formatted_print(
     mut format: *mut ::core::ffi::c_char,

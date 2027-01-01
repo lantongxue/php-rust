@@ -944,10 +944,11 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 5]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_startup_file(
+pub fn zm_startup_file(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     le_stream_context.set(zend_register_list_destructors_ex(
         Some(file_context_dtor),
         None,
@@ -962,6 +963,7 @@ pub unsafe fn zm_startup_file(
     );
     register_file_symbols(module_number);
     return SUCCESS;
+    }
 }
 
 /// Round 19: register the stream-context resource type (the
@@ -972,28 +974,33 @@ pub unsafe fn zm_startup_file(
 /// (`zend_init_rsrc_list_dtors`), so a Once registration would be
 /// wiped; per-request is what keeps `stream_context_create()`
 /// resources typed "stream-context".
-pub unsafe fn php_register_stream_context_dtor() {
+pub fn php_register_stream_context_dtor() {
+    unsafe {
     le_stream_context.set(zend_register_list_destructors_ex(
         Some(file_context_dtor),
         None,
         b"stream-context\0" as *const u8 as *const ::core::ffi::c_char,
         0,
     ));
+    }
 }
-pub unsafe fn zm_shutdown_file(
+pub fn zm_shutdown_file(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     file_globals_dtor(file_globals.as_ptr());
     return SUCCESS;
+    }
 }
-pub unsafe fn php_flock_common(
+pub fn php_flock_common(
     mut stream: *mut php_stream,
     mut operation: zend_long,
     mut operation_arg_num: uint32_t,
     mut wouldblock: *mut zval,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut flock_values: [::core::ffi::c_int; 3] = [LOCK_SH, LOCK_EX, LOCK_UN];
     let mut act: ::core::ffi::c_int = 0;
     act = (operation & PHP_LOCK_UN as zend_long) as ::core::ffi::c_int;
@@ -1071,6 +1078,7 @@ pub unsafe fn php_flock_common(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub fn zif_flock(
     mut execute_data: *mut zend_execute_data,
@@ -5932,7 +5940,8 @@ pub fn zif_ftruncate(
         }) as uint32_t;
     }
 }
-pub unsafe fn php_fstat(mut stream: *mut php_stream, mut return_value: *mut zval) {
+pub fn php_fstat(mut stream: *mut php_stream, mut return_value: *mut zval) {
+    unsafe {
     let mut stat_ssb: php_stream_statbuf = _php_stream_statbuf {
         sb: stat {
             st_dev: 0,
@@ -6226,6 +6235,7 @@ pub unsafe fn php_fstat(mut stream: *mut php_stream, mut return_value: *mut zval
         strlen(stat_sb_names[12 as ::core::ffi::c_int as usize]),
         &raw mut stat_blocks,
     );
+    }
 }
 pub fn zif_fstat(
     mut execute_data: *mut zend_execute_data,
@@ -6497,24 +6507,27 @@ pub unsafe extern "C" fn php_copy_file(
         ::core::ptr::null_mut::<php_stream_context>(),
     );
 }
-pub unsafe fn php_copy_file_ex(
+pub fn php_copy_file_ex(
     mut src: *const ::core::ffi::c_char,
     mut dest: *const ::core::ffi::c_char,
     mut src_flags: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     return php_copy_file_ctx(
         src,
         dest,
         src_flags,
         ::core::ptr::null_mut::<php_stream_context>(),
     );
+    }
 }
-pub unsafe fn php_copy_file_ctx(
+pub fn php_copy_file_ctx(
     mut src: *const ::core::ffi::c_char,
     mut dest: *const ::core::ffi::c_char,
     mut src_flags: ::core::ffi::c_int,
     mut ctx: *mut php_stream_context,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut srcstream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut deststream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -6726,6 +6739,7 @@ pub unsafe fn php_copy_file_ctx(
         _php_stream_free(deststream, PHP_STREAM_FREE_CLOSE);
     }
     return ret;
+    }
 }
 pub fn zif_fread(
     mut execute_data: *mut zend_execute_data,
@@ -7268,7 +7282,7 @@ pub fn zif_fputcsv(
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
     }
 }
-pub unsafe fn php_fputcsv(
+pub fn php_fputcsv(
     mut stream: *mut php_stream,
     mut fields: *mut zval,
     mut delimiter: ::core::ffi::c_char,
@@ -7276,6 +7290,7 @@ pub unsafe fn php_fputcsv(
     mut escape_char: ::core::ffi::c_int,
     mut eol_str: *mut zend_string,
 ) -> ssize_t {
+    unsafe {
     let mut count: uint32_t = 0;
     let mut i: uint32_t = 0 as uint32_t;
     let mut ret: size_t = 0;
@@ -7397,6 +7412,7 @@ pub unsafe fn php_fputcsv(
     ) as size_t;
     smart_str_free(&raw mut csvline);
     return ret as ssize_t;
+    }
 }
 pub fn zif_fgetcsv(
     mut execute_data: *mut zend_execute_data,
@@ -7789,7 +7805,8 @@ pub fn zif_fgetcsv(
     (*__z_4).u1.type_info = IS_ARRAY_EX as uint32_t;
     }
 }
-pub unsafe fn php_bc_fgetcsv_empty_line() -> *mut HashTable {
+pub fn php_bc_fgetcsv_empty_line() -> *mut HashTable {
+    unsafe {
     let mut values: *mut HashTable = if false {
         if 1 as ::core::ffi::c_int as uint32_t <= HT_MIN_SIZE as uint32_t {
             _zend_new_array_0()
@@ -7807,6 +7824,7 @@ pub unsafe fn php_bc_fgetcsv_empty_line() -> *mut HashTable {
     tmp.u1.type_info = IS_NULL as uint32_t;
     zend_hash_next_index_insert(values, &raw mut tmp);
     return values;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_fgetcsv(
@@ -8719,9 +8737,10 @@ pub fn zif_realpath(
 }
 pub const PHP_META_HTML401_CHARS: [::core::ffi::c_char; 5] =
     { const __S: &[u8; 5] = b"-_.:\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe fn php_next_meta_token(
+pub fn php_next_meta_token(
     mut md: *mut php_meta_tags_data,
 ) -> php_meta_tags_token {
+    unsafe {
     let mut ch: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut compliment: ::core::ffi::c_int = 0;
     let mut buff: [::core::ffi::c_char; 8193] = [0; 8193];
@@ -9089,6 +9108,7 @@ pub unsafe fn php_next_meta_token(
         }
     }
     return TOK_EOF;
+    }
 }
 pub fn zif_fnmatch(
     mut execute_data: *mut zend_execute_data,
@@ -9366,7 +9386,8 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_global_constant_attribute;
 
-pub unsafe fn register_file_symbols(mut module_number: ::core::ffi::c_int) {
+pub fn register_file_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"SEEK_SET\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t).wrapping_sub(1 as size_t),
@@ -10029,6 +10050,7 @@ pub unsafe fn register_file_symbols(mut module_number: ::core::ffi::c_int) {
     .name;
     *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

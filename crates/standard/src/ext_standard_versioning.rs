@@ -268,9 +268,10 @@ use php_zend_helpers::zend_string_equals_cstr;
 // Pure-Rust line: canonicalize/compare logic lives in the
 // forbid(unsafe_code) versioning_core; these adapters own the C-string
 // allocation and pass the locale ctype predicates through.
-pub unsafe fn php_canonicalize_version(
+pub fn php_canonicalize_version(
     version: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let len = strlen(version);
     let buf = _safe_emalloc(len, 2 as size_t, 1 as size_t) as *mut ::core::ffi::c_char;
     let input = ::core::slice::from_raw_parts(version as *const u8, len);
@@ -281,17 +282,20 @@ pub unsafe fn php_canonicalize_version(
     let written = crate::versioning_core::canonicalize_version(input, &is_digit, &is_alnum, out);
     *buf.offset(written as isize) = 0;
     buf
+    }
 }
-pub unsafe fn php_version_compare(
+pub fn php_version_compare(
     orig_ver1: *const ::core::ffi::c_char,
     orig_ver2: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let ver1 = ::core::slice::from_raw_parts(orig_ver1 as *const u8, strlen(orig_ver1));
     let ver2 = ::core::slice::from_raw_parts(orig_ver2 as *const u8, strlen(orig_ver2));
     let table = *__ctype_b_loc();
     let is_digit = |b: u8| *table.offset(b as isize) as ::core::ffi::c_int & _ISdigit as ::core::ffi::c_int != 0;
     let is_alnum = |b: u8| *table.offset(b as isize) as ::core::ffi::c_int & _ISalnum as ::core::ffi::c_int != 0;
     crate::versioning_core::version_compare(ver1, ver2, &is_digit, &is_alnum)
+    }
 }
 pub fn zif_version_compare(
     mut execute_data: *mut zend_execute_data,

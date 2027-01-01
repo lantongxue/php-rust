@@ -316,11 +316,12 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_string;
 
-pub unsafe fn php_crc32_bulk_update(
+pub fn php_crc32_bulk_update(
     mut crc: uint32_t,
     mut p: *const ::core::ffi::c_char,
     mut nr: size_t,
 ) -> uint32_t {
+    unsafe {
     let input = if php_zend_type_core::value_is_zero(nr) {
         &[]
     } else {
@@ -328,12 +329,14 @@ pub unsafe fn php_crc32_bulk_update(
         { ::core::slice::from_raw_parts(p.cast::<u8>(), nr) }
     };
     php_hash_algorithms::crc::update(crc, input, php_hash_algorithms::crc::Variant::Crc32B)
+    }
 }
-pub unsafe fn php_crc32_stream_bulk_update(
+pub fn php_crc32_stream_bulk_update(
     mut crc: *mut uint32_t,
     mut fp: *mut php_stream,
     mut nr: size_t,
 ) -> zend_result {
+    unsafe {
     let mut handled: size_t = 0 as size_t;
     let mut n: size_t = 0;
     let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];
@@ -353,6 +356,7 @@ pub unsafe fn php_crc32_stream_bulk_update(
         }
     }
     return SUCCESS;
+    }
 }
 pub fn zif_crc32(
     mut execute_data: *mut zend_execute_data,

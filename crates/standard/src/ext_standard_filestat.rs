@@ -594,18 +594,21 @@ pub const PHP_STREAM_META_GROUP_NAME: ::core::ffi::c_int = 4 as ::core::ffi::c_i
 pub const PHP_STREAM_META_GROUP: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const PHP_STREAM_META_ACCESS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const S_IXROOT: ::core::ffi::c_int = S_IXUSR | S_IXGRP | S_IXOTH;
-pub unsafe fn zm_activate_filestat(
+pub fn zm_activate_filestat(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*basic_globals.as_ptr()).CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
     (*basic_globals.as_ptr()).CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_filestat(
+pub fn zm_deactivate_filestat(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*basic_globals.as_ptr()).CurrentStatFile.is_null()) {
         zend_string_release((*basic_globals.as_ptr()).CurrentStatFile as *mut zend_string);
         (*basic_globals.as_ptr()).CurrentStatFile = ::core::ptr::null_mut::<zend_string>();
@@ -615,6 +618,7 @@ pub unsafe fn zm_deactivate_filestat(
         (*basic_globals.as_ptr()).CurrentLStatFile = ::core::ptr::null_mut::<zend_string>();
     }
     return SUCCESS;
+    }
 }
 unsafe fn php_disk_total_space(
     mut path: *mut ::core::ffi::c_char,
@@ -1947,11 +1951,12 @@ pub fn zif_clearstatcache(
     php_clear_stat_cache(clear_realpath_cache, filename, filename_len);
     }
 }
-pub unsafe fn php_stat(
+pub fn php_stat(
     mut filename: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ssb: php_stream_statbuf = _php_stream_statbuf {
         sb: stat {
             st_dev: 0 as __dev_t,
@@ -2598,6 +2603,7 @@ pub unsafe fn php_stat(
         b"Didn't understand stat call\0" as *const u8 as *const ::core::ffi::c_char,
     );
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 pub fn zif_fileperms(
     mut execute_data: *mut zend_execute_data,

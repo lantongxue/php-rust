@@ -903,10 +903,11 @@ unsafe fn php_assert_init_globals(mut assert_globals_p: *mut zend_assert_globals
     (*assert_globals_p).callback.u1.type_info = IS_UNDEF as uint32_t;
     (*assert_globals_p).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe fn zm_startup_assert(
+pub fn zm_startup_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_assert_init_globals(assert_globals.as_ptr());
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
@@ -914,11 +915,13 @@ pub unsafe fn zm_startup_assert(
         type_0,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_assert(
+pub fn zm_shutdown_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*assert_globals.as_ptr()).cb.is_null()) {
         if true {
             free((*assert_globals.as_ptr()).cb as *mut ::core::ffi::c_void);
@@ -928,19 +931,24 @@ pub unsafe fn zm_shutdown_assert(
         (*assert_globals.as_ptr()).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_deactivate_assert(
+pub fn zm_deactivate_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(&raw mut (*assert_globals.as_ptr()).callback) as ::core::ffi::c_int != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*assert_globals.as_ptr()).callback);
         (*assert_globals.as_ptr()).callback.u1.type_info = IS_UNDEF as uint32_t;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_assert(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_assert(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     display_ini_entries(zend_module);
+    }
 }
 pub fn zif_assert(
     mut execute_data: *mut zend_execute_data,

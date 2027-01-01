@@ -217,7 +217,8 @@ pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V10<php_unserialize_
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V8<php_serialize_data>;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
-pub unsafe fn php_statpage() {
+pub fn php_statpage() {
+    unsafe {
     let mut pstat: *mut zend_stat_t = ::core::ptr::null_mut::<zend_stat_t>();
     pstat = sapi_get_stat();
     if (*basic_globals.as_ptr()).page_uid == -(1 as ::core::ffi::c_int) as zend_long
@@ -233,14 +234,19 @@ pub unsafe fn php_statpage() {
             (*basic_globals.as_ptr()).page_gid = getgid() as zend_long;
         }
     }
+    }
 }
-pub unsafe fn php_getuid() -> zend_long {
+pub fn php_getuid() -> zend_long {
+    unsafe {
     php_statpage();
     return (*basic_globals.as_ptr()).page_uid;
+    }
 }
-pub unsafe fn php_getgid() -> zend_long {
+pub fn php_getgid() -> zend_long {
+    unsafe {
     php_statpage();
     return (*basic_globals.as_ptr()).page_gid;
+    }
 }
 pub fn zif_getmyuid(
     mut execute_data: *mut zend_execute_data,
@@ -341,9 +347,11 @@ pub fn zif_getmyinode(
     };
     }
 }
-pub unsafe fn php_getlastmod() -> time_t {
+pub fn php_getlastmod() -> time_t {
+    unsafe {
     php_statpage();
     return (*basic_globals.as_ptr()).page_mtime;
+    }
 }
 pub fn zif_getlastmod(
     mut execute_data: *mut zend_execute_data,

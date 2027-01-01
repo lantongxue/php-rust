@@ -7,12 +7,13 @@ pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type uintptr_t = usize;
 pub type zend_ulong = uint64_t;
-pub unsafe fn php_sha256_crypt_r(
+pub fn php_sha256_crypt_r(
     key: *const ::core::ffi::c_char,
     salt: *const ::core::ffi::c_char,
     buffer: *mut ::core::ffi::c_char,
     buflen: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     // Thin adapter: the scheme lives in the forbid(unsafe_code)
     // crypt_core; here we only take the C strings and honour the
     // output buffer contract (NULL when it cannot hold the result
@@ -30,6 +31,7 @@ pub unsafe fn php_sha256_crypt_r(
             buffer
         }
         _ => ::core::ptr::null_mut(),
+    }
     }
 }
 

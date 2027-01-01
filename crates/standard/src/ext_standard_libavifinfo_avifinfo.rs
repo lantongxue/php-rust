@@ -1524,11 +1524,12 @@ unsafe fn ParseFile(
 
 
 
-pub unsafe fn AvifInfoIdentifyStream(
+pub fn AvifInfoIdentifyStream(
     mut stream: *mut ::core::ffi::c_void,
     mut read: read_stream_t,
     mut skip: skip_stream_t,
 ) -> AvifInfoStatus {
+    unsafe {
     if read.is_none() {
         return kAvifInfoNotEnoughData;
     }
@@ -1543,6 +1544,7 @@ pub unsafe fn AvifInfoIdentifyStream(
     internal_stream.skip = skip;
     internal_stream.num_read_bytes = 0 as uint64_t;
     return AvifInfoInternalConvertStatus(ParseFtyp(&raw mut internal_stream));
+    }
 }
 #[no_mangle]
 pub unsafe fn AvifInfoGetFeaturesStream(
