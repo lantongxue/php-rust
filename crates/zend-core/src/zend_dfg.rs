@@ -589,10 +589,8 @@ pub extern "C" fn zend_dfg_add_use_def_op(
     mut use_0: zend_bitset,
     mut def: zend_bitset,
 ) {
-    unsafe {
     _zend_dfg_add_use_def_op(op_array, opline, build_flags, use_0, def);
     }
-}
 pub fn zend_build_dfg(
     mut op_array: *const zend_op_array,
     mut cfg: *const zend_cfg,

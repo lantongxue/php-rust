@@ -502,17 +502,12 @@ pub extern "C" fn xdebug_init_library_globals(
     }
 }
 pub fn xdebug_library_zend_startup() {
-    unsafe {
     xdebug_lib_zend_startup_overload_sapi_headers();
     }
-}
 pub fn xdebug_library_zend_shutdown() {
-    unsafe {
     xdebug_lib_zend_shutdown_restore_sapi_headers();
     }
-}
 pub fn xdebug_library_minit() {
-    unsafe {
     xdebug_set_opcode_multi_handler(ZEND_ASSIGN);
     xdebug_set_opcode_multi_handler(ZEND_ASSIGN_DIM);
     xdebug_set_opcode_multi_handler(ZEND_ASSIGN_OBJ);
@@ -520,7 +515,6 @@ pub fn xdebug_library_minit() {
     xdebug_set_opcode_multi_handler(ZEND_QM_ASSIGN);
     xdebug_set_opcode_multi_handler(ZEND_INCLUDE_OR_EVAL);
     }
-}
 fn xdebug_multi_opcode_handler_dtor(
     mut ptr: *mut xdebug_multi_opcode_handler_t,
 ) {
@@ -1316,14 +1310,12 @@ pub fn xdebug_lib_start_with_trigger(
     mut for_mode: ::core::ffi::c_int,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return is_mode_trigger_and_enabled(
         for_mode,
         0 as ::core::ffi::c_int,
         found_trigger_value,
     );
     }
-}
 pub fn xdebug_lib_start_if_mode_is_trigger(
     mut for_mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1608,7 +1600,6 @@ pub fn xdebug_call_original_opcode_handler_if_set(
     mut opcode: ::core::ffi::c_int,
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if xdebug_isset_opcode_handler(opcode) != 0 {
         let mut handler: user_opcode_handler_t = xdebug_globals.get()
             .globals
@@ -1620,7 +1611,6 @@ pub fn xdebug_call_original_opcode_handler_if_set(
     }
     return ZEND_USER_OPCODE_DISPATCH;
     }
-}
 pub fn xdebug_lib_get_output_dir() -> *mut ::core::ffi::c_char {
     unsafe {
     let mut output_dir: *mut ::core::ffi::c_char = xdebug_globals.get()

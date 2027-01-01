@@ -972,10 +972,8 @@ fn redis_cmd_set_ctx(
     mut cmd: *mut RedisCmd,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     redis_cmd_set_ctx_ex(cmd, ptr, None);
     }
-}
 #[inline(always)]
 fn redis_cmd_set_ctx_mode(
     cmd: &mut RedisCmd,
@@ -8259,7 +8257,6 @@ pub extern "C" fn redis_key_val_arr_cmd(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
-    unsafe {
     return gen_key_arr_cmd(
         execute_data,
         return_value,
@@ -8269,7 +8266,6 @@ pub extern "C" fn redis_key_val_arr_cmd(
         true,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_key_str_arr_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -8278,7 +8274,6 @@ pub extern "C" fn redis_key_str_arr_cmd(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
-    unsafe {
     return gen_key_arr_cmd(
         execute_data,
         return_value,
@@ -8288,7 +8283,6 @@ pub extern "C" fn redis_key_str_arr_cmd(
         false,
     );
     }
-}
 pub fn gen_vararg_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9148,7 +9142,6 @@ pub extern "C" fn redis_blocking_pop_cmd(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
-    unsafe {
     return gen_varkey_cmd(
         execute_data,
         return_value,
@@ -9158,7 +9151,6 @@ pub extern "C" fn redis_blocking_pop_cmd(
         true,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_pop_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -11373,20 +11365,16 @@ pub extern "C" fn redis_incr_cmd(
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
     return redis_atomic_increment(execute_data, return_value, TYPE_INCR, redis_sock);
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_decr_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
     return redis_atomic_increment(execute_data, return_value, TYPE_DECR, redis_sock);
     }
-}
 fn get_increx_bound(
     mut dst: *mut redisIncrExNumber,
     mut byfloat: zend_bool,
@@ -12447,7 +12435,6 @@ pub extern "C" fn redis_bless_cmd(
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
     return redis_bless_cmd_ex(
         execute_data,
         return_value,
@@ -12455,14 +12442,12 @@ pub extern "C" fn redis_bless_cmd(
         false,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_cluster_bless_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut redis_sock: *mut RedisSock,
 ) -> *mut RedisCmd {
-    unsafe {
     return redis_bless_cmd_ex(
         execute_data,
         return_value,
@@ -12470,7 +12455,6 @@ pub extern "C" fn redis_cluster_bless_cmd(
         true,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_delex_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -17196,7 +17180,6 @@ pub extern "C" fn redis_lmovem_cmd(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
-    unsafe {
     return redis_lmovem_cmd_impl(
         execute_data,
         return_value,
@@ -17206,7 +17189,6 @@ pub extern "C" fn redis_lmovem_cmd(
         false,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_blmovem_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -17215,7 +17197,6 @@ pub extern "C" fn redis_blmovem_cmd(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
-    unsafe {
     return redis_lmovem_cmd_impl(
         execute_data,
         return_value,
@@ -17225,7 +17206,6 @@ pub extern "C" fn redis_blmovem_cmd(
         true,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_linsert_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -24911,7 +24891,6 @@ pub extern "C" fn redis_varkey_cmd(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
-    unsafe {
     return gen_varkey_cmd(
         execute_data,
         return_value,
@@ -24921,7 +24900,6 @@ pub extern "C" fn redis_varkey_cmd(
         false,
     );
     }
-}
 fn redis_build_client_list_command(
     mut redis_sock: *mut RedisSock,
     mut argc: ::core::ffi::c_int,
@@ -28453,7 +28431,6 @@ pub extern "C" fn redis_xrange_cmd(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
-    unsafe {
     return redis_xrange_generic_cmd(
         execute_data,
         return_value,
@@ -28463,7 +28440,6 @@ pub extern "C" fn redis_xrange_cmd(
         true,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_vrange_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -28472,7 +28448,6 @@ pub extern "C" fn redis_vrange_cmd(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> *mut RedisCmd {
-    unsafe {
     return redis_xrange_generic_cmd(
         execute_data,
         return_value,
@@ -28482,7 +28457,6 @@ pub extern "C" fn redis_vrange_cmd(
         false,
     );
     }
-}
 fn redis_cmd_cat_stream_args(
     mut cmd: *mut RedisCmd,
     mut ht: *mut HashTable,

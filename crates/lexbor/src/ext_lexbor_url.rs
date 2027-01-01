@@ -6770,7 +6770,6 @@ pub extern "C" fn lxb_url_api_hostname_set(
     mut hostname: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_url_host_set_h(
         url,
         parser,
@@ -6779,7 +6778,6 @@ pub extern "C" fn lxb_url_api_hostname_set(
         LXB_URL_STATE_HOSTNAME_STATE,
     );
     }
-}
 fn lxb_url_host_set_h(
     mut url: *mut lxb_url_t,
     mut parser: *mut lxb_url_parser_t,
@@ -7189,7 +7187,6 @@ pub fn lxb_url_serialize(
     mut ctx: *mut ::core::ffi::c_void,
     mut exclude_fragment: bool,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_url_serialize_body(
         ::core::ptr::null_mut::<lxb_unicode_idna_t>(),
         url,
@@ -7198,7 +7195,6 @@ pub fn lxb_url_serialize(
         exclude_fragment,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_url_serialize_idna(
     mut idna: *mut lxb_unicode_idna_t,
@@ -7207,10 +7203,8 @@ pub extern "C" fn lxb_url_serialize_idna(
     mut ctx: *mut ::core::ffi::c_void,
     mut exclude_fragment: bool,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_url_serialize_body(idna, url, cb, ctx, exclude_fragment);
     }
-}
 
 
 

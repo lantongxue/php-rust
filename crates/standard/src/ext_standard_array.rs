@@ -884,7 +884,6 @@ fn zend_array_sort(
     mut compare_func: bucket_compare_func_t,
     mut renumber: bool,
 ) {
-    unsafe {
     zend_array_sort_ex(
         ht,
         Some(
@@ -895,7 +894,6 @@ fn zend_array_sort(
         renumber,
     );
     }
-}
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]

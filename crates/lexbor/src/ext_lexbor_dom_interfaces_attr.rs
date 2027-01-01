@@ -1281,10 +1281,8 @@ pub extern "C" fn lxb_dom_attr_set_existing_value(
     mut value: *const lxb_char_t,
     mut value_len: size_t,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_dom_attr_set_value(attr, value, value_len);
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_dom_attr_clone_name_value(
     mut attr_from: *mut lxb_dom_attr_t,

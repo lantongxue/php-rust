@@ -333,10 +333,8 @@ pub fn mysqlnd_plugin_apply_with_argument(
 }
 #[no_mangle]
 pub extern "C" fn mysqlnd_plugin_count() -> ::core::ffi::c_uint {
-    unsafe {
     return mysqlnd_plugins_counter.get();
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

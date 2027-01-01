@@ -3150,7 +3150,6 @@ pub fn lxb_css_selectors_state_function_forgiving(
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_selectors_state_forgiving_cb(
         parser,
         token,
@@ -3162,7 +3161,6 @@ pub fn lxb_css_selectors_state_function_forgiving(
         failed,
     );
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_function_forgiving_relative(
     mut parser: *mut lxb_css_parser_t,
@@ -3170,7 +3168,6 @@ pub fn lxb_css_selectors_state_function_forgiving_relative(
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_css_selectors_state_forgiving_cb(
         parser,
         token,
@@ -3182,7 +3179,6 @@ pub fn lxb_css_selectors_state_function_forgiving_relative(
         failed,
     );
     }
-}
 fn lxb_css_selectors_state_forgiving_cb(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

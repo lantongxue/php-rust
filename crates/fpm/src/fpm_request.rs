@@ -135,10 +135,8 @@ static requests_stages: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char
 pub extern "C" fn fpm_request_get_stage_name(
     mut stage: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
     return requests_stages[stage as usize];
     }
-}
 pub fn fpm_request_accepting() {
     unsafe {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<

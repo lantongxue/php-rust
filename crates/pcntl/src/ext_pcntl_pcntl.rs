@@ -5494,10 +5494,8 @@ fn pcntl_signal_dispatch_tick_function(
     mut dummy_int: ::core::ffi::c_int,
     mut dummy_pointer: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     return pcntl_signal_dispatch();
     }
-}
 pub fn zif_pcntl_async_signals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6182,13 +6180,11 @@ pub fn zif_pcntl_getcpu(
     }
 }
 fn pcntl_interrupt_function(mut execute_data: *mut zend_execute_data) {
-    unsafe {
     pcntl_signal_dispatch();
     if orig_interrupt_function.get().is_some() {
         orig_interrupt_function.get().expect("non-null function pointer")(execute_data);
     }
     }
-}
 pub const PHP_PCNTL_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const CLONE_NEWNET: ::core::ffi::c_int = 0x40000000 as ::core::ffi::c_int;
 pub const __NCPUBITS: usize = (8 as usize)

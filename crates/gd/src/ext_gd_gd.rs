@@ -1751,11 +1751,9 @@ pub fn zm_shutdown_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
     }
-}
 pub fn zm_deactivate_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -13634,26 +13632,20 @@ pub fn zif_imagepolygon(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagepolygon(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_imageopenpolygon(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagepolygon(execute_data, return_value, -(1 as ::core::ffi::c_int));
     }
-}
 pub fn zif_imagefilledpolygon(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagepolygon(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 fn php_find_gd_font(
     mut font_obj: *mut zend_object,
     mut font_int: zend_long,
@@ -13764,18 +13756,14 @@ pub fn zif_imagefontwidth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagefontsize(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_imagefontheight(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagefontsize(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 fn php_gdimagecharup(
     mut im: gdImagePtr,
     mut f: gdFontPtr,
@@ -14165,34 +14153,26 @@ pub fn zif_imagechar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagechar(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_imagecharup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagechar(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_imagestring(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagechar(execute_data, return_value, 2 as ::core::ffi::c_int);
     }
-}
 pub fn zif_imagestringup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagechar(execute_data, return_value, 3 as ::core::ffi::c_int);
     }
-}
 pub fn zif_imagecopy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -16366,18 +16346,14 @@ pub fn zif_imageftbbox(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagettftext_common(execute_data, return_value, TTFTEXT_BBOX);
     }
-}
 pub fn zif_imagefttext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_imagettftext_common(execute_data, return_value, TTFTEXT_DRAW);
     }
-}
 fn php_imagettftext_common(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

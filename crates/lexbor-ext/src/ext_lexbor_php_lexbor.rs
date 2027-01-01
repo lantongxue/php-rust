@@ -333,7 +333,6 @@ pub fn zm_startup_lexbor(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     lexbor_memory_setup(
         Some(
             php_lexbor_malloc,
@@ -350,7 +349,6 @@ pub fn zm_startup_lexbor(
     );
     return SUCCESS;
     }
-}
 pub static lexbor_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

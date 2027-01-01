@@ -419,60 +419,48 @@ pub fn lxb_css_selectors_state_pseudo_class_function_nth_child(
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_selectors_state_pseudo_of_begin(parser, token, ctx);
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_nth_col(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_nth_last_child(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_selectors_state_pseudo_of_begin(parser, token, ctx);
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_nth_last_col(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_nth_last_of_type(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_nth_of_type(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
-    unsafe {
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
     }
-}
 #[no_mangle]
 pub fn lxb_css_selectors_state_pseudo_class_function_where(
     mut parser: *mut lxb_css_parser_t,

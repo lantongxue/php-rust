@@ -894,13 +894,11 @@ pub extern "C" fn php_output_end_all() {
     }
 }
 pub fn php_output_discard() -> zend_result {
-    unsafe {
     if php_output_stack_pop(PHP_OUTPUT_POP_DISCARD | PHP_OUTPUT_POP_TRY) != 0 {
         return SUCCESS;
     }
     return FAILURE;
     }
-}
 pub fn php_output_discard_all() {
     unsafe {
     while php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).active.is_null()) {

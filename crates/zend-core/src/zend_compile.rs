@@ -1585,10 +1585,8 @@ fn zend_alloc_cache_slots(mut count: ::core::ffi::c_uint) -> uint32_t {
 }
 #[inline]
 fn zend_alloc_cache_slot() -> uint32_t {
-    unsafe {
     return zend_alloc_cache_slots(1 as ::core::ffi::c_uint);
     }
-}
 #[no_mangle]
 pub static zend_compile_file: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
@@ -4324,10 +4322,8 @@ pub fn zend_type_to_string_resolved(
 }
 #[no_mangle]
 pub extern "C" fn zend_type_to_string(mut type_0: zend_type) -> *mut zend_string {
-    unsafe {
     return zend_type_to_string_resolved(type_0, ::core::ptr::null_mut::<zend_class_entry>());
     }
-}
 fn is_generator_compatible_class_type(mut name: *const zend_string) -> bool {
     unsafe {
     return (*name).len
@@ -5583,7 +5579,6 @@ fn zend_emit_tick() {
 }
 #[inline]
 fn zend_emit_op_data(mut value: *mut znode) -> *mut zend_op {
-    unsafe {
     return zend_emit_op(
         ::core::ptr::null_mut::<znode>(),
         ZEND_OP_DATA as uint8_t,
@@ -5591,7 +5586,6 @@ fn zend_emit_op_data(mut value: *mut znode) -> *mut zend_op {
         ::core::ptr::null_mut::<znode>(),
     );
     }
-}
 #[inline]
 fn zend_emit_jump(mut opnum_target: uint32_t) -> uint32_t {
     unsafe {
@@ -5696,10 +5690,8 @@ fn zend_update_jump_target(mut opnum_jump: uint32_t, mut opnum_target: uint32_t)
 }
 #[inline]
 fn zend_update_jump_target_to_next(mut opnum_jump: uint32_t) {
-    unsafe {
     zend_update_jump_target(opnum_jump, get_next_op_number());
     }
-}
 #[inline]
 fn zend_delayed_emit_op(
     mut result: *mut znode,
@@ -5756,10 +5748,8 @@ fn zend_delayed_oplines_stack_size() -> uint32_t {
 }
 #[inline]
 fn zend_delayed_compile_begin() -> uint32_t {
-    unsafe {
     return zend_delayed_oplines_stack_size();
     }
-}
 fn zend_delayed_compile_end(mut offset: uint32_t) -> *mut zend_op {
     unsafe {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
@@ -6724,12 +6714,10 @@ fn zend_compile_dim(
     mut type_0: uint32_t,
     mut by_ref: bool,
 ) -> *mut zend_op {
-    unsafe {
     let mut offset: uint32_t = zend_delayed_compile_begin();
     zend_delayed_compile_dim(result, ast, type_0, by_ref);
     return zend_delayed_compile_end(offset);
     }
-}
 fn zend_delayed_compile_prop(
     mut result: *mut znode,
     mut ast: *mut zend_ast,
@@ -16557,7 +16545,6 @@ fn zend_compile_func_decl(
     mut ast: *mut zend_ast,
     mut level: func_decl_level,
 ) -> *mut zend_op_array {
-    unsafe {
     return zend_compile_func_decl_ex(
         result,
         ast,
@@ -16566,7 +16553,6 @@ fn zend_compile_func_decl(
         4294967295 as zend_property_hook_kind,
     );
     }
-}
 pub fn zend_get_property_hook_kind_from_name(
     mut name: *mut zend_string,
 ) -> zend_property_hook_kind {
@@ -19483,7 +19469,6 @@ pub extern "C" fn zend_unary_op_produces_error(
     mut opcode: uint32_t,
     mut op: *const zval,
 ) -> bool {
-    unsafe {
     if opcode == ZEND_BW_NOT as uint32_t {
         if zval_get_type(op) as ::core::ffi::c_int == IS_STRING {
             return crate::zend_type_core::c_bool_is_true(0);
@@ -19496,7 +19481,6 @@ pub extern "C" fn zend_unary_op_produces_error(
     }
     return crate::zend_type_core::c_bool_is_true(0);
     }
-}
 #[inline]
 fn zend_try_ct_eval_unary_op(
     mut result: *mut zval,
@@ -19542,7 +19526,6 @@ fn zend_ct_eval_greater(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
-    unsafe {
     let mut fn_0: binary_op_type =
         if kind as ::core::ffi::c_int == ZEND_AST_GREATER as ::core::ffi::c_int {
             Some(
@@ -19557,7 +19540,6 @@ fn zend_ct_eval_greater(
         };
     fn_0.expect("non-null function pointer")(result, op2, op1);
     }
-}
 fn zend_try_ct_eval_array(mut result: *mut zval, mut ast: *mut zend_ast) -> bool {
     unsafe {
     let mut current_block: u64;
@@ -23066,13 +23048,11 @@ fn zend_compile_expr_inner(mut result: *mut znode, mut ast: *mut zend_ast) {
     }
 }
 fn zend_compile_expr(mut result: *mut znode, mut ast: *mut zend_ast) {
-    unsafe {
     zend_check_stack_limit();
     let mut checkpoint: uint32_t = zend_short_circuiting_checkpoint();
     zend_compile_expr_inner(result, ast);
     zend_short_circuiting_commit(checkpoint, result, ast);
     }
-}
 fn zend_compile_var_inner(
     mut result: *mut znode,
     mut ast: *mut zend_ast,
@@ -23955,12 +23935,10 @@ fn zend_observer_function_declared_notify(
     mut op_array: *mut zend_op_array,
     mut name: *mut zend_string,
 ) {
-    unsafe {
     if zend_observer_function_declared_observed.get() {
         _zend_observer_function_declared_notify(op_array, name);
     }
     }
-}
 use crate::zend_API::zend_observer_class_linked_notify as zend_observer_class_linked_notify;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

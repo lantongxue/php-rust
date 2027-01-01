@@ -1125,7 +1125,6 @@ pub extern "C" fn inifile_delete_ex(
     mut key: *const key_type,
     mut found: *mut bool,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return inifile_delete_replace_append(
         dba,
         key,
@@ -1134,14 +1133,12 @@ pub extern "C" fn inifile_delete_ex(
         found,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn inifile_replace(
     mut dba: *mut inifile,
     mut key: *const key_type,
     mut value: *const val_type,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return inifile_delete_replace_append(
         dba,
         key,
@@ -1150,7 +1147,6 @@ pub extern "C" fn inifile_replace(
         ::core::ptr::null_mut::<bool>(),
     );
     }
-}
 
 #[no_mangle]
 pub extern "C" fn inifile_append(
@@ -1158,7 +1154,6 @@ pub extern "C" fn inifile_append(
     mut key: *const key_type,
     mut value: *const val_type,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return inifile_delete_replace_append(
         dba,
         key,
@@ -1167,7 +1162,6 @@ pub extern "C" fn inifile_append(
         ::core::ptr::null_mut::<bool>(),
     );
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

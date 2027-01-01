@@ -2883,7 +2883,6 @@ pub fn lxb_html_tree_adjust_attributes_mathml(
     mut attr: *mut lxb_dom_attr_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     let mut status: lxb_status_t = 0;
     status = lxb_html_tree_adjust_mathml_attributes(tree, attr, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -2891,14 +2890,12 @@ pub fn lxb_html_tree_adjust_attributes_mathml(
     }
     return lxb_html_tree_adjust_foreign_attributes(tree, attr, ctx);
     }
-}
 #[no_mangle]
 pub fn lxb_html_tree_adjust_attributes_svg(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     let mut status: lxb_status_t = 0;
     status = lxb_html_tree_adjust_svg_attributes(tree, attr, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -2906,4 +2903,3 @@ pub fn lxb_html_tree_adjust_attributes_svg(
     }
     return lxb_html_tree_adjust_foreign_attributes(tree, attr, ctx);
     }
-}

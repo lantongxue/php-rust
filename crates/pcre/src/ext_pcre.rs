@@ -7375,22 +7375,16 @@ pub static pcre_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
 });
 #[no_mangle]
 pub extern "C" fn php_pcre_mctx() -> *mut pcre2_match_context_8 {
-    unsafe {
     return mctx.get();
     }
-}
 #[no_mangle]
 pub extern "C" fn php_pcre_gctx() -> *mut pcre2_general_context_8 {
-    unsafe {
     return gctx.get();
     }
-}
 #[no_mangle]
 pub extern "C" fn php_pcre_cctx() -> *mut pcre2_compile_context_8 {
-    unsafe {
     return cctx.get();
     }
-}
 #[no_mangle]
 pub extern "C" fn php_pcre_pce_incref(mut pce: *mut pcre_cache_entry) {
     unsafe {

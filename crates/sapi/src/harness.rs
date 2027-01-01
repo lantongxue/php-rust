@@ -8103,12 +8103,10 @@ static MAP_PTR_LAST_BASE: std::sync::Mutex<usize> = std::sync::Mutex::new(0);
 /// date_sunrise deprecation notices) must use `run_script_named`
 /// instead (round 24 lesson).
 pub fn run_script(code: &str) -> Vec<u8> {
-    unsafe {
     let (out, _exit_code) =
         run_script_inner(code, "test.php", &[], false, &["test.php".to_string()], CliRunMode::Execute, false, None, None, false, None, false);
     out
     }
-}
 
 /// Compile `code` from `filename` and run it, returning the captured
 /// output and a process exit code: 0 on success, 255 when the script
@@ -8128,10 +8126,8 @@ pub fn run_script_named(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    unsafe {
     run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, None, false, None, false)
     }
-}
 
 /// Round 88: like `run_script_named`, but the code is raw user code
 /// (-r) compiled AFTER_OPEN_TAG (see compile_string_path) — no
@@ -8142,10 +8138,8 @@ pub fn run_script_named_raw(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    unsafe {
     run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, false, None, None, false, None, true)
     }
-}
 
 /// Round 40: like `run_script_named`, but the code is raw stdin
 /// bytes (the CLI's no-file / `--` path): the script compiles
@@ -8162,7 +8156,6 @@ pub fn run_script_stdin(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    unsafe {
     run_script_inner(
         "",
         "Standard input code",
@@ -8178,7 +8171,6 @@ pub fn run_script_stdin(
         false,
     )
     }
-}
 
 /// Round 33: like `run_script_named`, but the code was read from a
 /// real file (the CLI's `-f` path): the compile filename is the
@@ -8208,7 +8200,6 @@ pub fn run_interactive_shell(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    unsafe {
     run_script_inner(
         "",
         filename,
@@ -8224,7 +8215,6 @@ pub fn run_interactive_shell(
         false,
     )
     }
-}
 
 /// Round 549: process-exit MSHUTDOWN for shared modules (see
 /// zend_API::zend_shutdown_shared_modules). The php/php-cgi bins
@@ -8272,7 +8262,6 @@ pub fn run_script_file_by_name(
     argv: &[String],
     decline: Option<DeclineTarget<'_>>,
 ) -> (Vec<u8>, i32) {
-    unsafe {
     run_script_inner(
         "",
         filename,
@@ -8288,7 +8277,6 @@ pub fn run_script_file_by_name(
         false,
     )
     }
-}
 
 /// Round 31: one `php -l` input: either a file the CLI could not
 /// open (reported in argv order with the sticky rc) or a readable
@@ -8344,7 +8332,6 @@ pub fn lint_sources(
     ini: &[(&str, &str)],
     argv: &[String],
 ) -> (Vec<u8>, i32) {
-    unsafe {
     run_script_inner(
         "",
         "Standard input code",
@@ -8360,20 +8347,16 @@ pub fn lint_sources(
         false,
     )
     }
-}
 
 /// Round 31: `php --ini=diff` — print the INI entries whose
 /// current value differs from the compiled-in default.
 pub fn print_ini_diff(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
-    unsafe {
     run_script_inner("", "Standard input code", ini, true, argv, CliRunMode::IniDiff, false, None, None, false, None, false)
     }
-}
 
 /// Round 31: `php --ri main` — print the Core (module 0) ini
 /// table via the translated display_ini_entries(NULL).
 pub fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>, i32) {
-    unsafe {
     run_script_inner(
         "",
         "Standard input code",
@@ -8389,7 +8372,6 @@ pub fn print_ini_entries_main(ini: &[(&str, &str)], argv: &[String]) -> (Vec<u8>
         false,
     )
     }
-}
 
 /// Round 32: `php -B/-R/-F/-E` — process stdin line by line in ONE
 /// request (C's do_cli PROCESS_STDIN case, php_cli.c:997-1052).

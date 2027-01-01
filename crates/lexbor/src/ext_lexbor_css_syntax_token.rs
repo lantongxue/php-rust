@@ -266,10 +266,8 @@ pub extern "C" fn lxb_css_syntax_token(
 pub extern "C" fn lxb_css_syntax_token_next(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_token_t {
-    unsafe {
     return lxb_css_syntax_tokenizer_token(tkz);
     }
-}
 #[no_mangle]
 pub fn lxb_css_syntax_token_consume(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,

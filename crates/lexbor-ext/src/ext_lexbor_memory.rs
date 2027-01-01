@@ -85,7 +85,6 @@ pub fn lexbor_memory_setup(
     mut new_calloc: lexbor_memory_calloc_f,
     mut new_free: lexbor_memory_free_f,
 ) -> lxb_status_t {
-    unsafe {
     if new_malloc.is_none() || new_realloc.is_none() || new_calloc.is_none()
         || new_free.is_none()
     {
@@ -97,4 +96,3 @@ pub fn lexbor_memory_setup(
     lexbor_memory_free.set(new_free);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}

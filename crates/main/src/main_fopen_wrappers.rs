@@ -1684,7 +1684,6 @@ pub extern "C" fn expand_filepath_ex(
     mut relative_to: *const ::core::ffi::c_char,
     mut relative_to_len: size_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     return expand_filepath_with_mode(
         filepath,
         real_path,
@@ -1693,7 +1692,6 @@ pub extern "C" fn expand_filepath_ex(
         CWD_FILEPATH,
     );
     }
-}
 pub fn expand_filepath_with_mode(
     mut filepath: *const ::core::ffi::c_char,
     mut real_path: *mut ::core::ffi::c_char,

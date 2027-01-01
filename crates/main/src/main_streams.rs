@@ -703,21 +703,15 @@ static le_pstream: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_hel
 static le_stream_filter: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 #[no_mangle]
 pub extern "C" fn php_file_le_stream() -> ::core::ffi::c_int {
-    unsafe {
     return le_stream.get();
     }
-}
 #[no_mangle]
 pub extern "C" fn php_file_le_pstream() -> ::core::ffi::c_int {
-    unsafe {
     return le_pstream.get();
     }
-}
 pub fn php_file_le_stream_filter() -> ::core::ffi::c_int {
-    unsafe {
     return le_stream_filter.get();
     }
-}
 pub fn _php_stream_get_url_stream_wrappers_hash() -> *mut HashTable {
     unsafe {
     return if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).stream_wrappers.is_null()) {

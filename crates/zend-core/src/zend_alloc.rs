@@ -3031,29 +3031,23 @@ pub extern "C" fn _zend_mm_alloc(
     mut heap: *mut zend_mm_heap,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return zend_mm_alloc_heap(heap, size);
     }
-}
 #[no_mangle]
 pub extern "C" fn _zend_mm_free(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     zend_mm_free_heap(heap, ptr);
     }
-}
 #[no_mangle]
 pub extern "C" fn _zend_mm_realloc(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     return zend_mm_realloc_heap(heap, ptr, size, false, size);
     }
-}
 
 pub fn _zend_mm_block_size(
     mut heap: *mut zend_mm_heap,
@@ -5876,10 +5870,8 @@ pub fn zend_mm_set_custom_handlers(
     mut _free: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     mut _realloc: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
 ) {
-    unsafe {
     zend_mm_set_custom_handlers_ex(heap, _malloc, _free, _realloc, None, None);
     }
-}
 pub fn zend_mm_set_custom_handlers_ex(
     mut heap: *mut zend_mm_heap,
     mut _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
@@ -5909,7 +5901,6 @@ pub extern "C" fn zend_mm_get_custom_handlers(
     mut _free: *mut php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     mut _realloc: *mut php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
 ) {
-    unsafe {
     zend_mm_get_custom_handlers_ex(
         heap,
         _malloc,
@@ -5919,7 +5910,6 @@ pub extern "C" fn zend_mm_get_custom_handlers(
         ::core::ptr::null_mut::<php_zend_layout::OptRustFn2<bool, bool, ()>>(),
     );
     }
-}
 pub fn zend_mm_get_custom_handlers_ex(
     mut heap: *mut zend_mm_heap,
     mut _malloc: *mut php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,

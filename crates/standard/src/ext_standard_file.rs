@@ -808,10 +808,8 @@ pub use php_zend_core::sapi_globals::file_globals;
 static le_stream_context: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(FAILURE as ::core::ffi::c_int);
 #[no_mangle]
 pub extern "C" fn php_le_stream_context() -> ::core::ffi::c_int {
-    unsafe {
     return le_stream_context.get();
     }
-}
 fn file_context_dtor(mut res: *mut zend_resource) {
     unsafe {
     let mut context: *mut php_stream_context = (*res).ptr as *mut php_stream_context;
@@ -6508,7 +6506,6 @@ pub extern "C" fn php_copy_file(
     mut src: *const ::core::ffi::c_char,
     mut dest: *const ::core::ffi::c_char,
 ) -> zend_result {
-    unsafe {
     return php_copy_file_ctx(
         src,
         dest,
@@ -6516,7 +6513,6 @@ pub extern "C" fn php_copy_file(
         ::core::ptr::null_mut::<php_stream_context>(),
     );
     }
-}
 pub fn php_copy_file_ex(
     mut src: *const ::core::ffi::c_char,
     mut dest: *const ::core::ffi::c_char,

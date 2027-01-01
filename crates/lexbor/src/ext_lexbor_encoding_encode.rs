@@ -2091,20 +2091,16 @@ pub fn lxb_encoding_encode_utf_16be(
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_encoding_encode_utf_16(ctx, true_0 != 0, cps, end) as lxb_status_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_encode_utf_16le(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_encoding_encode_utf_16(ctx, false_0 != 0, cps, end) as lxb_status_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_encode_utf_8(
     mut ctx: *mut lxb_encoding_encode_t,
@@ -4230,10 +4226,8 @@ pub fn lxb_encoding_encode_utf_16be_single(
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
-    unsafe {
     return lxb_encoding_encode_utf_16_single(ctx, true_0 != 0, data, end, cp);
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_encode_utf_16le_single(
     mut ctx: *mut lxb_encoding_encode_t,
@@ -4241,10 +4235,8 @@ pub fn lxb_encoding_encode_utf_16le_single(
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
-    unsafe {
     return lxb_encoding_encode_utf_16_single(ctx, false_0 != 0, data, end, cp);
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_encode_utf_8_single(
     mut ctx: *mut lxb_encoding_encode_t,

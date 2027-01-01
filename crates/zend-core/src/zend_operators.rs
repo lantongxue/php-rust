@@ -2807,18 +2807,14 @@ fn __zval_get_string_func(
 }
 #[no_mangle]
 pub extern "C" fn zval_get_string_func(mut op: *mut zval) -> *mut zend_string {
-    unsafe {
     return __zval_get_string_func(op, false);
     }
-}
 #[no_mangle]
 pub extern "C" fn zval_try_get_string_func(
     mut op: *mut zval,
 ) -> *mut zend_string {
-    unsafe {
     return __zval_get_string_func(op, true);
     }
-}
 #[inline(never)]
 fn zend_binop_error(
     mut operator: *const ::core::ffi::c_char,
@@ -3016,7 +3012,6 @@ pub fn add_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
     if add_function_fast(result, op1, op2) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {
@@ -3025,7 +3020,6 @@ pub fn add_function(
         return add_function_slow(result, op1, op2)
     };
     }
-}
 #[inline(always)]
 fn sub_function_fast(
     mut result: *mut zval,
@@ -3161,7 +3155,6 @@ pub fn sub_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
     if sub_function_fast(result, op1, op2) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {
@@ -3170,7 +3163,6 @@ pub fn sub_function(
         return sub_function_slow(result, op1, op2)
     };
     }
-}
 #[inline(always)]
 fn mul_function_fast(
     mut result: *mut zval,
@@ -3316,7 +3308,6 @@ pub fn mul_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
-    unsafe {
     if mul_function_fast(result, op1, op2) as ::core::ffi::c_int
         == SUCCESS as ::core::ffi::c_int
     {
@@ -3325,7 +3316,6 @@ pub fn mul_function(
         return mul_function_slow(result, op1, op2)
     };
     }
-}
 fn zend_power_base_0_exponent_lt_0_error() {
     unsafe {
     zend_error(
@@ -5373,7 +5363,6 @@ pub extern "C" fn numeric_compare_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
     d1 = zval_get_double(op1);
@@ -5381,7 +5370,6 @@ pub extern "C" fn numeric_compare_function(
     // pure-Rust line: decision in forbid zend_numeric_string_core.
     return crate::zend_numeric_string_core::numeric_compare(d1, d2);
     }
-}
 #[no_mangle]
 pub fn compare_function(
     mut result: *mut zval,

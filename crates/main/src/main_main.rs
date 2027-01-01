@@ -6019,10 +6019,8 @@ pub fn php_execute_script_ex(
 }
 #[no_mangle]
 pub extern "C" fn php_execute_script(mut primary_file: *mut zend_file_handle) -> bool {
-    unsafe {
     return php_execute_script_ex(primary_file, ::core::ptr::null_mut::<zval>());
     }
-}
 pub extern "C" fn php_execute_simple_script(
     mut primary_file: *mut zend_file_handle,
     mut ret: *mut zval,

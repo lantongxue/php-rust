@@ -1768,10 +1768,8 @@ pub extern "C" fn php_ini_activate_per_dir_config(
 }
 #[no_mangle]
 pub extern "C" fn php_ini_has_per_host_config() -> bool {
-    unsafe {
     return has_per_host_config.get();
     }
-}
 pub fn php_ini_activate_per_host_config(
     mut host: *const ::core::ffi::c_char,
     mut host_len: size_t,

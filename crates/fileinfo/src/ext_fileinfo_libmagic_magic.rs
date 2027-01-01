@@ -399,13 +399,11 @@ pub extern "C" fn magic_stream(
     mut ms: *mut magic_set,
     mut stream: *mut php_stream,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     return file_or_stream(ms, ::core::ptr::null::<::core::ffi::c_char>(), stream);
     }
-}
 fn file_or_stream(
     mut ms: *mut magic_set,
     mut inname: *const ::core::ffi::c_char,

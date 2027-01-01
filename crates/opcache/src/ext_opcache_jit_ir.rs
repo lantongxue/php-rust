@@ -3749,17 +3749,14 @@ ir_if_branch!(_ir_if_false_cold, "_ir_IF_FALSE_cold", IR_IF_FALSE, true);
 
 #[export_name = "_ir_END"]
 pub extern "C" fn _ir_end(ctx: *mut ir_ctx) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit1(ctx, IR_END as u32, ctx_control(ctx));
     set_ctx_control(ctx, IR_UNUSED);
     ref_
     }
-}
 
 #[export_name = "_ir_MERGE_2"]
 pub extern "C" fn _ir_merge_2(ctx: *mut ir_ctx, src1: ir_ref, src2: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) == 0);
     let ref_ = ir_emit2(
         ctx,
@@ -3769,7 +3766,6 @@ pub extern "C" fn _ir_merge_2(ctx: *mut ir_ctx, src1: ir_ref, src2: ir_ref) {
     );
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_MERGE_N"]
 pub extern "C" fn _ir_merge_n(
@@ -3913,7 +3909,6 @@ pub extern "C" fn _ir_phi_list(ctx: *mut ir_ctx, list: ir_ref) -> ir_ref {
 
 #[export_name = "_ir_LOOP_BEGIN"]
 pub extern "C" fn _ir_loop_begin(ctx: *mut ir_ctx, src1: ir_ref) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) == 0);
     let ref_ = ir_emit2(
         ctx,
@@ -3924,17 +3919,14 @@ pub extern "C" fn _ir_loop_begin(ctx: *mut ir_ctx, src1: ir_ref) -> ir_ref {
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 
 #[export_name = "_ir_LOOP_END"]
 pub extern "C" fn _ir_loop_end(ctx: *mut ir_ctx) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit1(ctx, IR_LOOP_END as u32, ctx_control(ctx));
     set_ctx_control(ctx, IR_UNUSED);
     ref_
     }
-}
 
 /*** Construction API cont. (ir.c:2883-3444; _ir_ADD_OFFSET,
      _ir_VLOAD and _ir_LOAD left with the folding engine) ***/
@@ -3969,7 +3961,6 @@ pub extern "C" fn _ir_call(
     type_: ir_type,
     func: ir_ref,
 ) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(
         ctx,
@@ -3980,7 +3971,6 @@ pub extern "C" fn _ir_call(
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 #[export_name = "_ir_CALL_1"]
 pub extern "C" fn _ir_call_1(
     ctx: *mut ir_ctx,
@@ -3988,7 +3978,6 @@ pub extern "C" fn _ir_call_1(
     func: ir_ref,
     arg1: ir_ref,
 ) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit3(
         ctx,
@@ -4000,7 +3989,6 @@ pub extern "C" fn _ir_call_1(
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 macro_rules! ir_call_args {
     ($name:ident, $cname:literal, $($arg:ident),+) => {
         #[export_name = $cname]
@@ -4072,7 +4060,6 @@ fn ir_tailcall_ret_type(ctx: *mut ir_ctx, type_: ir_type) {
 
 #[export_name = "_ir_TAILCALL"]
 pub extern "C" fn _ir_tailcall(ctx: *mut ir_ctx, type_: ir_type, func: ir_ref) {
-    unsafe {
     ir_tailcall_ret_type(ctx, type_);
     let ref_ = ir_emit2(
         ctx,
@@ -4083,7 +4070,6 @@ pub extern "C" fn _ir_tailcall(ctx: *mut ir_ctx, type_: ir_type, func: ir_ref) {
     set_ctx_control(ctx, ref_);
     _ir_unreachable(ctx);
     }
-}
 #[export_name = "_ir_TAILCALL_1"]
 pub extern "C" fn _ir_tailcall_1(
     ctx: *mut ir_ctx,
@@ -4091,7 +4077,6 @@ pub extern "C" fn _ir_tailcall_1(
     func: ir_ref,
     arg1: ir_ref,
 ) {
-    unsafe {
     ir_tailcall_ret_type(ctx, type_);
     let ref_ = ir_emit3(
         ctx,
@@ -4103,7 +4088,6 @@ pub extern "C" fn _ir_tailcall_1(
     set_ctx_control(ctx, ref_);
     _ir_unreachable(ctx);
     }
-}
 macro_rules! ir_tailcall_args {
     ($name:ident, $cname:literal, $($arg:ident),+) => {
         #[export_name = $cname]
@@ -4154,25 +4138,21 @@ pub extern "C" fn _ir_tailcall_n(
 
 #[export_name = "_ir_SWITCH"]
 pub extern "C" fn _ir_switch(ctx: *mut ir_ctx, val: ir_ref) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(ctx, IR_SWITCH as u32, ctx_control(ctx), val);
     set_ctx_control(ctx, IR_UNUSED);
     ref_
     }
-}
 #[export_name = "_ir_CASE_VAL"]
 pub extern "C" fn _ir_case_val(
     ctx: *mut ir_ctx,
     switch_ref: ir_ref,
     val: ir_ref,
 ) {
-    unsafe {
     debug_assert!(ctx_control(ctx) == 0);
     let ref_ = ir_emit2(ctx, IR_CASE_VAL as u32, switch_ref, val);
     set_ctx_control(ctx, ref_);
     }
-}
 #[export_name = "_ir_CASE_RANGE"]
 pub extern "C" fn _ir_case_range(
     ctx: *mut ir_ctx,
@@ -4180,20 +4160,16 @@ pub extern "C" fn _ir_case_range(
     v1: ir_ref,
     v2: ir_ref,
 ) {
-    unsafe {
     debug_assert!(ctx_control(ctx) == 0);
     let ref_ = ir_emit3(ctx, IR_CASE_RANGE as u32, switch_ref, v1, v2);
     set_ctx_control(ctx, ref_);
     }
-}
 #[export_name = "_ir_CASE_DEFAULT"]
 pub extern "C" fn _ir_case_default(ctx: *mut ir_ctx, switch_ref: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) == 0);
     let ref_ = ir_emit1(ctx, IR_CASE_DEFAULT as u32, switch_ref);
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_RETURN"]
 pub extern "C" fn _ir_return(ctx: *mut ir_ctx, val: ir_ref) {
@@ -4240,13 +4216,11 @@ pub extern "C" fn _ir_ijmp(ctx: *mut ir_ctx, addr: ir_ref) {
 
 #[export_name = "_ir_IGOTO"]
 pub extern "C" fn _ir_igoto(ctx: *mut ir_ctx, addr: ir_ref) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(ctx, IR_IGOTO as u32, ctx_control(ctx), addr);
     set_ctx_control(ctx, IR_UNUSED);
     ref_
     }
-}
 
 #[export_name = "_ir_GUARD"]
 pub extern "C" fn _ir_guard(
@@ -4342,7 +4316,6 @@ pub extern "C" fn _ir_snapshot_set_op(
 
 #[export_name = "_ir_EXITCALL"]
 pub extern "C" fn _ir_exitcall(ctx: *mut ir_ctx, func: ir_ref) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(
         ctx,
@@ -4353,11 +4326,9 @@ pub extern "C" fn _ir_exitcall(ctx: *mut ir_ctx, func: ir_ref) -> ir_ref {
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 
 #[export_name = "_ir_ALLOCA"]
 pub extern "C" fn _ir_alloca(ctx: *mut ir_ctx, size: ir_ref) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(
         ctx,
@@ -4368,16 +4339,13 @@ pub extern "C" fn _ir_alloca(ctx: *mut ir_ctx, size: ir_ref) -> ir_ref {
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 
 #[export_name = "_ir_AFREE"]
 pub extern "C" fn _ir_afree(ctx: *mut ir_ctx, size: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(ctx, IR_AFREE as u32, ctx_control(ctx), size);
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_VSTORE"]
 pub extern "C" fn _ir_vstore(ctx: *mut ir_ctx, var: ir_ref, val: ir_ref) {
@@ -4399,7 +4367,6 @@ pub extern "C" fn _ir_vload_v(
     type_: ir_type,
     var: ir_ref,
 ) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(
         ctx,
@@ -4410,16 +4377,13 @@ pub extern "C" fn _ir_vload_v(
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 
 #[export_name = "_ir_VSTORE_v"]
 pub extern "C" fn _ir_vstore_v(ctx: *mut ir_ctx, var: ir_ref, val: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit3(ctx, IR_VSTORE_v as u32, ctx_control(ctx), var, val);
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_TLS"]
 pub extern "C" fn _ir_tls(
@@ -4427,7 +4391,6 @@ pub extern "C" fn _ir_tls(
     index: ir_ref,
     offset: ir_ref,
 ) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit3(
         ctx,
@@ -4439,7 +4402,6 @@ pub extern "C" fn _ir_tls(
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 
 #[export_name = "_ir_RLOAD"]
 pub extern "C" fn _ir_rload(
@@ -4447,7 +4409,6 @@ pub extern "C" fn _ir_rload(
     type_: ir_type,
     reg: ir_ref,
 ) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(
         ctx,
@@ -4458,16 +4419,13 @@ pub extern "C" fn _ir_rload(
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 
 #[export_name = "_ir_RSTORE"]
 pub extern "C" fn _ir_rstore(ctx: *mut ir_ctx, reg: ir_ref, val: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit3(ctx, IR_RSTORE as u32, ctx_control(ctx), val, reg);
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_STORE"]
 pub extern "C" fn _ir_store(ctx: *mut ir_ctx, addr: ir_ref, val: ir_ref) {
@@ -4500,7 +4458,6 @@ pub extern "C" fn _ir_load_v(
     type_: ir_type,
     addr: ir_ref,
 ) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(
         ctx,
@@ -4511,48 +4468,38 @@ pub extern "C" fn _ir_load_v(
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 
 #[export_name = "_ir_STORE_v"]
 pub extern "C" fn _ir_store_v(ctx: *mut ir_ctx, addr: ir_ref, val: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit3(ctx, IR_STORE_v as u32, ctx_control(ctx), addr, val);
     set_ctx_control(ctx, ref_);
     }
-}
 
 #[export_name = "_ir_VA_START"]
 pub extern "C" fn _ir_va_start(ctx: *mut ir_ctx, list: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(ctx, IR_VA_START as u32, ctx_control(ctx), list);
     set_ctx_control(ctx, ref_);
     }
-}
 #[export_name = "_ir_VA_END"]
 pub extern "C" fn _ir_va_end(ctx: *mut ir_ctx, list: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(ctx, IR_VA_END as u32, ctx_control(ctx), list);
     set_ctx_control(ctx, ref_);
     }
-}
 #[export_name = "_ir_VA_COPY"]
 pub extern "C" fn _ir_va_copy(ctx: *mut ir_ctx, dst: ir_ref, src: ir_ref) {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit3(ctx, IR_VA_COPY as u32, ctx_control(ctx), dst, src);
     set_ctx_control(ctx, ref_);
     }
-}
 #[export_name = "_ir_VA_ARG"]
 pub extern "C" fn _ir_va_arg(
     ctx: *mut ir_ctx,
     type_: ir_type,
     list: ir_ref,
 ) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit2(
         ctx,
@@ -4563,7 +4510,6 @@ pub extern "C" fn _ir_va_arg(
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 #[export_name = "_ir_VA_ARG_EX"]
 pub extern "C" fn _ir_va_arg_ex(
     ctx: *mut ir_ctx,
@@ -4572,7 +4518,6 @@ pub extern "C" fn _ir_va_arg_ex(
     size: usize,
     align: usize,
 ) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     debug_assert!(size <= 0x0fffffff);
     debug_assert!(php_zend_type_core::value_is_nonzero(align) && (align & (align - 1)) == 0 && align <= 128);
@@ -4587,11 +4532,9 @@ pub extern "C" fn _ir_va_arg_ex(
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 
 #[export_name = "_ir_BLOCK_BEGIN"]
 pub extern "C" fn _ir_block_begin(ctx: *mut ir_ctx) -> ir_ref {
-    unsafe {
     debug_assert!(ctx_control(ctx) != 0);
     let ref_ = ir_emit1(
         ctx,
@@ -4601,7 +4544,6 @@ pub extern "C" fn _ir_block_begin(ctx: *mut ir_ctx) -> ir_ref {
     set_ctx_control(ctx, ref_);
     ref_
     }
-}
 
 /*** Round 561: folding engine (ir.c:861-1105 + ir_fold.h +
  * ir_fold_hash.h), script-generated from the C patterns
@@ -6038,7 +5980,6 @@ pub extern "C" fn _ir_mod(ctx: *mut ir_ctx, type_: ir_type, op1: ir_ref, op2: ir
 
 #[export_name = "_ir_ADD_OFFSET"]
 pub extern "C" fn _ir_add_offset(ctx: *mut ir_ctx, mut addr: ir_ref, offset: usize) -> ir_ref {
-    unsafe {
     if php_zend_type_core::value_is_nonzero(offset) {
         addr = ir_fold2(
             ctx,
@@ -6049,7 +5990,6 @@ pub extern "C" fn _ir_add_offset(ctx: *mut ir_ctx, mut addr: ir_ref, offset: usi
     }
     addr
     }
-}
 
 #[export_name = "_ir_VLOAD"]
 pub extern "C" fn _ir_vload(ctx: *mut ir_ctx, type_: ir_type, var: ir_ref) -> ir_ref {

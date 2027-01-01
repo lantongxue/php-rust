@@ -39480,7 +39480,6 @@ pub extern "C" fn zend_update_type_info(
     mut ssa_opcodes: *mut *const zend_op,
     mut optimization_level: zend_long,
 ) -> zend_result {
-    unsafe {
     return _zend_update_type_info(
         op_array,
         ssa,
@@ -39493,7 +39492,6 @@ pub extern "C" fn zend_update_type_info(
         false,
     );
     }
-}
 fn get_class_entry_rank(mut ce: *mut zend_class_entry) -> uint32_t {
     unsafe {
     let mut rank: uint32_t = 0 as uint32_t;

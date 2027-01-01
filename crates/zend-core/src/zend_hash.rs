@@ -3404,10 +3404,8 @@ pub fn _zend_hash_init(
     mut pDestructor: dtor_func_t,
     mut persistent: bool,
 ) {
-    unsafe {
     _zend_hash_init_int(ht, nSize, pDestructor, persistent);
     }
-}
 #[no_mangle]
 pub extern "C" fn _zend_new_array_0() -> *mut HashTable {
     unsafe {
@@ -3973,24 +3971,18 @@ pub extern "C" fn zend_hash_real_finit(
     mut packed: bool,
     mut fallible: bool,
 ) -> zend_result {
-    unsafe {
     return zend_hash_real_finit_ex(ht, packed, fallible);
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_hash_real_init_packed(mut ht: *mut HashTable) {
-    unsafe {
     zend_hash_real_init_packed_ex(ht);
     }
-}
 pub fn zend_hash_real_finit_packed(
     mut ht: *mut HashTable,
     mut fallible: bool,
 ) -> zend_result {
-    unsafe {
     return zend_hash_real_finit_packed_ex(ht, fallible);
     }
-}
 pub fn zend_hash_real_init_mixed(mut ht: *mut HashTable) {
     zend_hash_real_init_mixed_ex(ht);
     }
@@ -11711,10 +11703,8 @@ pub fn zend_hash_sort_ex(
     mut compar: bucket_compare_func_t,
     mut renumber: bool,
 ) {
-    unsafe {
     zend_hash_sort_internal(ht, sort, compar, renumber);
     }
-}
 pub fn zend_array_sort_ex(
     mut ht: *mut HashTable,
     mut sort: sort_func_t,

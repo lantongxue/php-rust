@@ -3830,10 +3830,8 @@ pub extern "C" fn object_init_ex(
     mut arg: *mut zval,
     mut class_type: *mut zend_class_entry,
 ) -> zend_result {
-    unsafe {
     return _object_and_properties_init(arg, class_type, ::core::ptr::null_mut::<HashTable>());
     }
-}
 #[no_mangle]
 pub extern "C" fn object_init_with_constructor(
     mut arg: *mut zval,

@@ -1190,23 +1190,17 @@ static date_ce_date_malformed_interval_string_exception: php_zend_helpers::SyncC
 static date_ce_date_malformed_period_string_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub extern "C" fn php_date_get_date_ce() -> *mut zend_class_entry {
-    unsafe {
     return date_ce_date.get();
     }
-}
 
 #[no_mangle]
 pub extern "C" fn php_date_get_interface_ce() -> *mut zend_class_entry {
-    unsafe {
     return date_ce_interface.get();
     }
-}
 #[no_mangle]
 pub extern "C" fn php_date_get_timezone_ce() -> *mut zend_class_entry {
-    unsafe {
     return date_ce_timezone.get();
     }
-}
 
 
 static date_object_handlers_date: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {

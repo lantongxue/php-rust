@@ -2399,19 +2399,15 @@ fn accel_is_inactive() -> bool {
     }
 }
 fn accel_restart_begin() -> bool {
-    unsafe {
     if accel_lock_reader_byte(F_SETLK, F_WRLCK) {
         return true_0 != 0;
     }
     accel_is_inactive();
     return false_0 != 0;
     }
-}
 fn accel_restart_end() {
-    unsafe {
     accel_lock_reader_byte(F_SETLK, F_UNLCK);
     }
-}
 fn zend_get_stream_timestamp(
     mut filename: *const ::core::ffi::c_char,
     mut statbuf: *mut zend_stat_t,
@@ -3102,12 +3098,10 @@ fn zend_accel_discard_script(mut persistent_script: *mut zend_persistent_script)
 fn zend_accel_lock_discard_script(
     mut persistent_script: *mut zend_persistent_script,
 ) {
-    unsafe {
     zend_shared_alloc_lock();
     zend_accel_discard_script(persistent_script);
     zend_shared_alloc_unlock();
     }
-}
 pub fn zend_accel_invalidate(
     mut filename: *mut zend_string,
     mut force: bool,
@@ -5967,13 +5961,11 @@ fn accel_post_startup() -> zend_result {
 }
 static orig_post_shutdown_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<()>> = php_zend_helpers::SyncCell::new(None);
 fn accel_post_shutdown() {
-    unsafe {
     if orig_post_shutdown_cb.get().is_some() {
         orig_post_shutdown_cb.get().expect("non-null function pointer")();
     }
     zend_shared_alloc_shutdown();
     }
-}
 pub fn accel_shutdown() {
     unsafe {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
@@ -6059,10 +6051,8 @@ pub fn zend_accel_schedule_restart(mut reason: zend_accel_restart_reason) {
     }
 }
 fn accel_deactivate_now() {
-    unsafe {
     accel_deactivate_sub();
     }
-}
 pub fn accelerator_shm_read_lock() -> zend_result {
     unsafe {
     if (*accel_globals.as_ptr()).counted {
@@ -9502,10 +9492,8 @@ pub fn accel_preload_reload_tables() {
 // (accel_activate above), exposed for the harness's request startup;
 // C runs it via zend_activate_extensions in zend_activate.
 pub fn accel_extension_activate() {
-    unsafe {
     accel_activate();
     }
-}
 static opcache_extension_entry: php_zend_helpers::SyncCell<zend_extension> = php_zend_helpers::SyncCell::new({
     _zend_extension {
         name: ACCELERATOR_PRODUCT_NAME.as_ptr(),

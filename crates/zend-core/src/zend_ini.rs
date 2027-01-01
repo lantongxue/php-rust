@@ -883,7 +883,6 @@ pub extern "C" fn zend_alter_ini_entry(
     mut modify_type: ::core::ffi::c_int,
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     return zend_alter_ini_entry_ex(
         name,
         new_value,
@@ -892,7 +891,6 @@ pub extern "C" fn zend_alter_ini_entry(
         false,
     );
     }
-}
 pub fn zend_alter_ini_entry_chars(
     mut name: *mut zend_string,
     mut value: *const ::core::ffi::c_char,

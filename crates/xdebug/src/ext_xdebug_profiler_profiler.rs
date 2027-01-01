@@ -557,11 +557,9 @@ pub extern "C" fn xdebug_profiler_execute_ex(
 pub extern "C" fn xdebug_profiler_execute_ex_end(
     mut fse: *mut function_stack_entry,
 ) {
-    unsafe {
     xdebug_profiler_function_end(fse);
     xdebug_profiler_free_function_details(fse);
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_profiler_execute_internal(
     mut fse: *mut function_stack_entry,

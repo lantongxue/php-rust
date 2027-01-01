@@ -525,16 +525,12 @@ pub fn php_pdo_list_entry() -> ::core::ffi::c_int {
     }
 #[no_mangle]
 pub extern "C" fn php_pdo_get_dbh_ce() -> *mut zend_class_entry {
-    unsafe {
     return pdo_dbh_ce.get();
     }
-}
 #[no_mangle]
 pub extern "C" fn php_pdo_get_exception() -> *mut zend_class_entry {
-    unsafe {
     return pdo_exception_ce.get();
     }
-}
 pub fn zif_pdo_drivers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

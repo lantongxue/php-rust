@@ -645,10 +645,8 @@ pub extern "C" fn fpm_scoreboard_update(
 }
 #[no_mangle]
 pub extern "C" fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s {
-    unsafe {
     return fpm_scoreboard.get();
     }
-}
 #[inline]
 fn fpm_scoreboard_proc_get_ex(
     mut scoreboard: *mut fpm_scoreboard_s,

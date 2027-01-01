@@ -1115,10 +1115,8 @@ fn tmp_var(
 }
 #[no_mangle]
 pub extern "C" fn var_tmp_var(mut var_hashx: *mut php_unserialize_data_t) -> *mut zval {
-    unsafe {
     return tmp_var(var_hashx, 1 as zend_long);
     }
-}
 #[no_mangle]
 pub extern "C" fn var_replace(
     mut var_hashx: *mut php_unserialize_data_t,

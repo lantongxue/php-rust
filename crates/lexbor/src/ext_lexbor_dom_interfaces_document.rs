@@ -676,10 +676,8 @@ pub extern "C" fn lxb_dom_document_create_element(
 pub extern "C" fn lxb_dom_document_destroy_element(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {
-    unsafe {
     return lxb_dom_element_destroy(element);
     }
-}
 
 #[no_mangle]
 pub extern "C" fn lxb_dom_document_create_text_node(

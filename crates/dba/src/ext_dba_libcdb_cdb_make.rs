@@ -480,7 +480,6 @@ pub extern "C" fn cdb_make_add(
     mut data: *mut ::core::ffi::c_char,
     mut datalen: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if cdb_make_addbegin(c, keylen, datalen) == -(1 as ::core::ffi::c_int) {
         return -(1 as ::core::ffi::c_int);
     }
@@ -492,7 +491,6 @@ pub extern "C" fn cdb_make_add(
     }
     return cdb_make_addend(c, keylen, datalen, cdb_hash(key, keylen));
     }
-}
 #[no_mangle]
 pub extern "C" fn cdb_make_finish(mut c: *mut cdb_make) -> ::core::ffi::c_int {
     unsafe {

@@ -4313,7 +4313,6 @@ pub extern "C" fn zend_ssa_rename_op(
     mut ssa_ops: *mut zend_ssa_op,
     mut var: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return _zend_ssa_rename_op(
         op_array,
         opline,
@@ -4324,7 +4323,6 @@ pub extern "C" fn zend_ssa_rename_op(
         var,
     );
     }
-}
 fn zend_ssa_rename_in_block(
     mut op_array: *const zend_op_array,
     mut build_flags: uint32_t,

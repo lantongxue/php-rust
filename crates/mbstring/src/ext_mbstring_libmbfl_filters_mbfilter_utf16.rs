@@ -220,10 +220,8 @@ fn mb_utf16be_to_wchar_avx2(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    unsafe {
     return mb_utf16be_to_wchar_default(in_0, in_len, buf, bufsize, state);
     }
-}
 
 #[cfg(target_arch = "x86_64")]
 fn mb_utf16le_to_wchar_avx2(
@@ -233,10 +231,8 @@ fn mb_utf16le_to_wchar_avx2(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    unsafe {
     return mb_utf16le_to_wchar_default(in_0, in_len, buf, bufsize, state);
     }
-}
 
 fn mb_utf16be_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,

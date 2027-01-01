@@ -416,10 +416,8 @@ pub fn zend_object_std_init(
     mut object: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) {
-    unsafe {
     _zend_object_std_init(object, ce);
     }
-}
 pub fn zend_object_dtor_dynamic_properties(mut object: *mut zend_object) {
     unsafe {
     if crate::zend_type_core::ptr_is_present((*object).properties.is_null()) {

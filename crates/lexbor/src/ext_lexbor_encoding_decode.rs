@@ -2991,20 +2991,16 @@ pub fn lxb_encoding_decode_utf_16be(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_encoding_decode_utf_16(ctx, true_0 != 0, data, end);
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_decode_utf_16le(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
-    unsafe {
     return lxb_encoding_decode_utf_16(ctx, false_0 != 0, data, end);
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_decode_utf_8(
     mut ctx: *mut lxb_encoding_decode_t,
@@ -5713,20 +5709,16 @@ pub fn lxb_encoding_decode_utf_16be_single(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
-    unsafe {
     return lxb_encoding_decode_utf_16_single(ctx, true_0 != 0, data, end);
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_decode_utf_16le_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_codepoint_t {
-    unsafe {
     return lxb_encoding_decode_utf_16_single(ctx, false_0 != 0, data, end);
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_decode_utf_8_single(
     mut ctx: *mut lxb_encoding_decode_t,
