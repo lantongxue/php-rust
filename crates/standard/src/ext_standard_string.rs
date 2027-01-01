@@ -1995,7 +1995,8 @@ pub fn zif_strcoll(
 }
 
 
-unsafe fn php_charmask(input: *const u8, len: usize, mask: &mut [u8; 256]) -> zend_result {
+fn php_charmask(input: *const u8, len: usize, mask: &mut [u8; 256]) -> zend_result {
+    unsafe {
     // SAFETY: the Zend string is retained for the duration of the call.
     let input = if php_zend_type_core::value_is_zero(len) {
         &[]
@@ -2012,6 +2013,7 @@ unsafe fn php_charmask(input: *const u8, len: usize, mask: &mut [u8; 256]) -> ze
         php_error_docref(::core::ptr::null(), E_WARNING, message.as_ptr());
     });
     if ok { SUCCESS } else { FAILURE }
+    }
 }
 
 

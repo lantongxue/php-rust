@@ -457,10 +457,11 @@ pub fn array_init_size(rv: *mut zval, size: u32) {
 /// Hash bucket iteration with key (ZEND_HASH_FOREACH_KEY_VAL):
 /// f(hash_index, hash_key_or_null, value_zval). Stops early
 /// when f returns false. Packed arrays: index keys only.
-pub unsafe fn hash_foreach_key_val<F: FnMut(u64, *mut zend_string, *mut zval) -> bool>(
+pub fn hash_foreach_key_val<F: FnMut(u64, *mut zend_string, *mut zval) -> bool>(
     ht: *const zend_array,
     mut f: F,
 ) {
+    unsafe {
     let flags = *((ht as *const u8).add(8) as *const u32);
     let ar_data = *((ht as *const u8).add(16) as *const *mut u8);
     let n_used = *((ht as *const u8).add(24) as *const u32);
@@ -484,6 +485,7 @@ pub unsafe fn hash_foreach_key_val<F: FnMut(u64, *mut zend_string, *mut zval) ->
                 }
             }
         }
+    }
     }
 }
 

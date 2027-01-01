@@ -8235,7 +8235,7 @@ pub fn shared_module_shutdown() {
     api::zend_shutdown_shared_modules();
     }
 
-pub unsafe fn run_script_file(
+pub fn run_script_file(
     code: &str,
     filename: &str,
     ini: &[(&str, &str)],
@@ -8245,7 +8245,9 @@ pub unsafe fn run_script_file(
     // Some only for a router dispatch; None everywhere else.
     decline: Option<DeclineTarget<'_>>,
 ) -> (Vec<u8>, i32) {
+    unsafe {
     run_script_inner(code, filename, ini, true, argv, CliRunMode::Execute, true, None, None, chdir_to_script, decline, false)
+    }
 }
 
 /// Round 60: like `run_script_file`, but the file is compiled BY
@@ -11262,7 +11264,7 @@ fn check_deprecated_removed_directives() {
     }
 }
 
-unsafe fn run_script_inner(
+fn run_script_inner(
     code: &str,
     filename: &str,
     ini: &[(&str, &str)],
@@ -11291,6 +11293,7 @@ unsafe fn run_script_inner(
     // at their eval_code_unit calls below.
     compile_after_open_tag: bool,
 ) -> (Vec<u8>, i32) {
+    unsafe {
     let _mm = crate::init_mm_for_tests();
     if cli_mode {
         // Route engine errors into the output capture (see cli_error_cb).
@@ -12294,6 +12297,7 @@ unsafe fn run_script_inner(
     (*ea::executor_globals.as_ptr()).bailout = __orig_bailout;
     let rc = (*ea::executor_globals.as_ptr()).exit_status;
     (OUTPUT.lock().unwrap().clone(), rc)
+    }
 }
 
 /// The end-of-request tail (mirrors RSHUTDOWN pieces): flush output

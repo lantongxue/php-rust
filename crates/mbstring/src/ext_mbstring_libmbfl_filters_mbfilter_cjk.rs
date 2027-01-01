@@ -252,11 +252,12 @@ pub fn mbfl_bisec_srch2(
     return -(1 as ::core::ffi::c_int);
     }
 }
-unsafe fn mbfl_binary_search_paired_sorted_table(
+fn mbfl_binary_search_paired_sorted_table(
     mut w: uint32_t,
     mut tbl: *const [::core::ffi::c_ushort; 2],
     mut n: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_ushort {
+    unsafe {
     let mut r: ::core::ffi::c_int = n;
     let mut l: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while l < r {
@@ -272,6 +273,7 @@ unsafe fn mbfl_binary_search_paired_sorted_table(
         }
     }
     return ::core::ptr::null::<::core::ffi::c_ushort>();
+    }
 }
 pub const JISX0201_KANA: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const JISX0208_KANJI: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;

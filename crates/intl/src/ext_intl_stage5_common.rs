@@ -466,10 +466,11 @@ pub fn utf16_to_string(u: &[u16]) -> String {
 
 /// Call an ICU function filling a UChar buffer, growing as needed.
 /// f(buf, capacity, status) -> needed length.
-pub unsafe fn icu_utf16_call<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
+pub fn icu_utf16_call<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
     mut f: F,
     status: *mut UErrorCode,
 ) -> Vec<u16> {
+    unsafe {
     let mut cap: i32 = 128;
     loop {
         let mut buf = vec![0u16; cap as usize];
@@ -484,6 +485,7 @@ pub unsafe fn icu_utf16_call<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
         }
         buf.truncate(n.min(cap) as usize);
         return buf;
+    }
     }
 }
 

@@ -849,13 +849,14 @@ pub fn zif_numfmt_set_attribute(
 
 /// Shared getTextAttribute/getSymbol/getPattern buffer dance:
 /// call f(buf, size, status) -> length, grow once on overflow.
-unsafe fn get_utf16_value<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
+fn get_utf16_value<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
     nfo: *mut intl_object_layout,
     buf_size: i32,
     mut f: F,
     err_msg: &[u8],
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut value_buf = [0u16; 64];
     let mut value: *mut u16 = value_buf.as_mut_ptr();
     let mut length = f(value, buf_size, err_code_ptr(&mut *(nfo)));
@@ -876,6 +877,7 @@ unsafe fn get_utf16_value<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
         return;
     }
     retval_utf8(nfo, value, length, value != value_buf.as_mut_ptr(), return_value);
+    }
 }
 #[no_mangle]
 
