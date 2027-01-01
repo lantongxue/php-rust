@@ -6,9 +6,9 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_insert_lower;
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_search_lower;
 extern "C" {
-    static mut lexbor_hash_search_lower: *const lexbor_hash_search_t;
-    static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -668,7 +668,7 @@ pub unsafe fn lxb_ns_append(
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_ns_data_t;
     }
-    data = lexbor_hash_insert(hash, lexbor_hash_insert_lower, link, length)
+    data = lexbor_hash_insert(hash, *lexbor_hash_insert_lower as *const _, link, length)
         as *mut lxb_ns_data_t;
     if data as lxb_ns_id_t <= LXB_NS__LAST_ENTRY as ::core::ffi::c_int as lxb_ns_id_t {
         return ::core::ptr::null::<lxb_ns_data_t>();
@@ -707,7 +707,7 @@ pub unsafe fn lxb_ns_data_by_link(
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_ns_data_t;
     }
-    return lexbor_hash_search(hash, lexbor_hash_search_lower, link, length)
+    return lexbor_hash_search(hash, *lexbor_hash_search_lower as *const _, link, length)
         as *const lxb_ns_data_t;
 }
 #[no_mangle]
@@ -731,7 +731,7 @@ pub unsafe extern "C" fn lxb_ns_prefix_append(
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_ns_prefix_data_t;
     }
-    data = lexbor_hash_insert(hash, lexbor_hash_insert_lower, prefix, length)
+    data = lexbor_hash_insert(hash, *lexbor_hash_insert_lower as *const _, prefix, length)
         as *mut lxb_ns_prefix_data_t;
     if data as lxb_ns_prefix_id_t
         <= LXB_NS__LAST_ENTRY as ::core::ffi::c_int as lxb_ns_prefix_id_t
@@ -771,7 +771,7 @@ pub unsafe fn lxb_ns_prefix_data_by_name(
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_ns_prefix_data_t;
     }
-    return lexbor_hash_search(hash, lexbor_hash_search_lower, prefix, length)
+    return lexbor_hash_search(hash, *lexbor_hash_search_lower as *const _, prefix, length)
         as *const lxb_ns_prefix_data_t;
 }
 fn run_static_initializers() {

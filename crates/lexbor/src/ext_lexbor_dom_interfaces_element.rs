@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_insert_upper;
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_interface_clone;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc};
 use php_zend_helpers::sys::{memcpy};
@@ -20,7 +21,6 @@ use crate::ext_lexbor_tag::lxb_tag_data_by_id;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
-    static mut lexbor_hash_insert_upper: *const lexbor_hash_insert_t;
     fn lexbor_hash_insert(
         hash: *mut lexbor_hash_t,
         insert: *const lexbor_hash_insert_t,
@@ -998,7 +998,7 @@ unsafe fn lxb_dom_element_upper_update(
     }
     data = lexbor_hash_insert(
         (*(*element).node.owner_document).tags,
-        lexbor_hash_insert_upper,
+        *lexbor_hash_insert_upper as *const _,
         name,
         length,
     ) as *mut lxb_tag_data_t;

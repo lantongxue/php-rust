@@ -6,10 +6,10 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_insert_raw;
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_insert_lower;
+use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_search_lower;
 extern "C" {
-    static mut lexbor_hash_search_lower: *const lexbor_hash_search_t;
-    static mut lexbor_hash_insert_raw: *const lexbor_hash_insert_t;
-    static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -5049,7 +5049,7 @@ pub unsafe fn lxb_tag_append(
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_tag_data_t;
     }
-    data = lexbor_hash_insert(hash, lexbor_hash_insert_raw, name, length)
+    data = lexbor_hash_insert(hash, *lexbor_hash_insert_raw as *const _, name, length)
         as *mut lxb_tag_data_t;
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return ::core::ptr::null::<lxb_tag_data_t>();
@@ -5077,7 +5077,7 @@ pub unsafe extern "C" fn lxb_tag_append_lower(
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_tag_data_t;
     }
-    data = lexbor_hash_insert(hash, lexbor_hash_insert_lower, name, length)
+    data = lexbor_hash_insert(hash, *lexbor_hash_insert_lower as *const _, name, length)
         as *mut lxb_tag_data_t;
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return ::core::ptr::null::<lxb_tag_data_t>();
@@ -5114,7 +5114,7 @@ pub unsafe fn lxb_tag_data_by_name(
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
         return (*entry).value as *const lxb_tag_data_t;
     }
-    return lexbor_hash_search(hash, lexbor_hash_search_lower, name, len)
+    return lexbor_hash_search(hash, *lexbor_hash_search_lower as *const _, name, len)
         as *const lxb_tag_data_t;
 }
 
