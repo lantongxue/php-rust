@@ -413,10 +413,11 @@ pub unsafe fn zm_startup_redis_sentinel(
     redis_sentinel_init_object_handlers();
     return SUCCESS;
 }
-pub unsafe fn zim_RedisSentinel___construct(
+pub fn zim_RedisSentinel___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut opts: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut sentinel: *mut redis_sentinel_object = ::core::ptr::null_mut::<
         redis_sentinel_object,
@@ -516,11 +517,13 @@ pub unsafe fn zim_RedisSentinel___construct(
     {
         return;
     }
+    }
 }
-pub unsafe fn zim_RedisSentinel_ckquorum(
+pub fn zim_RedisSentinel_ckquorum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -536,11 +539,13 @@ pub unsafe fn zim_RedisSentinel_ckquorum(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_failover(
+pub fn zim_RedisSentinel_failover(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -556,11 +561,13 @@ pub unsafe fn zim_RedisSentinel_failover(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_flushconfig(
+pub fn zim_RedisSentinel_flushconfig(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -576,11 +583,13 @@ pub unsafe fn zim_RedisSentinel_flushconfig(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_getMasterAddrByName(
+pub fn zim_RedisSentinel_getMasterAddrByName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -596,11 +605,13 @@ pub unsafe fn zim_RedisSentinel_getMasterAddrByName(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_master(
+pub fn zim_RedisSentinel_master(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -616,11 +627,13 @@ pub unsafe fn zim_RedisSentinel_master(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_masters(
+pub fn zim_RedisSentinel_masters(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -636,11 +649,13 @@ pub unsafe fn zim_RedisSentinel_masters(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_myid(
+pub fn zim_RedisSentinel_myid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -656,11 +671,13 @@ pub unsafe fn zim_RedisSentinel_myid(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_ping(
+pub fn zim_RedisSentinel_ping(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -676,11 +693,13 @@ pub unsafe fn zim_RedisSentinel_ping(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_reset(
+pub fn zim_RedisSentinel_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -696,11 +715,13 @@ pub unsafe fn zim_RedisSentinel_reset(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_sentinels(
+pub fn zim_RedisSentinel_sentinels(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -716,11 +737,13 @@ pub unsafe fn zim_RedisSentinel_sentinels(
                ,
         ),
     );
+    }
 }
-pub unsafe fn zim_RedisSentinel_slaves(
+pub fn zim_RedisSentinel_slaves(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     redis_process_kw_cmd(
         execute_data,
         return_value,
@@ -736,6 +759,7 @@ pub unsafe fn zim_RedisSentinel_slaves(
                ,
         ),
     );
+    }
 }
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;

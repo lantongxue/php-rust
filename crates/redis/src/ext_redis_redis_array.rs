@@ -741,10 +741,11 @@ unsafe fn redis_array_get_no_args(
         },
     );
 }
-pub unsafe fn zim_RedisArray___construct(
+pub fn zim_RedisArray___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z0: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_fun: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1033,6 +1034,7 @@ pub unsafe fn zim_RedisArray___construct(
             .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_array_object;
         (*obj).ra = ra;
     }
+    }
 }
 unsafe fn ra_forward_call(
     mut execute_data: *mut zend_execute_data,
@@ -1279,10 +1281,11 @@ unsafe fn ra_forward_call(
     }
     _efree(z_callargs as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zim_RedisArray___call(
+pub fn zim_RedisArray___call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     let mut z_args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cmd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1414,11 +1417,13 @@ pub unsafe fn zim_RedisArray___call(
         z_args,
         ::core::ptr::null_mut::<zval>(),
     );
+    }
 }
-pub unsafe fn zim_RedisArray__hosts(
+pub fn zim_RedisArray__hosts(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     ra = redis_array_get_no_args(execute_data, return_value);
@@ -1447,11 +1452,13 @@ pub unsafe fn zim_RedisArray__hosts(
         );
         i += 1;
     }
+    }
 }
-pub unsafe fn zim_RedisArray__target(
+pub fn zim_RedisArray__target(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1557,11 +1564,13 @@ pub unsafe fn zim_RedisArray__target(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_RedisArray__instance(
+pub fn zim_RedisArray__instance(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     let mut host: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut z_redis: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1688,11 +1697,13 @@ pub unsafe fn zim_RedisArray__instance(
             zval_ptr_dtor(__zv_0 as *mut zval);
         }
     };
+    }
 }
-pub unsafe fn zim_RedisArray__function(
+pub fn zim_RedisArray__function(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     ra = redis_array_get_no_args(execute_data, return_value);
     if php_zend_type_core::ptr_is_absent(ra.is_null()) {
@@ -1735,11 +1746,13 @@ pub unsafe fn zim_RedisArray__function(
             zval_ptr_dtor(__zv as *mut zval);
         }
     };
+    }
 }
-pub unsafe fn zim_RedisArray__distributor(
+pub fn zim_RedisArray__distributor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     ra = redis_array_get_no_args(execute_data, return_value);
     if php_zend_type_core::ptr_is_absent(ra.is_null()) {
@@ -1782,11 +1795,13 @@ pub unsafe fn zim_RedisArray__distributor(
             zval_ptr_dtor(__zv as *mut zval);
         }
     };
+    }
 }
-pub unsafe fn zim_RedisArray__rehash(
+pub fn zim_RedisArray__rehash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     let mut z_cb: zend_fcall_info = _zend_fcall_info {
         size: 0 as size_t,
@@ -1910,11 +1925,13 @@ pub unsafe fn zim_RedisArray__rehash(
     } else {
         ra_rehash(ra, &raw mut z_cb, &raw mut z_cb_cache);
     };
+    }
 }
-pub unsafe fn zim_RedisArray__continuum(
+pub fn zim_RedisArray__continuum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut z_ret: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1967,6 +1984,7 @@ pub unsafe fn zim_RedisArray__continuum(
             add_next_index_zval(return_value, &raw mut z_ret);
             i += 1;
         }
+    }
     }
 }
 unsafe fn multihost_distribute_call(
@@ -2173,70 +2191,83 @@ unsafe fn multihost_distribute_flush(
     );
     zval_ptr_dtor_nogc(&raw mut z_fun);
 }
-pub unsafe fn zim_RedisArray_info(
+pub fn zim_RedisArray_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     multihost_distribute(
         execute_data,
         return_value,
         b"INFO\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_ping(
+pub fn zim_RedisArray_ping(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     multihost_distribute(
         execute_data,
         return_value,
         b"PING\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_flushdb(
+pub fn zim_RedisArray_flushdb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     multihost_distribute_flush(
         execute_data,
         return_value,
         b"FLUSHDB\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_flushall(
+pub fn zim_RedisArray_flushall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     multihost_distribute_flush(
         execute_data,
         return_value,
         b"FLUSHALL\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_save(
+pub fn zim_RedisArray_save(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     multihost_distribute(
         execute_data,
         return_value,
         b"SAVE\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_bgsave(
+pub fn zim_RedisArray_bgsave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     multihost_distribute(
         execute_data,
         return_value,
         b"BGSAVE\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_keys(
+pub fn zim_RedisArray_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_fun: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2363,11 +2394,13 @@ pub unsafe fn zim_RedisArray_keys(
             as *mut zval,
     );
     zval_ptr_dtor_nogc(&raw mut z_fun);
+    }
 }
-pub unsafe fn zim_RedisArray_getOption(
+pub fn zim_RedisArray_getOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_fun: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2483,11 +2516,13 @@ pub unsafe fn zim_RedisArray_getOption(
         &raw mut z_args as *mut zval,
     );
     zval_ptr_dtor_nogc(&raw mut z_fun);
+    }
 }
-pub unsafe fn zim_RedisArray_setOption(
+pub fn zim_RedisArray_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_fun: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2654,11 +2689,13 @@ pub unsafe fn zim_RedisArray_setOption(
             as *mut zval,
     );
     zval_ptr_dtor_nogc(&raw mut z_fun);
+    }
 }
-pub unsafe fn zim_RedisArray_select(
+pub fn zim_RedisArray_select(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_fun: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2774,11 +2811,13 @@ pub unsafe fn zim_RedisArray_select(
         &raw mut z_args as *mut zval,
     );
     zval_ptr_dtor_nogc(&raw mut z_fun);
+    }
 }
-pub unsafe fn zim_RedisArray_mget(
+pub fn zim_RedisArray_mget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut z_keys: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3418,11 +3457,13 @@ pub unsafe fn zim_RedisArray_mget(
     _efree(argv as *mut ::core::ffi::c_void);
     _efree(pos as *mut ::core::ffi::c_void);
     _efree(argc_each as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zim_RedisArray_mset(
+pub fn zim_RedisArray_mset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_keys: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_argarray: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -3937,6 +3978,7 @@ pub unsafe fn zim_RedisArray_mset(
     _efree(pos as *mut ::core::ffi::c_void);
     _efree(argc_each as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn ra_generic_del(
     mut execute_data: *mut zend_execute_data,
@@ -4441,10 +4483,11 @@ unsafe fn ra_generic_del(
     }
     _efree(z_args as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zim_RedisArray_del(
+pub fn zim_RedisArray_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     ra_generic_del(
         execute_data,
         return_value,
@@ -4452,11 +4495,13 @@ pub unsafe fn zim_RedisArray_del(
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_unlink(
+pub fn zim_RedisArray_unlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     ra_generic_del(
         execute_data,
         return_value,
@@ -4465,6 +4510,7 @@ pub unsafe fn zim_RedisArray_unlink(
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
+    }
 }
 unsafe fn ra_generic_scan_cmd(
     mut execute_data: *mut zend_execute_data,
@@ -4863,10 +4909,11 @@ unsafe fn ra_generic_scan_cmd(
         }
     };
 }
-pub unsafe fn zim_RedisArray_hscan(
+pub fn zim_RedisArray_hscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     ra_generic_scan_cmd(
         execute_data,
         return_value,
@@ -4874,11 +4921,13 @@ pub unsafe fn zim_RedisArray_hscan(
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_sscan(
+pub fn zim_RedisArray_sscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     ra_generic_scan_cmd(
         execute_data,
         return_value,
@@ -4886,11 +4935,13 @@ pub unsafe fn zim_RedisArray_sscan(
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_zscan(
+pub fn zim_RedisArray_zscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     ra_generic_scan_cmd(
         execute_data,
         return_value,
@@ -4898,11 +4949,13 @@ pub unsafe fn zim_RedisArray_zscan(
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zim_RedisArray_scan(
+pub fn zim_RedisArray_scan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     let mut host: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut pattern: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -5273,11 +5326,13 @@ pub unsafe fn zim_RedisArray_scan(
             zval_ptr_dtor(__zv_3 as *mut zval);
         }
     };
+    }
 }
-pub unsafe fn zim_RedisArray_multi(
+pub fn zim_RedisArray_multi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     let mut z_redis: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut host: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -5452,11 +5507,13 @@ pub unsafe fn zim_RedisArray_multi(
             zval_ptr_dtor(__zv_1 as *mut zval);
         }
     };
+    }
 }
-pub unsafe fn zim_RedisArray_exec(
+pub fn zim_RedisArray_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     ra = redis_array_get_no_args(execute_data, return_value);
     if php_zend_type_core::ptr_is_absent(ra.is_null()) || php_zend_type_core::ptr_is_absent((*ra).z_multi_exec.is_null()) {
@@ -5465,11 +5522,13 @@ pub unsafe fn zim_RedisArray_exec(
     }
     ra_index_exec((*ra).z_multi_exec, return_value, 1 as ::core::ffi::c_int);
     (*ra).z_multi_exec = ::core::ptr::null_mut::<zval>();
+    }
 }
-pub unsafe fn zim_RedisArray_discard(
+pub fn zim_RedisArray_discard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     ra = redis_array_get_no_args(execute_data, return_value);
     if php_zend_type_core::ptr_is_absent(ra.is_null()) || php_zend_type_core::ptr_is_absent((*ra).z_multi_exec.is_null()) {
@@ -5478,11 +5537,13 @@ pub unsafe fn zim_RedisArray_discard(
     }
     ra_index_discard((*ra).z_multi_exec, return_value);
     (*ra).z_multi_exec = ::core::ptr::null_mut::<zval>();
+    }
 }
-pub unsafe fn zim_RedisArray_unwatch(
+pub fn zim_RedisArray_unwatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ra: *mut RedisArray = ::core::ptr::null_mut::<RedisArray>();
     ra = redis_array_get_no_args(execute_data, return_value);
     if php_zend_type_core::ptr_is_absent(ra.is_null()) || php_zend_type_core::ptr_is_absent((*ra).z_multi_exec.is_null()) {
@@ -5490,6 +5551,7 @@ pub unsafe fn zim_RedisArray_unwatch(
         return;
     }
     ra_index_unwatch((*ra).z_multi_exec, return_value);
+    }
 }
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
