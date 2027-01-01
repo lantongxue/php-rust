@@ -60453,7 +60453,7 @@ pub const PHP_VERSION: [::core::ffi::c_char; 11] =
     { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 pub const __LC_ALL: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

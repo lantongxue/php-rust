@@ -9973,7 +9973,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
 pub const EWOULDBLOCK: ::core::ffi::c_int = EAGAIN;
 pub const EAGAIN: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
 pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

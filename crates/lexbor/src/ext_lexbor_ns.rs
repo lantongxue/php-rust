@@ -774,7 +774,7 @@ pub unsafe fn lxb_ns_prefix_data_by_name(
     return lexbor_hash_search(hash, lexbor_hash_search_lower, prefix, length)
         as *const lxb_ns_prefix_data_t;
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

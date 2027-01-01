@@ -1686,7 +1686,7 @@ pub unsafe fn lxb_css_unit_by_id(
     return (&raw const lxb_css_unit_data as *const lxb_css_data_t).wrapping_offset(id as isize)
         as *const lxb_css_data_t;
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

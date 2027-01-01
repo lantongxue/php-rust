@@ -429,7 +429,7 @@ use php_zend_helpers::zend_string_equal_content;
 
 use php_zend_helpers::zend_string_equals;
 
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

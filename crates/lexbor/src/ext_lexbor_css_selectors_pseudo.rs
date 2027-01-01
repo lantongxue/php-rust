@@ -2481,7 +2481,7 @@ pub unsafe fn lxb_css_selector_pseudo_function_can_empty(
     }
     return lxb_css_selectors_pseudo_data_pseudo_element_function[id as usize].empty;
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

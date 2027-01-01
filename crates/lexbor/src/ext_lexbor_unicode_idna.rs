@@ -1079,7 +1079,7 @@ unsafe fn lxb_unicode_idna_to_unicode_cb(
     *(*asc).p = 0 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

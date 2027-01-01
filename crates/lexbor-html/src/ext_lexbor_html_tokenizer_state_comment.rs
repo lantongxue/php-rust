@@ -995,7 +995,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_end_bang(
     );
     return data;
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

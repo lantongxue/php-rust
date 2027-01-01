@@ -1534,7 +1534,7 @@ pub unsafe fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
     return false_0 != 0;
 }
 
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -2954,7 +2954,7 @@ pub static lxb_encoding_res_shs_entities: php_zend_helpers::SyncStatic<[lexbor_s
             next: 0 as size_t,
         },
     ]);
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

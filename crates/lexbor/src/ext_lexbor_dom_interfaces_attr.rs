@@ -1455,7 +1455,7 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
 }
 
 
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
