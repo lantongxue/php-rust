@@ -649,16 +649,14 @@ fn dir_class_get_constructor(mut object: *mut zend_object) -> *mut zend_function
     }
 }
 fn php_set_default_dir(mut res: *mut zend_resource) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*dir_globals.as_ptr()).default_dir.is_null()) {
-        zend_list_delete((*dir_globals.as_ptr()).default_dir);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(dir_globals.as_ptr()).default_dir.is_null()) {
+        zend_list_delete(php_zend_helpers::ptr_mut(dir_globals.as_ptr()).default_dir);
     }
     if php_zend_type_core::ptr_is_present(res.is_null()) {
-        zend_gc_addref(&mut (*res).gc);
+        zend_gc_addref(&mut php_zend_helpers::ptr_mut(res).gc);
     }
-    (*dir_globals.as_ptr()).default_dir = res;
+    php_zend_helpers::ptr_mut(dir_globals.as_ptr()).default_dir = res;
     }
-}
 pub fn zm_activate_dir(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

@@ -790,17 +790,15 @@ fn zim_ZendTest_Iterators_TraversableTest_getIterator(
     }
 }
 pub fn zend_test_iterators_init() {
-    unsafe {
     traversable_test_ce.set(register_class_ZendTest_Iterators_TraversableTest(
         zend_ce_aggregate.get(),
     ));
-    (*traversable_test_ce.get()).get_iterator = Some(
+    php_zend_helpers::ptr_mut(traversable_test_ce.get()).get_iterator = Some(
         test_traversable_get_iterator
            ,
     )
        ;
     }
-}
 fn run_static_initializers() {
 }
 #[used]

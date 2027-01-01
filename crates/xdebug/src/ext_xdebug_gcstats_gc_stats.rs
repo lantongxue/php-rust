@@ -832,12 +832,10 @@ pub fn xdebug_gcstats_init_if_requested(
 pub fn xdebug_init_gc_stats_globals(
     mut xg: *mut xdebug_gc_stats_globals_t,
 ) {
-    unsafe {
-    (*xg).file = ::core::ptr::null_mut::<FILE>();
-    (*xg).filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*xg).active = false;
+    php_zend_helpers::ptr_mut(xg).file = ::core::ptr::null_mut::<FILE>();
+    php_zend_helpers::ptr_mut(xg).filename = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(xg).active = false;
     }
-}
 pub fn xdebug_gcstats_minit() {
     xdebug_old_gc_collect_cycles.set(gc_collect_cycles.get());
     gc_collect_cycles.set(Some(

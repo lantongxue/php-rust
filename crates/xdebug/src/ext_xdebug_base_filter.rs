@@ -302,18 +302,16 @@ pub extern "C" fn xdebug_is_stack_frame_filtered(
     mut filter_type: ::core::ffi::c_int,
     mut fse: *mut function_stack_entry,
 ) -> ::core::ffi::c_int {
-    unsafe {
     match filter_type {
         XDEBUG_FILTER_CODE_COVERAGE => {
-            return (*fse).filtered_code_coverage as ::core::ffi::c_int;
+            return php_zend_helpers::ptr_mut(fse).filtered_code_coverage as ::core::ffi::c_int;
         }
-        XDEBUG_FILTER_STACK => return (*fse).filtered_stack as ::core::ffi::c_int,
-        XDEBUG_FILTER_TRACING => return (*fse).filtered_tracing as ::core::ffi::c_int,
+        XDEBUG_FILTER_STACK => return php_zend_helpers::ptr_mut(fse).filtered_stack as ::core::ffi::c_int,
+        XDEBUG_FILTER_TRACING => return php_zend_helpers::ptr_mut(fse).filtered_tracing as ::core::ffi::c_int,
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 
 pub fn xdebug_filter_register_constants(
     mut type_0: ::core::ffi::c_int,

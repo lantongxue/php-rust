@@ -828,12 +828,11 @@ pub fn xdebug_lib_set_start_with_request(
 pub fn xdebug_lib_start_with_request(
     mut for_mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*xdebug_globals.as_ptr()).globals.library.start_with_request == XDEBUG_START_WITH_REQUEST_YES
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.start_with_request == XDEBUG_START_WITH_REQUEST_YES
     {
         return 1 as ::core::ffi::c_int;
     }
-    if (*xdebug_globals.as_ptr()).globals.library.start_with_request
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.start_with_request
         == XDEBUG_START_WITH_REQUEST_DEFAULT
     {
         if for_mode == XDEBUG_MODE_PROFILING
@@ -850,16 +849,13 @@ pub fn xdebug_lib_start_with_request(
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn xdebug_lib_never_start_with_request() -> ::core::ffi::c_int {
-    unsafe {
-    if (*xdebug_globals.as_ptr()).globals.library.start_with_request == XDEBUG_START_WITH_REQUEST_NO
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.start_with_request == XDEBUG_START_WITH_REQUEST_NO
     {
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn xdebug_lib_get_start_upon_error() -> ::core::ffi::c_int {
     return php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.start_upon_error;
 }
@@ -893,13 +889,11 @@ pub fn xdebug_lib_set_start_upon_error(
     }
 }
 pub fn xdebug_lib_start_upon_error() -> ::core::ffi::c_int {
-    unsafe {
-    if (*xdebug_globals.as_ptr()).globals.library.start_upon_error == XDEBUG_START_UPON_ERROR_YES {
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.start_upon_error == XDEBUG_START_UPON_ERROR_YES {
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn xdebug_lib_mode_from_value(
     mut mode: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
@@ -1268,15 +1262,14 @@ fn is_mode_trigger_and_enabled(
     mut force_trigger: ::core::ffi::c_int,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*xdebug_globals.as_ptr()).globals.library.start_with_request
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.start_with_request
         == XDEBUG_START_WITH_REQUEST_TRIGGER
     {
         return (php_zend_type_core::value_is_nonzero(force_trigger)
             || trigger_enabled(for_mode, found_trigger_value) != 0)
             as ::core::ffi::c_int;
     }
-    if (*xdebug_globals.as_ptr()).globals.library.start_with_request
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.start_with_request
         == XDEBUG_START_WITH_REQUEST_DEFAULT
     {
         if (if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
@@ -1301,7 +1294,6 @@ fn is_mode_trigger_and_enabled(
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn xdebug_lib_start_with_trigger(
     mut for_mode: ::core::ffi::c_int,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,
@@ -1404,15 +1396,13 @@ pub extern "C" fn xdebug_declared_var_hash_from_llist(
 pub extern "C" fn xdebug_lib_set_active_data(
     mut execute_data: *mut zend_execute_data,
 ) {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.library.active_execute_data = execute_data;
-    (*xdebug_globals.as_ptr()).globals.library.active_object = if php_zend_type_core::ptr_is_present(execute_data.is_null()) {
-        &raw mut (*execute_data).This
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.active_execute_data = execute_data;
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.active_object = if php_zend_type_core::ptr_is_present(execute_data.is_null()) {
+        &raw mut php_zend_helpers::ptr_mut(execute_data).This
     } else {
         ::core::ptr::null_mut::<zval>()
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_lib_set_active_stack_entry(
     mut fse: *mut function_stack_entry,

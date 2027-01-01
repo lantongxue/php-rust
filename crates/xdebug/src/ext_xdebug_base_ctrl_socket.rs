@@ -980,13 +980,11 @@ fn xdebug_control_socket_handle() {
     }
 }
 fn is_control_socket_active() -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.control_socket_path.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.control_socket_path.is_null()) {
         return false_0 != 0;
     }
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_control_socket_dispatch() {
     unsafe {

@@ -5481,8 +5481,7 @@ fn php_session_abort() -> zend_result {
     }
 }
 fn php_session_reset() -> zend_result {
-    unsafe {
-    if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
         == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
         && php_session_initialize() as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int
@@ -5491,7 +5490,6 @@ fn php_session_reset() -> zend_result {
     }
     return FAILURE;
     }
-}
 
 pub fn zif_session_set_cookie_params(
     mut execute_data: *mut zend_execute_data,

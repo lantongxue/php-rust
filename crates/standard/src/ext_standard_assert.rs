@@ -912,11 +912,9 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = php_
         },
     ]);
 fn php_assert_init_globals(mut assert_globals_p: *mut zend_assert_globals) {
-    unsafe {
-    (*assert_globals_p).callback.u1.type_info = IS_UNDEF as uint32_t;
-    (*assert_globals_p).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(assert_globals_p).callback.u1.type_info = IS_UNDEF as uint32_t;
+    php_zend_helpers::ptr_mut(assert_globals_p).cb = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-}
 pub fn zm_startup_assert(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

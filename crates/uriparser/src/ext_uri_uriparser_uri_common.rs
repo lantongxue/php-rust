@@ -586,14 +586,12 @@ pub fn uriRemoveDotSegmentsAbsoluteA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
     let ABSOLUTE: UriBool = URI_FALSE;
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_TRUE;
     }
-    return uriRemoveDotSegmentsExA(uri, ABSOLUTE, (*uri).owner, memory);
+    return uriRemoveDotSegmentsExA(uri, ABSOLUTE, php_zend_helpers::ptr_mut(uri).owner, memory);
     }
-}
 pub fn uriHexdigToIntA(
     mut hexdig: ::core::ffi::c_char,
 ) -> ::core::ffi::c_uchar {
@@ -1395,14 +1393,12 @@ pub fn uriRemoveDotSegmentsAbsoluteW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
     let ABSOLUTE: UriBool = URI_FALSE;
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return URI_TRUE;
     }
-    return uriRemoveDotSegmentsExW(uri, ABSOLUTE, (*uri).owner, memory);
+    return uriRemoveDotSegmentsExW(uri, ABSOLUTE, php_zend_helpers::ptr_mut(uri).owner, memory);
     }
-}
 pub fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_uchar {
     match hexdig {
         48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {

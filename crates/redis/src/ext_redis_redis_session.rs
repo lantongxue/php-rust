@@ -3328,11 +3328,9 @@ fn cluster_send_rcmd_ex(
     mut slot: ::core::ffi::c_short,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
-    unsafe {
-    (*cmd).slot = slot;
+    php_zend_helpers::ptr_mut(cmd).slot = slot;
     return cluster_send_rcmd(c, cmd);
     }
-}
 pub const PARSE_STRING: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

@@ -6632,8 +6632,7 @@ pub fn soap_error_handler(
     error_lineno: uint32_t,
     mut message: *mut zend_string,
 ) {
-    unsafe {
-    if !(*soap_globals.as_ptr()).use_soap_error_handler as ::core::ffi::c_int as ::core::ffi::c_long
+    if !php_zend_helpers::ptr_mut(soap_globals.as_ptr()).use_soap_error_handler as ::core::ffi::c_int as ::core::ffi::c_long
         != 0
     {
         old_error_handler.get()
@@ -6644,7 +6643,6 @@ pub fn soap_error_handler(
         soap_real_error_handler(error_num, error_filename, error_lineno, message);
     };
     }
-}
 pub fn zif_use_soap_error_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

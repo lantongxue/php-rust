@@ -1209,11 +1209,9 @@ pub extern "C" fn sockets_strerror(
 pub fn zm_globals_ctor_sockets(
     mut sockets_globals_0: *mut zend_sockets_globals,
 ) {
-    unsafe {
-    (*sockets_globals_0).last_error = 0 as ::core::ffi::c_int;
-    (*sockets_globals_0).strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(sockets_globals_0).last_error = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(sockets_globals_0).strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-}
 fn zm_globals_dtor_sockets(
     mut sockets_globals_0: *mut zend_sockets_globals,
 ) {}

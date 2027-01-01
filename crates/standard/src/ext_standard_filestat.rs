@@ -1374,11 +1374,9 @@ pub fn zif_lchown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_TRUE as uint32_t;
     php_do_chown(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_chmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -5942,20 +5942,18 @@ fn user_shutdown_function_call(mut zv: *mut zval) -> ::core::ffi::c_int {
     }
 }
 fn user_tick_function_call(mut tick_fe: *mut user_tick_function_entry) {
-    unsafe {
-    if !(*tick_fe).calling {
-        (*tick_fe).calling = php_zend_type_core::value_is_nonzero(true_0);
+    if !php_zend_helpers::ptr_mut(tick_fe).calling {
+        php_zend_helpers::ptr_mut(tick_fe).calling = php_zend_type_core::value_is_nonzero(true_0);
         zend_call_known_fcc(
-            &raw mut (*tick_fe).fci_cache,
+            &raw mut php_zend_helpers::ptr_mut(tick_fe).fci_cache,
             ::core::ptr::null_mut::<zval>(),
-            (*tick_fe).param_count,
-            (*tick_fe).params,
+            php_zend_helpers::ptr_mut(tick_fe).param_count,
+            php_zend_helpers::ptr_mut(tick_fe).params,
             ::core::ptr::null_mut::<HashTable>(),
         );
-        (*tick_fe).calling = php_zend_type_core::value_is_nonzero(false_0);
+        php_zend_helpers::ptr_mut(tick_fe).calling = php_zend_type_core::value_is_nonzero(false_0);
     }
     }
-}
 fn run_user_tick_functions(
     mut tick_count: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,

@@ -3423,18 +3423,16 @@ fn zend_optimizer_call_registered_passes(
     mut script: *mut zend_script,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    while i < (*zend_optimizer_registered_passes.as_ptr()).last {
-        if !(*zend_optimizer_registered_passes.as_ptr()).pass[i as usize].is_none() {
-            (*zend_optimizer_registered_passes.as_ptr()).pass[i as usize].expect("non-null function pointer")(
+    while i < php_zend_helpers::ptr_mut(zend_optimizer_registered_passes.as_ptr()).last {
+        if !php_zend_helpers::ptr_mut(zend_optimizer_registered_passes.as_ptr()).pass[i as usize].is_none() {
+            php_zend_helpers::ptr_mut(zend_optimizer_registered_passes.as_ptr()).pass[i as usize].expect("non-null function pointer")(
                 script, ctx,
             );
         }
         i += 1;
     }
     }
-}
 pub fn zend_optimize_script(
     mut script: *mut zend_script,
     mut optimization_level: zend_long,

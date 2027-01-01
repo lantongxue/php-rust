@@ -1071,13 +1071,11 @@ fn spl_ptr_heap_insert(
     }
 }
 fn spl_ptr_heap_top(mut heap: *mut spl_ptr_heap) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if php_zend_type_core::value_is_zero((*heap).count) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(heap).count) {
         return NULL_0;
     }
-    return (*heap).elements;
+    return php_zend_helpers::ptr_mut(heap).elements;
     }
-}
 fn spl_ptr_heap_delete_top(
     mut heap: *mut spl_ptr_heap,
     mut elem: *mut ::core::ffi::c_void,

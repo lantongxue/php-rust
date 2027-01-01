@@ -492,13 +492,11 @@ pub fn xdebug_profiler_rinit() {
     }
 }
 fn deinit_if_active() {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_deinit();
     }
-}
 pub fn xdebug_profiler_post_deactivate() {
     deinit_if_active();
     }
@@ -543,14 +541,12 @@ pub extern "C" fn xdebug_profiler_execute_ex(
     mut fse: *mut function_stack_entry,
     mut op_array: *mut zend_op_array,
 ) {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_add_function_details_user(fse, op_array);
     xdebug_profiler_function_begin(fse);
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_profiler_execute_ex_end(
     mut fse: *mut function_stack_entry,
@@ -562,26 +558,22 @@ pub extern "C" fn xdebug_profiler_execute_ex_end(
 pub extern "C" fn xdebug_profiler_execute_internal(
     mut fse: *mut function_stack_entry,
 ) {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_add_function_details_internal(fse);
     xdebug_profiler_function_begin(fse);
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_profiler_execute_internal_end(
     mut fse: *mut function_stack_entry,
 ) {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_function_end(fse);
     xdebug_profiler_free_function_details(fse);
     }
-}
 pub fn xdebug_profile_call_entry_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
@@ -1264,13 +1256,11 @@ pub fn xdebug_profiler_free_function_details(
     }
 }
 pub fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.active {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    return (*xdebug_globals.as_ptr()).globals.profiler.profile_file.name;
+    return php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.profile_file.name;
     }
-}
 pub fn zif_xdebug_get_profiler_filename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

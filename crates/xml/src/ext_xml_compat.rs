@@ -1087,11 +1087,9 @@ pub fn php_XML_SetElementHandler(
     mut start: XML_StartElementHandler,
     mut end: XML_EndElementHandler,
 ) {
-    unsafe {
-    (*parser).h_start_element = start;
-    (*parser).h_end_element = end;
+    php_zend_helpers::ptr_mut(parser).h_start_element = start;
+    php_zend_helpers::ptr_mut(parser).h_end_element = end;
     }
-}
 #[no_mangle]
 pub fn php_XML_SetCharacterDataHandler(
     mut parser: XML_Parser,

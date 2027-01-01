@@ -1869,13 +1869,11 @@ fn should_run_user_handler(
 fn should_run_user_handler_wrapper(
     mut execute_data: *mut zend_execute_data,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
         return false_0 != 0;
     }
     return !should_run_user_handler(execute_data);
     }
-}
 pub fn xdebug_execute_ex(mut execute_data: *mut zend_execute_data) {
     unsafe {
     let mut run_user_handler: bool = should_run_user_handler_wrapper(execute_data);
@@ -2084,8 +2082,7 @@ fn xdebug_execute_internal_end(
     }
 }
 fn xdebug_execute_begin(mut execute_data: *mut zend_execute_data) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
         return;
     }
     if should_run_user_handler(execute_data) {
@@ -2095,13 +2092,11 @@ fn xdebug_execute_begin(mut execute_data: *mut zend_execute_data) {
         xdebug_execute_internal_begin(execute_data);
     }
     }
-}
 fn xdebug_execute_end(
     mut execute_data: *mut zend_execute_data,
     mut retval: *mut zval,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.stack.is_null()) {
         return;
     }
     if should_run_user_handler(execute_data) {
@@ -2111,7 +2106,6 @@ fn xdebug_execute_end(
         xdebug_execute_internal_end(execute_data, retval);
     }
     }
-}
 fn xdebug_observer_init(
     mut execute_data: *mut zend_execute_data,
 ) -> zend_observer_fcall_handlers {
@@ -2763,15 +2757,13 @@ pub fn zif_xdebug_set_time_limit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         orig_set_time_limit_func.get()
             .expect("non-null function pointer")(execute_data, return_value);
         return;
     }
-    (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_FALSE as uint32_t;
     }
-}
 pub fn zif_xdebug_error_reporting(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2794,29 +2786,23 @@ pub fn zif_xdebug_pcntl_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     xdebug_profiler_pcntl_exec_handler();
-    (*orig_pcntl_exec_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
+    php_zend_helpers::ptr_mut(orig_pcntl_exec_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     }
-}
 pub fn zif_xdebug_exit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    (*orig_exit_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
+    php_zend_helpers::ptr_mut(orig_exit_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     xdebug_profiler_exit_function_handler();
     }
-}
 pub fn zif_xdebug_pcntl_fork(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    (*orig_pcntl_fork_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
+    php_zend_helpers::ptr_mut(orig_pcntl_fork_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     xdebug_debugger_restart_if_pid_changed();
     }
-}
 pub const XDEBUG_FILTER_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XLOG_WARN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const XLOG_INFO: ::core::ffi::c_int = 7 as ::core::ffi::c_int;

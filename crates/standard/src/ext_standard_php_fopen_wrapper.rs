@@ -452,11 +452,9 @@ fn php_stream_output_read(
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
-    unsafe {
-    (*stream).set_eof(1 as uint16_t as uint16_t);
+    php_zend_helpers::ptr_mut(stream).set_eof(1 as uint16_t as uint16_t);
     return -(1 as ::core::ffi::c_int) as ssize_t;
     }
-}
 fn php_stream_output_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,

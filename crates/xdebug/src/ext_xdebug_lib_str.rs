@@ -302,11 +302,9 @@ pub fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xdebug_str {
     }
 }
 pub fn xdebug_str_copy(mut orig: *mut xdebug_str) -> *mut xdebug_str {
-    unsafe {
-    (*orig).rc = (*orig).rc.wrapping_add(1);
+    php_zend_helpers::ptr_mut(orig).rc = php_zend_helpers::ptr_mut(orig).rc.wrapping_add(1);
     return orig;
     }
-}
 fn xdebug_str_free_storage(mut s: *mut xdebug_str) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*s).d.is_null()) {

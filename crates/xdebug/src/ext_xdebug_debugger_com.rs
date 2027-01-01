@@ -1509,19 +1509,15 @@ pub fn xdebug_restart_debugger() {
     xdebug_init_debugger();
     }
 pub fn xdebug_mark_debug_connection_active() {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled = 1 as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled = 1 as ::core::ffi::c_int
         != 0;
-    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid = xdebug_get_pid();
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid = xdebug_get_pid();
     }
-}
 pub fn xdebug_mark_debug_connection_pending() {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled = 0 as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled = 0 as ::core::ffi::c_int
         != 0;
-    (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid = 0 as zend_ulong;
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid = 0 as zend_ulong;
     }
-}
 pub fn xdebug_mark_debug_connection_not_active() {
     unsafe {
     if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
@@ -1576,7 +1572,6 @@ pub fn xdebug_should_ignore() -> bool {
     }
 }
 pub fn xdebug_debug_init_if_requested_on_connect_to_client() {
-    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -1589,13 +1584,11 @@ pub fn xdebug_debug_init_if_requested_on_connect_to_client() {
     if xdebug_should_ignore() {
         return;
     }
-    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         xdebug_init_debugger();
     }
     }
-}
 pub fn xdebug_debug_init_if_requested_on_error() {
-    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -1608,13 +1601,11 @@ pub fn xdebug_debug_init_if_requested_on_error() {
     if xdebug_lib_start_upon_error() == 0 {
         return;
     }
-    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         xdebug_init_debugger();
     }
     }
-}
 pub fn xdebug_debug_init_if_requested_on_xdebug_break() {
-    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -1624,14 +1615,13 @@ pub fn xdebug_debug_init_if_requested_on_xdebug_break() {
     {
         return;
     }
-    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         return;
     }
     if xdebug_lib_start_if_mode_is_trigger(XDEBUG_MODE_STEP_DEBUG) != 0 {
         xdebug_init_debugger();
     }
     }
-}
 fn xdebug_update_ide_key(mut new_key: *mut ::core::ffi::c_char) {
     unsafe {
     if !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null() {

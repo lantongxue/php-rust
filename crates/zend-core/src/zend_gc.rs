@@ -599,11 +599,9 @@ fn gc_fetch_next_unused() -> uint32_t {
 }
 #[inline(always)]
 fn gc_remove_from_roots(mut root: *mut gc_root_buffer) {
-    unsafe {
     gc_link_unused(root);
-    (*gc_globals.as_ptr()).num_roots = (*gc_globals.as_ptr()).num_roots.wrapping_sub(1);
+    php_zend_helpers::ptr_mut(gc_globals.as_ptr()).num_roots = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).num_roots.wrapping_sub(1);
     }
-}
 fn root_buffer_dtor(mut gc_globals_0: *mut zend_gc_globals) {
     unsafe {
     if crate::zend_type_core::ptr_is_present((*gc_globals_0).buf.is_null()) {
@@ -864,12 +862,10 @@ pub extern "C" fn gc_enabled() -> bool {
     return php_zend_helpers::ptr_ref(gc_globals.as_ptr()).gc_enabled;
 }
 pub fn gc_protect(mut protect: bool) -> bool {
-    unsafe {
-    let mut old_protected: bool = (*gc_globals.as_ptr()).gc_protected;
-    (*gc_globals.as_ptr()).gc_protected = protect;
+    let mut old_protected: bool = php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_protected;
+    php_zend_helpers::ptr_mut(gc_globals.as_ptr()).gc_protected = protect;
     return old_protected;
     }
-}
 pub fn gc_protected() -> bool {
     return php_zend_helpers::ptr_ref(gc_globals.as_ptr()).gc_protected;
 }

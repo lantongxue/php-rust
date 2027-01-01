@@ -1767,11 +1767,9 @@ pub fn xdebug_post_dec_static_prop_handler(
 pub fn xdebug_init_tracing_globals(
     mut xg: *mut xdebug_tracing_globals_t,
 ) {
-    unsafe {
-    (*xg).trace_handler = ::core::ptr::null_mut::<xdebug_trace_handler_t>();
-    (*xg).trace_context = NULL_0;
+    php_zend_helpers::ptr_mut(xg).trace_handler = ::core::ptr::null_mut::<xdebug_trace_handler_t>();
+    php_zend_helpers::ptr_mut(xg).trace_context = NULL_0;
     }
-}
 pub fn xdebug_tracing_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2001,22 +1999,18 @@ pub fn xdebug_tracing_register_constants(
     }
 }
 pub fn xdebug_tracing_rinit() {
-    unsafe {
-    (*xdebug_globals.as_ptr()).globals.tracing.trace_handler = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_handler = ::core::ptr::null_mut::<
         xdebug_trace_handler_t,
     >();
-    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
     xdebug_disable_opcache_optimizer();
     }
-}
 pub fn xdebug_tracing_post_deactivate() {
-    unsafe {
-    if !(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         xdebug_stop_trace();
     }
-    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
     }
-}
 pub fn xdebug_tracing_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {

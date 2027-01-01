@@ -2412,15 +2412,13 @@ pub fn zim_Exception___toString(
     }
 }
 fn zend_init_exception_class_entry(mut ce: *mut zend_class_entry) {
-    unsafe {
-    (*ce).c2rust_unnamed_0.create_object = Some(
+    php_zend_helpers::ptr_mut(ce).c2rust_unnamed_0.create_object = Some(
         zend_default_exception_new
            ,
     )
        ;
-    (*ce).default_object_handlers = default_exception_handlers.as_ptr();
+    php_zend_helpers::ptr_mut(ce).default_object_handlers = default_exception_handlers.as_ptr();
     }
-}
 pub fn zend_register_default_exception() {
     unsafe {
     zend_ce_throwable.set(register_class_Throwable(zend_ce_stringable.get()));

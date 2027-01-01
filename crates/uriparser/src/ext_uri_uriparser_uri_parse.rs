@@ -83,23 +83,19 @@ fn uriStopSyntaxA(
     mut errorPos: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) {
-    unsafe {
-    uriFreeUriMembersMmA((*state).uri, memory);
-    (*state).errorPos = errorPos;
-    (*state).errorCode = URI_ERROR_SYNTAX;
+    uriFreeUriMembersMmA(php_zend_helpers::ptr_mut(state).uri, memory);
+    php_zend_helpers::ptr_mut(state).errorPos = errorPos;
+    php_zend_helpers::ptr_mut(state).errorCode = URI_ERROR_SYNTAX;
     }
-}
 #[inline]
 fn uriStopMallocA(
     mut state: *mut UriParserStateA,
     mut memory: *mut UriMemoryManager,
 ) {
-    unsafe {
-    uriFreeUriMembersMmA((*state).uri, memory);
-    (*state).errorPos = ::core::ptr::null::<::core::ffi::c_char>();
-    (*state).errorCode = URI_ERROR_MALLOC;
+    uriFreeUriMembersMmA(php_zend_helpers::ptr_mut(state).uri, memory);
+    php_zend_helpers::ptr_mut(state).errorPos = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(state).errorCode = URI_ERROR_MALLOC;
     }
-}
 #[inline]
 fn uriParseAuthorityA(
     mut state: *mut UriParserStateA,
@@ -2234,23 +2230,19 @@ fn uriStopSyntaxW(
     mut errorPos: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) {
-    unsafe {
-    uriFreeUriMembersMmW((*state).uri, memory);
-    (*state).errorPos = errorPos;
-    (*state).errorCode = URI_ERROR_SYNTAX;
+    uriFreeUriMembersMmW(php_zend_helpers::ptr_mut(state).uri, memory);
+    php_zend_helpers::ptr_mut(state).errorPos = errorPos;
+    php_zend_helpers::ptr_mut(state).errorCode = URI_ERROR_SYNTAX;
     }
-}
 #[inline]
 fn uriStopMallocW(
     mut state: *mut UriParserStateW,
     mut memory: *mut UriMemoryManager,
 ) {
-    unsafe {
-    uriFreeUriMembersMmW((*state).uri, memory);
-    (*state).errorPos = ::core::ptr::null::<wchar_t>();
-    (*state).errorCode = URI_ERROR_MALLOC;
+    uriFreeUriMembersMmW(php_zend_helpers::ptr_mut(state).uri, memory);
+    php_zend_helpers::ptr_mut(state).errorPos = ::core::ptr::null::<wchar_t>();
+    php_zend_helpers::ptr_mut(state).errorCode = URI_ERROR_MALLOC;
     }
-}
 #[inline]
 fn uriParseAuthorityW(
     mut state: *mut UriParserStateW,

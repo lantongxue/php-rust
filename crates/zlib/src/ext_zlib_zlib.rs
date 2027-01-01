@@ -15691,12 +15691,10 @@ pub fn zm_deactivate_zlib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     php_zlib_cleanup_ob_gzhandler_mess();
-    (*zlib_globals.as_ptr()).handler_registered = false;
+    php_zend_helpers::ptr_mut(zlib_globals.as_ptr()).handler_registered = false;
     return SUCCESS;
     }
-}
 fn zm_info_zlib(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();
@@ -15730,11 +15728,9 @@ fn zm_info_zlib(mut zend_module: *mut zend_module_entry) {
     }
 }
 pub fn zm_globals_ctor_zlib(mut zlib_globals_0: *mut zend_zlib_globals) {
-    unsafe {
-    (*zlib_globals_0).ob_gzhandler = ::core::ptr::null_mut::<php_zlib_context>();
-    (*zlib_globals_0).handler_registered = false;
+    php_zend_helpers::ptr_mut(zlib_globals_0).ob_gzhandler = ::core::ptr::null_mut::<php_zlib_context>();
+    php_zend_helpers::ptr_mut(zlib_globals_0).handler_registered = false;
     }
-}
 pub static php_zlib_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

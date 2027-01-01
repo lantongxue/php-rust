@@ -5313,18 +5313,16 @@ fn tracked_check_max_allocs(
     mut heap: *mut zend_mm_heap,
     mut add_size: size_t,
 ) -> zend_result {
-    unsafe {
-    if (crate::zend_type_core::value_is_nonzero((*heap).max_allocs)
+    if (crate::zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(heap).max_allocs)
         && {
-            (*heap).max_allocs = (*heap).max_allocs.wrapping_sub(1);
-            crate::zend_type_core::value_is_zero((*heap).max_allocs)
+            php_zend_helpers::ptr_mut(heap).max_allocs = php_zend_helpers::ptr_mut(heap).max_allocs.wrapping_sub(1);
+            crate::zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(heap).max_allocs)
         })
     {
         return tracked_max_allocs_error(heap, add_size);
     }
     return SUCCESS;
     }
-}
 fn tracked_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     unsafe {
     let mut heap: *mut zend_mm_heap = (*alloc_globals.as_ptr()).mm_heap;

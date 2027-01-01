@@ -6488,41 +6488,35 @@ fn php_snmp_read_oid_increasing_check(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*snmp_object).oid_increasing_check) {
+    php_zend_helpers::ptr_mut(retval).u1.type_info = (if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(snmp_object).oid_increasing_check) {
         IS_TRUE
     } else {
         IS_FALSE
     }) as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn php_snmp_read_quick_print(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*snmp_object).quick_print) {
+    php_zend_helpers::ptr_mut(retval).u1.type_info = (if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(snmp_object).quick_print) {
         IS_TRUE
     } else {
         IS_FALSE
     }) as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn php_snmp_read_enum_print(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*snmp_object).enum_print) {
+    php_zend_helpers::ptr_mut(retval).u1.type_info = (if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(snmp_object).enum_print) {
         IS_TRUE
     } else {
         IS_FALSE
     }) as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn php_snmp_read_valueretrieval(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
@@ -6716,12 +6710,10 @@ fn php_snmp_write_exceptions_enabled(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
-    (*snmp_object).exceptions_enabled = zval_get_long(newval) as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(snmp_object).exceptions_enabled = zval_get_long(newval) as ::core::ffi::c_int;
     return ret;
     }
-}
 fn free_php_snmp_properties(mut el: *mut zval) {
     unsafe {
     if true {

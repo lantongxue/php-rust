@@ -1374,12 +1374,10 @@ pub fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mut zend_object {
     }
 }
 pub fn zend_lazy_object_realize(mut obj: *mut zend_object) {
-    unsafe {
-    (*obj).extra_flags = ((*obj).extra_flags as ::core::ffi::c_uint
+    php_zend_helpers::ptr_mut(obj).extra_flags = (php_zend_helpers::ptr_mut(obj).extra_flags as ::core::ffi::c_uint
         & !(IS_OBJ_LAZY_UNINITIALIZED | IS_OBJ_LAZY_PROXY)) as uint32_t;
     zend_lazy_object_del_info(obj);
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_lazy_object_get_properties(
     mut object: *mut zend_object,

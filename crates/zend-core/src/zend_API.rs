@@ -3416,11 +3416,9 @@ pub extern "C" fn object_properties_init(
     mut object: *mut zend_object,
     mut class_type: *mut zend_class_entry,
 ) {
-    unsafe {
-    (*object).properties = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(object).properties = ::core::ptr::null_mut::<HashTable>();
     _object_properties_init(object, class_type);
     }
-}
 pub fn object_properties_init_ex(
     mut object: *mut zend_object,
     mut properties: *mut HashTable,
