@@ -607,7 +607,7 @@ static attributes_object_handlers_sensitive_parameter_value: php_zend_helpers::S
         compare: None,
         get_properties_for: None,
     });
-static mut internal_attributes: HashTable = _zend_array {
+static internal_attributes: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -630,7 +630,7 @@ static mut internal_attributes: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub unsafe fn zend_attribute_attribute_get_flags(
     mut attr: *mut zend_attribute,
     mut scope: *mut zend_class_entry,
@@ -2360,7 +2360,7 @@ pub unsafe fn zend_mark_internal_attribute(
                 let mut lcname: *mut zend_string =
                     zend_string_tolower_ex((*ce).name, true);
                 zend_hash_update_ptr(
-                    &raw mut internal_attributes,
+                    internal_attributes.as_ptr(),
                     lcname as *mut zend_string,
                     internal_attr as *mut ::core::ffi::c_void,
                 );
@@ -2381,13 +2381,13 @@ pub unsafe fn zend_mark_internal_attribute(
 pub unsafe fn zend_internal_attribute_get(
     mut lcname: *mut zend_string,
 ) -> *mut zend_internal_attribute {
-    return zend_hash_find_ptr(&raw mut internal_attributes, lcname as *mut zend_string)
+    return zend_hash_find_ptr(internal_attributes.as_ptr(), lcname as *mut zend_string)
         as *mut zend_internal_attribute;
 }
 pub unsafe fn zend_register_attribute_ce() {
     let mut attr: *mut zend_internal_attribute = ::core::ptr::null_mut::<zend_internal_attribute>();
     _zend_hash_init(
-        &raw mut internal_attributes,
+        internal_attributes.as_ptr(),
         8 as uint32_t,
         Some(free_internal_attribute),
         true,
@@ -2442,7 +2442,7 @@ pub unsafe fn zend_register_attribute_ce() {
     attr = zend_mark_internal_attribute(zend_ce_delayed_target_validation.get());
 }
 pub unsafe fn zend_attributes_shutdown() {
-    zend_hash_destroy(&raw mut internal_attributes);
+    zend_hash_destroy(internal_attributes.as_ptr());
 }
 pub const ZEND_ATTRIBUTE_TARGET_CLASS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;

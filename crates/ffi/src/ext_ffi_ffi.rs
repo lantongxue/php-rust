@@ -1440,7 +1440,7 @@ static zend_ffi_ctype_handlers: php_zend_helpers::SyncCell<zend_object_handlers>
     compare: None,
     get_properties_for: None,
 });
-static mut zend_ffi_new_fn: zend_internal_function = _zend_internal_function {
+static zend_ffi_new_fn: php_zend_helpers::SyncCell<zend_internal_function> = php_zend_helpers::SyncCell::new(_zend_internal_function {
     type_0: 0,
     arg_flags: [0; 3],
     fn_flags: 0,
@@ -1461,8 +1461,8 @@ static mut zend_ffi_new_fn: zend_internal_function = _zend_internal_function {
     module: ::core::ptr::null::<_zend_module_entry>() as *mut _zend_module_entry,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     reserved: [::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void; 6],
-};
-static mut zend_ffi_cast_fn: zend_internal_function = _zend_internal_function {
+});
+static zend_ffi_cast_fn: php_zend_helpers::SyncCell<zend_internal_function> = php_zend_helpers::SyncCell::new(_zend_internal_function {
     type_0: 0,
     arg_flags: [0; 3],
     fn_flags: 0,
@@ -1483,8 +1483,8 @@ static mut zend_ffi_cast_fn: zend_internal_function = _zend_internal_function {
     module: ::core::ptr::null::<_zend_module_entry>() as *mut _zend_module_entry,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     reserved: [::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void; 6],
-};
-static mut zend_ffi_type_fn: zend_internal_function = _zend_internal_function {
+});
+static zend_ffi_type_fn: php_zend_helpers::SyncCell<zend_internal_function> = php_zend_helpers::SyncCell::new(_zend_internal_function {
     type_0: 0,
     arg_flags: [0; 3],
     fn_flags: 0,
@@ -1505,7 +1505,7 @@ static mut zend_ffi_type_fn: zend_internal_function = _zend_internal_function {
     module: ::core::ptr::null::<_zend_module_entry>() as *mut _zend_module_entry,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     reserved: [::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void; 6],
-};
+});
 #[inline(always)]
 unsafe fn zend_ffi_type_dtor(mut type_0: *mut zend_ffi_type) {
     if (type_0 as uintptr_t
@@ -9216,7 +9216,7 @@ unsafe fn zend_ffi_get_func(
                 .offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == 'W' as i32)
     {
-        return &raw mut zend_ffi_new_fn as *mut zend_function
+        return zend_ffi_new_fn.as_ptr() as *mut zend_function
     } else if (*name).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
             .wrapping_sub(1 as usize)
@@ -9241,7 +9241,7 @@ unsafe fn zend_ffi_get_func(
                 .offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == 'T' as i32)
     {
-        return &raw mut zend_ffi_cast_fn as *mut zend_function
+        return zend_ffi_cast_fn.as_ptr() as *mut zend_function
     } else if (*name).len
         == (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize)
             .wrapping_sub(1 as usize)
@@ -9266,7 +9266,7 @@ unsafe fn zend_ffi_get_func(
                 .offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == 'E' as i32)
     {
-        return &raw mut zend_ffi_type_fn as *mut zend_function
+        return zend_ffi_type_fn.as_ptr() as *mut zend_function
     }
     if php_zend_type_core::ptr_is_present((*ffi).symbols.is_null()) {
         sym = zend_hash_find_ptr((*ffi).symbols, name as *mut zend_string)
@@ -15850,25 +15850,25 @@ unsafe fn zend_ffi_preload(
 static mut prev_zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
 pub unsafe fn ffi_fixup_temporaries() -> zend_result {
     if zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int) {
-        zend_ffi_new_fn.T = zend_ffi_new_fn.T.wrapping_add(1);
-        zend_ffi_cast_fn.T = zend_ffi_cast_fn.T.wrapping_add(1);
-        zend_ffi_type_fn.T = zend_ffi_type_fn.T.wrapping_add(1);
+        (*zend_ffi_new_fn.as_ptr()).T = (*zend_ffi_new_fn.as_ptr()).T.wrapping_add(1);
+        (*zend_ffi_cast_fn.as_ptr()).T = (*zend_ffi_cast_fn.as_ptr()).T.wrapping_add(1);
+        (*zend_ffi_type_fn.as_ptr()).T = (*zend_ffi_type_fn.as_ptr()).T.wrapping_add(1);
     }
-    zend_ffi_new_fn.run_time_cache__ptr = (*(zend_hash_str_find_ptr(
+    (*zend_ffi_new_fn.as_ptr()).run_time_cache__ptr = (*(zend_hash_str_find_ptr(
         &raw mut (*zend_ffi_ce.get()).function_table,
         b"new\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_internal_function))
         .run_time_cache__ptr;
-    zend_ffi_cast_fn.run_time_cache__ptr = (*(zend_hash_str_find_ptr(
+    (*zend_ffi_cast_fn.as_ptr()).run_time_cache__ptr = (*(zend_hash_str_find_ptr(
         &raw mut (*zend_ffi_ce.get()).function_table,
         b"cast\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_internal_function))
         .run_time_cache__ptr;
-    zend_ffi_type_fn.run_time_cache__ptr = (*(zend_hash_str_find_ptr(
+    (*zend_ffi_type_fn.as_ptr()).run_time_cache__ptr = (*(zend_hash_str_find_ptr(
         &raw mut (*zend_ffi_ce.get()).function_table,
         b"type\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -15915,7 +15915,7 @@ pub unsafe fn zm_startup_ffi(
     );
     (*zend_ffi_ce.get()).default_object_handlers = zend_ffi_handlers.as_ptr();
     memcpy(
-        &raw mut zend_ffi_new_fn as *mut ::core::ffi::c_void,
+        zend_ffi_new_fn.as_ptr() as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(
             &raw mut (*zend_ffi_ce.get()).function_table,
             b"new\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15924,9 +15924,9 @@ pub unsafe fn zm_startup_ffi(
         ),
         ::core::mem::size_of::<zend_internal_function>() as size_t,
     );
-    zend_ffi_new_fn.fn_flags &= !ZEND_ACC_STATIC as uint32_t;
+    (*zend_ffi_new_fn.as_ptr()).fn_flags &= !ZEND_ACC_STATIC as uint32_t;
     memcpy(
-        &raw mut zend_ffi_cast_fn as *mut ::core::ffi::c_void,
+        zend_ffi_cast_fn.as_ptr() as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(
             &raw mut (*zend_ffi_ce.get()).function_table,
             b"cast\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15935,9 +15935,9 @@ pub unsafe fn zm_startup_ffi(
         ),
         ::core::mem::size_of::<zend_internal_function>() as size_t,
     );
-    zend_ffi_cast_fn.fn_flags &= !ZEND_ACC_STATIC as uint32_t;
+    (*zend_ffi_cast_fn.as_ptr()).fn_flags &= !ZEND_ACC_STATIC as uint32_t;
     memcpy(
-        &raw mut zend_ffi_type_fn as *mut ::core::ffi::c_void,
+        zend_ffi_type_fn.as_ptr() as *mut ::core::ffi::c_void,
         zend_hash_str_find_ptr(
             &raw mut (*zend_ffi_ce.get()).function_table,
             b"type\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15946,7 +15946,7 @@ pub unsafe fn zm_startup_ffi(
         ),
         ::core::mem::size_of::<zend_internal_function>() as size_t,
     );
-    zend_ffi_type_fn.fn_flags &= !ZEND_ACC_STATIC as uint32_t;
+    (*zend_ffi_type_fn.as_ptr()).fn_flags &= !ZEND_ACC_STATIC as uint32_t;
     prev_zend_post_startup_cb = zend_post_startup_cb;
     zend_post_startup_cb = Some(
         ffi_fixup_temporaries,

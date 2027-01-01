@@ -884,7 +884,7 @@ static mut classes: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-static mut event_properties: HashTable = _zend_array {
+static event_properties: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -907,8 +907,8 @@ static mut event_properties: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut event_bevent_properties: HashTable = _zend_array {
+});
+static event_bevent_properties: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -931,8 +931,8 @@ static mut event_bevent_properties: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut event_buffer_properties: HashTable = _zend_array {
+});
+static event_buffer_properties: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -955,8 +955,8 @@ static mut event_buffer_properties: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut event_listener_properties: HashTable = _zend_array {
+});
+static event_listener_properties: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -979,8 +979,8 @@ static mut event_listener_properties: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut event_ssl_context_properties: HashTable = _zend_array {
+});
+static event_ssl_context_properties: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1003,7 +1003,7 @@ static mut event_ssl_context_properties: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub static php_event_ssl_data_index: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 static event_event_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -5609,7 +5609,7 @@ unsafe fn register_classes() {
     ce = php_event_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
-        &raw mut event_properties,
+        event_properties.as_ptr(),
         2 as uint32_t,
         Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
@@ -5621,7 +5621,7 @@ unsafe fn register_classes() {
         .is_null()
     {
         php_event_add_property(
-            &raw mut event_properties,
+            event_properties.as_ptr(),
             (*(&raw const event_property_entries as *const php_event_property_entry_t)
                 .offset(i as isize))
                 .name,
@@ -5657,7 +5657,7 @@ unsafe fn register_classes() {
     zend_hash_add_ptr(
         &raw mut classes,
         (*ce).name as *mut zend_string,
-        &raw mut event_properties as *mut ::core::ffi::c_void,
+        event_properties.as_ptr() as *mut ::core::ffi::c_void,
     );
     let mut tmp_ce_0: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -6128,7 +6128,7 @@ unsafe fn register_classes() {
     ce = php_event_bevent_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
-        &raw mut event_bevent_properties,
+        event_bevent_properties.as_ptr(),
         4 as uint32_t,
         Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
@@ -6141,7 +6141,7 @@ unsafe fn register_classes() {
         .is_null()
     {
         php_event_add_property(
-            &raw mut event_bevent_properties,
+            event_bevent_properties.as_ptr(),
             (*(&raw const event_bevent_property_entries
                 as *const php_event_property_entry_t)
                 .offset(i_0 as isize))
@@ -6203,7 +6203,7 @@ unsafe fn register_classes() {
     zend_hash_add_ptr(
         &raw mut classes,
         (*ce).name as *mut zend_string,
-        &raw mut event_bevent_properties as *mut ::core::ffi::c_void,
+        event_bevent_properties.as_ptr() as *mut ::core::ffi::c_void,
     );
     let mut tmp_ce_3: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -6361,7 +6361,7 @@ unsafe fn register_classes() {
     php_event_buffer_ce.set(zend_register_internal_class(&raw mut tmp_ce_3));
     ce = php_event_buffer_ce.get();
     _zend_hash_init(
-        &raw mut event_buffer_properties,
+        event_buffer_properties.as_ptr(),
         2 as uint32_t,
         Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
@@ -6374,7 +6374,7 @@ unsafe fn register_classes() {
         .is_null()
     {
         php_event_add_property(
-            &raw mut event_buffer_properties,
+            event_buffer_properties.as_ptr(),
             (*(&raw const event_buffer_property_entries
                 as *const php_event_property_entry_t)
                 .offset(i_1 as isize))
@@ -6415,7 +6415,7 @@ unsafe fn register_classes() {
     zend_hash_add_ptr(
         &raw mut classes,
         (*ce).name as *mut zend_string,
-        &raw mut event_buffer_properties as *mut ::core::ffi::c_void,
+        event_buffer_properties.as_ptr() as *mut ::core::ffi::c_void,
     );
     let mut tmp_ce_4: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -6730,7 +6730,7 @@ unsafe fn register_classes() {
     ce = php_event_listener_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
-        &raw mut event_listener_properties,
+        event_listener_properties.as_ptr(),
         1 as uint32_t,
         Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
@@ -6743,7 +6743,7 @@ unsafe fn register_classes() {
         .is_null()
     {
         php_event_add_property(
-            &raw mut event_listener_properties,
+            event_listener_properties.as_ptr(),
             (*(&raw const event_listener_property_entries
                 as *const php_event_property_entry_t)
                 .offset(i_2 as isize))
@@ -6777,7 +6777,7 @@ unsafe fn register_classes() {
     zend_hash_add_ptr(
         &raw mut classes,
         (*ce).name as *mut zend_string,
-        &raw mut event_listener_properties as *mut ::core::ffi::c_void,
+        event_listener_properties.as_ptr() as *mut ::core::ffi::c_void,
     );
     let mut tmp_ce_6: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -7560,7 +7560,7 @@ unsafe fn register_classes() {
     ce = php_event_ssl_context_ce.get();
     (*ce).ce_flags |= ZEND_ACC_FINAL as uint32_t;
     _zend_hash_init(
-        &raw mut event_ssl_context_properties,
+        event_ssl_context_properties.as_ptr(),
         2 as uint32_t,
         Some(free_prop_handler),
         1 as ::core::ffi::c_int != 0,
@@ -7573,7 +7573,7 @@ unsafe fn register_classes() {
         .is_null()
     {
         php_event_add_property(
-            &raw mut event_ssl_context_properties,
+            event_ssl_context_properties.as_ptr(),
             (*(&raw const event_ssl_context_property_entries
                 as *const php_event_property_entry_t)
                 .offset(i_3 as isize))
@@ -7614,7 +7614,7 @@ unsafe fn register_classes() {
     zend_hash_add_ptr(
         &raw mut classes,
         (*ce).name as *mut zend_string,
-        &raw mut event_ssl_context_properties as *mut ::core::ffi::c_void,
+        event_ssl_context_properties.as_ptr() as *mut ::core::ffi::c_void,
     );
     memset(
         &raw mut ce_exception as *mut ::core::ffi::c_void,
@@ -9022,11 +9022,11 @@ pub unsafe fn zm_shutdown_event(
 ) -> zend_result {
     CONF_modules_unload(1 as ::core::ffi::c_int);
     libevent_global_shutdown();
-    zend_hash_destroy(&raw mut event_properties);
-    zend_hash_destroy(&raw mut event_bevent_properties);
-    zend_hash_destroy(&raw mut event_buffer_properties);
-    zend_hash_destroy(&raw mut event_listener_properties);
-    zend_hash_destroy(&raw mut event_ssl_context_properties);
+    zend_hash_destroy(event_properties.as_ptr());
+    zend_hash_destroy(event_bevent_properties.as_ptr());
+    zend_hash_destroy(event_buffer_properties.as_ptr());
+    zend_hash_destroy(event_listener_properties.as_ptr());
+    zend_hash_destroy(event_ssl_context_properties.as_ptr());
     zend_hash_destroy(&raw mut classes);
     return SUCCESS;
 }

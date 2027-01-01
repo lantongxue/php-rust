@@ -187,7 +187,7 @@ use php_zend_helpers::zend_hash_str_update_ptr;
 use php_zend_helpers::zend_hash_str_find_ptr;
 
 pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-static mut mysqlnd_registered_plugins: HashTable = _zend_array {
+static mysqlnd_registered_plugins: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -210,11 +210,11 @@ static mut mysqlnd_registered_plugins: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 static mut mysqlnd_plugins_counter: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
 pub unsafe fn mysqlnd_plugin_subsystem_init() {
     _zend_hash_init(
-        &raw mut mysqlnd_registered_plugins,
+        mysqlnd_registered_plugins.as_ptr(),
         4 as uint32_t,
         None,
         true,
@@ -233,12 +233,12 @@ pub unsafe fn mysqlnd_plugin_end_apply_func(mut el: *mut zval) -> ::core::ffi::c
 }
 pub unsafe fn mysqlnd_plugin_subsystem_end() {
     zend_hash_apply(
-        &raw mut mysqlnd_registered_plugins,
+        mysqlnd_registered_plugins.as_ptr(),
         Some(
             mysqlnd_plugin_end_apply_func,
         ),
     );
-    zend_hash_destroy(&raw mut mysqlnd_registered_plugins);
+    zend_hash_destroy(mysqlnd_registered_plugins.as_ptr());
 }
 
 #[no_mangle]
@@ -248,7 +248,7 @@ pub unsafe extern "C" fn mysqlnd_plugin_register_ex(
     if php_zend_type_core::ptr_is_present(plugin.is_null()) {
         if (*plugin).plugin_api_version == MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint {
             zend_hash_str_update_ptr(
-                &raw mut mysqlnd_registered_plugins,
+                mysqlnd_registered_plugins.as_ptr(),
                 (*plugin).plugin_name,
                 strlen((*plugin).plugin_name),
                 plugin as *mut ::core::ffi::c_void,
@@ -274,7 +274,7 @@ pub unsafe fn mysqlnd_plugin_find(
     name: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
     let mut plugin: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-    plugin = zend_hash_str_find_ptr(&raw mut mysqlnd_registered_plugins, name, strlen(name));
+    plugin = zend_hash_str_find_ptr(mysqlnd_registered_plugins.as_ptr(), name, strlen(name));
     if php_zend_type_core::ptr_is_present(plugin.is_null()) {
         return plugin;
     }
@@ -286,7 +286,7 @@ pub unsafe fn mysqlnd_plugin_apply_with_argument(
 ) {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: ::core::ffi::c_int = 0;
-    let mut __ht: *const HashTable = &raw mut mysqlnd_registered_plugins;
+    let mut __ht: *const HashTable = mysqlnd_registered_plugins.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

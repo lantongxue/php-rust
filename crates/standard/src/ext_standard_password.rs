@@ -420,7 +420,7 @@ use php_zend_helpers::zend_hash_add_ptr;
 
 use php_zend_helpers::zval_get_long;
 
-static mut php_password_algos: zend_array = _zend_array {
+static php_password_algos: php_zend_helpers::SyncCell<zend_array> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -443,7 +443,7 @@ static mut php_password_algos: zend_array = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub unsafe fn php_password_algo_register(
     mut ident: *const ::core::ffi::c_char,
     mut algo: *const php_password_algo,
@@ -453,7 +453,7 @@ pub unsafe fn php_password_algo_register(
             "non-null function pointer",
         )(ident, strlen(ident), true) as *mut zend_string;
     return if !zend_hash_add_ptr(
-            &raw mut php_password_algos,
+            php_password_algos.as_ptr(),
             key as *mut zend_string,
             algo as *mut ::core::ffi::c_void,
         )
@@ -1142,7 +1142,7 @@ pub unsafe fn zm_startup_password(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     _zend_hash_init(
-        &raw mut php_password_algos,
+        php_password_algos.as_ptr(),
         4 as uint32_t,
         Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         true,
@@ -1182,7 +1182,7 @@ pub unsafe fn zm_shutdown_password(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_hash_destroy(&raw mut php_password_algos);
+    zend_hash_destroy(php_password_algos.as_ptr());
     return SUCCESS;
 }
 pub fn php_password_algo_default() -> *const php_password_algo {
@@ -1195,7 +1195,7 @@ pub unsafe fn php_password_algo_find(
     if php_zend_type_core::ptr_is_absent(ident.is_null()) {
         return ::core::ptr::null::<php_password_algo>();
     }
-    tmp = zend_hash_find(&raw mut php_password_algos, ident as *mut zend_string)
+    tmp = zend_hash_find(php_password_algos.as_ptr(), ident as *mut zend_string)
         as *mut zval;
     if php_zend_type_core::ptr_is_absent(tmp.is_null()) || zval_get_type(tmp) as ::core::ffi::c_int != IS_PTR {
         return ::core::ptr::null::<php_password_algo>();
@@ -1912,7 +1912,7 @@ pub unsafe fn zif_password_algos(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __ht: *const HashTable = &raw mut php_password_algos;
+    let mut __ht: *const HashTable = php_password_algos.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

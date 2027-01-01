@@ -917,7 +917,7 @@ unsafe fn zm_globals_ctor_dl_test(
         ::core::mem::size_of::<zend_dl_test_globals>() as size_t,
     );
 }
-pub static mut dl_test_module_entry: zend_module_entry = unsafe {
+pub static dl_test_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -967,9 +967,9 @@ pub static mut dl_test_module_entry: zend_module_entry = unsafe {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub fn get_module() -> *mut zend_module_entry {
-    return &raw mut dl_test_module_entry;
+    return dl_test_module_entry.as_ptr();
 }
 pub const PHP_DL_TEST_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 static arginfo_dl_test_test1: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([

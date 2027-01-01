@@ -170,7 +170,7 @@ use php_zend_helpers::zend_hash_str_add_ptr;
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 
-static mut err_hash: HashTable = _zend_array {
+static err_hash: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -193,7 +193,7 @@ static mut err_hash: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 static err_initializer: php_zend_helpers::SyncStatic<[pdo_sqlstate_info; 266]> = php_zend_helpers::SyncStatic(unsafe {
     [
         pdo_sqlstate_info {
@@ -1308,13 +1308,13 @@ static err_initializer: php_zend_helpers::SyncStatic<[pdo_sqlstate_info; 266]> =
     ]
 });
 pub unsafe fn pdo_sqlstate_fini_error_table() {
-    zend_hash_destroy(&raw mut err_hash);
+    zend_hash_destroy(err_hash.as_ptr());
 }
 pub unsafe fn pdo_sqlstate_init_error_table() {
     let mut i: size_t = 0;
     let mut info: *const pdo_sqlstate_info = ::core::ptr::null::<pdo_sqlstate_info>();
     _zend_hash_init(
-        &raw mut err_hash,
+        err_hash.as_ptr(),
         (::core::mem::size_of::<[pdo_sqlstate_info; 266]>() as usize)
             .wrapping_div(::core::mem::size_of::<pdo_sqlstate_info>() as usize) as uint32_t,
         None,
@@ -1328,7 +1328,7 @@ pub unsafe fn pdo_sqlstate_init_error_table() {
         info = (&raw const err_initializer as *const pdo_sqlstate_info).offset(i as isize)
             as *const pdo_sqlstate_info;
         zend_hash_str_add_ptr(
-            &raw mut err_hash,
+            err_hash.as_ptr(),
             &raw const (*info).state as *const ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t,
             info as *mut ::core::ffi::c_void,
@@ -1341,7 +1341,7 @@ pub unsafe fn pdo_sqlstate_state_to_description(
 ) -> *const ::core::ffi::c_char {
     let mut info: *const pdo_sqlstate_info = ::core::ptr::null::<pdo_sqlstate_info>();
     info = zend_hash_str_find_ptr(
-        &raw mut err_hash,
+        err_hash.as_ptr(),
         state,
         ::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t,
     ) as *const pdo_sqlstate_info;

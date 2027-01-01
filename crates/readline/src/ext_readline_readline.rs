@@ -313,11 +313,11 @@ static mut _readline_completion: zval = _zval_struct {
     u1: C2RustUnnamed_0 { type_info: 0 },
     u2: C2RustUnnamed { next: 0 },
 };
-static mut _readline_array: zval = _zval_struct {
+static _readline_array: php_zend_helpers::SyncCell<zval> = php_zend_helpers::SyncCell::new(_zval_struct {
     value: _zend_value { lval: 0 },
     u1: C2RustUnnamed_0 { type_info: 0 },
     u2: C2RustUnnamed { next: 0 },
-};
+});
 static php_readline_custom_readline_name: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     ::core::ffi::c_char,
 >() as *mut ::core::ffi::c_char);
@@ -1015,7 +1015,7 @@ unsafe extern "C" fn _readline_command_generator(
     mut text: *const ::core::ffi::c_char,
     mut state: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
-    let mut myht: *mut HashTable = _readline_array.value.arr as *mut HashTable;
+    let mut myht: *mut HashTable = (*_readline_array.as_ptr()).value.arr as *mut HashTable;
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::value_is_zero(state) {
         zend_hash_internal_pointer_reset(myht);
@@ -1089,14 +1089,14 @@ pub unsafe extern "C" fn php_readline_completion_cb(
     if _call_user_function_impl(
         ::core::ptr::null_mut::<zval>(),
         &raw mut _readline_completion,
-        &raw mut _readline_array,
+        _readline_array.as_ptr(),
         3 as uint32_t,
         &raw mut params as *mut zval,
         ::core::ptr::null_mut::<HashTable>(),
     ) as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
-        if zval_get_type(&raw mut _readline_array) as ::core::ffi::c_int == IS_ARRAY {
-            let mut __zv: *mut zval = &raw mut _readline_array;
+        if zval_get_type(_readline_array.as_ptr()) as ::core::ffi::c_int == IS_ARRAY {
+            let mut __zv: *mut zval = _readline_array.as_ptr();
             let mut _arr: *mut zend_array = (*__zv).value.arr as *mut zend_array;
             if (zend_gc_refcount(&(*_arr).gc) > 1 as uint32_t)
             {
@@ -1106,7 +1106,7 @@ pub unsafe extern "C" fn php_readline_completion_cb(
                 (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
                 zend_gc_try_delref(&mut (*_arr).gc);
             }
-            if zend_hash_num_elements(&*(_readline_array.value.arr)) != 0 {
+            if zend_hash_num_elements(&*((*_readline_array.as_ptr()).value.arr)) != 0 {
                 matches = rl_completion_matches(
                     text,
                     Some(
@@ -1131,7 +1131,7 @@ pub unsafe extern "C" fn php_readline_completion_cb(
         (&raw mut params as *mut zval).offset(0 as ::core::ffi::c_int as isize)
             as *mut zval,
     );
-    zval_ptr_dtor(&raw mut _readline_array);
+    zval_ptr_dtor(_readline_array.as_ptr());
     return matches;
 }
 pub unsafe fn zif_readline_completion_function(

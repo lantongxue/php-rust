@@ -924,7 +924,7 @@ static mut mdata: *mut pcre2_match_data_8 =
     ::core::ptr::null::<pcre2_match_data_8>() as *mut pcre2_match_data_8;
 static mdata_used: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false);
 static mut pcre2_init_ok: uint8_t = 0 as uint8_t;
-static mut char_tables: HashTable = _zend_array {
+static char_tables: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -947,7 +947,7 @@ static mut char_tables: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 unsafe fn php_pcre_free_char_table(mut data: *mut zval) {
     let mut ptr: *mut ::core::ffi::c_void = (*data).value.ptr;
     if true {
@@ -1260,7 +1260,7 @@ pub unsafe fn zm_globals_ctor_pcre(mut pcre_globals_0: *mut zend_pcre_globals) {
     (*pcre_globals_0).jit = true;
     php_pcre_init_pcre2(1 as uint8_t);
     _zend_hash_init(
-        &raw mut char_tables,
+        char_tables.as_ptr(),
         1 as uint32_t,
         Some(php_pcre_free_char_table),
         true,
@@ -1269,7 +1269,7 @@ pub unsafe fn zm_globals_ctor_pcre(mut pcre_globals_0: *mut zend_pcre_globals) {
 unsafe fn zm_globals_dtor_pcre(mut pcre_globals_0: *mut zend_pcre_globals) {
     zend_hash_destroy(&raw mut (*pcre_globals_0).pcre_cache);
     php_pcre_shutdown_pcre2();
-    zend_hash_destroy(&raw mut char_tables);
+    zend_hash_destroy(char_tables.as_ptr());
 }
 unsafe fn OnUpdateBacktrackLimit(
     mut entry: *mut zend_ini_entry,
@@ -1880,7 +1880,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
     }
     if key != regex {
         tables = zend_hash_find_ptr(
-            &raw mut char_tables,
+            char_tables.as_ptr(),
             basic_globals.ctype_string as *mut zend_string,
         ) as *mut uint8_t;
         if php_zend_type_core::ptr_is_absent(tables.is_null()) {
@@ -1904,7 +1904,7 @@ pub unsafe extern "C" fn pcre_get_compiled_regex_cache_ex(
                 true,
             ) as *mut zend_string;
             zend_hash_add_ptr(
-                &raw mut char_tables,
+                char_tables.as_ptr(),
                 _k as *mut zend_string,
                 tables as *mut ::core::ffi::c_void,
             );

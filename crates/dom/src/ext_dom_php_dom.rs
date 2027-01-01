@@ -1542,7 +1542,7 @@ static mut classes: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-static mut dom_document_prop_handlers: HashTable = _zend_array {
+static dom_document_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1565,8 +1565,8 @@ static mut dom_document_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_xml_document_prop_handlers: HashTable = _zend_array {
+});
+static dom_xml_document_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1589,8 +1589,8 @@ static mut dom_xml_document_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_abstract_base_document_prop_handlers: HashTable = _zend_array {
+});
+static dom_abstract_base_document_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1613,8 +1613,8 @@ static mut dom_abstract_base_document_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_documentfragment_prop_handlers: HashTable = _zend_array {
+});
+static dom_documentfragment_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1637,8 +1637,8 @@ static mut dom_documentfragment_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_documentfragment_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_documentfragment_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1661,8 +1661,8 @@ static mut dom_modern_documentfragment_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_node_prop_handlers: HashTable = _zend_array {
+});
+static dom_node_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1685,8 +1685,8 @@ static mut dom_node_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_node_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_node_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1709,8 +1709,8 @@ static mut dom_modern_node_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_entity_reference_prop_handlers: HashTable = _zend_array {
+});
+static dom_entity_reference_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1733,8 +1733,8 @@ static mut dom_entity_reference_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_entity_reference_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_entity_reference_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1757,8 +1757,8 @@ static mut dom_modern_entity_reference_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_nodelist_prop_handlers: HashTable = _zend_array {
+});
+static dom_nodelist_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1781,8 +1781,8 @@ static mut dom_nodelist_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_namednodemap_prop_handlers: HashTable = _zend_array {
+});
+static dom_namednodemap_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1805,8 +1805,8 @@ static mut dom_namednodemap_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_characterdata_prop_handlers: HashTable = _zend_array {
+});
+static dom_characterdata_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1829,8 +1829,8 @@ static mut dom_characterdata_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_characterdata_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_characterdata_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1853,8 +1853,8 @@ static mut dom_modern_characterdata_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_attr_prop_handlers: HashTable = _zend_array {
+});
+static dom_attr_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1877,8 +1877,8 @@ static mut dom_attr_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_attr_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_attr_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1901,8 +1901,8 @@ static mut dom_modern_attr_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_element_prop_handlers: HashTable = _zend_array {
+});
+static dom_element_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1925,8 +1925,8 @@ static mut dom_element_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_element_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_element_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1949,8 +1949,8 @@ static mut dom_modern_element_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_text_prop_handlers: HashTable = _zend_array {
+});
+static dom_text_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1973,8 +1973,8 @@ static mut dom_text_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_text_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_text_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1997,8 +1997,8 @@ static mut dom_modern_text_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_documenttype_prop_handlers: HashTable = _zend_array {
+});
+static dom_documenttype_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2021,8 +2021,8 @@ static mut dom_documenttype_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_documenttype_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_documenttype_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2045,8 +2045,8 @@ static mut dom_modern_documenttype_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_notation_prop_handlers: HashTable = _zend_array {
+});
+static dom_notation_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2069,8 +2069,8 @@ static mut dom_notation_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_notation_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_notation_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2093,8 +2093,8 @@ static mut dom_modern_notation_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_entity_prop_handlers: HashTable = _zend_array {
+});
+static dom_entity_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2117,8 +2117,8 @@ static mut dom_entity_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_entity_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_entity_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2141,8 +2141,8 @@ static mut dom_modern_entity_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_processinginstruction_prop_handlers: HashTable = _zend_array {
+});
+static dom_processinginstruction_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2165,8 +2165,8 @@ static mut dom_processinginstruction_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_modern_processinginstruction_prop_handlers: HashTable = _zend_array {
+});
+static dom_modern_processinginstruction_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2189,8 +2189,8 @@ static mut dom_modern_processinginstruction_prop_handlers: HashTable = _zend_arr
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_namespace_node_prop_handlers: HashTable = _zend_array {
+});
+static dom_namespace_node_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2213,8 +2213,8 @@ static mut dom_namespace_node_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_token_list_prop_handlers: HashTable = _zend_array {
+});
+static dom_token_list_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2237,8 +2237,8 @@ static mut dom_token_list_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut dom_xpath_prop_handlers: HashTable = _zend_array {
+});
+static dom_xpath_prop_handlers: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -2261,7 +2261,7 @@ static mut dom_xpath_prop_handlers: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub unsafe fn dom_node_is_read_only(mut node: *const xmlNode) -> bool {
     match (*node).type_0 as ::core::ffi::c_uint {
         5 | 6 | 10 | 12 | 14 | 15 | 16 | 17 | 18 => return true_0 != 0,
@@ -3238,7 +3238,7 @@ unsafe fn dom_token_list_new(
         ::core::mem::size_of::<dom_token_list_object>() as size_t,
         class_type,
     ) as *mut dom_token_list_object;
-    (*intern).dom.prop_handler = &raw mut dom_token_list_prop_handlers;
+    (*intern).dom.prop_handler = dom_token_list_prop_handlers.as_ptr();
     zend_object_std_init(&raw mut (*intern).dom.std, class_type);
     object_properties_init(&raw mut (*intern).dom.std, class_type);
     return &raw mut (*intern).dom.std;
@@ -3513,7 +3513,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_node_class_entry).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -3528,7 +3528,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"nodeName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3547,7 +3547,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"nodeValue\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3563,7 +3563,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"nodeType\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3579,7 +3579,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"parentNode\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3595,7 +3595,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"parentElement\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3611,7 +3611,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"childNodes\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3627,7 +3627,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"firstChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3643,7 +3643,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"lastChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3659,7 +3659,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"previousSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3675,7 +3675,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"nextSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3691,7 +3691,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"attributes\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3707,7 +3707,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"isConnected\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3723,7 +3723,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"ownerDocument\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3739,7 +3739,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"namespaceURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3758,7 +3758,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"prefix\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3774,7 +3774,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"localName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3790,7 +3790,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"baseURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3809,7 +3809,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_node_prop_handlers,
+        dom_node_prop_handlers.as_ptr(),
         b"textContent\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3818,7 +3818,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_node_class_entry).name as *mut zend_string,
-        &raw mut dom_node_prop_handlers as *mut ::core::ffi::c_void,
+        dom_node_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_node_class_entry = register_class_Dom_Node();
     (*dom_modern_node_class_entry).c2rust_unnamed_0.create_object = Some(
@@ -3827,7 +3827,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_node_class_entry).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -3842,7 +3842,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"nodeType\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3858,7 +3858,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"nodeName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3874,7 +3874,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"baseURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3890,7 +3890,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"isConnected\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3906,7 +3906,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"ownerDocument\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3922,7 +3922,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"parentNode\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3938,7 +3938,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"parentElement\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3954,7 +3954,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"childNodes\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3970,7 +3970,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"firstChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -3986,7 +3986,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"lastChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4002,7 +4002,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"previousSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4018,7 +4018,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"nextSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4034,7 +4034,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"nodeValue\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4050,7 +4050,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_node_prop_handlers.as_ptr(),
         b"textContent\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4059,7 +4059,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_node_class_entry).name as *mut zend_string,
-        &raw mut dom_modern_node_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_node_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_namespace_node_class_entry.set(register_class_DOMNameSpaceNode());
     (*dom_namespace_node_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -4068,7 +4068,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_namespace_node_class_entry.get()).default_object_handlers = dom_object_namespace_node_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -4083,7 +4083,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"nodeName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4099,7 +4099,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"nodeValue\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4115,7 +4115,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"nodeType\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4131,7 +4131,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"prefix\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4147,7 +4147,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"localName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4163,7 +4163,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"namespaceURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4179,7 +4179,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"isConnected\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4195,7 +4195,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"ownerDocument\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4211,7 +4211,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"parentNode\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4227,7 +4227,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namespace_node_prop_handlers,
+        dom_namespace_node_prop_handlers.as_ptr(),
         b"parentElement\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4236,7 +4236,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_namespace_node_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_namespace_node_prop_handlers as *mut ::core::ffi::c_void,
+        dom_namespace_node_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_namespace_info_class_entry.set(register_class_Dom_NamespaceInfo());
     dom_documentfragment_class_entry.set(register_class_DOMDocumentFragment(
@@ -4249,7 +4249,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_documentfragment_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_documentfragment_prop_handlers,
+        dom_documentfragment_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -4264,7 +4264,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_documentfragment_prop_handlers,
+        dom_documentfragment_prop_handlers.as_ptr(),
         b"firstElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4280,7 +4280,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_documentfragment_prop_handlers,
+        dom_documentfragment_prop_handlers.as_ptr(),
         b"lastElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4296,22 +4296,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_documentfragment_prop_handlers,
+        dom_documentfragment_prop_handlers.as_ptr(),
         b"childElementCount\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_43,
     );
     zend_hash_merge(
-        &raw mut dom_documentfragment_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_documentfragment_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_documentfragment_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_documentfragment_prop_handlers as *mut ::core::ffi::c_void,
+        dom_documentfragment_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_documentfragment_class_entry.set(register_class_Dom_DocumentFragment(
         dom_modern_node_class_entry,
@@ -4323,7 +4323,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_documentfragment_class_entry.get()).default_object_handlers = dom_unset_children_property_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_documentfragment_prop_handlers,
+        dom_modern_documentfragment_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -4338,7 +4338,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documentfragment_prop_handlers,
+        dom_modern_documentfragment_prop_handlers.as_ptr(),
         b"children\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4354,7 +4354,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documentfragment_prop_handlers,
+        dom_modern_documentfragment_prop_handlers.as_ptr(),
         b"firstElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4370,7 +4370,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documentfragment_prop_handlers,
+        dom_modern_documentfragment_prop_handlers.as_ptr(),
         b"lastElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4386,15 +4386,15 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documentfragment_prop_handlers,
+        dom_modern_documentfragment_prop_handlers.as_ptr(),
         b"childElementCount\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_47,
     );
     zend_hash_merge(
-        &raw mut dom_modern_documentfragment_prop_handlers,
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_documentfragment_prop_handlers.as_ptr(),
+        dom_modern_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
@@ -4411,7 +4411,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_documentfragment_prop_handlers,
+        dom_modern_documentfragment_prop_handlers.as_ptr(),
         b"textContent\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4420,7 +4420,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_documentfragment_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_documentfragment_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_documentfragment_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_abstract_base_document_class_entry.set(register_class_Dom_Document(
         dom_modern_node_class_entry,
@@ -4428,7 +4428,7 @@ pub unsafe fn zm_startup_dom(
     ));
     (*dom_abstract_base_document_class_entry.get()).default_object_handlers = dom_unset_children_property_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -4443,7 +4443,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"implementation\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4462,7 +4462,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"URL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4481,7 +4481,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"documentURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4500,7 +4500,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"characterSet\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4519,7 +4519,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"charset\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4538,7 +4538,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"inputEncoding\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4554,7 +4554,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"doctype\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4570,7 +4570,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"documentElement\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4586,7 +4586,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"children\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4602,7 +4602,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"firstElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4618,7 +4618,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"lastElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4634,7 +4634,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"childElementCount\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4653,7 +4653,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"body\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4669,7 +4669,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"head\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4688,15 +4688,15 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         b"title\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_63,
     );
     zend_hash_merge(
-        &raw mut dom_abstract_base_document_prop_handlers,
-        &raw mut dom_modern_node_prop_handlers,
+        dom_abstract_base_document_prop_handlers.as_ptr(),
+        dom_modern_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
@@ -4710,7 +4710,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_document_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -4725,7 +4725,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"doctype\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4741,7 +4741,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"implementation\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4757,7 +4757,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"documentElement\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4773,7 +4773,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"actualEncoding\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4792,7 +4792,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"encoding\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4808,7 +4808,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"xmlEncoding\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4827,7 +4827,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"standalone\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4846,7 +4846,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"xmlStandalone\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4865,7 +4865,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"version\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4884,7 +4884,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"xmlVersion\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4903,7 +4903,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"strictErrorChecking\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4922,7 +4922,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"documentURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4938,7 +4938,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"config\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4957,7 +4957,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"formatOutput\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4976,7 +4976,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"validateOnParse\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -4995,7 +4995,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"resolveExternals\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5014,7 +5014,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"preserveWhiteSpace\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5033,7 +5033,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"recover\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5052,7 +5052,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"substituteEntities\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5068,7 +5068,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"firstElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5084,7 +5084,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"lastElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5100,22 +5100,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_document_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
         b"childElementCount\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_85,
     );
     zend_hash_merge(
-        &raw mut dom_document_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_document_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_document_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_document_prop_handlers as *mut ::core::ffi::c_void,
+        dom_document_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_html_document_class_entry.set(register_class_Dom_HTMLDocument(
         dom_abstract_base_document_class_entry.get(),
@@ -5124,14 +5124,14 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_html_document_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_abstract_base_document_prop_handlers as *mut ::core::ffi::c_void,
+        dom_abstract_base_document_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_xml_document_class_entry.set(register_class_Dom_XMLDocument(
         dom_abstract_base_document_class_entry.get(),
     ));
     (*dom_xml_document_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_xml_document_prop_handlers,
+        dom_xml_document_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -5146,7 +5146,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_xml_document_prop_handlers,
+        dom_xml_document_prop_handlers.as_ptr(),
         b"xmlEncoding\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5165,7 +5165,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_xml_document_prop_handlers,
+        dom_xml_document_prop_handlers.as_ptr(),
         b"xmlStandalone\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5184,7 +5184,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_xml_document_prop_handlers,
+        dom_xml_document_prop_handlers.as_ptr(),
         b"xmlVersion\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5203,22 +5203,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_xml_document_prop_handlers,
+        dom_xml_document_prop_handlers.as_ptr(),
         b"formatOutput\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_89,
     );
     zend_hash_merge(
-        &raw mut dom_xml_document_prop_handlers,
-        &raw mut dom_abstract_base_document_prop_handlers,
+        dom_xml_document_prop_handlers.as_ptr(),
+        dom_abstract_base_document_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_xml_document_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_xml_document_prop_handlers as *mut ::core::ffi::c_void,
+        dom_xml_document_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_nodelist_class_entry.set(register_class_DOMNodeList(
         zend_ce_aggregate,
@@ -5235,7 +5235,7 @@ pub unsafe fn zm_startup_dom(
     )
        ;
     _zend_hash_init(
-        &raw mut dom_nodelist_prop_handlers,
+        dom_nodelist_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -5250,7 +5250,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_nodelist_prop_handlers,
+        dom_nodelist_prop_handlers.as_ptr(),
         b"length\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5259,7 +5259,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_nodelist_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_nodelist_prop_handlers as *mut ::core::ffi::c_void,
+        dom_nodelist_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_nodelist_class_entry.set(register_class_Dom_NodeList(
         zend_ce_aggregate,
@@ -5278,7 +5278,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_nodelist_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_nodelist_prop_handlers as *mut ::core::ffi::c_void,
+        dom_nodelist_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_namednodemap_class_entry.set(register_class_DOMNamedNodeMap(
         zend_ce_aggregate,
@@ -5295,7 +5295,7 @@ pub unsafe fn zm_startup_dom(
     )
        ;
     _zend_hash_init(
-        &raw mut dom_namednodemap_prop_handlers,
+        dom_namednodemap_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -5310,7 +5310,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_namednodemap_prop_handlers,
+        dom_namednodemap_prop_handlers.as_ptr(),
         b"length\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5319,7 +5319,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_namednodemap_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_namednodemap_prop_handlers as *mut ::core::ffi::c_void,
+        dom_namednodemap_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_namednodemap_class_entry.set(register_class_Dom_NamedNodeMap(
         zend_ce_aggregate,
@@ -5338,7 +5338,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_namednodemap_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_namednodemap_prop_handlers as *mut ::core::ffi::c_void,
+        dom_namednodemap_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_dtd_namednodemap_class_entry.set(register_class_Dom_DtdNamedNodeMap(
         zend_ce_aggregate,
@@ -5357,7 +5357,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_dtd_namednodemap_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_namednodemap_prop_handlers as *mut ::core::ffi::c_void,
+        dom_namednodemap_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_html_collection_class_entry.set(register_class_Dom_HTMLCollection(
         zend_ce_aggregate,
@@ -5376,7 +5376,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_html_collection_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_nodelist_prop_handlers as *mut ::core::ffi::c_void,
+        dom_nodelist_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_characterdata_class_entry.set(register_class_DOMCharacterData(
         dom_node_class_entry,
@@ -5388,7 +5388,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_characterdata_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_characterdata_prop_handlers,
+        dom_characterdata_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -5406,7 +5406,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_characterdata_prop_handlers,
+        dom_characterdata_prop_handlers.as_ptr(),
         b"data\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5422,7 +5422,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_characterdata_prop_handlers,
+        dom_characterdata_prop_handlers.as_ptr(),
         b"length\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5438,7 +5438,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_characterdata_prop_handlers,
+        dom_characterdata_prop_handlers.as_ptr(),
         b"previousElementSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5454,22 +5454,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_characterdata_prop_handlers,
+        dom_characterdata_prop_handlers.as_ptr(),
         b"nextElementSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_95,
     );
     zend_hash_merge(
-        &raw mut dom_characterdata_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_characterdata_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_characterdata_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_characterdata_prop_handlers as *mut ::core::ffi::c_void,
+        dom_characterdata_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_characterdata_class_entry.set(register_class_Dom_CharacterData(
         dom_modern_node_class_entry,
@@ -5481,7 +5481,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_characterdata_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_characterdata_prop_handlers,
+        dom_modern_characterdata_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -5499,7 +5499,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_characterdata_prop_handlers,
+        dom_modern_characterdata_prop_handlers.as_ptr(),
         b"data\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5515,7 +5515,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_characterdata_prop_handlers,
+        dom_modern_characterdata_prop_handlers.as_ptr(),
         b"length\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5531,7 +5531,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_characterdata_prop_handlers,
+        dom_modern_characterdata_prop_handlers.as_ptr(),
         b"previousElementSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5547,15 +5547,15 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_characterdata_prop_handlers,
+        dom_modern_characterdata_prop_handlers.as_ptr(),
         b"nextElementSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_99,
     );
     zend_hash_merge(
-        &raw mut dom_modern_characterdata_prop_handlers,
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_characterdata_prop_handlers.as_ptr(),
+        dom_modern_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
@@ -5572,7 +5572,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_characterdata_prop_handlers,
+        dom_modern_characterdata_prop_handlers.as_ptr(),
         b"nodeValue\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5591,7 +5591,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_characterdata_prop_handlers,
+        dom_modern_characterdata_prop_handlers.as_ptr(),
         b"textContent\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5600,7 +5600,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_characterdata_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_characterdata_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_characterdata_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_attr_class_entry.set(register_class_DOMAttr(dom_node_class_entry));
     (*dom_attr_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -5609,7 +5609,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_attr_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_attr_prop_handlers,
+        dom_attr_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -5624,7 +5624,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_attr_prop_handlers,
+        dom_attr_prop_handlers.as_ptr(),
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5640,7 +5640,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_attr_prop_handlers,
+        dom_attr_prop_handlers.as_ptr(),
         b"specified\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5659,7 +5659,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_attr_prop_handlers,
+        dom_attr_prop_handlers.as_ptr(),
         b"value\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5675,7 +5675,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_attr_prop_handlers,
+        dom_attr_prop_handlers.as_ptr(),
         b"ownerElement\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5691,22 +5691,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_attr_prop_handlers,
+        dom_attr_prop_handlers.as_ptr(),
         b"schemaTypeInfo\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_106,
     );
     zend_hash_merge(
-        &raw mut dom_attr_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_attr_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_attr_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_attr_prop_handlers as *mut ::core::ffi::c_void,
+        dom_attr_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_attr_class_entry.set(register_class_Dom_Attr(dom_modern_node_class_entry));
     (*dom_modern_attr_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -5715,7 +5715,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_attr_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -5730,7 +5730,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         b"namespaceURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5746,7 +5746,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         b"prefix\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5762,7 +5762,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         b"localName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5778,7 +5778,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5797,7 +5797,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         b"value\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5813,7 +5813,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         b"ownerElement\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5829,15 +5829,15 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         b"specified\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_113,
     );
     zend_hash_merge(
-        &raw mut dom_modern_attr_prop_handlers,
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
+        dom_modern_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
@@ -5854,7 +5854,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         b"nodeValue\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5873,7 +5873,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_attr_prop_handlers,
+        dom_modern_attr_prop_handlers.as_ptr(),
         b"textContent\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5882,7 +5882,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_attr_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_attr_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_attr_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_element_class_entry.set(register_class_DOMElement(
         dom_node_class_entry,
@@ -5895,7 +5895,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_element_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -5910,7 +5910,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         b"tagName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5929,7 +5929,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         b"className\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5948,7 +5948,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         b"id\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5964,7 +5964,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         b"schemaTypeInfo\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5980,7 +5980,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         b"firstElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -5996,7 +5996,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         b"lastElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6012,7 +6012,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         b"childElementCount\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6028,7 +6028,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         b"previousElementSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6044,22 +6044,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_element_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
         b"nextElementSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_124,
     );
     zend_hash_merge(
-        &raw mut dom_element_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_element_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_element_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_element_prop_handlers as *mut ::core::ffi::c_void,
+        dom_element_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_element_class_entry.set(register_class_Dom_Element(
         dom_modern_node_class_entry,
@@ -6072,7 +6072,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_element_class_entry.get()).default_object_handlers = dom_modern_element_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -6087,7 +6087,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"namespaceURI\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6103,7 +6103,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"prefix\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6119,7 +6119,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"localName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6135,7 +6135,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"tagName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6154,7 +6154,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"id\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6173,7 +6173,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"className\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6189,7 +6189,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"classList\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6205,7 +6205,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"attributes\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6221,7 +6221,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"children\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6237,7 +6237,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"firstElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6253,7 +6253,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"lastElementChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6269,7 +6269,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"childElementCount\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6285,7 +6285,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"previousElementSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6301,7 +6301,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"nextElementSibling\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6320,7 +6320,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"innerHTML\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6339,7 +6339,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"outerHTML\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6358,15 +6358,15 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"substitutedNodeValue\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_141,
     );
     zend_hash_merge(
-        &raw mut dom_modern_element_prop_handlers,
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
+        dom_modern_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
@@ -6383,7 +6383,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_element_prop_handlers,
+        dom_modern_element_prop_handlers.as_ptr(),
         b"textContent\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6392,7 +6392,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_element_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_element_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_element_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_html_element_class_entry.set(register_class_Dom_HTMLElement(
         dom_modern_element_class_entry.get(),
@@ -6405,7 +6405,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_html_element_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_element_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_element_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_text_class_entry.set(register_class_DOMText(dom_characterdata_class_entry.get()));
     (*dom_text_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -6414,7 +6414,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_text_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_text_prop_handlers,
+        dom_text_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -6429,22 +6429,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_text_prop_handlers,
+        dom_text_prop_handlers.as_ptr(),
         b"wholeText\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_143,
     );
     zend_hash_merge(
-        &raw mut dom_text_prop_handlers,
-        &raw mut dom_characterdata_prop_handlers,
+        dom_text_prop_handlers.as_ptr(),
+        dom_characterdata_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_text_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_text_prop_handlers as *mut ::core::ffi::c_void,
+        dom_text_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_text_class_entry.set(register_class_Dom_Text(
         dom_modern_characterdata_class_entry.get(),
@@ -6455,7 +6455,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_text_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_text_prop_handlers,
+        dom_modern_text_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -6470,22 +6470,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_text_prop_handlers,
+        dom_modern_text_prop_handlers.as_ptr(),
         b"wholeText\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_144,
     );
     zend_hash_merge(
-        &raw mut dom_modern_text_prop_handlers,
-        &raw mut dom_modern_characterdata_prop_handlers,
+        dom_modern_text_prop_handlers.as_ptr(),
+        dom_modern_characterdata_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_text_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_text_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_text_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_comment_class_entry.set(register_class_DOMComment(dom_characterdata_class_entry.get()));
     (*dom_comment_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -6496,7 +6496,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_comment_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_characterdata_prop_handlers as *mut ::core::ffi::c_void,
+        dom_characterdata_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_comment_class_entry.set(register_class_Dom_Comment(
         dom_modern_characterdata_class_entry.get(),
@@ -6509,7 +6509,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_comment_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_characterdata_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_characterdata_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_cdatasection_class_entry.set(register_class_DOMCdataSection(dom_text_class_entry.get()));
     (*dom_cdatasection_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -6520,7 +6520,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_cdatasection_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_text_prop_handlers as *mut ::core::ffi::c_void,
+        dom_text_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_cdatasection_class_entry.set(register_class_Dom_CDATASection(
         dom_modern_text_class_entry.get(),
@@ -6533,7 +6533,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_cdatasection_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_text_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_text_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_documenttype_class_entry.set(register_class_DOMDocumentType(dom_node_class_entry));
     (*dom_documenttype_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -6542,7 +6542,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_documenttype_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_documenttype_prop_handlers,
+        dom_documenttype_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -6557,7 +6557,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_documenttype_prop_handlers,
+        dom_documenttype_prop_handlers.as_ptr(),
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6573,7 +6573,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_documenttype_prop_handlers,
+        dom_documenttype_prop_handlers.as_ptr(),
         b"entities\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6589,7 +6589,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_documenttype_prop_handlers,
+        dom_documenttype_prop_handlers.as_ptr(),
         b"notations\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6605,7 +6605,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_documenttype_prop_handlers,
+        dom_documenttype_prop_handlers.as_ptr(),
         b"publicId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6621,7 +6621,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_documenttype_prop_handlers,
+        dom_documenttype_prop_handlers.as_ptr(),
         b"systemId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6637,22 +6637,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_documenttype_prop_handlers,
+        dom_documenttype_prop_handlers.as_ptr(),
         b"internalSubset\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_150,
     );
     zend_hash_merge(
-        &raw mut dom_documenttype_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_documenttype_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_documenttype_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_documenttype_prop_handlers as *mut ::core::ffi::c_void,
+        dom_documenttype_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_documenttype_class_entry.set(register_class_Dom_DocumentType(
         dom_modern_node_class_entry,
@@ -6664,7 +6664,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_documenttype_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_documenttype_prop_handlers,
+        dom_modern_documenttype_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -6679,7 +6679,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documenttype_prop_handlers,
+        dom_modern_documenttype_prop_handlers.as_ptr(),
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6695,7 +6695,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documenttype_prop_handlers,
+        dom_modern_documenttype_prop_handlers.as_ptr(),
         b"entities\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6711,7 +6711,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documenttype_prop_handlers,
+        dom_modern_documenttype_prop_handlers.as_ptr(),
         b"notations\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6727,7 +6727,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documenttype_prop_handlers,
+        dom_modern_documenttype_prop_handlers.as_ptr(),
         b"publicId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6743,7 +6743,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documenttype_prop_handlers,
+        dom_modern_documenttype_prop_handlers.as_ptr(),
         b"systemId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6759,22 +6759,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_documenttype_prop_handlers,
+        dom_modern_documenttype_prop_handlers.as_ptr(),
         b"internalSubset\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_156,
     );
     zend_hash_merge(
-        &raw mut dom_modern_documenttype_prop_handlers,
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_documenttype_prop_handlers.as_ptr(),
+        dom_modern_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_documenttype_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_documenttype_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_documenttype_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_notation_class_entry.set(register_class_DOMNotation(dom_node_class_entry));
     (*dom_notation_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -6783,7 +6783,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_notation_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_notation_prop_handlers,
+        dom_notation_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -6798,7 +6798,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_notation_prop_handlers,
+        dom_notation_prop_handlers.as_ptr(),
         b"publicId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6814,22 +6814,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_notation_prop_handlers,
+        dom_notation_prop_handlers.as_ptr(),
         b"systemId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_158,
     );
     zend_hash_merge(
-        &raw mut dom_notation_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_notation_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_notation_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_notation_prop_handlers as *mut ::core::ffi::c_void,
+        dom_notation_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_notation_class_entry.set(register_class_Dom_Notation(
         dom_modern_node_class_entry,
@@ -6840,7 +6840,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_notation_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_notation_prop_handlers,
+        dom_modern_notation_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -6855,7 +6855,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_notation_prop_handlers,
+        dom_modern_notation_prop_handlers.as_ptr(),
         b"publicId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6871,22 +6871,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_notation_prop_handlers,
+        dom_modern_notation_prop_handlers.as_ptr(),
         b"systemId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_160,
     );
     zend_hash_merge(
-        &raw mut dom_modern_notation_prop_handlers,
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_notation_prop_handlers.as_ptr(),
+        dom_modern_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_notation_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_notation_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_notation_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_entity_class_entry.set(register_class_DOMEntity(dom_node_class_entry));
     (*dom_entity_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -6895,7 +6895,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_entity_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_entity_prop_handlers,
+        dom_entity_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -6910,7 +6910,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_entity_prop_handlers,
+        dom_entity_prop_handlers.as_ptr(),
         b"publicId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6926,7 +6926,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_entity_prop_handlers,
+        dom_entity_prop_handlers.as_ptr(),
         b"systemId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6942,7 +6942,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_entity_prop_handlers,
+        dom_entity_prop_handlers.as_ptr(),
         b"notationName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6958,7 +6958,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_entity_prop_handlers,
+        dom_entity_prop_handlers.as_ptr(),
         b"actualEncoding\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6974,7 +6974,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_entity_prop_handlers,
+        dom_entity_prop_handlers.as_ptr(),
         b"encoding\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -6990,22 +6990,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_entity_prop_handlers,
+        dom_entity_prop_handlers.as_ptr(),
         b"version\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_166,
     );
     zend_hash_merge(
-        &raw mut dom_entity_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_entity_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_entity_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_entity_prop_handlers as *mut ::core::ffi::c_void,
+        dom_entity_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_entity_class_entry.set(register_class_Dom_Entity(
         dom_modern_node_class_entry,
@@ -7016,7 +7016,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_entity_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_entity_prop_handlers,
+        dom_modern_entity_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -7031,7 +7031,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_entity_prop_handlers,
+        dom_modern_entity_prop_handlers.as_ptr(),
         b"publicId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7047,7 +7047,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_entity_prop_handlers,
+        dom_modern_entity_prop_handlers.as_ptr(),
         b"systemId\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7063,22 +7063,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_entity_prop_handlers,
+        dom_modern_entity_prop_handlers.as_ptr(),
         b"notationName\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_169,
     );
     zend_hash_merge(
-        &raw mut dom_modern_entity_prop_handlers,
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_entity_prop_handlers.as_ptr(),
+        dom_modern_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_entity_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_entity_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_entity_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_entityreference_class_entry.set(register_class_DOMEntityReference(
         dom_node_class_entry,
@@ -7089,14 +7089,14 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_entityreference_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_entity_reference_prop_handlers,
+        dom_entity_reference_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
     );
     zend_hash_merge(
-        &raw mut dom_entity_reference_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_entity_reference_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
@@ -7110,7 +7110,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_entity_reference_prop_handlers,
+        dom_entity_reference_prop_handlers.as_ptr(),
         b"firstChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7126,7 +7126,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_entity_reference_prop_handlers,
+        dom_entity_reference_prop_handlers.as_ptr(),
         b"lastChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7142,7 +7142,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_entity_reference_prop_handlers,
+        dom_entity_reference_prop_handlers.as_ptr(),
         b"textContent\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7158,7 +7158,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_entity_reference_prop_handlers,
+        dom_entity_reference_prop_handlers.as_ptr(),
         b"childNodes\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7167,7 +7167,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_entityreference_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_entity_reference_prop_handlers as *mut ::core::ffi::c_void,
+        dom_entity_reference_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_entityreference_class_entry.set(register_class_Dom_EntityReference(
         dom_modern_node_class_entry,
@@ -7178,14 +7178,14 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_entityreference_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_entity_reference_prop_handlers,
+        dom_modern_entity_reference_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
     );
     zend_hash_merge(
-        &raw mut dom_modern_entity_reference_prop_handlers,
-        &raw mut dom_modern_node_prop_handlers,
+        dom_modern_entity_reference_prop_handlers.as_ptr(),
+        dom_modern_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
@@ -7199,7 +7199,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_entity_reference_prop_handlers,
+        dom_modern_entity_reference_prop_handlers.as_ptr(),
         b"firstChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7215,7 +7215,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_entity_reference_prop_handlers,
+        dom_modern_entity_reference_prop_handlers.as_ptr(),
         b"lastChild\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7231,7 +7231,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_entity_reference_prop_handlers,
+        dom_modern_entity_reference_prop_handlers.as_ptr(),
         b"textContent\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7247,7 +7247,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_overwrite_prop_handler(
-        &raw mut dom_modern_entity_reference_prop_handlers,
+        dom_modern_entity_reference_prop_handlers.as_ptr(),
         b"childNodes\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7256,7 +7256,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_entityreference_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_entity_reference_prop_handlers as *mut ::core::ffi::c_void,
+        dom_modern_entity_reference_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_processinginstruction_class_entry.set(register_class_DOMProcessingInstruction(
         dom_node_class_entry,
@@ -7267,7 +7267,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_processinginstruction_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_processinginstruction_prop_handlers,
+        dom_processinginstruction_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -7282,7 +7282,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_processinginstruction_prop_handlers,
+        dom_processinginstruction_prop_handlers.as_ptr(),
         b"target\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7301,22 +7301,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_processinginstruction_prop_handlers,
+        dom_processinginstruction_prop_handlers.as_ptr(),
         b"data\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_179,
     );
     zend_hash_merge(
-        &raw mut dom_processinginstruction_prop_handlers,
-        &raw mut dom_node_prop_handlers,
+        dom_processinginstruction_prop_handlers.as_ptr(),
+        dom_node_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_processinginstruction_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_processinginstruction_prop_handlers as *mut ::core::ffi::c_void,
+        dom_processinginstruction_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_processinginstruction_class_entry.set(register_class_Dom_ProcessingInstruction(
         dom_modern_characterdata_class_entry.get(),
@@ -7327,7 +7327,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_modern_processinginstruction_class_entry.get()).default_object_handlers = dom_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_modern_processinginstruction_prop_handlers,
+        dom_modern_processinginstruction_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -7342,7 +7342,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_processinginstruction_prop_handlers,
+        dom_modern_processinginstruction_prop_handlers.as_ptr(),
         b"target\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7361,22 +7361,22 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_modern_processinginstruction_prop_handlers,
+        dom_modern_processinginstruction_prop_handlers.as_ptr(),
         b"data\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
         &raw const hnd_181,
     );
     zend_hash_merge(
-        &raw mut dom_modern_processinginstruction_prop_handlers,
-        &raw mut dom_modern_characterdata_prop_handlers,
+        dom_modern_processinginstruction_prop_handlers.as_ptr(),
+        dom_modern_characterdata_prop_handlers.as_ptr(),
         None,
         false_0 != 0,
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_processinginstruction_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_modern_processinginstruction_prop_handlers
+        dom_modern_processinginstruction_prop_handlers.as_ptr()
             as *mut ::core::ffi::c_void,
     );
     memcpy(
@@ -7401,7 +7401,7 @@ pub unsafe fn zm_startup_dom(
     );
     (*dom_xpath_class_entry.get()).default_object_handlers = dom_xpath_object_handlers.as_ptr();
     _zend_hash_init(
-        &raw mut dom_xpath_prop_handlers,
+        dom_xpath_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -7416,7 +7416,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_xpath_prop_handlers,
+        dom_xpath_prop_handlers.as_ptr(),
         b"document\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7435,7 +7435,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_xpath_prop_handlers,
+        dom_xpath_prop_handlers.as_ptr(),
         b"registerNodeNamespaces\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7444,7 +7444,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_xpath_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_xpath_prop_handlers as *mut ::core::ffi::c_void,
+        dom_xpath_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_modern_xpath_class_entry.set(register_class_Dom_XPath());
     (*dom_modern_xpath_class_entry.get()).c2rust_unnamed_0.create_object = Some(
@@ -7455,7 +7455,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_modern_xpath_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_xpath_prop_handlers as *mut ::core::ffi::c_void,
+        dom_xpath_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     dom_token_list_class_entry.set(register_class_Dom_TokenList(
         zend_ce_aggregate,
@@ -7472,7 +7472,7 @@ pub unsafe fn zm_startup_dom(
     )
        ;
     _zend_hash_init(
-        &raw mut dom_token_list_prop_handlers,
+        dom_token_list_prop_handlers.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -7487,7 +7487,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_token_list_prop_handlers,
+        dom_token_list_prop_handlers.as_ptr(),
         b"length\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7506,7 +7506,7 @@ pub unsafe fn zm_startup_dom(
         }
     };
     dom_register_prop_handler(
-        &raw mut dom_token_list_prop_handlers,
+        dom_token_list_prop_handlers.as_ptr(),
         b"value\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -7515,7 +7515,7 @@ pub unsafe fn zm_startup_dom(
     zend_hash_add_new_ptr(
         &raw mut classes,
         (*dom_token_list_class_entry.get()).name as *mut zend_string,
-        &raw mut dom_token_list_prop_handlers as *mut ::core::ffi::c_void,
+        dom_token_list_prop_handlers.as_ptr() as *mut ::core::ffi::c_void,
     );
     register_php_dom_symbols(module_number);
     php_libxml_register_export(
@@ -7582,36 +7582,36 @@ pub unsafe fn zm_shutdown_dom(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_hash_destroy(&raw mut dom_document_prop_handlers);
-    zend_hash_destroy(&raw mut dom_abstract_base_document_prop_handlers);
-    zend_hash_destroy(&raw mut dom_xml_document_prop_handlers);
-    zend_hash_destroy(&raw mut dom_documentfragment_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_documentfragment_prop_handlers);
-    zend_hash_destroy(&raw mut dom_node_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_node_prop_handlers);
-    zend_hash_destroy(&raw mut dom_entity_reference_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_entity_reference_prop_handlers);
-    zend_hash_destroy(&raw mut dom_namespace_node_prop_handlers);
-    zend_hash_destroy(&raw mut dom_nodelist_prop_handlers);
-    zend_hash_destroy(&raw mut dom_namednodemap_prop_handlers);
-    zend_hash_destroy(&raw mut dom_characterdata_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_characterdata_prop_handlers);
-    zend_hash_destroy(&raw mut dom_attr_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_attr_prop_handlers);
-    zend_hash_destroy(&raw mut dom_element_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_element_prop_handlers);
-    zend_hash_destroy(&raw mut dom_text_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_text_prop_handlers);
-    zend_hash_destroy(&raw mut dom_documenttype_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_documenttype_prop_handlers);
-    zend_hash_destroy(&raw mut dom_notation_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_notation_prop_handlers);
-    zend_hash_destroy(&raw mut dom_entity_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_entity_prop_handlers);
-    zend_hash_destroy(&raw mut dom_processinginstruction_prop_handlers);
-    zend_hash_destroy(&raw mut dom_modern_processinginstruction_prop_handlers);
-    zend_hash_destroy(&raw mut dom_token_list_prop_handlers);
-    zend_hash_destroy(&raw mut dom_xpath_prop_handlers);
+    zend_hash_destroy(dom_document_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_abstract_base_document_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_xml_document_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_documentfragment_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_documentfragment_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_node_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_node_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_entity_reference_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_entity_reference_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_namespace_node_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_nodelist_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_namednodemap_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_characterdata_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_characterdata_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_attr_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_attr_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_element_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_element_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_text_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_text_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_documenttype_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_documenttype_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_notation_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_notation_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_entity_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_entity_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_processinginstruction_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_modern_processinginstruction_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_token_list_prop_handlers.as_ptr());
+    zend_hash_destroy(dom_xpath_prop_handlers.as_ptr());
     zend_hash_destroy(&raw mut classes);
     return SUCCESS;
 }
@@ -7720,7 +7720,7 @@ pub unsafe fn dom_xpath_objects_new(
     ) as *mut dom_xpath_object;
     php_dom_xpath_callbacks_ctor(&raw mut (*intern).xpath_callbacks);
     (*intern).register_node_ns = true_0 != 0;
-    (*intern).dom.prop_handler = &raw mut dom_xpath_prop_handlers;
+    (*intern).dom.prop_handler = dom_xpath_prop_handlers.as_ptr();
     zend_object_std_init(&raw mut (*intern).dom.std, class_type);
     object_properties_init(&raw mut (*intern).dom.std, class_type);
     return &raw mut (*intern).dom.std;

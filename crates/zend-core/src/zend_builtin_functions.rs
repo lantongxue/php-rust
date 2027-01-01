@@ -852,7 +852,7 @@ pub unsafe fn zm_startup_core(
     zend_standard_class_def = register_class_stdClass() as *mut zend_class_entry;
     return SUCCESS;
 }
-static mut zend_builtin_module: zend_module_entry = {
+static zend_builtin_module: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -882,10 +882,10 @@ static mut zend_builtin_module: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub unsafe fn zend_startup_builtin_functions() -> zend_result {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
-    module = zend_register_module_ex(&raw mut zend_builtin_module, MODULE_PERSISTENT);
+    module = zend_register_module_ex(zend_builtin_module.as_ptr(), MODULE_PERSISTENT);
     executor_globals.current_module = module as *mut _zend_module_entry;
     if crate::zend_type_core::ptr_is_absent(module.is_null()) {
         return FAILURE;

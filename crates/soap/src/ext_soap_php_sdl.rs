@@ -1286,7 +1286,7 @@ pub unsafe extern "C" fn get_encoder_ex(
     mut len: size_t,
 ) -> encodePtr {
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
-    enc = zend_hash_str_find_ptr(&raw mut php_soap_defEnc, nscat, len) as encodePtr;
+    enc = zend_hash_str_find_ptr(php_soap_defEnc.as_ptr(), nscat, len) as encodePtr;
     if php_zend_type_core::ptr_is_present(enc.is_null()) {
         return enc
     } else if php_zend_type_core::ptr_is_present(sdl.is_null()) && php_zend_type_core::ptr_is_present((*sdl).encoders.is_null())

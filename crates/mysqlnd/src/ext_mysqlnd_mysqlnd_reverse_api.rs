@@ -751,7 +751,7 @@ use php_zend_helpers::sys::{strlen};
 
 use php_zend_helpers::zend_hash_str_add_ptr;
 
-static mut mysqlnd_api_ext_ht: HashTable = _zend_array {
+static mysqlnd_api_ext_ht: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -774,24 +774,24 @@ static mut mysqlnd_api_ext_ht: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub unsafe fn mysqlnd_reverse_api_init() {
     _zend_hash_init(
-        &raw mut mysqlnd_api_ext_ht,
+        mysqlnd_api_ext_ht.as_ptr(),
         3 as uint32_t,
         None,
         true,
     );
 }
 pub unsafe fn mysqlnd_reverse_api_end() {
-    zend_hash_destroy(&raw mut mysqlnd_api_ext_ht);
+    zend_hash_destroy(mysqlnd_api_ext_ht.as_ptr());
 }
 pub fn mysqlnd_reverse_api_get_api_list() -> *mut HashTable {
-    return &raw mut mysqlnd_api_ext_ht;
+    return mysqlnd_api_ext_ht.as_ptr();
 }
 pub unsafe fn mysqlnd_reverse_api_register_api(mut apiext: *const MYSQLND_REVERSE_API) {
     zend_hash_str_add_ptr(
-        &raw mut mysqlnd_api_ext_ht,
+        mysqlnd_api_ext_ht.as_ptr(),
         (*(*apiext).module).name,
         strlen((*(*apiext).module).name),
         apiext as *mut ::core::ffi::c_void,

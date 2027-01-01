@@ -1052,7 +1052,7 @@ pub static php_snmp_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_
 pub static php_snmp_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
-static mut php_snmp_properties: HashTable = _zend_array {
+static php_snmp_properties: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1075,7 +1075,7 @@ static mut php_snmp_properties: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub const SNMP_CMD_GET: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
 pub const SNMP_CMD_GETNEXT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
@@ -6113,7 +6113,7 @@ pub unsafe fn php_snmp_read_property(
     >();
     let mut ret: ::core::ffi::c_int = 0;
     obj = php_snmp_fetch_object(object);
-    hnd = zend_hash_find_ptr(&raw mut php_snmp_properties, name as *mut zend_string)
+    hnd = zend_hash_find_ptr(php_snmp_properties.as_ptr(), name as *mut zend_string)
         as *mut php_snmp_prop_handler;
     if php_zend_type_core::ptr_is_present(hnd.is_null()) && (*hnd).read_func.is_some() {
         ret = (*hnd).read_func.expect("non-null function pointer")(obj, rv);
@@ -6141,7 +6141,7 @@ pub unsafe fn php_snmp_write_property(
 ) -> *mut zval {
     let mut obj: *mut php_snmp_object = php_snmp_fetch_object(object);
     let mut hnd: *mut php_snmp_prop_handler = zend_hash_find_ptr(
-        &raw mut php_snmp_properties,
+        php_snmp_properties.as_ptr(),
         name as *mut zend_string,
     ) as *mut php_snmp_prop_handler;
     if php_zend_type_core::ptr_is_present(hnd.is_null()) {
@@ -6210,7 +6210,7 @@ unsafe fn php_snmp_has_property(
         php_snmp_prop_handler,
     >();
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    hnd = zend_hash_find_ptr(&raw mut php_snmp_properties, name as *mut zend_string)
+    hnd = zend_hash_find_ptr(php_snmp_properties.as_ptr(), name as *mut zend_string)
         as *mut php_snmp_prop_handler;
     if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         match has_set_exists {
@@ -6282,7 +6282,7 @@ unsafe fn php_snmp_get_properties(
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     obj = php_snmp_fetch_object(object);
     props = zend_std_get_properties(object);
-    let mut __ht: *const HashTable = &raw mut php_snmp_properties;
+    let mut __ht: *const HashTable = php_snmp_properties.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -6321,7 +6321,7 @@ unsafe fn php_snmp_get_property_ptr_ptr(
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
     let mut hnd: *mut php_snmp_prop_handler = zend_hash_find_ptr(
-        &raw mut php_snmp_properties,
+        php_snmp_properties.as_ptr(),
         name as *mut zend_string,
     ) as *mut php_snmp_prop_handler;
     if php_zend_type_core::ptr_is_absent(hnd.is_null()) {
@@ -6794,7 +6794,7 @@ pub unsafe fn zm_startup_snmp(
         php_snmp_object_free_storage,
     );
     _zend_hash_init(
-        &raw mut php_snmp_properties,
+        php_snmp_properties.as_ptr(),
         0 as uint32_t,
         Some(free_php_snmp_properties),
         true,
@@ -6802,7 +6802,7 @@ pub unsafe fn zm_startup_snmp(
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while !php_snmp_property_entries[i as usize].name.is_null() {
         php_snmp_add_property(
-            &raw mut php_snmp_properties,
+            php_snmp_properties.as_ptr(),
             php_snmp_property_entries[i as usize].name,
             php_snmp_property_entries[i as usize].name_length,
             php_snmp_property_entries[i as usize].read_func,
@@ -6819,7 +6819,7 @@ pub unsafe fn zm_shutdown_snmp(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     snmp_shutdown(b"snmpapp\0" as *const u8 as *const ::core::ffi::c_char);
-    zend_hash_destroy(&raw mut php_snmp_properties);
+    zend_hash_destroy(php_snmp_properties.as_ptr());
     return SUCCESS;
 }
 pub unsafe fn zm_info_snmp(mut zend_module: *mut zend_module_entry) {

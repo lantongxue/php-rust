@@ -693,26 +693,26 @@ static mut str_lch: lexbor_str_t = lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
 };
-static mut str_oklch: lexbor_str_t = lexbor_str_t {
+static str_oklch: php_zend_helpers::SyncCell<lexbor_str_t> = php_zend_helpers::SyncCell::new(lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
-};
+});
 static mut str_lab: lexbor_str_t = lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
 };
-static mut str_oklab: lexbor_str_t = lexbor_str_t {
+static str_oklab: php_zend_helpers::SyncCell<lexbor_str_t> = php_zend_helpers::SyncCell::new(lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
-};
+});
 static mut str_hsl: lexbor_str_t = lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
 };
-static mut str_hsla: lexbor_str_t = lexbor_str_t {
+static str_hsla: php_zend_helpers::SyncCell<lexbor_str_t> = php_zend_helpers::SyncCell::new(lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
-};
+});
 static mut str_hwb: lexbor_str_t = lexbor_str_t {
     data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
     length: 0,
@@ -6225,7 +6225,7 @@ unsafe fn lxb_css_value_color_hsl_sr(
             status = cb
                 .expect(
                     "non-null function pointer",
-                )(str_hsla.data, str_hsla.length, ctx);
+                )((*str_hsla.as_ptr()).data, (*str_hsla.as_ptr()).length, ctx);
         }
         223 => {
             status = cb
@@ -6301,7 +6301,7 @@ unsafe fn lxb_css_value_color_lab_sr(
             status = cb
                 .expect(
                     "non-null function pointer",
-                )(str_oklab.data, str_oklab.length, ctx);
+                )((*str_oklab.as_ptr()).data, (*str_oklab.as_ptr()).length, ctx);
         }
         _ => return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t,
     }
@@ -6372,7 +6372,7 @@ unsafe fn lxb_css_value_color_lch_sr(
             status = cb
                 .expect(
                     "non-null function pointer",
-                )(str_oklch.data, str_oklch.length, ctx);
+                )((*str_oklch.as_ptr()).data, (*str_oklch.as_ptr()).length, ctx);
         }
         _ => return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t,
     }
@@ -6478,31 +6478,31 @@ unsafe fn run_static_initializers() {
         length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     };
-    str_oklch = lexbor_str_t {
+    str_oklch.set(lexbor_str_t {
         data: b"oklch(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
-    };
+    });
     str_lab = lexbor_str_t {
         data: b"lab(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     };
-    str_oklab = lexbor_str_t {
+    str_oklab.set(lexbor_str_t {
         data: b"oklab(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
-    };
+    });
     str_hsl = lexbor_str_t {
         data: b"hsl(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
     };
-    str_hsla = lexbor_str_t {
+    str_hsla.set(lexbor_str_t {
         data: b"hsla(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
-    };
+    });
     str_hwb = lexbor_str_t {
         data: b"hwb(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)

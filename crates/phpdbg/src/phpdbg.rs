@@ -2453,7 +2453,7 @@ pub unsafe fn zif_phpdbg_end_oplog(
         zend_arena_destroy(phpdbg_globals.oplog_arena);
     }
 }
-static mut sapi_phpdbg_module_entry: zend_module_entry = {
+static sapi_phpdbg_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -2494,12 +2494,12 @@ static mut sapi_phpdbg_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 #[inline]
 unsafe fn php_sapi_phpdbg_module_startup(
     mut module: *mut sapi_module_struct,
 ) -> ::core::ffi::c_int {
-    if php_module_startup(module, &raw mut sapi_phpdbg_module_entry)
+    if php_module_startup(module, sapi_phpdbg_module_entry.as_ptr())
         as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return FAILURE as ::core::ffi::c_int;

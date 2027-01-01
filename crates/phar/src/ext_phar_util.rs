@@ -2544,7 +2544,7 @@ pub unsafe fn phar_get_archive(
             } else if phar_globals.manifest_cached as ::core::ffi::c_int != 0
                 && {
                     fd_ptr = zend_hash_str_find_ptr(
-                        &raw mut cached_alias,
+                        cached_alias.as_ptr(),
                         alias,
                         alias_len,
                     ) as *mut phar_archive_data;
@@ -2687,7 +2687,7 @@ pub unsafe fn phar_get_archive(
                         if phar_globals.manifest_cached as ::core::ffi::c_int != 0
                             && {
                                 fd_ptr = zend_hash_str_find_ptr(
-                                    &raw mut cached_alias,
+                                    cached_alias.as_ptr(),
                                     save,
                                     save_len,
                                 ) as *mut phar_archive_data;

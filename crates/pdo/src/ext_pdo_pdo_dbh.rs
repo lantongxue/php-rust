@@ -1182,11 +1182,11 @@ unsafe fn create_driver_specific_pdo_object(
     let mut ce_based_on_called_object: *mut zend_class_entry =
         ::core::ptr::null_mut::<zend_class_entry>();
     ce_based_on_driver_name = zend_hash_str_find_ptr(
-        &raw mut pdo_driver_specific_ce_hash,
+        pdo_driver_specific_ce_hash.as_ptr(),
         (*driver).driver_name,
         (*driver).driver_name_len,
     ) as *mut zend_class_entry;
-    let mut __ht: *const HashTable = &raw mut pdo_driver_specific_ce_hash;
+    let mut __ht: *const HashTable = pdo_driver_specific_ce_hash.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

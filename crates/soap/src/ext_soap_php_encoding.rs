@@ -9787,7 +9787,7 @@ pub unsafe fn encode_add_ns(
     if php_zend_type_core::ptr_is_absent(xmlns.is_null()) {
         let mut prefix: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
         prefix = zend_hash_str_find_ptr(
-            &raw mut php_soap_defEncNs,
+            php_soap_defEncNs.as_ptr(),
             ns as *mut ::core::ffi::c_char,
             strlen(ns),
         ) as *mut xmlChar;
@@ -9979,7 +9979,7 @@ pub unsafe fn encode_finish() {
 #[no_mangle]
 pub unsafe extern "C" fn get_conversion(mut encode: ::core::ffi::c_int) -> encodePtr {
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
-    enc = zend_hash_index_find_ptr(&raw mut php_soap_defEncIndex, encode as zend_ulong)
+    enc = zend_hash_index_find_ptr(php_soap_defEncIndex.as_ptr(), encode as zend_ulong)
         as encodePtr;
     if php_zend_type_core::ptr_is_absent(enc.is_null()) {
         zend_error(

@@ -495,7 +495,7 @@ pub static mut pdo_driver_hash: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-pub static mut pdo_driver_specific_ce_hash: HashTable = _zend_array {
+pub static pdo_driver_specific_ce_hash: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_6 { type_info: 0 },
@@ -518,7 +518,7 @@ pub static mut pdo_driver_specific_ce_hash: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 static le_ppdo: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub unsafe fn php_pdo_list_entry() -> ::core::ffi::c_int {
     return le_ppdo.get();
@@ -676,7 +676,7 @@ pub unsafe extern "C" fn php_pdo_unregister_driver(mut driver: *const pdo_driver
         return;
     }
     zend_hash_str_del(
-        &raw mut pdo_driver_specific_ce_hash,
+        pdo_driver_specific_ce_hash.as_ptr(),
         (*driver).driver_name,
         (*driver).driver_name_len,
     );
@@ -703,7 +703,7 @@ pub unsafe fn php_pdo_register_driver_specific_ce(
         );
     }
     return (if !zend_hash_str_add_ptr(
-        &raw mut pdo_driver_specific_ce_hash,
+        pdo_driver_specific_ce_hash.as_ptr(),
         (*driver).driver_name,
         (*driver).driver_name_len,
         ce as *mut ::core::ffi::c_void,
@@ -986,7 +986,7 @@ pub unsafe fn zm_startup_pdo(
         true,
     );
     _zend_hash_init(
-        &raw mut pdo_driver_specific_ce_hash,
+        pdo_driver_specific_ce_hash.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -1007,7 +1007,7 @@ pub unsafe fn zm_shutdown_pdo(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_hash_destroy(&raw mut pdo_driver_hash);
-    zend_hash_destroy(&raw mut pdo_driver_specific_ce_hash);
+    zend_hash_destroy(pdo_driver_specific_ce_hash.as_ptr());
     pdo_sqlstate_fini_error_table();
     return SUCCESS;
 }

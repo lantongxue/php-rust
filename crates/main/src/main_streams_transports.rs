@@ -422,7 +422,7 @@ pub const STREAM_XPORT_CONNECT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const STREAM_XPORT_BIND: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const STREAM_XPORT_LISTEN: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const STREAM_XPORT_CONNECT_ASYNC: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-static mut xport_hash: HashTable = _zend_array {
+static xport_hash: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -445,10 +445,10 @@ static mut xport_hash: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 #[no_mangle]
 pub extern "C" fn php_stream_xport_get_hash() -> *mut HashTable {
-    return &raw mut xport_hash;
+    return xport_hash.as_ptr();
 }
 pub unsafe fn php_stream_xport_register(
     mut protocol: *const ::core::ffi::c_char,
@@ -460,7 +460,7 @@ pub unsafe fn php_stream_xport_register(
         true,
     ) as *mut zend_string;
     zend_hash_update_ptr(
-        &raw mut xport_hash,
+        xport_hash.as_ptr(),
         str as *mut zend_string,
         ::core::mem::transmute::<php_stream_transport_factory, *mut ::core::ffi::c_void>(factory),
     );
@@ -470,7 +470,7 @@ pub unsafe fn php_stream_xport_register(
 pub unsafe fn php_stream_xport_unregister(
     mut protocol: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    return zend_hash_str_del(&raw mut xport_hash, protocol, strlen(protocol))
+    return zend_hash_str_del(xport_hash.as_ptr(), protocol, strlen(protocol))
         as ::core::ffi::c_int;
 }
 pub unsafe fn _php_stream_xport_create(
@@ -550,7 +550,7 @@ pub unsafe fn _php_stream_xport_create(
     }
     if php_zend_type_core::ptr_is_present(protocol.is_null()) {
         factory = ::core::mem::transmute::<*mut ::core::ffi::c_void, php_stream_transport_factory>(
-            zend_hash_str_find_ptr(&raw mut xport_hash, protocol, n),
+            zend_hash_str_find_ptr(xport_hash.as_ptr(), protocol, n),
         );
         if factory.is_none() {
             let mut wrapper_name: [::core::ffi::c_char; 32] = [0; 32];

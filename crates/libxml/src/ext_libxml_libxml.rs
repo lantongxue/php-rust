@@ -1914,7 +1914,7 @@ use php_zend_helpers::zend_add_function_attribute;
 static php_libxml_initialized: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 static php_libxml_per_request_initialization: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(true_0 != 0);
 static mut php_libxml_default_entity_loader: xmlExternalEntityLoader = None;
-static mut php_libxml_exports: HashTable = _zend_array {
+static php_libxml_exports: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1937,7 +1937,7 @@ static mut php_libxml_exports: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub static mut libxml_globals: zend_libxml_globals = _zend_libxml_globals {
     stream_context: _zval_struct {
         value: _zend_value { lval: 0 },
@@ -3326,7 +3326,7 @@ pub unsafe fn php_libxml_initialize() {
             ),
         );
         _zend_hash_init(
-            &raw mut php_libxml_exports,
+            php_libxml_exports.as_ptr(),
             0 as uint32_t,
             None,
             true,
@@ -3337,7 +3337,7 @@ pub unsafe fn php_libxml_initialize() {
 pub unsafe fn php_libxml_shutdown() {
     if php_libxml_initialized.get() {
         xmlRelaxNGCleanupTypes();
-        zend_hash_destroy(&raw mut php_libxml_exports);
+        zend_hash_destroy(php_libxml_exports.as_ptr());
         xmlSetExternalEntityLoader(php_libxml_default_entity_loader);
         php_libxml_initialized.set(false_0 != 0);
     }
@@ -4173,7 +4173,7 @@ pub unsafe fn php_libxml_register_export(
 ) -> *mut zval {
     php_libxml_initialize();
     return zend_hash_add_ptr(
-        &raw mut php_libxml_exports,
+        php_libxml_exports.as_ptr(),
         (*ce).name as *mut zend_string,
         ::core::mem::transmute::<
             php_libxml_export_node,
@@ -4193,7 +4193,7 @@ pub unsafe fn php_libxml_import_node(mut object: *mut zval) -> xmlNodePtr {
             php_libxml_export_node,
         >(
             zend_hash_find_ptr(
-                &raw mut php_libxml_exports,
+                php_libxml_exports.as_ptr(),
                 (*ce).name as *mut zend_string,
             ),
         );

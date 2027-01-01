@@ -1740,7 +1740,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub static mut php_soap_defEncNs: HashTable = _zend_array {
+pub static php_soap_defEncNs: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1763,8 +1763,8 @@ pub static mut php_soap_defEncNs: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-pub static mut php_soap_defEncIndex: HashTable = _zend_array {
+});
+pub static php_soap_defEncIndex: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1787,8 +1787,8 @@ pub static mut php_soap_defEncIndex: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-pub static mut php_soap_defEnc: HashTable = _zend_array {
+});
+pub static php_soap_defEnc: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -1811,24 +1811,24 @@ pub static mut php_soap_defEnc: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 unsafe fn php_soap_prepare_globals() {
     let mut i: ::core::ffi::c_int = 0;
     let mut enc: *mut encode = ::core::ptr::null_mut::<encode>();
     _zend_hash_init(
-        &raw mut php_soap_defEnc,
+        php_soap_defEnc.as_ptr(),
         0 as uint32_t,
         None,
         true,
     );
     _zend_hash_init(
-        &raw mut php_soap_defEncIndex,
+        php_soap_defEncIndex.as_ptr(),
         0 as uint32_t,
         None,
         true,
     );
     _zend_hash_init(
-        &raw mut php_soap_defEncNs,
+        php_soap_defEncNs.as_ptr(),
         0 as uint32_t,
         None,
         true,
@@ -1873,7 +1873,7 @@ unsafe fn php_soap_prepare_globals() {
                     (*enc).details.type_str,
                 );
                 zend_hash_str_add_ptr(
-                    &raw mut php_soap_defEnc,
+                    php_soap_defEnc.as_ptr(),
                     ns_type,
                     ns_type_len,
                     enc as *mut ::core::ffi::c_void,
@@ -1882,7 +1882,7 @@ unsafe fn php_soap_prepare_globals() {
                 _efree(ns_type as *mut ::core::ffi::c_void);
             } else {
                 zend_hash_str_add_ptr(
-                    &raw mut php_soap_defEnc,
+                    php_soap_defEnc.as_ptr(),
                     (*(&raw mut defaultEncoding as *mut encode).offset(i as isize))
                         .details
                         .type_str,
@@ -1896,7 +1896,7 @@ unsafe fn php_soap_prepare_globals() {
             }
         }
         zend_hash_index_add_ptr(
-            &raw mut php_soap_defEncIndex,
+            php_soap_defEncIndex.as_ptr(),
             (*(&raw mut defaultEncoding as *mut encode).offset(i as isize))
                 .details
                 .type_0 as zend_ulong,
@@ -1911,42 +1911,42 @@ unsafe fn php_soap_prepare_globals() {
         }
     }
     zend_hash_str_add_ptr(
-        &raw mut php_soap_defEncNs,
+        php_soap_defEncNs.as_ptr(),
         XSD_1999_NAMESPACE.as_ptr(),
         (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t)
             .wrapping_sub(1 as size_t),
         XSD_NS_PREFIX.as_ptr() as *mut ::core::ffi::c_void,
     );
     zend_hash_str_add_ptr(
-        &raw mut php_soap_defEncNs,
+        php_soap_defEncNs.as_ptr(),
         XSD_NAMESPACE.as_ptr(),
         (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t)
             .wrapping_sub(1 as size_t),
         XSD_NS_PREFIX.as_ptr() as *mut ::core::ffi::c_void,
     );
     zend_hash_str_add_ptr(
-        &raw mut php_soap_defEncNs,
+        php_soap_defEncNs.as_ptr(),
         XSI_NAMESPACE.as_ptr(),
         (::core::mem::size_of::<[::core::ffi::c_char; 42]>() as size_t)
             .wrapping_sub(1 as size_t),
         XSI_NS_PREFIX.as_ptr() as *mut ::core::ffi::c_void,
     );
     zend_hash_str_add_ptr(
-        &raw mut php_soap_defEncNs,
+        php_soap_defEncNs.as_ptr(),
         XML_NAMESPACE.as_ptr(),
         (::core::mem::size_of::<[::core::ffi::c_char; 37]>() as size_t)
             .wrapping_sub(1 as size_t),
         XML_NS_PREFIX.as_ptr() as *mut ::core::ffi::c_void,
     );
     zend_hash_str_add_ptr(
-        &raw mut php_soap_defEncNs,
+        php_soap_defEncNs.as_ptr(),
         SOAP_1_1_ENC_NAMESPACE.as_ptr(),
         (::core::mem::size_of::<[::core::ffi::c_char; 42]>() as size_t)
             .wrapping_sub(1 as size_t),
         SOAP_1_1_ENC_NS_PREFIX.as_ptr() as *mut ::core::ffi::c_void,
     );
     zend_hash_str_add_ptr(
-        &raw mut php_soap_defEncNs,
+        php_soap_defEncNs.as_ptr(),
         SOAP_1_2_ENC_NAMESPACE.as_ptr(),
         (::core::mem::size_of::<[::core::ffi::c_char; 40]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -1993,9 +1993,9 @@ pub unsafe fn zm_shutdown_soap(
         }
     }
     zend_error_cb = old_error_handler;
-    zend_hash_destroy(&raw mut php_soap_defEnc);
-    zend_hash_destroy(&raw mut php_soap_defEncIndex);
-    zend_hash_destroy(&raw mut php_soap_defEncNs);
+    zend_hash_destroy(php_soap_defEnc.as_ptr());
+    zend_hash_destroy(php_soap_defEncIndex.as_ptr());
+    zend_hash_destroy(php_soap_defEncNs.as_ptr());
     if php_zend_type_core::ptr_is_present(soap_globals.mem_cache.is_null()) {
         zend_hash_destroy(soap_globals.mem_cache);
         free(soap_globals.mem_cache as *mut ::core::ffi::c_void);
@@ -2045,7 +2045,7 @@ pub unsafe fn zm_startup_soap(
     }
     // Round 531: the MINIT runs per request in the harness, but
     // php_soap_prepare_globals() builds the persistent default-
-    // encoding hashes (php_soap_defEnc/Index/Ns) exactly once in
+    // encoding hashes (php_soap_defEnc.get()/Index/Ns) exactly once in
     // C; guard it so re-MINIT does not re-init (leak/overwrite)
     // them. php_soap_init_globals (GINIT) and REGISTER_INI_ENTRIES
     // are stripped: both run Once in the harness INI_INIT, GINIT
@@ -3217,7 +3217,7 @@ pub unsafe fn zim_SoapVar___construct(
         (*__z).value.lval = 999998 as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
     } else if zend_hash_index_exists(
-        &raw mut php_soap_defEncIndex,
+        php_soap_defEncIndex.as_ptr(),
         type_0 as zend_ulong,
     ) {
         let mut __z_0: *mut zval = php_soap_deref(

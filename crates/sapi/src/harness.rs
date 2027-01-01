@@ -731,7 +731,7 @@ const SYSVSHM_MODULE_NUMBER: ::core::ffi::c_int = 59;
 static MODULE_REGISTRY_INIT: Once = Once::new();
 
 static STANDARD_ENTRY_INIT: Once = Once::new();
-static mut STANDARD_ENTRY: *mut c::_zend_module_entry = std::ptr::null_mut();
+static STANDARD_ENTRY: php_zend_helpers::SyncCell<*mut c::_zend_module_entry> = php_zend_helpers::SyncCell::new(std::ptr::null_mut());
 
 fn standard_module_entry() -> *mut c::_zend_module_entry {
     STANDARD_ENTRY_INIT.call_once(|| unsafe {
@@ -773,9 +773,9 @@ fn standard_module_entry() -> *mut c::_zend_module_entry {
             },
         ]));
         module.deps = deps.as_ptr();
-        STANDARD_ENTRY = module as *mut c::_zend_module_entry;
+        STANDARD_ENTRY.set(module as *mut c::_zend_module_entry);
     });
-    unsafe { STANDARD_ENTRY }
+    unsafe { STANDARD_ENTRY.get() }
 }
 
 // Round 19: the real "Core" module entry (Zend/zend.c,
@@ -788,7 +788,7 @@ fn standard_module_entry() -> *mut c::_zend_module_entry {
 // is created once (Box::leak) so its address is stable; registered
 // under "core" in the module registry below.
 static CORE_ENTRY_INIT: Once = Once::new();
-static mut CORE_ENTRY: *mut c::_zend_module_entry = std::ptr::null_mut();
+static CORE_ENTRY: php_zend_helpers::SyncCell<*mut c::_zend_module_entry> = php_zend_helpers::SyncCell::new(std::ptr::null_mut());
 
 fn core_module_entry() -> *mut c::_zend_module_entry {
     CORE_ENTRY_INIT.call_once(|| unsafe {
@@ -808,9 +808,9 @@ fn core_module_entry() -> *mut c::_zend_module_entry {
             mm::zm_info_php_core;
         module.info_func = Some(std::mem::transmute(info_func));
         module.module_number = CORE_MODULE_NUMBER;
-        CORE_ENTRY = module as *mut c::_zend_module_entry;
+        CORE_ENTRY.set(module as *mut c::_zend_module_entry);
     });
-    unsafe { CORE_ENTRY }
+    unsafe { CORE_ENTRY.get() }
 }
 
 // Round 35: the "cli_server" module entry (sapi/cli/php_cli_server.c:491).
@@ -826,7 +826,7 @@ fn core_module_entry() -> *mut c::_zend_module_entry {
 // last). The entry is created once (Box::leak) so its address is
 // stable.
 static CLI_SERVER_ENTRY_INIT: Once = Once::new();
-static mut CLI_SERVER_ENTRY: *mut c::_zend_module_entry = std::ptr::null_mut();
+static CLI_SERVER_ENTRY: php_zend_helpers::SyncCell<*mut c::_zend_module_entry> = php_zend_helpers::SyncCell::new(std::ptr::null_mut());
 
 /// Round 35: cli_server module globals (sapi/cli/php_cli_server.h:26-28):
 /// a single `short color` field. OnUpdateBool writes one bool byte
@@ -894,7 +894,7 @@ unsafe fn zm_info_cli_server(module: *mut c::_zend_module_entry) {
 // registered in phase 1. Registered between zip and redis in
 // CGI mode only (probed oracle php-cgi get_loaded_extensions).
 static CGI_ENTRY_INIT: Once = Once::new();
-static mut CGI_ENTRY: *mut c::_zend_module_entry = std::ptr::null_mut();
+static CGI_ENTRY: php_zend_helpers::SyncCell<*mut c::_zend_module_entry> = php_zend_helpers::SyncCell::new(std::ptr::null_mut());
 
 use self::zm_info_cli_server as zm_info_cgi;
 
@@ -908,9 +908,9 @@ fn cgi_module_entry() -> *mut c::_zend_module_entry {
             zm_info_cgi;
         module.info_func = Some(std::mem::transmute(info_func));
         module.module_number = CGI_MODULE_NUMBER;
-        CGI_ENTRY = module as *mut c::_zend_module_entry;
+        CGI_ENTRY.set(module as *mut c::_zend_module_entry);
     });
-    unsafe { CGI_ENTRY }
+    unsafe { CGI_ENTRY.get() }
 }
 
 fn cli_server_module_entry() -> *mut c::_zend_module_entry {
@@ -923,9 +923,9 @@ fn cli_server_module_entry() -> *mut c::_zend_module_entry {
             zm_info_cli_server;
         module.info_func = Some(std::mem::transmute(info_func));
         module.module_number = CLI_SERVER_MODULE_NUMBER;
-        CLI_SERVER_ENTRY = module as *mut c::_zend_module_entry;
+        CLI_SERVER_ENTRY.set(module as *mut c::_zend_module_entry);
     });
-    unsafe { CLI_SERVER_ENTRY }
+    unsafe { CLI_SERVER_ENTRY.get() }
 }
 
 unsafe fn registry_add(name: &str, module: *mut c::_zend_module_entry) {

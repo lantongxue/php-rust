@@ -851,7 +851,7 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_parameter_attribute;
 
-static mut php_hash_hashtable: HashTable = _zend_array {
+static php_hash_hashtable: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -874,7 +874,7 @@ static mut php_hash_hashtable: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 pub static php_hashcontext_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static php_hashcontext_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -908,7 +908,7 @@ static php_hashcontext_handlers: php_zend_helpers::SyncCell<zend_object_handlers
 pub unsafe extern "C" fn php_hash_fetch_ops(mut algo: *mut zend_string) -> *const php_hash_ops {
     let mut lower: *mut zend_string = zend_string_tolower(algo);
     let mut ops: *const php_hash_ops =
-        zend_hash_find_ptr(&raw mut php_hash_hashtable, lower as *mut zend_string)
+        zend_hash_find_ptr(php_hash_hashtable.as_ptr(), lower as *mut zend_string)
             as *const php_hash_ops;
     zend_string_release(lower as *mut zend_string);
     return ops;
@@ -920,7 +920,7 @@ pub unsafe fn php_hash_register_algo(
     let mut algo_len: size_t = strlen(algo);
     let mut lower: *mut ::core::ffi::c_char = zend_str_tolower_dup(algo, algo_len);
     zend_hash_add_ptr(
-        &raw mut php_hash_hashtable,
+        php_hash_hashtable.as_ptr(),
         zend_string_init_interned.expect("non-null function pointer")(
             lower,
             algo_len,
@@ -2750,7 +2750,7 @@ pub unsafe fn zif_hash_algos(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __ht: *const HashTable = &raw mut php_hash_hashtable;
+    let mut __ht: *const HashTable = php_hash_hashtable.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -2805,7 +2805,7 @@ pub unsafe fn zif_hash_hmac_algos(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __ht: *const HashTable = &raw mut php_hash_hashtable;
+    let mut __ht: *const HashTable = php_hash_hashtable.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -4058,7 +4058,7 @@ pub unsafe fn zm_startup_hash(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     _zend_hash_init(
-        &raw mut php_hash_hashtable,
+        php_hash_hashtable.as_ptr(),
         35 as uint32_t,
         None,
         true,
@@ -4338,7 +4338,7 @@ pub unsafe fn zm_shutdown_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_hash_destroy(&raw mut php_hash_hashtable);
+    zend_hash_destroy(php_hash_hashtable.as_ptr());
     return SUCCESS;
 }
 pub unsafe fn zm_info_hash(mut zend_module: *mut zend_module_entry) {
@@ -4347,7 +4347,7 @@ pub unsafe fn zm_info_hash(mut zend_module: *mut zend_module_entry) {
     let mut s: *mut ::core::ffi::c_char = &raw mut buffer as *mut ::core::ffi::c_char;
     let mut e: *mut ::core::ffi::c_char =
         s.offset(::core::mem::size_of::<[::core::ffi::c_char; 2048]>() as usize as isize);
-    let mut __ht: *const HashTable = &raw mut php_hash_hashtable;
+    let mut __ht: *const HashTable = php_hash_hashtable.as_ptr();
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

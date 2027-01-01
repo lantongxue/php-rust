@@ -1124,10 +1124,10 @@ pub const INTERSECT_COMP_DATA_INTERNAL: ::core::ffi::c_int = 0 as ::core::ffi::c
 pub const INTERSECT_COMP_DATA_USER: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const INTERSECT_COMP_KEY_INTERNAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const INTERSECT_COMP_KEY_USER: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub static mut array_globals: zend_array_globals = _zend_array_globals {
+pub static array_globals: php_zend_helpers::SyncCell<zend_array_globals> = php_zend_helpers::SyncCell::new(_zend_array_globals {
     multisort_func: ::core::ptr::null::<bucket_compare_func_t>() as *mut bucket_compare_func_t,
     compare_deprecation_thrown: false,
-};
+});
 unsafe fn php_array_init_globals(mut array_globals_0: *mut zend_array_globals) {
     memset(
         array_globals_0 as *mut ::core::ffi::c_void,
@@ -1139,7 +1139,7 @@ pub unsafe fn zm_startup_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    php_array_init_globals(&raw mut array_globals);
+    php_array_init_globals(array_globals.as_ptr());
     return SUCCESS;
 }
 pub fn zm_shutdown_array(
@@ -3477,14 +3477,14 @@ unsafe fn php_array_user_compare_unstable(
     if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 2 as ::core::ffi::c_int
         || zval_get_type(&raw mut retval) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
     {
-        if !array_globals.compare_deprecation_thrown {
+        if !(*array_globals.as_ptr()).compare_deprecation_thrown {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_DEPRECATED,
                 b"Returning bool from comparison function is deprecated, return an integer less than, equal to, or greater than zero\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            array_globals.compare_deprecation_thrown = true;
+            (*array_globals.as_ptr()).compare_deprecation_thrown = true;
         }
         if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_FALSE {
             let mut _z1_1: *mut zval =
@@ -3568,7 +3568,7 @@ unsafe fn php_usort(
     };
     old_user_compare_fci = basic_globals.user_compare_fci;
     old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
-    array_globals.compare_deprecation_thrown = false;
+    (*array_globals.as_ptr()).compare_deprecation_thrown = false;
     basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
@@ -3799,14 +3799,14 @@ unsafe fn php_array_user_key_compare_unstable(
     if (zval_get_type(&raw mut retval) as ::core::ffi::c_int == 2 as ::core::ffi::c_int
         || zval_get_type(&raw mut retval) as ::core::ffi::c_int == 3 as ::core::ffi::c_int)
     {
-        if !array_globals.compare_deprecation_thrown {
+        if !(*array_globals.as_ptr()).compare_deprecation_thrown {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_DEPRECATED,
                 b"Returning bool from comparison function is deprecated, return an integer less than, equal to, or greater than zero\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            array_globals.compare_deprecation_thrown = true;
+            (*array_globals.as_ptr()).compare_deprecation_thrown = true;
         }
         if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_FALSE {
             if php_zend_type_core::ptr_is_absent((*s).key.is_null()) {
@@ -18843,7 +18843,7 @@ unsafe fn php_array_intersect_key(
      * inner callback installed (array_user_assoc_nested_compare). */
     old_user_compare_fci = basic_globals.user_compare_fci;
     old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
-    array_globals.compare_deprecation_thrown = false;
+    (*array_globals.as_ptr()).compare_deprecation_thrown = false;
     basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
     if data_compare_type == INTERSECT_COMP_DATA_USER {
         param_spec = b"+f\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -19202,7 +19202,7 @@ unsafe fn php_array_intersect(
     }
     old_user_compare_fci = basic_globals.user_compare_fci;
     old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
-    array_globals.compare_deprecation_thrown = false;
+    (*array_globals.as_ptr()).compare_deprecation_thrown = false;
     basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
     lists = _safe_emalloc(
         arr_argc as size_t,
@@ -19804,7 +19804,7 @@ unsafe fn php_array_diff_key(
      * inner callback installed (array_user_assoc_nested_compare). */
     old_user_compare_fci = basic_globals.user_compare_fci;
     old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
-    array_globals.compare_deprecation_thrown = false;
+    (*array_globals.as_ptr()).compare_deprecation_thrown = false;
     basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
     if data_compare_type == DIFF_COMP_DATA_USER {
         if zend_parse_parameters(
@@ -20171,7 +20171,7 @@ unsafe fn php_array_diff(
     }
     old_user_compare_fci = basic_globals.user_compare_fci;
     old_user_compare_fci_cache = basic_globals.user_compare_fci_cache;
-    array_globals.compare_deprecation_thrown = false;
+    (*array_globals.as_ptr()).compare_deprecation_thrown = false;
     basic_globals.user_compare_fci_cache = empty_fcall_info_cache;
     lists = _safe_emalloc(
         arr_argc as size_t,
@@ -21051,7 +21051,7 @@ pub unsafe fn php_multisort_compare(
     let mut result: zend_long = 0;
     r = 0 as ::core::ffi::c_int;
     loop {
-        result = (*array_globals.multisort_func.offset(r as isize))
+        result = (*(*array_globals.as_ptr()).multisort_func.offset(r as isize))
             .expect("non-null function pointer")(
             ab.offset(r as isize) as *mut Bucket,
             bb.offset(r as isize) as *mut Bucket,
@@ -21284,8 +21284,8 @@ pub unsafe fn zif_array_multisort(
         sort_type as zend_long,
         (sort_order != PHP_SORT_ASC) as ::core::ffi::c_int,
     );
-    let mut old_multisort_func: *mut bucket_compare_func_t = array_globals.multisort_func;
-    array_globals.multisort_func = func;
+    let mut old_multisort_func: *mut bucket_compare_func_t = (*array_globals.as_ptr()).multisort_func;
+    (*array_globals.as_ptr()).multisort_func = func;
     indirect = _safe_emalloc(
         array_size as size_t,
         ::core::mem::size_of::<*mut Bucket>() as size_t,
@@ -21447,7 +21447,7 @@ pub unsafe fn zif_array_multisort(
     _efree(indirect as *mut ::core::ffi::c_void);
     _efree(func as *mut ::core::ffi::c_void);
     _efree(arrays as *mut ::core::ffi::c_void);
-    array_globals.multisort_func = old_multisort_func;
+    (*array_globals.as_ptr()).multisort_func = old_multisort_func;
 }
 pub unsafe fn php_array_pick_keys(
     mut engine: php_random_algo_with_state,

@@ -307,7 +307,7 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 pub const ZEND_OBSERVER_NOT_OBSERVED: *mut ::core::ffi::c_void =
     2 as ::core::ffi::c_int as *mut ::core::ffi::c_void;
-static mut zend_observers_fcall_list: zend_llist = _zend_llist {
+static zend_observers_fcall_list: php_zend_helpers::SyncCell<zend_llist> = php_zend_helpers::SyncCell::new(_zend_llist {
     head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     count: 0,
@@ -315,8 +315,8 @@ static mut zend_observers_fcall_list: zend_llist = _zend_llist {
     dtor: None,
     persistent: 0,
     traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
-};
-static mut zend_observer_function_declared_callbacks: zend_llist = _zend_llist {
+});
+static zend_observer_function_declared_callbacks: php_zend_helpers::SyncCell<zend_llist> = php_zend_helpers::SyncCell::new(_zend_llist {
     head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     count: 0,
@@ -324,8 +324,8 @@ static mut zend_observer_function_declared_callbacks: zend_llist = _zend_llist {
     dtor: None,
     persistent: 0,
     traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
-};
-static mut zend_observer_class_linked_callbacks: zend_llist = _zend_llist {
+});
+static zend_observer_class_linked_callbacks: php_zend_helpers::SyncCell<zend_llist> = php_zend_helpers::SyncCell::new(_zend_llist {
     head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     count: 0,
@@ -333,8 +333,8 @@ static mut zend_observer_class_linked_callbacks: zend_llist = _zend_llist {
     dtor: None,
     persistent: 0,
     traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
-};
-static mut zend_observer_error_callbacks: zend_llist = _zend_llist {
+});
+static zend_observer_error_callbacks: php_zend_helpers::SyncCell<zend_llist> = php_zend_helpers::SyncCell::new(_zend_llist {
     head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     count: 0,
@@ -342,8 +342,8 @@ static mut zend_observer_error_callbacks: zend_llist = _zend_llist {
     dtor: None,
     persistent: 0,
     traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
-};
-static mut zend_observer_fiber_init: zend_llist = _zend_llist {
+});
+static zend_observer_fiber_init: php_zend_helpers::SyncCell<zend_llist> = php_zend_helpers::SyncCell::new(_zend_llist {
     head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     count: 0,
@@ -351,8 +351,8 @@ static mut zend_observer_fiber_init: zend_llist = _zend_llist {
     dtor: None,
     persistent: 0,
     traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
-};
-static mut zend_observer_fiber_switch: zend_llist = _zend_llist {
+});
+static zend_observer_fiber_switch: php_zend_helpers::SyncCell<zend_llist> = php_zend_helpers::SyncCell::new(_zend_llist {
     head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     count: 0,
@@ -360,8 +360,8 @@ static mut zend_observer_fiber_switch: zend_llist = _zend_llist {
     dtor: None,
     persistent: 0,
     traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
-};
-static mut zend_observer_fiber_destroy: zend_llist = _zend_llist {
+});
+static zend_observer_fiber_destroy: php_zend_helpers::SyncCell<zend_llist> = php_zend_helpers::SyncCell::new(_zend_llist {
     head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     count: 0,
@@ -369,7 +369,7 @@ static mut zend_observer_fiber_destroy: zend_llist = _zend_llist {
     dtor: None,
     persistent: 0,
     traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
-};
+});
 #[no_mangle]
 pub static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int = 0;
 #[no_mangle]
@@ -379,49 +379,49 @@ pub static mut zend_observer_function_declared_observed: bool = false;
 pub static mut zend_observer_class_linked_observed: bool = false;
 pub unsafe fn zend_observer_fcall_register(mut init: zend_observer_fcall_init) {
     zend_llist_add_element(
-        &raw mut zend_observers_fcall_list,
+        zend_observers_fcall_list.as_ptr(),
         &raw mut init as *const ::core::ffi::c_void,
     );
 }
 pub unsafe fn zend_observer_startup() {
     zend_llist_init(
-        &raw mut zend_observers_fcall_list,
+        zend_observers_fcall_list.as_ptr(),
         ::core::mem::size_of::<zend_observer_fcall_init>() as size_t,
         None,
         1 as ::core::ffi::c_uchar,
     );
     zend_llist_init(
-        &raw mut zend_observer_function_declared_callbacks,
+        zend_observer_function_declared_callbacks.as_ptr(),
         ::core::mem::size_of::<zend_observer_function_declared_cb>() as size_t,
         None,
         1 as ::core::ffi::c_uchar,
     );
     zend_llist_init(
-        &raw mut zend_observer_class_linked_callbacks,
+        zend_observer_class_linked_callbacks.as_ptr(),
         ::core::mem::size_of::<zend_observer_class_linked_cb>() as size_t,
         None,
         1 as ::core::ffi::c_uchar,
     );
     zend_llist_init(
-        &raw mut zend_observer_error_callbacks,
+        zend_observer_error_callbacks.as_ptr(),
         ::core::mem::size_of::<zend_observer_error_cb>() as size_t,
         None,
         1 as ::core::ffi::c_uchar,
     );
     zend_llist_init(
-        &raw mut zend_observer_fiber_init,
+        zend_observer_fiber_init.as_ptr(),
         ::core::mem::size_of::<zend_observer_fiber_init_handler>() as size_t,
         None,
         1 as ::core::ffi::c_uchar,
     );
     zend_llist_init(
-        &raw mut zend_observer_fiber_switch,
+        zend_observer_fiber_switch.as_ptr(),
         ::core::mem::size_of::<zend_observer_fiber_switch_handler>() as size_t,
         None,
         1 as ::core::ffi::c_uchar,
     );
     zend_llist_init(
-        &raw mut zend_observer_fiber_destroy,
+        zend_observer_fiber_destroy.as_ptr(),
         ::core::mem::size_of::<zend_observer_fiber_destroy_handler>() as size_t,
         None,
         1 as ::core::ffi::c_uchar,
@@ -430,15 +430,15 @@ pub unsafe fn zend_observer_startup() {
     zend_observer_fcall_internal_function_extension = -(1 as ::core::ffi::c_int);
 }
 pub unsafe fn zend_observer_post_startup() {
-    if crate::zend_type_core::value_is_nonzero(zend_observers_fcall_list.count) {
+    if crate::zend_type_core::value_is_nonzero((*zend_observers_fcall_list.as_ptr()).count) {
         zend_observer_fcall_op_array_extension = zend_get_op_array_extension_handles(
             b"Zend Observer\0" as *const u8 as *const ::core::ffi::c_char,
-            zend_observers_fcall_list.count as ::core::ffi::c_int * 2 as ::core::ffi::c_int,
+            (*zend_observers_fcall_list.as_ptr()).count as ::core::ffi::c_int * 2 as ::core::ffi::c_int,
         );
         zend_observer_fcall_internal_function_extension =
             zend_get_internal_function_extension_handles(
                 b"Zend Observer\0" as *const u8 as *const ::core::ffi::c_char,
-                zend_observers_fcall_list.count as ::core::ffi::c_int * 2 as ::core::ffi::c_int,
+                (*zend_observers_fcall_list.as_ptr()).count as ::core::ffi::c_int * 2 as ::core::ffi::c_int,
             );
         zend_vm_set_opcode_handler(&raw mut executor_globals.call_trampoline_op);
         zend_vm_set_opcode_handler(&raw mut executor_globals.exception_op as *mut zend_op);
@@ -523,16 +523,16 @@ pub unsafe fn zend_observer_activate() {
     executor_globals.current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
 }
 pub unsafe fn zend_observer_shutdown() {
-    zend_llist_destroy(&raw mut zend_observers_fcall_list);
-    zend_llist_destroy(&raw mut zend_observer_function_declared_callbacks);
-    zend_llist_destroy(&raw mut zend_observer_class_linked_callbacks);
-    zend_llist_destroy(&raw mut zend_observer_error_callbacks);
-    zend_llist_destroy(&raw mut zend_observer_fiber_init);
-    zend_llist_destroy(&raw mut zend_observer_fiber_switch);
-    zend_llist_destroy(&raw mut zend_observer_fiber_destroy);
+    zend_llist_destroy(zend_observers_fcall_list.as_ptr());
+    zend_llist_destroy(zend_observer_function_declared_callbacks.as_ptr());
+    zend_llist_destroy(zend_observer_class_linked_callbacks.as_ptr());
+    zend_llist_destroy(zend_observer_error_callbacks.as_ptr());
+    zend_llist_destroy(zend_observer_fiber_init.as_ptr());
+    zend_llist_destroy(zend_observer_fiber_switch.as_ptr());
+    zend_llist_destroy(zend_observer_fiber_destroy.as_ptr());
 }
 unsafe fn zend_observer_fcall_install(mut execute_data: *mut zend_execute_data) {
-    let mut list: *mut zend_llist = &raw mut zend_observers_fcall_list;
+    let mut list: *mut zend_llist = zend_observers_fcall_list.as_ptr();
     let mut function: *mut zend_function = (*execute_data).func;
     let mut begin_handlers: *mut zend_observer_fcall_begin_handler =
         ((if (*function).common.run_time_cache__ptr as uintptr_t
@@ -609,7 +609,7 @@ unsafe fn zend_observer_remove_handler(
     mut old_handler: *mut ::core::ffi::c_void,
     mut next_handler: *mut *mut ::core::ffi::c_void,
 ) -> bool {
-    let mut registered_observers: size_t = zend_observers_fcall_list.count;
+    let mut registered_observers: size_t = (*zend_observers_fcall_list.as_ptr()).count;
     let mut last_handler: *mut *mut ::core::ffi::c_void = first_handler
         .offset(registered_observers as isize)
         .offset(-(1 as ::core::ffi::c_int as isize));
@@ -647,7 +647,7 @@ pub unsafe fn zend_observer_add_begin_handler(
     mut function: *mut zend_function,
     mut begin: zend_observer_fcall_begin_handler,
 ) {
-    let mut registered_observers: size_t = zend_observers_fcall_list.count;
+    let mut registered_observers: size_t = (*zend_observers_fcall_list.as_ptr()).count;
     let mut first_handler: *mut zend_observer_fcall_begin_handler =
         ((if (*function).common.run_time_cache__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
@@ -724,7 +724,7 @@ pub unsafe fn zend_observer_remove_begin_handler(
         next as *mut *mut ::core::ffi::c_void,
     ) {
         if *begin_handlers == ZEND_OBSERVER_NOT_OBSERVED {
-            let mut registered_observers: size_t = zend_observers_fcall_list.count;
+            let mut registered_observers: size_t = (*zend_observers_fcall_list.as_ptr()).count;
             if *begin_handlers.offset(registered_observers as isize) == ZEND_OBSERVER_NOT_OBSERVED {
                 *begin_handlers = ZEND_OBSERVER_NONE_OBSERVED;
             }
@@ -737,7 +737,7 @@ pub unsafe fn zend_observer_add_end_handler(
     mut function: *mut zend_function,
     mut end: zend_observer_fcall_end_handler,
 ) {
-    let mut registered_observers: size_t = zend_observers_fcall_list.count;
+    let mut registered_observers: size_t = (*zend_observers_fcall_list.as_ptr()).count;
     let mut begin_handler: *mut *mut ::core::ffi::c_void =
         ((if (*function).common.run_time_cache__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
@@ -781,7 +781,7 @@ pub unsafe fn zend_observer_remove_end_handler(
     mut end: zend_observer_fcall_end_handler,
     mut next: *mut zend_observer_fcall_end_handler,
 ) -> bool {
-    let mut registered_observers: size_t = zend_observers_fcall_list.count;
+    let mut registered_observers: size_t = (*zend_observers_fcall_list.as_ptr()).count;
     let mut begin_handlers: *mut *mut ::core::ffi::c_void =
         ((if (*function).common.run_time_cache__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
@@ -849,7 +849,7 @@ pub unsafe fn zend_observer_fcall_begin_prechecked(
     mut handler: *mut zend_observer_fcall_begin_handler,
 ) {
     let mut possible_handlers_end: *mut zend_observer_fcall_begin_handler =
-        handler.offset(zend_observers_fcall_list.count as isize);
+        handler.offset((*zend_observers_fcall_list.as_ptr()).count as isize);
     if (*handler).is_none() {
         zend_observer_fcall_install(execute_data);
         if zend_observer_handler_is_unobserved(handler) {
@@ -915,7 +915,7 @@ unsafe fn call_end_observers(
                 }) as isize,
             ) as *mut *mut ::core::ffi::c_void as *mut zend_observer_fcall_begin_handler
             as *mut zend_observer_fcall_end_handler)
-            .offset(zend_observers_fcall_list.count as isize);
+            .offset((*zend_observers_fcall_list.as_ptr()).count as isize);
     if (*handler).is_none()
         || *handler
             == ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_observer_fcall_end_handler>(
@@ -925,7 +925,7 @@ unsafe fn call_end_observers(
         return;
     }
     let mut possible_handlers_end: *mut zend_observer_fcall_end_handler =
-        handler.offset(zend_observers_fcall_list.count as isize);
+        handler.offset((*zend_observers_fcall_list.as_ptr()).count as isize);
     loop {
         (*handler).expect("non-null function pointer")(
             execute_data as *mut zend_execute_data,
@@ -963,7 +963,7 @@ pub unsafe fn zend_observer_function_declared_register(
 ) {
     zend_observer_function_declared_observed = true_0 != 0;
     zend_llist_add_element(
-        &raw mut zend_observer_function_declared_callbacks,
+        zend_observer_function_declared_callbacks.as_ptr(),
         &raw mut cb as *const ::core::ffi::c_void,
     );
 }
@@ -974,7 +974,7 @@ pub unsafe fn _zend_observer_function_declared_notify(
     if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_OBSERVER as uint32_t) {
         return;
     }
-    let mut element: *mut zend_llist_element = zend_observer_function_declared_callbacks.head;
+    let mut element: *mut zend_llist_element = (*zend_observer_function_declared_callbacks.as_ptr()).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let mut callback: zend_observer_function_declared_cb = *(&raw mut (*element).data
             as *mut ::core::ffi::c_char
@@ -988,7 +988,7 @@ pub unsafe fn zend_observer_class_linked_register(
 ) {
     zend_observer_class_linked_observed = true_0 != 0;
     zend_llist_add_element(
-        &raw mut zend_observer_class_linked_callbacks,
+        zend_observer_class_linked_callbacks.as_ptr(),
         &raw mut cb as *const ::core::ffi::c_void,
     );
 }
@@ -999,7 +999,7 @@ pub unsafe fn _zend_observer_class_linked_notify(
     if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_IGNORE_OBSERVER as uint32_t) {
         return;
     }
-    let mut element: *mut zend_llist_element = zend_observer_class_linked_callbacks.head;
+    let mut element: *mut zend_llist_element = (*zend_observer_class_linked_callbacks.as_ptr()).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let mut callback: zend_observer_class_linked_cb = *(&raw mut (*element).data
             as *mut ::core::ffi::c_char
@@ -1015,7 +1015,7 @@ pub unsafe fn _zend_observer_error_notify(
     mut error_lineno: uint32_t,
     mut message: *mut zend_string,
 ) {
-    let mut element: *mut zend_llist_element = zend_observer_error_callbacks.head;
+    let mut element: *mut zend_llist_element = (*zend_observer_error_callbacks.as_ptr()).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let mut callback: zend_observer_error_cb =
             *(&raw mut (*element).data as *mut ::core::ffi::c_char as *mut zend_observer_error_cb);
@@ -1027,7 +1027,7 @@ pub unsafe fn zend_observer_fiber_init_register(
     mut handler: zend_observer_fiber_init_handler,
 ) {
     zend_llist_add_element(
-        &raw mut zend_observer_fiber_init,
+        zend_observer_fiber_init.as_ptr(),
         &raw mut handler as *const ::core::ffi::c_void,
     );
 }
@@ -1035,7 +1035,7 @@ pub unsafe fn zend_observer_fiber_switch_register(
     mut handler: zend_observer_fiber_switch_handler,
 ) {
     zend_llist_add_element(
-        &raw mut zend_observer_fiber_switch,
+        zend_observer_fiber_switch.as_ptr(),
         &raw mut handler as *const ::core::ffi::c_void,
     );
 }
@@ -1043,7 +1043,7 @@ pub unsafe fn zend_observer_fiber_destroy_register(
     mut handler: zend_observer_fiber_destroy_handler,
 ) {
     zend_llist_add_element(
-        &raw mut zend_observer_fiber_destroy,
+        zend_observer_fiber_destroy.as_ptr(),
         &raw mut handler as *const ::core::ffi::c_void,
     );
 }
@@ -1053,7 +1053,7 @@ pub unsafe fn zend_observer_fiber_init_notify(
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     let mut callback: zend_observer_fiber_init_handler = None;
     (*initializing).top_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
-    element = zend_observer_fiber_init.head;
+    element = (*zend_observer_fiber_init.as_ptr()).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
         callback = *(&raw mut (*element).data as *mut ::core::ffi::c_char
             as *mut zend_observer_fiber_init_handler);
@@ -1072,7 +1072,7 @@ pub unsafe fn zend_observer_fiber_switch_notify(
     {
         zend_observer_fcall_end_all();
     }
-    element = zend_observer_fiber_switch.head;
+    element = (*zend_observer_fiber_switch.as_ptr()).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
         callback = *(&raw mut (*element).data as *mut ::core::ffi::c_char
             as *mut zend_observer_fiber_switch_handler);
@@ -1087,7 +1087,7 @@ pub unsafe fn zend_observer_fiber_destroy_notify(
 ) {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
     let mut callback: zend_observer_fiber_destroy_handler = None;
-    element = zend_observer_fiber_destroy.head;
+    element = (*zend_observer_fiber_destroy.as_ptr()).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
         callback = *(&raw mut (*element).data as *mut ::core::ffi::c_char
             as *mut zend_observer_fiber_destroy_handler);

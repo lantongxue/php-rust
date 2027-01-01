@@ -539,7 +539,7 @@ pub static mut output_globals: zend_output_globals = _zend_output_globals {
 };
 pub static php_output_default_handler_name: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"default output handler\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 
-static mut php_output_handler_aliases: HashTable = _zend_array {
+static php_output_handler_aliases: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -562,8 +562,8 @@ static mut php_output_handler_aliases: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut php_output_handler_conflicts: HashTable = _zend_array {
+});
+static php_output_handler_conflicts: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -586,8 +586,8 @@ static mut php_output_handler_conflicts: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
-static mut php_output_handler_reverse_conflicts: HashTable = _zend_array {
+});
+static php_output_handler_reverse_conflicts: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -610,7 +610,7 @@ static mut php_output_handler_reverse_conflicts: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 #[inline]
 unsafe fn php_output_init_globals(mut G: *mut zend_output_globals) {
     memset(
@@ -673,19 +673,19 @@ unsafe fn reverse_conflict_dtor(mut zv: *mut zval) {
 pub unsafe fn php_output_startup() {
     php_output_init_globals(&raw mut output_globals);
     _zend_hash_init(
-        &raw mut php_output_handler_aliases,
+        php_output_handler_aliases.as_ptr(),
         8 as uint32_t,
         None,
         true,
     );
     _zend_hash_init(
-        &raw mut php_output_handler_conflicts,
+        php_output_handler_conflicts.as_ptr(),
         8 as uint32_t,
         None,
         true,
     );
     _zend_hash_init(
-        &raw mut php_output_handler_reverse_conflicts,
+        php_output_handler_reverse_conflicts.as_ptr(),
         8 as uint32_t,
         Some(reverse_conflict_dtor),
         true,
@@ -700,9 +700,9 @@ pub unsafe fn php_output_shutdown() {
         php_output_stderr,
     )
        ;
-    zend_hash_destroy(&raw mut php_output_handler_aliases);
-    zend_hash_destroy(&raw mut php_output_handler_conflicts);
-    zend_hash_destroy(&raw mut php_output_handler_reverse_conflicts);
+    zend_hash_destroy(php_output_handler_aliases.as_ptr());
+    zend_hash_destroy(php_output_handler_conflicts.as_ptr());
+    zend_hash_destroy(php_output_handler_reverse_conflicts.as_ptr());
 }
 pub unsafe fn php_output_activate() -> ::core::ffi::c_int {
     memset(
@@ -1143,7 +1143,7 @@ pub unsafe fn php_output_handler_start(
         *mut ::core::ffi::c_void,
         php_output_handler_conflict_check_t,
     >(zend_hash_find_ptr(
-        &raw mut php_output_handler_conflicts,
+        php_output_handler_conflicts.as_ptr(),
         (*handler).name as *mut zend_string,
     ));
     if conflict.is_some() {
@@ -1157,7 +1157,7 @@ pub unsafe fn php_output_handler_start(
         }
     }
     rconflicts = zend_hash_find_ptr(
-        &raw mut php_output_handler_reverse_conflicts,
+        php_output_handler_reverse_conflicts.as_ptr(),
         (*handler).name as *mut zend_string,
     ) as *mut HashTable;
     if php_zend_type_core::ptr_is_present(rconflicts.is_null()) {
@@ -1273,7 +1273,7 @@ pub unsafe fn php_output_handler_conflict_register(
         true,
     ) as *mut zend_string;
     zend_hash_update_ptr(
-        &raw mut php_output_handler_conflicts,
+        php_output_handler_conflicts.as_ptr(),
         str as *mut zend_string,
         ::core::mem::transmute::<php_output_handler_conflict_check_t, *mut ::core::ffi::c_void>(
             check_func,
@@ -1288,7 +1288,7 @@ pub unsafe fn php_output_handler_alias(
     mut name_len: size_t,
 ) -> php_output_handler_alias_ctor_t {
     return ::core::mem::transmute::<*mut ::core::ffi::c_void, php_output_handler_alias_ctor_t>(
-        zend_hash_str_find_ptr(&raw mut php_output_handler_aliases, name, name_len),
+        zend_hash_str_find_ptr(php_output_handler_aliases.as_ptr(), name, name_len),
     );
 }
 pub unsafe fn php_output_handler_alias_register(
@@ -1310,7 +1310,7 @@ pub unsafe fn php_output_handler_alias_register(
         true,
     ) as *mut zend_string;
     zend_hash_update_ptr(
-        &raw mut php_output_handler_aliases,
+        php_output_handler_aliases.as_ptr(),
         str as *mut zend_string,
         ::core::mem::transmute::<php_output_handler_alias_ctor_t, *mut ::core::ffi::c_void>(func),
     );

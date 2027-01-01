@@ -517,7 +517,7 @@ pub const FCGI_HASH_TABLE_SIZE: ::core::ffi::c_int = 128 as ::core::ffi::c_int;
 pub const FCGI_HASH_TABLE_MASK: ::core::ffi::c_int = FCGI_HASH_TABLE_SIZE
     - 1 as ::core::ffi::c_int;
 pub const FCGI_HASH_SEG_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-static mut fcgi_mgmt_vars: HashTable = _zend_array {
+static fcgi_mgmt_vars: php_zend_helpers::SyncCell<HashTable> = php_zend_helpers::SyncCell::new(_zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
         u: C2RustUnnamed_5 { type_info: 0 },
@@ -540,7 +540,7 @@ static mut fcgi_mgmt_vars: HashTable = _zend_array {
     nInternalPointer: 0,
     nNextFreeElement: 0,
     pDestructor: None,
-};
+});
 static mut is_initialized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut is_fastcgi: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static in_shutdown: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
@@ -845,7 +845,7 @@ pub unsafe fn fcgi_init() -> ::core::ffi::c_int {
         };
         let mut len: socklen_t = ::core::mem::size_of::<sa_t>() as socklen_t;
         _zend_hash_init(
-            &raw mut fcgi_mgmt_vars,
+            fcgi_mgmt_vars.as_ptr(),
             8 as uint32_t,
             Some(fcgi_free_mgmt_var_cb),
             true,
@@ -883,7 +883,7 @@ pub unsafe fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
 }
 pub unsafe fn fcgi_shutdown() {
     if php_zend_type_core::value_is_nonzero(is_initialized) {
-        zend_hash_destroy(&raw mut fcgi_mgmt_vars);
+        zend_hash_destroy(fcgi_mgmt_vars.as_ptr());
     }
     is_fastcgi = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present(allowed_clients.is_null()) {
@@ -1753,7 +1753,7 @@ unsafe fn fcgi_read_request(
         q = (*req).env.list;
         while php_zend_type_core::ptr_is_present(q.is_null()) {
             value = zend_hash_str_find(
-                &raw mut fcgi_mgmt_vars,
+                fcgi_mgmt_vars.as_ptr(),
                 (*q).var,
                 (*q).var_len as size_t,
             ) as *mut zval;
@@ -2553,7 +2553,7 @@ pub unsafe fn fcgi_set_mgmt_var(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
-    zend_hash_add(&raw mut fcgi_mgmt_vars, key as *mut zend_string, &raw mut zvalue);
+    zend_hash_add(fcgi_mgmt_vars.as_ptr(), key as *mut zend_string, &raw mut zvalue);
     zend_string_release_ex(key as *mut zend_string, true);
 }
 pub unsafe fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
