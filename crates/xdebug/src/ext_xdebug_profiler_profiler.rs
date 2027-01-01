@@ -516,7 +516,7 @@ pub unsafe fn xdebug_profiler_init_if_requested(
     if xdebug_globals.globals.profiler.active {
         return;
     }
-    if php_zend_type_core::flags_any_set(executor_globals.flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN) {
+    if php_zend_type_core::flags_any_set((*executor_globals.as_ptr()).flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN) {
         return;
     }
     if xdebug_lib_start_with_request(XDEBUG_MODE_PROFILING) != 0

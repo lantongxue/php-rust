@@ -561,7 +561,7 @@ unsafe fn OnChangeCallback(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()) {
         if zval_get_type(&raw mut (*assert_globals.as_ptr()).callback) as ::core::ffi::c_int != IS_UNDEF {
             zval_ptr_dtor(&raw mut (*assert_globals.as_ptr()).callback);
             (*assert_globals.as_ptr()).callback.u1.type_info = IS_UNDEF as uint32_t;
@@ -949,7 +949,7 @@ pub unsafe fn zif_assert(
     let mut assertion: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut description_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut description_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    if !(*assert_globals.as_ptr()).active || php_zend_type_core::value_is_nonpositive(executor_globals.assertions) {
+    if !(*assert_globals.as_ptr()).active || php_zend_type_core::value_is_nonpositive((*executor_globals.as_ptr()).assertions) {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     }
@@ -1142,7 +1142,7 @@ pub unsafe fn zif_assert(
             E_ERROR as zend_long,
         );
         if (*assert_globals.as_ptr()).bail {
-            zend_exception_error(executor_globals.exception, E_ERROR);
+            zend_exception_error((*executor_globals.as_ptr()).exception, E_ERROR);
         }
     } else if (*assert_globals.as_ptr()).warning {
         php_error_docref(
@@ -1158,10 +1158,10 @@ pub unsafe fn zif_assert(
         );
     }
     if (*assert_globals.as_ptr()).bail {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-            zend_exception_error(executor_globals.exception, E_WARNING);
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+            zend_exception_error((*executor_globals.as_ptr()).exception, E_WARNING);
         }
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_unwind_exit();
         }
         return;

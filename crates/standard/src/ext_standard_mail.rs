@@ -1152,7 +1152,7 @@ pub unsafe fn php_mail_build_headers(mut headers: *mut HashTable) -> *mut zend_s
                     zend_zval_value_name(val),
                 );
             }
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 smart_str_free(&raw mut s);
                 return ::core::ptr::null_mut::<zend_string>();
             }
@@ -1426,7 +1426,7 @@ pub unsafe fn zif_mail(
         );
     } else if php_zend_type_core::ptr_is_present(headers_ht.is_null()) {
         headers_str = php_mail_build_headers(headers_ht);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
     }
@@ -1698,7 +1698,7 @@ pub unsafe fn php_mail(
         }
         _efree(logline as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         if php_zend_type_core::ptr_is_present(ahdr.is_null()) {
             _efree(ahdr as *mut ::core::ffi::c_void);
         }

@@ -1126,7 +1126,7 @@ pub unsafe fn zif_flock(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -2546,7 +2546,7 @@ pub unsafe fn zif_file(
             } else {
                 loop {
                     let mut windows_eol: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                     {
                         break;
@@ -2599,7 +2599,7 @@ pub unsafe fn zif_file(
                 }
                 14978853949656116236 => {
                     if !(s != e
-                        && (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                        && ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false)
                     {
                         break;
@@ -2608,7 +2608,7 @@ pub unsafe fn zif_file(
                     current_block = 15118692371300437687;
                 }
                 _ => {
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                     {
                         current_block = 14978853949656116236;
@@ -3085,7 +3085,7 @@ pub unsafe fn zif_fclose(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3358,7 +3358,7 @@ pub unsafe fn zif_pclose(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3447,7 +3447,7 @@ pub unsafe fn zif_feof(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3530,7 +3530,7 @@ pub unsafe fn zif_fgets(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3699,7 +3699,7 @@ pub unsafe fn zif_fgetc(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -3954,7 +3954,7 @@ pub unsafe fn zif_fwrite(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -4126,7 +4126,7 @@ pub unsafe fn zif_fflush(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -4203,7 +4203,7 @@ pub unsafe fn zif_rewind(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -4280,7 +4280,7 @@ pub unsafe fn zif_ftell(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -4361,7 +4361,7 @@ pub unsafe fn zif_fseek(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -5130,7 +5130,7 @@ pub unsafe fn zif_fpassthru(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -5589,7 +5589,7 @@ pub unsafe fn zif_fsync(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -5686,7 +5686,7 @@ pub unsafe fn zif_fdatasync(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -5784,7 +5784,7 @@ pub unsafe fn zif_ftruncate(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6219,7 +6219,7 @@ pub unsafe fn zif_fstat(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6717,7 +6717,7 @@ pub unsafe fn zif_fread(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -6874,7 +6874,7 @@ pub unsafe extern "C" fn php_csv_handle_escape_argument(
             b"the $escape parameter must be provided as its default value will change\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return PHP_CSV_ESCAPE_ERROR;
         }
         return '\\' as i32 as ::core::ffi::c_uchar as ::core::ffi::c_int;
@@ -6944,7 +6944,7 @@ pub unsafe fn zif_fputcsv(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -7395,7 +7395,7 @@ pub unsafe fn zif_fgetcsv(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {
@@ -7984,7 +7984,7 @@ pub unsafe extern "C" fn php_fgetcsv(
         let mut hunk_begin: *mut ::core::ffi::c_char =
             ::core::ptr::null_mut::<::core::ffi::c_char>();
         let mut tptr: *mut ::core::ffi::c_char = temp;
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             break;

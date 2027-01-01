@@ -1943,7 +1943,7 @@ unsafe fn ct_eval_func_call_ex(
         return FAILURE;
     }
     let mut prev_execute_data: *mut zend_execute_data =
-        executor_globals.current_execute_data as *mut zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
     let mut execute_data: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut dummy_frame: zend_execute_data = _zend_execute_data {
         opline: ::core::ptr::null::<zend_op>(),
@@ -2001,8 +2001,8 @@ unsafe fn ct_eval_func_call_ex(
         ::core::mem::size_of::<zend_execute_data>() as size_t,
     );
     (*execute_data).prev_execute_data = &raw mut dummy_frame;
-    executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
-    executor_globals.capture_warnings_during_sccp = 1 as ::core::ffi::c_int;
+    (*executor_globals.as_ptr()).current_execute_data = execute_data as *mut _zend_execute_data;
+    (*executor_globals.as_ptr()).capture_warnings_during_sccp = 1 as ::core::ffi::c_int;
     (*execute_data).func = func;
     (*execute_data).This.u2.num_args = num_args;
     i = 0 as uint32_t;
@@ -2039,17 +2039,17 @@ unsafe fn ct_eval_func_call_ex(
         i = i.wrapping_add(1);
     }
     let mut retval: zend_result = SUCCESS;
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zval_ptr_dtor(result as *mut zval);
         zend_clear_exception();
         retval = FAILURE;
-    } else if executor_globals.capture_warnings_during_sccp > 1 as ::core::ffi::c_int {
+    } else if (*executor_globals.as_ptr()).capture_warnings_during_sccp > 1 as ::core::ffi::c_int {
         zval_ptr_dtor(result as *mut zval);
         retval = FAILURE;
     }
-    executor_globals.capture_warnings_during_sccp = 0 as ::core::ffi::c_int;
+    (*executor_globals.as_ptr()).capture_warnings_during_sccp = 0 as ::core::ffi::c_int;
     _efree(execute_data as *mut ::core::ffi::c_void);
-    executor_globals.current_execute_data = prev_execute_data as *mut _zend_execute_data;
+    (*executor_globals.as_ptr()).current_execute_data = prev_execute_data as *mut _zend_execute_data;
     return retval;
 }
 #[inline]
@@ -2112,7 +2112,7 @@ unsafe fn sccp_visit_instr(
             );
             if (*(*(*ctx).scdf.ssa).var_info.offset((*ssa_op).op1_use as isize)).type_0 & MAY_BE_ANY as uint32_t == 0 as uint32_t
             {
-                op1 = &raw mut executor_globals.uninitialized_zval;
+                op1 = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
             }
             if zval_get_type(op1) as ::core::ffi::c_int == BOT as ::core::ffi::c_int {
                 if (*ssa_op).result_def >= 0 as ::core::ffi::c_int {

@@ -2644,7 +2644,7 @@ pub unsafe fn php_explode(
     }
     zend_hash_real_init_packed((*return_value).value.arr as *mut HashTable);
     for (start, end) in ranges {
-        if executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if (*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             return;
@@ -2685,7 +2685,7 @@ pub unsafe fn php_explode_negative_limit(
         u2: C2RustUnnamed { next: 0 },
     };
     for (start, end) in ranges {
-        if executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if (*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             break;
@@ -7806,7 +7806,7 @@ pub unsafe fn zif_substr_replace(
                 tmp_str = _z;
                 let mut tmp_orig_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
                 let mut orig_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     return;
@@ -8889,7 +8889,7 @@ unsafe fn php_strtr_array_ex(
     // match order.
     let input_bytes = ::core::slice::from_raw_parts(str as *const u8, slen);
     loop {
-        if executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if (*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             smart_str_free(&raw mut result);
@@ -12587,7 +12587,7 @@ pub unsafe fn zif_setlocale(
                         {
                             elem = _z;
                             result = try_setlocale_zval(cat, elem);
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                 current_block = 12193022135333303212;
                                 break 's_345;
                             }
@@ -12617,7 +12617,7 @@ pub unsafe fn zif_setlocale(
                     } else {
                         result = try_setlocale_str(cat, *strings.offset(i_0 as isize));
                     }
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         current_block = 12193022135333303212;
                         break;
                     }
@@ -14334,7 +14334,7 @@ pub unsafe fn php_binary_string_shuffle(
             0 as zend_long,
             n_left as zend_long,
         ) as int64_t;
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return php_zend_type_core::value_is_nonzero(false_0);
         }
         if rnd_idx != n_left {
@@ -14613,7 +14613,7 @@ pub unsafe fn zif_str_word_count(
     while offset < end {
         // Check at each original outer-loop iteration, including separators.
         if php_zend_type_core::value_is_nonzero(type_0)
-            && executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            && (*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_uint
         {
             return;
@@ -14785,7 +14785,7 @@ pub unsafe fn zif_str_split(
         // Keep the delayed-OOM check at the same point as the PHP
         // loop: before each full chunk, not before the tail.
         if end - start == width
-            && executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            && (*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_uint
         {
             return;

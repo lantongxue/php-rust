@@ -749,7 +749,7 @@ use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 #[inline(always)]
 unsafe fn zend_forbid_dynamic_call() -> zend_result {
     let mut ex: *mut zend_execute_data =
-        executor_globals.current_execute_data as *mut zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
     if php_zend_type_core::flags_any_set((*ex).This.u1.type_info, ZEND_CALL_DYNAMIC as uint32_t) {
         let mut function_or_method_name: *mut zend_string = get_active_function_or_method_name();
         zend_throw_error(
@@ -2554,7 +2554,7 @@ pub unsafe fn zif_ksort(
 pub unsafe fn php_count_recursive(mut ht: *mut HashTable) -> zend_long {
     let mut cnt: zend_long = 0 as zend_long;
     let mut element: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2568,7 +2568,7 @@ pub unsafe fn php_count_recursive(mut ht: *mut HashTable) -> zend_long {
                 E_WARNING,
                 b"Recursion detected\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            return (if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            return (if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 -(1 as ::core::ffi::c_int)
             } else {
                 0 as ::core::ffi::c_int
@@ -2760,7 +2760,7 @@ pub unsafe fn zif_count(
                 {
                     return;
                 }
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return;
                 }
             }
@@ -5211,7 +5211,7 @@ unsafe fn php_array_walk(
     let mut ht_iter: uint32_t = 0;
     let mut result: zend_result = SUCCESS;
     let mut fci: zend_fcall_info = (*context).fci;
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -5528,7 +5528,7 @@ unsafe fn php_array_walk(
                     &raw mut pos,
                 );
                 zend_hash_move_forward_ex(target_hash, &raw mut pos);
-                (*executor_globals.ht_iterators.offset(ht_iter as isize)).pos = pos;
+                (*(*executor_globals.as_ptr()).ht_iterators.offset(ht_iter as isize)).pos = pos;
                 if php_zend_type_core::value_is_nonzero(recursive as ::core::ffi::c_int)
                     && zval_get_type(&raw mut (*(*zv).value.ref_0).val) as ::core::ffi::c_int
                         == IS_ARRAY
@@ -5636,7 +5636,7 @@ unsafe fn php_array_walk(
             }
             _ => {}
         }
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             break;
         }
     }
@@ -7051,7 +7051,7 @@ unsafe fn php_extract_if_exists(
                                         }
                                         _ => {}
                                     }
-                                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                                         as ::core::ffi::c_long
                                         != 0
                                     {
@@ -7573,7 +7573,7 @@ unsafe fn php_extract_overwrite(
                                 }
                                 _ => {}
                             }
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
@@ -8224,7 +8224,7 @@ unsafe fn php_extract_prefix_if_exists(
                                             }
                                             _ => {}
                                         }
-                                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
@@ -9067,7 +9067,7 @@ unsafe fn php_extract_prefix_same(
                                             }
                                             _ => {}
                                         }
-                                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
@@ -9538,7 +9538,7 @@ unsafe fn php_extract_prefix_all(
                                     }
                                     _ => {}
                                 }
-                                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                                     as ::core::ffi::c_long
                                     != 0
                                 {
@@ -10042,7 +10042,7 @@ unsafe fn php_extract_prefix_invalid(
                                 }
                                 _ => {}
                             }
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
@@ -10924,7 +10924,7 @@ unsafe fn php_compact_var(
             *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
         ) {
             let mut object: *mut zend_object = zend_get_this_object(
-                executor_globals.current_execute_data as *mut zend_execute_data,
+                (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
             );
             if php_zend_type_core::ptr_is_present(object.is_null()) {
                 let mut __z: *mut zval = &raw mut data;
@@ -10945,7 +10945,7 @@ unsafe fn php_compact_var(
                 b"Undefined variable $%S\0" as *const u8 as *const ::core::ffi::c_char,
                 (*entry).value.str_0,
             );
-            return (if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            return (if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 FAILURE as ::core::ffi::c_int
             } else {
                 SUCCESS as ::core::ffi::c_int
@@ -10953,7 +10953,7 @@ unsafe fn php_compact_var(
         }
     } else if zval_get_type(entry) as ::core::ffi::c_int == IS_ARRAY {
         let mut result: zend_result = SUCCESS;
-        if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+        if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -11011,7 +11011,7 @@ unsafe fn php_compact_var(
             pos,
             zend_zval_value_name(entry),
         );
-        return (if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        return (if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             FAILURE as ::core::ffi::c_int
         } else {
             SUCCESS as ::core::ffi::c_int
@@ -11533,7 +11533,7 @@ unsafe fn php_range_process_input(
                     arg_num,
                     arg_name,
                 );
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -11564,7 +11564,7 @@ unsafe fn php_range_process_input(
                         arg_num,
                         arg_name_0,
                     );
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -11869,7 +11869,7 @@ pub unsafe fn zif_range(
                 }
                 start_type = IS_LONG as uint8_t;
             }
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return;
             }
@@ -11885,7 +11885,7 @@ pub unsafe fn zif_range(
                         as *const u8 as *const ::core::ffi::c_char,
                 );
             }
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return;
             }
@@ -12505,7 +12505,7 @@ pub unsafe fn php_array_data_shuffle(
                     n_left as zend_long,
                 ) as int64_t
             },
-            || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
+            || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()),
             |rnd_idx, n_left| {
                 let mut _z1_0: *mut zval = &raw mut temp;
                 let mut _z2_0: *const zval =
@@ -12579,7 +12579,7 @@ pub unsafe fn php_array_data_shuffle(
                     n_left as zend_long,
                 ) as int64_t
             },
-            || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
+            || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()),
             |rnd_idx, n_left| {
                 let mut _z1_0: *mut zval = &raw mut temp;
                 let mut _z2_0: *const zval =
@@ -14955,7 +14955,7 @@ pub unsafe fn php_array_replace_recursive(
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut num_key: zend_ulong = 0;
     let mut ret: ::core::ffi::c_int = 0;
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -18710,7 +18710,7 @@ pub unsafe fn zif_array_unique(
                ,
         )),
     );
-    if !(php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())) {
+    if !(php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())) {
         lastkept = arTmp;
         cmpdata = arTmp.offset(1 as ::core::ffi::c_int as isize);
         while zval_get_type(&raw mut (*cmpdata).b.val) as ::core::ffi::c_int != IS_UNDEF {
@@ -21382,7 +21382,7 @@ pub unsafe fn zif_array_multisort(
                ,
         )),
     );
-    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         i = 0 as uint32_t;
         while i < num_arrays {
             hash = *hashes.offset(i as isize);
@@ -21490,7 +21490,7 @@ pub unsafe fn php_array_pick_keys(
                 0 as zend_long,
                 num_avail.wrapping_sub(1 as uint32_t) as zend_long,
             );
-            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 return php_zend_type_core::value_is_nonzero(false_0);
             }
             let mut __ht: *const HashTable = ht;
@@ -21560,7 +21560,7 @@ pub unsafe fn php_array_pick_keys(
                     0 as zend_long,
                     (*ht).nNumUsed.wrapping_sub(1 as uint32_t) as zend_long,
                 );
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return php_zend_type_core::value_is_nonzero(false_0);
                 }
                 zv = (*ht).c2rust_unnamed.arPacked.offset(randval as isize) as *mut zval
@@ -21579,7 +21579,7 @@ pub unsafe fn php_array_pick_keys(
                     0 as zend_long,
                     (*ht).nNumUsed.wrapping_sub(1 as uint32_t) as zend_long,
                 );
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     return php_zend_type_core::value_is_nonzero(false_0);
                 }
                 b = (*ht).c2rust_unnamed.arData.offset(randval as isize) as *mut Bucket;
@@ -21642,7 +21642,7 @@ pub unsafe fn php_array_pick_keys(
                 max as zend_long,
             )
         },
-        || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
+        || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()),
     ) {
         Ok(picked) => picked,
         Err(crate::array_core::PickError::Exception) => {
@@ -22574,7 +22574,7 @@ pub unsafe fn zif_array_filter(
                 }
                 fci.params = &raw mut args as *mut zval;
                 let mut result: zend_result = zend_call_function(&raw mut fci, &raw mut fci_cache);
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -23657,7 +23657,7 @@ pub unsafe fn zif_array_map(
             };
             k = 0 as uint32_t;
             while k < maxlen {
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     _efree(array_pos as *mut ::core::ffi::c_void);
@@ -24261,7 +24261,7 @@ pub unsafe fn zif_array_chunk(
             str_key = __key;
             entry = _z;
             if zval_get_type(&raw mut chunk) as ::core::ffi::c_int == IS_UNDEF {
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     return;

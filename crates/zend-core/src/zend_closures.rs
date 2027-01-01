@@ -1571,7 +1571,7 @@ unsafe fn zend_closure_call_magic(
     fci.object = (*execute_data).This.value.obj as *mut zend_object;
     fcc.object = fci.object;
     fcc.called_scope =
-        zend_get_called_scope(executor_globals.current_execute_data as *mut zend_execute_data);
+        zend_get_called_scope((*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data);
     zend_call_function(&raw mut fci, &raw mut fcc);
     zval_ptr_dtor(fci.params.offset(1 as ::core::ffi::c_int as isize) as *mut zval);
 }
@@ -3308,10 +3308,10 @@ unsafe fn zend_create_closure_from_callable(
             (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
             // zend_free_trampoline(mptr), inlined from Zend/zend_object_handlers.h:345
             // (same form as round 5's zif_method_exists).
-            if mptr == &raw mut executor_globals.trampoline as *mut zend_function {
-                executor_globals.trampoline.common.attributes =
+            if mptr == &raw mut (*executor_globals.as_ptr()).trampoline as *mut zend_function {
+                (*executor_globals.as_ptr()).trampoline.common.attributes =
                     ::core::ptr::null_mut::<HashTable>();
-                executor_globals.trampoline.common.function_name =
+                (*executor_globals.as_ptr()).trampoline.common.function_name =
                     ::core::ptr::null_mut::<zend_string>();
             } else {
                 _efree(mptr as *mut ::core::ffi::c_void);
@@ -3347,10 +3347,10 @@ unsafe fn zend_create_closure_from_callable(
         call.attributes = (*mptr).common.attributes;
 
         // zend_free_trampoline(mptr), inlined (see above).
-        if mptr == &raw mut executor_globals.trampoline as *mut zend_function {
-            executor_globals.trampoline.common.attributes =
+        if mptr == &raw mut (*executor_globals.as_ptr()).trampoline as *mut zend_function {
+            (*executor_globals.as_ptr()).trampoline.common.attributes =
                 ::core::ptr::null_mut::<HashTable>();
-            executor_globals.trampoline.common.function_name =
+            (*executor_globals.as_ptr()).trampoline.common.function_name =
                 ::core::ptr::null_mut::<zend_string>();
         } else {
             _efree(mptr as *mut ::core::ffi::c_void);
@@ -3598,10 +3598,10 @@ pub unsafe fn zend_closure_from_frame(
         {
             // zend_free_trampoline(mptr), inlined from Zend/zend_object_handlers.h:345
             // (same form as round 5's zif_method_exists).
-            if mptr == &raw mut executor_globals.trampoline as *mut zend_function {
-                executor_globals.trampoline.common.attributes =
+            if mptr == &raw mut (*executor_globals.as_ptr()).trampoline as *mut zend_function {
+                (*executor_globals.as_ptr()).trampoline.common.attributes =
                     ::core::ptr::null_mut::<HashTable>();
-                executor_globals.trampoline.common.function_name =
+                (*executor_globals.as_ptr()).trampoline.common.function_name =
                     ::core::ptr::null_mut::<zend_string>();
             } else {
                 _efree(mptr as *mut ::core::ffi::c_void);
@@ -3638,10 +3638,10 @@ pub unsafe fn zend_closure_from_frame(
         trampoline.attributes = (*mptr).common.attributes;
 
         // zend_free_trampoline(mptr), inlined (see above).
-        if mptr == &raw mut executor_globals.trampoline as *mut zend_function {
-            executor_globals.trampoline.common.attributes =
+        if mptr == &raw mut (*executor_globals.as_ptr()).trampoline as *mut zend_function {
+            (*executor_globals.as_ptr()).trampoline.common.attributes =
                 ::core::ptr::null_mut::<HashTable>();
-            executor_globals.trampoline.common.function_name =
+            (*executor_globals.as_ptr()).trampoline.common.function_name =
                 ::core::ptr::null_mut::<zend_string>();
         } else {
             _efree(mptr as *mut ::core::ffi::c_void);

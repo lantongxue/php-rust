@@ -560,7 +560,7 @@ unsafe fn clean_module_constant(
 }
 pub unsafe fn clean_module_constants(mut module_number: ::core::ffi::c_int) {
     zend_hash_apply_with_argument(
-        executor_globals.zend_constants,
+        (*executor_globals.as_ptr()).zend_constants,
         Some(
             clean_module_constant
                ,
@@ -569,10 +569,10 @@ pub unsafe fn clean_module_constants(mut module_number: ::core::ffi::c_int) {
     );
 }
 pub unsafe fn zend_startup_constants() {
-    executor_globals.zend_constants =
+    (*executor_globals.as_ptr()).zend_constants =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
     _zend_hash_init(
-        executor_globals.zend_constants,
+        (*executor_globals.as_ptr()).zend_constants,
         128 as uint32_t,
         Some(free_zend_constant),
         true,
@@ -581,17 +581,17 @@ pub unsafe fn zend_startup_constants() {
 pub unsafe fn zend_register_standard_constants() {
     register_zend_constants_symbols(0 as ::core::ffi::c_int);
     true_const.set(zend_hash_str_find_ptr(
-        executor_globals.zend_constants,
+        (*executor_globals.as_ptr()).zend_constants,
         b"TRUE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zend_constant);
     false_const.set(zend_hash_str_find_ptr(
-        executor_globals.zend_constants,
+        (*executor_globals.as_ptr()).zend_constants,
         b"FALSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zend_constant);
     null_const.set(zend_hash_str_find_ptr(
-        executor_globals.zend_constants,
+        (*executor_globals.as_ptr()).zend_constants,
         b"NULL\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zend_constant);
@@ -645,7 +645,7 @@ unsafe fn fast_existing_constant(
         }
     }
     zend_hash_str_find_ptr(
-        executor_globals.zend_constants,
+        (*executor_globals.as_ptr()).zend_constants,
         buf.as_ptr() as *const ::core::ffi::c_char,
         name_len,
     ) as *mut zend_constant
@@ -809,7 +809,7 @@ unsafe fn zend_get_halt_offset_constant(
 ) -> *mut zend_constant {
     let mut c: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
     static haltoff: [::core::ffi::c_char; 25] = { const __S: &[u8; 25] = b"__COMPILER_HALT_OFFSET__\0"; let mut __a = [0 as ::core::ffi::c_char; 25]; let mut __i = 0usize; while __i < 25 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    if crate::zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
+    if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null()) {
         return ::core::ptr::null_mut::<zend_constant>();
     } else if crate::zend_type_core::is_halt_offset_name(
         ::core::slice::from_raw_parts(name as *const u8, name_len),
@@ -828,7 +828,7 @@ unsafe fn zend_get_halt_offset_constant(
             false,
         );
         c = zend_hash_find_ptr(
-            executor_globals.zend_constants,
+            (*executor_globals.as_ptr()).zend_constants,
             haltname as *mut zend_string,
         ) as *mut zend_constant;
         zend_string_efree(haltname as *mut zend_string);
@@ -870,7 +870,7 @@ unsafe fn zend_get_constant_str_impl(
     mut name_len: size_t,
 ) -> *mut zend_constant {
     let mut c: *mut zend_constant =
-        zend_hash_str_find_ptr(executor_globals.zend_constants, name, name_len)
+        zend_hash_str_find_ptr((*executor_globals.as_ptr()).zend_constants, name, name_len)
             as *mut zend_constant;
     if crate::zend_type_core::ptr_is_present(c.is_null()) {
         return c;
@@ -893,7 +893,7 @@ pub unsafe fn zend_get_constant_str(
 }
 pub unsafe fn zend_get_constant_ptr(mut name: *mut zend_string) -> *mut zend_constant {
     let mut c: *mut zend_constant =
-        zend_hash_find_ptr(executor_globals.zend_constants, name as *mut zend_string)
+        zend_hash_find_ptr((*executor_globals.as_ptr()).zend_constants, name as *mut zend_string)
             as *mut zend_constant;
     if crate::zend_type_core::ptr_is_present(c.is_null()) {
         return c;
@@ -980,7 +980,7 @@ pub unsafe fn zend_get_class_constant_ex(
         let has_parent = crate::zend_type_core::ptr_is_present(scope.is_null())
             && crate::zend_type_core::ptr_is_present((*scope).c2rust_unnamed.parent.is_null());
         let called = if kind == crate::zend_type_core::ClassConstName::StaticScope {
-            zend_get_called_scope(executor_globals.current_execute_data as *mut zend_execute_data)
+            zend_get_called_scope((*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data)
         } else {
             ::core::ptr::null_mut::<zend_class_entry>()
         };
@@ -1111,7 +1111,7 @@ pub unsafe fn zend_get_class_constant_ex(
                                 (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
                             }
                             if crate::zend_type_core::class_const_deprecated_aborts(
-                                crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
+                                crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()),
                             ) {
                                 current_block = 16840001139917884514;
                             } else {
@@ -1341,7 +1341,7 @@ pub unsafe fn zend_get_constant_ex(
             constant_name_0 as *const ::core::ffi::c_void,
             const_name_len_0.wrapping_add(1 as size_t),
         );
-        c = zend_hash_str_find_ptr(executor_globals.zend_constants, lcname, lcname_len)
+        c = zend_hash_str_find_ptr((*executor_globals.as_ptr()).zend_constants, lcname, lcname_len)
             as *mut zend_constant;
         if use_heap {
             _efree(lcname as *mut ::core::ffi::c_void);
@@ -1374,7 +1374,7 @@ pub unsafe fn zend_get_constant_ex(
             (*c).value.u2.constant_flags |= CONST_RECURSIVE as uint32_t;
             zend_deprecated_constant(c, (*c).name);
             (*c).value.u2.constant_flags &= !CONST_RECURSIVE as uint32_t;
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return ::core::ptr::null_mut::<zval>();
             }
@@ -1504,7 +1504,7 @@ pub unsafe fn zend_register_constant(mut c: *mut zend_constant) -> *mut zend_con
         }
         if len <= 255 {
             let existing = zend_hash_str_find_ptr(
-                executor_globals.zend_constants,
+                (*executor_globals.as_ptr()).zend_constants,
                 buf.as_ptr() as *const ::core::ffi::c_char,
                 len,
             ) as *mut zend_constant;
@@ -1560,7 +1560,7 @@ pub unsafe fn zend_register_constant(mut c: *mut zend_constant) -> *mut zend_con
         !zend_get_special_const(&raw mut (*name).val as *mut ::core::ffi::c_char, (*name).len)
             .is_null(),
     ) || {
-        ret = zend_hash_add_constant(executor_globals.zend_constants, name, c)
+        ret = zend_hash_add_constant((*executor_globals.as_ptr()).zend_constants, name, c)
             as *mut zend_constant;
         crate::zend_type_core::ptr_is_absent(ret.is_null())
     } {

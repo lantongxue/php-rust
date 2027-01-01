@@ -1205,7 +1205,7 @@ unsafe fn pass_errors_by_ref_and_free(
         }
         _ => {}
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return FAILURE;
     }
     return SUCCESS;
@@ -1697,7 +1697,7 @@ pub unsafe fn zim_Uri_WhatWg_InvalidUrlException___construct(
             errors,
         );
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
 }
@@ -1858,7 +1858,7 @@ pub unsafe fn zim_Uri_WhatWg_UrlValidationError___construct(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
         context,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     zend_update_property_ex(
@@ -1868,7 +1868,7 @@ pub unsafe fn zim_Uri_WhatWg_UrlValidationError___construct(
             as *mut zend_string,
         type_0,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     let mut failure_zv: zval = _zval_struct {
@@ -1888,7 +1888,7 @@ pub unsafe fn zim_Uri_WhatWg_UrlValidationError___construct(
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t).wrapping_sub(1 as size_t),
         &raw mut failure_zv,
     );
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
 }
@@ -2420,7 +2420,7 @@ pub unsafe fn zim_Uri_Rfc3986_Uri_withFragment(
     );
 }
 unsafe fn throw_cannot_recompose_uri_to_string(mut object: *mut php_uri_object) {
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         zend_handle_delayed_oom();
@@ -2982,7 +2982,7 @@ unsafe fn uri_unserialize(
         true_0 != 0,
     );
     if php_zend_type_core::ptr_is_absent((*uri_object).uri.is_null()) {
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             return;

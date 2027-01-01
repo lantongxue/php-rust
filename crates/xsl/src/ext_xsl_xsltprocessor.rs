@@ -1717,7 +1717,7 @@ unsafe fn php_xsl_apply_stylesheet(
             (*intern).parameter,
         );
         if (status as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int)
-            && php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
         {
             current_block = 9711488891597386267;
         } else {

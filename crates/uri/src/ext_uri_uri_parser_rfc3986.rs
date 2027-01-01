@@ -546,7 +546,7 @@ static php_uri_parser_rfc3986_memory_manager: php_zend_helpers::SyncStatic<UriMe
 });
 static mm: php_zend_helpers::SyncStatic<*mut UriMemoryManager> = php_zend_helpers::SyncStatic({ &raw const php_uri_parser_rfc3986_memory_manager as *mut UriMemoryManager });
 unsafe fn handle_pending_oom() -> bool {
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         zend_handle_delayed_oom();

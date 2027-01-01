@@ -333,7 +333,7 @@ unsafe fn incomplete_class_get_property(
         (*rv).u1.type_info = _IS_ERROR as uint32_t;
         return rv;
     } else {
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     };
 }
 unsafe fn incomplete_class_write_property(
@@ -358,7 +358,7 @@ unsafe fn incomplete_class_get_property_ptr_ptr(
         object,
         b"modify a property\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    return &raw mut executor_globals.error_zval;
+    return &raw mut (*executor_globals.as_ptr()).error_zval;
 }
 unsafe fn incomplete_class_unset_property(
     mut object: *mut zend_object,

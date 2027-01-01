@@ -718,7 +718,7 @@ unsafe fn php_array_element_dump(
     mut key: *mut zend_string,
     mut level: ::core::ffi::c_int,
 ) {
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -756,7 +756,7 @@ unsafe fn php_object_property_dump(
 ) {
     let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1258,7 +1258,7 @@ unsafe fn zval_array_element_dump(
     mut key: *mut zend_string,
     mut level: ::core::ffi::c_int,
 ) {
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1296,7 +1296,7 @@ unsafe fn zval_object_property_dump(
 ) {
     let mut prop_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -1906,7 +1906,7 @@ pub unsafe fn php_var_export_ex(
     let mut index: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -2143,7 +2143,7 @@ pub unsafe fn php_var_export_ex(
                     (*zobj).gc.u.type_info = php_zend_type_core::TypeInfo::new((*zobj).gc.u.type_info).with_gc_flags_set(1 << 5).bits();
                 }
                 myht = zend_get_properties_for(struc as *mut zval, ZEND_PROP_PURPOSE_VAR_EXPORT);
-                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -2296,7 +2296,7 @@ pub unsafe fn php_var_export_ex(
                                             unmangled_name as *mut zend_string,
                                             php_zend_type_core::value_is_nonzero(false_0),
                                         );
-                                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                             if php_zend_type_core::ptr_is_present(guard.is_null()) {
                                                 *guard &= !ZEND_GUARD_RECURSION_EXPORT as uint32_t;
                                             } else {
@@ -2792,7 +2792,7 @@ unsafe fn php_var_serialize_call_sleep(
     );
     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
     if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF
-        || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+        || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
     {
         zval_ptr_dtor(&raw mut retval);
         return ::core::ptr::null_mut::<HashTable>();
@@ -2821,7 +2821,7 @@ unsafe fn php_var_serialize_call_magic_serialize(
         retval,
     );
     basic_globals.serialize_lock = basic_globals.serialize_lock.wrapping_sub(1);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         zval_ptr_dtor(retval as *mut zval);
         return FAILURE as ::core::ffi::c_int;
     }
@@ -2946,7 +2946,7 @@ unsafe fn php_var_serialize_get_sleep_props(
                 == SUCCESS as ::core::ffi::c_int
             {
                 zend_tmp_string_release(tmp_name);
-            } else if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            } else if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 zend_tmp_string_release(tmp_name);
                 retval = FAILURE as ::core::ffi::c_int;
                 break;
@@ -2965,7 +2965,7 @@ unsafe fn php_var_serialize_get_sleep_props(
                     zend_string_release(priv_name as *mut zend_string);
                 } else {
                     zend_string_release(priv_name as *mut zend_string);
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                         zend_tmp_string_release(tmp_name);
                         retval = FAILURE as ::core::ffi::c_int;
                         break;
@@ -2984,7 +2984,7 @@ unsafe fn php_var_serialize_get_sleep_props(
                             zend_string_release(prot_name as *mut zend_string);
                         } else {
                             zend_string_release(prot_name as *mut zend_string);
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                 zend_tmp_string_release(tmp_name);
                                 retval = FAILURE as ::core::ffi::c_int;
                                 break;
@@ -3167,7 +3167,7 @@ unsafe fn php_var_serialize_class(
 }
 #[inline(always)]
 unsafe fn php_serialize_check_stack_limit() -> bool {
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3185,7 +3185,7 @@ unsafe fn php_var_serialize_intern(
 ) {
     let mut var_already: zend_long = 0;
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if php_serialize_check_stack_limit() {
@@ -3399,7 +3399,7 @@ unsafe fn php_var_serialize_intern(
                     if php_var_serialize_call_magic_serialize(&raw mut retval, &raw mut obj)
                         == FAILURE as ::core::ffi::c_int
                     {
-                        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                             smart_str_appendl(
                                 buf,
                                 b"N;\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3641,7 +3641,7 @@ unsafe fn php_var_serialize_intern(
                             (*zv).value.func as *mut zend_function,
                         );
                         if php_zend_type_core::ptr_is_absent(ht.is_null()) {
-                            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                                 smart_str_appendl(
                                     buf,
                                     b"N;\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3981,7 +3981,7 @@ pub unsafe fn zif_serialize(
     var_hash = php_var_serialize_init();
     php_var_serialize(&raw mut buf, struc, &raw mut var_hash);
     php_var_serialize_destroy(var_hash);
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         smart_str_free(&raw mut buf);
         return;
     }
@@ -4254,7 +4254,7 @@ pub unsafe fn php_unserialize_with_options(
                 &raw mut var_hash,
             ) == 0
             {
-                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
@@ -4273,7 +4273,7 @@ pub unsafe fn php_unserialize_with_options(
                 if (p as *mut ::core::ffi::c_char)
                     < buf.offset(buf_len as isize) as *mut ::core::ffi::c_char
                 {
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         php_error_docref(
                             ::core::ptr::null::<::core::ffi::c_char>(),
                             E_WARNING,

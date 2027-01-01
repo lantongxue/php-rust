@@ -883,7 +883,7 @@ pub unsafe fn xdebug_lib_find_in_globals(
     let mut env_value: *const ::core::ffi::c_char = getenv(element);
     let mut st: *mut zval = ::core::ptr::null_mut::<zval>();
     st = zend_hash_str_find_deref(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         b"_GET\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"_GET\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
@@ -901,7 +901,7 @@ pub unsafe fn xdebug_lib_find_in_globals(
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
     st = zend_hash_str_find_deref(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         b"_POST\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"_POST\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
@@ -919,7 +919,7 @@ pub unsafe fn xdebug_lib_find_in_globals(
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
     st = zend_hash_str_find_deref(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         b"_COOKIE\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"_COOKIE\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;
@@ -968,7 +968,7 @@ pub unsafe fn xdebug_lib_find_in_globals(
         return env_value;
     }
     st = zend_hash_str_find_deref(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         b"_ENV\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"_ENV\0" as *const u8 as *const ::core::ffi::c_char),
     ) as *mut zval;

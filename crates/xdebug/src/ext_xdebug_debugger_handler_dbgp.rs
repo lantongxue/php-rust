@@ -6701,7 +6701,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
                 xdebug_lib_set_active_data((*old_fse).execute_data);
             } else {
                 xdebug_lib_set_active_data(
-                    executor_globals.current_execute_data as *mut zend_execute_data,
+                    (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
                 );
             }
             xdebug_lib_set_active_stack_entry(fse);
@@ -6769,7 +6769,7 @@ unsafe fn xdebug_dbgp_handle_property_get(
             return;
         }
     } else if context_nr == 1 as ::core::ffi::c_int {
-        xdebug_lib_set_active_symbol_table(&raw mut executor_globals.symbol_table);
+        xdebug_lib_set_active_symbol_table(&raw mut (*executor_globals.as_ptr()).symbol_table);
     } else if context_nr == 2 as ::core::ffi::c_int {} else {
         let mut error_1: *mut xdebug_xml_node = xdebug_xml_node_init_ex(
             b"error\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7318,7 +7318,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
                 xdebug_lib_set_active_data((*old_fse).execute_data);
             } else {
                 xdebug_lib_set_active_data(
-                    executor_globals.current_execute_data as *mut zend_execute_data,
+                    (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
                 );
             }
             xdebug_lib_set_active_stack_entry(fse);
@@ -7386,7 +7386,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
             return;
         }
     } else {
-        xdebug_lib_set_active_symbol_table(&raw mut executor_globals.symbol_table);
+        xdebug_lib_set_active_symbol_table(&raw mut (*executor_globals.as_ptr()).symbol_table);
     }
     if !if 'p' as i32 == '-' as i32 {
         (*args).value[26 as ::core::ffi::c_int as usize]
@@ -7542,9 +7542,9 @@ unsafe fn xdebug_dbgp_handle_property_set(
         }
     }
     if depth > 0 as ::core::ffi::c_int {
-        original_execute_data = executor_globals.current_execute_data
+        original_execute_data = (*executor_globals.as_ptr()).current_execute_data
             as *mut zend_execute_data;
-        executor_globals.current_execute_data = xdebug_lib_get_active_data()
+        (*executor_globals.as_ptr()).current_execute_data = xdebug_lib_get_active_data()
             as *mut _zend_execute_data;
     }
     eval_string = xdebug_sprintf(
@@ -7563,7 +7563,7 @@ unsafe fn xdebug_dbgp_handle_property_set(
         ::core::ptr::null_mut::<*mut zend_string>(),
     );
     if depth > 0 as ::core::ffi::c_int {
-        executor_globals.current_execute_data = original_execute_data
+        (*executor_globals.as_ptr()).current_execute_data = original_execute_data
             as *mut _zend_execute_data;
     }
     free(eval_string as *mut ::core::ffi::c_void);
@@ -7739,7 +7739,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
                 xdebug_lib_set_active_data((*old_fse).execute_data);
             } else {
                 xdebug_lib_set_active_data(
-                    executor_globals.current_execute_data as *mut zend_execute_data,
+                    (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
                 );
             }
             xdebug_lib_set_active_stack_entry(fse);
@@ -7807,7 +7807,7 @@ unsafe fn xdebug_dbgp_handle_property_value(
             return;
         }
     } else {
-        xdebug_lib_set_active_symbol_table(&raw mut executor_globals.symbol_table);
+        xdebug_lib_set_active_symbol_table(&raw mut (*executor_globals.as_ptr()).symbol_table);
     }
     if !if 'p' as i32 == '-' as i32 {
         (*args).value[26 as ::core::ffi::c_int as usize]
@@ -8191,9 +8191,9 @@ unsafe fn attach_context_vars(
     >();
     if context_id == 1 as ::core::ffi::c_long {
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        xdebug_lib_set_active_symbol_table(&raw mut executor_globals.symbol_table);
+        xdebug_lib_set_active_symbol_table(&raw mut (*executor_globals.as_ptr()).symbol_table);
         xdebug_lib_set_active_data(::core::ptr::null_mut::<zend_execute_data>());
-        let mut __ht: *const HashTable = &raw mut executor_globals.symbol_table;
+        let mut __ht: *const HashTable = &raw mut (*executor_globals.as_ptr()).symbol_table;
         let mut __h: zend_ulong = 0;
         let mut __key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut _idx: uint32_t = 0 as uint32_t;
@@ -8262,7 +8262,7 @@ unsafe fn attach_context_vars(
     if context_id == 2 as ::core::ffi::c_long {
         let mut val: *mut zend_constant = ::core::ptr::null_mut::<zend_constant>();
         let mut const_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        let mut __ht_0: *const HashTable = executor_globals.zend_constants;
+        let mut __ht_0: *const HashTable = (*executor_globals.as_ptr()).zend_constants;
         let mut __h_0: zend_ulong = 0;
         let mut __key_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut _idx_0: uint32_t = 0 as uint32_t;
@@ -8367,13 +8367,13 @@ unsafe fn attach_context_vars(
         xdebug_str_free(name);
         return 0 as ::core::ffi::c_int;
     }
-    if (*(*executor_globals.current_execute_data).func).type_0 as ::core::ffi::c_int
+    if (*(*(*executor_globals.as_ptr()).current_execute_data).func).type_0 as ::core::ffi::c_int
         != ZEND_INTERNAL_FUNCTION
-        && (*(*executor_globals.current_execute_data).opline).opcode
+        && (*(*(*executor_globals.as_ptr()).current_execute_data).opline).opcode
             as ::core::ffi::c_int == ZEND_EXT_STMT
-        && ((*(*executor_globals.current_execute_data).opline).op1_type
+        && ((*(*(*executor_globals.as_ptr()).current_execute_data).opline).op1_type
             as ::core::ffi::c_int == IS_VAR
-            || (*(*executor_globals.current_execute_data).opline).op1_type
+            || (*(*(*executor_globals.as_ptr()).current_execute_data).opline).op1_type
                 as ::core::ffi::c_int == IS_TMP_VAR)
     {
         let mut tmp_node_0: *mut xdebug_xml_node = ::core::ptr::null_mut::<
@@ -8385,9 +8385,9 @@ unsafe fn attach_context_vars(
         );
         tmp_node_0 = xdebug_get_zval_value_xml_node_ex(
             name_0,
-            (executor_globals.current_execute_data as *mut ::core::ffi::c_char)
+            ((*executor_globals.as_ptr()).current_execute_data as *mut ::core::ffi::c_char)
                 .offset(
-                    (*(*executor_globals.current_execute_data).opline).op1.var
+                    (*(*(*executor_globals.as_ptr()).current_execute_data).opline).op1.var
                         as ::core::ffi::c_int as isize,
                 ) as *mut zval,
             XDEBUG_VAR_TYPE_NORMAL,
@@ -8424,7 +8424,7 @@ unsafe fn attach_context_vars(
         xdebug_str_free(name_0);
     }
     if xdebug_globals.globals.debugger.context.virtual_exception_value != 0
-        && !executor_globals.exception.is_null() && depth == 0 as ::core::ffi::c_long
+        && !(*executor_globals.as_ptr()).exception.is_null() && depth == 0 as ::core::ffi::c_long
     {
         let mut tmp_node_1: *mut xdebug_xml_node = ::core::ptr::null_mut::<
             xdebug_xml_node,
@@ -8439,7 +8439,7 @@ unsafe fn attach_context_vars(
             u2: C2RustUnnamed { next: 0 },
         };
         let mut __z_1: *mut zval = &raw mut val_0;
-        (*__z_1).value.obj = executor_globals.exception as *mut zend_object;
+        (*__z_1).value.obj = (*executor_globals.as_ptr()).exception as *mut zend_object;
         (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
         tmp_node_1 = xdebug_get_zval_value_xml_node_ex(
             name_1,
@@ -8486,7 +8486,7 @@ unsafe fn attach_context_vars(
             xdebug_lib_set_active_data((*old_fse).execute_data);
         } else {
             xdebug_lib_set_active_data(
-                executor_globals.current_execute_data as *mut zend_execute_data,
+                (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
             );
         }
         xdebug_lib_set_active_symbol_table((*fse).symbol_table);

@@ -933,7 +933,7 @@ unsafe fn fill_errors(mut errors: *mut zval) -> *const ::core::ffi::c_char {
             result = error_str;
         }
         add_next_index_zval(errors, &raw mut error);
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             break;
@@ -945,7 +945,7 @@ unsafe fn throw_invalid_url_exception_during_write(
     mut errors: *mut zval,
     mut component: *const ::core::ffi::c_char,
 ) {
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         zend_handle_delayed_oom();
@@ -957,7 +957,7 @@ unsafe fn throw_invalid_url_exception_during_write(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut reason: *const ::core::ffi::c_char = fill_errors(&raw mut err);
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         zval_ptr_dtor(&raw mut err);
@@ -1173,7 +1173,7 @@ unsafe fn php_uri_parser_whatwg_host_read(
             ),
             &raw mut host_str as *mut ::core::ffi::c_void,
         );
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             smart_str_free(&raw mut host_str);
@@ -1200,7 +1200,7 @@ unsafe fn php_uri_parser_whatwg_host_read(
             &raw mut host_str_0 as *mut ::core::ffi::c_void,
         );
         smart_str_appendc(&raw mut host_str_0, ']' as i32 as ::core::ffi::c_char);
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             smart_str_free(&raw mut host_str_0);
@@ -1236,7 +1236,7 @@ unsafe fn php_uri_parser_whatwg_host_read(
                     &raw mut host_str_1 as *mut ::core::ffi::c_void,
                 );
                 lxb_unicode_idna_clean(lexbor_idna.as_ptr());
-                if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     smart_str_free(&raw mut host_str_1);
@@ -1540,7 +1540,7 @@ pub unsafe fn php_uri_parser_whatwg_parse_ex(
         uri_str as *mut ::core::ffi::c_uchar,
         uri_str_len,
     );
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         zend_handle_delayed_oom();
@@ -1553,7 +1553,7 @@ pub unsafe fn php_uri_parser_whatwg_parse_ex(
             u2: C2RustUnnamed { next: 0 },
         };
         let mut reason: *const ::core::ffi::c_char = fill_errors(&raw mut err);
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             zval_ptr_dtor(&raw mut err);
@@ -1665,7 +1665,7 @@ unsafe fn php_uri_parser_whatwg_to_string(
             unreachable!();
         }
     }
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         smart_str_free(&raw mut uri_str);

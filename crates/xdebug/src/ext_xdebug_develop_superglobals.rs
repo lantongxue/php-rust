@@ -530,7 +530,7 @@ unsafe fn dump_hash(
         false,
     ) as *mut zend_string;
     z = zend_hash_find(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         s_name as *mut zend_string,
     ) as *mut zval;
     if !z.is_null() {

@@ -472,7 +472,7 @@ pub unsafe fn zif_xdebug_debug_zval(
         zend_wrong_param_count();
         return;
     }
-    if php_zend_type_core::flags_are_clear((*(*executor_globals.current_execute_data).prev_execute_data).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t)
+    if php_zend_type_core::flags_are_clear((*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t)
     {
         zend_rebuild_symbol_table();
     }
@@ -488,11 +488,11 @@ pub unsafe fn zif_xdebug_debug_zval(
             };
             let mut tmp_name: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
             xdebug_lib_set_active_symbol_table(
-                (*(*executor_globals.current_execute_data).prev_execute_data)
+                (*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data)
                     .symbol_table as *mut HashTable,
             );
             xdebug_lib_set_active_data(
-                (*executor_globals.current_execute_data).prev_execute_data,
+                (*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data,
             );
             tmp_name = xdebug_str_create(
                 &raw mut (*(*args.offset(i as isize)).value.str_0).val
@@ -581,7 +581,7 @@ pub unsafe fn zif_xdebug_debug_zval_stdout(
         zend_wrong_param_count();
         return;
     }
-    if php_zend_type_core::flags_are_clear((*(*executor_globals.current_execute_data).prev_execute_data).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t)
+    if php_zend_type_core::flags_are_clear((*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t)
     {
         zend_rebuild_symbol_table();
     }
@@ -598,11 +598,11 @@ pub unsafe fn zif_xdebug_debug_zval_stdout(
             let mut tmp_name: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
             let mut val: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
             xdebug_lib_set_active_symbol_table(
-                (*(*executor_globals.current_execute_data).prev_execute_data)
+                (*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data)
                     .symbol_table as *mut HashTable,
             );
             xdebug_lib_set_active_data(
-                (*executor_globals.current_execute_data).prev_execute_data,
+                (*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data,
             );
             tmp_name = xdebug_str_create(
                 &raw mut (*(*args.offset(i as isize)).value.str_0).val

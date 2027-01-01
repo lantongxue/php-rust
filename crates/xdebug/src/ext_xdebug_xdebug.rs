@@ -1157,7 +1157,7 @@ unsafe fn OnUpdateRemovedSetting(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::flags_are_clear(executor_globals.error_reporting, E_DEPRECATED) {
+    if php_zend_type_core::flags_are_clear((*executor_globals.as_ptr()).error_reporting, E_DEPRECATED) {
         return SUCCESS as ::core::ffi::c_int;
     }
     if php_zend_type_core::ptr_is_present(new_value.is_null()) && php_zend_type_core::value_is_positive((*new_value).len)
@@ -1188,7 +1188,7 @@ unsafe fn OnUpdateChangedSetting(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if php_zend_type_core::flags_are_clear(executor_globals.error_reporting, E_DEPRECATED) {
+    if php_zend_type_core::flags_are_clear((*executor_globals.as_ptr()).error_reporting, E_DEPRECATED) {
         return SUCCESS as ::core::ffi::c_int;
     }
     if php_zend_type_core::ptr_is_present(new_value.is_null()) && php_zend_type_core::value_is_positive((*new_value).len)
@@ -3620,10 +3620,10 @@ pub unsafe fn xdebug_statement_call(mut frame: *mut zend_execute_data) {
     if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
         return;
     }
-    if php_zend_type_core::ptr_is_absent(executor_globals.current_execute_data.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).current_execute_data.is_null()) {
         return;
     }
-    lineno = (*(*executor_globals.current_execute_data).opline).lineno
+    lineno = (*(*(*executor_globals.as_ptr()).current_execute_data).opline).lineno
         as ::core::ffi::c_int;
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
     {

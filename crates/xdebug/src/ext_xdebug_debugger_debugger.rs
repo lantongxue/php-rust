@@ -749,29 +749,29 @@ pub unsafe fn xdebug_do_eval(
     mut return_message: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
     let mut res: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    let mut original_execute_data: *mut zend_execute_data = executor_globals
+    let mut original_execute_data: *mut zend_execute_data = executor_globals.get()
         .current_execute_data as *mut zend_execute_data;
-    let mut original_no_extensions: ::core::ffi::c_int = executor_globals.no_extensions
+    let mut original_no_extensions: ::core::ffi::c_int = (*executor_globals.as_ptr()).no_extensions
         as ::core::ffi::c_int;
-    let mut original_exception: *mut zend_object = executor_globals.exception;
-    let mut original_bailout: *mut sigjmp_buf = executor_globals.bailout;
-    xdebug_globals.globals.base.error_reporting_override = executor_globals
+    let mut original_exception: *mut zend_object = (*executor_globals.as_ptr()).exception;
+    let mut original_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
+    xdebug_globals.globals.base.error_reporting_override = executor_globals.get()
         .error_reporting as zend_long;
     xdebug_globals.globals.base.error_reporting_overridden = 1 as ::core::ffi::c_int
         != 0;
-    executor_globals.error_reporting = 0 as ::core::ffi::c_int;
+    (*executor_globals.as_ptr()).error_reporting = 0 as ::core::ffi::c_int;
     xdebug_globals.globals.debugger.context.inhibit_notifications = 1
         as ::core::ffi::c_int;
     xdebug_globals.globals.debugger.breakpoints_allowed = 0 as ::core::ffi::c_int != 0;
-    executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
-    executor_globals.bailout = ::core::ptr::null_mut::<sigjmp_buf>();
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
+    (*executor_globals.as_ptr()).bailout = ::core::ptr::null_mut::<sigjmp_buf>();
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -786,14 +786,14 @@ pub unsafe fn xdebug_do_eval(
                 as ::core::ffi::c_int,
         );
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         ::core::ptr::write_volatile(
             &mut res as *mut ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
     }
-    executor_globals.bailout = __orig_bailout;
-    if !executor_globals.exception.is_null() {
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
+    if !(*executor_globals.as_ptr()).exception.is_null() {
         if !return_message.is_null() {
             let mut base_ce: *mut zend_class_entry = ::core::ptr::null_mut::<
                 zend_class_entry,
@@ -805,11 +805,11 @@ pub unsafe fn xdebug_do_eval(
                 u2: C2RustUnnamed { next: 0 },
             };
             *return_message = ::core::ptr::null_mut::<zend_string>();
-            base_ce = zend_get_exception_base(executor_globals.exception);
+            base_ce = zend_get_exception_base((*executor_globals.as_ptr()).exception);
             if !base_ce.is_null() {
                 prop = zend_read_property_ex(
                     base_ce,
-                    executor_globals.exception,
+                    (*executor_globals.as_ptr()).exception,
                     *zend_known_strings
                         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                         as *mut zend_string,
@@ -829,7 +829,7 @@ pub unsafe fn xdebug_do_eval(
             0 as ::core::ffi::c_int,
         );
     }
-    executor_globals.error_reporting = xdebug_globals
+    (*executor_globals.as_ptr()).error_reporting = xdebug_globals
         .globals
         .base
         .error_reporting_override as ::core::ffi::c_int;
@@ -840,11 +840,11 @@ pub unsafe fn xdebug_do_eval(
         != 0;
     xdebug_globals.globals.debugger.context.inhibit_notifications = 0
         as ::core::ffi::c_int;
-    executor_globals.current_execute_data = original_execute_data
+    (*executor_globals.as_ptr()).current_execute_data = original_execute_data
         as *mut _zend_execute_data;
-    executor_globals.no_extensions = original_no_extensions != 0;
-    executor_globals.exception = original_exception;
-    executor_globals.bailout = original_bailout;
+    (*executor_globals.as_ptr()).no_extensions = original_no_extensions != 0;
+    (*executor_globals.as_ptr()).exception = original_exception;
+    (*executor_globals.as_ptr()).bailout = original_bailout;
     return res;
 }
 pub unsafe fn xdebug_debugger_check_evaled_code_zstr(
@@ -1118,33 +1118,33 @@ pub unsafe fn xdebug_debugger_statement_call(
     ) as *mut function_stack_entry;
     if (*fse).user_defined() as ::core::ffi::c_int != 0
         && php_zend_type_core::flags_any_set((*fse).function.type_0, XFUNC_INCLUDES)
-        && !(*executor_globals.current_execute_data).func.is_null()
-        && (*(*executor_globals.current_execute_data).func).op_array.last
+        && !(*(*executor_globals.as_ptr()).current_execute_data).func.is_null()
+        && (*(*(*executor_globals.as_ptr()).current_execute_data).func).op_array.last
             >= 2 as uint32_t
-        && (*executor_globals.current_execute_data)
+        && (*(*executor_globals.as_ptr()).current_execute_data)
             .opline
             .offset_from(
-                (*(*executor_globals.current_execute_data).func).op_array.opcodes,
+                (*(*(*executor_globals.as_ptr()).current_execute_data).func).op_array.opcodes,
             ) as ::core::ffi::c_long
-            == (*(*executor_globals.current_execute_data).func)
+            == (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                 .op_array
                 .last
                 .wrapping_sub(2 as uint32_t) as ::core::ffi::c_long
-        && (*(*(*executor_globals.current_execute_data).func)
+        && (*(*(*(*executor_globals.as_ptr()).current_execute_data).func)
             .op_array
             .opcodes
             .offset(
-                (*(*executor_globals.current_execute_data).func)
+                (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                     .op_array
                     .last
                     .wrapping_sub(1 as uint32_t) as isize,
             ))
             .opcode as ::core::ffi::c_int == ZEND_RETURN
-        && (*(*(*executor_globals.current_execute_data).func)
+        && (*(*(*(*executor_globals.as_ptr()).current_execute_data).func)
             .op_array
             .opcodes
             .offset(
-                (*(*executor_globals.current_execute_data).func)
+                (*(*(*executor_globals.as_ptr()).current_execute_data).func)
                     .op_array
                     .last
                     .wrapping_sub(1 as uint32_t) as isize,

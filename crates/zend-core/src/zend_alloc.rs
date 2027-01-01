@@ -867,7 +867,7 @@ unsafe fn zend_mm_delayed_verror(
     mut format: *const ::core::ffi::c_char,
     mut args: ::core::ffi::VaList,
 ) {
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         return;
@@ -894,16 +894,16 @@ unsafe fn zend_mm_delayed_verror(
         format,
         args,
     );
-    executor_globals.delayed_oom.message = zend_string_init(
+    (*executor_globals.as_ptr()).delayed_oom.message = zend_string_init(
         &raw mut buf as *mut ::core::ffi::c_char,
         strlen(&raw mut buf as *mut ::core::ffi::c_char),
         true_0 != 0,
     );
     zend_string_addref(script_filename as *mut zend_string);
-    executor_globals.delayed_oom.filename = script_filename as *mut zend_string;
-    executor_globals.delayed_oom.lineno = script_lineno;
-    executor_globals.delayed_oom.state = ZEND_OOM_STATE_PENDING;
-    zend_atomic_bool_store_ex(&raw mut executor_globals.vm_interrupt, true_0 != 0);
+    (*executor_globals.as_ptr()).delayed_oom.filename = script_filename as *mut zend_string;
+    (*executor_globals.as_ptr()).delayed_oom.lineno = script_lineno;
+    (*executor_globals.as_ptr()).delayed_oom.state = ZEND_OOM_STATE_PENDING;
+    zend_atomic_bool_store_ex(&raw mut (*executor_globals.as_ptr()).vm_interrupt, true_0 != 0);
 }
 // The native variadic entry points produce a real VaList on each target.
 unsafe extern "C" fn zend_mm_delayed_error(
@@ -1007,7 +1007,7 @@ unsafe fn zend_mm_check_limit(
             || ((*heap).limit < (*heap).real_size
                 || add_size > (*heap).limit.wrapping_sub((*heap).real_size))
         {
-            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
             {
                 // Round 19: explicit integer args (see zend_mm_delayed_error).
@@ -4992,7 +4992,7 @@ unsafe fn tracked_max_allocs_error(
     mut add_size: size_t,
 ) -> zend_result {
     zend_mm_max_allocs_reached.set(true_0 != 0);
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint) == false
     {
         // Round 19: explicit integer args (see zend_mm_delayed_error).
@@ -5703,8 +5703,8 @@ pub unsafe extern "C" fn zend_mm_startup_ex(
     return heap;
 }
 pub unsafe fn zend_handle_delayed_oom() {
-    let mut info: *mut zend_oom_info = &raw mut executor_globals.delayed_oom;
-    let mut execute_data: *mut zend_execute_data = executor_globals.current_execute_data
+    let mut info: *mut zend_oom_info = &raw mut (*executor_globals.as_ptr()).delayed_oom;
+    let mut execute_data: *mut zend_execute_data = (*executor_globals.as_ptr()).current_execute_data
         as *mut zend_execute_data;
     if (*info).state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_PENDING as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -5721,16 +5721,16 @@ pub unsafe fn zend_handle_delayed_oom() {
     zend_string_release((*info).message);
     (*info).message = message as *mut zend_string;
     if crate::zend_type_core::ptr_is_present(execute_data.is_null()) {
-        executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+        (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
         zend_throw_unwind_exit();
     }
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(&raw mut __bailout as *mut __jmp_buf_tag, 0 as ::core::ffi::c_int)
         == 0 as ::core::ffi::c_int
     {
@@ -5741,11 +5741,11 @@ pub unsafe fn zend_handle_delayed_oom() {
             (*info).message as *mut zend_string,
         );
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     (*(*alloc_globals.as_ptr()).mm_heap).overflow = 0 as ::core::ffi::c_int;
-    executor_globals.current_execute_data = execute_data as *mut _zend_execute_data;
+    (*executor_globals.as_ptr()).current_execute_data = execute_data as *mut _zend_execute_data;
     zend_mm_oom_info_dtor(info);
     (*info).state = ZEND_OOM_STATE_HANDLED;
     if crate::zend_type_core::ptr_is_absent(execute_data.is_null()) {

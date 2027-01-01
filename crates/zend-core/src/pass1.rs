@@ -663,7 +663,7 @@ pub unsafe fn zend_optimizer_pass1(
                         != 0
                 {
                     let mut orig_execute_data: *mut zend_execute_data =
-                        executor_globals.current_execute_data as *mut zend_execute_data;
+                        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
                     let mut fake_execute_data: zend_execute_data = _zend_execute_data {
                         opline: ::core::ptr::null::<zend_op>(),
                         call: ::core::ptr::null_mut::<zend_execute_data>(),
@@ -686,7 +686,7 @@ pub unsafe fn zend_optimizer_pass1(
                         ::core::mem::size_of::<zend_execute_data>() as size_t,
                     );
                     fake_execute_data.func = op_array as *mut zend_function;
-                    executor_globals.current_execute_data =
+                    (*executor_globals.as_ptr()).current_execute_data =
                         &raw mut fake_execute_data as *mut _zend_execute_data;
                     offset = zend_get_constant_str(
                         b"__COMPILER_HALT_OFFSET__\0" as *const u8 as *const ::core::ffi::c_char,
@@ -703,7 +703,7 @@ pub unsafe fn zend_optimizer_pass1(
                             .type_info = IS_NULL as uint32_t;
                         replace_by_const_or_qm_assign(op_array, opline, offset);
                     }
-                    executor_globals.current_execute_data =
+                    (*executor_globals.as_ptr()).current_execute_data =
                         orig_execute_data as *mut _zend_execute_data;
                 } else if (*opline).op2_type as ::core::ffi::c_int == IS_CONST
                     && zval_get_type((*op_array).literals.offset((*opline).op2.constant as isize) as *mut zval) as ::core::ffi::c_int

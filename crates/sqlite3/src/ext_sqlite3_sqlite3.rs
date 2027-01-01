@@ -1885,7 +1885,7 @@ pub unsafe fn zim_SQLite3_query(
             sqlite3_reset((*(*result).stmt_obj).stmt);
         }
         _ => {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 php_sqlite3_error(
                     db_obj,
                     sqlite3_errcode((*db_obj).db),
@@ -2100,7 +2100,7 @@ pub unsafe fn zim_SQLite3_querySingle(
             }
         }
         _ => {
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 php_sqlite3_error(
                     db_obj,
                     sqlite3_errcode((*db_obj).db),
@@ -2207,13 +2207,13 @@ unsafe fn sqlite3_do_callback(
         }
         i = i.wrapping_add(1);
     }
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(
         &raw mut __bailout as *mut __jmp_buf_tag,
         0 as ::core::ffi::c_int,
@@ -2227,10 +2227,10 @@ unsafe fn sqlite3_do_callback(
             ::core::ptr::null_mut::<HashTable>(),
         );
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         bailout = true_0 != 0;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     if php_zend_type_core::ptr_is_present(in_callback.is_null()) {
         *in_callback = (*in_callback).wrapping_sub(1);
     }
@@ -2388,7 +2388,7 @@ unsafe fn php_sqlite3_callback_compare(
     };
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut bailout: bool = false_0 != 0;
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     let mut __z: *mut zval =
@@ -2412,13 +2412,13 @@ unsafe fn php_sqlite3_callback_compare(
     if php_zend_type_core::ptr_is_present((*collation).in_callback_ptr.is_null()) {
         *(*collation).in_callback_ptr = (*(*collation).in_callback_ptr).wrapping_add(1);
     }
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(
         &raw mut __bailout as *mut __jmp_buf_tag,
         0 as ::core::ffi::c_int,
@@ -2432,10 +2432,10 @@ unsafe fn php_sqlite3_callback_compare(
             ::core::ptr::null_mut::<HashTable>(),
         );
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         bailout = true_0 != 0;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     if php_zend_type_core::ptr_is_present((*collation).in_callback_ptr.is_null()) {
         *(*collation).in_callback_ptr = (*(*collation).in_callback_ptr).wrapping_sub(1);
     }
@@ -2453,7 +2453,7 @@ unsafe fn php_sqlite3_callback_compare(
             978 as uint32_t,
         );
     }
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         ret = 0 as ::core::ffi::c_int;
     } else if zval_get_type(&raw mut retval) as ::core::ffi::c_int != IS_LONG {
         php_sqlite3_error(
@@ -4016,7 +4016,7 @@ pub unsafe fn zim_SQLite3Stmt_getSQL(
         return;
     }
     bind_rc = php_sqlite3_bind_params(stmt_obj);
-    if bind_rc == FAILURE as ::core::ffi::c_int || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if bind_rc == FAILURE as ::core::ffi::c_int || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4415,7 +4415,7 @@ pub unsafe fn zim_SQLite3Stmt_execute(
     }
     sqlite3_reset((*stmt_obj).stmt);
     bind_rc = php_sqlite3_bind_params(stmt_obj);
-    if bind_rc == FAILURE as ::core::ffi::c_int || php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if bind_rc == FAILURE as ::core::ffi::c_int || php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
@@ -4439,7 +4439,7 @@ pub unsafe fn zim_SQLite3Stmt_execute(
             }
             _ => {}
         }
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             php_sqlite3_error(
                 (*stmt_obj).db_obj,
                 sqlite3_errcode(sqlite3_db_handle((*stmt_obj).stmt)),
@@ -5019,7 +5019,7 @@ pub unsafe fn zim_SQLite3Result_fetchAll(
                 done = true_0 != 0;
             }
             _ => {
-                if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                     php_sqlite3_error(
                         (*result_obj).db_obj,
                         sqlite3_errcode(sqlite3_db_handle((*(*result_obj).stmt_obj).stmt)),
@@ -5215,13 +5215,13 @@ unsafe fn php_sqlite3_authorizer(
     let mut authreturn: ::core::ffi::c_int = SQLITE_DENY;
     let mut bailout: bool = false_0 != 0;
     (*db_obj).in_callback = (*db_obj).in_callback.wrapping_add(1);
-    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
         __mask_was_saved: 0,
         __saved_mask: __sigset_t { __val: [0; 16] },
     }; 1];
-    executor_globals.bailout = &raw mut __bailout;
+    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
     if __sigsetjmp(
         &raw mut __bailout as *mut __jmp_buf_tag,
         0 as ::core::ffi::c_int,
@@ -5235,10 +5235,10 @@ unsafe fn php_sqlite3_authorizer(
             ::core::ptr::null_mut::<HashTable>(),
         );
     } else {
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
         bailout = true_0 != 0;
     }
-    executor_globals.bailout = __orig_bailout;
+    (*executor_globals.as_ptr()).bailout = __orig_bailout;
     (*db_obj).in_callback = (*db_obj).in_callback.wrapping_sub(1);
     if zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF {
         php_sqlite3_error(

@@ -527,7 +527,7 @@ pub unsafe fn php_uri_property_read_helper(
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int)
     {
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             zend_handle_delayed_oom();

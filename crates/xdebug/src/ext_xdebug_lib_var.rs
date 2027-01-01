@@ -710,7 +710,7 @@ pub unsafe fn xdebug_objdebug_pp(
             || php_zend_type_core::flags_any_set(flags, XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO))
         && object_with_missing_closure_variables(dzval) == 0
         && (*(*dzval.value.obj).handlers).get_debug_info.is_some()
-        && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+        && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
     {
         let mut original_trace_context: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
             ::core::ffi::c_void,
@@ -720,15 +720,15 @@ pub unsafe fn xdebug_objdebug_pp(
         >();
         xdebug_tracing_save_trace_context(&raw mut original_trace_context);
         xdebug_globals.globals.base.in_debug_info = true;
-        orig_exception = executor_globals.exception;
-        executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+        orig_exception = (*executor_globals.as_ptr()).exception;
+        (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
         tmp = zend_get_properties_for(&raw mut dzval, ZEND_PROP_PURPOSE_DEBUG);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             zend_clear_exception();
         }
         xdebug_globals.globals.base.in_debug_info = false;
         xdebug_tracing_restore_trace_context(original_trace_context);
-        executor_globals.exception = orig_exception;
+        (*executor_globals.as_ptr()).exception = orig_exception;
         return tmp;
     } else {
         return zend_get_properties_for(&raw mut dzval, ZEND_PROP_PURPOSE_VAR_EXPORT)
@@ -1172,7 +1172,7 @@ unsafe fn fetch_zval_from_symbol_table(
                 }
                 current_block = 4465625859357894654;
             } else if xdebug_globals.globals.debugger.context.virtual_exception_value
-                != 0 && php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+                != 0 && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                 && strncmp(
                     name,
                     XDEBUG_EXCEPTION_VALUE_VAR_NAME.as_ptr(),
@@ -1180,7 +1180,7 @@ unsafe fn fetch_zval_from_symbol_table(
                 ) == 0 as ::core::ffi::c_int
             {
                 let mut __z: *mut zval = &raw mut tmp_retval;
-                let mut __o: *mut zend_object = executor_globals.exception;
+                let mut __o: *mut zend_object = (*executor_globals.as_ptr()).exception;
                 zend_gc_addref(&mut (*__o).gc);
                 (*__z).value.obj = __o as *mut zend_object;
                 (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -1391,7 +1391,7 @@ unsafe fn fetch_zval_from_symbol_table(
                                 &raw mut tmp_retval,
                             );
                             if tmp_val != &raw mut tmp_retval
-                                && tmp_val != &raw mut executor_globals.uninitialized_zval
+                                && tmp_val != &raw mut (*executor_globals.as_ptr()).uninitialized_zval
                             {
                                 let mut _z1_8: *mut zval = &raw mut tmp_retval;
                                 let mut _z2_8: *const zval = tmp_val;
@@ -1406,7 +1406,7 @@ unsafe fn fetch_zval_from_symbol_table(
                                 }
                                 current_block = 4465625859357894654;
                             } else {
-                                if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                                if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                     zend_clear_exception();
                                 }
                                 current_block = 3705522161509601321;

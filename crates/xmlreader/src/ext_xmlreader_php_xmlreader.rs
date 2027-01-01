@@ -1170,7 +1170,7 @@ unsafe fn xmlreader_read_property(
     );
     if php_zend_type_core::ptr_is_present(hnd.is_null()) {
         if xmlreader_property_reader(obj, hnd, rv) == FAILURE as ::core::ffi::c_int {
-            retval = &raw mut executor_globals.uninitialized_zval;
+            retval = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
         } else {
             retval = rv;
         }

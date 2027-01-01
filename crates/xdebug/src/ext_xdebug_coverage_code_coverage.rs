@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -98,7 +99,6 @@ extern "C" {
         branch_info: *mut xdebug_branch_info,
     );
     fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -3190,7 +3190,7 @@ pub unsafe fn xdebug_coverage_rinit() {
         None,
     );
     let mut fiber_key: *mut zend_string = create_key_for_fiber(
-        executor_globals.main_fiber_context,
+        (*executor_globals.as_ptr()).main_fiber_context,
     );
     xdebug_globals.globals.coverage.fiber_path_info_stacks = xdebug_hash_alloc(
         64 as ::core::ffi::c_int,
@@ -3206,7 +3206,7 @@ pub unsafe fn xdebug_coverage_rinit() {
     );
     xdebug_globals.globals.coverage.paths_stack = create_path_info_for_fiber(
         fiber_key,
-        executor_globals.main_fiber_context,
+        (*executor_globals.as_ptr()).main_fiber_context,
     );
     zend_string_release(fiber_key as *mut zend_string);
     xdebug_globals.globals.coverage.branches.size = 0 as ::core::ffi::c_uint;

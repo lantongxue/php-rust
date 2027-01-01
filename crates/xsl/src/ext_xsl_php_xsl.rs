@@ -1122,7 +1122,7 @@ unsafe fn xsl_objects_write_property_with_validation(
             &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
             &raw mut (*member).val as *mut ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.error_zval;
+        return &raw mut (*executor_globals.as_ptr()).error_zval;
     }
     return property;
 }
@@ -1201,7 +1201,7 @@ unsafe fn xsl_objects_read_property(
             &raw mut (*(*(*object).ce).name).val as *mut ::core::ffi::c_char,
             &raw mut (*member).val as *mut ::core::ffi::c_char,
         );
-        return &raw mut executor_globals.uninitialized_zval;
+        return &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     return zend_std_read_property(object, member, type_0, cache_slot, rv as *mut zval)
         as *mut zval;

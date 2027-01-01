@@ -1351,7 +1351,7 @@ unsafe fn xdebug_print_settings() {
             b"Master Value\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    let mut __ht: *const HashTable = executor_globals.ini_directives;
+    let mut __ht: *const HashTable = (*executor_globals.as_ptr()).ini_directives;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
         .wrapping_add(

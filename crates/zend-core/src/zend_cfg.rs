@@ -1147,7 +1147,7 @@ pub unsafe extern "C" fn zend_build_cfg(
                     zv = zv.offset(2 as ::core::ffi::c_int as isize);
                 }
                 fn_0 = zend_hash_find_ptr(
-                    executor_globals.function_table,
+                    (*executor_globals.as_ptr()).function_table,
                     (*zv).value.str_0 as *mut zend_string,
                 ) as *mut zend_function;
                 if crate::zend_type_core::ptr_is_present(fn_0.is_null()) {

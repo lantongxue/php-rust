@@ -1735,9 +1735,9 @@ pub static compiler_globals: php_zend_helpers::SyncCell<zend_compiler_globals> =
 #[inline(never)]
 unsafe fn zend_stack_limit_error() {
     let mut max_stack_size: size_t = 0 as size_t;
-    if executor_globals.stack_base as uintptr_t > executor_globals.stack_limit as uintptr_t {
-        max_stack_size = (executor_globals.stack_base as uintptr_t)
-            .wrapping_sub(executor_globals.stack_limit as uintptr_t)
+    if (*executor_globals.as_ptr()).stack_base as uintptr_t > (*executor_globals.as_ptr()).stack_limit as uintptr_t {
+        max_stack_size = ((*executor_globals.as_ptr()).stack_base as uintptr_t)
+            .wrapping_sub((*executor_globals.as_ptr()).stack_limit as uintptr_t)
             as size_t;
     }
     zend_error_noreturn(
@@ -1748,7 +1748,7 @@ unsafe fn zend_stack_limit_error() {
     );
 }
 unsafe fn zend_check_stack_limit() {
-    if zend_call_stack_overflowed(executor_globals.stack_limit) as ::core::ffi::c_int
+    if zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
     {
@@ -3744,7 +3744,7 @@ unsafe fn do_bind_function_error(
         if crate::zend_type_core::value_is_nonzero(compile_time as ::core::ffi::c_int) {
             (*compiler_globals.as_ptr()).function_table
         } else {
-            executor_globals.function_table
+            (*executor_globals.as_ptr()).function_table
         },
         lcname,
     );
@@ -3787,7 +3787,7 @@ pub unsafe fn do_bind_function(
     mut lcname: *mut zval,
 ) -> zend_result {
     let mut added_func: *mut zend_function = zend_hash_add_ptr(
-        executor_globals.function_table,
+        (*executor_globals.as_ptr()).function_table,
         (*lcname).value.str_0 as *mut zend_string,
         func as *mut ::core::ffi::c_void,
     ) as *mut zend_function;
@@ -3822,14 +3822,14 @@ pub unsafe extern "C" fn zend_bind_class_in_slot(
     let mut success: bool = false;
     if !is_preloaded {
         success = !zend_hash_set_bucket_key(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             class_table_slot as *mut Bucket,
             (*lcname).value.str_0 as *mut zend_string,
         )
         .is_null();
     } else {
         success = !zend_hash_add_ptr(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             (*lcname).value.str_0 as *mut zend_string,
             ce as *mut ::core::ffi::c_void,
         )
@@ -3837,7 +3837,7 @@ pub unsafe extern "C" fn zend_bind_class_in_slot(
     }
     if !success {
         let mut old_class: *mut zend_class_entry = zend_hash_find_ptr(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             (*lcname).value.str_0 as *mut zend_string,
         ) as *mut zend_class_entry;
         zend_class_redeclaration_error(E_COMPILE_ERROR, old_class);
@@ -3854,11 +3854,11 @@ pub unsafe extern "C" fn zend_bind_class_in_slot(
     }
     if !is_preloaded {
         let mut zv: *mut zval = zend_hash_find(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             (*lcname).value.str_0 as *mut zend_string,
         );
         zend_hash_set_bucket_key(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             zv as *mut Bucket,
             (*lcname.offset(1 as ::core::ffi::c_int as isize))
                 .value
@@ -3866,7 +3866,7 @@ pub unsafe extern "C" fn zend_bind_class_in_slot(
         );
     } else {
         zend_hash_del(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             (*lcname).value.str_0 as *mut zend_string,
         );
     }
@@ -3880,10 +3880,10 @@ pub unsafe fn do_bind_class(
     let mut rtd_key: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     rtd_key = lcname.offset(1 as ::core::ffi::c_int as isize);
-    zv = zend_hash_find_known_hash(executor_globals.class_table, (*rtd_key).value.str_0);
+    zv = zend_hash_find_known_hash((*executor_globals.as_ptr()).class_table, (*rtd_key).value.str_0);
     if crate::zend_type_core::ptr_is_absent(zv.is_null()) {
         ce = zend_hash_find_ptr(
-            executor_globals.class_table,
+            (*executor_globals.as_ptr()).class_table,
             (*lcname).value.str_0 as *mut zend_string,
         ) as *mut zend_class_entry;
         zend_class_redeclaration_error(E_COMPILE_ERROR, ce);
@@ -4053,7 +4053,7 @@ pub unsafe fn zend_type_to_string_resolved(
             as *mut zend_string;
         if crate::zend_type_core::ptr_is_present(scope.is_null()) && !zend_is_compiling() {
             let mut called_scope: *mut zend_class_entry = zend_get_called_scope(
-                executor_globals.current_execute_data as *mut zend_execute_data,
+                (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
             );
             if crate::zend_type_core::ptr_is_present(called_scope.is_null()) {
                 name_0 = (*called_scope).name;
@@ -4477,7 +4477,7 @@ unsafe fn zend_try_ct_eval_const(
         (*_z1).u1.type_info = _t;
         return crate::zend_type_core::c_bool_is_true(1);
     }
-    c = zend_hash_find_ptr(executor_globals.zend_constants, name as *mut zend_string)
+    c = zend_hash_find_ptr((*executor_globals.as_ptr()).zend_constants, name as *mut zend_string)
         as *mut zend_constant;
     if crate::zend_type_core::ptr_is_present(c.is_null()) && crate::zend_type_core::value_is_nonzero(can_ct_eval_const(c) as ::core::ffi::c_int) {
         let mut _z1_0: *mut zval = zv;
@@ -8479,7 +8479,7 @@ unsafe fn zend_compile_assert(
     mut fbc: *mut zend_function,
     mut lineno: uint32_t,
 ) {
-    if crate::zend_type_core::value_is_nonnegative(executor_globals.assertions) {
+    if crate::zend_type_core::value_is_nonnegative((*executor_globals.as_ptr()).assertions) {
         let mut name_node: znode = _znode {
             op_type: 0,
             flag: 0,
@@ -10571,7 +10571,7 @@ unsafe fn zend_compile_static_var(mut ast: *mut zend_ast) {
         let mut value_zv: *mut zval = if crate::zend_type_core::ptr_is_present(value_ast.is_null()) {
             zend_ast_get_zval(value_ast) as *mut zval
         } else {
-            &raw mut executor_globals.uninitialized_zval
+            &raw mut (*executor_globals.as_ptr()).uninitialized_zval
         };
         let mut _pz: *mut zval = value_zv;
         if crate::zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
@@ -10583,7 +10583,7 @@ unsafe fn zend_compile_static_var(mut ast: *mut zend_ast) {
         let mut placeholder_ptr: *mut zval = zend_hash_update(
             (*(*compiler_globals.as_ptr()).active_op_array).static_variables,
             var_name as *mut zend_string,
-            &raw mut executor_globals.uninitialized_zval,
+            &raw mut (*executor_globals.as_ptr()).uninitialized_zval,
         );
         let mut placeholder_offset: uint32_t = (placeholder_ptr as *mut ::core::ffi::c_char)
             .offset_from(
@@ -15130,7 +15130,7 @@ unsafe fn zend_compile_closure_binding(
         value = zend_hash_add(
             (*op_array).static_variables,
             var_name as *mut zend_string,
-            &raw mut executor_globals.uninitialized_zval,
+            &raw mut (*executor_globals.as_ptr()).uninitialized_zval,
         );
         if crate::zend_type_core::ptr_is_absent(value.is_null()) {
             zend_error_noreturn_unchecked(
@@ -15299,7 +15299,7 @@ unsafe fn compile_implicit_lexical_binds(
             let mut value: *mut zval = zend_hash_add(
                 (*op_array).static_variables,
                 var_name as *mut zend_string,
-                &raw mut executor_globals.uninitialized_zval,
+                &raw mut (*executor_globals.as_ptr()).uninitialized_zval,
             );
             let mut offset: uint32_t = (value as *mut ::core::ffi::c_char).offset_from(
                 (*(*op_array).static_variables).c2rust_unnamed.arData as *mut ::core::ffi::c_char,
@@ -18542,7 +18542,7 @@ unsafe fn zend_compile_halt_compiler(mut ast: *mut zend_ast) {
         (*filename).len,
         crate::zend_type_core::c_bool_is_true(0),
     );
-    if zend_hash_find(executor_globals.zend_constants, name as *mut zend_string).is_null() {
+    if zend_hash_find((*executor_globals.as_ptr()).zend_constants, name as *mut zend_string).is_null() {
         zend_register_long_constant(
             &raw mut (*name).val as *mut ::core::ffi::c_char,
             (*name).len,
@@ -23322,9 +23322,9 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // Fixups (hand-written, round 4).
 // ---------------------------------------------------------------------------
 
-// `executor_globals` failed to translate ("Unsupported default
+// `executor_globals.get()` failed to translate ("Unsupported default
 // initializer: Atomic(...)"): the C definition is a tentative
-// (zero-initialized) `ZEND_API zend_executor_globals executor_globals;`
+// (zero-initialized) `ZEND_API zend_executor_globals executor_globals.get();`
 // (zend_compile.c:92), but c2rust cannot emit a default initializer for
 // the two `_Atomic` fields (`vm_interrupt`, `timed_out` —
 // `zend_atomic_bool_s { value: bool }` here). This zeroed struct
@@ -23334,7 +23334,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // fixup-zend_compile.py (same shape c2rust itself emitted for
 // `compiler_globals.get()` in this TU).
 #[no_mangle]
-pub static mut executor_globals: zend_executor_globals = _zend_executor_globals {
+pub static executor_globals: php_zend_helpers::SyncCell<zend_executor_globals> = php_zend_helpers::SyncCell::new(_zend_executor_globals {
 uninitialized_zval: _zval_struct {
 value: _zend_value { lval: 0 },
 u1: C2RustUnnamed_0 { type_info: 0 },
@@ -23624,7 +23624,7 @@ lineno: 0,
 message: ::core::ptr::null_mut(),
 filename: ::core::ptr::null_mut(),
 },
-};
+});
 
 // `zend_call_stack_position` failed to translate (Unimplemented builtin
 // `__builtin_frame_address`). Private stub, same as round 3's

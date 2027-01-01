@@ -1053,10 +1053,10 @@ pub unsafe extern "C" fn zend_get_parameters_array_ex(
 ) -> zend_result {
     let mut param_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg_count: uint32_t = 0;
-    param_ptr = (executor_globals.current_execute_data as *mut zval).offset(
+    param_ptr = ((*executor_globals.as_ptr()).current_execute_data as *mut zval).offset(
         (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
     );
-    arg_count = (*executor_globals.current_execute_data).This.u2.num_args;
+    arg_count = (*(*executor_globals.as_ptr()).current_execute_data).This.u2.num_args;
     if param_count > arg_count {
         return FAILURE;
     }
@@ -1083,10 +1083,10 @@ pub unsafe fn zend_copy_parameters_array(
 ) -> zend_result {
     let mut param_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg_count: uint32_t = 0;
-    param_ptr = (executor_globals.current_execute_data as *mut zval).offset(
+    param_ptr = ((*executor_globals.as_ptr()).current_execute_data as *mut zval).offset(
         (ZEND_CALL_FRAME_SLOT + (1 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
     );
-    arg_count = (*executor_globals.current_execute_data).This.u2.num_args;
+    arg_count = (*(*executor_globals.as_ptr()).current_execute_data).This.u2.num_args;
     if param_count > arg_count {
         return FAILURE;
     }
@@ -1196,7 +1196,7 @@ pub unsafe extern "C" fn zend_zval_get_legacy_type(mut arg: *const zval) -> *mut
 #[no_mangle]
 pub unsafe extern "C" fn zend_wrong_parameters_none_error() {
     let mut num_args: ::core::ffi::c_int =
-        (*executor_globals.current_execute_data).This.u2.num_args as ::core::ffi::c_int;
+        (*(*executor_globals.as_ptr()).current_execute_data).This.u2.num_args as ::core::ffi::c_int;
     let mut func_name: *mut zend_string = get_active_function_or_method_name();
     zend_argument_count_error(
         crate::zend_type_core::wrong_none_format().as_ptr() as *const ::core::ffi::c_char,
@@ -1210,7 +1210,7 @@ pub unsafe extern "C" fn zend_wrong_parameters_count_error(
     mut min_num_args: uint32_t,
     mut max_num_args: uint32_t,
 ) {
-    let mut num_args: uint32_t = (*executor_globals.current_execute_data).This.u2.num_args;
+    let mut num_args: uint32_t = (*(*executor_globals.as_ptr()).current_execute_data).This.u2.num_args;
     let mut func_name: *mut zend_string = get_active_function_or_method_name();
     // pure-Rust line: wording decision in forbid zend_type_core.
     let bound: uint32_t =
@@ -1281,7 +1281,7 @@ pub unsafe extern "C" fn zend_wrong_parameter_type_error(
 ) {
     // pure-Rust line: expected-type table + path decision in
     // forbid zend_type_core.
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if crate::zend_type_core::wrong_type_is_path_null_bytes(
@@ -1313,7 +1313,7 @@ pub unsafe fn zend_wrong_parameter_class_error(
     mut name: *const ::core::ffi::c_char,
     mut arg: *mut zval,
 ) {
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     zend_argument_type_error(
@@ -1328,7 +1328,7 @@ pub unsafe fn zend_wrong_parameter_class_or_null_error(
     mut name: *const ::core::ffi::c_char,
     mut arg: *mut zval,
 ) {
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     zend_argument_type_error(
@@ -1343,7 +1343,7 @@ pub unsafe fn zend_wrong_parameter_class_or_long_error(
     mut name: *const ::core::ffi::c_char,
     mut arg: *mut zval,
 ) {
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     zend_argument_type_error(
@@ -1358,7 +1358,7 @@ pub unsafe fn zend_wrong_parameter_class_or_long_or_null_error(
     mut name: *const ::core::ffi::c_char,
     mut arg: *mut zval,
 ) {
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     zend_argument_type_error(
@@ -1373,7 +1373,7 @@ pub unsafe fn zend_wrong_parameter_class_or_string_error(
     mut name: *const ::core::ffi::c_char,
     mut arg: *mut zval,
 ) {
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     zend_argument_type_error(
@@ -1388,7 +1388,7 @@ pub unsafe fn zend_wrong_parameter_class_or_string_or_null_error(
     mut name: *const ::core::ffi::c_char,
     mut arg: *mut zval,
 ) {
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     zend_argument_type_error(
@@ -1402,7 +1402,7 @@ pub unsafe fn zend_wrong_callback_error(
     mut num: uint32_t,
     mut error: *mut ::core::ffi::c_char,
 ) {
-    if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         zend_argument_type_error(
             num,
             crate::zend_type_core::wrong_callback_format().as_ptr() as *const ::core::ffi::c_char,
@@ -1415,7 +1415,7 @@ pub unsafe fn zend_wrong_callback_or_null_error(
     mut num: uint32_t,
     mut error: *mut ::core::ffi::c_char,
 ) {
-    if crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
         zend_argument_type_error(
             num,
             crate::zend_type_core::wrong_callback_or_null_format().as_ptr() as *const ::core::ffi::c_char,
@@ -1443,7 +1443,7 @@ pub unsafe fn zend_argument_error_variadic(
     let mut func_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut arg_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut message: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     func_name = get_active_function_or_method_name();
@@ -1623,7 +1623,7 @@ unsafe fn zend_null_arg_deprecated(
     if crate::zend_type_core::ptr_is_present(type_str.is_null()) {
         zend_string_release(type_str as *mut zend_string);
     }
-    return crate::zend_type_core::null_arg_deprecated_result(crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()));
+    return crate::zend_type_core::null_arg_deprecated_result(crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()));
 }
 pub unsafe fn zend_parse_arg_bool_weak(
     mut arg: *const zval,
@@ -1641,7 +1641,7 @@ pub unsafe fn zend_parse_arg_bool_weak(
             return false;
         }
         *dest = zend_is_true(arg as *const zval);
-        if crate::zend_type_core::parse_exception_pending(crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
+        if crate::zend_type_core::parse_exception_pending(crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())) {
             return false;
         }
     } else {
@@ -1656,13 +1656,13 @@ pub unsafe extern "C" fn zend_parse_arg_bool_slow(
     mut arg_num: uint32_t,
 ) -> bool {
     if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null(),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null()
             && crate::zend_type_core::parse_strict_types(
-                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                (*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func)
                     .common
                     .fn_flags,
             ),
@@ -1679,13 +1679,13 @@ pub unsafe extern "C" fn zend_flf_parse_arg_bool_slow(
     mut arg_num: uint32_t,
 ) -> bool {
     if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-            && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null()),
-        crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-            && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+            && crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null()),
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+            && crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
             && crate::zend_type_core::parse_strict_types(
-                (*(*executor_globals.current_execute_data).func).common.fn_flags,
+                (*(*(*executor_globals.as_ptr()).current_execute_data).func).common.fn_flags,
             ),
     )
     {
@@ -1712,7 +1712,7 @@ pub unsafe extern "C" fn zend_parse_arg_long_weak(
                 if arg_num != -(1 as ::core::ffi::c_int) as uint32_t {
                     zend_incompatible_double_to_long_error((*arg).value.dval);
                 }
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -1740,7 +1740,7 @@ pub unsafe extern "C" fn zend_parse_arg_long_weak(
                     if arg_num != -(1 as ::core::ffi::c_int) as uint32_t {
                         zend_incompatible_string_to_long_error((*arg).value.str_0);
                     }
-                    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -1752,7 +1752,7 @@ pub unsafe extern "C" fn zend_parse_arg_long_weak(
                 return false;
             }
         }
-        if crate::zend_type_core::parse_exception_pending(crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
+        if crate::zend_type_core::parse_exception_pending(crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())) {
             return false;
         }
     } else if crate::zend_type_core::parse_arg_long_weak_decision(zval_get_type(arg) as ::core::ffi::c_int) == crate::zend_type_core::ParseWeakDecision::Zero
@@ -1781,13 +1781,13 @@ pub unsafe extern "C" fn zend_parse_arg_long_slow(
     mut arg_num: uint32_t,
 ) -> bool {
     if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null(),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null()
             && crate::zend_type_core::parse_strict_types(
-                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                (*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func)
                     .common
                     .fn_flags,
             ),
@@ -1804,13 +1804,13 @@ pub unsafe extern "C" fn zend_flf_parse_arg_long_slow(
     mut arg_num: uint32_t,
 ) -> bool {
     if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-            && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null()),
-        crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-            && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+            && crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null()),
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+            && crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
             && crate::zend_type_core::parse_strict_types(
-                (*(*executor_globals.current_execute_data).func).common.fn_flags,
+                (*(*(*executor_globals.as_ptr()).current_execute_data).func).common.fn_flags,
             ),
     )
     {
@@ -1840,7 +1840,7 @@ pub unsafe fn zend_parse_arg_double_weak(
                 return false;
             }
         }
-        if crate::zend_type_core::parse_exception_pending(crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
+        if crate::zend_type_core::parse_exception_pending(crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())) {
             return false;
         }
     } else if crate::zend_type_core::parse_arg_double_weak_decision(zval_get_type(arg) as ::core::ffi::c_int) == crate::zend_type_core::ParseWeakDecision::Zero
@@ -1874,13 +1874,13 @@ pub unsafe extern "C" fn zend_parse_arg_double_slow(
     {
         *dest = (*arg).value.lval as ::core::ffi::c_double;
     } else if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null(),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null()
             && crate::zend_type_core::parse_strict_types(
-                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                (*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func)
                     .common
                     .fn_flags,
             ),
@@ -1897,13 +1897,13 @@ pub unsafe extern "C" fn zend_parse_arg_number_slow(
     mut arg_num: uint32_t,
 ) -> bool {
     if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null(),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null()
             && crate::zend_type_core::parse_strict_types(
-                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                (*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func)
                     .common
                     .fn_flags,
             ),
@@ -1956,13 +1956,13 @@ pub unsafe fn zend_parse_arg_number_or_str_slow(
     mut arg_num: uint32_t,
 ) -> bool {
     if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null(),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null()
             && crate::zend_type_core::parse_strict_types(
-                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                (*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func)
                     .common
                     .fn_flags,
             ),
@@ -2033,7 +2033,7 @@ pub unsafe fn zend_parse_arg_str_weak(
         if zval_get_type(arg) as ::core::ffi::c_int != IS_STRING {
             _convert_to_string(arg as *mut zval);
         }
-        if crate::zend_type_core::parse_exception_pending(crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null())) {
+        if crate::zend_type_core::parse_exception_pending(crate::zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())) {
             return false;
         }
         *dest = (*arg).value.str_0 as *mut zend_string;
@@ -2073,13 +2073,13 @@ pub unsafe extern "C" fn zend_parse_arg_str_slow(
     mut arg_num: uint32_t,
 ) -> bool {
     if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null(),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null()
             && crate::zend_type_core::parse_strict_types(
-                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                (*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func)
                     .common
                     .fn_flags,
             ),
@@ -2096,13 +2096,13 @@ pub unsafe extern "C" fn zend_flf_parse_arg_str_slow(
     mut arg_num: uint32_t,
 ) -> bool {
     if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-            && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null()),
-        crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null())
-            && crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).func.is_null())
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+            && crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null()),
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_execute_data.is_null())
+            && crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).func.is_null())
             && crate::zend_type_core::parse_strict_types(
-                (*(*executor_globals.current_execute_data).func).common.fn_flags,
+                (*(*(*executor_globals.as_ptr()).current_execute_data).func).common.fn_flags,
             ),
     )
     {
@@ -2118,13 +2118,13 @@ pub unsafe extern "C" fn zend_parse_arg_str_or_long_slow(
     mut arg_num: uint32_t,
 ) -> bool {
     if crate::zend_type_core::parse_strict_slow_reject(
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null()),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null(),
-        crate::zend_type_core::ptr_is_present((*executor_globals.current_execute_data).prev_execute_data.is_null())
-            && !(*(*executor_globals.current_execute_data).prev_execute_data).func.is_null()
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null()),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null(),
+        crate::zend_type_core::ptr_is_present((*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data.is_null())
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func.is_null()
             && crate::zend_type_core::parse_strict_types(
-                (*(*(*executor_globals.current_execute_data).prev_execute_data).func)
+                (*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func)
                     .common
                     .fn_flags,
             ),
@@ -2448,7 +2448,7 @@ unsafe fn zend_parse_arg(
     expected_type = zend_parse_arg_impl(arg, va, spec, &raw mut error, arg_num);
     match crate::zend_type_core::parse_arg_wrapper_decision(
         crate::zend_type_core::ptr_is_present(expected_type.is_null()),
-        crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
+        crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()),
         crate::zend_type_core::flags_any_set(flags, ZEND_PARSE_PARAMS_QUIET),
         crate::zend_type_core::ptr_is_present(expected_type.is_null())
             && crate::zend_type_core::value_is_zero(*expected_type as ::core::ffi::c_int),
@@ -2501,7 +2501,7 @@ unsafe fn zend_parse_arg(
 }
 
 unsafe fn zend_parse_parameters_debug_error(mut msg: *const ::core::ffi::c_char) {
-    let mut active_function: *mut zend_function = (*executor_globals.current_execute_data).func;
+    let mut active_function: *mut zend_function = (*(*executor_globals.as_ptr()).current_execute_data).func;
     let mut class_name: *const ::core::ffi::c_char = if crate::zend_type_core::ptr_is_present((*active_function).common.scope.is_null()) {
         &raw mut (*(*(*active_function).common.scope).name).val as *mut ::core::ffi::c_char
             as *const ::core::ffi::c_char
@@ -2563,7 +2563,7 @@ unsafe fn zend_parse_va_args(
                     max_num_args = max_num_args.wrapping_add(1);
                 }
                 post_varargs = max_num_args;
-                if crate::zend_type_core::flags_any_set((*executor_globals.current_execute_data).This.u1.type_info, ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t)
+                if crate::zend_type_core::flags_any_set((*(*executor_globals.as_ptr()).current_execute_data).This.u1.type_info, ZEND_CALL_HAS_EXTRA_NAMED_PARAMS as uint32_t)
                 {
                     zend_unexpected_extra_named_error();
                     return FAILURE;
@@ -2624,7 +2624,7 @@ unsafe fn zend_parse_va_args(
     }
     if crate::zend_type_core::parse_frame_args_exceeded(
         num_args,
-        (*executor_globals.current_execute_data).This.u2.num_args,
+        (*(*executor_globals.as_ptr()).current_execute_data).This.u2.num_args,
     ) {
         zend_parse_parameters_debug_error(
             crate::zend_type_core::parse_debug_could_not_obtain().as_ptr() as *const ::core::ffi::c_char,
@@ -2649,7 +2649,7 @@ unsafe fn zend_parse_va_args(
             type_spec = type_spec.offset(1);
             if crate::zend_type_core::parse_varargs_fill(num_varargs) {
                 *n_varargs = num_varargs;
-                *varargs = (executor_globals.current_execute_data as *mut zval).offset(
+                *varargs = ((*executor_globals.as_ptr()).current_execute_data as *mut zval).offset(
                     (ZEND_CALL_FRAME_SLOT
                         + (i.wrapping_add(1 as uint32_t) as ::core::ffi::c_int
                             - 1 as ::core::ffi::c_int)) as isize,
@@ -2662,7 +2662,7 @@ unsafe fn zend_parse_va_args(
                 *n_varargs = 0 as uint32_t;
             }
         }
-        arg = (executor_globals.current_execute_data as *mut zval).offset(
+        arg = ((*executor_globals.as_ptr()).current_execute_data as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT
                 + (i.wrapping_add(1 as uint32_t) as ::core::ffi::c_int - 1 as ::core::ffi::c_int))
                 as isize,
@@ -2724,7 +2724,7 @@ pub unsafe extern "C" fn zend_parse_method_parameters(
     let mut p: *const ::core::ffi::c_char = type_spec;
     let mut object: *mut *mut zval = ::core::ptr::null_mut::<*mut zval>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    let mut is_method: bool = !(*(*executor_globals.current_execute_data).func)
+    let mut is_method: bool = !(*(*(*executor_globals.as_ptr()).current_execute_data).func)
         .common
         .scope
         .is_null();
@@ -2769,8 +2769,8 @@ pub unsafe fn zend_merge_properties(mut obj: *mut zval, mut properties: *mut Has
     if crate::zend_type_core::flags_any_set((*properties).u.flags, HASH_FLAG_PACKED as uint32_t) {
         return;
     }
-    let mut old_scope: *const zend_class_entry = executor_globals.fake_scope;
-    executor_globals.fake_scope = (*(*obj).value.obj).ce;
+    let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+    (*executor_globals.as_ptr()).fake_scope = (*(*obj).value.obj).ce;
     let mut __ht: *const HashTable = properties;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
@@ -2800,7 +2800,7 @@ pub unsafe fn zend_merge_properties(mut obj: *mut zval, mut properties: *mut Has
         }
         _p = _p.offset(1);
     }
-    executor_globals.fake_scope = old_scope;
+    (*executor_globals.as_ptr()).fake_scope = old_scope;
 }
 unsafe fn zend_allocate_mutable_data(
     mut class_type: *mut zend_class_entry,
@@ -3476,7 +3476,7 @@ pub unsafe fn object_properties_load(
                             false,
                         )
                             as *mut zend_string;
-                        let mut prev_scope: *const zend_class_entry = executor_globals.fake_scope;
+                        let mut prev_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
                         if crate::zend_type_core::ptr_is_present(class_name.is_null())
                             && *class_name.offset(0 as ::core::ffi::c_int as isize)
                                 as ::core::ffi::c_int
@@ -3488,7 +3488,7 @@ pub unsafe fn object_properties_load(
                                 false,
                             )
                                 as *mut zend_string;
-                            executor_globals.fake_scope = zend_lookup_class(cname);
+                            (*executor_globals.as_ptr()).fake_scope = zend_lookup_class(cname);
                             zend_string_release_ex(
                                 cname as *mut zend_string,
                                 false,
@@ -3501,7 +3501,7 @@ pub unsafe fn object_properties_load(
                             pname as *mut zend_string,
                             false,
                         );
-                        executor_globals.fake_scope = prev_scope;
+                        (*executor_globals.as_ptr()).fake_scope = prev_scope;
                     } else {
                         property_info = ZEND_WRONG_PROPERTY_INFO as *mut zend_property_info;
                     }
@@ -3737,7 +3737,7 @@ pub unsafe extern "C" fn object_init_with_constructor(
         .expect("non-null function pointer")(obj)
         as *mut zend_function;
     if crate::zend_type_core::ptr_is_absent(constructor.is_null()) {
-        if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             zval_ptr_dtor(arg as *mut zval);
             (*arg).u1.type_info = IS_UNDEF as uint32_t;
             return FAILURE;
@@ -4360,7 +4360,7 @@ pub unsafe fn array_set_zval_key(
         }
         IS_RESOURCE => {
             zend_use_resource_as_offset(key);
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return FAILURE;
             }
@@ -4382,7 +4382,7 @@ pub unsafe fn array_set_zval_key(
         }
         IS_DOUBLE => {
             let mut lval: zend_long = zend_dval_to_lval_safe((*key).value.dval);
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return FAILURE;
             }
@@ -4395,7 +4395,7 @@ pub unsafe fn array_set_zval_key(
                 b"Using null as an array offset is deprecated, use an empty string instead\0"
                     as *const u8 as *const ::core::ffi::c_char,
             );
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null())
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
             {
                 return FAILURE;
             }
@@ -4601,7 +4601,7 @@ pub unsafe extern "C" fn zend_startup_module_ex(mut module: *mut zend_module_ent
         }
     }
     if (*module).module_startup_func.is_some() {
-        executor_globals.current_module = module as *mut _zend_module_entry;
+        (*executor_globals.as_ptr()).current_module = module as *mut _zend_module_entry;
         if (*module)
             .module_startup_func
             .expect("non-null function pointer")(
@@ -4616,7 +4616,7 @@ pub unsafe extern "C" fn zend_startup_module_ex(mut module: *mut zend_module_ent
                 (*module).name,
             );
         }
-        executor_globals.current_module = ::core::ptr::null_mut::<_zend_module_entry>();
+        (*executor_globals.as_ptr()).current_module = ::core::ptr::null_mut::<_zend_module_entry>();
     }
     return SUCCESS;
 }
@@ -4954,7 +4954,7 @@ pub unsafe extern "C" fn zend_register_module_ex(
         return ::core::ptr::null_mut::<zend_module_entry>();
     }
     module = module_ptr;
-    executor_globals.current_module = module as *mut _zend_module_entry;
+    (*executor_globals.as_ptr()).current_module = module as *mut _zend_module_entry;
     (*module).module_number = module_number;
     (*module).type_0 = module_type as ::core::ffi::c_uchar;
     if crate::zend_type_core::ptr_is_present((*module).functions.is_null())
@@ -4968,7 +4968,7 @@ pub unsafe extern "C" fn zend_register_module_ex(
     {
         zend_hash_del(&raw mut module_registry, lcname as *mut zend_string);
         zend_string_release(lcname as *mut zend_string);
-        executor_globals.current_module = ::core::ptr::null_mut::<_zend_module_entry>();
+        (*executor_globals.as_ptr()).current_module = ::core::ptr::null_mut::<_zend_module_entry>();
         zend_error(
             E_CORE_WARNING,
             b"%s: Unable to register functions, unable to load\0" as *const u8
@@ -4977,7 +4977,7 @@ pub unsafe extern "C" fn zend_register_module_ex(
         );
         return ::core::ptr::null_mut::<zend_module_entry>();
     }
-    executor_globals.current_module = ::core::ptr::null_mut::<_zend_module_entry>();
+    (*executor_globals.as_ptr()).current_module = ::core::ptr::null_mut::<_zend_module_entry>();
     zend_string_release(lcname as *mut zend_string);
     return module;
 }
@@ -5657,8 +5657,8 @@ pub unsafe extern "C" fn zend_register_functions(
         target_function_table = (*compiler_globals.as_ptr()).function_table;
     }
     (*internal_function).type_0 = ZEND_INTERNAL_FUNCTION as uint8_t;
-    (*internal_function).module = executor_globals.current_module;
-    if crate::zend_type_core::value_is_nonzero(executor_globals.active as ::core::ffi::c_int)
+    (*internal_function).module = (*executor_globals.as_ptr()).current_module;
+    if crate::zend_type_core::value_is_nonzero((*executor_globals.as_ptr()).active as ::core::ffi::c_int)
         && zend_observer_fcall_op_array_extension != -(1 as ::core::ffi::c_int)
     {
         (*internal_function).T = 1 as uint32_t;
@@ -5700,7 +5700,7 @@ pub unsafe extern "C" fn zend_register_functions(
         } else {
             (*internal_function).frameless_function_infos = (*ptr).frameless_function_infos;
         }
-        if executor_globals.active {
+        if (*executor_globals.as_ptr()).active {
             (*internal_function).run_time_cache__ptr = zend_arena_calloc(
                 &raw mut (*compiler_globals.as_ptr()).arena,
                 1 as size_t,
@@ -6199,7 +6199,7 @@ pub unsafe fn zend_startup_module(mut module: *mut zend_module_entry) -> zend_re
 
 unsafe fn clean_module_classes(mut module_number: ::core::ffi::c_int) {
     let mut bucket: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
-    let mut __ht: *mut HashTable = executor_globals.class_table;
+    let mut __ht: *mut HashTable = (*executor_globals.as_ptr()).class_table;
     let mut _idx: uint32_t = (*__ht).nNumUsed;
     let mut _p: *mut Bucket = (*__ht).c2rust_unnamed.arData.offset(_idx as isize);
     let mut _z: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6217,7 +6217,7 @@ unsafe fn clean_module_classes(mut module_number: ::core::ffi::c_int) {
             if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS
                 && (*(*ce).info.internal.module).module_number == module_number
             {
-                zend_hash_del_bucket(executor_globals.class_table, bucket);
+                zend_hash_del_bucket((*executor_globals.as_ptr()).class_table, bucket);
             }
         }
         _idx = _idx.wrapping_sub(1);
@@ -6315,8 +6315,8 @@ pub unsafe fn zend_activate_modules() {
     }
 }
 pub unsafe fn zend_deactivate_modules() {
-    executor_globals.current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
-    if executor_globals.full_tables_cleanup {
+    (*executor_globals.as_ptr()).current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
+    if (*executor_globals.as_ptr()).full_tables_cleanup {
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
         let mut __ht: *mut HashTable = &raw mut module_registry;
         let mut _idx: uint32_t = (*__ht).nNumUsed;
@@ -6335,13 +6335,13 @@ pub unsafe fn zend_deactivate_modules() {
             {
                 module = (*_z).value.ptr as *mut zend_module_entry;
                 if (*module).request_shutdown_func.is_some() {
-                    let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+                    let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
                     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
                         __jmpbuf: [0; 8],
                         __mask_was_saved: 0,
                         __saved_mask: __sigset_t { __val: [0; 16] },
                     }; 1];
-                    executor_globals.bailout = &raw mut __bailout;
+                    (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
                     if __sigsetjmp(
                         &raw mut __bailout as *mut __jmp_buf_tag,
                         0 as ::core::ffi::c_int,
@@ -6354,10 +6354,10 @@ pub unsafe fn zend_deactivate_modules() {
                             (*module).module_number,
                         );
                     } else {
-                        executor_globals.bailout = __orig_bailout;
+                        (*executor_globals.as_ptr()).bailout = __orig_bailout;
                         _exit(1 as ::core::ffi::c_int);
                     }
-                    executor_globals.bailout = __orig_bailout;
+                    (*executor_globals.as_ptr()).bailout = __orig_bailout;
                 }
             }
             _idx = _idx.wrapping_sub(1);
@@ -6366,13 +6366,13 @@ pub unsafe fn zend_deactivate_modules() {
         let mut p: *mut *mut zend_module_entry = module_request_shutdown_handlers.get();
         while crate::zend_type_core::ptr_is_present((*p).is_null()) {
             let mut module_0: *mut zend_module_entry = *p;
-            let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals.bailout;
+            let mut __orig_bailout_0: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
             let mut __bailout_0: sigjmp_buf = [__jmp_buf_tag {
                 __jmpbuf: [0; 8],
                 __mask_was_saved: 0,
                 __saved_mask: __sigset_t { __val: [0; 16] },
             }; 1];
-            executor_globals.bailout = &raw mut __bailout_0;
+            (*executor_globals.as_ptr()).bailout = &raw mut __bailout_0;
             if __sigsetjmp(
                 &raw mut __bailout_0 as *mut __jmp_buf_tag,
                 0 as ::core::ffi::c_int,
@@ -6385,10 +6385,10 @@ pub unsafe fn zend_deactivate_modules() {
                     (*module_0).module_number,
                 );
             } else {
-                executor_globals.bailout = __orig_bailout_0;
+                (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
                 _exit(1 as ::core::ffi::c_int);
             }
-            executor_globals.bailout = __orig_bailout_0;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout_0;
             p = p.offset(1);
         }
     };
@@ -6484,7 +6484,7 @@ pub unsafe fn zend_unload_modules() {
     modules_dl_loaded.set(::core::ptr::null_mut::<*mut zend_module_entry>());
 }
 pub unsafe fn zend_post_deactivate_modules() {
-    if executor_globals.full_tables_cleanup {
+    if (*executor_globals.as_ptr()).full_tables_cleanup {
         let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
         let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -6626,18 +6626,18 @@ unsafe fn do_register_internal_class(
         | ZEND_ACC_RESOLVED_PARENT as uint32_t
         | ZEND_ACC_RESOLVED_INTERFACES as uint32_t;
     (*class_entry).info.internal.module =
-        executor_globals.current_module as *mut _zend_module_entry;
+        (*executor_globals.as_ptr()).current_module as *mut _zend_module_entry;
     if crate::zend_type_core::ptr_is_present((*class_entry).info.internal.builtin_functions.is_null()) {
         zend_register_functions(
             class_entry,
             (*class_entry).info.internal.builtin_functions as *const zend_function_entry,
             &raw mut (*class_entry).function_table,
-            (*executor_globals.current_module).type_0 as ::core::ffi::c_int,
+            (*(*executor_globals.as_ptr()).current_module).type_0 as ::core::ffi::c_int,
         );
     }
     lowercase_name = zend_string_tolower_ex(
         (*orig_class_entry).name,
-        (*executor_globals.current_module).type_0 as ::core::ffi::c_int == MODULE_PERSISTENT,
+        (*(*executor_globals.as_ptr()).current_module).type_0 as ::core::ffi::c_int == MODULE_PERSISTENT,
     );
     lowercase_name = (*zend_new_interned_string.as_ptr()).expect("non-null function pointer")(
         lowercase_name as *mut zend_string,
@@ -6776,8 +6776,8 @@ pub unsafe extern "C" fn zend_register_class_alias_ex(
     };
     let mut ret: *mut zval = ::core::ptr::null_mut::<zval>();
     if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int)
-        && crate::zend_type_core::ptr_is_present(executor_globals.current_module.is_null())
-        && (*executor_globals.current_module).type_0 as ::core::ffi::c_int == MODULE_TEMPORARY
+        && crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).current_module.is_null())
+        && (*(*executor_globals.as_ptr()).current_module).type_0 as ::core::ffi::c_int == MODULE_TEMPORARY
     {
         persistent = false;
     }
@@ -7347,7 +7347,7 @@ unsafe fn zend_is_callable_check_class(
     if use_heap {
         _efree(lcname as *mut ::core::ffi::c_void);
     }
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return false_0 != 0;
     }
     return ret;
@@ -7363,9 +7363,9 @@ pub unsafe extern "C" fn zend_release_fcall_info_cache(mut fcc: *mut zend_fcall_
                 false,
             );
         }
-        if (*fcc).function_handler == &raw mut executor_globals.trampoline {
-            executor_globals.trampoline.common.attributes = ::core::ptr::null_mut::<HashTable>();
-            executor_globals.trampoline.common.function_name =
+        if (*fcc).function_handler == &raw mut (*executor_globals.as_ptr()).trampoline {
+            (*executor_globals.as_ptr()).trampoline.common.attributes = ::core::ptr::null_mut::<HashTable>();
+            (*executor_globals.as_ptr()).trampoline.common.function_name =
                 ::core::ptr::null_mut::<zend_string>();
         } else {
             _efree((*fcc).function_handler as *mut ::core::ffi::c_void);
@@ -8700,7 +8700,7 @@ pub unsafe extern "C" fn zend_is_callable_ex(
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> bool {
     let mut frame: *mut zend_execute_data =
-        executor_globals.current_execute_data as *mut zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
     while crate::zend_type_core::ptr_is_present(frame.is_null())
         && (crate::zend_type_core::ptr_is_absent((*frame).func.is_null())
             || !((*(*frame).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION))
@@ -9268,13 +9268,13 @@ pub unsafe fn zend_try_assign_typed_ref(
     return zend_try_assign_typed_ref_ex(
         ref_0,
         val,
-        !(*executor_globals.current_execute_data)
+        !(*(*executor_globals.as_ptr()).current_execute_data)
             .prev_execute_data
             .is_null()
-            && !(*(*executor_globals.current_execute_data).prev_execute_data)
+            && !(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data)
                 .func
                 .is_null()
-            && crate::zend_type_core::flags_any_set((*(*(*executor_globals.current_execute_data).prev_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
+            && crate::zend_type_core::flags_any_set((*(*(*(*executor_globals.as_ptr()).current_execute_data).prev_execute_data).func).common.fn_flags, ZEND_ACC_STRICT_TYPES as uint32_t),
     );
 }
 pub unsafe fn zend_try_assign_typed_ref_null(
@@ -9796,8 +9796,8 @@ pub unsafe fn zend_update_property_ex(
     mut name: *mut zend_string,
     mut value: *mut zval,
 ) {
-    let mut old_scope: *const zend_class_entry = executor_globals.fake_scope;
-    executor_globals.fake_scope = scope;
+    let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+    (*executor_globals.as_ptr()).fake_scope = scope;
     (*(*object).handlers)
         .write_property
         .expect("non-null function pointer")(
@@ -9806,7 +9806,7 @@ pub unsafe fn zend_update_property_ex(
         value as *mut zval,
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
     );
-    executor_globals.fake_scope = old_scope;
+    (*executor_globals.as_ptr()).fake_scope = old_scope;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_update_property(
@@ -9817,8 +9817,8 @@ pub unsafe extern "C" fn zend_update_property(
     mut value: *mut zval,
 ) {
     let mut property: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut old_scope: *const zend_class_entry = executor_globals.fake_scope;
-    executor_globals.fake_scope = scope;
+    let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+    (*executor_globals.as_ptr()).fake_scope = scope;
     property =
         zend_string_init(name, name_length, false) as *mut zend_string;
     (*(*object).handlers)
@@ -9830,7 +9830,7 @@ pub unsafe extern "C" fn zend_update_property(
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
     );
     zend_string_release_ex(property as *mut zend_string, false);
-    executor_globals.fake_scope = old_scope;
+    (*executor_globals.as_ptr()).fake_scope = old_scope;
 }
 pub unsafe fn zend_update_property_null(
     mut scope: *const zend_class_entry,
@@ -9853,8 +9853,8 @@ pub unsafe fn zend_unset_property(
     mut name_length: size_t,
 ) {
     let mut property: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut old_scope: *const zend_class_entry = executor_globals.fake_scope;
-    executor_globals.fake_scope = scope;
+    let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+    (*executor_globals.as_ptr()).fake_scope = scope;
     property =
         zend_string_init(name, name_length, false) as *mut zend_string;
     (*(*object).handlers)
@@ -9865,7 +9865,7 @@ pub unsafe fn zend_unset_property(
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
     );
     zend_string_release_ex(property as *mut zend_string, false);
-    executor_globals.fake_scope = old_scope;
+    (*executor_globals.as_ptr()).fake_scope = old_scope;
 }
 pub unsafe fn zend_update_property_bool(
     mut scope: *const zend_class_entry,
@@ -9988,11 +9988,11 @@ pub unsafe fn zend_update_static_property_ex(
             return FAILURE;
         }
     }
-    let mut old_scope: *const zend_class_entry = executor_globals.fake_scope;
-    executor_globals.fake_scope = scope;
+    let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+    (*executor_globals.as_ptr()).fake_scope = scope;
     property = zend_std_get_static_property_with_info(scope, name, BP_VAR_W, &raw mut prop_info)
         as *mut zval;
-    executor_globals.fake_scope = old_scope;
+    (*executor_globals.as_ptr()).fake_scope = old_scope;
     if crate::zend_type_core::ptr_is_absent(property.is_null()) {
         return FAILURE;
     }
@@ -10040,8 +10040,8 @@ pub unsafe fn zend_read_property_ex(
     mut rv: *mut zval,
 ) -> *mut zval {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut old_scope: *const zend_class_entry = executor_globals.fake_scope;
-    executor_globals.fake_scope = scope;
+    let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+    (*executor_globals.as_ptr()).fake_scope = scope;
     value = (*(*object).handlers)
         .read_property
         .expect("non-null function pointer")(
@@ -10055,7 +10055,7 @@ pub unsafe fn zend_read_property_ex(
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>(),
         rv as *mut zval,
     ) as *mut zval;
-    executor_globals.fake_scope = old_scope;
+    (*executor_globals.as_ptr()).fake_scope = old_scope;
     return value;
 }
 pub unsafe fn zend_read_property(
@@ -10079,8 +10079,8 @@ pub unsafe fn zend_read_static_property_ex(
     mut silent: bool,
 ) -> *mut zval {
     let mut property: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut old_scope: *const zend_class_entry = executor_globals.fake_scope;
-    executor_globals.fake_scope = scope;
+    let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+    (*executor_globals.as_ptr()).fake_scope = scope;
     property = zend_std_get_static_property(
         scope,
         name,
@@ -10090,13 +10090,13 @@ pub unsafe fn zend_read_static_property_ex(
             BP_VAR_R
         },
     ) as *mut zval;
-    executor_globals.fake_scope = old_scope;
+    (*executor_globals.as_ptr()).fake_scope = old_scope;
     return property;
 }
 
 pub unsafe fn zend_save_error_handling(mut current: *mut zend_error_handling) {
-    (*current).handling = executor_globals.error_handling;
-    (*current).exception = executor_globals.exception_class as *mut zend_class_entry;
+    (*current).handling = (*executor_globals.as_ptr()).error_handling;
+    (*current).exception = (*executor_globals.as_ptr()).exception_class as *mut zend_class_entry;
 }
 pub unsafe fn zend_replace_error_handling(
     mut error_handling: zend_error_handling_t,
@@ -10106,12 +10106,12 @@ pub unsafe fn zend_replace_error_handling(
     if crate::zend_type_core::ptr_is_present(current.is_null()) {
         zend_save_error_handling(current);
     }
-    executor_globals.error_handling = error_handling;
-    executor_globals.exception_class = exception_class;
+    (*executor_globals.as_ptr()).error_handling = error_handling;
+    (*executor_globals.as_ptr()).exception_class = exception_class;
 }
 pub unsafe fn zend_restore_error_handling(mut saved: *mut zend_error_handling) {
-    executor_globals.error_handling = (*saved).handling;
-    executor_globals.exception_class = (*saved).exception as *mut zend_class_entry;
+    (*executor_globals.as_ptr()).error_handling = (*saved).handling;
+    (*executor_globals.as_ptr()).exception_class = (*saved).exception as *mut zend_class_entry;
 }
 pub unsafe fn zend_get_object_type_case(
     mut ce: *const zend_class_entry,
@@ -10586,10 +10586,10 @@ unsafe fn zend_safe_assign_to_variable_noref(
 }
 #[inline(always)]
 unsafe fn zend_active_function() -> *mut zend_function {
-    let mut func: *mut zend_function = (*executor_globals.current_execute_data).func;
+    let mut func: *mut zend_function = (*(*executor_globals.as_ptr()).current_execute_data).func;
     if (*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
         return zend_active_function_ex(
-            executor_globals.current_execute_data as *mut zend_execute_data,
+            (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
         );
     } else {
         return func;

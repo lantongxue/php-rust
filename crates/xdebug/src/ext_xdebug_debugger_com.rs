@@ -1432,9 +1432,9 @@ unsafe fn xdebug_init_debugger() {
             );
         } else {
             zend_unset_timeout();
-            executor_globals.timeout_seconds = 0 as zend_long;
+            (*executor_globals.as_ptr()).timeout_seconds = 0 as zend_long;
             zend_set_timeout(
-                executor_globals.timeout_seconds,
+                (*executor_globals.as_ptr()).timeout_seconds,
                 0 as ::core::ffi::c_int != 0,
             );
         }

@@ -1853,7 +1853,7 @@ unsafe fn php_get_xbm(
         if php_zend_type_core::ptr_is_absent(fline.is_null()) {
             break;
         }
-        if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+        if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
         {
             _efree(fline as *mut ::core::ffi::c_void);

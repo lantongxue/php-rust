@@ -1291,7 +1291,7 @@ unsafe fn spl_autoload(
         opened_path = zend_string_copy(file_handle.opened_path) as *mut zend_string;
         dummy.u1.type_info = IS_NULL as uint32_t;
         if !zend_hash_add(
-            &raw mut executor_globals.included_files,
+            &raw mut (*executor_globals.as_ptr()).included_files,
             opened_path as *mut zend_string,
             &raw mut dummy,
         )
@@ -1309,19 +1309,19 @@ unsafe fn spl_autoload(
             false,
         );
         if php_zend_type_core::ptr_is_present(new_op_array.is_null()) {
-            let mut orig_jit_trace_num: uint32_t = executor_globals.jit_trace_num;
+            let mut orig_jit_trace_num: uint32_t = (*executor_globals.as_ptr()).jit_trace_num;
             result.u1.type_info = IS_UNDEF as uint32_t;
             zend_execute(new_op_array, &raw mut result);
-            executor_globals.jit_trace_num = orig_jit_trace_num;
+            (*executor_globals.as_ptr()).jit_trace_num = orig_jit_trace_num;
             zend_destroy_static_vars(new_op_array);
             destroy_op_array(new_op_array);
             _efree(new_op_array as *mut ::core::ffi::c_void);
-            if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+            if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                 zval_ptr_dtor(&raw mut result);
             }
             zend_destroy_file_handle((&raw mut file_handle) as *mut _);
             zend_string_release(class_file as *mut zend_string);
-            return zend_hash_exists(executor_globals.class_table, lc_name as *mut zend_string)
+            return zend_hash_exists((*executor_globals.as_ptr()).class_table, lc_name as *mut zend_string)
                 as ::core::ffi::c_int;
         }
     }
@@ -1378,7 +1378,7 @@ pub unsafe fn zif_spl_autoload(
     } else {
         lc_name = zend_string_tolower(class_name);
     }
-    while php_zend_type_core::ptr_is_present(pos.is_null()) && php_zend_type_core::value_is_nonzero(*pos as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
+    while php_zend_type_core::ptr_is_present(pos.is_null()) && php_zend_type_core::value_is_nonzero(*pos as ::core::ffi::c_int) && php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null())
     {
         pos1 = strchr(pos, ',' as i32);
         if php_zend_type_core::ptr_is_present(pos1.is_null()) {
@@ -1464,9 +1464,9 @@ unsafe fn autoload_func_info_destroy(mut alfi: *mut autoload_func_info) {
             (*(*alfi).func_ptr).common.function_name as *mut zend_string,
             false,
         );
-        if (*alfi).func_ptr == &raw mut executor_globals.trampoline {
-            executor_globals.trampoline.common.attributes = ::core::ptr::null_mut::<HashTable>();
-            executor_globals.trampoline.common.function_name =
+        if (*alfi).func_ptr == &raw mut (*executor_globals.as_ptr()).trampoline {
+            (*executor_globals.as_ptr()).trampoline.common.attributes = ::core::ptr::null_mut::<HashTable>();
+            (*executor_globals.as_ptr()).trampoline.common.function_name =
                 ::core::ptr::null_mut::<zend_string>();
         } else {
             _efree((*alfi).func_ptr as *mut ::core::ffi::c_void);
@@ -1713,7 +1713,7 @@ pub unsafe fn spl_perform_autoload(
             &raw mut param,
             ::core::ptr::null_mut::<HashTable>(),
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             break;
         }
         if php_zend_type_core::value_is_nonzero(zstr_has_ce_cache(class_name) as ::core::ffi::c_int)
@@ -1751,7 +1751,7 @@ pub unsafe fn spl_perform_autoload(
             };
         } else {
             let mut ce: *mut zend_class_entry =
-                zend_hash_find_ptr(executor_globals.class_table, lc_name as *mut zend_string)
+                zend_hash_find_ptr((*executor_globals.as_ptr()).class_table, lc_name as *mut zend_string)
                     as *mut zend_class_entry;
             if php_zend_type_core::ptr_is_present(ce.is_null()) {
                 return ce;
@@ -2097,7 +2097,7 @@ pub unsafe fn zif_spl_autoload_register(
             return;
         }
         alfi = autoload_func_info_from_fci(&raw mut fci, &raw mut fcc);
-        if ((*alfi).func_ptr == &raw mut executor_globals.trampoline) as ::core::ffi::c_int
+        if ((*alfi).func_ptr == &raw mut (*executor_globals.as_ptr()).trampoline) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {
@@ -2406,7 +2406,7 @@ pub unsafe fn zif_spl_autoload_unregister(
             b"Using spl_autoload_call() as a callback for spl_autoload_unregister() is deprecated, to remove all registered autoloaders, call spl_autoload_unregister() for all values returned from spl_autoload_functions()\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
         if php_zend_type_core::ptr_is_present((*spl_autoload_functions.as_ptr()).is_null()) {

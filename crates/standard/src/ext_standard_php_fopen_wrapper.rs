@@ -955,7 +955,7 @@ unsafe fn php_stream_url_wrap_php(
             );
         }
         _efree(pathdup as *mut ::core::ffi::c_void);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
             return ::core::ptr::null_mut::<php_stream>();
         }

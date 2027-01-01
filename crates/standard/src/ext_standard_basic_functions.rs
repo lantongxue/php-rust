@@ -3824,7 +3824,7 @@ pub unsafe fn zif_getopt(
             ) as *mut zval;
             php_zend_type_core::ptr_is_present(args.is_null()) || {
                 args = zend_hash_find_ex_ind(
-                    &raw mut executor_globals.symbol_table,
+                    &raw mut (*executor_globals.as_ptr()).symbol_table,
                     *zend_known_strings.offset(ZEND_STR_ARGV as ::core::ffi::c_int as isize),
                     true,
                 ) as *mut zval;
@@ -5163,12 +5163,12 @@ pub unsafe fn zif_error_get_last(
             *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
-        if !(zval_get_type(&raw mut executor_globals.last_fatal_error_backtrace)
+        if !(zval_get_type(&raw mut (*executor_globals.as_ptr()).last_fatal_error_backtrace)
             as ::core::ffi::c_int
             == IS_UNDEF)
         {
             let mut _z1: *mut zval = &raw mut tmp;
-            let mut _z2: *const zval = &raw mut executor_globals.last_fatal_error_backtrace;
+            let mut _z2: *const zval = &raw mut (*executor_globals.as_ptr()).last_fatal_error_backtrace;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
             let mut _t: uint32_t = (*_z2).u1.type_info;
             (*_z1).value.counted = _gc;
@@ -5205,8 +5205,8 @@ pub unsafe fn zif_error_clear_last(
             core_globals.last_error_file = ::core::ptr::null_mut::<zend_string>();
         }
     }
-    zval_ptr_dtor(&raw mut executor_globals.last_fatal_error_backtrace);
-    executor_globals.last_fatal_error_backtrace.u1.type_info = IS_UNDEF as uint32_t;
+    zval_ptr_dtor(&raw mut (*executor_globals.as_ptr()).last_fatal_error_backtrace);
+    (*executor_globals.as_ptr()).last_fatal_error_backtrace.u1.type_info = IS_UNDEF as uint32_t;
 }
 pub unsafe fn zif_call_user_func(
     mut execute_data: *mut zend_execute_data,
@@ -5907,7 +5907,7 @@ pub unsafe extern "C" fn php_call_shutdown_functions() {
     // never calls it, so the reset belongs here, at the first user-code
     // step of the shutdown sequence. This is the same reset the translated
     // php_request_shutdown does at the top of its own shutdown path.
-    executor_globals.delayed_oom.state = ZEND_OOM_STATE_NONE;
+    (*executor_globals.as_ptr()).delayed_oom.state = ZEND_OOM_STATE_NONE;
     // Round 19: also drop a pending unwind/graceful exit. C's
     // zend_execute_script always runs a pending exception through
     // zend_exception_error (which clears EG(exception) at entry and
@@ -5921,22 +5921,22 @@ pub unsafe extern "C" fn php_call_shutdown_functions() {
     // OOM fatal. Only these two classes are cleared: a real pending
     // Error/Exception must keep blocking calls, exactly as C does.
     // The object is released, as zend_exception_error does.
-    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
-        && (zend_is_unwind_exit(executor_globals.exception)
-            || zend_is_graceful_exit(executor_globals.exception))
+    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
+        && (zend_is_unwind_exit((*executor_globals.as_ptr()).exception)
+            || zend_is_graceful_exit((*executor_globals.as_ptr()).exception))
     {
-        let ex = executor_globals.exception;
-        executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
+        let ex = (*executor_globals.as_ptr()).exception;
+        (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
         zend_object_release(ex);
     }
     if php_zend_type_core::ptr_is_present(basic_globals.user_shutdown_function_names.is_null()) {
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(
             &raw mut __bailout as *mut __jmp_buf_tag,
             0 as ::core::ffi::c_int,
@@ -5950,19 +5950,19 @@ pub unsafe extern "C" fn php_call_shutdown_functions() {
                 ),
             );
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_free_shutdown_functions() {
     if php_zend_type_core::ptr_is_present(basic_globals.user_shutdown_function_names.is_null()) {
-        let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
+        let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
         let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
             __jmpbuf: [0; 8],
             __mask_was_saved: 0,
             __saved_mask: __sigset_t { __val: [0; 16] },
         }; 1];
-        executor_globals.bailout = &raw mut __bailout;
+        (*executor_globals.as_ptr()).bailout = &raw mut __bailout;
         if __sigsetjmp(
             &raw mut __bailout as *mut __jmp_buf_tag,
             0 as ::core::ffi::c_int,
@@ -6106,7 +6106,7 @@ pub unsafe extern "C" fn php_free_shutdown_functions() {
             }
             basic_globals.user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
         } else {
-            executor_globals.bailout = __orig_bailout;
+            (*executor_globals.as_ptr()).bailout = __orig_bailout;
             if false {
                 if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                     _efree_8(
@@ -6244,7 +6244,7 @@ pub unsafe extern "C" fn php_free_shutdown_functions() {
             }
             basic_globals.user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();
         }
-        executor_globals.bailout = __orig_bailout;
+        (*executor_globals.as_ptr()).bailout = __orig_bailout;
     }
 }
 pub unsafe fn zif_register_shutdown_function(
@@ -6844,7 +6844,7 @@ pub unsafe fn zif_highlight_string(
     let mut hicompiled_string_description: *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut i: bool = false;
-    let mut old_error_reporting: ::core::ffi::c_int = executor_globals.error_reporting;
+    let mut old_error_reporting: ::core::ffi::c_int = (*executor_globals.as_ptr()).error_reporting;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -6949,7 +6949,7 @@ pub unsafe fn zif_highlight_string(
             return;
         }
     }
-    executor_globals.error_reporting = E_ERROR;
+    (*executor_globals.as_ptr()).error_reporting = E_ERROR;
     php_get_highlight_struct(&raw mut syntax_highlighter_ini);
     hicompiled_string_description = zend_make_compiled_string_description(
         b"highlighted code\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6960,7 +6960,7 @@ pub unsafe fn zif_highlight_string(
         hicompiled_string_description,
     );
     _efree(hicompiled_string_description as *mut ::core::ffi::c_void);
-    executor_globals.error_reporting = old_error_reporting;
+    (*executor_globals.as_ptr()).error_reporting = old_error_reporting;
     if i {
         php_output_get_contents(return_value);
         php_output_discard();
@@ -7278,7 +7278,7 @@ pub unsafe fn zif_ini_get_all(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.arr = __arr_1 as *mut zend_array;
     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __ht: *const HashTable = executor_globals.ini_directives;
+    let mut __ht: *const HashTable = (*executor_globals.as_ptr()).ini_directives;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -7390,7 +7390,7 @@ pub unsafe fn zif_ini_get_all(
                         zend_symtable_update(
                             (*return_value).value.arr as *mut HashTable,
                             (*ini_entry).name as *mut zend_string,
-                            &raw mut executor_globals.uninitialized_zval,
+                            &raw mut (*executor_globals.as_ptr()).uninitialized_zval,
                         );
                     }
                 }

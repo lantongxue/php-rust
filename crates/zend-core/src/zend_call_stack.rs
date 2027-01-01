@@ -334,16 +334,16 @@ use php_zend_helpers::sys::{fclose, fgets, fopen, getpid};
 
 
 pub unsafe fn zend_call_stack_init() {
-    if !zend_call_stack_get(&raw mut executor_globals.call_stack) {
-        executor_globals.call_stack = _zend_call_stack {
+    if !zend_call_stack_get(&raw mut (*executor_globals.as_ptr()).call_stack) {
+        (*executor_globals.as_ptr()).call_stack = _zend_call_stack {
             base: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             max_size: 0,
         };
     }
-    match executor_globals.max_allowed_stack_size {
+    match (*executor_globals.as_ptr()).max_allowed_stack_size {
         0 => {
-            let mut base: *mut ::core::ffi::c_void = executor_globals.call_stack.base;
-            let mut size: size_t = executor_globals.call_stack.max_size;
+            let mut base: *mut ::core::ffi::c_void = (*executor_globals.as_ptr()).call_stack.base;
+            let mut size: size_t = (*executor_globals.as_ptr()).call_stack.max_size;
             if crate::zend_type_core::ptr_is_absent(base.is_null()) {
                 base = zend_call_stack_position();
                 size = zend_call_stack_default_size();
@@ -351,24 +351,24 @@ pub unsafe fn zend_call_stack_init() {
                     (32 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t,
                 );
             }
-            executor_globals.stack_base = base;
-            executor_globals.stack_limit =
-                zend_call_stack_limit(base, size, executor_globals.reserved_stack_size as size_t);
+            (*executor_globals.as_ptr()).stack_base = base;
+            (*executor_globals.as_ptr()).stack_limit =
+                zend_call_stack_limit(base, size, (*executor_globals.as_ptr()).reserved_stack_size as size_t);
         }
         -1 => {
-            executor_globals.stack_base = ::core::ptr::null_mut::<::core::ffi::c_void>();
-            executor_globals.stack_limit = ::core::ptr::null_mut::<::core::ffi::c_void>();
+            (*executor_globals.as_ptr()).stack_base = ::core::ptr::null_mut::<::core::ffi::c_void>();
+            (*executor_globals.as_ptr()).stack_limit = ::core::ptr::null_mut::<::core::ffi::c_void>();
         }
         _ => {
-            let mut base_0: *mut ::core::ffi::c_void = executor_globals.call_stack.base;
+            let mut base_0: *mut ::core::ffi::c_void = (*executor_globals.as_ptr()).call_stack.base;
             if crate::zend_type_core::ptr_is_absent(base_0.is_null()) {
                 base_0 = zend_call_stack_position();
             }
-            executor_globals.stack_base = base_0;
-            executor_globals.stack_limit = zend_call_stack_limit(
+            (*executor_globals.as_ptr()).stack_base = base_0;
+            (*executor_globals.as_ptr()).stack_limit = zend_call_stack_limit(
                 base_0,
-                executor_globals.max_allowed_stack_size as size_t,
-                executor_globals.reserved_stack_size as size_t,
+                (*executor_globals.as_ptr()).max_allowed_stack_size as size_t,
+                (*executor_globals.as_ptr()).reserved_stack_size as size_t,
             );
         }
     };

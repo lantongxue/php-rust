@@ -646,7 +646,7 @@ unsafe fn php_print_gpcse_array(
     key = zend_string_init(name, name_length, false) as *mut zend_string;
     zend_is_auto_global(key);
     data = zend_hash_find_deref(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         key as *mut zend_string,
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY {
@@ -1341,7 +1341,7 @@ pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
             b"Value\0" as *const u8 as *const ::core::ffi::c_char,
         );
         data = zend_hash_str_find(
-            &raw mut executor_globals.symbol_table,
+            &raw mut (*executor_globals.as_ptr()).symbol_table,
             b"PHP_SELF\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -1354,7 +1354,7 @@ pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
             );
         }
         data = zend_hash_str_find(
-            &raw mut executor_globals.symbol_table,
+            &raw mut (*executor_globals.as_ptr()).symbol_table,
             b"PHP_AUTH_TYPE\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -1367,7 +1367,7 @@ pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
             );
         }
         data = zend_hash_str_find(
-            &raw mut executor_globals.symbol_table,
+            &raw mut (*executor_globals.as_ptr()).symbol_table,
             b"PHP_AUTH_USER\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -1380,7 +1380,7 @@ pub unsafe fn php_print_info(mut flag: ::core::ffi::c_int) {
             );
         }
         data = zend_hash_str_find(
-            &raw mut executor_globals.symbol_table,
+            &raw mut (*executor_globals.as_ptr()).symbol_table,
             b"PHP_AUTH_PW\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),

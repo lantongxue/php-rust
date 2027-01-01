@@ -769,8 +769,8 @@ unsafe fn userfilter_filter(
     }
     let mut orig_no_fclose: uint32_t = (*stream).flags & PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
     (*stream).flags |= PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
-    let mut old_scope: *const zend_class_entry = executor_globals.fake_scope;
-    executor_globals.fake_scope = (*(*obj).value.obj).ce;
+    let mut old_scope: *const zend_class_entry = (*executor_globals.as_ptr()).fake_scope;
+    (*executor_globals.as_ptr()).fake_scope = (*(*obj).value.obj).ce;
     let mut stream_name: *mut zend_string = zend_string_init(
         b"stream\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"stream\0" as *const u8 as *const ::core::ffi::c_char),
@@ -805,8 +805,8 @@ unsafe fn userfilter_filter(
             stream_name,
             &raw mut stream_zval,
         );
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
-            executor_globals.fake_scope = old_scope;
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
+            (*executor_globals.as_ptr()).fake_scope = old_scope;
             if php_zend_type_core::ptr_is_present((*buckets_in).head.is_null()) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -822,7 +822,7 @@ unsafe fn userfilter_filter(
             return PSFS_ERR_FATAL;
         }
     }
-    executor_globals.fake_scope = old_scope;
+    (*executor_globals.as_ptr()).fake_scope = old_scope;
     if php_zend_type_core::ptr_is_present((*thisfilter).buffer.head.is_null()) {
         let mut bucket: *mut php_stream_bucket = (*thisfilter).buffer.tail;
         while php_zend_type_core::ptr_is_present(bucket.is_null()) {
@@ -1465,7 +1465,7 @@ unsafe fn php_stream_bucket_attach(
         &raw mut rv,
     );
     if php_zend_type_core::ptr_is_present(pzdata.is_null()) {
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             return;
         }
         if (zval_get_type(pzdata) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
@@ -1588,7 +1588,7 @@ pub unsafe fn zif_stream_bucket_new(
                 )
                 {
                     _error_code = ZPP_ERROR_FAILURE;
-                    if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+                    if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
                         _expected_type = (if false {
                             Z_EXPECTED_RESOURCE_OR_NULL as ::core::ffi::c_int
                         } else {

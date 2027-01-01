@@ -1261,7 +1261,7 @@ pub unsafe fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
                     if zend_call_function(&raw mut fci, &raw mut fci_cache) as ::core::ffi::c_int
                         == FAILURE as ::core::ffi::c_int
                         || zval_get_type(&raw mut retval) as ::core::ffi::c_int == IS_UNDEF
-                        || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                        || ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                     {
                         delayed_call_failed = true;
@@ -1297,8 +1297,8 @@ pub unsafe fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
                         ::core::ptr::null_mut::<zval>(),
                         &raw mut param,
                     );
-                    if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null())
-                        || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
+                        || ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                     {
                         delayed_call_failed = true;
@@ -1735,7 +1735,7 @@ unsafe fn process_nested_array_data(
                 *p = (*p).offset(-1);
                 current_block = 14358894626341511568;
                 break;
-            } else if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+            } else if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
             {
                 current_block = 14358894626341511568;
@@ -1982,7 +1982,7 @@ unsafe fn process_nested_object_data(
                                 &raw mut (*(*(*obj).ce).name).val as *mut ::core::ffi::c_char,
                                 zend_get_unmangled_property_name(key.value.str_0),
                             );
-                            if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                            if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                 zval_ptr_dtor_str(&raw mut key);
                                 current_block = 11199432814835870799;
                                 break;
@@ -1991,7 +1991,7 @@ unsafe fn process_nested_object_data(
                         data = zend_hash_add_new(
                             ht,
                             key.value.str_0 as *mut zend_string,
-                            &raw mut executor_globals.uninitialized_zval,
+                            &raw mut (*executor_globals.as_ptr()).uninitialized_zval,
                         ) as *mut zval;
                     }
                     current_block = 9512719473022792396;
@@ -2212,7 +2212,7 @@ unsafe fn process_nested_object_data(
                     *p = (*p).offset(-1);
                     current_block = 11199432814835870799;
                     break;
-                } else if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                } else if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                     != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                 {
                     current_block = 11199432814835870799;
@@ -2328,7 +2328,7 @@ unsafe fn object_custom(
     {
         return 0 as ::core::ffi::c_int;
     }
-    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
         return 0 as ::core::ffi::c_int;
@@ -3020,7 +3020,7 @@ unsafe fn php_var_unserialize_internal(
                                                 10423599207896046896 => {}
                                                 _ => {
                                                     ce = zend_hash_find_ptr(
-                                                        executor_globals.class_table,
+                                                        (*executor_globals.as_ptr()).class_table,
                                                         lc_name as *mut zend_string,
                                                     )
                                                         as *mut zend_class_entry;
@@ -3063,7 +3063,7 @@ unsafe fn php_var_unserialize_internal(
                                                             lc_name as *mut zend_string,
                                                             false,
                                                         );
-                                                        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                                                        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                                             zend_string_release_ex(
                                                                 class_name as *mut zend_string,
                                                                 false,
@@ -3146,7 +3146,7 @@ unsafe fn php_var_unserialize_internal(
                                                                         .serialize_lock
                                                                         .wrapping_sub(1);
                                                                 zval_ptr_dtor(&raw mut retval);
-                                                                if !executor_globals
+                                                                if !executor_globals.get()
                                                                     .exception
                                                                     .is_null()
                                                                 {
@@ -3293,7 +3293,7 @@ unsafe fn php_var_unserialize_internal(
                                 );
                                 return 0 as ::core::ffi::c_int;
                             }
-                            if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                            if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                                 != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
@@ -3434,7 +3434,7 @@ unsafe fn php_var_unserialize_internal(
                                         cursor = cursor.offset(2 as ::core::ffi::c_int as isize);
                                         *p = cursor;
                                         object_init_ex(rval, php_ce_incomplete_class.get());
-                                        if !((executor_globals.delayed_oom.state
+                                        if !(((*executor_globals.as_ptr()).delayed_oom.state
                                             as ::core::ffi::c_uint
                                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                                                 as ::core::ffi::c_uint)

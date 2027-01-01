@@ -592,7 +592,7 @@ pub unsafe fn zend_optimizer_get_persistent_constant(
     mut copy: ::core::ffi::c_int,
 ) -> bool {
     let mut c: *mut zend_constant =
-        zend_hash_find_ptr(executor_globals.zend_constants, name as *mut zend_string)
+        zend_hash_find_ptr((*executor_globals.as_ptr()).zend_constants, name as *mut zend_string)
             as *mut zend_constant;
     if crate::zend_type_core::ptr_is_present(c.is_null()) {
         if crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags & 0xff as uint32_t, CONST_PERSISTENT as uint32_t)

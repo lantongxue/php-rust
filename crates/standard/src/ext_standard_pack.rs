@@ -2661,7 +2661,7 @@ pub unsafe fn zif_unpack(
                         break;
                     }
                     let mut current_block_193: u64;
-                    if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
+                    if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
                         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int
                             as ::core::ffi::c_uint) as ::core::ffi::c_int
                         as ::core::ffi::c_long != 0

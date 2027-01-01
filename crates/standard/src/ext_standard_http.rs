@@ -621,7 +621,7 @@ unsafe fn php_url_encode_scalar(
 }
 #[inline(always)]
 unsafe fn php_url_check_stack_limit() -> bool {
-    return zend_call_stack_overflowed(executor_globals.stack_limit);
+    return zend_call_stack_overflowed((*executor_globals.as_ptr()).stack_limit);
 }
 pub unsafe fn php_url_encode_hash_ex(
     mut ht: *mut HashTable,

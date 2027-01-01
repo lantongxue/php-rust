@@ -1062,7 +1062,7 @@ unsafe fn check_http_host(mut target: *mut ::core::ffi::c_char) -> zend_result {
     let mut host_tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut colon: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     tmp = zend_hash_find(
-        &raw mut executor_globals.symbol_table,
+        &raw mut (*executor_globals.as_ptr()).symbol_table,
         *zend_known_strings.offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(tmp.is_null())

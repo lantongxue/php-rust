@@ -424,7 +424,7 @@ pub unsafe fn zif_dl(
         0 as ::core::ffi::c_int,
     );
     if zval_get_type(return_value) as ::core::ffi::c_int == IS_TRUE {
-        executor_globals.full_tables_cleanup = true;
+        (*executor_globals.as_ptr()).full_tables_cleanup = true;
     }
 }
 #[no_mangle]

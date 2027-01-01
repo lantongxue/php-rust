@@ -1579,15 +1579,15 @@ pub unsafe fn zend_ast_evaluate_ex(
     let mut previous_filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut previous_lineno: zend_long = 0;
     if crate::zend_type_core::ptr_is_present(scope.is_null()) {
-        previous_filename = executor_globals.filename_override;
-        previous_lineno = executor_globals.lineno_override;
-        executor_globals.filename_override = (*scope).info.user.filename;
-        executor_globals.lineno_override = zend_ast_get_lineno(ast) as zend_long;
+        previous_filename = (*executor_globals.as_ptr()).filename_override;
+        previous_lineno = (*executor_globals.as_ptr()).lineno_override;
+        (*executor_globals.as_ptr()).filename_override = (*scope).info.user.filename;
+        (*executor_globals.as_ptr()).lineno_override = zend_ast_get_lineno(ast) as zend_long;
     }
     let mut r: zend_result = zend_ast_evaluate_inner(result, ast, scope, short_circuited_ptr, ctx);
     if crate::zend_type_core::ptr_is_present(scope.is_null()) {
-        executor_globals.filename_override = previous_filename;
-        executor_globals.lineno_override = previous_lineno;
+        (*executor_globals.as_ptr()).filename_override = previous_filename;
+        (*executor_globals.as_ptr()).lineno_override = previous_lineno;
     }
     return r;
 }
@@ -1647,7 +1647,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                 op.expect("non-null function pointer")(result, &raw mut op1, &raw mut op2);
                 zval_ptr_dtor_nogc(&raw mut op1);
                 zval_ptr_dtor_nogc(&raw mut op2);
-                ret = (if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                ret = (if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     FAILURE as ::core::ffi::c_int
                 } else {
                     SUCCESS as ::core::ffi::c_int
@@ -1699,7 +1699,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                 op_0.expect("non-null function pointer")(result, &raw mut op2, &raw mut op1);
                 zval_ptr_dtor_nogc(&raw mut op1);
                 zval_ptr_dtor_nogc(&raw mut op2);
-                ret = (if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                ret = (if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                     FAILURE as ::core::ffi::c_int
                 } else {
                     SUCCESS as ::core::ffi::c_int
@@ -1940,7 +1940,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                     }
                 }
                 zval_ptr_dtor_nogc(&raw mut op1);
-                if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
                 {
@@ -2290,7 +2290,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                     );
                     zval_ptr_dtor_nogc(&raw mut op1);
                     zval_ptr_dtor_nogc(&raw mut op2);
-                    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+                    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
                         as ::core::ffi::c_long
                         != 0
                     {
@@ -2376,10 +2376,10 @@ pub unsafe fn zend_ast_evaluate_inner(
             let mut previous_filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
             let mut previous_lineno: zend_long = 0;
             if crate::zend_type_core::ptr_is_present(scope.is_null()) {
-                previous_filename = executor_globals.filename_override;
-                previous_lineno = executor_globals.lineno_override;
-                executor_globals.filename_override = (*scope).info.user.filename;
-                executor_globals.lineno_override = zend_ast_get_lineno(ast) as zend_long;
+                previous_filename = (*executor_globals.as_ptr()).filename_override;
+                previous_lineno = (*executor_globals.as_ptr()).lineno_override;
+                (*executor_globals.as_ptr()).filename_override = (*scope).info.user.filename;
+                (*executor_globals.as_ptr()).lineno_override = zend_ast_get_lineno(ast) as zend_long;
             }
             let mut zv_1: *mut zval = zend_get_class_constant_ex(
                 class_name_0,
@@ -2388,8 +2388,8 @@ pub unsafe fn zend_ast_evaluate_inner(
                 (*ast).attr as uint32_t,
             );
             if crate::zend_type_core::ptr_is_present(scope.is_null()) {
-                executor_globals.filename_override = previous_filename;
-                executor_globals.lineno_override = previous_lineno;
+                (*executor_globals.as_ptr()).filename_override = previous_filename;
+                (*executor_globals.as_ptr()).lineno_override = previous_lineno;
             }
             if crate::zend_type_core::ptr_is_absent(zv_1.is_null()) {
                 (*result).u1.type_info = IS_UNDEF as uint32_t;
@@ -2746,7 +2746,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                     _efree(args_0 as *mut ::core::ffi::c_void);
                 }
             }
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 zend_object_store_ctor_failed((*result).value.obj as *mut zend_object);
                 zval_ptr_dtor(result as *mut zval);
                 return FAILURE;
@@ -2922,7 +2922,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                                 &raw mut (*(*fptr).common.function_name).val
                                     as *mut ::core::ffi::c_char,
                             );
-                            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+                            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                                 return FAILURE;
                             }
                         }
@@ -3036,7 +3036,7 @@ pub unsafe fn zend_ast_evaluate_inner(
             let mut name_1: *mut zend_string = op2.value.str_0 as *mut zend_string;
             let mut property_result: *mut zval =
                 zend_read_property_ex(scope, zobj, name_1, false, result);
-            if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+            if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
                 zval_ptr_dtor_nogc(&raw mut op1);
                 zval_ptr_dtor_nogc(&raw mut op2);
                 return FAILURE;
@@ -3921,7 +3921,7 @@ unsafe fn zend_ast_export_zval(
             smart_str_append_double(
                 str,
                 (*zv).value.dval,
-                executor_globals.precision as ::core::ffi::c_int,
+                (*executor_globals.as_ptr()).precision as ::core::ffi::c_int,
                 true_0 != 0,
             );
         }

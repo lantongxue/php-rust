@@ -1875,7 +1875,7 @@ pub unsafe fn zif_password_hash(
     }
     digest = (*algo).hash.expect("non-null function pointer")(password, options);
     if php_zend_type_core::ptr_is_absent(digest.is_null()) {
-        if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
+        if php_zend_type_core::ptr_is_absent((*executor_globals.as_ptr()).exception.is_null()) {
             zend_throw_error(
                 ::core::ptr::null_mut::<zend_class_entry>(),
                 b"Password hashing failed for unknown reason\0" as *const u8

@@ -1099,7 +1099,7 @@ pub unsafe fn zim_Deprecated___construct(
             as *mut zend_string,
         &raw mut value,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
     if crate::zend_type_core::ptr_is_present(since.is_null()) {
@@ -1122,7 +1122,7 @@ pub unsafe fn zim_Deprecated___construct(
             as *mut zend_string,
         &raw mut value,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
 }
@@ -1235,7 +1235,7 @@ pub unsafe fn zim_NoDiscard___construct(
             as *mut zend_string,
         &raw mut value,
     );
-    if crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
     }
 }
@@ -1421,7 +1421,7 @@ pub unsafe fn zend_get_attribute_object(
         (*call).return_value = ::core::ptr::null_mut::<zval>();
         (*call).func =
             (*call).opline.offset(1 as ::core::ffi::c_int as isize) as *mut zend_function;
-        (*call).prev_execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
+        (*call).prev_execute_data = (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
         memset(
             (*call).func as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
@@ -1431,7 +1431,7 @@ pub unsafe fn zend_get_attribute_object(
         (*(*call).func).op_array.fn_flags =
             crate::zend_type_core::attribute_object_fn_flags((*attribute_data).flags);
         (*(*call).func).op_array.filename = filename;
-        executor_globals.current_execute_data = call as *mut _zend_execute_data;
+        (*executor_globals.as_ptr()).current_execute_data = call as *mut _zend_execute_data;
     }
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut named_params: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -1683,7 +1683,7 @@ pub unsafe fn zend_get_attribute_object(
         zend_array_destroy(named_params);
     }
     if crate::zend_type_core::ptr_is_present(filename.is_null()) {
-        executor_globals.current_execute_data =
+        (*executor_globals.as_ptr()).current_execute_data =
             (*call).prev_execute_data as *mut _zend_execute_data;
         zend_vm_stack_free_call_frame(call);
     }

@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -123,7 +124,6 @@ extern "C" {
     static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     static zend_pass_function: zend_internal_function;
@@ -1593,7 +1593,7 @@ unsafe fn xdebug_execute_user_code_begin(
     }
     if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.base.in_execution as ::core::ffi::c_int)
         && php_zend_type_core::value_is_zero((*xdebug_globals.globals.base.stack).count)
-        && php_zend_type_core::flags_are_clear(executor_globals.flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN)
+        && php_zend_type_core::flags_are_clear((*executor_globals.as_ptr()).flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN)
     {
         if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int
             != 0
@@ -2365,7 +2365,7 @@ pub unsafe fn xdebug_base_rinit() {
     }
     {
         let mut fiber_key: *mut zend_string =
-            create_key_for_fiber(executor_globals.main_fiber_context);
+            create_key_for_fiber((*executor_globals.as_ptr()).main_fiber_context);
         xdebug_globals.globals.base.fiber_stacks = xdebug_hash_alloc(
             64 as ::core::ffi::c_int,
             ::core::mem::transmute::<
@@ -2377,7 +2377,7 @@ pub unsafe fn xdebug_base_rinit() {
             )),
         );
         xdebug_globals.globals.base.stack =
-            create_stack_for_fiber(fiber_key, executor_globals.main_fiber_context);
+            create_stack_for_fiber(fiber_key, (*executor_globals.as_ptr()).main_fiber_context);
         zend_string_release(fiber_key as *mut zend_string);
     }
     xdebug_globals.globals.base.in_debug_info = false;

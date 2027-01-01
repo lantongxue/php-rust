@@ -418,7 +418,7 @@ unsafe fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
     if !xdebug_globals.globals.gc_stats.active {
         return (*xdebug_old_gc_collect_cycles.as_ptr()).expect("non-null function pointer")();
     }
-    execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
+    execute_data = (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data;
     zend_gc_get_status(&raw mut status);
     collected = status.collected;
     start = xdebug_get_nanotime();

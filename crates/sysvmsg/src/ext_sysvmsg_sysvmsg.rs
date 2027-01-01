@@ -1214,7 +1214,7 @@ pub unsafe fn zif_msg_send(
         var_hash = php_var_serialize_init();
         php_var_serialize(&raw mut msg_var, message, &raw mut var_hash);
         php_var_serialize_destroy(var_hash);
-        if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) as ::core::ffi::c_int
+        if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             smart_str_free(&raw mut msg_var);

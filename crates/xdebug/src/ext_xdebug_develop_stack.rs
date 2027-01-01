@@ -1655,13 +1655,13 @@ unsafe fn xdebug_dump_used_var_with_contents(
     {
         return;
     }
-    if !executor_globals.current_execute_data.is_null()
-        && php_zend_type_core::flags_are_clear((*executor_globals.current_execute_data).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t)
+    if !(*executor_globals.as_ptr()).current_execute_data.is_null()
+        && php_zend_type_core::flags_are_clear((*(*executor_globals.as_ptr()).current_execute_data).This.u1.type_info, ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t)
     {
         zend_rebuild_symbol_table();
     }
     tmp_ht = xdebug_lib_get_active_symbol_table();
-    let mut ex: *mut zend_execute_data = executor_globals.current_execute_data
+    let mut ex: *mut zend_execute_data = (*executor_globals.as_ptr()).current_execute_data
         as *mut zend_execute_data;
     while !ex.is_null()
         && ((*ex).func.is_null()
@@ -2694,8 +2694,8 @@ pub unsafe fn xdebug_develop_error_cb(
     } else {
         display = 1 as ::core::ffi::c_int;
     }
-    error_handling = executor_globals.error_handling;
-    exception_class = executor_globals.exception_class;
+    error_handling = (*executor_globals.as_ptr()).error_handling;
+    exception_class = (*executor_globals.as_ptr()).exception_class;
     if error_handling as ::core::ffi::c_uint
         == EH_THROW as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -2711,7 +2711,7 @@ pub unsafe fn xdebug_develop_error_cb(
             | E_NOTICE
             | E_USER_NOTICE => {}
             _ => {
-                if executor_globals.exception.is_null() {
+                if (*executor_globals.as_ptr()).exception.is_null() {
                     zend_throw_error_exception(
                         exception_class,
                         message,
@@ -2742,7 +2742,7 @@ pub unsafe fn xdebug_develop_error_cb(
         ) as *mut zend_string;
         core_globals.last_error_lineno = error_lineno as ::core::ffi::c_int;
     }
-    if (executor_globals.error_reporting as zend_long
+    if ((*executor_globals.as_ptr()).error_reporting as zend_long
         | xdebug_globals.settings.develop.force_error_reporting) & type_0 as zend_long
         != 0
     {
@@ -2868,7 +2868,7 @@ pub unsafe fn xdebug_develop_error_cb(
     }
     match current_block_84 {
         5117554757328760060 => {
-            executor_globals.exit_status = 255 as ::core::ffi::c_int;
+            (*executor_globals.as_ptr()).exit_status = 255 as ::core::ffi::c_int;
             if php_get_module_initialized() {
                 if core_globals.display_errors == 0 && sapi_globals.headers_sent == 0
                     && sapi_globals.sapi_headers.http_response_code
@@ -2894,7 +2894,7 @@ pub unsafe fn xdebug_develop_error_cb(
                 if php_zend_type_core::flags_are_clear(orig_type, E_DONT_BAIL) {
                     zend_set_memory_limit(core_globals.memory_limit as size_t);
                     zend_objects_store_mark_destructed(
-                        &raw mut executor_globals.objects_store,
+                        &raw mut (*executor_globals.as_ptr()).objects_store,
                     );
                     _zend_bailout(
                         b"/home/hatch/workspace/php-rust/tmp/r607/build/src/develop/stack.c\0"
@@ -3027,7 +3027,7 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
                 xdebug_globals.globals.base.stack,
                 (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
             ) as *mut function_stack_entry,
-            executor_globals.current_execute_data as *mut zend_execute_data,
+            (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
             true_0 != 0,
             true_0 != 0,
         );
