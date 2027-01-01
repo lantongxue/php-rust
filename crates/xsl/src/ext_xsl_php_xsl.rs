@@ -942,16 +942,14 @@ fn xsl_objects_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut intern: *mut xsl_object = php_xsl_fetch_object(object);
     return php_dom_xpath_callbacks_get_gc_for_whole_object(
-        &raw mut (*intern).xpath_callbacks,
+        &raw mut php_zend_helpers::ptr_mut(intern).xpath_callbacks,
         object,
         table,
         n,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn xsl_free_sheet(mut intern: *mut xsl_object) {
     unsafe {
@@ -1097,19 +1095,15 @@ pub fn xsl_objects_new(
 pub fn xsl_prop_max_template_depth(
     mut object: *mut zend_object,
 ) -> *mut zval {
-    unsafe {
-    return (&raw mut (*object).properties_table as *mut zval)
-        .offset(2 as ::core::ffi::c_int as isize) as *mut zval;
+    return (&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
+        .wrapping_offset(2 as ::core::ffi::c_int as isize) as *mut zval;
     }
-}
 pub fn xsl_prop_max_template_vars(
     mut object: *mut zend_object,
 ) -> *mut zval {
-    unsafe {
-    return (&raw mut (*object).properties_table as *mut zval)
-        .offset(3 as ::core::ffi::c_int as isize) as *mut zval;
+    return (&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
+        .wrapping_offset(3 as ::core::ffi::c_int as isize) as *mut zval;
     }
-}
 fn xsl_objects_write_property_with_validation(
     mut object: *mut zend_object,
     mut member: *mut zend_string,

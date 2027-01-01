@@ -823,11 +823,9 @@ pub const SOS_OVERRIDDEN_UNSET_DIMENSION: ::core::ffi::c_int = 4 as ::core::ffi:
 fn spl_object_storage_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut spl_SplObjectStorage {
-    unsafe {
-    return (obj as *mut ::core::ffi::c_char).offset(-(88 as ::core::ffi::c_ulong as isize))
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(88 as ::core::ffi::c_ulong as isize))
         as *mut spl_SplObjectStorage;
     }
-}
 fn spl_SplObjectStorage_free_storage(mut object: *mut zend_object) {
     unsafe {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
@@ -910,16 +908,14 @@ fn spl_object_storage_get(
     mut intern: *mut spl_SplObjectStorage,
     mut key: *mut zend_hash_key,
 ) -> *mut spl_SplObjectStorageElement {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*key).key.is_null()) {
-        return zend_hash_find_ptr(&raw mut (*intern).storage, (*key).key)
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(key).key.is_null()) {
+        return zend_hash_find_ptr(&raw mut php_zend_helpers::ptr_mut(intern).storage, php_zend_helpers::ptr_mut(key).key)
             as *mut spl_SplObjectStorageElement;
     } else {
-        return zend_hash_index_find_ptr(&raw mut (*intern).storage, (*key).h)
+        return zend_hash_index_find_ptr(&raw mut php_zend_helpers::ptr_mut(intern).storage, php_zend_helpers::ptr_mut(key).h)
             as *mut spl_SplObjectStorageElement;
     };
     }
-}
 fn spl_object_storage_create_element(
     mut obj: *mut zend_object,
     mut inf: *mut zval,

@@ -2634,15 +2634,13 @@ pub extern "C" fn zend_message_dispatcher(
     }
     }
 pub fn zend_get_configuration_directive(mut name: *mut zend_string) -> *mut zval {
-    unsafe {
-    if (*zend_get_configuration_directive_p.as_ptr()).is_some() {
-        return (*zend_get_configuration_directive_p.as_ptr()).expect("non-null function pointer")(name)
+    if php_zend_helpers::ptr_mut(zend_get_configuration_directive_p.as_ptr()).is_some() {
+        return php_zend_helpers::ptr_mut(zend_get_configuration_directive_p.as_ptr()).expect("non-null function pointer")(name)
             as *mut zval;
     } else {
         return ::core::ptr::null_mut::<zval>();
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_error_zstr_at(
     mut orig_type: ::core::ffi::c_int,

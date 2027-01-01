@@ -669,14 +669,12 @@ pub fn zim_php_user_filter_onClose(
 static user_filter_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static stream_bucket_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 fn php_bucket_dtor(mut res: *mut zend_resource) {
-    unsafe {
-    let mut bucket: *mut php_stream_bucket = (*res).ptr as *mut php_stream_bucket;
+    let mut bucket: *mut php_stream_bucket = php_zend_helpers::ptr_mut(res).ptr as *mut php_stream_bucket;
     if php_zend_type_core::ptr_is_present(bucket.is_null()) {
         php_stream_bucket_delref(bucket);
         bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     }
     }
-}
 pub fn zm_startup_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

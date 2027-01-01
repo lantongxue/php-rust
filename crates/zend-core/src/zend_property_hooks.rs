@@ -1183,26 +1183,22 @@ fn zho_it_dtor(mut iter: *mut zend_object_iterator) {
     }
 }
 fn zho_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
-    unsafe {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     zho_it_fetch_current(iter);
-    return (if zval_get_type(&raw const (*hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF
+    return (if zval_get_type(&raw const php_zend_helpers::ptr_mut(hooked_iter).current_data) as ::core::ffi::c_int != IS_UNDEF
     {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
     }
-}
 fn zho_it_get_current_data(mut iter: *mut zend_object_iterator) -> *mut zval {
-    unsafe {
     let mut hooked_iter: *mut zend_hooked_object_iterator =
         iter as *mut zend_hooked_object_iterator;
     zho_it_fetch_current(iter);
-    return &raw mut (*hooked_iter).current_data;
+    return &raw mut php_zend_helpers::ptr_mut(hooked_iter).current_data;
     }
-}
 fn zho_it_get_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,

@@ -1167,14 +1167,12 @@ fn php_session_session_already_started_error(
 }
 #[inline]
 fn php_session_cleanup_filename() {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*ps_globals.as_ptr()).session_started_filename.is_null()) {
-        zend_string_release((*ps_globals.as_ptr()).session_started_filename as *mut zend_string);
-        (*ps_globals.as_ptr()).session_started_filename = ::core::ptr::null_mut::<zend_string>();
-        (*ps_globals.as_ptr()).session_started_lineno = 0 as uint32_t;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(ps_globals.as_ptr()).session_started_filename.is_null()) {
+        zend_string_release(php_zend_helpers::ptr_mut(ps_globals.as_ptr()).session_started_filename as *mut zend_string);
+        php_zend_helpers::ptr_mut(ps_globals.as_ptr()).session_started_filename = ::core::ptr::null_mut::<zend_string>();
+        php_zend_helpers::ptr_mut(ps_globals.as_ptr()).session_started_lineno = 0 as uint32_t;
     }
     }
-}
 fn php_rshutdown_session_globals() {
     unsafe {
     if !(zval_get_type(&raw mut (*ps_globals.as_ptr()).http_session_vars) as ::core::ffi::c_int

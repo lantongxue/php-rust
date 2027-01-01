@@ -2336,14 +2336,12 @@ fn php_snmp_internal(
 fn php_snmp_zend_string_release_from_char_pointer(
     mut ptr: *mut ::core::ffi::c_char,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         let mut pptr: *mut zend_string = ptr
-            .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string;
+            .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string;
         zend_string_release(pptr as *mut zend_string);
     }
     }
-}
 fn php_free_objid_query(
     mut objid_query: *mut objid_query,
     mut oid_ht: *mut HashTable,

@@ -700,11 +700,9 @@ pub fn zend_fiber_stack_limit(
 pub fn zend_fiber_stack_base(
     mut stack: *mut zend_fiber_stack,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return ((*stack).pointer as uintptr_t).wrapping_add((*stack).size as uintptr_t)
+    return (php_zend_helpers::ptr_mut(stack).pointer as uintptr_t).wrapping_add(php_zend_helpers::ptr_mut(stack).size as uintptr_t)
         as *mut ::core::ffi::c_void;
     }
-}
 extern "C" fn zend_fiber_trampoline(mut data: boost_context_data) -> ! {
     unsafe {
     let mut transfer: zend_fiber_transfer = *data.transfer;
@@ -838,13 +836,11 @@ fn zend_fiber_get_gc_callable(
     mut fiber: *mut zend_fiber,
     mut buf: *mut zend_get_gc_buffer,
 ) {
-    unsafe {
-    zend_get_gc_buffer_add_zval(buf, &raw mut (*fiber).fci.function_name);
-    if crate::zend_type_core::ptr_is_present((*fiber).fci.object.is_null()) {
-        zend_get_gc_buffer_add_obj(buf, (*fiber).fci.object as *mut zend_object);
+    zend_get_gc_buffer_add_zval(buf, &raw mut php_zend_helpers::ptr_mut(fiber).fci.function_name);
+    if crate::zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(fiber).fci.object.is_null()) {
+        zend_get_gc_buffer_add_obj(buf, php_zend_helpers::ptr_mut(fiber).fci.object as *mut zend_object);
     }
     }
-}
 fn zend_fiber_release_callable(mut fiber: *mut zend_fiber) {
     unsafe {
     zval_ptr_dtor(&raw mut (*fiber).fci.function_name);

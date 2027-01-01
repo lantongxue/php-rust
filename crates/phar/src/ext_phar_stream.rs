@@ -1102,12 +1102,10 @@ fn phar_stream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut ret: ::core::ffi::c_int = phar_stream_flush(stream);
-    phar_entry_delref((*stream).abstract_0 as *mut phar_entry_data);
+    phar_entry_delref(php_zend_helpers::ptr_mut(stream).abstract_0 as *mut phar_entry_data);
     return ret;
     }
-}
 fn phar_stream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,

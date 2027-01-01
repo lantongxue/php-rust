@@ -3243,25 +3243,21 @@ pub fn zim_Phar_isValidPharFilename(
     }
 }
 fn phar_spl_foreign_dtor(mut object: *mut spl_filesystem_object) {
-    unsafe {
-    let mut phar: *mut phar_archive_data = (*object).oth as *mut phar_archive_data;
-    if (*phar).is_persistent() == 0 {
+    let mut phar: *mut phar_archive_data = php_zend_helpers::ptr_mut(object).oth as *mut phar_archive_data;
+    if php_zend_helpers::ptr_mut(phar).is_persistent() == 0 {
         phar_archive_delref(phar);
     }
-    (*object).oth = NULL_1;
+    php_zend_helpers::ptr_mut(object).oth = NULL_1;
     }
-}
 fn phar_spl_foreign_clone(
     mut src: *mut spl_filesystem_object,
     mut dst: *mut spl_filesystem_object,
 ) {
-    unsafe {
-    let mut phar_data: *mut phar_archive_data = (*dst).oth as *mut phar_archive_data;
-    if (*phar_data).is_persistent() == 0 {
-        (*phar_data).refcount += 1;
+    let mut phar_data: *mut phar_archive_data = php_zend_helpers::ptr_mut(dst).oth as *mut phar_archive_data;
+    if php_zend_helpers::ptr_mut(phar_data).is_persistent() == 0 {
+        php_zend_helpers::ptr_mut(phar_data).refcount += 1;
     }
     }
-}
 static phar_spl_foreign_handler: php_zend_helpers::SyncStatic<spl_other_handler> = php_zend_helpers::SyncStatic({
     _spl_other_handler {
         dtor: Some(

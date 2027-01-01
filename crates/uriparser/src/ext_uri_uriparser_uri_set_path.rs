@@ -145,16 +145,14 @@ fn uriTransformEmptyLeadPathSegmentsA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
-    unsafe {
-    if uriHasHostA(uri) == URI_TRUE || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null())
-        || (*(*uri).pathHead).text.first != (*(*uri).pathHead).text.afterLast
+    if uriHasHostA(uri) == URI_TRUE || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(uri).pathHead.is_null())
+        || php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.first != php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.afterLast
     {
         return;
     }
     uriDropEmptyFirstPathSegmentA(uri, memory);
-    (*uri).absolutePath = URI_TRUE as UriBool;
+    php_zend_helpers::ptr_mut(uri).absolutePath = URI_TRUE as UriBool;
     }
-}
 fn uriInternalSetPathA(
     mut destUri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,

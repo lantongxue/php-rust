@@ -999,12 +999,10 @@ fn spl_array_object_clone(mut old_object: *mut zend_object) -> *mut zend_object 
     }
 }
 fn spl_hash_key_release(mut key: *mut spl_hash_key) {
-    unsafe {
-    if (*key).release_key {
-        zend_string_release_ex((*key).key as *mut zend_string, false);
+    if php_zend_helpers::ptr_mut(key).release_key {
+        zend_string_release_ex(php_zend_helpers::ptr_mut(key).key as *mut zend_string, false);
     }
     }
-}
 fn get_hash_key(
     mut key: *mut spl_hash_key,
     mut intern: *mut spl_array_object,

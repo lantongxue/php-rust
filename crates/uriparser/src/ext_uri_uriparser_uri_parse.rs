@@ -1300,10 +1300,8 @@ fn uriParseOwnUserInfoA(
 }
 #[inline]
 fn uriOnExitPartHelperTwoA(mut state: *mut UriParserStateA) {
-    unsafe {
-    (*(*state).uri).absolutePath = URI_TRUE as UriBool;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).absolutePath = URI_TRUE as UriBool;
     }
-}
 #[inline]
 fn uriParsePartHelperTwoA(
     mut state: *mut UriParserStateA,
@@ -1671,14 +1669,12 @@ fn uriOnExitSegmentNzNcOrScheme2A(
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
-    if uriPushPathSegmentA(state, (*(*state).uri).scheme.first, first, memory) == 0 {
+    if uriPushPathSegmentA(state, php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).scheme.first, first, memory) == 0 {
         return URI_FALSE;
     }
-    (*(*state).uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
     return URI_TRUE;
     }
-}
 fn uriParseSegmentNzNcOrScheme2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
@@ -3426,10 +3422,8 @@ fn uriParseOwnUserInfoW(
 }
 #[inline]
 fn uriOnExitPartHelperTwoW(mut state: *mut UriParserStateW) {
-    unsafe {
-    (*(*state).uri).absolutePath = URI_TRUE as UriBool;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).absolutePath = URI_TRUE as UriBool;
     }
-}
 #[inline]
 fn uriParsePartHelperTwoW(
     mut state: *mut UriParserStateW,
@@ -3787,14 +3781,12 @@ fn uriOnExitSegmentNzNcOrScheme2W(
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
-    if uriPushPathSegmentW(state, (*(*state).uri).scheme.first, first, memory) == 0 {
+    if uriPushPathSegmentW(state, php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).scheme.first, first, memory) == 0 {
         return URI_FALSE;
     }
-    (*(*state).uri).scheme.first = ::core::ptr::null::<wchar_t>();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(state).uri).scheme.first = ::core::ptr::null::<wchar_t>();
     return URI_TRUE;
     }
-}
 fn uriParseSegmentNzNcOrScheme2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,

@@ -1620,15 +1620,13 @@ fn zend_ast_fetch_class(
     mut ast: *mut zend_ast,
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
-    unsafe {
     return zend_fetch_class_with_scope(
         zend_ast_get_str(ast) as *mut zend_string,
-        ((*ast).attr as ::core::ffi::c_int >> ZEND_CONST_EXPR_NEW_FETCH_TYPE_SHIFT
+        (php_zend_helpers::ptr_mut(ast).attr as ::core::ffi::c_int >> ZEND_CONST_EXPR_NEW_FETCH_TYPE_SHIFT
             | ZEND_FETCH_CLASS_EXCEPTION) as uint32_t,
         scope,
     );
     }
-}
 pub fn zend_ast_evaluate_ex(
     mut result: *mut zval,
     mut ast: *mut zend_ast,

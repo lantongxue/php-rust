@@ -917,14 +917,12 @@ pub fn zend_get_constant_str(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zval {
-    unsafe {
     let mut c: *mut zend_constant = zend_get_constant_str_impl(name, name_len);
     if crate::zend_type_core::ptr_is_present(c.is_null()) {
-        return &raw mut (*c).value;
+        return &raw mut php_zend_helpers::ptr_mut(c).value;
     }
     return ::core::ptr::null_mut::<zval>();
     }
-}
 pub fn zend_get_constant_ptr(mut name: *mut zend_string) -> *mut zend_constant {
     unsafe {
     let mut c: *mut zend_constant =
@@ -947,14 +945,12 @@ pub fn zend_get_constant_ptr(mut name: *mut zend_string) -> *mut zend_constant {
     }
 }
 pub fn zend_get_constant(mut name: *mut zend_string) -> *mut zval {
-    unsafe {
     let mut c: *mut zend_constant = zend_get_constant_ptr(name);
     if crate::zend_type_core::ptr_is_present(c.is_null()) {
-        return &raw mut (*c).value;
+        return &raw mut php_zend_helpers::ptr_mut(c).value;
     }
     return ::core::ptr::null_mut::<zval>();
     }
-}
 pub fn zend_get_class_constant_ex(
     mut class_name: *mut zend_string,
     mut constant_name: *mut zend_string,

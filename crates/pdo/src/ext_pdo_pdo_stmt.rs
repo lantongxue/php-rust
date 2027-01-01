@@ -5867,24 +5867,20 @@ fn pdo_stmt_iter_dtor(mut iter: *mut zend_object_iterator) {
     }
 }
 fn pdo_stmt_iter_valid(mut iter: *mut zend_object_iterator) -> zend_result {
-    unsafe {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
-    return (if zval_get_type(&raw mut (*I).fetch_ahead) as ::core::ffi::c_int == IS_UNDEF {
+    return (if zval_get_type(&raw mut php_zend_helpers::ptr_mut(I).fetch_ahead) as ::core::ffi::c_int == IS_UNDEF {
         FAILURE as ::core::ffi::c_int
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
     }
-}
 fn pdo_stmt_iter_get_data(mut iter: *mut zend_object_iterator) -> *mut zval {
-    unsafe {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
-    if zval_get_type(&raw mut (*I).fetch_ahead) as ::core::ffi::c_int == IS_UNDEF {
+    if zval_get_type(&raw mut php_zend_helpers::ptr_mut(I).fetch_ahead) as ::core::ffi::c_int == IS_UNDEF {
         return ::core::ptr::null_mut::<zval>();
     }
-    return &raw mut (*I).fetch_ahead;
+    return &raw mut php_zend_helpers::ptr_mut(I).fetch_ahead;
     }
-}
 fn pdo_stmt_iter_get_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,

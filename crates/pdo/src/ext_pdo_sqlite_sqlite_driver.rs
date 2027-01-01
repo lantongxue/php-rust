@@ -2267,13 +2267,11 @@ fn get_driver_methods(
     };
 }
 fn pdo_sqlite_request_shutdown(mut dbh: *mut pdo_dbh_t) {
-    unsafe {
-    let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
+    let mut H: *mut pdo_sqlite_db_handle = php_zend_helpers::ptr_mut(dbh).driver_data as *mut pdo_sqlite_db_handle;
     if php_zend_type_core::ptr_is_present(H.is_null()) {
         pdo_sqlite_cleanup_callbacks(H);
     }
     }
-}
 fn pdo_sqlite_get_gc(
     mut dbh: *mut pdo_dbh_t,
     mut gc_buffer: *mut zend_get_gc_buffer,

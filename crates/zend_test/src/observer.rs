@@ -1736,12 +1736,10 @@ pub fn zend_test_observer_ginit(
 pub fn zend_test_observer_gshutdown(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
-    unsafe {
     zend_hash_release(
-        (*zend_test_globals_0).observer_observe_function_names as *mut zend_array,
+        php_zend_helpers::ptr_mut(zend_test_globals_0).observer_observe_function_names as *mut zend_array,
     );
     }
-}
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;

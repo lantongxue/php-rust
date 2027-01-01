@@ -1925,14 +1925,12 @@ pub fn zm_deactivate_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    let mut bdata: *mut browser_data = &raw mut (*browscap_globals.as_ptr()).activation_bdata;
-    if (*bdata).filename[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != '\0' as i32 {
+    let mut bdata: *mut browser_data = &raw mut php_zend_helpers::ptr_mut(browscap_globals.as_ptr()).activation_bdata;
+    if php_zend_helpers::ptr_mut(bdata).filename[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int != '\0' as i32 {
         browscap_bdata_dtor(bdata, false);
     }
     return SUCCESS;
     }
-}
 pub fn zm_shutdown_browscap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

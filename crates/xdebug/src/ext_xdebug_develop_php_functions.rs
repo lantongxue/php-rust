@@ -723,23 +723,19 @@ pub fn zif_xdebug_memory_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_memory_usage(false) as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = zend_memory_usage(false) as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
-}
 pub fn zif_xdebug_peak_memory_usage(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = zend_memory_peak_usage(false)
+    php_zend_helpers::ptr_mut(__z).value.lval = zend_memory_peak_usage(false)
         as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
-}
 pub fn zif_xdebug_time_index(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

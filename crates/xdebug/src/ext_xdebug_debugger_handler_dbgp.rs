@@ -642,15 +642,13 @@ pub(crate) fn xdebug_vector_element_get(
     mut v: *mut xdebug_vector,
     mut index: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if v.is_null() || index >= (*v).count {
+    if v.is_null() || index >= php_zend_helpers::ptr_mut(v).count {
         return NULL_0;
     }
-    return ((*v).data as *mut ::core::ffi::c_char)
-        .offset(index.wrapping_mul((*v).element_size) as isize)
+    return (php_zend_helpers::ptr_mut(v).data as *mut ::core::ffi::c_char)
+        .wrapping_offset(index.wrapping_mul(php_zend_helpers::ptr_mut(v).element_size) as isize)
         as *mut ::core::ffi::c_void;
     }
-}
 pub const XDEBUG_PATH_MAP_TYPE_UNKNOWN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_RESULT_OK: ::core::ffi::c_int = 0;
 pub const XDEBUG_PATH_MAP_RESULT_SKIP: ::core::ffi::c_int = 1;
@@ -1749,11 +1747,10 @@ fn return_source(
     mut begin: ::core::ffi::c_int,
     mut end: ::core::ffi::c_int,
 ) -> *mut xdebug_str {
-    unsafe {
-    if is_dbgp_url(&raw mut (*filename).val as *mut ::core::ffi::c_char) != 0 {
+    if is_dbgp_url(&raw mut php_zend_helpers::ptr_mut(filename).val as *mut ::core::ffi::c_char) != 0 {
         return return_eval_source(
-            (&raw mut (*filename).val as *mut ::core::ffi::c_char)
-                .offset(7 as ::core::ffi::c_int as isize),
+            (&raw mut php_zend_helpers::ptr_mut(filename).val as *mut ::core::ffi::c_char)
+                .wrapping_offset(7 as ::core::ffi::c_int as isize),
             begin,
             end,
         )
@@ -1761,7 +1758,6 @@ fn return_source(
         return return_file_source(filename, begin, end)
     };
     }
-}
 fn return_stackframe(
     mut nr: ::core::ffi::c_int,
 ) -> *mut xdebug_xml_node {

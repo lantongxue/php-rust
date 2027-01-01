@@ -551,12 +551,10 @@ pub fn xdebug_path_mapping_dtor(
 pub extern "C" fn xdebug_path_mapping_copy(
     mut mapping: *mut xdebug_path_mapping,
 ) -> *mut xdebug_path_mapping {
-    unsafe {
     let mut tmp: *mut xdebug_path_mapping = mapping;
-    (*tmp).ref_count += 1;
+    php_zend_helpers::ptr_mut(tmp).ref_count += 1;
     return tmp;
     }
-}
 fn strrnchr(
     mut s_: *const ::core::ffi::c_char,
     mut c_: ::core::ffi::c_int,

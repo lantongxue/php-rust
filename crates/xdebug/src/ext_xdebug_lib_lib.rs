@@ -1420,11 +1420,9 @@ pub fn xdebug_lib_has_active_data() -> ::core::ffi::c_int {
         as ::core::ffi::c_int;
     }
 pub fn xdebug_lib_has_active_function() -> ::core::ffi::c_int {
-    unsafe {
-    return php_zend_type_core::ptr_is_present((*(*xdebug_globals.as_ptr()).globals.library.active_execute_data).func.is_null())
+    return php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.active_execute_data).func.is_null())
         as ::core::ffi::c_int;
     }
-}
 pub fn xdebug_lib_has_active_object() -> ::core::ffi::c_int {
     return php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_ref(xdebug_globals.as_ptr()).globals.library.active_object.is_null()) as ::core::ffi::c_int;
     }

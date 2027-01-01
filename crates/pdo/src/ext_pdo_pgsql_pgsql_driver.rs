@@ -3938,13 +3938,11 @@ fn pdo_pgsql_get_gc(
     mut dbh: *mut pdo_dbh_t,
     mut gc_buffer: *mut zend_get_gc_buffer,
 ) {
-    unsafe {
-    let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
-    if !(*dbh).is_persistent() && php_zend_type_core::ptr_is_present(H.is_null()) && php_zend_type_core::ptr_is_present((*H).notice_callback.is_null()) {
-        zend_get_gc_buffer_add_fcc(gc_buffer, (*H).notice_callback);
+    let mut H: *mut pdo_pgsql_db_handle = php_zend_helpers::ptr_mut(dbh).driver_data as *mut pdo_pgsql_db_handle;
+    if !php_zend_helpers::ptr_mut(dbh).is_persistent() && php_zend_type_core::ptr_is_present(H.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(H).notice_callback.is_null()) {
+        zend_get_gc_buffer_add_fcc(gc_buffer, php_zend_helpers::ptr_mut(H).notice_callback);
     }
     }
-}
 static pgsql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(pgsql_handle_closer),

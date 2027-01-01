@@ -251,16 +251,14 @@ fn realpath_cache_clean_helper(
     }
 }
 fn cwd_globals_dtor(mut cwd_g: *mut virtual_cwd_globals) {
-    unsafe {
     realpath_cache_clean_helper(
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as usize)
             .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as usize)
             as uint32_t,
-        &raw mut (*cwd_g).realpath_cache as *mut *mut realpath_cache_bucket,
-        &raw mut (*cwd_g).realpath_cache_size,
+        &raw mut php_zend_helpers::ptr_mut(cwd_g).realpath_cache as *mut *mut realpath_cache_bucket,
+        &raw mut php_zend_helpers::ptr_mut(cwd_g).realpath_cache_size,
     );
     }
-}
 pub fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
     unsafe {
     let mut cwd: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -489,16 +487,14 @@ fn realpath_cache_key(
     }
 }
 pub fn realpath_cache_clean() {
-    unsafe {
     realpath_cache_clean_helper(
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as usize)
             .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as usize)
             as uint32_t,
-        &raw mut (*cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket,
-        &raw mut (*cwd_globals.as_ptr()).realpath_cache_size,
+        &raw mut php_zend_helpers::ptr_mut(cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket,
+        &raw mut php_zend_helpers::ptr_mut(cwd_globals.as_ptr()).realpath_cache_size,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn realpath_cache_del(
     mut path: *const ::core::ffi::c_char,
@@ -685,10 +681,8 @@ pub extern "C" fn realpath_cache_max_buckets() -> zend_long {
 }
 #[no_mangle]
 pub extern "C" fn realpath_cache_get_buckets() -> *mut *mut realpath_cache_bucket {
-    unsafe {
-    return &raw mut (*cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket;
+    return &raw mut php_zend_helpers::ptr_mut(cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket;
     }
-}
 pub const LINK_MAX: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 fn tsrm_realpath_r(
     mut path: *mut ::core::ffi::c_char,

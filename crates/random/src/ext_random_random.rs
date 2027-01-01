@@ -890,43 +890,35 @@ pub fn php_random_range64(
 fn php_random_engine_mt19937_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
-    return &raw mut (*(php_random_engine_common_init
+    return &raw mut php_zend_helpers::ptr_mut((php_random_engine_common_init
        )(ce, &raw const php_random_algo_mt19937))
     .std;
     }
-}
 fn php_random_engine_pcgoneseq128xslrr64_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
-    return &raw mut (*(php_random_engine_common_init
+    return &raw mut php_zend_helpers::ptr_mut((php_random_engine_common_init
        )(
         ce, &raw const php_random_algo_pcgoneseq128xslrr64
     ))
     .std;
     }
-}
 fn php_random_engine_xoshiro256starstar_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
-    return &raw mut (*(php_random_engine_common_init
+    return &raw mut php_zend_helpers::ptr_mut((php_random_engine_common_init
        )(
         ce, &raw const php_random_algo_xoshiro256starstar
     ))
     .std;
     }
-}
 fn php_random_engine_secure_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
-    return &raw mut (*(php_random_engine_common_init
+    return &raw mut php_zend_helpers::ptr_mut((php_random_engine_common_init
        )(ce, &raw const php_random_algo_secure))
     .std;
     }
-}
 fn php_random_randomizer_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     unsafe {
     let mut randomizer: *mut php_random_randomizer = zend_object_alloc(

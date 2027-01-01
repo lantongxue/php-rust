@@ -1082,15 +1082,13 @@ fn alloc_cache_slots(
     mut op_array: *mut zend_op_array,
     mut num: uint32_t,
 ) -> uint32_t {
-    unsafe {
-    let mut ret: uint32_t = (*op_array).cache_size as uint32_t;
-    (*op_array).cache_size = ((*op_array).cache_size as ::core::ffi::c_ulong).wrapping_add(
+    let mut ret: uint32_t = php_zend_helpers::ptr_mut(op_array).cache_size as uint32_t;
+    php_zend_helpers::ptr_mut(op_array).cache_size = (php_zend_helpers::ptr_mut(op_array).cache_size as ::core::ffi::c_ulong).wrapping_add(
         (num as usize).wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
             as ::core::ffi::c_ulong,
     ) as ::core::ffi::c_int as ::core::ffi::c_int;
     return ret;
     }
-}
 pub fn zend_optimizer_update_op1_const(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,

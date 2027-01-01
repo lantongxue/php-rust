@@ -2311,12 +2311,10 @@ pub fn zif_xdebug_get_function_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = (*xdebug_globals.as_ptr()).globals.base.function_count as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.function_count as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
-}
 pub fn zif_xdebug_code_coverage_started(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

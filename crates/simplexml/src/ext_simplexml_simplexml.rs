@@ -4757,12 +4757,10 @@ fn php_sxe_object_new(
 pub fn sxe_object_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     let mut intern: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     intern = php_sxe_object_new(ce, php_sxe_find_fptr_count(ce));
-    return &raw mut (*intern).zo;
+    return &raw mut php_zend_helpers::ptr_mut(intern).zo;
     }
-}
 pub fn zif_simplexml_load_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5380,9 +5378,8 @@ fn php_sxe_iterator_dtor(mut iter: *mut zend_object_iterator) {
 fn php_sxe_iterator_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
-    unsafe {
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
-    return (if zval_get_type(&raw mut (*(*iterator).sxe).iter.data) as ::core::ffi::c_int
+    return (if zval_get_type(&raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(iterator).sxe).iter.data) as ::core::ffi::c_int
         == IS_UNDEF
     {
         FAILURE as ::core::ffi::c_int
@@ -5390,7 +5387,6 @@ fn php_sxe_iterator_valid(
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
     }
-}
 fn php_sxe_iterator_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
@@ -5460,11 +5456,9 @@ pub fn php_sxe_move_forward_iterator(mut sxe: *mut php_sxe_object) {
     }
 }
 fn php_sxe_iterator_move_forward(mut iter: *mut zend_object_iterator) {
-    unsafe {
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
-    php_sxe_move_forward_iterator((*iterator).sxe);
+    php_sxe_move_forward_iterator(php_zend_helpers::ptr_mut(iterator).sxe);
     }
-}
 pub fn php_sxe_rewind_iterator(mut sxe: *mut php_sxe_object) {
     php_sxe_reset_iterator(sxe);
     }

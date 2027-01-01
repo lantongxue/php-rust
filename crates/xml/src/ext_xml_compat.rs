@@ -1385,18 +1385,14 @@ pub fn php_XML_ErrorString(
 pub extern "C" fn php_XML_GetCurrentLineNumber(
     mut parser: XML_Parser,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return (*(*(*parser).parser).input).line;
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).parser).input).line;
     }
-}
 #[no_mangle]
 pub extern "C" fn php_XML_GetCurrentColumnNumber(
     mut parser: XML_Parser,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return (*(*(*parser).parser).input).col;
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).parser).input).col;
     }
-}
 #[no_mangle]
 pub extern "C" fn php_XML_GetCurrentByteIndex(
     mut parser: XML_Parser,

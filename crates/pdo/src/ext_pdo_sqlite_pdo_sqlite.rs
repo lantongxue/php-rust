@@ -1106,13 +1106,11 @@ fn php_pdosqlite3_stream_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut sqlite3_stream: *mut php_stream_pdosqlite3_data =
-        (*stream).abstract_0 as *mut php_stream_pdosqlite3_data;
-    (*ssb).sb.st_size = (*sqlite3_stream).size as __off_t;
+        php_zend_helpers::ptr_mut(stream).abstract_0 as *mut php_stream_pdosqlite3_data;
+    php_zend_helpers::ptr_mut(ssb).sb.st_size = php_zend_helpers::ptr_mut(sqlite3_stream).size as __off_t;
     return 0 as ::core::ffi::c_int;
     }
-}
 static php_stream_pdosqlite3_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(

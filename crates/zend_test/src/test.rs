@@ -5509,12 +5509,10 @@ fn zif_zend_test_raise_and_throw(
     }
 }
 fn has_opline(mut execute_data: *mut zend_execute_data) -> bool {
-    unsafe {
-    return php_zend_type_core::ptr_is_present(execute_data.is_null()) && php_zend_type_core::ptr_is_present((*execute_data).func.is_null())
-        && (*(*execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
-        && php_zend_type_core::ptr_is_present((*execute_data).opline.is_null());
+    return php_zend_type_core::ptr_is_present(execute_data.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(execute_data).func.is_null())
+        && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
+        && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(execute_data).opline.is_null());
     }
-}
 pub fn zend_test_custom_malloc(
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {

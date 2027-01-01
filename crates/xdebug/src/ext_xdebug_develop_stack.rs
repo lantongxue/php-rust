@@ -719,19 +719,17 @@ static html_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 22]
 fn select_formats(
     mut html: ::core::ffi::c_int,
 ) -> *mut *const ::core::ffi::c_char {
-    unsafe {
     if html != 0 {
         return html_formats.as_ptr() as *mut *const ::core::ffi::c_char
-    } else if (*xdebug_globals.as_ptr()).settings.develop.cli_color == 1 as zend_long
+    } else if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).settings.develop.cli_color == 1 as zend_long
         && xdebug_is_output_tty() != 0
-        || (*xdebug_globals.as_ptr()).settings.develop.cli_color == 2 as zend_long
+        || php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).settings.develop.cli_color == 2 as zend_long
     {
         return ansi_formats.as_ptr() as *mut *const ::core::ffi::c_char
     } else {
         return text_formats.as_ptr() as *mut *const ::core::ffi::c_char
     };
     }
-}
 pub fn xdebug_log_stack(
     mut error_type_str: *const ::core::ffi::c_char,
     mut buffer: *mut ::core::ffi::c_char,
@@ -1642,19 +1640,17 @@ static html_var_formats: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char;
 fn get_var_format_string(
     mut html: ::core::ffi::c_int,
 ) -> *mut *const ::core::ffi::c_char {
-    unsafe {
     if html != 0 {
         return html_var_formats.as_ptr() as *mut *const ::core::ffi::c_char
-    } else if (*xdebug_globals.as_ptr()).settings.develop.cli_color == 1 as zend_long
+    } else if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).settings.develop.cli_color == 1 as zend_long
         && xdebug_is_output_tty() != 0
-        || (*xdebug_globals.as_ptr()).settings.develop.cli_color == 2 as zend_long
+        || php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).settings.develop.cli_color == 2 as zend_long
     {
         return ansi_var_formats.as_ptr() as *mut *const ::core::ffi::c_char
     } else {
         return text_var_formats.as_ptr() as *mut *const ::core::ffi::c_char
     };
     }
-}
 fn xdebug_dump_used_var_with_contents(
     mut htmlq: *mut ::core::ffi::c_void,
     mut he: *mut xdebug_hash_element,

@@ -2072,12 +2072,10 @@ fn donc_object_create(
     }
 #[inline]
 fn donc_create(mut target: *mut zval, mut l: zend_long) {
-    unsafe {
     let mut __z: *mut zval = target;
-    (*__z).value.obj = donc_object_create_ex(donc_ce.get(), l) as *mut zend_object;
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.obj = donc_object_create_ex(donc_ce.get(), l) as *mut zend_object;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     }
-}
 fn donc_add(
     mut result: *mut zval,
     mut op1: *mut zval,

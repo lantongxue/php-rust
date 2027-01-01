@@ -400,18 +400,16 @@ pub fn xdebug_function_monitor_record(
     mut filename: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
 ) {
-    unsafe {
     let mut record: *mut xdebug_monitored_function_entry = ::core::ptr::null_mut::<
         xdebug_monitored_function_entry,
     >();
     record = xdebug_monitored_function_init(func_name, filename, lineno);
     xdebug_llist_insert_next(
-        (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found,
-        (*(*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found).tail,
+        php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.monitored_functions_found,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.monitored_functions_found).tail,
         record as *const ::core::ffi::c_void,
     );
     }
-}
 #[no_mangle]
 pub extern "C" fn xdebug_monitor_handler(mut fse: *mut function_stack_entry) {
     unsafe {

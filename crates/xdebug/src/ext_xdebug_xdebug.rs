@@ -1134,19 +1134,17 @@ fn OnUpdateStartWithRequest(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     if xdebug_lib_set_start_with_request(
-        &raw mut (*new_value).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut(new_value).val as *mut ::core::ffi::c_char,
     ) == 0
     {
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn OnUpdateStartUponError(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1155,19 +1153,17 @@ fn OnUpdateStartUponError(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     if xdebug_lib_set_start_upon_error(
-        &raw mut (*new_value).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut(new_value).val as *mut ::core::ffi::c_char,
     ) == 0
     {
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn OnUpdateRemovedSetting(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1242,19 +1238,17 @@ fn OnUpdateCtrlSocket(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
     if xdebug_lib_set_control_socket_granularity(
-        &raw mut (*new_value).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut(new_value).val as *mut ::core::ffi::c_char,
     ) == 0
     {
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 pub fn display_removed_setting(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,

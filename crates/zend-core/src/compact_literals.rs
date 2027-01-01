@@ -381,10 +381,8 @@ fn add_static_slot(
 }
 #[inline]
 fn bias_key(mut key: *mut zend_string, mut bias: uint32_t) {
-    unsafe {
-    (*key).h = zend_string_hash_val(key as *mut zend_string).wrapping_add(bias as zend_ulong);
+    php_zend_helpers::ptr_mut(key).h = zend_string_hash_val(key as *mut zend_string).wrapping_add(bias as zend_ulong);
     }
-}
 fn create_str_cache_key(
     mut literal: *mut zval,
     mut num_related: uint8_t,

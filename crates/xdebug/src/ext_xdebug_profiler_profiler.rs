@@ -504,15 +504,13 @@ pub fn xdebug_profiler_pcntl_exec_handler() {
     deinit_if_active();
     }
 pub fn xdebug_profiler_exit_function_handler() {
-    unsafe {
     let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
-        (*xdebug_globals.as_ptr()).globals.base.stack,
-        (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
+        php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.stack,
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     deinit_if_active();
     xdebug_profiler_free_function_details(fse);
     }
-}
 
 pub fn xdebug_profiler_init_if_requested(
     mut op_array: *mut zend_op_array,

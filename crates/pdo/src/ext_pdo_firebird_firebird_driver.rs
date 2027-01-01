@@ -2741,12 +2741,10 @@ fn pdo_firebird_fetch_error_func(
 fn pdo_firebird_in_manually_transaction(
     mut dbh: *mut pdo_dbh_t,
 ) -> bool {
-    unsafe {
-    let mut H: *mut pdo_firebird_db_handle = (*dbh).driver_data
+    let mut H: *mut pdo_firebird_db_handle = php_zend_helpers::ptr_mut(dbh).driver_data
         as *mut pdo_firebird_db_handle;
-    return (*H).in_manually_txn;
+    return php_zend_helpers::ptr_mut(H).in_manually_txn;
     }
-}
 static firebird_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(

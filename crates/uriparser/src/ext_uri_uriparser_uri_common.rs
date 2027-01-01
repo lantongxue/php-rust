@@ -815,16 +815,14 @@ pub fn uriEnsureThatPathIsNotMistakenForHostA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
-    if uriHasHostA(uri) == URI_TRUE || (*uri).absolutePath == URI_FALSE
-        || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null()) || (*uri).pathHead == (*uri).pathTail
-        || (*(*uri).pathHead).text.first != (*(*uri).pathHead).text.afterLast
+    if uriHasHostA(uri) == URI_TRUE || php_zend_helpers::ptr_mut(uri).absolutePath == URI_FALSE
+        || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(uri).pathHead.is_null()) || php_zend_helpers::ptr_mut(uri).pathHead == php_zend_helpers::ptr_mut(uri).pathTail
+        || php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.first != php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.afterLast
     {
         return URI_TRUE;
     }
     return uriPrependNewDotSegmentA(uri, memory);
     }
-}
 pub fn uriFixEmptyTrailSegmentA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
@@ -1649,16 +1647,14 @@ pub fn uriEnsureThatPathIsNotMistakenForHostW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
-    unsafe {
-    if uriHasHostW(uri) == URI_TRUE || (*uri).absolutePath == URI_FALSE
-        || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null()) || (*uri).pathHead == (*uri).pathTail
-        || (*(*uri).pathHead).text.first != (*(*uri).pathHead).text.afterLast
+    if uriHasHostW(uri) == URI_TRUE || php_zend_helpers::ptr_mut(uri).absolutePath == URI_FALSE
+        || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(uri).pathHead.is_null()) || php_zend_helpers::ptr_mut(uri).pathHead == php_zend_helpers::ptr_mut(uri).pathTail
+        || php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.first != php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(uri).pathHead).text.afterLast
     {
         return URI_TRUE;
     }
     return uriPrependNewDotSegmentW(uri, memory);
     }
-}
 pub fn uriFixEmptyTrailSegmentW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,

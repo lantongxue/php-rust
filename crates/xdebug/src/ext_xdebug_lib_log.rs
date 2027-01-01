@@ -1337,13 +1337,11 @@ fn is_using_private_tmp_directory(
 fn private_tmp_directory(
     mut file_name: *mut ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
     if is_using_private_tmp_directory(file_name) != 0 {
-        return (*xdebug_globals.as_ptr()).globals.base.private_tmp;
+        return php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.base.private_tmp;
     }
     return b"\0" as *const u8 as *const ::core::ffi::c_char;
     }
-}
 fn xdebug_print_settings() {
     unsafe {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<

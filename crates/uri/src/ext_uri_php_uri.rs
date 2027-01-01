@@ -3596,21 +3596,17 @@ pub fn php_uri_object_create(
 fn php_uri_object_create_rfc3986(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
-    return &raw mut (*(php_uri_object_create
+    return &raw mut php_zend_helpers::ptr_mut((php_uri_object_create
        )(ce, &raw const php_uri_parser_rfc3986 as *const _))
     .std;
     }
-}
 fn php_uri_object_create_whatwg(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
-    return &raw mut (*(php_uri_object_create
+    return &raw mut php_zend_helpers::ptr_mut((php_uri_object_create
        )(ce, &raw const php_uri_parser_whatwg as *const _))
     .std;
     }
-}
 pub fn php_uri_object_handler_free(mut object: *mut zend_object) {
     unsafe {
     let mut uri_object: *mut php_uri_object = php_uri_object_from_obj(object);
