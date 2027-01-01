@@ -368,18 +368,220 @@ pub const PHPDBG_SHOW_REFCOUNTS: ::core::ffi::c_ulonglong = (1
 pub const PHPDBG_HAS_PAGINATION: ::core::ffi::c_ulonglong = (1
     as ::core::ffi::c_ulonglong) << 33 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub static mut phpdbg_set_commands: [phpdbg_command_t; 11] = [_phpdbg_command_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_len: 0,
-    tip: ::core::ptr::null::<::core::ffi::c_char>(),
-    tip_len: 0,
-    alias: 0,
-    handler: None,
-    subs: ::core::ptr::null::<phpdbg_command_t>(),
-    args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    parent: ::core::ptr::null::<phpdbg_command_t>(),
-    flags: false,
-}; 11];
+pub static phpdbg_set_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t; 11]> = php_zend_helpers::SyncStatic([
+        _phpdbg_command_t {
+            name: b"prompt\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set prompt [<string>]\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'p' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_prompt
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"|s\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: false,
+        },
+        _phpdbg_command_t {
+            name: b"pagination\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set pagination [<on|off>]\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'P' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_pagination
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"color\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set color  <element> <color>\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 36]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'c' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_color
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"ss\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"colors\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set colors [<on|off>]\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'C' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_colors
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"break\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set break id [<on|off>]\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'b' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_break
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"l|b\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"breaks\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set breaks [<on|off>]\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'B' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_breaks
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"quiet\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set quiet [<on|off>]\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'q' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_quiet
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"stepping\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set stepping [<line|op>]\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 's' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_stepping
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"|s\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"refcount\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set refcount [<on|off>]\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'r' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_refcount
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"lines\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"usage: set lines [<number>]\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'l' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_set_lines
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"|l\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            name_len: 0 as size_t,
+            tip: ::core::ptr::null::<::core::ffi::c_char>(),
+            tip_len: 0 as size_t,
+            alias: '\0' as i32 as ::core::ffi::c_char,
+            handler: None,
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+    ]);
 pub unsafe fn phpdbg_do_set_prompt(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -826,220 +1028,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 unsafe fn run_static_initializers() {
-    phpdbg_set_commands = [
-        _phpdbg_command_t {
-            name: b"prompt\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set prompt [<string>]\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'p' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_prompt
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"|s\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: false,
-        },
-        _phpdbg_command_t {
-            name: b"pagination\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set pagination [<on|off>]\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 33]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'P' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_pagination
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"color\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set color  <element> <color>\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 36]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'c' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_color
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"ss\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"colors\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set colors [<on|off>]\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'C' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_colors
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"break\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set break id [<on|off>]\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'b' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_break
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"l|b\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"breaks\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set breaks [<on|off>]\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'B' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_breaks
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"quiet\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set quiet [<on|off>]\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'q' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_quiet
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"stepping\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set stepping [<line|op>]\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 's' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_stepping
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"|s\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"refcount\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set refcount [<on|off>]\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'r' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_refcount
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"|b\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"lines\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"usage: set lines [<number>]\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'l' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_set_lines
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"|l\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            name_len: 0 as size_t,
-            tip: ::core::ptr::null::<::core::ffi::c_char>(),
-            tip_len: 0 as size_t,
-            alias: '\0' as i32 as ::core::ffi::c_char,
-            handler: None,
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

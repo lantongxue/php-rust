@@ -286,18 +286,370 @@ static mut lxb_ns_prefix_res_data: [lxb_ns_prefix_data_t; 8] = unsafe {
         },
     ]
 };
-static mut lxb_ns_res_shs_data: [lexbor_shs_entry_t; 29] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 29];
-static mut lxb_ns_res_shs_link_data: [lexbor_shs_entry_t; 23] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 23];
+static lxb_ns_res_shs_data: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 29]> = php_zend_helpers::SyncStatic([
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 28 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"html\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
+                .wrapping_offset(2 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"xmlns\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
+                .wrapping_offset(7 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"svg\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
+                .wrapping_offset(4 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"math\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
+                .wrapping_offset(3 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"xlink\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"#any\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
+                .wrapping_offset(1 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"xml\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 0 as size_t,
+        },
+    ]);
+static lxb_ns_res_shs_link_data: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 23]> = php_zend_helpers::SyncStatic([
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 22 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"http://www.w3.org/1999/xhtml\0" as *const u8
+                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
+                .wrapping_offset(2 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 28 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"http://www.w3.org/2000/xmlns/\0" as *const u8
+                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
+                .wrapping_offset(7 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 29 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"http://www.w3.org/1998/math/mathml\0" as *const u8
+                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
+                .wrapping_offset(3 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 34 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"http://www.w3.org/1999/xlink\0" as *const u8
+                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 28 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"#any\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
+                .wrapping_offset(1 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"http://www.w3.org/2000/svg\0" as *const u8
+                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
+                .wrapping_offset(4 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 26 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
+                .wrapping_offset(0 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"http://www.w3.org/xml/1998/namespace\0" as *const u8
+                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
+                as *mut ::core::ffi::c_void,
+            key_len: 36 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+    ]);
 pub unsafe fn lxb_ns_append(
     mut hash: *mut lexbor_hash_t,
     mut link: *const lxb_char_t,
@@ -335,7 +687,7 @@ pub unsafe fn lxb_ns_data_by_id(
         }
         return ns_id as *const lxb_ns_data_t;
     }
-    return (&raw const lxb_ns_res_data as *const lxb_ns_data_t).offset(ns_id as isize)
+    return (&raw const lxb_ns_res_data as *const lxb_ns_data_t).wrapping_offset(ns_id as isize)
         as *const lxb_ns_data_t;
 }
 pub unsafe fn lxb_ns_data_by_link(
@@ -400,7 +752,7 @@ pub unsafe fn lxb_ns_prefix_data_by_id(
         return prefix_id as *const lxb_ns_prefix_data_t;
     }
     return (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
-        .offset(prefix_id as isize) as *const lxb_ns_prefix_data_t;
+        .wrapping_offset(prefix_id as isize) as *const lxb_ns_prefix_data_t;
 }
 pub unsafe fn lxb_ns_prefix_data_by_name(
     mut hash: *mut lexbor_hash_t,
@@ -423,370 +775,6 @@ pub unsafe fn lxb_ns_prefix_data_by_name(
         as *const lxb_ns_prefix_data_t;
 }
 unsafe fn run_static_initializers() {
-    lxb_ns_res_shs_link_data = [
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 22 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"http://www.w3.org/1999/xhtml\0" as *const u8
-                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
-                .offset(2 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 28 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"http://www.w3.org/2000/xmlns/\0" as *const u8
-                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
-                .offset(7 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 29 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"http://www.w3.org/1998/math/mathml\0" as *const u8
-                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
-                .offset(3 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 34 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"http://www.w3.org/1999/xlink\0" as *const u8
-                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 28 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"#any\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
-                .offset(1 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"http://www.w3.org/2000/svg\0" as *const u8
-                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
-                .offset(4 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 26 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
-                .offset(0 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"http://www.w3.org/xml/1998/namespace\0" as *const u8
-                as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_res_data as *const lxb_ns_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_ns_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 36 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-    ];
-    lxb_ns_res_shs_data = [
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 28 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"html\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
-                .offset(2 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"xmlns\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
-                .offset(7 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"svg\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
-                .offset(4 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"math\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
-                .offset(3 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
-                .offset(0 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"xlink\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"#any\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
-                .offset(1 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"xml\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_ns_prefix_data_t
-                as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 0 as size_t,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

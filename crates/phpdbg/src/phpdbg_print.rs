@@ -448,18 +448,137 @@ pub const PHPDBG_IS_QUIET: ::core::ffi::c_ulonglong = (1 as ::core::ffi::c_ulong
 pub const PHPDBG_IN_SIGNAL_HANDLER: ::core::ffi::c_ulonglong = (1
     as ::core::ffi::c_ulonglong) << 31 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub static mut phpdbg_print_commands: [phpdbg_command_t; 7] = [_phpdbg_command_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_len: 0,
-    tip: ::core::ptr::null::<::core::ffi::c_char>(),
-    tip_len: 0,
-    alias: 0,
-    handler: None,
-    subs: ::core::ptr::null::<phpdbg_command_t>(),
-    args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    parent: ::core::ptr::null::<phpdbg_command_t>(),
-    flags: false,
-}; 7];
+pub static phpdbg_print_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t; 7]> = php_zend_helpers::SyncStatic([
+        _phpdbg_command_t {
+            name: b"exec\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"print out the instructions in the main execution context\0"
+                as *const u8 as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 57]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'e' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_print_exec
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"opline\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"print out the instruction in the current opline\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 48]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'o' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_print_opline
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"class\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"print out the instructions in the specified class\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 50]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'c' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_print_class
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"s\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"method\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"print out the instructions in the specified method\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 51]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'm' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_print_method
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"m\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"func\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"print out the instructions in the specified function\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 53]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'f' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_print_func
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: b"s\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: b"stack\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"print out the instructions in the current stack\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 48]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 's' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_print_stack
+                   ,
+            ),
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            flags: true,
+        },
+        _phpdbg_command_t {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            name_len: 0 as size_t,
+            tip: ::core::ptr::null::<::core::ffi::c_char>(),
+            tip_len: 0 as size_t,
+            alias: '\0' as i32 as ::core::ffi::c_char,
+            handler: None,
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+    ]);
 pub unsafe fn phpdbg_do_print_opline(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -496,7 +615,7 @@ unsafe fn phpdbg_print_function_helper(mut method: *mut zend_function) {
             while i < (*op_array).num_dynamic_func_defs {
                 let mut def: *mut zend_op_array = *(*op_array)
                     .dynamic_func_defs
-                    .offset(i as isize);
+                    .wrapping_offset(i as isize);
                 phpdbg_out_internal(
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                     b"\ndynamic def: %i, function name: %.*s\n\0" as *const u8
@@ -663,11 +782,11 @@ pub unsafe fn phpdbg_do_print_class(
             let mut _p: *mut Bucket = (*__ht)
                 .c2rust_unnamed
                 .arData
-                .offset(0 as ::core::ffi::c_int as isize);
+                .wrapping_offset(0 as ::core::ffi::c_int as isize);
             let mut _end: *const Bucket = (*__ht)
                 .c2rust_unnamed
                 .arData
-                .offset((*__ht).nNumUsed as isize);
+                .wrapping_offset((*__ht).nNumUsed as isize);
             while _p != _end as *mut Bucket {
                 let mut _z: *mut zval = &raw mut (*_p).val;
                 if false
@@ -680,7 +799,7 @@ pub unsafe fn phpdbg_do_print_class(
                     method = (*_z).value.ptr as *mut zend_function;
                     phpdbg_print_function_helper(method);
                 }
-                _p = _p.offset(1);
+                _p = _p.wrapping_offset(1);
             }
         }
     } else {
@@ -768,12 +887,12 @@ pub unsafe fn phpdbg_do_print_func(
     let mut func_name: *const ::core::ffi::c_char = (*param).str_0;
     let mut func_name_len: size_t = (*param).len;
     let mut lcname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if *func_name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+    if *func_name.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == '.' as i32
     {
         let mut scope: *mut zend_class_entry = zend_get_executed_scope();
         if php_zend_type_core::ptr_is_present(scope.is_null()) {
-            func_name = func_name.offset(1);
+            func_name = func_name.wrapping_offset(1);
             func_name_len = func_name_len.wrapping_sub(1);
             func_table = &raw mut (*scope).function_table;
         } else {
@@ -968,11 +1087,11 @@ unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset(0 as ::core::ffi::c_int as isize);
+        .wrapping_offset(0 as ::core::ffi::c_int as isize);
     let mut _end: *const Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset((*__ht).nNumUsed as isize);
+        .wrapping_offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
         if false
@@ -998,7 +1117,7 @@ unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
                     as *mut ::core::ffi::c_char,
             );
         }
-        _p = _p.offset(1);
+        _p = _p.wrapping_offset(1);
     }
     if first {
         phpdbg_out_internal(
@@ -1014,11 +1133,11 @@ unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
     let mut _p_0: *mut Bucket = (*__ht_0)
         .c2rust_unnamed
         .arData
-        .offset(0 as ::core::ffi::c_int as isize);
+        .wrapping_offset(0 as ::core::ffi::c_int as isize);
     let mut _end_0: *const Bucket = (*__ht_0)
         .c2rust_unnamed
         .arData
-        .offset((*__ht_0).nNumUsed as isize);
+        .wrapping_offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
         if false
@@ -1031,7 +1150,7 @@ unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
             method = (*_z_0).value.ptr as *mut zend_function;
             phpdbg_print_function_helper(method);
         }
-        _p_0 = _p_0.offset(1);
+        _p_0 = _p_0.wrapping_offset(1);
     }
 }
 pub unsafe fn phpdbg_print_opcodes_class(
@@ -1055,9 +1174,9 @@ pub unsafe fn phpdbg_print_opcodes_class(
 pub unsafe fn phpdbg_print_opcodes(mut function: *const ::core::ffi::c_char) {
     if php_zend_type_core::ptr_is_absent(function.is_null()) {
         phpdbg_print_opcodes_main();
-    } else if *function.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+    } else if *function.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == '*' as i32
-        && *function.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *function.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0 as ::core::ffi::c_int
     {
         let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1068,11 +1187,11 @@ pub unsafe fn phpdbg_print_opcodes(mut function: *const ::core::ffi::c_char) {
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset(0 as ::core::ffi::c_int as isize);
+            .wrapping_offset(0 as ::core::ffi::c_int as isize);
         let mut _end: *const Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset((*__ht).nNumUsed as isize);
+            .wrapping_offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
             if false
@@ -1091,17 +1210,17 @@ pub unsafe fn phpdbg_print_opcodes(mut function: *const ::core::ffi::c_char) {
                     );
                 }
             }
-            _p = _p.offset(1);
+            _p = _p.wrapping_offset(1);
         }
         let mut __ht_0: *const HashTable = executor_globals.class_table;
         let mut _p_0: *mut Bucket = (*__ht_0)
             .c2rust_unnamed
             .arData
-            .offset(0 as ::core::ffi::c_int as isize);
+            .wrapping_offset(0 as ::core::ffi::c_int as isize);
         let mut _end_0: *const Bucket = (*__ht_0)
             .c2rust_unnamed
             .arData
-            .offset((*__ht_0).nNumUsed as isize);
+            .wrapping_offset((*__ht_0).nNumUsed as isize);
         while _p_0 != _end_0 as *mut Bucket {
             let mut _z_0: *mut zval = &raw mut (*_p_0).val;
             if false
@@ -1120,7 +1239,7 @@ pub unsafe fn phpdbg_print_opcodes(mut function: *const ::core::ffi::c_char) {
                     phpdbg_print_opcodes_ce(ce);
                 }
             }
-            _p_0 = _p_0.offset(1);
+            _p_0 = _p_0.wrapping_offset(1);
         }
     } else {
         let mut function_lowercase: *mut ::core::ffi::c_char = zend_str_tolower_dup(
@@ -1205,137 +1324,6 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe fn run_static_initializers() {
-    phpdbg_print_commands = [
-        _phpdbg_command_t {
-            name: b"exec\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"print out the instructions in the main execution context\0"
-                as *const u8 as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 57]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'e' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_print_exec
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"opline\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"print out the instruction in the current opline\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 48]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'o' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_print_opline
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"class\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"print out the instructions in the specified class\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 50]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'c' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_print_class
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"s\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"method\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"print out the instructions in the specified method\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 51]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'm' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_print_method
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"m\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"func\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"print out the instructions in the specified function\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 53]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'f' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_print_func
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: b"s\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: b"stack\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"print out the instructions in the current stack\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 48]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 's' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_print_stack
-                   ,
-            ),
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(10 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            flags: true,
-        },
-        _phpdbg_command_t {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            name_len: 0 as size_t,
-            tip: ::core::ptr::null::<::core::ffi::c_char>(),
-            tip_len: 0 as size_t,
-            alias: '\0' as i32 as ::core::ffi::c_char,
-            handler: None,
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

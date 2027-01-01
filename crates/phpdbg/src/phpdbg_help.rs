@@ -386,18 +386,98 @@ pub const PHPDBG_IS_COLOURED: ::core::ffi::c_ulonglong = (1 as ::core::ffi::c_ul
     << 17 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut phpdbg_help_commands: [phpdbg_command_t; 6] = [_phpdbg_command_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_len: 0,
-    tip: ::core::ptr::null::<::core::ffi::c_char>(),
-    tip_len: 0,
-    alias: 0,
-    handler: None,
-    subs: ::core::ptr::null::<phpdbg_command_t>(),
-    args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    parent: ::core::ptr::null::<phpdbg_command_t>(),
-    flags: false,
-}; 6];
+pub static phpdbg_help_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t; 6]> = php_zend_helpers::SyncStatic([
+        _phpdbg_command_t {
+            name: b"aliases\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"show alias list\0" as *const u8 as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'a' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_help_aliases
+                   ,
+            ),
+            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+        _phpdbg_command_t {
+            name: b"options\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"command line options\0" as *const u8 as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 0 as ::core::ffi::c_char,
+            handler: None,
+            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+        _phpdbg_command_t {
+            name: b"overview\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"help overview\0" as *const u8 as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 0 as ::core::ffi::c_char,
+            handler: None,
+            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+        _phpdbg_command_t {
+            name: b"phpdbginit\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"phpdbginit file format\0" as *const u8 as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 0 as ::core::ffi::c_char,
+            handler: None,
+            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+        _phpdbg_command_t {
+            name: b"syntax\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"syntax overview\0" as *const u8 as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 0 as ::core::ffi::c_char,
+            handler: None,
+            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+        _phpdbg_command_t {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            name_len: 0 as size_t,
+            tip: ::core::ptr::null::<::core::ffi::c_char>(),
+            tip_len: 0 as size_t,
+            alias: '\0' as i32 as ::core::ffi::c_char,
+            handler: None,
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+    ]);
 unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
     let mut new: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -434,30 +514,30 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     p = text;
     while *p != 0 {
-        if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        if (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '*' as i32)
-            && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '*' as i32
         {
             size = (size as size_t)
                 .wrapping_add(bold_escape_len.wrapping_sub(2 as size_t)) as uint32_t
                 as uint32_t;
-            p = p.offset(1);
-        } else if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            p = p.wrapping_offset(1);
+        } else if (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '$' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == 'P' as i32
         {
             size = (size as size_t)
                 .wrapping_add(prompt_escape_len.wrapping_sub(2 as size_t)) as uint32_t
                 as uint32_t;
-            p = p.offset(1);
-        } else if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            p = p.wrapping_offset(1);
+        } else if (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\\' as i32)
         {
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
         }
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
     }
     size = (size as ::core::ffi::c_long
         + (p.offset_from(text) as ::core::ffi::c_long + 1 as ::core::ffi::c_long))
@@ -542,20 +622,20 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
             line_count = line_count.wrapping_add(1);
             last_blank_count = fresh0;
             let fresh1 = q;
-            q = q.offset(1);
+            q = q.wrapping_offset(1);
             *fresh1 = ' ' as i32 as ::core::ffi::c_char;
         } else if (*p as ::core::ffi::c_int == '\n' as i32) as ::core::ffi::c_int
             as ::core::ffi::c_long != 0
         {
             last_new_blank = ::core::ptr::null_mut::<::core::ffi::c_char>();
             let fresh2 = q;
-            q = q.offset(1);
+            q = q.wrapping_offset(1);
             *fresh2 = *p;
             last_blank_count = 0 as uint32_t;
             line_count = 0 as uint32_t;
-        } else if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        } else if (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '*' as i32)
-            && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '*' as i32
         {
             if php_zend_type_core::value_is_nonzero(bold_escape_len) {
@@ -567,10 +647,10 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
                     bold_escape_len,
                 ) as *mut ::core::ffi::c_char;
             }
-            p = p.offset(1);
-        } else if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            p = p.wrapping_offset(1);
+        } else if (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '$' as i32) as ::core::ffi::c_int as ::core::ffi::c_long != 0
-            && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == 'P' as i32
         {
             q = zend_mempcpy(
@@ -580,18 +660,18 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
             ) as *mut ::core::ffi::c_char;
             line_count = (line_count as size_t).wrapping_add(prompt_len) as uint32_t
                 as uint32_t;
-            p = p.offset(1);
-        } else if (*p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            p = p.wrapping_offset(1);
+        } else if (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\\' as i32)
         {
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
             let fresh3 = q;
-            q = q.offset(1);
+            q = q.wrapping_offset(1);
             *fresh3 = *p;
             line_count = line_count.wrapping_add(1);
         } else {
             let fresh4 = q;
-            q = q.offset(1);
+            q = q.wrapping_offset(1);
             *fresh4 = *p;
             line_count = line_count.wrapping_add(1);
         }
@@ -603,10 +683,10 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
             line_count = line_count.wrapping_sub(last_blank_count);
             last_blank_count = 0 as uint32_t;
         }
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
     }
     let fresh5 = q;
-    q = q.offset(1);
+    q = q.wrapping_offset(1);
     *fresh5 = '\0' as i32 as ::core::ffi::c_char;
     if q.offset_from(new) as ::core::ffi::c_long > size as ::core::ffi::c_long {
         phpdbg_print(
@@ -649,7 +729,7 @@ unsafe fn get_help(
         if strcmp((*p).key, key) == 0 {
             return (*p).text;
         }
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
     }
     return b"\0" as *const u8 as *const ::core::ffi::c_char;
 }
@@ -665,14 +745,14 @@ unsafe fn get_command(
         c = commands;
         while php_zend_type_core::ptr_is_present((*c).name.is_null()) {
             if (*c).alias as ::core::ffi::c_int
-                == *key.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                == *key.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             {
                 num_matches = num_matches.wrapping_add(1);
                 if num_matches == 1 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present(command.is_null()) {
                     *command = c;
                 }
             }
-            c = c.offset(1);
+            c = c.wrapping_offset(1);
         }
     } else {
         c = commands;
@@ -683,7 +763,7 @@ unsafe fn get_command(
                     *command = c;
                 }
             }
-            c = c.offset(1);
+            c = c.wrapping_offset(1);
         }
     }
     return num_matches as ::core::ffi::c_int;
@@ -753,7 +833,7 @@ pub unsafe fn phpdbg_do_help(
                     if strncmp((*cmd).name, (*param).str_0, (*param).len) == 0 {
                         summary_print(cmd);
                     }
-                    cmd = cmd.offset(1);
+                    cmd = cmd.wrapping_offset(1);
                 }
                 pretty_print(
                     get_help(b"duplicate!\0" as *const u8 as *const ::core::ffi::c_char),
@@ -765,7 +845,7 @@ pub unsafe fn phpdbg_do_help(
                     phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
                     b"Internal help error, non-unique alias \"%c\"\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    *(*param).str_0.offset(0 as ::core::ffi::c_int as isize)
+                    *(*param).str_0.wrapping_offset(0 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int,
                 );
                 return FAILURE as ::core::ffi::c_int;
@@ -841,11 +921,11 @@ pub unsafe fn phpdbg_do_help_aliases(
                             (*c_sub).tip,
                         );
                     }
-                    c_sub = c_sub.offset(1);
+                    c_sub = c_sub.wrapping_offset(1);
                 }
             }
         }
-        c = c.offset(1);
+        c = c.wrapping_offset(1);
     }
     get_command(
         b"h\0" as *const u8 as *const ::core::ffi::c_char,
@@ -878,7 +958,7 @@ pub unsafe fn phpdbg_do_help_aliases(
                 (*c_sub).tip,
             );
         }
-        c_sub = c_sub.offset(1);
+        c_sub = c_sub.wrapping_offset(1);
     }
     pretty_print(get_help(b"aliases!\0" as *const u8 as *const ::core::ffi::c_char));
     return SUCCESS as ::core::ffi::c_int;
@@ -1086,98 +1166,6 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe fn run_static_initializers() {
-    phpdbg_help_commands = [
-        _phpdbg_command_t {
-            name: b"aliases\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"show alias list\0" as *const u8 as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'a' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_help_aliases
-                   ,
-            ),
-            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-        _phpdbg_command_t {
-            name: b"options\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"command line options\0" as *const u8 as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 0 as ::core::ffi::c_char,
-            handler: None,
-            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-        _phpdbg_command_t {
-            name: b"overview\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"help overview\0" as *const u8 as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 0 as ::core::ffi::c_char,
-            handler: None,
-            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-        _phpdbg_command_t {
-            name: b"phpdbginit\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"phpdbginit file format\0" as *const u8 as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 0 as ::core::ffi::c_char,
-            handler: None,
-            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-        _phpdbg_command_t {
-            name: b"syntax\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"syntax overview\0" as *const u8 as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 0 as ::core::ffi::c_char,
-            handler: None,
-            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-        _phpdbg_command_t {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            name_len: 0 as size_t,
-            tip: ::core::ptr::null::<::core::ffi::c_char>(),
-            tip_len: 0 as size_t,
-            alias: '\0' as i32 as ::core::ffi::c_char,
-            handler: None,
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

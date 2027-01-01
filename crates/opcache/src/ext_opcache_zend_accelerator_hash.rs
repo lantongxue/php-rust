@@ -238,7 +238,9 @@ static prime_numbers: php_zend_helpers::SyncStatic<[uint32_t; 18]> = php_zend_he
     524521 as ::core::ffi::c_int as uint32_t,
     1048793 as ::core::ffi::c_int as uint32_t,
 ]);
-static mut num_prime_numbers: uint32_t = 0;
+static num_prime_numbers: php_zend_helpers::SyncStatic<uint32_t> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[uint32_t; 18]>() as usize)
+        .wrapping_div(::core::mem::size_of::<uint32_t>() as usize)
+        as uint32_t);
 pub unsafe fn zend_accel_hash_clean(mut accel_hash: *mut zend_accel_hash) {
     (*accel_hash).num_entries = 0 as uint32_t;
     (*accel_hash).num_direct_entries = 0 as uint32_t;
@@ -255,7 +257,7 @@ pub unsafe fn zend_accel_hash_init(
 ) {
     let mut i: uint32_t = 0;
     i = 0 as uint32_t;
-    while i < num_prime_numbers {
+    while i < *num_prime_numbers {
         if hash_size <= prime_numbers[i as usize] {
             hash_size = prime_numbers[i as usize];
             break;
@@ -320,7 +322,7 @@ pub unsafe fn zend_accel_hash_update(
     hash_value ^= accel_globals.root_hash;
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
     /* try to see if the element already exists in the hash */
-    entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
+    entry = zend_accel_hash_load_entry((*accel_hash).hash_table.wrapping_offset(index as isize));
     while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).hash_value == hash_value
             && php_zend_type_core::value_is_nonzero(zend_string_equals((*entry).key, key) as ::core::ffi::c_int)
@@ -358,7 +360,7 @@ pub unsafe fn zend_accel_hash_update(
     }
     let fresh1 = (*accel_hash).num_entries;
     (*accel_hash).num_entries = (*accel_hash).num_entries.wrapping_add(1);
-    entry = (*accel_hash).hash_entries.offset(fresh1 as isize) as *mut zend_accel_hash_entry;
+    entry = (*accel_hash).hash_entries.wrapping_offset(fresh1 as isize) as *mut zend_accel_hash_entry;
     if indirect {
         (*entry).data = indirect_bucket as uintptr_t | ZEND_ACCEL_HASH_INDIRECT;
     } else {
@@ -368,9 +370,9 @@ pub unsafe fn zend_accel_hash_update(
     (*entry).hash_value = hash_value;
     (*entry).key = key;
     (*entry).next =
-        zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
+        zend_accel_hash_load_entry((*accel_hash).hash_table.wrapping_offset(index as isize));
     /* Publish only after both the entry and its referenced data are ready. */
-    zend_accel_hash_store_entry((*accel_hash).hash_table.offset(index as isize), entry);
+    zend_accel_hash_store_entry((*accel_hash).hash_table.wrapping_offset(index as isize), entry);
     return entry;
 }
 #[inline(always)]
@@ -385,7 +387,7 @@ unsafe fn zend_accel_hash_find_ex(
     hash_value = zend_string_hash_val(key as *mut zend_string);
     hash_value ^= accel_globals.root_hash;
     index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
-    entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
+    entry = zend_accel_hash_load_entry((*accel_hash).hash_table.wrapping_offset(index as isize));
     while php_zend_type_core::ptr_is_present(entry.is_null()) {
         if (*entry).hash_value == hash_value
             && php_zend_type_core::value_is_nonzero(zend_string_equals((*entry).key, key) as ::core::ffi::c_int)
@@ -428,9 +430,6 @@ use php_zend_helpers::zend_string_equal_content;
 use php_zend_helpers::zend_string_equals;
 
 unsafe fn run_static_initializers() {
-    num_prime_numbers = (::core::mem::size_of::<[uint32_t; 18]>() as usize)
-        .wrapping_div(::core::mem::size_of::<uint32_t>() as usize)
-        as uint32_t;
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

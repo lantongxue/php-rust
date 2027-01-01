@@ -975,14 +975,7 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         },
     ]
 };
-pub static mut lxb_encoding_res_shs_entities: [lexbor_shs_entry_t; 220] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 220];
-unsafe fn run_static_initializers() {
-    lxb_encoding_res_shs_entities = [
+pub static lxb_encoding_res_shs_entities: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 220]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             value: NULL,
@@ -993,7 +986,7 @@ unsafe fn run_static_initializers() {
             key: b"koi8\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 4 as size_t,
@@ -1002,7 +995,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-2\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -1011,7 +1004,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-2\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 15 as size_t,
@@ -1020,7 +1013,7 @@ unsafe fn run_static_initializers() {
             key: b"iso88592\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 8 as size_t,
@@ -1029,7 +1022,7 @@ unsafe fn run_static_initializers() {
             key: b"gb2312\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 17 as size_t,
@@ -1038,7 +1031,7 @@ unsafe fn run_static_initializers() {
             key: b"gb_2312\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 28 as size_t,
@@ -1047,7 +1040,7 @@ unsafe fn run_static_initializers() {
             key: b"euc-jp\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(4 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(4 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 30 as size_t,
@@ -1056,7 +1049,7 @@ unsafe fn run_static_initializers() {
             key: b"gb_2312-80\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -1065,7 +1058,7 @@ unsafe fn run_static_initializers() {
             key: b"ecma-114\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 37 as size_t,
@@ -1074,7 +1067,7 @@ unsafe fn run_static_initializers() {
             key: b"ibm819\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 39 as size_t,
@@ -1083,7 +1076,7 @@ unsafe fn run_static_initializers() {
             key: b"x-sjis\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 40 as size_t,
@@ -1092,7 +1085,7 @@ unsafe fn run_static_initializers() {
             key: b"iso88599\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 42 as size_t,
@@ -1101,7 +1094,7 @@ unsafe fn run_static_initializers() {
             key: b"cp1254\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 43 as size_t,
@@ -1110,7 +1103,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-149\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 44 as size_t,
@@ -1119,7 +1112,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-2\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -1128,7 +1121,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-31j\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1137,7 +1130,7 @@ unsafe fn run_static_initializers() {
             key: b"cp1252\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 0 as size_t,
@@ -1146,7 +1139,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatin4\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 49 as size_t,
@@ -1155,7 +1148,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-9:1989\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 0 as size_t,
@@ -1164,7 +1157,7 @@ unsafe fn run_static_initializers() {
             key: b"cp866\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(7 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(7 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 5 as size_t,
             next: 0 as size_t,
@@ -1173,7 +1166,7 @@ unsafe fn run_static_initializers() {
             key: b"cp1256\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(37 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(37 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 0 as size_t,
@@ -1182,7 +1175,7 @@ unsafe fn run_static_initializers() {
             key: b"sjis\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 50 as size_t,
@@ -1191,7 +1184,7 @@ unsafe fn run_static_initializers() {
             key: b"l6\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 51 as size_t,
@@ -1200,7 +1193,7 @@ unsafe fn run_static_initializers() {
             key: b"csmacintosh\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(29 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(29 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1209,7 +1202,7 @@ unsafe fn run_static_initializers() {
             key: b"x-cp1258\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(39 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(39 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -1218,7 +1211,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatin6\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1227,7 +1220,7 @@ unsafe fn run_static_initializers() {
             key: b"latin6\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 58 as size_t,
@@ -1236,7 +1229,7 @@ unsafe fn run_static_initializers() {
             key: b"csiso58gb231280\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 0 as size_t,
@@ -1245,7 +1238,7 @@ unsafe fn run_static_initializers() {
             key: b"l2\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 61 as size_t,
@@ -1254,7 +1247,7 @@ unsafe fn run_static_initializers() {
             key: b"euc-kr\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 31 as size_t,
@@ -1263,7 +1256,7 @@ unsafe fn run_static_initializers() {
             key: b"csgb2312\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -1272,7 +1265,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-1251\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(32 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(32 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -1281,7 +1274,7 @@ unsafe fn run_static_initializers() {
             key: b"latin2\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 70 as size_t,
@@ -1290,7 +1283,7 @@ unsafe fn run_static_initializers() {
             key: b"iso885914\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(11 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(11 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 73 as size_t,
@@ -1299,7 +1292,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-14\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(11 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(11 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 77 as size_t,
@@ -1308,7 +1301,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-14\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(11 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(11 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1317,7 +1310,7 @@ unsafe fn run_static_initializers() {
             key: b"ecma-118\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 38 as size_t,
@@ -1326,7 +1319,7 @@ unsafe fn run_static_initializers() {
             key: b"elot_928\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -1335,7 +1328,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatin2\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1344,7 +1337,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-1250\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(31 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(31 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -1353,7 +1346,7 @@ unsafe fn run_static_initializers() {
             key: b"x-euc-jp\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(4 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(4 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -1362,7 +1355,7 @@ unsafe fn run_static_initializers() {
             key: b"unicode-1-1-utf-8\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(27 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(27 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 17 as size_t,
             next: 0 as size_t,
@@ -1371,7 +1364,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-9\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -1380,7 +1373,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-109\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 45 as size_t,
@@ -1389,7 +1382,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-9\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 46 as size_t,
@@ -1398,7 +1391,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-9\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -1407,7 +1400,7 @@ unsafe fn run_static_initializers() {
             key: b"koi\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -1416,7 +1409,7 @@ unsafe fn run_static_initializers() {
             key: b"logical\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(21 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(21 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 0 as size_t,
@@ -1425,7 +1418,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-2022-kr\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1434,7 +1427,7 @@ unsafe fn run_static_initializers() {
             key: b"replacement\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1443,7 +1436,7 @@ unsafe fn run_static_initializers() {
             key: b"csibm866\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(7 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(7 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 52 as size_t,
@@ -1452,7 +1445,7 @@ unsafe fn run_static_initializers() {
             key: b"x-cp1251\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(32 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(32 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -1461,7 +1454,7 @@ unsafe fn run_static_initializers() {
             key: b"x-x-big5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 83 as size_t,
@@ -1470,7 +1463,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-2022-cn-ext\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 0 as size_t,
@@ -1479,7 +1472,7 @@ unsafe fn run_static_initializers() {
             key: b"ksc5601\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 0 as size_t,
@@ -1488,7 +1481,7 @@ unsafe fn run_static_initializers() {
             key: b"ksc_5601\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 90 as size_t,
@@ -1497,7 +1490,7 @@ unsafe fn run_static_initializers() {
             key: b"hz-gb-2312\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -1506,7 +1499,7 @@ unsafe fn run_static_initializers() {
             key: b"shift-jis\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 59 as size_t,
@@ -1515,7 +1508,7 @@ unsafe fn run_static_initializers() {
             key: b"shift_jis\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -1524,7 +1517,7 @@ unsafe fn run_static_initializers() {
             key: b"cseuckr\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 91 as size_t,
@@ -1533,7 +1526,7 @@ unsafe fn run_static_initializers() {
             key: b"greek8\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 62 as size_t,
@@ -1542,7 +1535,7 @@ unsafe fn run_static_initializers() {
             key: b"cp1258\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(39 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(39 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 0 as size_t,
@@ -1551,7 +1544,7 @@ unsafe fn run_static_initializers() {
             key: b"ibm866\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(7 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(7 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 0 as size_t,
@@ -1560,7 +1553,7 @@ unsafe fn run_static_initializers() {
             key: b"csiso2022kr\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1569,7 +1562,7 @@ unsafe fn run_static_initializers() {
             key: b"iso88596\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -1578,7 +1571,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-6\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -1587,7 +1580,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-6\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 93 as size_t,
@@ -1596,7 +1589,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-16\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(13 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(13 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1605,7 +1598,7 @@ unsafe fn run_static_initializers() {
             key: b"l9\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1614,7 +1607,7 @@ unsafe fn run_static_initializers() {
             key: b"iso88594\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -1623,7 +1616,7 @@ unsafe fn run_static_initializers() {
             key: b"koi8-r\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 100 as size_t,
@@ -1632,7 +1625,7 @@ unsafe fn run_static_initializers() {
             key: b"866\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(7 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(7 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -1641,7 +1634,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-4\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -1650,7 +1643,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-1253\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(34 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(34 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -1659,7 +1652,7 @@ unsafe fn run_static_initializers() {
             key: b"l5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1668,7 +1661,7 @@ unsafe fn run_static_initializers() {
             key: b"arabic\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 105 as size_t,
@@ -1677,7 +1670,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-4\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 80 as size_t,
@@ -1686,7 +1679,7 @@ unsafe fn run_static_initializers() {
             key: b"koi8-u\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(23 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(23 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 106 as size_t,
@@ -1695,7 +1688,7 @@ unsafe fn run_static_initializers() {
             key: b"latin5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 108 as size_t,
@@ -1704,7 +1697,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-4\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 82 as size_t,
@@ -1713,7 +1706,7 @@ unsafe fn run_static_initializers() {
             key: b"l1\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 117 as size_t,
@@ -1722,7 +1715,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-144\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -1731,7 +1724,7 @@ unsafe fn run_static_initializers() {
             key: b"x-cp1255\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(36 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(36 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 84 as size_t,
@@ -1740,7 +1733,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-1252\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -1749,7 +1742,7 @@ unsafe fn run_static_initializers() {
             key: b"latin1\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 0 as size_t,
@@ -1758,7 +1751,7 @@ unsafe fn run_static_initializers() {
             key: b"iso88591\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -1767,7 +1760,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-1\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 122 as size_t,
@@ -1776,7 +1769,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-101\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 125 as size_t,
@@ -1785,7 +1778,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-11\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1794,7 +1787,7 @@ unsafe fn run_static_initializers() {
             key: b"csiso2022jp\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(8 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(8 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1803,7 +1796,7 @@ unsafe fn run_static_initializers() {
             key: b"cskoi8r\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 92 as size_t,
@@ -1812,7 +1805,7 @@ unsafe fn run_static_initializers() {
             key: b"dos-874\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 0 as size_t,
@@ -1821,7 +1814,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-6\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 96 as size_t,
@@ -1830,7 +1823,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-874\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1839,7 +1832,7 @@ unsafe fn run_static_initializers() {
             key: b"utf-16\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(26 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(26 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 135 as size_t,
@@ -1848,7 +1841,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-126\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -1857,7 +1850,7 @@ unsafe fn run_static_initializers() {
             key: b"asmo-708\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 136 as size_t,
@@ -1866,7 +1859,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-58\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 138 as size_t,
@@ -1875,7 +1868,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-8\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 140 as size_t,
@@ -1884,7 +1877,7 @@ unsafe fn run_static_initializers() {
             key: b"koi8_r\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(22 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 0 as size_t,
@@ -1893,7 +1886,7 @@ unsafe fn run_static_initializers() {
             key: b"x-mac-cyrillic\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(41 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(41 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 14 as size_t,
             next: 0 as size_t,
@@ -1902,7 +1895,7 @@ unsafe fn run_static_initializers() {
             key: b"cp1251\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(32 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(32 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 144 as size_t,
@@ -1911,7 +1904,7 @@ unsafe fn run_static_initializers() {
             key: b"ansi_x3.4-1968\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 14 as size_t,
             next: 0 as size_t,
@@ -1920,7 +1913,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-3:1988\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 146 as size_t,
@@ -1929,7 +1922,7 @@ unsafe fn run_static_initializers() {
             key: b"ks_c_5601-1987\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 14 as size_t,
             next: 0 as size_t,
@@ -1938,7 +1931,7 @@ unsafe fn run_static_initializers() {
             key: b"sun_eu_greek\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -1947,7 +1940,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatin1\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -1956,7 +1949,7 @@ unsafe fn run_static_initializers() {
             key: b"koi8-ru\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(23 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(23 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 0 as size_t,
@@ -1965,7 +1958,7 @@ unsafe fn run_static_initializers() {
             key: b"chinese\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 0 as size_t,
@@ -1974,7 +1967,7 @@ unsafe fn run_static_initializers() {
             key: b"cp1253\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(34 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(34 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 154 as size_t,
@@ -1983,7 +1976,7 @@ unsafe fn run_static_initializers() {
             key: b"visual\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 160 as size_t,
@@ -1992,7 +1985,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatincyrillic\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 18 as size_t,
             next: 0 as size_t,
@@ -2001,7 +1994,7 @@ unsafe fn run_static_initializers() {
             key: b"csiso88596e\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 161 as size_t,
@@ -2010,7 +2003,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-6-e\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 162 as size_t,
@@ -2019,7 +2012,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatin3\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2028,7 +2021,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-1255\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(36 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(36 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -2037,7 +2030,7 @@ unsafe fn run_static_initializers() {
             key: b"x-cp1252\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2046,7 +2039,7 @@ unsafe fn run_static_initializers() {
             key: b"csbig5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 163 as size_t,
@@ -2055,7 +2048,7 @@ unsafe fn run_static_initializers() {
             key: b"cn-big5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 166 as size_t,
@@ -2064,7 +2057,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-13\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(10 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(10 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 175 as size_t,
@@ -2073,7 +2066,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-13\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(10 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(10 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 180 as size_t,
@@ -2082,7 +2075,7 @@ unsafe fn run_static_initializers() {
             key: b"iso885911\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -2091,7 +2084,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatin5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2100,7 +2093,7 @@ unsafe fn run_static_initializers() {
             key: b"us-ascii\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2109,7 +2102,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-1\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 128 as size_t,
@@ -2118,7 +2111,7 @@ unsafe fn run_static_initializers() {
             key: b"cp1257\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(38 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(38 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 0 as size_t,
@@ -2127,7 +2120,7 @@ unsafe fn run_static_initializers() {
             key: b"l4\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -2136,7 +2129,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-1\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 132 as size_t,
@@ -2145,7 +2138,7 @@ unsafe fn run_static_initializers() {
             key: b"gbk\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 181 as size_t,
@@ -2154,7 +2147,7 @@ unsafe fn run_static_initializers() {
             key: b"x-mac-roman\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(29 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(29 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2163,7 +2156,7 @@ unsafe fn run_static_initializers() {
             key: b"greek\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 5 as size_t,
             next: 187 as size_t,
@@ -2172,7 +2165,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-11\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -2181,7 +2174,7 @@ unsafe fn run_static_initializers() {
             key: b"cp819\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 5 as size_t,
             next: 191 as size_t,
@@ -2190,7 +2183,7 @@ unsafe fn run_static_initializers() {
             key: b"x-mac-ukrainian\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(41 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(41 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 0 as size_t,
@@ -2199,7 +2192,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-1254\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -2208,7 +2201,7 @@ unsafe fn run_static_initializers() {
             key: b"iso88598\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2217,7 +2210,7 @@ unsafe fn run_static_initializers() {
             key: b"big5-hkscs\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 192 as size_t,
@@ -2226,7 +2219,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-8\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -2235,7 +2228,7 @@ unsafe fn run_static_initializers() {
             key: b"x-cp1253\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(34 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(34 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 193 as size_t,
@@ -2244,7 +2237,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-138\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 142 as size_t,
@@ -2253,7 +2246,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatingreek\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 0 as size_t,
@@ -2262,7 +2255,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-8\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 143 as size_t,
@@ -2271,7 +2264,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-148\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -2280,7 +2273,7 @@ unsafe fn run_static_initializers() {
             key: b"tis-620\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(40 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 145 as size_t,
@@ -2289,7 +2282,7 @@ unsafe fn run_static_initializers() {
             key: b"cyrillic\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2298,7 +2291,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-4:1988\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 147 as size_t,
@@ -2307,7 +2300,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-5:1988\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 149 as size_t,
@@ -2316,7 +2309,7 @@ unsafe fn run_static_initializers() {
             key: b"ks_c_5601-1989\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 14 as size_t,
             next: 0 as size_t,
@@ -2325,7 +2318,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-8:1988\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 0 as size_t,
@@ -2334,7 +2327,7 @@ unsafe fn run_static_initializers() {
             key: b"iso88595\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2343,7 +2336,7 @@ unsafe fn run_static_initializers() {
             key: b"iso885915\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 194 as size_t,
@@ -2352,7 +2345,7 @@ unsafe fn run_static_initializers() {
             key: b"x-gbk\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(6 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 5 as size_t,
             next: 195 as size_t,
@@ -2361,7 +2354,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-15\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 203 as size_t,
@@ -2370,7 +2363,7 @@ unsafe fn run_static_initializers() {
             key: b"utf-16be\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(25 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(25 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 155 as size_t,
@@ -2379,7 +2372,7 @@ unsafe fn run_static_initializers() {
             key: b"utf-16le\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(26 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(26 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 157 as size_t,
@@ -2388,7 +2381,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-2022-cn\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(30 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2397,7 +2390,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatinarabic\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 16 as size_t,
             next: 0 as size_t,
@@ -2406,7 +2399,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-1257\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(38 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(38 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -2415,7 +2408,7 @@ unsafe fn run_static_initializers() {
             key: b"x-user-defined\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(42 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(42 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 14 as size_t,
             next: 0 as size_t,
@@ -2424,7 +2417,7 @@ unsafe fn run_static_initializers() {
             key: b"x-cp1256\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(37 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(37 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2433,7 +2426,7 @@ unsafe fn run_static_initializers() {
             key: b"csiso88598e\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2442,7 +2435,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-8-e\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -2451,7 +2444,7 @@ unsafe fn run_static_initializers() {
             key: b"cp1255\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(36 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(36 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 165 as size_t,
@@ -2460,7 +2453,7 @@ unsafe fn run_static_initializers() {
             key: b"ms_kanji\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2469,7 +2462,7 @@ unsafe fn run_static_initializers() {
             key: b"iso88593\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2478,7 +2471,7 @@ unsafe fn run_static_initializers() {
             key: b"iso885913\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(10 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(10 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 170 as size_t,
@@ -2487,7 +2480,7 @@ unsafe fn run_static_initializers() {
             key: b"x-cp1250\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(31 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(31 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2496,7 +2489,7 @@ unsafe fn run_static_initializers() {
             key: b"csshiftjis\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -2505,7 +2498,7 @@ unsafe fn run_static_initializers() {
             key: b"hebrew\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 204 as size_t,
@@ -2514,7 +2507,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-3\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -2523,7 +2516,7 @@ unsafe fn run_static_initializers() {
             key: b"ascii\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 5 as size_t,
             next: 0 as size_t,
@@ -2532,7 +2525,7 @@ unsafe fn run_static_initializers() {
             key: b"iso885910\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -2541,7 +2534,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-10\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 205 as size_t,
@@ -2550,7 +2543,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-10\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2559,7 +2552,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-3\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 177 as size_t,
@@ -2568,7 +2561,7 @@ unsafe fn run_static_initializers() {
             key: b"ms932\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 5 as size_t,
             next: 0 as size_t,
@@ -2577,7 +2570,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-3\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -2586,7 +2579,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-6-i\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 207 as size_t,
@@ -2595,7 +2588,7 @@ unsafe fn run_static_initializers() {
             key: b"l3\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 208 as size_t,
@@ -2604,7 +2597,7 @@ unsafe fn run_static_initializers() {
             key: b"cseucpkdfmtjapanese\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(4 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(4 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 19 as size_t,
             next: 0 as size_t,
@@ -2613,7 +2606,7 @@ unsafe fn run_static_initializers() {
             key: b"korean\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 185 as size_t,
@@ -2622,7 +2615,7 @@ unsafe fn run_static_initializers() {
             key: b"iso88597\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2631,7 +2624,7 @@ unsafe fn run_static_initializers() {
             key: b"latin3\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(15 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 211 as size_t,
@@ -2640,7 +2633,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-157\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(9 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 212 as size_t,
@@ -2649,7 +2642,7 @@ unsafe fn run_static_initializers() {
             key: b"csiso88596i\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 186 as size_t,
@@ -2658,7 +2651,7 @@ unsafe fn run_static_initializers() {
             key: b"csiso88598i\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(21 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(21 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2667,7 +2660,7 @@ unsafe fn run_static_initializers() {
             key: b"latin4\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 0 as size_t,
@@ -2676,7 +2669,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-2022-jp\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(8 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(8 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2685,7 +2678,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-2:1987\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(14 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 215 as size_t,
@@ -2694,7 +2687,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatinhebrew\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(20 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 16 as size_t,
             next: 0 as size_t,
@@ -2703,7 +2696,7 @@ unsafe fn run_static_initializers() {
             key: b"csksc56011987\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 13 as size_t,
             next: 0 as size_t,
@@ -2712,7 +2705,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-1256\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(37 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(37 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -2721,7 +2714,7 @@ unsafe fn run_static_initializers() {
             key: b"csisolatin9\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2730,7 +2723,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -2739,7 +2732,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-15\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 196 as size_t,
@@ -2748,7 +2741,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 198 as size_t,
@@ -2757,7 +2750,7 @@ unsafe fn run_static_initializers() {
             key: b"x-cp1254\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(35 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2766,7 +2759,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(17 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -2775,7 +2768,7 @@ unsafe fn run_static_initializers() {
             key: b"cp1250\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(31 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(31 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 6 as size_t,
             next: 218 as size_t,
@@ -2784,7 +2777,7 @@ unsafe fn run_static_initializers() {
             key: b"gb18030\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(28 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(28 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 7 as size_t,
             next: 0 as size_t,
@@ -2793,7 +2786,7 @@ unsafe fn run_static_initializers() {
             key: b"utf8\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(27 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(27 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 0 as size_t,
@@ -2802,7 +2795,7 @@ unsafe fn run_static_initializers() {
             key: b"utf-8\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(27 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(27 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 5 as size_t,
             next: 219 as size_t,
@@ -2811,7 +2804,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-15\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(12 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2820,7 +2813,7 @@ unsafe fn run_static_initializers() {
             key: b"x-cp1257\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(38 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(38 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 8 as size_t,
             next: 0 as size_t,
@@ -2829,7 +2822,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-110\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(16 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 206 as size_t,
@@ -2838,7 +2831,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-100\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -2847,7 +2840,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-8-i\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(21 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(21 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -2856,7 +2849,7 @@ unsafe fn run_static_initializers() {
             key: b"mac\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(29 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(29 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 209 as size_t,
@@ -2865,7 +2858,7 @@ unsafe fn run_static_initializers() {
             key: b"big5\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(3 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 210 as size_t,
@@ -2874,7 +2867,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-1258\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(39 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(39 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 12 as size_t,
             next: 0 as size_t,
@@ -2883,7 +2876,7 @@ unsafe fn run_static_initializers() {
             key: b"iso8859-7\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
@@ -2892,7 +2885,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-ir-127\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 213 as size_t,
@@ -2901,7 +2894,7 @@ unsafe fn run_static_initializers() {
             key: b"iso-8859-7\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 214 as size_t,
@@ -2910,7 +2903,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-7\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 10 as size_t,
             next: 0 as size_t,
@@ -2919,7 +2912,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-6:1987\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(18 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 216 as size_t,
@@ -2928,7 +2921,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-7:1987\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(19 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 217 as size_t,
@@ -2937,7 +2930,7 @@ unsafe fn run_static_initializers() {
             key: b"iso_8859-1:1987\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(33 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 15 as size_t,
             next: 0 as size_t,
@@ -2946,7 +2939,7 @@ unsafe fn run_static_initializers() {
             key: b"windows-949\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(5 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 11 as size_t,
             next: 0 as size_t,
@@ -2955,12 +2948,13 @@ unsafe fn run_static_initializers() {
             key: b"macintosh\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-                .offset(29 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
+                .wrapping_offset(29 as ::core::ffi::c_int as isize) as *const lxb_encoding_data_t
                 as *mut ::core::ffi::c_void,
             key_len: 9 as size_t,
             next: 0 as size_t,
         },
-    ];
+    ]);
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

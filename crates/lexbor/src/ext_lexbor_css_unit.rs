@@ -245,91 +245,7 @@ static mut lxb_css_unit_data: [lxb_css_data_t; 34] = [
         unique: LXB_CSS_UNIT_S as ::core::ffi::c_int as uintptr_t,
     },
 ];
-static mut lxb_css_unit_absolute_relative_shs: [lexbor_shs_entry_t; 84] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 84];
-static mut lxb_css_unit_absolute_shs: [lexbor_shs_entry_t; 30] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 30];
-static mut lxb_css_unit_relative_shs: [lexbor_shs_entry_t; 64] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 64];
-static mut lxb_css_unit_angle_shs: [lexbor_shs_entry_t; 7] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 7];
-static mut lxb_css_unit_frequency_shs: [lexbor_shs_entry_t; 6] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 6];
-static mut lxb_css_unit_resolution_shs: [lexbor_shs_entry_t; 7] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 7];
-static mut lxb_css_unit_duration_shs: [lexbor_shs_entry_t; 6] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 6];
-pub unsafe fn lxb_css_unit_absolute_relative_by_name(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_css_data_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    entry = lexbor_shs_entry_get_lower_static(
-        &raw const lxb_css_unit_absolute_relative_shs as *const lexbor_shs_entry_t,
-        name,
-        length,
-    );
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null::<lxb_css_data_t>();
-    }
-    return (*entry).value as *const lxb_css_data_t;
-}
-
-
-pub unsafe fn lxb_css_unit_angle_by_name(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_css_data_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    entry = lexbor_shs_entry_get_lower_static(
-        &raw const lxb_css_unit_angle_shs as *const lexbor_shs_entry_t,
-        name,
-        length,
-    );
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null::<lxb_css_data_t>();
-    }
-    return (*entry).value as *const lxb_css_data_t;
-}
-
-
-
-pub unsafe fn lxb_css_unit_by_id(
-    mut id: lxb_css_type_t,
-) -> *const lxb_css_data_t {
-    return (&raw const lxb_css_unit_data as *const lxb_css_data_t).offset(id as isize)
-        as *const lxb_css_data_t;
-}
-unsafe fn run_static_initializers() {
-    lxb_css_unit_absolute_relative_shs = [
+static lxb_css_unit_absolute_relative_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 84]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             value: NULL,
@@ -376,7 +292,7 @@ unsafe fn run_static_initializers() {
             key: b"rem\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_REM as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_REM as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -409,7 +325,7 @@ unsafe fn run_static_initializers() {
             key: b"vmax\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VMAX as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VMAX as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 0 as size_t,
@@ -418,7 +334,7 @@ unsafe fn run_static_initializers() {
             key: b"pc\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_PC as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_PC as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -427,7 +343,7 @@ unsafe fn run_static_initializers() {
             key: b"lh\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_LH as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_LH as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -442,7 +358,7 @@ unsafe fn run_static_initializers() {
             key: b"rlh\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_RLH as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_RLH as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -463,7 +379,7 @@ unsafe fn run_static_initializers() {
             key: b"cm\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_CM as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_CM as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -514,7 +430,7 @@ unsafe fn run_static_initializers() {
             key: b"q\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_Q as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_Q as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 1 as size_t,
             next: 0 as size_t,
@@ -523,7 +439,7 @@ unsafe fn run_static_initializers() {
             key: b"ic\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_IC as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_IC as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -538,7 +454,7 @@ unsafe fn run_static_initializers() {
             key: b"vw\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VW as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VW as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -565,7 +481,7 @@ unsafe fn run_static_initializers() {
             key: b"pt\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_PT as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_PT as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -574,7 +490,7 @@ unsafe fn run_static_initializers() {
             key: b"vb\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VB as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VB as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -601,7 +517,7 @@ unsafe fn run_static_initializers() {
             key: b"ex\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_EX as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_EX as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -610,7 +526,7 @@ unsafe fn run_static_initializers() {
             key: b"in\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_IN as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_IN as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -619,7 +535,7 @@ unsafe fn run_static_initializers() {
             key: b"cap\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_CAP as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_CAP as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -640,7 +556,7 @@ unsafe fn run_static_initializers() {
             key: b"em\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_EM as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_EM as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -655,7 +571,7 @@ unsafe fn run_static_initializers() {
             key: b"vmin\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VMIN as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VMIN as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 0 as size_t,
@@ -748,7 +664,7 @@ unsafe fn run_static_initializers() {
             key: b"vi\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VI as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VI as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -781,7 +697,7 @@ unsafe fn run_static_initializers() {
             key: b"mm\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_MM as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_MM as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -790,7 +706,7 @@ unsafe fn run_static_initializers() {
             key: b"ch\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_CH as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_CH as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -859,7 +775,7 @@ unsafe fn run_static_initializers() {
             key: b"px\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_PX as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_PX as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -880,7 +796,7 @@ unsafe fn run_static_initializers() {
             key: b"vh\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VH as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VH as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -897,8 +813,8 @@ unsafe fn run_static_initializers() {
             key_len: 0 as size_t,
             next: 0 as size_t,
         },
-    ];
-    lxb_css_unit_absolute_shs = [
+    ]);
+static lxb_css_unit_absolute_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 30]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             value: NULL,
@@ -915,7 +831,7 @@ unsafe fn run_static_initializers() {
             key: b"in\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_IN as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_IN as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -924,7 +840,7 @@ unsafe fn run_static_initializers() {
             key: b"pt\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_PT as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_PT as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -933,7 +849,7 @@ unsafe fn run_static_initializers() {
             key: b"q\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_Q as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_Q as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 1 as size_t,
             next: 0 as size_t,
@@ -960,7 +876,7 @@ unsafe fn run_static_initializers() {
             key: b"mm\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_MM as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_MM as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -969,7 +885,7 @@ unsafe fn run_static_initializers() {
             key: b"px\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_PX as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_PX as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -978,7 +894,7 @@ unsafe fn run_static_initializers() {
             key: b"cm\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_CM as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_CM as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1047,7 +963,7 @@ unsafe fn run_static_initializers() {
             key: b"pc\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_PC as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_PC as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1100,8 +1016,8 @@ unsafe fn run_static_initializers() {
             key_len: 0 as size_t,
             next: 0 as size_t,
         },
-    ];
-    lxb_css_unit_relative_shs = [
+    ]);
+static lxb_css_unit_relative_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 64]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             value: NULL,
@@ -1124,7 +1040,7 @@ unsafe fn run_static_initializers() {
             key: b"ic\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_IC as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_IC as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1133,7 +1049,7 @@ unsafe fn run_static_initializers() {
             key: b"cap\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_CAP as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_CAP as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -1190,7 +1106,7 @@ unsafe fn run_static_initializers() {
             key: b"rem\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_REM as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_REM as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -1265,7 +1181,7 @@ unsafe fn run_static_initializers() {
             key: b"em\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_EM as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_EM as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1298,7 +1214,7 @@ unsafe fn run_static_initializers() {
             key: b"ch\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_CH as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_CH as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1319,7 +1235,7 @@ unsafe fn run_static_initializers() {
             key: b"ex\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_EX as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_EX as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1352,7 +1268,7 @@ unsafe fn run_static_initializers() {
             key: b"vb\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VB as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VB as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1391,7 +1307,7 @@ unsafe fn run_static_initializers() {
             key: b"vh\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VH as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VH as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1400,7 +1316,7 @@ unsafe fn run_static_initializers() {
             key: b"vi\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VI as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VI as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1427,7 +1343,7 @@ unsafe fn run_static_initializers() {
             key: b"rlh\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_RLH as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_RLH as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -1448,7 +1364,7 @@ unsafe fn run_static_initializers() {
             key: b"vmin\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VMIN as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VMIN as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 0 as size_t,
@@ -1481,7 +1397,7 @@ unsafe fn run_static_initializers() {
             key: b"lh\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_LH as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_LH as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1496,7 +1412,7 @@ unsafe fn run_static_initializers() {
             key: b"vw\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VW as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VW as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1517,7 +1433,7 @@ unsafe fn run_static_initializers() {
             key: b"vmax\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_VMAX as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_VMAX as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 0 as size_t,
@@ -1528,8 +1444,8 @@ unsafe fn run_static_initializers() {
             key_len: 0 as size_t,
             next: 0 as size_t,
         },
-    ];
-    lxb_css_unit_angle_shs = [
+    ]);
+static lxb_css_unit_angle_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 7]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             value: NULL,
@@ -1540,7 +1456,7 @@ unsafe fn run_static_initializers() {
             key: b"turn\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_TURN as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_TURN as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 0 as size_t,
@@ -1549,7 +1465,7 @@ unsafe fn run_static_initializers() {
             key: b"deg\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_DEG as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_DEG as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -1558,7 +1474,7 @@ unsafe fn run_static_initializers() {
             key: b"grad\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_GRAD as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_GRAD as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 0 as size_t,
@@ -1567,7 +1483,7 @@ unsafe fn run_static_initializers() {
             key: b"rad\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_RAD as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_RAD as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -1584,8 +1500,8 @@ unsafe fn run_static_initializers() {
             key_len: 0 as size_t,
             next: 0 as size_t,
         },
-    ];
-    lxb_css_unit_frequency_shs = [
+    ]);
+static lxb_css_unit_frequency_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 6]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             value: NULL,
@@ -1602,7 +1518,7 @@ unsafe fn run_static_initializers() {
             key: b"khz\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_KHZ as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_KHZ as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -1623,13 +1539,13 @@ unsafe fn run_static_initializers() {
             key: b"hz\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_HZ as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_HZ as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
         },
-    ];
-    lxb_css_unit_resolution_shs = [
+    ]);
+static lxb_css_unit_resolution_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 7]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             value: NULL,
@@ -1646,7 +1562,7 @@ unsafe fn run_static_initializers() {
             key: b"x\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_X as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_X as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 1 as size_t,
             next: 0 as size_t,
@@ -1655,7 +1571,7 @@ unsafe fn run_static_initializers() {
             key: b"dpcm\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_DPCM as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_DPCM as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 0 as size_t,
@@ -1664,7 +1580,7 @@ unsafe fn run_static_initializers() {
             key: b"dpi\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_DPI as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_DPI as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 3 as size_t,
             next: 0 as size_t,
@@ -1673,7 +1589,7 @@ unsafe fn run_static_initializers() {
             key: b"dppx\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_DPPX as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_DPPX as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 4 as size_t,
             next: 0 as size_t,
@@ -1684,8 +1600,8 @@ unsafe fn run_static_initializers() {
             key_len: 0 as size_t,
             next: 0 as size_t,
         },
-    ];
-    lxb_css_unit_duration_shs = [
+    ]);
+static lxb_css_unit_duration_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 6]> = php_zend_helpers::SyncStatic([
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             value: NULL,
@@ -1702,7 +1618,7 @@ unsafe fn run_static_initializers() {
             key: b"s\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_S as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_S as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 1 as size_t,
             next: 0 as size_t,
@@ -1711,7 +1627,7 @@ unsafe fn run_static_initializers() {
             key: b"ms\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             value: (&raw const lxb_css_unit_data as *const lxb_css_data_t)
-                .offset(LXB_CSS_UNIT_MS as ::core::ffi::c_int as isize)
+                .wrapping_offset(LXB_CSS_UNIT_MS as ::core::ffi::c_int as isize)
                 as *const lxb_css_data_t as *mut ::core::ffi::c_void,
             key_len: 2 as size_t,
             next: 0 as size_t,
@@ -1728,7 +1644,49 @@ unsafe fn run_static_initializers() {
             key_len: 0 as size_t,
             next: 0 as size_t,
         },
-    ];
+    ]);
+pub unsafe fn lxb_css_unit_absolute_relative_by_name(
+    mut name: *const lxb_char_t,
+    mut length: size_t,
+) -> *const lxb_css_data_t {
+    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
+    entry = lexbor_shs_entry_get_lower_static(
+        &raw const lxb_css_unit_absolute_relative_shs as *const lexbor_shs_entry_t,
+        name,
+        length,
+    );
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
+        return ::core::ptr::null::<lxb_css_data_t>();
+    }
+    return (*entry).value as *const lxb_css_data_t;
+}
+
+
+pub unsafe fn lxb_css_unit_angle_by_name(
+    mut name: *const lxb_char_t,
+    mut length: size_t,
+) -> *const lxb_css_data_t {
+    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
+    entry = lexbor_shs_entry_get_lower_static(
+        &raw const lxb_css_unit_angle_shs as *const lexbor_shs_entry_t,
+        name,
+        length,
+    );
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
+        return ::core::ptr::null::<lxb_css_data_t>();
+    }
+    return (*entry).value as *const lxb_css_data_t;
+}
+
+
+
+pub unsafe fn lxb_css_unit_by_id(
+    mut id: lxb_css_type_t,
+) -> *const lxb_css_data_t {
+    return (&raw const lxb_css_unit_data as *const lxb_css_data_t).wrapping_offset(id as isize)
+        as *const lxb_css_data_t;
+}
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

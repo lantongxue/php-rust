@@ -41,35 +41,7 @@ pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V15;
 pub type phpdbg_command_handler_t = php_zend_layout::PhpdbgCommandHandlerT<phpdbg_param_t>;
 pub type _phpdbg_command_t = php_zend_layout::PhpdbgCommand<phpdbg_command_handler_t>;
 pub type phpdbg_command_t = _phpdbg_command_t;
-pub static mut phpdbg_break_commands: [phpdbg_command_t; 3] = [_phpdbg_command_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_len: 0,
-    tip: ::core::ptr::null::<::core::ffi::c_char>(),
-    tip_len: 0,
-    alias: 0,
-    handler: None,
-    subs: ::core::ptr::null::<phpdbg_command_t>(),
-    args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    parent: ::core::ptr::null::<phpdbg_command_t>(),
-    flags: false,
-}; 3];
-pub unsafe fn phpdbg_do_break_at(
-    mut param: *const phpdbg_param_t,
-) -> ::core::ffi::c_int {
-    phpdbg_set_breakpoint_at(param);
-    return SUCCESS as ::core::ffi::c_int;
-}
-pub unsafe fn phpdbg_do_break_del(
-    mut param: *const phpdbg_param_t,
-) -> ::core::ffi::c_int {
-    phpdbg_delete_breakpoint((*param).num as zend_ulong);
-    return SUCCESS as ::core::ffi::c_int;
-}
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-unsafe fn run_static_initializers() {
-    phpdbg_break_commands = [
+pub static phpdbg_break_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t; 3]> = php_zend_helpers::SyncStatic([
         _phpdbg_command_t {
             name: b"at\0" as *const u8 as *const ::core::ffi::c_char,
             name_len: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
@@ -87,7 +59,7 @@ unsafe fn run_static_initializers() {
             args: b"*c\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(11 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+                .wrapping_offset(11 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
             flags: false,
         },
         _phpdbg_command_t {
@@ -107,7 +79,7 @@ unsafe fn run_static_initializers() {
             args: b"n\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut ::core::ffi::c_char,
             parent: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(11 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+                .wrapping_offset(11 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
             flags: false,
         },
         _phpdbg_command_t {
@@ -122,7 +94,23 @@ unsafe fn run_static_initializers() {
             parent: ::core::ptr::null::<phpdbg_command_t>(),
             flags: false,
         },
-    ];
+    ]);
+pub unsafe fn phpdbg_do_break_at(
+    mut param: *const phpdbg_param_t,
+) -> ::core::ffi::c_int {
+    phpdbg_set_breakpoint_at(param);
+    return SUCCESS as ::core::ffi::c_int;
+}
+pub unsafe fn phpdbg_do_break_del(
+    mut param: *const phpdbg_param_t,
+) -> ::core::ffi::c_int {
+    phpdbg_delete_breakpoint((*param).num as zend_ulong);
+    return SUCCESS as ::core::ffi::c_int;
+}
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

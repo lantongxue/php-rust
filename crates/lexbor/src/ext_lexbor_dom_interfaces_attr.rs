@@ -688,12 +688,396 @@ static mut lxb_dom_attr_res_data_default: [lxb_dom_attr_data_t; 37] = unsafe {
         },
     ]
 };
-static mut lxb_dom_attr_res_shs_data: [lexbor_shs_entry_t; 40] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 40];
+static lxb_dom_attr_res_shs_data: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 40]> = php_zend_helpers::SyncStatic([
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 39 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"slot\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_SLOT as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 2 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR__UNDEF as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"active\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_ACTIVE as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"html\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_HTML as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"href\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_HREF as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 4 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"hover\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_HOVER as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 7 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"readonly\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_READONLY as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"disabled\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_DISABLED as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"color\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_COLOR as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"src\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_SRC as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 8 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"required\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_REQUIRED as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"id\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_ID as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 2 as size_t,
+            next: 11 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"system\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_SYSTEM as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"pool\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_POOL as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 13 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"placeholder\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_PLACEHOLDER as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"selected\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_SELECTED as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"scheme\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_SCHEME as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"http-equiv\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_HTTP_EQUIV as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"size\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_SIZE as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 16 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"style\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_STYLE as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"class\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_CLASS as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 17 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"width\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_WIDTH as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"height\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_HEIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"focus\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_FOCUS as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 18 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"public\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_PUBLIC as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"content\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_CONTENT as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"is\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_IS as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 2 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"type\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_TYPE as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"title\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_TITLE as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"multiple\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_MULTIPLE as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"for\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_FOR as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"face\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_FACE as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 22 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"alt\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_ALT as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 23 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"dir\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_DIR as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"charset\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_CHARSET as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 26 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"maxlength\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_MAXLENGTH as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"checked\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_dom_attr_res_data_default
+                as *const lxb_dom_attr_data_t)
+                .wrapping_offset(LXB_DOM_ATTR_CHECKED as ::core::ffi::c_int as isize)
+                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 30 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+    ]);
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_interface_create(
     mut document: *mut lxb_dom_document_t,
@@ -855,7 +1239,7 @@ pub unsafe fn lxb_dom_attr_set_value(
         value as *const ::core::ffi::c_void,
         (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(value_len),
     );
-    *(*(*attr).value).data.offset(value_len as isize) = 0 as lxb_char_t;
+    *(*(*attr).value).data.wrapping_offset(value_len as isize) = 0 as lxb_char_t;
     (*(*attr).value).length = value_len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
@@ -1021,7 +1405,7 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_id(
         return attr_id as *const lxb_dom_attr_data_t;
     }
     return (&raw const lxb_dom_attr_res_data_default as *const lxb_dom_attr_data_t)
-        .offset(attr_id as isize) as *const lxb_dom_attr_data_t;
+        .wrapping_offset(attr_id as isize) as *const lxb_dom_attr_data_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_data_by_local_name(
@@ -1072,396 +1456,6 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
 
 
 unsafe fn run_static_initializers() {
-    lxb_dom_attr_res_shs_data = [
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 39 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"slot\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_SLOT as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 2 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"#undef\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR__UNDEF as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"active\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_ACTIVE as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"html\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_HTML as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"href\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_HREF as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 4 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"hover\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_HOVER as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 7 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"readonly\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_READONLY as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"disabled\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_DISABLED as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"color\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_COLOR as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"src\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_SRC as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 8 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"required\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_REQUIRED as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"id\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_ID as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 2 as size_t,
-            next: 11 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"system\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_SYSTEM as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"pool\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_POOL as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 13 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"placeholder\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_PLACEHOLDER as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"selected\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_SELECTED as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"scheme\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_SCHEME as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"http-equiv\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_HTTP_EQUIV as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"size\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_SIZE as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 16 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"style\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_STYLE as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"class\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_CLASS as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 17 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"width\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_WIDTH as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"height\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_HEIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"focus\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_FOCUS as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 18 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"public\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_PUBLIC as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"content\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_CONTENT as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"is\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_IS as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 2 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"type\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_TYPE as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"title\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_TITLE as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"multiple\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_MULTIPLE as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"for\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_FOR as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"face\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_FACE as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 22 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"alt\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_ALT as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 23 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"dir\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_DIR as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"charset\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_CHARSET as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 26 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"maxlength\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_MAXLENGTH as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"checked\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_dom_attr_res_data_default
-                as *const lxb_dom_attr_data_t)
-                .offset(LXB_DOM_ATTR_CHECKED as ::core::ffi::c_int as isize)
-                as *const lxb_dom_attr_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 30 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

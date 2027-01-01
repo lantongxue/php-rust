@@ -5160,12 +5160,1445 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
         },
     ]
 };
-static mut lxb_css_property_shs: [lexbor_shs_entry_t; 187] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 187];
+static lxb_css_property_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 187]> = php_zend_helpers::SyncStatic([
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 186 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"wrap-through\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_WRAP_THROUGH as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"width\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_WIDTH as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"color\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_COLOR as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-overflow\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TEXT_OVERFLOW as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-combine-upright\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_TEXT_COMBINE_UPRIGHT as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 20 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"direction\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_DIRECTION as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"baseline-source\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BASELINE_SOURCE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 15 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"min-width\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_MIN_WIDTH as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"wrap-flow\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_WRAP_FLOW as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 1 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"align-content\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_ALIGN_CONTENT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"padding-left\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_PADDING_LEFT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"right\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_RIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"font-stretch\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FONT_STRETCH as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"flex-grow\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLEX_GROW as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"border-top-color\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BORDER_TOP_COLOR as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 16 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"border-left-color\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_BORDER_LEFT_COLOR as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 17 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"overflow-x\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_OVERFLOW_X as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"clear\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_CLEAR as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 3 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"padding-top\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_PADDING_TOP as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"word-wrap\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_WORD_WRAP as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"border-top\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BORDER_TOP as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"font-style\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FONT_STYLE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-transform\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TEXT_TRANSFORM as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"white-space\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_WHITE_SPACE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"padding-bottom\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_PADDING_BOTTOM as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"vertical-align\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_VERTICAL_ALIGN as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"visibility\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_VISIBILITY as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"min-height\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_MIN_HEIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"inset-inline-start\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_INSET_INLINE_START as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 18 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"flex-shrink\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLEX_SHRINK as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 7 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"overflow-wrap\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_OVERFLOW_WRAP as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"letter-spacing\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_LETTER_SPACING as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"bottom\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BOTTOM as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"max-width\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_MAX_WIDTH as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 8 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"dominant-baseline\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_DOMINANT_BASELINE as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 17 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"margin-top\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_MARGIN_TOP as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 11 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"padding-right\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_PADDING_RIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"border-bottom\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BORDER_BOTTOM as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-align-all\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TEXT_ALIGN_ALL as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"font-family\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FONT_FAMILY as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"flex\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLEX as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"alignment-baseline\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_ALIGNMENT_BASELINE as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 18 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"opacity\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_OPACITY as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"overflow-y\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_OVERFLOW_Y as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-decoration-color\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_TEXT_DECORATION_COLOR as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 21 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"left\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_LEFT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"hyphens\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_HYPHENS as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"border\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BORDER as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 13 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"flex-flow\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLEX_FLOW as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 14 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"line-height\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_LINE_HEIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"box-sizing\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BOX_SIZING as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"background-color\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BACKGROUND_COLOR as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 16 as size_t,
+            next: 15 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"display\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_DISPLAY as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 16 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"border-right-color\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_BORDER_RIGHT_COLOR as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 18 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"border-bottom-color\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_BORDER_BOTTOM_COLOR as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 19 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"margin\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_MARGIN as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"word-break\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_WORD_BREAK as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 19 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"padding\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_PADDING as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"align-items\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_ALIGN_ITEMS as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"justify-content\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_JUSTIFY_CONTENT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 15 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"height\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_HEIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"inset-block-end\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_INSET_BLOCK_END as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 15 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"inset-inline-end\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_INSET_INLINE_END as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 16 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"overflow-inline\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_OVERFLOW_INLINE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 15 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"font-size\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FONT_SIZE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"position\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_POSITION as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 22 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"float\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLOAT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"top\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TOP as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"float-reference\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLOAT_REFERENCE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 15 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"font-weight\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FONT_WEIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"float-offset\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLOAT_OFFSET as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 23 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"margin-bottom\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_MARGIN_BOTTOM as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"order\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_ORDER as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"z-index\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_Z_INDEX as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"flex-basis\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLEX_BASIS as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 24 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"writing-mode\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_WRITING_MODE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"border-left\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BORDER_LEFT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"border-right\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BORDER_RIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"hanging-punctuation\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_HANGING_PUNCTUATION as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 19 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"baseline-shift\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_BASELINE_SHIFT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-justify\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TEXT_JUSTIFY as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 26 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"float-defer\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLOAT_DEFER as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"max-height\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_MAX_HEIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 28 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"margin-left\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_MARGIN_LEFT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"margin-right\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_MARGIN_RIGHT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"unicode-bidi\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_UNICODE_BIDI as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"tab-size\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TAB_SIZE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"flex-wrap\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLEX_WRAP as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"align-self\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_ALIGN_SELF as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-decoration-line\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_TEXT_DECORATION_LINE as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 20 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-decoration-style\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_TEXT_DECORATION_STYLE as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 21 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"inset-block-start\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(
+                    LXB_CSS_PROPERTY_INSET_BLOCK_START as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 17 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-align\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TEXT_ALIGN as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 29 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"word-spacing\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_WORD_SPACING as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-decoration\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TEXT_DECORATION as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 15 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-orientation\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TEXT_ORIENTATION as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 16 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"overflow-block\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_OVERFLOW_BLOCK as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-indent\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TEXT_INDENT as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"flex-direction\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_FLEX_DIRECTION as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"line-break\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_LINE_BREAK as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"text-align-last\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
+                .wrapping_offset(LXB_CSS_PROPERTY_TEXT_ALIGN_LAST as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
+            key_len: 15 as size_t,
+            next: 0 as size_t,
+        },
+    ]);
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_by_name(
     mut name: *const lxb_char_t,
@@ -5187,7 +6620,7 @@ pub unsafe extern "C" fn lxb_css_property_by_id(
     mut id: uintptr_t,
 ) -> *const lxb_css_entry_data_t {
     return (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-        .offset(id as isize) as *const lxb_css_entry_data_t;
+        .wrapping_offset(id as isize) as *const lxb_css_entry_data_t;
 }
 
 pub unsafe fn lxb_css_property_destroy(
@@ -8401,1445 +9834,6 @@ pub unsafe fn lxb_css_property_text_decoration_serialize(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 unsafe fn run_static_initializers() {
-    lxb_css_property_shs = [
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 186 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"wrap-through\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_WRAP_THROUGH as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"width\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_WIDTH as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"color\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_COLOR as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-overflow\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TEXT_OVERFLOW as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-combine-upright\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_TEXT_COMBINE_UPRIGHT as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 20 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"direction\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_DIRECTION as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"baseline-source\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BASELINE_SOURCE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 15 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"min-width\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_MIN_WIDTH as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"wrap-flow\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_WRAP_FLOW as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 1 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"align-content\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_ALIGN_CONTENT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"padding-left\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_PADDING_LEFT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"right\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_RIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"font-stretch\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FONT_STRETCH as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"flex-grow\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLEX_GROW as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"border-top-color\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BORDER_TOP_COLOR as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 16 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"border-left-color\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_BORDER_LEFT_COLOR as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 17 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"overflow-x\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_OVERFLOW_X as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"clear\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_CLEAR as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 3 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"padding-top\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_PADDING_TOP as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"word-wrap\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_WORD_WRAP as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"border-top\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BORDER_TOP as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"font-style\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FONT_STYLE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-transform\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TEXT_TRANSFORM as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"white-space\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_WHITE_SPACE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"padding-bottom\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_PADDING_BOTTOM as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"vertical-align\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_VERTICAL_ALIGN as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"visibility\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_VISIBILITY as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"min-height\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_MIN_HEIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"inset-inline-start\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_INSET_INLINE_START as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 18 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"flex-shrink\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLEX_SHRINK as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 7 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"overflow-wrap\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_OVERFLOW_WRAP as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"letter-spacing\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_LETTER_SPACING as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"bottom\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BOTTOM as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"max-width\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_MAX_WIDTH as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 8 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"dominant-baseline\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_DOMINANT_BASELINE as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 17 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"margin-top\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_MARGIN_TOP as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 11 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"padding-right\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_PADDING_RIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"border-bottom\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BORDER_BOTTOM as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-align-all\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TEXT_ALIGN_ALL as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"font-family\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FONT_FAMILY as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"flex\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLEX as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"alignment-baseline\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_ALIGNMENT_BASELINE as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 18 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"opacity\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_OPACITY as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"overflow-y\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_OVERFLOW_Y as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-decoration-color\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_TEXT_DECORATION_COLOR as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 21 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"left\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_LEFT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"hyphens\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_HYPHENS as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"border\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BORDER as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 13 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"flex-flow\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLEX_FLOW as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 14 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"line-height\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_LINE_HEIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"box-sizing\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BOX_SIZING as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"background-color\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BACKGROUND_COLOR as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 16 as size_t,
-            next: 15 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"display\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_DISPLAY as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 16 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"border-right-color\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_BORDER_RIGHT_COLOR as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 18 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"border-bottom-color\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_BORDER_BOTTOM_COLOR as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 19 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"margin\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_MARGIN as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"word-break\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_WORD_BREAK as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 19 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"padding\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_PADDING as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"align-items\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_ALIGN_ITEMS as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"justify-content\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_JUSTIFY_CONTENT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 15 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"height\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_HEIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"inset-block-end\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_INSET_BLOCK_END as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 15 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"inset-inline-end\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_INSET_INLINE_END as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 16 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"overflow-inline\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_OVERFLOW_INLINE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 15 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"font-size\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FONT_SIZE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"position\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_POSITION as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 22 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"float\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLOAT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"top\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TOP as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"float-reference\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLOAT_REFERENCE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 15 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"font-weight\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FONT_WEIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"float-offset\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLOAT_OFFSET as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 23 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"margin-bottom\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_MARGIN_BOTTOM as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"order\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_ORDER as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"z-index\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_Z_INDEX as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"flex-basis\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLEX_BASIS as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 24 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"writing-mode\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_WRITING_MODE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"border-left\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BORDER_LEFT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"border-right\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BORDER_RIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"hanging-punctuation\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_HANGING_PUNCTUATION as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 19 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"baseline-shift\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_BASELINE_SHIFT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-justify\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TEXT_JUSTIFY as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 26 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"float-defer\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLOAT_DEFER as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"max-height\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_MAX_HEIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 28 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"margin-left\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_MARGIN_LEFT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"margin-right\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_MARGIN_RIGHT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"unicode-bidi\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_UNICODE_BIDI as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"tab-size\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TAB_SIZE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"flex-wrap\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLEX_WRAP as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"align-self\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_ALIGN_SELF as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-decoration-line\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_TEXT_DECORATION_LINE as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 20 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-decoration-style\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_TEXT_DECORATION_STYLE as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 21 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"inset-block-start\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(
-                    LXB_CSS_PROPERTY_INSET_BLOCK_START as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 17 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-align\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TEXT_ALIGN as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 29 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"word-spacing\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_WORD_SPACING as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-decoration\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TEXT_DECORATION as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 15 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-orientation\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TEXT_ORIENTATION as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 16 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"overflow-block\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_OVERFLOW_BLOCK as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-indent\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TEXT_INDENT as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"flex-direction\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_FLEX_DIRECTION as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"line-break\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_LINE_BREAK as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"text-align-last\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_property_data as *const lxb_css_entry_data_t)
-                .offset(LXB_CSS_PROPERTY_TEXT_ALIGN_LAST as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_data_t as *mut ::core::ffi::c_void,
-            key_len: 15 as size_t,
-            next: 0 as size_t,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -164,7 +164,8 @@ pub const LXB_DOM_ATTR_CHARSET: C2RustUnnamed_2 = 3;
 pub const LXB_DOM_ATTR_ALT: C2RustUnnamed_2 = 2;
 pub const LXB_DOM_ATTR_ACTIVE: C2RustUnnamed_2 = 1;
 pub const LXB_DOM_ATTR__UNDEF: C2RustUnnamed_2 = 0;
-static mut rep_len: ::core::ffi::c_uint = 0;
+static rep_len: php_zend_helpers::SyncStatic<::core::ffi::c_uint> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[lxb_char_t; 4]>() as usize)
+        .wrapping_sub(1 as usize) as ::core::ffi::c_uint);
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -240,7 +241,7 @@ pub unsafe extern "C" fn lxb_html_token_make_text(
         (*token).text_start as *const ::core::ffi::c_void,
         len,
     );
-    *(*str).data.offset(len as isize) = 0 as lxb_char_t;
+    *(*str).data.wrapping_offset(len as isize) = 0 as lxb_char_t;
     (*str).length = len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
@@ -263,15 +264,15 @@ pub unsafe extern "C" fn lxb_html_token_make_text_drop_null(
     p = (*str).data;
     while data < end {
         let fresh0 = data;
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
         c = *fresh0;
         if c as ::core::ffi::c_int != 0 as ::core::ffi::c_int {
             let fresh1 = p;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
             *fresh1 = c;
         }
     }
-    *(*str).data.offset(len as isize) = 0 as lxb_char_t;
+    *(*str).data.wrapping_offset(len as isize) = 0 as lxb_char_t;
     (*str).length = len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
@@ -286,7 +287,7 @@ pub unsafe extern "C" fn lxb_html_token_make_text_replace_null(
     let mut data: *const lxb_char_t = (*token).text_start;
     let mut end: *const lxb_char_t = (*token).text_end;
     let mut len: size_t = (end.offset_from(data) as ::core::ffi::c_long as size_t)
-        .wrapping_add((*token).null_count.wrapping_mul(rep_len as size_t))
+        .wrapping_add((*token).null_count.wrapping_mul(*rep_len as size_t))
         .wrapping_sub((*token).null_count);
     lexbor_str_init(str, mraw, len);
     if php_zend_type_core::ptr_is_absent((*str).data.is_null()) {
@@ -295,23 +296,23 @@ pub unsafe extern "C" fn lxb_html_token_make_text_replace_null(
     p = (*str).data;
     while data < end {
         let fresh2 = data;
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
         c = *fresh2;
         if c as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
             memcpy(
                 p as *mut ::core::ffi::c_void,
                 &raw const lexbor_str_res_ansi_replacement_character as *const lxb_char_t
                     as *const ::core::ffi::c_void,
-                rep_len as size_t,
+                *rep_len as size_t,
             );
-            p = p.offset(rep_len as isize);
+            p = p.wrapping_offset(*rep_len as isize);
         } else {
             let fresh3 = p;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
             *fresh3 = c;
         }
     }
-    *(*str).data.offset(len as isize) = 0 as lxb_char_t;
+    *(*str).data.wrapping_offset(len as isize) = 0 as lxb_char_t;
     (*str).length = len;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
@@ -327,7 +328,7 @@ pub unsafe extern "C" fn lxb_html_token_data_skip_ws_begin(
             _ => {
                 (*token).begin = (*token)
                     .begin
-                    .offset(
+                    .wrapping_offset(
                         data.offset_from((*token).text_start) as ::core::ffi::c_long
                             as isize,
                     );
@@ -335,11 +336,11 @@ pub unsafe extern "C" fn lxb_html_token_data_skip_ws_begin(
                 return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
             }
         }
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
     }
     (*token).begin = (*token)
         .begin
-        .offset(data.offset_from((*token).text_start) as ::core::ffi::c_long as isize);
+        .wrapping_offset(data.offset_from((*token).text_start) as ::core::ffi::c_long as isize);
     (*token).text_start = data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
@@ -351,8 +352,8 @@ pub unsafe extern "C" fn lxb_html_token_data_skip_one_newline_begin(
     let mut end: *const lxb_char_t = (*token).text_end;
     if data < end {
         if *data as ::core::ffi::c_int == 0xa as ::core::ffi::c_int {
-            (*token).begin = (*token).begin.offset(1);
-            (*token).text_start = (*token).text_start.offset(1);
+            (*token).begin = (*token).begin.wrapping_offset(1);
+            (*token).text_start = (*token).text_start.wrapping_offset(1);
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -482,8 +483,6 @@ pub unsafe extern "C" fn lxb_html_token_doctype_parse(
 
 
 pub(crate) unsafe fn run_static_initializers() {
-    rep_len = (::core::mem::size_of::<[lxb_char_t; 4]>() as usize)
-        .wrapping_sub(1 as usize) as ::core::ffi::c_uint;
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -516,7 +516,8 @@ pub const LXB_HTML_RULES_ERROR_UNCHTO: lxb_html_tree_error_id_t = 3;
 pub const LXB_HTML_RULES_ERROR_NUCH: lxb_html_tree_error_id_t = 2;
 pub const LXB_HTML_RULES_ERROR_UNCLTO: lxb_html_tree_error_id_t = 1;
 pub const LXB_HTML_RULES_ERROR_UNTO: lxb_html_tree_error_id_t = 0;
-static mut rep_len: ::core::ffi::c_uint = 0;
+static rep_len: php_zend_helpers::SyncStatic<::core::ffi::c_uint> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[lxb_char_t; 4]>() as usize)
+        .wrapping_sub(1 as usize) as ::core::ffi::c_uint);
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -533,7 +534,7 @@ unsafe fn lxb_html_tree_current_node(
     }
     return *(*(*tree).open_elements)
         .list
-        .offset((*(*tree).open_elements).length.wrapping_sub(1 as size_t) as isize)
+        .wrapping_offset((*(*tree).open_elements).length.wrapping_sub(1 as size_t) as isize)
         as *mut lxb_dom_node_t;
 }
 #[inline]
@@ -574,20 +575,20 @@ unsafe fn lxb_html_tree_insertion_mode_foreign_content_anything_else_closed(
     let mut list: *mut *mut lxb_dom_node_t = (*(*tree).open_elements).list
         as *mut *mut lxb_dom_node_t;
     let mut idx: size_t = (*(*tree).open_elements).length.wrapping_sub(1 as size_t);
-    if php_zend_type_core::value_is_positive(idx) && (**list.offset(idx as isize)).local_name != (*token).tag_id {
+    if php_zend_type_core::value_is_positive(idx) && (**list.wrapping_offset(idx as isize)).local_name != (*token).tag_id {
         lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNELINOPELST);
     }
     while php_zend_type_core::value_is_nonzero(idx) {
-        if (**list.offset(idx as isize)).local_name == (*token).tag_id {
+        if (**list.wrapping_offset(idx as isize)).local_name == (*token).tag_id {
             lxb_html_tree_open_elements_pop_until_node(
                 tree,
-                *list.offset(idx as isize),
+                *list.wrapping_offset(idx as isize),
                 true_0 != 0,
             );
             return true_0 != 0;
         }
         idx = idx.wrapping_sub(1);
-        if (**list.offset(idx as isize)).ns
+        if (**list.wrapping_offset(idx as isize)).ns
             == LXB_NS_HTML as ::core::ffi::c_int as uintptr_t
         {
             break;
@@ -712,14 +713,14 @@ unsafe fn lxb_html_tree_insertion_mode_foreign_content_text(
     }
     if (*tree).frameset_ok {
         let mut pos: *const lxb_char_t = str.data;
-        let mut end: *const lxb_char_t = str.data.offset(str.length as isize);
+        let mut end: *const lxb_char_t = str.data.wrapping_offset(str.length as isize);
         static mut rep: *const lxb_char_t = {
             &raw const lexbor_str_res_ansi_replacement_character as *const lxb_char_t
         };
         while pos != end {
             if *pos as ::core::ffi::c_int == *rep as ::core::ffi::c_int {
                 if (end.offset_from(pos) as ::core::ffi::c_long)
-                    < rep_len as ::core::ffi::c_long
+                    < *rep_len as ::core::ffi::c_long
                 {
                     (*tree).frameset_ok = false_0 != 0;
                     break;
@@ -727,13 +728,13 @@ unsafe fn lxb_html_tree_insertion_mode_foreign_content_text(
                     pos as *const ::core::ffi::c_void,
                     rep as *const ::core::ffi::c_void,
                     (::core::mem::size_of::<lxb_char_t>() as size_t)
-                        .wrapping_mul(rep_len as size_t),
+                        .wrapping_mul(*rep_len as size_t),
                 ) != 0 as ::core::ffi::c_int
                 {
                     (*tree).frameset_ok = false_0 != 0;
                     break;
                 } else {
-                    pos = pos.offset(rep_len as isize);
+                    pos = pos.wrapping_offset(*rep_len as isize);
                 }
             } else if lexbor_tokenizer_chars_map[*pos as usize] as ::core::ffi::c_int
                 != LEXBOR_STR_RES_MAP_CHAR_WHITESPACE
@@ -741,7 +742,7 @@ unsafe fn lxb_html_tree_insertion_mode_foreign_content_text(
                 (*tree).frameset_ok = false_0 != 0;
                 break;
             } else {
-                pos = pos.offset(1);
+                pos = pos.wrapping_offset(1);
             }
         }
     }
@@ -874,8 +875,6 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content(
     };
 }
 unsafe fn run_static_initializers() {
-    rep_len = (::core::mem::size_of::<[lxb_char_t; 4]>() as usize)
-        .wrapping_sub(1 as usize) as ::core::ffi::c_uint;
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

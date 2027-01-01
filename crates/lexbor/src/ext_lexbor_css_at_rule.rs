@@ -580,12 +580,56 @@ static mut lxb_css_at_rule_data: [lxb_css_entry_at_rule_data_t; 5] = {
         },
     ]
 };
-static mut lxb_css_at_rule_shs: [lexbor_shs_entry_t; 6] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 6];
+static lxb_css_at_rule_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 6]> = php_zend_helpers::SyncStatic([
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"media\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_at_rule_data
+                as *const lxb_css_entry_at_rule_data_t)
+                .wrapping_offset(LXB_CSS_AT_RULE_MEDIA as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_at_rule_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"font-face\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_at_rule_data
+                as *const lxb_css_entry_at_rule_data_t)
+                .wrapping_offset(LXB_CSS_AT_RULE_FONT_FACE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_at_rule_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"namespace\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_at_rule_data
+                as *const lxb_css_entry_at_rule_data_t)
+                .wrapping_offset(LXB_CSS_AT_RULE_NAMESPACE as ::core::ffi::c_int as isize)
+                as *const lxb_css_entry_at_rule_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+    ]);
 pub unsafe fn lxb_css_at_rule_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -605,7 +649,7 @@ pub unsafe fn lxb_css_at_rule_by_id(
     mut id: uintptr_t,
 ) -> *const lxb_css_entry_at_rule_data_t {
     return (&raw const lxb_css_at_rule_data as *const lxb_css_entry_at_rule_data_t)
-        .offset(id as isize) as *const lxb_css_entry_at_rule_data_t;
+        .wrapping_offset(id as isize) as *const lxb_css_entry_at_rule_data_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_create(
@@ -649,7 +693,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_create(
                     length,
                 );
                 (*custom).name.length = length;
-                *(*custom).name.data.offset((*custom).name.length as isize) = 0
+                *(*custom).name.data.wrapping_offset((*custom).name.length as isize) = 0
                     as lxb_char_t;
                 current_block = 13056961889198038528;
             }
@@ -1033,56 +1077,6 @@ pub unsafe fn lxb_css_at_rule_font_face_serialize(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 unsafe fn run_static_initializers() {
-    lxb_css_at_rule_shs = [
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"media\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_at_rule_data
-                as *const lxb_css_entry_at_rule_data_t)
-                .offset(LXB_CSS_AT_RULE_MEDIA as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_at_rule_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"font-face\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_at_rule_data
-                as *const lxb_css_entry_at_rule_data_t)
-                .offset(LXB_CSS_AT_RULE_FONT_FACE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_at_rule_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"namespace\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_at_rule_data
-                as *const lxb_css_entry_at_rule_data_t)
-                .offset(LXB_CSS_AT_RULE_NAMESPACE as ::core::ffi::c_int as isize)
-                as *const lxb_css_entry_at_rule_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

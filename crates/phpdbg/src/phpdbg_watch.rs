@@ -931,18 +931,79 @@ use php_zend_helpers::zend_hash_index_find_ptr;
 pub const __O_CLOEXEC: ::core::ffi::c_int = 0o2000000 as ::core::ffi::c_int;
 pub const O_CLOEXEC: ::core::ffi::c_int = __O_CLOEXEC;
 pub const PHPDBG_BTREE_INSERT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub static mut phpdbg_watch_commands: [phpdbg_command_t; 4] = [_phpdbg_command_t {
-    name: ::core::ptr::null::<::core::ffi::c_char>(),
-    name_len: 0,
-    tip: ::core::ptr::null::<::core::ffi::c_char>(),
-    tip_len: 0,
-    alias: 0,
-    handler: None,
-    subs: ::core::ptr::null::<phpdbg_command_t>(),
-    args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    parent: ::core::ptr::null::<phpdbg_command_t>(),
-    flags: false,
-}; 4];
+pub static phpdbg_watch_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t; 4]> = php_zend_helpers::SyncStatic([
+        _phpdbg_command_t {
+            name: b"array\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"create watchpoint on an array\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'a' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_watch_array
+                   ,
+            ),
+            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            args: b"s\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+        _phpdbg_command_t {
+            name: b"delete\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"delete watchpoint\0" as *const u8 as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'd' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_watch_delete
+                   ,
+            ),
+            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            args: b"n\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+        _phpdbg_command_t {
+            name: b"recursive\0" as *const u8 as *const ::core::ffi::c_char,
+            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            tip: b"create recursive watchpoints\0" as *const u8
+                as *const ::core::ffi::c_char,
+            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
+                .wrapping_sub(1 as size_t),
+            alias: 'r' as i32 as ::core::ffi::c_char,
+            handler: Some(
+                phpdbg_do_watch_recursive
+                   ,
+            ),
+            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
+                .wrapping_offset(24 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
+            args: b"s\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+        _phpdbg_command_t {
+            name: ::core::ptr::null::<::core::ffi::c_char>(),
+            name_len: 0 as size_t,
+            tip: ::core::ptr::null::<::core::ffi::c_char>(),
+            tip_len: 0 as size_t,
+            alias: '\0' as i32 as ::core::ffi::c_char,
+            handler: None,
+            subs: ::core::ptr::null::<phpdbg_command_t>(),
+            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            parent: ::core::ptr::null::<phpdbg_command_t>(),
+            flags: false,
+        },
+    ]);
 pub const HT_WATCH_OFFSET: usize = (::core::mem::size_of::<*mut zend_refcounted>()
     as usize)
     .wrapping_add(::core::mem::size_of::<uint32_t>() as usize);
@@ -983,9 +1044,9 @@ pub unsafe fn phpdbg_check_watch_diff(
             0 => {}
             1 => {
                 return zend_hash_num_elements(&*((oldPtr as *mut ::core::ffi::c_char)
-                        .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable))
+                        .wrapping_offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable))
                     != zend_hash_num_elements(&*((newPtr as *mut ::core::ffi::c_char)
-                            .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable));
+                            .wrapping_offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable));
             }
             2 => {
                 return memcmp(
@@ -1083,10 +1144,10 @@ pub unsafe fn phpdbg_print_watch_diff(
         }
         1 => {
             elementDiff = zend_hash_num_elements(&*((oldPtr as *mut ::core::ffi::c_char)
-                        .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable))
+                        .wrapping_offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable))
                 .wrapping_sub(
                     zend_hash_num_elements(&*((newPtr as *mut ::core::ffi::c_char)
-                            .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable)),
+                            .wrapping_offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable)),
                 ) as int32_t;
             if php_zend_type_core::value_is_positive(elementDiff) {
                 phpdbg_print(
@@ -1130,8 +1191,8 @@ pub unsafe fn phpdbg_print_watch_diff(
                     "non-null function pointer",
                 )(
                 (oldPtr as *mut ::core::ffi::c_char)
-                    .offset(24 as ::core::ffi::c_ulong as isize)
-                    .offset(-(16 as ::core::ffi::c_ulong as isize)),
+                    .wrapping_offset(24 as ::core::ffi::c_ulong as isize)
+                    .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)),
                 *(oldPtr as *mut size_t),
             );
             phpdbg_out_internal(
@@ -1147,8 +1208,8 @@ pub unsafe fn phpdbg_print_watch_diff(
                     "non-null function pointer",
                 )(
                 (newPtr as *mut ::core::ffi::c_char)
-                    .offset(24 as ::core::ffi::c_ulong as isize)
-                    .offset(-(16 as ::core::ffi::c_ulong as isize)),
+                    .wrapping_offset(24 as ::core::ffi::c_ulong as isize)
+                    .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)),
                 *(newPtr as *mut size_t),
             );
             phpdbg_out_internal(
@@ -1182,7 +1243,7 @@ unsafe fn phpdbg_check_for_watchpoint(
     if phpdbg_get_page_boundary((*watch).addr.ptr) as *mut ::core::ffi::c_char
         > addr as *mut ::core::ffi::c_char
         || (phpdbg_get_page_boundary((*watch).addr.ptr) as *mut ::core::ffi::c_char)
-            .offset(
+            .wrapping_offset(
                 phpdbg_get_total_page_size((*watch).addr.ptr, (*watch).size) as isize,
             ) < addr as *mut ::core::ffi::c_char
     {
@@ -1374,7 +1435,7 @@ pub unsafe fn phpdbg_set_ht_watchpoint(
     mut watch: *mut phpdbg_watchpoint_t,
 ) {
     phpdbg_set_addr_watchpoint(
-        (ht as *mut ::core::ffi::c_char).offset(HT_WATCH_OFFSET as isize)
+        (ht as *mut ::core::ffi::c_char).wrapping_offset(HT_WATCH_OFFSET as isize)
             as *mut ::core::ffi::c_void,
         (::core::mem::size_of::<HashTable>() as size_t).wrapping_sub(HT_WATCH_OFFSET),
         watch,
@@ -1396,8 +1457,8 @@ pub unsafe fn phpdbg_watch_backup_data(mut watch: *mut phpdbg_watchpoint_t) {
             }
             (*watch).backup.str_0 = zend_string_init(
                 ((*watch).addr.ptr as *mut ::core::ffi::c_char)
-                    .offset(24 as ::core::ffi::c_ulong as isize)
-                    .offset(-(16 as ::core::ffi::c_ulong as isize)),
+                    .wrapping_offset(24 as ::core::ffi::c_ulong as isize)
+                    .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)),
                 *((*watch).addr.ptr as *mut size_t),
                 true,
             ) as *mut zend_string;
@@ -1405,7 +1466,7 @@ pub unsafe fn phpdbg_watch_backup_data(mut watch: *mut phpdbg_watchpoint_t) {
         1 => {
             memcpy(
                 (&raw mut (*watch).backup as *mut ::core::ffi::c_char)
-                    .offset(HT_WATCH_OFFSET as isize) as *mut ::core::ffi::c_void,
+                    .wrapping_offset(HT_WATCH_OFFSET as isize) as *mut ::core::ffi::c_void,
                 (*watch).addr.ptr,
                 (*watch).size,
             );
@@ -1893,7 +1954,7 @@ unsafe fn phpdbg_ht_watch_element_collides(
         return false_0 != 0;
     }
     return phpdbg_watch_element_collides(
-        (ht as *mut ::core::ffi::c_char).offset(HT_WATCH_OFFSET as isize)
+        (ht as *mut ::core::ffi::c_char).wrapping_offset(HT_WATCH_OFFSET as isize)
             as *mut ::core::ffi::c_void,
         WATCH_ON_HASHTABLE,
         element,
@@ -2105,7 +2166,7 @@ unsafe fn phpdbg_zval_is_bucket_of(
     }
     if (zv as uintptr_t) < (*ht).c2rust_unnamed.arData as uintptr_t
         || zv as uintptr_t
-            >= (*ht).c2rust_unnamed.arData.offset((*ht).nNumUsed as isize) as uintptr_t
+            >= (*ht).c2rust_unnamed.arData.wrapping_offset((*ht).nNumUsed as isize) as uintptr_t
     {
         return false_0 != 0;
     }
@@ -2417,7 +2478,7 @@ pub unsafe fn phpdbg_add_recursive_watch_from_ht(
     (*child).child = ::core::ptr::null_mut::<_phpdbg_watch_element>();
     (*child).parent_container = ((*(*element).watch).addr.ptr
         as *mut ::core::ffi::c_char)
-        .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable;
+        .wrapping_offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable;
     if phpdbg_bucket_watch_element_collides(zv, child) {
         phpdbg_free_watch_element(child);
         return;
@@ -2473,7 +2534,7 @@ pub unsafe fn phpdbg_recurse_watch_element(
                         ::core::ptr::null_mut::<_zend_array>()
                     })
                 }) as *mut ::core::ffi::c_char)
-                    .offset(HT_WATCH_OFFSET as isize) as *mut ::core::ffi::c_void,
+                    .wrapping_offset(HT_WATCH_OFFSET as isize) as *mut ::core::ffi::c_void,
                 element,
             ) as ::core::ffi::c_int != 0
         {
@@ -2651,7 +2712,7 @@ pub unsafe fn phpdbg_recurse_watch_element(
         let mut idx: zend_long = 0;
         let mut __ht: *const HashTable = ((*(*element).watch).addr.ptr
             as *mut ::core::ffi::c_char)
-            .offset(
+            .wrapping_offset(
                 -((::core::mem::size_of::<*mut zend_refcounted>() as usize)
                     .wrapping_add(::core::mem::size_of::<uint32_t>() as usize) as isize),
             ) as *mut HashTable;
@@ -2669,17 +2730,17 @@ pub unsafe fn phpdbg_recurse_watch_element(
             );
         let mut __z: *mut zval = ((*__ht).c2rust_unnamed.arPacked
             as *mut ::core::ffi::c_char)
-            .offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
+            .wrapping_offset((_idx as size_t).wrapping_mul(_size) as isize) as *mut zval;
         let mut _count: uint32_t = (*__ht).nNumUsed.wrapping_sub(_idx);
         while php_zend_type_core::value_is_positive(_count) {
             let mut _z: *mut zval = __z;
             if php_zend_type_core::flags_any_set((*__ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
-                __z = __z.offset(1);
+                __z = __z.wrapping_offset(1);
                 __h = _idx as zend_ulong;
                 _idx = _idx.wrapping_add(1);
             } else {
                 let mut _p: *mut Bucket = __z as *mut Bucket;
-                __z = &raw mut (*_p.offset(1 as ::core::ffi::c_int as isize)).val
+                __z = &raw mut (*_p.wrapping_offset(1 as ::core::ffi::c_int as isize)).val
                     as *mut zval;
                 __h = (*_p).h;
                 __key = (*_p).key as *mut zend_string;
@@ -2866,7 +2927,7 @@ pub unsafe fn phpdbg_watch_parent_ht(mut element: *mut phpdbg_watch_element) {
             );
             phpdbg_set_addr_watchpoint(
                 ((*(*hti).ht).c2rust_unnamed.arData as *mut ::core::ffi::c_char)
-                    .offset(
+                    .wrapping_offset(
                         -(((*(*hti).ht).nTableMask.wrapping_neg() as size_t)
                             .wrapping_mul(::core::mem::size_of::<uint32_t>() as size_t)
                             as isize),
@@ -2981,10 +3042,10 @@ pub unsafe fn phpdbg_try_re_adding_watch_element(
         & (PHPDBG_WATCH_ARRAY | PHPDBG_WATCH_OBJECT) != 0
     {
         let mut htPtr: *mut ::core::ffi::c_char = (ht as *mut ::core::ffi::c_char)
-            .offset(HT_WATCH_OFFSET as isize);
+            .wrapping_offset(HT_WATCH_OFFSET as isize);
         let mut oldPtr: *mut ::core::ffi::c_char = (&raw mut (*element).backup.ht
             as *mut ::core::ffi::c_char)
-            .offset(HT_WATCH_OFFSET as isize);
+            .wrapping_offset(HT_WATCH_OFFSET as isize);
         if phpdbg_check_watch_diff(
             WATCH_ON_HASHTABLE,
             oldPtr as *mut ::core::ffi::c_void,
@@ -3125,11 +3186,11 @@ pub unsafe fn phpdbg_dequeue_elements_for_recreation() {
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset(0 as ::core::ffi::c_int as isize);
+        .wrapping_offset(0 as ::core::ffi::c_int as isize);
     let mut _end: *const Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset((*__ht).nNumUsed as isize);
+        .wrapping_offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
         if false
@@ -3180,7 +3241,7 @@ pub unsafe fn phpdbg_dequeue_elements_for_recreation() {
                 }
             }
         }
-        _p = _p.offset(1);
+        _p = _p.wrapping_offset(1);
     }
     zend_hash_clean(&raw mut phpdbg_globals.watch_recreation);
     zend_hash_clean(&raw mut phpdbg_globals.watch_free);
@@ -3213,11 +3274,11 @@ pub unsafe fn phpdbg_remove_watch_element_recursively(
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset(0 as ::core::ffi::c_int as isize);
+            .wrapping_offset(0 as ::core::ffi::c_int as isize);
         let mut _end: *const Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset((*__ht).nNumUsed as isize);
+            .wrapping_offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
             if false
@@ -3231,7 +3292,7 @@ pub unsafe fn phpdbg_remove_watch_element_recursively(
                 phpdbg_remove_watch_element_recursively(child);
                 phpdbg_free_watch_element(child);
             }
-            _p = _p.offset(1);
+            _p = _p.wrapping_offset(1);
         }
         zend_hash_destroy(&raw mut (*element).child_container);
     }
@@ -3376,11 +3437,11 @@ pub unsafe fn phpdbg_update_watch_collision_elements(
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset(0 as ::core::ffi::c_int as isize);
+        .wrapping_offset(0 as ::core::ffi::c_int as isize);
     let mut _end: *const Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset((*__ht).nNumUsed as isize);
+        .wrapping_offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
         if false
@@ -3398,11 +3459,11 @@ pub unsafe fn phpdbg_update_watch_collision_elements(
                 let mut _p_0: *mut Bucket = (*__ht_0)
                     .c2rust_unnamed
                     .arData
-                    .offset(0 as ::core::ffi::c_int as isize);
+                    .wrapping_offset(0 as ::core::ffi::c_int as isize);
                 let mut _end_0: *const Bucket = (*__ht_0)
                     .c2rust_unnamed
                     .arData
-                    .offset((*__ht_0).nNumUsed as isize);
+                    .wrapping_offset((*__ht_0).nNumUsed as isize);
                 while _p_0 != _end_0 as *mut Bucket {
                     let mut _z_0: *mut zval = &raw mut (*_p_0).val;
                     if false
@@ -3417,11 +3478,11 @@ pub unsafe fn phpdbg_update_watch_collision_elements(
                         element = (*_z_0).value.ptr as *mut phpdbg_watch_element;
                         phpdbg_update_watch_element_watch(element);
                     }
-                    _p_0 = _p_0.offset(1);
+                    _p_0 = _p_0.wrapping_offset(1);
                 }
             }
         }
-        _p = _p.offset(1);
+        _p = _p.wrapping_offset(1);
     }
 }
 pub unsafe fn phpdbg_remove_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
@@ -3440,11 +3501,11 @@ pub unsafe fn phpdbg_remove_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset(0 as ::core::ffi::c_int as isize);
+        .wrapping_offset(0 as ::core::ffi::c_int as isize);
     let mut _end: *const Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset((*__ht).nNumUsed as isize);
+        .wrapping_offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
         if false
@@ -3457,7 +3518,7 @@ pub unsafe fn phpdbg_remove_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
             element = (*_z).value.ptr as *mut phpdbg_watch_element;
             phpdbg_update_watch_element_watch(element);
         }
-        _p = _p.offset(1);
+        _p = _p.wrapping_offset(1);
     }
     zend_hash_destroy(&raw mut (*watch).elements);
     _efree(watch as *mut ::core::ffi::c_void);
@@ -3489,11 +3550,11 @@ pub unsafe fn phpdbg_watchpoint_change_collision_name(
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset(0 as ::core::ffi::c_int as isize);
+            .wrapping_offset(0 as ::core::ffi::c_int as isize);
         let mut _end: *const Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset((*__ht).nNumUsed as isize);
+            .wrapping_offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
             if false
@@ -3509,7 +3570,7 @@ pub unsafe fn phpdbg_watchpoint_change_collision_name(
                 }
                 name = phpdbg_watchpoint_change_collision_name(parent);
             }
-            _p = _p.offset(1);
+            _p = _p.wrapping_offset(1);
         }
         return name;
     }
@@ -3517,11 +3578,11 @@ pub unsafe fn phpdbg_watchpoint_change_collision_name(
     let mut _p_0: *mut Bucket = (*__ht_0)
         .c2rust_unnamed
         .arData
-        .offset(0 as ::core::ffi::c_int as isize);
+        .wrapping_offset(0 as ::core::ffi::c_int as isize);
     let mut _end_0: *const Bucket = (*__ht_0)
         .c2rust_unnamed
         .arData
-        .offset((*__ht_0).nNumUsed as isize);
+        .wrapping_offset((*__ht_0).nNumUsed as isize);
     while _p_0 != _end_0 as *mut Bucket {
         let mut _z_0: *mut zval = &raw mut (*_p_0).val;
         if false
@@ -3548,7 +3609,7 @@ pub unsafe fn phpdbg_watchpoint_change_collision_name(
                 name = (*element).str_0;
             }
         }
-        _p_0 = _p_0.offset(1);
+        _p_0 = _p_0.wrapping_offset(1);
     }
     return if php_zend_type_core::ptr_is_present(name.is_null()) {
         zend_string_copy(name as *mut zend_string) as *mut zend_string
@@ -3566,7 +3627,7 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
         && phpdbg_check_watch_diff(
             WATCH_ON_HASHTABLE,
             (&raw mut (*watch).backup.ht as *mut ::core::ffi::c_char)
-                .offset(HT_WATCH_OFFSET as isize) as *mut ::core::ffi::c_void,
+                .wrapping_offset(HT_WATCH_OFFSET as isize) as *mut ::core::ffi::c_void,
             (*watch).addr.ptr,
         ) as ::core::ffi::c_int != 0
     {
@@ -3580,11 +3641,11 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset(0 as ::core::ffi::c_int as isize);
+            .wrapping_offset(0 as ::core::ffi::c_int as isize);
         let mut _end: *const Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset((*__ht).nNumUsed as isize);
+            .wrapping_offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
             if false
@@ -3599,7 +3660,7 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
                     let mut res: *mut phpdbg_btree_result = phpdbg_btree_find(
                         &raw mut phpdbg_globals.watch_HashTables,
                         ((*watch).addr.ptr as *mut ::core::ffi::c_char)
-                            .offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable
+                            .wrapping_offset(-(HT_WATCH_OFFSET as isize)) as *mut HashTable
                             as zend_ulong,
                     );
                     let mut hti: *mut phpdbg_watch_ht_info = (if php_zend_type_core::ptr_is_present(res.is_null()) {
@@ -3609,7 +3670,7 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
                     }) as *mut phpdbg_watch_ht_info;
                     let mut __ht_0: *const HashTable = ((*watch).addr.ptr
                         as *mut ::core::ffi::c_char)
-                        .offset(
+                        .wrapping_offset(
                             -((::core::mem::size_of::<*mut zend_refcounted>() as usize)
                                 .wrapping_add(::core::mem::size_of::<uint32_t>() as usize)
                                 as isize),
@@ -3632,17 +3693,17 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
                         );
                     let mut __z: *mut zval = ((*__ht_0).c2rust_unnamed.arPacked
                         as *mut ::core::ffi::c_char)
-                        .offset((_idx as size_t).wrapping_mul(_size) as isize)
+                        .wrapping_offset((_idx as size_t).wrapping_mul(_size) as isize)
                         as *mut zval;
                     while php_zend_type_core::value_is_positive(_idx) {
                         if php_zend_type_core::flags_any_set((*__ht_0).u.flags, HASH_FLAG_PACKED as uint32_t)
                         {
-                            __z = __z.offset(-1);
+                            __z = __z.wrapping_offset(-1);
                             _z_0 = __z;
                             __h = _idx.wrapping_sub(1 as uint32_t) as zend_ulong;
                         } else {
                             let mut _p_0: *mut Bucket = __z as *mut Bucket;
-                            _p_0 = _p_0.offset(-1);
+                            _p_0 = _p_0.wrapping_offset(-1);
                             __z = &raw mut (*_p_0).val as *mut zval;
                             _z_0 = __z;
                             __h = (*_p_0).h;
@@ -3681,11 +3742,11 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
                                 let mut _p_1: *mut Bucket = (*__ht_1)
                                     .c2rust_unnamed
                                     .arData
-                                    .offset(0 as ::core::ffi::c_int as isize);
+                                    .wrapping_offset(0 as ::core::ffi::c_int as isize);
                                 let mut _end_0: *const Bucket = (*__ht_1)
                                     .c2rust_unnamed
                                     .arData
-                                    .offset((*__ht_1).nNumUsed as isize);
+                                    .wrapping_offset((*__ht_1).nNumUsed as isize);
                                 while _p_1 != _end_0 as *mut Bucket {
                                     let mut _z_1: *mut zval = &raw mut (*_p_1).val;
                                     if false
@@ -3703,7 +3764,7 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
                                             phpdbg_add_recursive_watch_from_ht(element, idx, str, zv);
                                         }
                                     }
-                                    _p_1 = _p_1.offset(1);
+                                    _p_1 = _p_1.wrapping_offset(1);
                                 }
                                 phpdbg_print(
                                     P_NOTICE as ::core::ffi::c_int,
@@ -3723,7 +3784,7 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
                     break;
                 }
             }
-            _p = _p.offset(1);
+            _p = _p.wrapping_offset(1);
         }
     }
     if (*watch).type_0 as ::core::ffi::c_uint
@@ -3738,7 +3799,7 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
         }
         1 => {
             comparePtr = (&raw mut (*watch).backup.ht as *mut ::core::ffi::c_char)
-                .offset(HT_WATCH_OFFSET as isize) as *mut ::core::ffi::c_void;
+                .wrapping_offset(HT_WATCH_OFFSET as isize) as *mut ::core::ffi::c_void;
         }
         _ => {
             comparePtr = &raw mut (*watch).backup as *mut ::core::ffi::c_void;
@@ -3769,11 +3830,11 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
             let mut _p_2: *mut Bucket = (*__ht_2)
                 .c2rust_unnamed
                 .arData
-                .offset(0 as ::core::ffi::c_int as isize);
+                .wrapping_offset(0 as ::core::ffi::c_int as isize);
             let mut _end_1: *const Bucket = (*__ht_2)
                 .c2rust_unnamed
                 .arData
-                .offset((*__ht_2).nNumUsed as isize);
+                .wrapping_offset((*__ht_2).nNumUsed as isize);
             while _p_2 != _end_1 as *mut Bucket {
                 let mut _z_2: *mut zval = &raw mut (*_p_2).val;
                 if false
@@ -3783,7 +3844,7 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
                 }
                 if (php_zend_type_core::value_is_zero(zval_get_type(_z_2) as ::core::ffi::c_int))
                 {
-                    _p_2 = _p_2.offset(1);
+                    _p_2 = _p_2.wrapping_offset(1);
                 } else {
                     element_0 = (*_z_2).value.ptr as *mut phpdbg_watch_element;
                     break;
@@ -3833,11 +3894,11 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
         let mut _p_3: *mut Bucket = (*__ht_3)
             .c2rust_unnamed
             .arData
-            .offset(0 as ::core::ffi::c_int as isize);
+            .wrapping_offset(0 as ::core::ffi::c_int as isize);
         let mut _end_2: *const Bucket = (*__ht_3)
             .c2rust_unnamed
             .arData
-            .offset((*__ht_3).nNumUsed as isize);
+            .wrapping_offset((*__ht_3).nNumUsed as isize);
         while _p_3 != _end_2 as *mut Bucket {
             let mut _z_3: *mut zval = &raw mut (*_p_3).val;
             if false
@@ -3853,7 +3914,7 @@ pub unsafe fn phpdbg_check_watchpoint(mut watch: *mut phpdbg_watchpoint_t) {
                     phpdbg_recurse_watch_element(element_1);
                 }
             }
-            _p_3 = _p_3.offset(1);
+            _p_3 = _p_3.wrapping_offset(1);
         }
     }
     phpdbg_watch_backup_data(watch);
@@ -3870,11 +3931,11 @@ pub unsafe fn phpdbg_reenable_memory_watches() {
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset(0 as ::core::ffi::c_int as isize);
+        .wrapping_offset(0 as ::core::ffi::c_int as isize);
     let mut _end: *const Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset((*__ht).nNumUsed as isize);
+        .wrapping_offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
         if false
@@ -3895,7 +3956,7 @@ pub unsafe fn phpdbg_reenable_memory_watches() {
                 watch = (*res).ptr as *mut phpdbg_watchpoint_t;
                 if (page as *mut ::core::ffi::c_char)
                     < ((*watch).addr.ptr as *mut ::core::ffi::c_char)
-                        .offset((*watch).size as isize)
+                        .wrapping_offset((*watch).size as isize)
                 {
                     if php_zend_type_core::value_is_nonzero(phpdbg_globals.watch_userfaultfd) {
                         let mut protect: uffdio_writeprotect = uffdio_writeprotect {
@@ -3920,7 +3981,7 @@ pub unsafe fn phpdbg_reenable_memory_watches() {
                 }
             }
         }
-        _p = _p.offset(1);
+        _p = _p.wrapping_offset(1);
     }
     zend_hash_clean(phpdbg_globals.watchlist_mem);
 }
@@ -3944,11 +4005,11 @@ pub unsafe fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
         let mut _p: *mut Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset(0 as ::core::ffi::c_int as isize);
+            .wrapping_offset(0 as ::core::ffi::c_int as isize);
         let mut _end: *const Bucket = (*__ht)
             .c2rust_unnamed
             .arData
-            .offset((*__ht).nNumUsed as isize);
+            .wrapping_offset((*__ht).nNumUsed as isize);
         while _p != _end as *mut Bucket {
             let mut _z: *mut zval = &raw mut (*_p).val;
             if false
@@ -3980,13 +4041,13 @@ pub unsafe fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
                     watch = (*res).ptr as *mut phpdbg_watchpoint_t;
                     if (page as *mut ::core::ffi::c_char)
                         < ((*watch).addr.ptr as *mut ::core::ffi::c_char)
-                            .offset((*watch).size as isize)
+                            .wrapping_offset((*watch).size as isize)
                     {
                         phpdbg_check_watchpoint(watch);
                     }
                 }
             }
-            _p = _p.offset(1);
+            _p = _p.wrapping_offset(1);
         }
     }
     phpdbg_dequeue_elements_for_recreation();
@@ -4029,11 +4090,11 @@ pub unsafe fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
                 let mut _p: *mut Bucket = (*__ht)
                     .c2rust_unnamed
                     .arData
-                    .offset(0 as ::core::ffi::c_int as isize);
+                    .wrapping_offset(0 as ::core::ffi::c_int as isize);
                 let mut _end: *const Bucket = (*__ht)
                     .c2rust_unnamed
                     .arData
-                    .offset((*__ht).nNumUsed as isize);
+                    .wrapping_offset((*__ht).nNumUsed as isize);
                 while _p != _end as *mut Bucket {
                     let mut _z: *mut zval = &raw mut (*_p).val;
                     if false
@@ -4052,7 +4113,7 @@ pub unsafe fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
                             break;
                         }
                     }
-                    _p = _p.offset(1);
+                    _p = _p.wrapping_offset(1);
                 }
             }
         }
@@ -4116,7 +4177,7 @@ pub unsafe extern "C" fn phpdbg_list_watchpoints() {
                 },
             );
         }
-        _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
+        _z = (_z as *mut ::core::ffi::c_char).wrapping_offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
 }
@@ -4394,7 +4455,7 @@ unsafe fn phpdbg_watchpoint_parse_symtables(
     {
         zend_hash_add(
             (*executor_globals.current_execute_data).symbol_table as *mut HashTable,
-            *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+            *zend_known_strings.wrapping_offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
             &raw mut (*executor_globals.current_execute_data).This,
         );
     }
@@ -4691,11 +4752,11 @@ pub unsafe fn phpdbg_destroy_watchpoints() {
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset(0 as ::core::ffi::c_int as isize);
+        .wrapping_offset(0 as ::core::ffi::c_int as isize);
     let mut _end: *const Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset((*__ht).nNumUsed as isize);
+        .wrapping_offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
         if false
@@ -4710,7 +4771,7 @@ pub unsafe fn phpdbg_destroy_watchpoints() {
                 phpdbg_automatic_dequeue_free(element);
             }
         }
-        _p = _p.offset(1);
+        _p = _p.wrapping_offset(1);
     }
     phpdbg_purge_watchpoint_tree();
     if php_zend_type_core::value_is_nonzero(phpdbg_globals.watch_userfaultfd) {
@@ -4736,11 +4797,11 @@ pub unsafe fn phpdbg_release_watch_elements() {
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset(0 as ::core::ffi::c_int as isize);
+        .wrapping_offset(0 as ::core::ffi::c_int as isize);
     let mut _end: *const Bucket = (*__ht)
         .c2rust_unnamed
         .arData
-        .offset((*__ht).nNumUsed as isize);
+        .wrapping_offset((*__ht).nNumUsed as isize);
     while _p != _end as *mut Bucket {
         let mut _z: *mut zval = &raw mut (*_p).val;
         if false
@@ -4755,7 +4816,7 @@ pub unsafe fn phpdbg_release_watch_elements() {
                 phpdbg_automatic_dequeue_free(element);
             }
         }
-        _p = _p.offset(1);
+        _p = _p.wrapping_offset(1);
     }
     zend_hash_clean(&raw mut phpdbg_globals.watch_recreation);
     guard = zend_hash_num_elements(&phpdbg_globals.watch_elements)
@@ -4782,7 +4843,7 @@ pub unsafe fn phpdbg_release_watch_elements() {
         while php_zend_type_core::value_is_positive(_count) {
             if (php_zend_type_core::value_is_zero(zval_get_type(_z_0) as ::core::ffi::c_int))
             {
-                _z_0 = (_z_0 as *mut ::core::ffi::c_char).offset(_size as isize)
+                _z_0 = (_z_0 as *mut ::core::ffi::c_char).wrapping_offset(_size as isize)
                     as *mut zval;
                 _count = _count.wrapping_sub(1);
             } else {
@@ -4930,79 +4991,6 @@ pub const _IOC_DIRSHIFT: ::core::ffi::c_int = _IOC_SIZESHIFT + _IOC_SIZEBITS;
 pub const __NR_userfaultfd: ::core::ffi::c_int = 323 as ::core::ffi::c_int;
 pub const SYS_userfaultfd: ::core::ffi::c_int = __NR_userfaultfd;
 unsafe fn run_static_initializers() {
-    phpdbg_watch_commands = [
-        _phpdbg_command_t {
-            name: b"array\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"create watchpoint on an array\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'a' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_watch_array
-                   ,
-            ),
-            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            args: b"s\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-        _phpdbg_command_t {
-            name: b"delete\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"delete watchpoint\0" as *const u8 as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'd' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_watch_delete
-                   ,
-            ),
-            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            args: b"n\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-        _phpdbg_command_t {
-            name: b"recursive\0" as *const u8 as *const ::core::ffi::c_char,
-            name_len: (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            tip: b"create recursive watchpoints\0" as *const u8
-                as *const ::core::ffi::c_char,
-            tip_len: (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            alias: 'r' as i32 as ::core::ffi::c_char,
-            handler: Some(
-                phpdbg_do_watch_recursive
-                   ,
-            ),
-            subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
-                .offset(24 as ::core::ffi::c_int as isize) as *const phpdbg_command_t,
-            args: b"s\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-        _phpdbg_command_t {
-            name: ::core::ptr::null::<::core::ffi::c_char>(),
-            name_len: 0 as size_t,
-            tip: ::core::ptr::null::<::core::ffi::c_char>(),
-            tip_len: 0 as size_t,
-            alias: '\0' as i32 as ::core::ffi::c_char,
-            handler: None,
-            subs: ::core::ptr::null::<phpdbg_command_t>(),
-            args: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            parent: ::core::ptr::null::<phpdbg_command_t>(),
-            flags: false,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

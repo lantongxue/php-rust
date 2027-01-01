@@ -168,8 +168,10 @@ pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_EOINUR: lxb_css_syntax_tokenizer_error_
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_EOINST: lxb_css_syntax_tokenizer_error_id_t = 2;
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_EOINCO: lxb_css_syntax_tokenizer_error_id_t = 1;
 pub const LXB_CSS_SYNTAX_TOKENIZER_ERROR_UNEOF: lxb_css_syntax_tokenizer_error_id_t = 0;
-static mut length: size_t = 0;
-static mut length_0: size_t = 0;
+static length: php_zend_helpers::SyncStatic<size_t> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[lxb_char_t; 10]>() as size_t)
+        .wrapping_sub(1 as size_t));
+static length_0: php_zend_helpers::SyncStatic<size_t> = php_zend_helpers::SyncStatic((::core::mem::size_of::<[lxb_char_t; 10]>() as size_t)
+        .wrapping_sub(1 as size_t));
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -1241,7 +1243,7 @@ pub unsafe fn lxb_css_syntax_tokenizer_init(
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     (*tkz).pos = (*tkz).start;
-    (*tkz).end = (*tkz).start.offset(tmp_size as isize);
+    (*tkz).end = (*tkz).start.wrapping_offset(tmp_size as isize);
     (*tkz).parse_errors = lexbor_array_obj_create();
     status = lexbor_array_obj_init(
         (*tkz).parse_errors,
@@ -1383,7 +1385,7 @@ pub unsafe fn lxb_css_syntax_tokenizer_lookup_colon(
         match *p as ::core::ffi::c_int {
             58 => return true_0 != 0,
             13 | 12 | 9 | 32 | 10 => {
-                p = p.offset(1 as ::core::ffi::c_int as isize);
+                p = p.wrapping_offset(1 as ::core::ffi::c_int as isize);
             }
             _ => return false_0 != 0,
         }
@@ -1409,11 +1411,11 @@ pub unsafe fn lxb_css_syntax_tokenizer_lookup_important(
         {
             return false_0 != 0;
         }
-        if !((*(token as *mut lxb_css_syntax_token_ident_t)).length == length
+        if !((*(token as *mut lxb_css_syntax_token_ident_t)).length == *length
             && lexbor_str_data_ncasecmp(
                 (*(token as *mut lxb_css_syntax_token_ident_t)).data,
                 &raw const lxb_css_syntax_tokenizer_important as *const lxb_char_t,
-                length,
+                *length,
             ) as ::core::ffi::c_int != 0)
         {
             return false_0 != 0;
@@ -1447,16 +1449,16 @@ unsafe fn lxb_css_syntax_tokenizer_lookup_important_ch(
     mut end: *const lxb_char_t,
     stop_ch: lxb_char_t,
 ) -> bool {
-    if !(end.offset_from(p) as ::core::ffi::c_long as size_t >= length_0
+    if !(end.offset_from(p) as ::core::ffi::c_long as size_t >= *length_0
         && lexbor_str_data_ncasecmp(
             p,
             &raw const lxb_css_syntax_tokenizer_important as *const lxb_char_t,
-            length_0,
+            *length_0,
         ) as ::core::ffi::c_int != 0)
     {
         return false_0 != 0;
     }
-    return lxb_css_syntax_tokenizer_lookup_important_end(tkz, p.offset(length_0 as isize), end, stop_ch);
+    return lxb_css_syntax_tokenizer_lookup_important_end(tkz, p.wrapping_offset(*length_0 as isize), end, stop_ch);
 }
 unsafe fn lxb_css_syntax_tokenizer_lookup_important_end(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
@@ -1515,7 +1517,7 @@ pub unsafe fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
         match *p as ::core::ffi::c_int {
             59 => return true_0 != 0,
             33 => {
-                p = p.offset(1 as ::core::ffi::c_int as isize);
+                p = p.wrapping_offset(1 as ::core::ffi::c_int as isize);
                 return lxb_css_syntax_tokenizer_lookup_important_ch(
                     tkz,
                     p,
@@ -1533,10 +1535,6 @@ pub unsafe fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
 }
 
 unsafe fn run_static_initializers() {
-    length = (::core::mem::size_of::<[lxb_char_t; 10]>() as size_t)
-        .wrapping_sub(1 as size_t);
-    length_0 = (::core::mem::size_of::<[lxb_char_t; 10]>() as size_t)
-        .wrapping_sub(1 as size_t);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

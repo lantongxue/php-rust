@@ -1069,24 +1069,1277 @@ static mut lxb_css_selectors_pseudo_data_pseudo_element_function: [lxb_css_selec
         },
     ]
 };
-static mut lxb_css_selectors_pseudo_class_shs: [lexbor_shs_entry_t; 79] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 79];
-static mut lxb_css_selectors_pseudo_class_function_shs: [lexbor_shs_entry_t; 43] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 43];
-static mut lxb_css_selectors_pseudo_element_shs: [lexbor_shs_entry_t; 24] = [lexbor_shs_entry_t {
-    key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-    value: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    key_len: 0,
-    next: 0,
-}; 24];
+static lxb_css_selectors_pseudo_class_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 79]> = php_zend_helpers::SyncStatic([
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 78 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"focus-visible\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FOCUS_VISIBLE as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"first-of-type\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FIRST_OF_TYPE as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 1 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"in-range\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_IN_RANGE as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"out-of-range\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_OUT_OF_RANGE as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"read-write\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_READ_WRITE as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"hover\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_HOVER as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 3 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"enabled\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ENABLED as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"fullscreen\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FULLSCREEN as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"placeholder-shown\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_PLACEHOLDER_SHOWN as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 17 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"target-within\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_TARGET_WITHIN as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"indeterminate\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_INDETERMINATE as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"local-link\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_LOCAL_LINK as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"user-invalid\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_USER_INVALID as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"past\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_PAST as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"only-of-type\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ONLY_OF_TYPE as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 4 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"only-child\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ONLY_CHILD as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 5 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"focus\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FOCUS as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 7 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"any-link\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ANY_LINK as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"valid\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_VALID as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"visited\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_VISITED as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"root\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ROOT as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 8 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"focus-within\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FOCUS_WITHIN as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"checked\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_CHECKED as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 9 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"active\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ACTIVE as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"last-of-type\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_LAST_OF_TYPE as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"target\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_TARGET as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"read-only\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_READ_ONLY as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 10 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"first-child\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FIRST_CHILD as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"disabled\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_DISABLED as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"required\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_REQUIRED as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"link\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_LINK as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"empty\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_EMPTY as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"invalid\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_INVALID as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"scope\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_SCOPE as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 12 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"blank\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_BLANK as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"warning\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_WARNING as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"default\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_DEFAULT as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"future\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUTURE as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"current\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_CURRENT as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"optional\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_OPTIONAL as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"last-child\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_LAST_CHILD as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+    ]);
+static lxb_css_selectors_pseudo_class_function_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 43]> = php_zend_helpers::SyncStatic([
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 42 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"nth-last-of-type\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_LAST_OF_TYPE
+                        as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 16 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"not\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NOT as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"has\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_HAS as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"nth-col\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_COL as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"lexbor-contains\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_LEXBOR_CONTAINS
+                        as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 15 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"is\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_IS as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 2 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"nth-last-col\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_LAST_COL
+                        as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"current\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_CURRENT as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 7 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"lang\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_LANG as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 4 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"nth-child\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_CHILD
+                        as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"nth-last-child\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_LAST_CHILD
+                        as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"nth-of-type\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_OF_TYPE
+                        as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"dir\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_DIR as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 3 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"where\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
+                as *const lxb_css_selectors_pseudo_data_func_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_WHERE as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_func_t
+                as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+    ]);
+static lxb_css_selectors_pseudo_element_shs: php_zend_helpers::SyncStatic<[lexbor_shs_entry_t; 24]> = php_zend_helpers::SyncStatic([
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 23 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"inactive-selection\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_INACTIVE_SELECTION
+                        as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 18 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"placeholder\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_PLACEHOLDER as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"after\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_AFTER as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 5 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"first-letter\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_FIRST_LETTER as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 12 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"grammar-error\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_GRAMMAR_ERROR as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 13 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"before\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_BEFORE as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"selection\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_SELECTION as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 9 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"target-text\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_TARGET_TEXT as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 11 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"first-line\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_FIRST_LINE as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 10 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"spelling-error\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_SPELLING_ERROR as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 14 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"backdrop\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_BACKDROP as ::core::ffi::c_int
+                        as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 8 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: b"marker\0" as *const u8 as *const ::core::ffi::c_char
+                as *mut ::core::ffi::c_char,
+            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
+                as *const lxb_css_selectors_pseudo_data_t)
+                .wrapping_offset(
+                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_MARKER as ::core::ffi::c_int as isize,
+                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
+            key_len: 6 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+        lexbor_shs_entry_t {
+            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
+            value: NULL,
+            key_len: 0 as size_t,
+            next: 0 as size_t,
+        },
+    ]);
 static mut lxb_css_selectors_pseudo_element_function_shs: [lexbor_shs_entry_t; 6] = [
     lexbor_shs_entry_t {
         key: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
@@ -1163,7 +2416,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_class_function_by_id(
 ) -> *const lxb_css_selectors_pseudo_data_func_t {
     return (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
         as *const lxb_css_selectors_pseudo_data_func_t)
-        .offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
+        .wrapping_offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
 }
 pub unsafe fn lxb_css_selector_pseudo_element_by_name(
     mut name: *const lxb_char_t,
@@ -1203,7 +2456,7 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_element_function_by_id(
 ) -> *const lxb_css_selectors_pseudo_data_func_t {
     return (&raw const lxb_css_selectors_pseudo_data_pseudo_element_function
         as *const lxb_css_selectors_pseudo_data_func_t)
-        .offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
+        .wrapping_offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_pseudo_function_by_id(
@@ -1213,11 +2466,11 @@ pub unsafe extern "C" fn lxb_css_selector_pseudo_function_by_id(
     if is_class {
         return (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
             as *const lxb_css_selectors_pseudo_data_func_t)
-            .offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
+            .wrapping_offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
     }
     return (&raw const lxb_css_selectors_pseudo_data_pseudo_element_function
         as *const lxb_css_selectors_pseudo_data_func_t)
-        .offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
+        .wrapping_offset(id as isize) as *const lxb_css_selectors_pseudo_data_func_t;
 }
 pub unsafe fn lxb_css_selector_pseudo_function_can_empty(
     mut id: ::core::ffi::c_uint,
@@ -1229,1277 +2482,6 @@ pub unsafe fn lxb_css_selector_pseudo_function_can_empty(
     return lxb_css_selectors_pseudo_data_pseudo_element_function[id as usize].empty;
 }
 unsafe fn run_static_initializers() {
-    lxb_css_selectors_pseudo_class_shs = [
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 78 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"focus-visible\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FOCUS_VISIBLE as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"first-of-type\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FIRST_OF_TYPE as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 1 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"in-range\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_IN_RANGE as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"out-of-range\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_OUT_OF_RANGE as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"read-write\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_READ_WRITE as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"hover\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_HOVER as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 3 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"enabled\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ENABLED as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"fullscreen\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FULLSCREEN as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"placeholder-shown\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_PLACEHOLDER_SHOWN as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 17 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"target-within\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_TARGET_WITHIN as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"indeterminate\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_INDETERMINATE as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"local-link\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_LOCAL_LINK as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"user-invalid\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_USER_INVALID as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"past\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_PAST as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"only-of-type\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ONLY_OF_TYPE as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 4 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"only-child\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ONLY_CHILD as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 5 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"focus\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FOCUS as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 7 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"any-link\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ANY_LINK as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"valid\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_VALID as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"visited\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_VISITED as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"root\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ROOT as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 8 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"focus-within\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FOCUS_WITHIN as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"checked\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_CHECKED as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 9 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"active\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_ACTIVE as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"last-of-type\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_LAST_OF_TYPE as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"target\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_TARGET as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"read-only\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_READ_ONLY as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 10 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"first-child\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FIRST_CHILD as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"disabled\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_DISABLED as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"required\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_REQUIRED as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"link\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_LINK as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"empty\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_EMPTY as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"invalid\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_INVALID as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"scope\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_SCOPE as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 12 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"blank\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_BLANK as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"warning\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_WARNING as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"default\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_DEFAULT as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"future\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUTURE as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"current\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_CURRENT as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"optional\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_OPTIONAL as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"last-child\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_LAST_CHILD as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-    ];
-    lxb_css_selectors_pseudo_class_function_shs = [
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 42 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"nth-last-of-type\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_LAST_OF_TYPE
-                        as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 16 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"not\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NOT as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"has\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_HAS as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"nth-col\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_COL as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"lexbor-contains\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_LEXBOR_CONTAINS
-                        as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 15 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"is\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_IS as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 2 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"nth-last-col\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_LAST_COL
-                        as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"current\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_CURRENT as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 7 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"lang\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_LANG as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 4 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"nth-child\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_CHILD
-                        as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"nth-last-child\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_LAST_CHILD
-                        as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"nth-of-type\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_NTH_OF_TYPE
-                        as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"dir\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_DIR as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 3 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"where\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_class_function
-                as *const lxb_css_selectors_pseudo_data_func_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_CLASS_FUNCTION_WHERE as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_func_t
-                as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-    ];
-    lxb_css_selectors_pseudo_element_shs = [
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 23 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"inactive-selection\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_INACTIVE_SELECTION
-                        as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 18 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"placeholder\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_PLACEHOLDER as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"after\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_AFTER as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 5 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"first-letter\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_FIRST_LETTER as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 12 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"grammar-error\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_GRAMMAR_ERROR as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 13 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"before\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_BEFORE as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"selection\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_SELECTION as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 9 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"target-text\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_TARGET_TEXT as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 11 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"first-line\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_FIRST_LINE as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 10 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"spelling-error\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_SPELLING_ERROR as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 14 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"backdrop\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_BACKDROP as ::core::ffi::c_int
-                        as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 8 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: b"marker\0" as *const u8 as *const ::core::ffi::c_char
-                as *mut ::core::ffi::c_char,
-            value: (&raw const lxb_css_selectors_pseudo_data_pseudo_element
-                as *const lxb_css_selectors_pseudo_data_t)
-                .offset(
-                    LXB_CSS_SELECTOR_PSEUDO_ELEMENT_MARKER as ::core::ffi::c_int as isize,
-                ) as *const lxb_css_selectors_pseudo_data_t as *mut ::core::ffi::c_void,
-            key_len: 6 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-        lexbor_shs_entry_t {
-            key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            value: NULL,
-            key_len: 0 as size_t,
-            next: 0 as size_t,
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
