@@ -670,11 +670,13 @@ fn bi_factory(
 macro_rules! factory {
     ($name:ident, $type:expr) => {
         #[no_mangle]
-        pub unsafe fn $name(
+        pub fn $name(
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
+            unsafe {
             bi_factory(execute_data, return_value, $type);
+                    }
         }
     };
 }
@@ -885,11 +887,13 @@ fn bi_int32_arg(
 macro_rules! no_args_method {
     ($name:ident, $f:ident) => {
         #[no_mangle]
-        pub unsafe fn $name(
+        pub fn $name(
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
+            unsafe {
             bi_no_args(execute_data, return_value, $f);
+                    }
         }
     };
 }
@@ -901,11 +905,13 @@ no_args_method!(zim_IntlBreakIterator_current, bi_current);
 macro_rules! int32_method {
     ($name:ident, $f:ident) => {
         #[no_mangle]
-        pub unsafe fn $name(
+        pub fn $name(
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
+            unsafe {
             bi_int32_arg(execute_data, return_value, $f);
+                    }
         }
     };
 }

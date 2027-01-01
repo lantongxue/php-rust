@@ -389,8 +389,8 @@ fn php_base64_decode_impl(
     }
     }
 }
-pub static php_base64_encode_ptr: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<*const ::core::ffi::c_uchar, size_t, zend_long, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
-pub static php_base64_decode_ex_ptr: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<*const ::core::ffi::c_uchar, size_t, bool, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
+pub static php_base64_encode_ptr: php_zend_helpers::SyncCell<php_zend_layout::OptUnsafeFn3<*const ::core::ffi::c_uchar, size_t, zend_long, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
+pub static php_base64_decode_ex_ptr: php_zend_helpers::SyncCell<php_zend_layout::OptUnsafeFn3<*const ::core::ffi::c_uchar, size_t, bool, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
 // The AVX512 (+VBMI) encode/decode entry points could not be
 // translated (c2rust: "Unsupported vector default initializer"),
 // but `zm_startup_base64_intrin` dispatches to them on AVX512

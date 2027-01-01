@@ -24,18 +24,20 @@ pub type ExternFn0<R> = unsafe fn() -> R;
 
 
 /// Rust-ABI optional fn pointer (round 152: internal tables only).
-pub type OptRustFn0<R> = Option<unsafe fn() -> R>;
-pub type OptRustFn1<A, R> = Option<unsafe fn(A) -> R>;
-pub type OptRustFn2<A, B, R> = Option<unsafe fn(A, B) -> R>;
-pub type OptRustFn3<A, B, C, R> = Option<unsafe fn(A, B, C) -> R>;
-pub type OptRustFn4<A, B, C, D, R> = Option<unsafe fn(A, B, C, D) -> R>;
-pub type OptRustFn5<A, B, C, D, E, R> = Option<unsafe fn(A, B, C, D, E) -> R>;
-pub type OptRustFn6<A, B, C, D, E, F, R> = Option<unsafe fn(A, B, C, D, E, F) -> R>;
-pub type OptRustFn7<A, B, C, D, E, F, G, R> = Option<unsafe fn(A, B, C, D, E, F, G) -> R>;
-pub type OptRustFn8<A, B, C, D, E, F, G, H, R> = Option<unsafe fn(A, B, C, D, E, F, G, H) -> R>;
-pub type OptRustFn9<A, B, C, D, E, F, G, H, I, R> = Option<unsafe fn(A, B, C, D, E, F, G, H, I) -> R>;
-pub type OptRustFn10<A, B, C, D, E, F, G, H, I, J, R> = Option<unsafe fn(A, B, C, D, E, F, G, H, I, J) -> R>;
-pub type OptRustFn11<A, B, C, D, E, F, G, H, I, J, K, R> = Option<unsafe fn(A, B, C, D, E, F, G, H, I, J, K) -> R>;
+pub type OptRustFn0<R> = Option<fn() -> R>;
+pub type OptRustFn1<A, R> = Option<fn(A) -> R>;
+pub type OptRustFn2<A, B, R> = Option<fn(A, B) -> R>;
+pub type OptRustFn3<A, B, C, R> = Option<fn(A, B, C) -> R>;
+/// SIMD target_feature fns cannot coerce to safe fn pointers (r211).
+pub type OptUnsafeFn3<A, B, C, R> = Option<unsafe fn(A, B, C) -> R>;
+pub type OptRustFn4<A, B, C, D, R> = Option<fn(A, B, C, D) -> R>;
+pub type OptRustFn5<A, B, C, D, E, R> = Option<fn(A, B, C, D, E) -> R>;
+pub type OptRustFn6<A, B, C, D, E, F, R> = Option<fn(A, B, C, D, E, F) -> R>;
+pub type OptRustFn7<A, B, C, D, E, F, G, R> = Option<fn(A, B, C, D, E, F, G) -> R>;
+pub type OptRustFn8<A, B, C, D, E, F, G, H, R> = Option<fn(A, B, C, D, E, F, G, H) -> R>;
+pub type OptRustFn9<A, B, C, D, E, F, G, H, I, R> = Option<fn(A, B, C, D, E, F, G, H, I) -> R>;
+pub type OptRustFn10<A, B, C, D, E, F, G, H, I, J, R> = Option<fn(A, B, C, D, E, F, G, H, I, J) -> R>;
+pub type OptRustFn11<A, B, C, D, E, F, G, H, I, J, K, R> = Option<fn(A, B, C, D, E, F, G, H, I, J, K) -> R>;
 
 /// zval u2 union (zend_types.h).
 #[derive(Copy, Clone)]
@@ -22153,7 +22155,7 @@ pub type PhpDomXpathCallbacksProxyFactory<XmlNodePtr, Zval, DomObject, XmlXPathP
 pub type PhpDomXpathCallbacksRegisterFuncCtx<ZendString> = OptRustFn3<*mut core::ffi::c_void, *const ZendString, *const ZendString, ()>;
 pub type PhpOutputHandlerConflictCheckT = OptRustFn2<*const core::ffi::c_char, usize, core::ffi::c_int>;
 pub type ZendStringInitExistingInternedFuncT<ZendString> = OptRustFn3<*const core::ffi::c_char, usize, bool, *mut ZendString>;
-pub type ZifHandler<ZendExecuteData, Zval> = Option<unsafe fn(*mut ZendExecuteData, *mut Zval)>;
+pub type ZifHandler<ZendExecuteData, Zval> = Option<fn(*mut ZendExecuteData, *mut Zval)>;
 pub type LxbDomNodeSimpleWalkerF<LxbDomNodeT, LexborActionT> = OptRustFn2<*mut LxbDomNodeT, *mut core::ffi::c_void, LexborActionT>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated

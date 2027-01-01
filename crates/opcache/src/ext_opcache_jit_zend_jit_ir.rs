@@ -1171,7 +1171,7 @@ pub const ZEND_JIT_EXIT_POINTS_PER_GROUP: u32 = 32;
 #[derive(Clone, Copy)]
 pub struct zend_jit_stub {
     pub name: *const c_char,
-    pub stub: Option<unsafe fn(*mut zend_jit_ctx) -> c_int>,
+    pub stub: Option<fn(*mut zend_jit_ctx) -> c_int>,
     pub flags: u32,
 }
 

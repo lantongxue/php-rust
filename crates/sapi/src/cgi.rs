@@ -924,8 +924,8 @@ fn php_cgi_ini_activate_user_config(
             (*new_entry).user_config,
             8,
             Some(std::mem::transmute::<
-                unsafe fn(*mut crate::main_php_ini::zval),
-                unsafe fn(*mut crate::zend_hash::zval),
+                fn(*mut crate::main_php_ini::zval),
+                fn(*mut crate::zend_hash::zval),
             >(crate::main_php_ini::config_zval_dtor)),
             true,
         );
@@ -1578,22 +1578,7 @@ pub fn zif_apache_request_headers_cgi(
             as *mut crate::main_fastcgi::fcgi_request;
         crate::main_fastcgi::fcgi_loadenv(
             request,
-            Some(std::mem::transmute::<
-                unsafe fn(
-                    *const c_char,
-                    u32,
-                    *mut c_char,
-                    u32,
-                    *mut c_void,
-                ),
-                unsafe fn(
-                    *const c_char,
-                    u32,
-                    *mut c_char,
-                    u32,
-                    *mut c_void,
-                ),
-            >(crate::main_sapi::sapi_add_request_header)),
+            Some(crate::main_sapi::sapi_add_request_header),
             std::mem::transmute(return_value),
         );
         return;

@@ -948,7 +948,7 @@ pub struct NominalXmlXPathContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, Co
     pub extra: *mut core::ffi::c_void,
     pub function: *const Char,
     pub functionURI: *const Char,
-    pub funcLookupFunc: Option<unsafe fn(*mut core::ffi::c_void, *const Char, *const Char) -> Option<unsafe fn(*mut NominalXmlXPathParserContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict>, core::ffi::c_int)>>,
+    pub funcLookupFunc: Option<fn(*mut core::ffi::c_void, *const Char, *const Char) -> Option<fn(*mut NominalXmlXPathParserContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict>, core::ffi::c_int)>>,
     pub funcLookupData: *mut core::ffi::c_void,
     pub tmpNsList: *mut Ns,
     pub tmpNsNr: core::ffi::c_int,
@@ -973,5 +973,5 @@ impl<Doc: Copy, Node: Copy, Hash: Copy, Type: Copy, Ns, Char, ObjectPtr, CompPtr
 #[repr(C)]
 pub struct NominalXmlXPathAxis<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict> {
     pub name: *const Char,
-    pub func: Option<unsafe fn(*mut NominalXmlXPathParserContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict>, ObjectPtr) -> ObjectPtr>,
+    pub func: Option<fn(*mut NominalXmlXPathParserContext<Doc, Node, Hash, Type, Ns, Char, ObjectPtr, CompPtr, VarFunc, ErrorFunc, XmlError, Dict>, ObjectPtr) -> ObjectPtr>,
 }

@@ -902,10 +902,11 @@ pub fn zim_IntlChar_getFC_NFKC_Closure(
 macro_rules! bool_method {
     ($name:ident, $icu:ident) => {
         #[no_mangle]
-        pub unsafe fn $name(
+        pub fn $name(
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
+            unsafe {
             intl_error_reset(::core::ptr::null_mut());
             let Some((cp, _)) = parse_cp_arg(execute_data) else {
                 if eg_exception().is_null() {
@@ -914,6 +915,7 @@ macro_rules! bool_method {
                 return;
             };
             retval_bool(&mut *(return_value), $icu(cp) != 0);
+                    }
         }
     };
 }
@@ -949,10 +951,11 @@ bool_method!(zim_IntlChar_isJavaIDPart, u_isJavaIDPart);
 macro_rules! int_method {
     ($name:ident, $icu:ident) => {
         #[no_mangle]
-        pub unsafe fn $name(
+        pub fn $name(
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
+            unsafe {
             intl_error_reset(::core::ptr::null_mut());
             let Some((cp, _)) = parse_cp_arg(execute_data) else {
                 if eg_exception().is_null() {
@@ -961,6 +964,7 @@ macro_rules! int_method {
                 return;
             };
             retval_long(&mut *(return_value), $icu(cp) as i64);
+                    }
         }
     };
 }
@@ -972,10 +976,11 @@ int_method!(zim_IntlChar_charDigitValue, u_charDigitValue);
 macro_rules! char_method {
     ($name:ident, $icu:ident) => {
         #[no_mangle]
-        pub unsafe fn $name(
+        pub fn $name(
             execute_data: *mut zend_execute_data,
             return_value: *mut zval,
         ) {
+            unsafe {
             intl_error_reset(::core::ptr::null_mut());
             let Some((cp, was_string)) = parse_cp_arg(execute_data) else {
                 if eg_exception().is_null() {
@@ -989,6 +994,7 @@ macro_rules! char_method {
             } else {
                 retval_long(&mut *(return_value), ret as i64);
             }
+                    }
         }
     };
 }
