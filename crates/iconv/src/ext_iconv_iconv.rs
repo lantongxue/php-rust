@@ -667,14 +667,12 @@ pub static iconv_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = p
 pub fn zm_globals_ctor_iconv(
     mut iconv_globals_0: *mut zend_iconv_globals,
 ) {
-    unsafe {
-    (*iconv_globals_0).input_encoding = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*iconv_globals_0).output_encoding = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*iconv_globals_0).internal_encoding = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(iconv_globals_0).input_encoding = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(iconv_globals_0).output_encoding = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(iconv_globals_0).internal_encoding = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
     }
-}
 static _generic_superset_name: [::core::ffi::c_char; 8] = ICONV_UCS4_ENCODING;
 pub const GENERIC_SUPERSET_NBYTES: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 fn OnUpdateInputEncoding(

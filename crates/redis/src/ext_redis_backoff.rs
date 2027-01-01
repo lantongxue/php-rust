@@ -22,74 +22,60 @@ fn redis_default_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
-    unsafe {
     let mut backoff: zend_ulong = if php_zend_type_core::value_is_nonzero(retry_index) {
-        (*self_0).base
+        php_zend_helpers::ptr_mut(self_0).base
     } else {
-        random_range(0 as zend_ulong, (*self_0).base)
+        random_range(0 as zend_ulong, php_zend_helpers::ptr_mut(self_0).base)
     };
-    return crate::redis_core::capped((*self_0).cap, backoff);
+    return crate::redis_core::capped(php_zend_helpers::ptr_mut(self_0).cap, backoff);
     }
-}
 fn redis_constant_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
-    unsafe {
-    let mut backoff: zend_ulong = (*self_0).base;
-    return crate::redis_core::capped((*self_0).cap, backoff);
+    let mut backoff: zend_ulong = php_zend_helpers::ptr_mut(self_0).base;
+    return crate::redis_core::capped(php_zend_helpers::ptr_mut(self_0).cap, backoff);
     }
-}
 fn redis_uniform_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
-    unsafe {
-    let mut backoff: zend_ulong = random_range(0 as zend_ulong, (*self_0).base);
-    return crate::redis_core::capped((*self_0).cap, backoff);
+    let mut backoff: zend_ulong = random_range(0 as zend_ulong, php_zend_helpers::ptr_mut(self_0).base);
+    return crate::redis_core::capped(php_zend_helpers::ptr_mut(self_0).cap, backoff);
     }
-}
 fn redis_exponential_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
-    unsafe {
-    let mut backoff: zend_ulong = crate::redis_core::exponential((*self_0).base, retry_index);
-    return crate::redis_core::capped((*self_0).cap, backoff);
+    let mut backoff: zend_ulong = crate::redis_core::exponential(php_zend_helpers::ptr_mut(self_0).base, retry_index);
+    return crate::redis_core::capped(php_zend_helpers::ptr_mut(self_0).cap, backoff);
     }
-}
 fn redis_full_jitter_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
-    unsafe {
-    let mut backoff: zend_ulong = crate::redis_core::exponential((*self_0).base, retry_index);
-    let mut cap: zend_ulong = crate::redis_core::capped((*self_0).cap, backoff);
+    let mut backoff: zend_ulong = crate::redis_core::exponential(php_zend_helpers::ptr_mut(self_0).base, retry_index);
+    let mut cap: zend_ulong = crate::redis_core::capped(php_zend_helpers::ptr_mut(self_0).cap, backoff);
     return random_range(0 as zend_ulong, cap);
     }
-}
 fn redis_equal_jitter_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
-    unsafe {
-    let mut backoff: zend_ulong = crate::redis_core::exponential((*self_0).base, retry_index);
-    let mut temp: zend_ulong = crate::redis_core::capped((*self_0).cap, backoff);
+    let mut backoff: zend_ulong = crate::redis_core::exponential(php_zend_helpers::ptr_mut(self_0).base, retry_index);
+    let mut temp: zend_ulong = crate::redis_core::capped(php_zend_helpers::ptr_mut(self_0).cap, backoff);
     return crate::redis_core::equal_jitter(temp, random_range(0 as zend_ulong, temp));
     }
-}
 fn redis_decorrelated_jitter_backoff(
     mut self_0: *mut RedisBackoff,
     mut retry_index: ::core::ffi::c_uint,
 ) -> zend_ulong {
-    unsafe {
-    (*self_0).previous_backoff = random_range(
-        (*self_0).base,
-        crate::redis_core::decorrelated_upper((*self_0).previous_backoff),
+    php_zend_helpers::ptr_mut(self_0).previous_backoff = random_range(
+        php_zend_helpers::ptr_mut(self_0).base,
+        crate::redis_core::decorrelated_upper(php_zend_helpers::ptr_mut(self_0).previous_backoff),
     );
-    return crate::redis_core::capped((*self_0).cap, (*self_0).previous_backoff);
+    return crate::redis_core::capped(php_zend_helpers::ptr_mut(self_0).cap, php_zend_helpers::ptr_mut(self_0).previous_backoff);
     }
-}
 static redis_backoff_algorithms: php_zend_helpers::SyncStatic<[redis_backoff_algorithm; 7]> = php_zend_helpers::SyncStatic({
     [
         Some(

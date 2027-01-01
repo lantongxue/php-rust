@@ -460,8 +460,6 @@ fn register_class_locale() -> *mut zend_class_entry {
 
 /// locale_register_Locale_class()
 pub fn locale_register_Locale_class() {
-    unsafe {
     Locale_ce_ptr.set(register_class_locale());
-    (*Locale_ce_ptr.get()).create_object = None;
+    php_zend_helpers::ptr_mut(Locale_ce_ptr.get()).create_object = None;
     }
-}

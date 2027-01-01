@@ -536,20 +536,18 @@ fn zlog_stream_buf_alloc_ex(
 }
 #[inline]
 fn zlog_stream_buf_alloc(mut stream: *mut zlog_stream) -> zlog_bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null())
-        && (*stream).buf.size
-            >= (if (zlog_limit.get() as size_t) < (*stream).buf_init_size {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(stream).buf.data.is_null())
+        && php_zend_helpers::ptr_mut(stream).buf.size
+            >= (if (zlog_limit.get() as size_t) < php_zend_helpers::ptr_mut(stream).buf_init_size {
                 zlog_limit.get() as size_t
             } else {
-                (*stream).buf_init_size
+                php_zend_helpers::ptr_mut(stream).buf_init_size
             })
     {
         return 1 as zlog_bool;
     }
     return zlog_stream_buf_alloc_ex(stream, 0 as size_t);
     }
-}
 #[inline]
 fn zlog_stream_direct_write_ex(
     mut stream: *mut zlog_stream,
@@ -915,11 +913,9 @@ pub fn zlog_stream_init_ex(
     mut flags: ::core::ffi::c_int,
     mut fd: ::core::ffi::c_int,
 ) {
-    unsafe {
     zlog_stream_init_internal(stream, flags, 1024 as size_t, fd);
-    (*stream).set_wrap(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
+    php_zend_helpers::ptr_mut(stream).set_wrap(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     }
-}
 pub fn zlog_stream_set_decorating(
     mut stream: *mut zlog_stream,
     mut decorate: zlog_bool,

@@ -1159,14 +1159,12 @@ pub fn php_output_handler_set_context(
     mut opaq: *mut ::core::ffi::c_void,
     mut dtor: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
 ) {
-    unsafe {
-    if (*handler).dtor.is_some() && php_zend_type_core::ptr_is_present((*handler).opaq.is_null()) {
-        (*handler).dtor.expect("non-null function pointer")((*handler).opaq);
+    if php_zend_helpers::ptr_mut(handler).dtor.is_some() && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(handler).opaq.is_null()) {
+        php_zend_helpers::ptr_mut(handler).dtor.expect("non-null function pointer")(php_zend_helpers::ptr_mut(handler).opaq);
     }
-    (*handler).dtor = dtor;
-    (*handler).opaq = opaq;
+    php_zend_helpers::ptr_mut(handler).dtor = dtor;
+    php_zend_helpers::ptr_mut(handler).opaq = opaq;
     }
-}
 pub fn php_output_handler_start(
     mut handler: *mut php_output_handler,
 ) -> zend_result {
@@ -1441,14 +1439,12 @@ pub fn php_output_handler_free(mut h: *mut *mut php_output_handler) {
     }
 }
 pub fn php_output_set_implicit_flush(mut flush: ::core::ffi::c_int) {
-    unsafe {
     if php_zend_type_core::value_is_nonzero(flush) {
-        (*output_globals.as_ptr()).flags |= PHP_OUTPUT_IMPLICITFLUSH;
+        php_zend_helpers::ptr_mut(output_globals.as_ptr()).flags |= PHP_OUTPUT_IMPLICITFLUSH;
     } else {
-        (*output_globals.as_ptr()).flags &= !PHP_OUTPUT_IMPLICITFLUSH;
+        php_zend_helpers::ptr_mut(output_globals.as_ptr()).flags &= !PHP_OUTPUT_IMPLICITFLUSH;
     };
     }
-}
 pub fn php_output_get_start_filename() -> *const ::core::ffi::c_char {
     unsafe {
     return if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).output_start_filename.is_null()) {

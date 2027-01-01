@@ -553,14 +553,12 @@ fn fpm_php_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     php_module_shutdown();
     sapi_shutdown();
-    if php_zend_type_core::ptr_is_present((*limit_extensions.as_ptr()).is_null()) {
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(limit_extensions.as_ptr()).is_null()) {
         fpm_worker_pool_free_limit_extensions(limit_extensions.get());
     }
     }
-}
 pub fn fpm_php_soft_quit() {
     fcgi_terminate();
     }

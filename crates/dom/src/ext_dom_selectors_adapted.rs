@@ -978,18 +978,14 @@ pub extern "C" fn lxb_selectors_init(
     }
 }
 pub fn lxb_selectors_clean(mut selectors: *mut lxb_selectors_t) {
-    unsafe {
-    lexbor_dobject_clean((*selectors).objs);
-    lexbor_dobject_clean((*selectors).nested);
+    lexbor_dobject_clean(php_zend_helpers::ptr_mut(selectors).objs);
+    lexbor_dobject_clean(php_zend_helpers::ptr_mut(selectors).nested);
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_selectors_destroy(mut selectors: *mut lxb_selectors_t) {
-    unsafe {
-    (*selectors).objs = lexbor_dobject_destroy((*selectors).objs, true_0 != 0);
-    (*selectors).nested = lexbor_dobject_destroy((*selectors).nested, true_0 != 0);
+    php_zend_helpers::ptr_mut(selectors).objs = lexbor_dobject_destroy(php_zend_helpers::ptr_mut(selectors).objs, true_0 != 0);
+    php_zend_helpers::ptr_mut(selectors).nested = lexbor_dobject_destroy(php_zend_helpers::ptr_mut(selectors).nested, true_0 != 0);
     }
-}
 fn lxb_selectors_state_entry_create(
     mut selectors: *mut lxb_selectors_t,
     mut selector: *const lxb_css_selector_t,

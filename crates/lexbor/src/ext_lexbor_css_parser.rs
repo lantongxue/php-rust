@@ -683,12 +683,10 @@ pub extern "C" fn lxb_css_parser_fail(
     mut parser: *mut lxb_css_parser_t,
     mut status: lxb_status_t,
 ) -> bool {
-    unsafe {
-    (*parser).status = status;
-    (*parser).loop_0 = false_0 != 0;
+    php_zend_helpers::ptr_mut(parser).status = status;
+    php_zend_helpers::ptr_mut(parser).loop_0 = false_0 != 0;
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_parser_unexpected(
     mut parser: *mut lxb_css_parser_t,
@@ -757,35 +755,29 @@ pub fn lxb_css_parser_unexpected_data(
 pub extern "C" fn lxb_css_parser_memory_fail_null(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
         as lxb_status_t;
-    (*parser).loop_0 = false_0 != 0;
+    php_zend_helpers::ptr_mut(parser).loop_0 = false_0 != 0;
     return NULL;
     }
-}
 #[no_mangle]
 pub fn lxb_css_parser_memory_fail(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
-    unsafe {
-    (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
         as lxb_status_t;
-    (*parser).loop_0 = false_0 != 0;
+    php_zend_helpers::ptr_mut(parser).loop_0 = false_0 != 0;
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_parser_memory_fail_status(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
-    unsafe {
-    (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
         as lxb_status_t;
-    (*parser).loop_0 = false_0 != 0;
+    php_zend_helpers::ptr_mut(parser).loop_0 = false_0 != 0;
     return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
-}
 
 
 

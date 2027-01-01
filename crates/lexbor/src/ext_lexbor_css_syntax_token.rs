@@ -255,13 +255,11 @@ fn lxb_css_syntax_token_type(token: &lxb_css_syntax_token_t) -> lxb_css_syntax_t
 pub extern "C" fn lxb_css_syntax_token(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) -> *mut lxb_css_syntax_token_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*tkz).first.is_null()) {
-        return (*tkz).first;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(tkz).first.is_null()) {
+        return php_zend_helpers::ptr_mut(tkz).first;
     }
     return lxb_css_syntax_tokenizer_token(tkz);
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_syntax_token_next(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,

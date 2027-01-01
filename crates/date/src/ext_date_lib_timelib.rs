@@ -84,24 +84,22 @@ pub extern "C" fn timelib_time_compare(
     mut t1: *mut timelib_time,
     mut t2: *mut timelib_time,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*t1).sse == (*t2).sse {
-        if (*t1).us == (*t2).us {
+    if php_zend_helpers::ptr_mut(t1).sse == php_zend_helpers::ptr_mut(t2).sse {
+        if php_zend_helpers::ptr_mut(t1).us == php_zend_helpers::ptr_mut(t2).us {
             return 0 as ::core::ffi::c_int;
         }
-        return if (*t1).us < (*t2).us {
+        return if php_zend_helpers::ptr_mut(t1).us < php_zend_helpers::ptr_mut(t2).us {
             -(1 as ::core::ffi::c_int)
         } else {
             1 as ::core::ffi::c_int
         };
     }
-    return if (*t1).sse < (*t2).sse {
+    return if php_zend_helpers::ptr_mut(t1).sse < php_zend_helpers::ptr_mut(t2).sse {
         -(1 as ::core::ffi::c_int)
     } else {
         1 as ::core::ffi::c_int
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn timelib_time_clone(mut orig: *mut timelib_time) -> *mut timelib_time {
     unsafe {

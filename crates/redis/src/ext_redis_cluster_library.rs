@@ -779,15 +779,13 @@ pub(crate) fn redis_array_init_reply(
 pub(crate) fn redis_sock_getc(
     mut redis_sock: *mut RedisSock,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let res: ::core::ffi::c_int = _php_stream_getc((*redis_sock).stream)
+    let res: ::core::ffi::c_int = _php_stream_getc(php_zend_helpers::ptr_mut(redis_sock).stream)
         as ::core::ffi::c_int;
     if res != EOF {
-        (*redis_sock).rxBytes = (*redis_sock).rxBytes.wrapping_add(1);
+        php_zend_helpers::ptr_mut(redis_sock).rxBytes = php_zend_helpers::ptr_mut(redis_sock).rxBytes.wrapping_add(1);
     }
     return res;
     }
-}
 #[inline]
 pub(crate) fn redis_sock_write_raw(
     mut redis_sock: *mut RedisSock,

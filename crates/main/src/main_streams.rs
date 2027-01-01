@@ -2051,11 +2051,10 @@ pub fn php_stream_read_to_str(
 }
 #[no_mangle]
 pub extern "C" fn _php_stream_eof(mut stream: *mut php_stream) -> bool {
-    unsafe {
-    if (*stream).writepos - (*stream).readpos > 0 as zend_off_t {
+    if php_zend_helpers::ptr_mut(stream).writepos - php_zend_helpers::ptr_mut(stream).readpos > 0 as zend_off_t {
         return false;
     }
-    if (*stream).eof() == 0
+    if php_zend_helpers::ptr_mut(stream).eof() == 0
         && PHP_STREAM_OPTION_RETURN_ERR
             == _php_stream_set_option(
                 stream,
@@ -2064,11 +2063,10 @@ pub extern "C" fn _php_stream_eof(mut stream: *mut php_stream) -> bool {
                 ::core::ptr::null_mut::<::core::ffi::c_void>(),
             )
     {
-        (*stream).set_eof(1 as uint16_t as uint16_t);
+        php_zend_helpers::ptr_mut(stream).set_eof(1 as uint16_t as uint16_t);
     }
-    return (*stream).eof() != 0;
+    return php_zend_helpers::ptr_mut(stream).eof() != 0;
     }
-}
 pub fn _php_stream_putc(
     mut stream: *mut php_stream,
     mut c: ::core::ffi::c_int,

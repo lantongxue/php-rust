@@ -3767,18 +3767,16 @@ fn lxb_css_syntax_parser_end_back(
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
 ) -> *const lxb_css_syntax_token_t {
-    unsafe {
-    (*rule).phase = Some(
+    php_zend_helpers::ptr_mut(rule).phase = Some(
         lxb_css_syntax_parser_end
            ,
     );
-    (*rule).state = Some(
+    php_zend_helpers::ptr_mut(rule).state = Some(
         lxb_css_state_blank
            ,
     );
     return token;
     }
-}
 pub fn lxb_css_syntax_parser_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

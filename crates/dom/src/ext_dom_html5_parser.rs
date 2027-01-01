@@ -1574,11 +1574,9 @@ pub fn lexbor_libxml2_bridge_parse_set_error_callbacks(
     mut tokenizer_error_reporter: lexbor_libxml2_bridge_tokenizer_error_reporter,
     mut tree_error_reporter: lexbor_libxml2_bridge_tree_error_reporter,
 ) {
-    unsafe {
-    (*ctx).tokenizer_error_reporter = tokenizer_error_reporter;
-    (*ctx).tree_error_reporter = tree_error_reporter;
+    php_zend_helpers::ptr_mut(ctx).tokenizer_error_reporter = tokenizer_error_reporter;
+    php_zend_helpers::ptr_mut(ctx).tree_error_reporter = tree_error_reporter;
     }
-}
 #[no_mangle]
 pub extern "C" fn lexbor_libxml2_bridge_convert_document(
     mut document: *mut lxb_html_document_t,

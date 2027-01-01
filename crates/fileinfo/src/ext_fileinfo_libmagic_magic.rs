@@ -915,39 +915,33 @@ pub extern "C" fn magic_error(
 }
 #[no_mangle]
 pub extern "C" fn magic_errno(mut ms: *mut magic_set) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return EINVAL;
     }
-    return if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
-        (*ms).error
+    return if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(ms).event_flags, EVENT_HAD_ERR) {
+        php_zend_helpers::ptr_mut(ms).error
     } else {
         0 as ::core::ffi::c_int
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn magic_getflags(mut ms: *mut magic_set) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
-    return (*ms).flags;
+    return php_zend_helpers::ptr_mut(ms).flags;
     }
-}
 #[no_mangle]
 pub extern "C" fn magic_setflags(
     mut ms: *mut magic_set,
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
-    (*ms).flags = flags;
+    php_zend_helpers::ptr_mut(ms).flags = flags;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn magic_version() -> ::core::ffi::c_int {
     return MAGIC_VERSION;
 }

@@ -4003,15 +4003,13 @@ fn php_openssl_set_blocking(
     mut sslsock: *mut php_openssl_netstream_data_t,
     mut block: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    let mut result: zend_result = php_set_sock_blocking((*sslsock).s.socket, php_zend_type_core::value_is_nonzero(block));
+    let mut result: zend_result = php_set_sock_blocking(php_zend_helpers::ptr_mut(sslsock).s.socket, php_zend_type_core::value_is_nonzero(block));
     if (SUCCESS as ::core::ffi::c_int == result as ::core::ffi::c_int)
     {
-        (*sslsock).s.is_blocked = php_zend_type_core::value_is_nonzero(block);
+        php_zend_helpers::ptr_mut(sslsock).s.is_blocked = php_zend_type_core::value_is_nonzero(block);
     }
     return result;
     }
-}
 fn php_openssl_enable_crypto(
     mut stream: *mut php_stream,
     mut sslsock: *mut php_openssl_netstream_data_t,

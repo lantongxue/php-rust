@@ -1549,13 +1549,11 @@ fn cluster_multi_init(
 }
 #[inline(always)]
 fn cluster_multi_clear(mut mc: *mut clusterMultiCmd) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*mc).cmd.is_null()) {
-        redis_cmd_reset((*mc).cmd, (*mc).kw, (*mc).kw_len as size_t);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(mc).cmd.is_null()) {
+        redis_cmd_reset(php_zend_helpers::ptr_mut(mc).cmd, php_zend_helpers::ptr_mut(mc).kw, php_zend_helpers::ptr_mut(mc).kw_len as size_t);
     }
-    (*mc).argc = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(mc).argc = 0 as ::core::ffi::c_int;
     }
-}
 #[inline(always)]
 fn cluster_send_rcmd(
     mut c: *mut redisCluster,
@@ -1576,11 +1574,9 @@ fn cluster_send_rcmd_ex(
     mut slot: ::core::ffi::c_short,
     mut cmd: *mut RedisCmd,
 ) -> ::core::ffi::c_short {
-    unsafe {
-    (*cmd).slot = slot;
+    php_zend_helpers::ptr_mut(cmd).slot = slot;
     return cluster_send_rcmd(c, cmd);
     }
-}
 pub static redis_cluster_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);

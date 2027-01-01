@@ -81661,21 +81661,17 @@ pub extern "C" fn lxb_html_tokenizer_state_char_ref(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*tkz).is_attribute = false_0 != 0;
+    php_zend_helpers::ptr_mut(tkz).is_attribute = false_0 != 0;
     return _lxb_html_tokenizer_state_char_ref(tkz, data, end);
     }
-}
 extern "C" fn lxb_html_tokenizer_state_char_ref_attr(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*tkz).is_attribute = true_0 != 0;
+    php_zend_helpers::ptr_mut(tkz).is_attribute = true_0 != 0;
     return _lxb_html_tokenizer_state_char_ref(tkz, data, end);
     }
-}
 fn _lxb_html_tokenizer_state_char_ref(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,

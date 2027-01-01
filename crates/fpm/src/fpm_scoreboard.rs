@@ -670,16 +670,14 @@ pub fn fpm_scoreboard_proc_get(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut child_index: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_proc_s {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         scoreboard = fpm_scoreboard.get();
     }
     if child_index < 0 as ::core::ffi::c_int {
         child_index = fpm_scoreboard_i.get();
     }
-    return fpm_scoreboard_proc_get_ex(scoreboard, child_index, (*scoreboard).nprocs);
+    return fpm_scoreboard_proc_get_ex(scoreboard, child_index, php_zend_helpers::ptr_mut(scoreboard).nprocs);
     }
-}
 #[no_mangle]
 pub extern "C" fn fpm_scoreboard_proc_get_from_child(
     mut child: *mut fpm_child_s,

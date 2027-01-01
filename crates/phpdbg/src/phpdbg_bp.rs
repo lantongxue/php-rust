@@ -4803,13 +4803,11 @@ pub fn phpdbg_hit_breakpoint(
     mut brake: *mut phpdbg_breakbase_t,
     mut output: bool,
 ) {
-    unsafe {
-    (*brake).hits = (*brake).hits.wrapping_add(1);
+    php_zend_helpers::ptr_mut(brake).hits = php_zend_helpers::ptr_mut(brake).hits.wrapping_add(1);
     if output {
         phpdbg_print_breakpoint(brake);
     }
     }
-}
 pub fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
     unsafe {
     let mut current_block: u64;

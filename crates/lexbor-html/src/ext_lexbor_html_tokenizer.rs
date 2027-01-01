@@ -736,15 +736,13 @@ pub fn lxb_html_tokenizer_tags_make(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut table_size: size_t,
 ) -> lxb_status_t {
-    unsafe {
-    (*tkz).tags = lexbor_hash_create();
+    php_zend_helpers::ptr_mut(tkz).tags = lexbor_hash_create();
     return lexbor_hash_init(
-        (*tkz).tags,
+        php_zend_helpers::ptr_mut(tkz).tags,
         table_size,
         ::core::mem::size_of::<lxb_tag_data_t>() as size_t,
     );
     }
-}
 pub fn lxb_html_tokenizer_tags_destroy(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) {
@@ -754,15 +752,13 @@ pub fn lxb_html_tokenizer_attrs_make(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut table_size: size_t,
 ) -> lxb_status_t {
-    unsafe {
-    (*tkz).attrs = lexbor_hash_create();
+    php_zend_helpers::ptr_mut(tkz).attrs = lexbor_hash_create();
     return lexbor_hash_init(
-        (*tkz).attrs,
+        php_zend_helpers::ptr_mut(tkz).attrs,
         table_size,
         ::core::mem::size_of::<lxb_dom_attr_data_t>() as size_t,
     );
     }
-}
 pub fn lxb_html_tokenizer_attrs_destroy(
     mut tkz: *mut lxb_html_tokenizer_t,
 ) {

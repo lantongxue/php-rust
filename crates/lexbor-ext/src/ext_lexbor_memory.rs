@@ -68,11 +68,9 @@ pub extern "C" fn lexbor_calloc(
 pub extern "C" fn lexbor_free(
     mut dst: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    (*lexbor_memory_free.as_ptr()).expect("non-null function pointer")(dst);
+    php_zend_helpers::ptr_mut(lexbor_memory_free.as_ptr()).expect("non-null function pointer")(dst);
     return NULL;
     }
-}
 pub fn lexbor_memory_setup(
     mut new_malloc: lexbor_memory_malloc_f,
     mut new_realloc: lexbor_memory_realloc_f,

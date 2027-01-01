@@ -1861,11 +1861,9 @@ fn OnUpdateDisplayErrors(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    (*core_globals.as_ptr()).display_errors = php_get_display_errors_mode(new_value);
+    php_zend_helpers::ptr_mut(core_globals.as_ptr()).display_errors = php_get_display_errors_mode(new_value);
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 fn display_errors_mode(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,

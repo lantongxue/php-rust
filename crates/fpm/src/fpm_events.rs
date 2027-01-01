@@ -738,14 +738,12 @@ pub fn fpm_event_loop(mut err: ::core::ffi::c_int) {
     }
 }
 pub fn fpm_event_fire(mut ev: *mut fpm_event_s) {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent(ev.is_null()) || (*ev).callback.is_none() {
+    if php_zend_type_core::ptr_is_absent(ev.is_null()) || php_zend_helpers::ptr_mut(ev).callback.is_none() {
         return;
     }
-    Some((*ev).callback.expect("non-null function pointer"))
-        .expect("non-null function pointer")(ev, (*ev).which, (*ev).arg);
+    Some(php_zend_helpers::ptr_mut(ev).callback.expect("non-null function pointer"))
+        .expect("non-null function pointer")(ev, php_zend_helpers::ptr_mut(ev).which, php_zend_helpers::ptr_mut(ev).arg);
     }
-}
 pub fn fpm_event_set(
     mut ev: *mut fpm_event_s,
     mut fd: ::core::ffi::c_int,
@@ -816,14 +814,13 @@ pub fn fpm_event_add(
     }
 }
 pub fn fpm_event_del(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
-    unsafe {
-    if (*ev).index >= 0 as ::core::ffi::c_int
+    if php_zend_helpers::ptr_mut(ev).index >= 0 as ::core::ffi::c_int
         && fpm_event_queue_del(fpm_event_queue_fd.as_ptr(), ev)
             != 0 as ::core::ffi::c_int
     {
         return -(1 as ::core::ffi::c_int);
     }
-    if (*ev).index < 0 as ::core::ffi::c_int
+    if php_zend_helpers::ptr_mut(ev).index < 0 as ::core::ffi::c_int
         && fpm_event_queue_del(fpm_event_queue_timer.as_ptr(), ev)
             != 0 as ::core::ffi::c_int
     {
@@ -831,7 +828,6 @@ pub fn fpm_event_del(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

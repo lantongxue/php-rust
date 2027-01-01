@@ -116,15 +116,13 @@ pub fn lxb_css_log_init(
     }
 }
 pub fn lxb_css_log_clean(mut log: *mut lxb_css_log_t) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(log.is_null()) {
-        lexbor_array_obj_clean(&raw mut (*log).messages);
-        if (*log).self_mraw {
-            lexbor_mraw_clean((*log).mraw);
+        lexbor_array_obj_clean(&raw mut php_zend_helpers::ptr_mut(log).messages);
+        if php_zend_helpers::ptr_mut(log).self_mraw {
+            lexbor_mraw_clean(php_zend_helpers::ptr_mut(log).mraw);
         }
     }
     }
-}
 pub fn lxb_css_log_destroy(
     mut log: *mut lxb_css_log_t,
     mut self_destroy: bool,

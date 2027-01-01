@@ -1232,20 +1232,16 @@ pub fn redis_cmd_set_ctx_ex(
     mut ctx: *mut ::core::ffi::c_void,
     mut dtor: Option<RedisCmdCtxDtor>,
 ) {
-    unsafe {
-    (*cmd).ctx.c2rust_unnamed.ptr = ctx;
-    (*cmd).ctx.dtor = dtor;
+    php_zend_helpers::ptr_mut(cmd).ctx.c2rust_unnamed.ptr = ctx;
+    php_zend_helpers::ptr_mut(cmd).ctx.dtor = dtor;
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_cmd_str(
     mut cmd: *mut RedisCmd,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
     redis_cmd_finalize(cmd);
-    return (*cmd).head;
+    return php_zend_helpers::ptr_mut(cmd).head;
     }
-}
 #[no_mangle]
 pub extern "C" fn redis_cmd_len(mut cmd: *mut RedisCmd) -> size_t {
     unsafe {

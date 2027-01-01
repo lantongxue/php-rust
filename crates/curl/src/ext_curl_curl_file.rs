@@ -564,11 +564,9 @@ pub fn zim_CURLFile___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
-    return_value = &raw mut (*execute_data).This;
+    return_value = &raw mut php_zend_helpers::ptr_mut(execute_data).This;
     curlfile_ctor(execute_data, return_value);
     }
-}
 pub fn zif_curl_file_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

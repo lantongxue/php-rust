@@ -614,11 +614,9 @@ pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const SAPI_HEADER_SENT_SUCCESSFULLY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
 fn php_ini_builder_init(mut b: *mut php_ini_builder) {
-    unsafe {
-    (*b).value = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*b).length = 0 as size_t;
+    php_zend_helpers::ptr_mut(b).value = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(b).length = 0 as size_t;
     }
-}
 #[inline]
 fn php_ini_builder_deinit(mut b: *mut php_ini_builder) {
     unsafe {

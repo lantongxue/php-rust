@@ -11141,13 +11141,11 @@ pub fn zim_FFI_scope(
 }
 #[no_mangle]
 pub extern "C" fn zend_ffi_cleanup_dcl(mut dcl: *mut zend_ffi_dcl) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(dcl.is_null()) {
-        zend_ffi_type_dtor((*dcl).type_0);
-        (*dcl).type_0 = ::core::ptr::null_mut::<zend_ffi_type>();
+        zend_ffi_type_dtor(php_zend_helpers::ptr_mut(dcl).type_0);
+        php_zend_helpers::ptr_mut(dcl).type_0 = ::core::ptr::null_mut::<zend_ffi_type>();
     }
     }
-}
 unsafe extern "C" fn zend_ffi_throw_parser_error(
     mut format: *const ::core::ffi::c_char,
     mut args: ...
@@ -15813,16 +15811,14 @@ fn zend_fake_cast_object(
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
     match type_0 {
         _IS_BOOL => {
-            (*result).u1.type_info = IS_TRUE as uint32_t;
+            php_zend_helpers::ptr_mut(result).u1.type_info = IS_TRUE as uint32_t;
             return SUCCESS;
         }
         _ => return FAILURE,
     };
     }
-}
 #[inline(never)]
 fn zend_ffi_use_after_free() {
     unsafe {

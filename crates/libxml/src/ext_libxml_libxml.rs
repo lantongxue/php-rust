@@ -3510,13 +3510,11 @@ pub fn zm_deactivate_libxml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*libxml_globals.as_ptr()).entity_loader_callback.function_handler.is_null()) {
-        zend_fcc_dtor(&raw mut (*libxml_globals.as_ptr()).entity_loader_callback);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(libxml_globals.as_ptr()).entity_loader_callback.function_handler.is_null()) {
+        zend_fcc_dtor(&raw mut php_zend_helpers::ptr_mut(libxml_globals.as_ptr()).entity_loader_callback);
     }
     return SUCCESS;
     }
-}
 pub fn zm_shutdown_libxml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -4038,12 +4036,10 @@ pub fn zif_libxml_clear_errors(
     }
 }
 pub fn php_libxml_disable_entity_loader(mut disable: bool) -> bool {
-    unsafe {
-    let mut old: bool = (*libxml_globals.as_ptr()).entity_loader_disabled;
-    (*libxml_globals.as_ptr()).entity_loader_disabled = disable;
+    let mut old: bool = php_zend_helpers::ptr_mut(libxml_globals.as_ptr()).entity_loader_disabled;
+    php_zend_helpers::ptr_mut(libxml_globals.as_ptr()).entity_loader_disabled = disable;
     return old;
     }
-}
 pub fn zif_libxml_disable_entity_loader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4492,13 +4488,11 @@ pub fn php_libxml_decrement_node_ptr_ref(
 pub fn php_libxml_decrement_node_ptr(
     mut object: *mut php_libxml_node_object,
 ) -> ::core::ffi::c_uint {
-    unsafe {
-    if php_zend_type_core::ptr_is_present(object.is_null()) && php_zend_type_core::ptr_is_present((*object).node.is_null()) {
-        return php_libxml_decrement_node_ptr_ref((*object).node);
+    if php_zend_type_core::ptr_is_present(object.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(object).node.is_null()) {
+        return php_libxml_decrement_node_ptr_ref(php_zend_helpers::ptr_mut(object).node);
     }
     return 0 as ::core::ffi::c_uint;
     }
-}
 pub fn php_libxml_increment_doc_ref(
     mut object: *mut php_libxml_node_object,
     mut docp: xmlDocPtr,

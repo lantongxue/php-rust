@@ -149,14 +149,12 @@ pub extern "C" fn lexbor_mraw_init(
     }
 }
 pub fn lexbor_mraw_clean(mut mraw: *mut lexbor_mraw_t) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(mraw.is_null()) {
-        lexbor_mem_clean((*mraw).mem);
-        lexbor_bst_clean((*mraw).cache);
-        (*mraw).ref_count = 0 as size_t;
+        lexbor_mem_clean(php_zend_helpers::ptr_mut(mraw).mem);
+        lexbor_bst_clean(php_zend_helpers::ptr_mut(mraw).cache);
+        php_zend_helpers::ptr_mut(mraw).ref_count = 0 as size_t;
     }
     }
-}
 pub fn lexbor_mraw_destroy(
     mut mraw: *mut lexbor_mraw_t,
     mut destroy_self: bool,

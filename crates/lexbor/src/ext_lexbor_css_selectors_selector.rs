@@ -1252,16 +1252,14 @@ pub fn lxb_css_selector_list_selectors_remove(
     mut selectors: *mut lxb_css_selectors_t,
     mut list: *mut lxb_css_selector_list_t,
 ) {
-    unsafe {
     lxb_css_selector_list_remove(list);
-    if (*selectors).list == list {
-        (*selectors).list = (*list).next;
+    if php_zend_helpers::ptr_mut(selectors).list == list {
+        php_zend_helpers::ptr_mut(selectors).list = php_zend_helpers::ptr_mut(list).next;
     }
-    if (*selectors).list_last == list {
-        (*selectors).list_last = (*list).prev;
+    if php_zend_helpers::ptr_mut(selectors).list_last == list {
+        php_zend_helpers::ptr_mut(selectors).list_last = php_zend_helpers::ptr_mut(list).prev;
     }
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_selector_list_destroy(
     mut list: *mut lxb_css_selector_list_t,

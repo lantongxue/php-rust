@@ -589,12 +589,10 @@ pub fn php_dom_xpath_callback_ns_dtor(
 pub fn php_dom_xpath_callbacks_ctor(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
-    unsafe {
-    (*registry).php_ns = ::core::ptr::null_mut::<php_dom_xpath_callback_ns>();
-    (*registry).namespaces = ::core::ptr::null_mut::<HashTable>();
-    (*registry).node_list = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(registry).php_ns = ::core::ptr::null_mut::<php_dom_xpath_callback_ns>();
+    php_zend_helpers::ptr_mut(registry).namespaces = ::core::ptr::null_mut::<HashTable>();
+    php_zend_helpers::ptr_mut(registry).node_list = ::core::ptr::null_mut::<HashTable>();
     }
-}
 pub fn php_dom_xpath_callbacks_clean_node_list(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {

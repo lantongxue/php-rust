@@ -639,11 +639,10 @@ pub fn fpm_pctl_can_spawn_children() -> ::core::ffi::c_int {
         as ::core::ffi::c_int;
     }
 pub fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
-    unsafe {
     if fpm_state.get() == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
-    if php_zend_type_core::value_is_zero((*fpm_globals.as_ptr()).running_children) {
+    if php_zend_type_core::value_is_zero(php_zend_helpers::ptr_mut(fpm_globals.as_ptr()).running_children) {
         fpm_pctl(
             FPM_PCTL_STATE_UNSPECIFIED as ::core::ffi::c_int,
             FPM_PCTL_ACTION_LAST_CHILD_EXITED as ::core::ffi::c_int,
@@ -651,7 +650,6 @@ pub fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn fpm_pctl_init_main() -> ::core::ffi::c_int {
     unsafe {
     let mut i: ::core::ffi::c_int = 0;

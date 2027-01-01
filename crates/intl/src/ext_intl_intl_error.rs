@@ -575,7 +575,6 @@ pub extern "C" fn intl_error_set_code(
     mut err: *mut intl_error,
     mut err_code: UErrorCode,
 ) {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
@@ -584,12 +583,10 @@ pub extern "C" fn intl_error_set_code(
     {
         return;
     }
-    (*err).code = err_code;
+    php_zend_helpers::ptr_mut(err).code = err_code;
     }
-}
 #[no_mangle]
 pub extern "C" fn intl_error_get_code(mut err: *mut intl_error) -> UErrorCode {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(err.is_null())
         && {
             err = intl_g_error_get();
@@ -598,9 +595,8 @@ pub extern "C" fn intl_error_get_code(mut err: *mut intl_error) -> UErrorCode {
     {
         return U_ZERO_ERROR;
     }
-    return (*err).code;
+    return php_zend_helpers::ptr_mut(err).code;
     }
-}
 #[no_mangle]
 pub extern "C" fn intl_error_set(
     mut err: *mut intl_error,

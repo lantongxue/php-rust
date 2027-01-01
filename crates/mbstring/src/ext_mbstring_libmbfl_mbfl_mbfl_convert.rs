@@ -820,23 +820,19 @@ pub fn mbfl_convert_filter_get_vtbl(
     }
 }
 pub fn mbfl_filt_conv_common_ctor(mut filter: *mut mbfl_convert_filter) {
-    unsafe {
-    (*filter).cache = 0 as ::core::ffi::c_int;
-    (*filter).status = (*filter).cache;
+    php_zend_helpers::ptr_mut(filter).cache = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(filter).status = php_zend_helpers::ptr_mut(filter).cache;
     }
-}
 #[no_mangle]
 pub extern "C" fn mbfl_filt_conv_common_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*filter).flush_function.is_some() {
-        Some((*filter).flush_function.expect("non-null function pointer"))
-            .expect("non-null function pointer")((*filter).data);
+    if php_zend_helpers::ptr_mut(filter).flush_function.is_some() {
+        Some(php_zend_helpers::ptr_mut(filter).flush_function.expect("non-null function pointer"))
+            .expect("non-null function pointer")(php_zend_helpers::ptr_mut(filter).data);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 #[no_mangle]
 pub extern "C" fn mb_fast_convert(
     mut in_0: *mut ::core::ffi::c_uchar,

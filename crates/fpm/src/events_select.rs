@@ -159,15 +159,13 @@ fn fpm_event_select_add(
 fn fpm_event_select_remove(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*fds.as_ptr()).fds_bits[((*ev).fd / __NFDBITS) as usize]
-        & ((1 as ::core::ffi::c_ulong) << (*ev).fd % __NFDBITS) as __fd_mask
+    if php_zend_helpers::ptr_mut(fds.as_ptr()).fds_bits[(php_zend_helpers::ptr_mut(ev).fd / __NFDBITS) as usize]
+        & ((1 as ::core::ffi::c_ulong) << php_zend_helpers::ptr_mut(ev).fd % __NFDBITS) as __fd_mask
         != 0 as __fd_mask
     {
-        (*fds.as_ptr()).fds_bits[((*ev).fd / __NFDBITS) as usize]
-            &= !(((1 as ::core::ffi::c_ulong) << (*ev).fd % __NFDBITS) as __fd_mask);
-        (*ev).index = -(1 as ::core::ffi::c_int);
+        php_zend_helpers::ptr_mut(fds.as_ptr()).fds_bits[(php_zend_helpers::ptr_mut(ev).fd / __NFDBITS) as usize]
+            &= !(((1 as ::core::ffi::c_ulong) << php_zend_helpers::ptr_mut(ev).fd % __NFDBITS) as __fd_mask);
+        php_zend_helpers::ptr_mut(ev).index = -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
     }
-}

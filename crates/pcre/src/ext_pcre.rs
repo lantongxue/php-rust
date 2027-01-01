@@ -1696,13 +1696,11 @@ fn ensure_subpats_table(
     mut name_cnt: uint32_t,
     mut pce: *mut pcre_cache_entry,
 ) -> *mut *mut zend_string {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*pce).subpats_table.is_null()) {
-        (*pce).subpats_table = make_subpats_table(name_cnt, pce);
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(pce).subpats_table.is_null()) {
+        php_zend_helpers::ptr_mut(pce).subpats_table = make_subpats_table(name_cnt, pce);
     }
-    return (*pce).subpats_table;
+    return php_zend_helpers::ptr_mut(pce).subpats_table;
     }
-}
 #[inline(always)]
 fn calculate_unit_length(
     mut pce: *mut pcre_cache_entry,

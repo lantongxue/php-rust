@@ -447,12 +447,10 @@ pub fn zm_startup_json(
     }
 }
 pub fn zm_globals_ctor_json(mut json_globals_0: *mut zend_json_globals) {
-    unsafe {
-    (*json_globals_0).encoder_depth = 0 as ::core::ffi::c_int;
-    (*json_globals_0).error_code = PHP_JSON_ERROR_NONE;
-    (*json_globals_0).encode_max_depth = PHP_JSON_PARSER_DEFAULT_DEPTH;
+    php_zend_helpers::ptr_mut(json_globals_0).encoder_depth = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_mut(json_globals_0).error_code = PHP_JSON_ERROR_NONE;
+    php_zend_helpers::ptr_mut(json_globals_0).encode_max_depth = PHP_JSON_PARSER_DEFAULT_DEPTH;
     }
-}
 fn zm_activate_json(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

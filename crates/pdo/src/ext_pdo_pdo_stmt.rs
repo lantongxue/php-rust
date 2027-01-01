@@ -6029,8 +6029,7 @@ fn row_read_column_number(
     mut column: zend_long,
     mut rv: *mut zval,
 ) -> *mut zval {
-    unsafe {
-    if php_zend_type_core::value_is_nonnegative(column) && column < (*stmt).column_count as zend_long {
+    if php_zend_type_core::value_is_nonnegative(column) && column < php_zend_helpers::ptr_mut(stmt).column_count as zend_long {
         fetch_value(
             stmt,
             rv,
@@ -6041,7 +6040,6 @@ fn row_read_column_number(
     }
     return ::core::ptr::null_mut::<zval>();
     }
-}
 fn row_prop_read(
     mut object: *mut zend_object,
     mut name: *mut zend_string,

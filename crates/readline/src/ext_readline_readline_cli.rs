@@ -509,12 +509,10 @@ fn readline_shell_ub_write(
     }
 }
 pub extern "C" fn cli_readline_init_globals(mut rg: *mut zend_cli_readline_globals) {
-    unsafe {
-    (*rg).pager = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*rg).prompt = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    (*rg).prompt_str = ::core::ptr::null_mut::<smart_str>();
+    php_zend_helpers::ptr_mut(rg).pager = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(rg).prompt = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    php_zend_helpers::ptr_mut(rg).prompt_str = ::core::ptr::null_mut::<smart_str>();
     }
-}
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"cli.pager\0" as *const u8 as *const ::core::ffi::c_char,

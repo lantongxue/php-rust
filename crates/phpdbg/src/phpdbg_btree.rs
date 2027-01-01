@@ -637,14 +637,12 @@ pub fn phpdbg_btree_clean_recursive(
     }
 }
 pub fn phpdbg_btree_clean(mut tree: *mut phpdbg_btree) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*tree).branch.is_null()) {
-        phpdbg_btree_clean_recursive((*tree).branch, (*tree).depth, (*tree).persistent);
-        (*tree).branch = ::core::ptr::null_mut::<phpdbg_btree_branch>();
-        (*tree).count = 0 as zend_ulong;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(tree).branch.is_null()) {
+        phpdbg_btree_clean_recursive(php_zend_helpers::ptr_mut(tree).branch, php_zend_helpers::ptr_mut(tree).depth, php_zend_helpers::ptr_mut(tree).persistent);
+        php_zend_helpers::ptr_mut(tree).branch = ::core::ptr::null_mut::<phpdbg_btree_branch>();
+        php_zend_helpers::ptr_mut(tree).count = 0 as zend_ulong;
     }
     }
-}
 pub fn phpdbg_btree_branch_dump(
     mut branch: *mut phpdbg_btree_branch,
     mut depth: zend_ulong,

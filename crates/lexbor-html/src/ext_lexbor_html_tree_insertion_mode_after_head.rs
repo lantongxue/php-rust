@@ -484,14 +484,12 @@ pub fn lxb_html_tree_insertion_mode_after_head(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
-    unsafe {
-    if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
+    if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
     {
         return lxb_html_tree_insertion_mode_after_head_closed(tree, token);
     }
     return lxb_html_tree_insertion_mode_after_head_open(tree, token);
     }
-}
 fn lxb_html_tree_insertion_mode_after_head_open(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,

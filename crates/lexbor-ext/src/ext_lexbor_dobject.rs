@@ -107,14 +107,12 @@ pub fn lexbor_dobject_init(
     }
 }
 pub fn lexbor_dobject_clean(mut dobject: *mut lexbor_dobject_t) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(dobject.is_null()) {
-        (*dobject).allocated = 0 as ::core::ffi::c_ulong as size_t;
-        lexbor_mem_clean((*dobject).mem);
-        lexbor_array_clean((*dobject).cache);
+        php_zend_helpers::ptr_mut(dobject).allocated = 0 as ::core::ffi::c_ulong as size_t;
+        lexbor_mem_clean(php_zend_helpers::ptr_mut(dobject).mem);
+        lexbor_array_clean(php_zend_helpers::ptr_mut(dobject).cache);
     }
     }
-}
 pub fn lexbor_dobject_destroy(
     mut dobject: *mut lexbor_dobject_t,
     mut destroy_self: bool,

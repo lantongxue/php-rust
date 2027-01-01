@@ -357,15 +357,13 @@ use php_dom_helpers::php_dom_obj_from_obj;
 pub fn dom_nodelist_iter_start_first_child(
     mut nodep: xmlNodePtr,
 ) -> xmlNodePtr {
-    unsafe {
-    if (*nodep).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(nodep).type_0 as ::core::ffi::c_uint
         == XML_ENTITY_REF_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         dom_entity_reference_fetch_and_sync_declaration(nodep);
     }
-    return (*nodep).children as xmlNodePtr;
+    return php_zend_helpers::ptr_mut(nodep).children as xmlNodePtr;
     }
-}
 pub fn dom_nodelist_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

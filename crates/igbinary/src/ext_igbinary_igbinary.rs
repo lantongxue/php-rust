@@ -2936,13 +2936,11 @@ fn igbinary_serialize_resize(
     mut igsd: *mut igbinary_serialize_data,
     mut size: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*igsd).buffer_size.wrapping_add(size) < (*igsd).buffer_capacity {
+    if php_zend_helpers::ptr_mut(igsd).buffer_size.wrapping_add(size) < php_zend_helpers::ptr_mut(igsd).buffer_capacity {
         return 0 as ::core::ffi::c_int;
     }
     return igbinary_raise_capacity(igsd, size);
     }
-}
 #[inline(always)]
 fn igbinary_serialize8(
     mut igsd: *mut igbinary_serialize_data,

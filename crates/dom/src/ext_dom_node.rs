@@ -1771,9 +1771,8 @@ fn dom_skip_text_content(
     mut obj: *mut dom_object,
     mut nodep: xmlNodePtr,
 ) -> bool {
-    unsafe {
     if php_dom_follow_spec_intern(obj) {
-        let mut type_0: ::core::ffi::c_int = (*nodep).type_0 as ::core::ffi::c_int;
+        let mut type_0: ::core::ffi::c_int = php_zend_helpers::ptr_mut(nodep).type_0 as ::core::ffi::c_int;
         if type_0 != XML_DOCUMENT_FRAG_NODE as ::core::ffi::c_int
             && type_0 != XML_ELEMENT_NODE as ::core::ffi::c_int
             && type_0 != XML_ATTRIBUTE_NODE as ::core::ffi::c_int
@@ -1787,7 +1786,6 @@ fn dom_skip_text_content(
     }
     return false_0 != 0;
     }
-}
 pub fn dom_node_text_content_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

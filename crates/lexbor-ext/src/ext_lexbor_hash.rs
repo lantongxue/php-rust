@@ -259,12 +259,10 @@ pub fn lexbor_hash_init(
     }
 }
 pub fn lexbor_hash_clean(mut hash: *mut lexbor_hash_t) {
-    unsafe {
-    lexbor_dobject_clean((*hash).entries);
-    lexbor_mraw_clean((*hash).mraw);
+    lexbor_dobject_clean(php_zend_helpers::ptr_mut(hash).entries);
+    lexbor_mraw_clean(php_zend_helpers::ptr_mut(hash).mraw);
     lexbor_hash_table_clean(hash);
     }
-}
 pub fn lexbor_hash_destroy(
     mut hash: *mut lexbor_hash_t,
     mut destroy_obj: bool,

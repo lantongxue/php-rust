@@ -681,15 +681,13 @@ fn php_imagick_read_image_using_php_streams(
 pub fn php_imagick_safe_mode_check(
     mut filename: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null())
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(core_globals.as_ptr()).open_basedir.is_null())
         && php_check_open_basedir_ex(filename, 0 as ::core::ffi::c_int) != 0
     {
         return IMAGICK_RW_OPEN_BASEDIR_ERROR as ::core::ffi::c_int;
     }
     return IMAGICK_RW_OK as ::core::ffi::c_int;
     }
-}
 #[no_mangle]
 pub extern "C" fn php_imagick_read_file(
     mut intern: *mut php_imagick_object,

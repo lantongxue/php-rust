@@ -1726,9 +1726,8 @@ pub fn php_apc_update(
     mut insert_if_not_found: zend_bool,
     mut ttl: time_t,
 ) -> zend_bool {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*apcu_globals.as_ptr()).serializer_name.is_null()) {
-        apc_cache_serializer(apc_user_cache.get(), (*apcu_globals.as_ptr()).serializer_name);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(apcu_globals.as_ptr()).serializer_name.is_null()) {
+        apc_cache_serializer(apc_user_cache.get(), php_zend_helpers::ptr_mut(apcu_globals.as_ptr()).serializer_name);
     }
     return apc_cache_atomic_update_long(
         apc_user_cache.get(),
@@ -1739,7 +1738,6 @@ pub fn php_apc_update(
         ttl as zend_long,
     );
     }
-}
 fn apc_store_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

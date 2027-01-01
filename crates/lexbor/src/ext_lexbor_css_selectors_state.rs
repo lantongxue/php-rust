@@ -394,15 +394,13 @@ fn lxb_css_selectors_list_append_next(
     mut selectors: *mut lxb_css_selectors_t,
     mut list: *mut lxb_css_selector_list_t,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*selectors).list_last.is_null()) {
-        lxb_css_selector_list_append_next((*selectors).list_last, list);
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(selectors).list_last.is_null()) {
+        lxb_css_selector_list_append_next(php_zend_helpers::ptr_mut(selectors).list_last, list);
     } else {
-        (*selectors).list = list;
+        php_zend_helpers::ptr_mut(selectors).list = list;
     }
-    (*selectors).list_last = list;
+    php_zend_helpers::ptr_mut(selectors).list_last = list;
     }
-}
 #[inline]
 fn lxb_css_parser_failed_set_by_id(
     mut parser: *mut lxb_css_parser_t,

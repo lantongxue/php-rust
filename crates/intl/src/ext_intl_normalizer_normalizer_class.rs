@@ -226,8 +226,6 @@ fn register_class_normalizer() -> *mut zend_class_entry {
 
 /// normalizer_register_Normalizer_class()
 pub fn normalizer_register_Normalizer_class() {
-    unsafe {
     Normalizer_ce_ptr.set(register_class_normalizer());
-    (*Normalizer_ce_ptr.get()).create_object = None;
+    php_zend_helpers::ptr_mut(Normalizer_ce_ptr.get()).create_object = None;
     }
-}

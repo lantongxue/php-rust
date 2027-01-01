@@ -620,14 +620,12 @@ fn lxb_css_rule_insert_next(
     mut root: *mut lxb_css_rule_t,
     mut rule: *mut lxb_css_rule_t,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*root).next.is_null()) {
-        (*rule).next = (*root).next;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(root).next.is_null()) {
+        php_zend_helpers::ptr_mut(rule).next = php_zend_helpers::ptr_mut(root).next;
     }
-    (*root).next = rule;
-    (*rule).prev = root;
+    php_zend_helpers::ptr_mut(root).next = rule;
+    php_zend_helpers::ptr_mut(rule).prev = root;
     }
-}
 #[inline]
 fn lxb_css_rule_create(
     mut memory: *mut lxb_css_memory_t,
@@ -661,14 +659,12 @@ fn lxb_css_rule_list_create(
 fn lxb_css_rule_ref_inc(
     mut rule: *mut lxb_css_rule_t,
 ) -> lxb_status_t {
-    unsafe {
-    if (SIZE_MAX as size_t).wrapping_sub((*rule).ref_count) == 0 as size_t {
+    if (SIZE_MAX as size_t).wrapping_sub(php_zend_helpers::ptr_mut(rule).ref_count) == 0 as size_t {
         return LXB_STATUS_ERROR_OVERFLOW as ::core::ffi::c_int as lxb_status_t;
     }
-    (*rule).ref_count = (*rule).ref_count.wrapping_add(1);
+    php_zend_helpers::ptr_mut(rule).ref_count = php_zend_helpers::ptr_mut(rule).ref_count.wrapping_add(1);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[inline]
 fn lxb_css_rule_list_append(
     mut list: *mut lxb_css_rule_list_t,

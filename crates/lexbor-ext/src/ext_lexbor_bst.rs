@@ -83,14 +83,12 @@ pub fn lexbor_bst_init(
     }
 }
 pub fn lexbor_bst_clean(mut bst: *mut lexbor_bst_t) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(bst.is_null()) {
-        lexbor_dobject_clean((*bst).dobject);
-        (*bst).root = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
-        (*bst).tree_length = 0 as size_t;
+        lexbor_dobject_clean(php_zend_helpers::ptr_mut(bst).dobject);
+        php_zend_helpers::ptr_mut(bst).root = ::core::ptr::null_mut::<lexbor_bst_entry_t>();
+        php_zend_helpers::ptr_mut(bst).tree_length = 0 as size_t;
     }
     }
-}
 pub fn lexbor_bst_destroy(
     mut bst: *mut lexbor_bst_t,
     mut self_destroy: bool,
