@@ -90,11 +90,12 @@ pub fn uriParseIpFourAddressA(
     }
 }
 #[inline]
-unsafe fn uriParseDecOctetA(
+fn uriParseDecOctetA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
@@ -133,13 +134,15 @@ unsafe fn uriParseDecOctetA(
         }
         _ => return ::core::ptr::null::<::core::ffi::c_char>(),
     };
+    }
 }
 #[inline]
-unsafe fn uriParseDecOctetOneA(
+fn uriParseDecOctetOneA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -158,13 +161,15 @@ unsafe fn uriParseDecOctetOneA(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParseDecOctetTwoA(
+fn uriParseDecOctetTwoA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -199,13 +204,15 @@ unsafe fn uriParseDecOctetTwoA(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParseDecOctetThreeA(
+fn uriParseDecOctetThreeA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -220,13 +227,15 @@ unsafe fn uriParseDecOctetThreeA(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParseDecOctetFourA(
+fn uriParseDecOctetFourA(
     mut parser: *mut UriIp4Parser,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -241,6 +250,7 @@ unsafe fn uriParseDecOctetFourA(
         }
         _ => return first,
     };
+    }
 }
 pub fn uriParseIpFourAddressW(
     mut octetOutput: *mut ::core::ffi::c_uchar,
@@ -304,11 +314,12 @@ pub fn uriParseIpFourAddressW(
     }
 }
 #[inline]
-unsafe fn uriParseDecOctetW(
+fn uriParseDecOctetW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return ::core::ptr::null::<wchar_t>();
     }
@@ -347,13 +358,15 @@ unsafe fn uriParseDecOctetW(
         }
         _ => return ::core::ptr::null::<wchar_t>(),
     };
+    }
 }
 #[inline]
-unsafe fn uriParseDecOctetOneW(
+fn uriParseDecOctetOneW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -372,13 +385,15 @@ unsafe fn uriParseDecOctetOneW(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParseDecOctetTwoW(
+fn uriParseDecOctetTwoW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -413,13 +428,15 @@ unsafe fn uriParseDecOctetTwoW(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParseDecOctetThreeW(
+fn uriParseDecOctetThreeW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -434,13 +451,15 @@ unsafe fn uriParseDecOctetThreeW(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParseDecOctetFourW(
+fn uriParseDecOctetFourW(
     mut parser: *mut UriIp4Parser,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -455,4 +474,5 @@ unsafe fn uriParseDecOctetFourW(
         }
         _ => return first,
     };
+    }
 }

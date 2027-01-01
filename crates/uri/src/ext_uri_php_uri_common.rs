@@ -462,9 +462,10 @@ fn php_uri_parser_property_handler_by_name(
         }
     };
 }
-unsafe fn get_known_string_by_property_name(
+fn get_known_string_by_property_name(
     mut property_name: php_uri_property_name,
 ) -> *mut zend_string {
+    unsafe {
     match property_name as ::core::ffi::c_uint {
         0 => {
             return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize)
@@ -502,6 +503,7 @@ unsafe fn get_known_string_by_property_name(
             unreachable!();
         }
     };
+    }
 }
 pub fn php_uri_property_read_helper(
     mut execute_data: *mut zend_execute_data,
@@ -548,12 +550,13 @@ pub fn php_uri_property_read_helper(
     }
     }
 }
-unsafe fn php_uri_property_write_helper(
+fn php_uri_property_write_helper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut property_name: php_uri_property_name,
     mut property_zv: *mut zval,
 ) {
+    unsafe {
     let mut old_uri_object: *mut php_uri_object =
         php_uri_object_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut new_object: *mut zend_object =
@@ -595,6 +598,7 @@ unsafe fn php_uri_property_write_helper(
     {
         zval_ptr_dtor(&raw mut errors);
         return;
+    }
     }
 }
 pub fn php_uri_property_write_str_helper(

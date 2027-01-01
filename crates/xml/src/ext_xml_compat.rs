@@ -318,12 +318,13 @@ pub const XML_ERROR_SYNTAX: XML_Error = 2;
 pub const XML_ERROR_NO_MEMORY: XML_Error = 1;
 pub const XML_ERROR_NONE: XML_Error = 0;
 pub const XML_SAX2_MAGIC: ::core::ffi::c_uint = 0xdeedbeaf as ::core::ffi::c_uint;
-unsafe fn qualify_namespace(
+fn qualify_namespace(
     mut parser: XML_Parser,
     mut name: *const xmlChar,
     mut URI: *const xmlChar,
     mut qualified: *mut *mut xmlChar,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(URI.is_null()) {
         *qualified = xmlStrdup(URI);
         *qualified = xmlStrncat(
@@ -335,8 +336,10 @@ unsafe fn qualify_namespace(
     } else {
         *qualified = xmlStrdup(name);
     };
+    }
 }
-unsafe fn start_element_emit_default(mut parser: XML_Parser) {
+fn start_element_emit_default(mut parser: XML_Parser) {
+    unsafe {
     if (*parser).h_default.is_some() {
         let mut cur: *const xmlChar = (*(*(*parser).parser).input).cur;
         let mut end: *const xmlChar = cur;
@@ -376,12 +379,14 @@ unsafe fn start_element_emit_default(mut parser: XML_Parser) {
             );
         }
     }
+    }
 }
-unsafe fn start_element_handler(
+fn start_element_handler(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
     mut attributes: *mut *const xmlChar,
 ) {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     if (*parser).h_start_element.is_none() {
         start_element_emit_default(parser);
@@ -392,8 +397,9 @@ unsafe fn start_element_handler(
         .expect(
             "non-null function pointer",
         )((*parser).user, name as *const XML_Char, attributes as *mut *const XML_Char);
+    }
 }
-unsafe fn start_element_handler_ns(
+fn start_element_handler_ns(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
     mut prefix: *const xmlChar,
@@ -404,6 +410,7 @@ unsafe fn start_element_handler_ns(
     mut nb_defaulted: ::core::ffi::c_int,
     mut attributes: *mut *const xmlChar,
 ) {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     let mut qualified_name: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut attrs: *mut *mut xmlChar = ::core::ptr::null_mut::<*mut xmlChar>();
@@ -494,11 +501,13 @@ unsafe fn start_element_handler_ns(
     }
     xmlFree
         .expect("non-null function pointer")(qualified_name as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn end_element_handler(
+fn end_element_handler(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
 ) {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     if (*parser).h_end_element.is_none() {
         if (*parser).h_default.is_some() {
@@ -527,13 +536,15 @@ unsafe fn end_element_handler(
     (*parser)
         .h_end_element
         .expect("non-null function pointer")((*parser).user, name as *const XML_Char);
+    }
 }
-unsafe fn end_element_handler_ns(
+fn end_element_handler_ns(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
     mut prefix: *const xmlChar,
     mut URI: *const xmlChar,
 ) {
+    unsafe {
     let mut qualified_name: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut parser: XML_Parser = user as XML_Parser;
     if (*parser).h_end_element.is_none() {
@@ -575,12 +586,14 @@ unsafe fn end_element_handler_ns(
         )((*parser).user, qualified_name as *const XML_Char);
     xmlFree
         .expect("non-null function pointer")(qualified_name as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn cdata_handler(
+fn cdata_handler(
     mut user: *mut ::core::ffi::c_void,
     mut cdata: *const xmlChar,
     mut cdata_len: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     if (*parser).h_cdata.is_none() {
         if (*parser).h_default.is_some() {
@@ -597,12 +610,14 @@ unsafe fn cdata_handler(
         .expect(
             "non-null function pointer",
         )((*parser).user, cdata as *const XML_Char, cdata_len);
+    }
 }
-unsafe fn pi_handler(
+fn pi_handler(
     mut user: *mut ::core::ffi::c_void,
     mut target: *const xmlChar,
     mut data: *const xmlChar,
 ) {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     if (*parser).h_pi.is_none() {
         if (*parser).h_default.is_some() {
@@ -634,14 +649,16 @@ unsafe fn pi_handler(
         .expect(
             "non-null function pointer",
         )((*parser).user, target as *const XML_Char, data as *const XML_Char);
+    }
 }
-unsafe fn unparsed_entity_decl_handler(
+fn unparsed_entity_decl_handler(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
     mut pub_id: *const xmlChar,
     mut sys_id: *const xmlChar,
     mut notation: *const xmlChar,
 ) {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     if (*parser).h_unparsed_entity_decl.is_none() {
         return;
@@ -658,13 +675,15 @@ unsafe fn unparsed_entity_decl_handler(
         pub_id as *const XML_Char,
         notation as *const XML_Char,
     );
+    }
 }
-unsafe fn notation_decl_handler(
+fn notation_decl_handler(
     mut user: *mut ::core::ffi::c_void,
     mut notation: *const xmlChar,
     mut pub_id: *const xmlChar,
     mut sys_id: *const xmlChar,
 ) {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     if (*parser).h_notation_decl.is_none() {
         return;
@@ -680,13 +699,15 @@ unsafe fn notation_decl_handler(
         sys_id as *const XML_Char,
         pub_id as *const XML_Char,
     );
+    }
 }
-unsafe fn build_comment(
+fn build_comment(
     mut data: *const xmlChar,
     mut data_len: size_t,
     mut comment: *mut *mut xmlChar,
     mut comment_len: *mut size_t,
 ) {
+    unsafe {
     *comment_len = data_len.wrapping_add(7 as size_t);
     *comment = xmlMalloc
         .expect("non-null function pointer")((*comment_len).wrapping_add(1 as size_t))
@@ -710,11 +731,13 @@ unsafe fn build_comment(
         3 as size_t,
     );
     *(*comment).offset(*comment_len as isize) = '\0' as i32 as xmlChar;
+    }
 }
-unsafe fn comment_handler(
+fn comment_handler(
     mut user: *mut ::core::ffi::c_void,
     mut comment: *const xmlChar,
 ) {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     if (*parser).h_default.is_some() {
         let mut d_comment: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
@@ -733,13 +756,15 @@ unsafe fn comment_handler(
         xmlFree
             .expect("non-null function pointer")(d_comment as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn build_entity(
+fn build_entity(
     mut name: *const xmlChar,
     mut len: size_t,
     mut entity: *mut *mut xmlChar,
     mut entity_len: *mut size_t,
 ) {
+    unsafe {
     *entity_len = len.wrapping_add(2 as size_t);
     *entity = xmlMalloc
         .expect("non-null function pointer")((*entity_len).wrapping_add(1 as size_t))
@@ -752,13 +777,15 @@ unsafe fn build_entity(
     );
     *(*entity).offset(len.wrapping_add(1 as size_t) as isize) = ';' as i32 as xmlChar;
     *(*entity).offset(*entity_len as isize) = '\0' as i32 as xmlChar;
+    }
 }
-unsafe fn external_entity_ref_handler(
+fn external_entity_ref_handler(
     mut user: *mut ::core::ffi::c_void,
     mut names: *const xmlChar,
     mut sys_id: *const xmlChar,
     mut pub_id: *const xmlChar,
 ) {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     if (*parser).h_external_entity_ref.is_none() {
         return;
@@ -779,11 +806,13 @@ unsafe fn external_entity_ref_handler(
         (*(*parser).parser).errNo = XML_ERROR_EXTERNAL_ENTITY_HANDLING
             as ::core::ffi::c_int;
     }
+    }
 }
-unsafe fn get_entity(
+fn get_entity(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
 ) -> xmlEntityPtr {
+    unsafe {
     let mut parser: XML_Parser = user as XML_Parser;
     let mut ret: xmlEntityPtr = ::core::ptr::null_mut::<xmlEntity>();
     if (*(*parser).parser).inSubset == 0 as ::core::ffi::c_int {
@@ -854,6 +883,7 @@ unsafe fn get_entity(
         }
     }
     return ret;
+    }
 }
 static php_xml_compat_handlers: php_zend_helpers::SyncStatic<xmlSAXHandler> = php_zend_helpers::SyncStatic({
     _xmlSAXHandler {

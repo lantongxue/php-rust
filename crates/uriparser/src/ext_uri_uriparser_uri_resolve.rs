@@ -81,11 +81,12 @@ pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_ERROR_ADDBASE_REL_BASE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 #[inline]
-unsafe fn uriMergePathA(
+fn uriMergePathA(
     mut absWork: *mut UriUriA,
     mut relAppend: *const UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut sourceWalker: *mut UriPathSegmentA = ::core::ptr::null_mut::<
         UriPathSegmentA,
     >();
@@ -144,11 +145,13 @@ unsafe fn uriMergePathA(
         }
     }
     return URI_TRUE;
+    }
 }
-unsafe fn uriResolveAbsolutePathFlagA(
+fn uriResolveAbsolutePathFlagA(
     mut absWork: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(absWork.is_null()) {
         return URI_ERROR_NULL;
     }
@@ -174,14 +177,16 @@ unsafe fn uriResolveAbsolutePathFlagA(
         (*absWork).absolutePath = URI_FALSE as UriBool;
     }
     return URI_SUCCESS;
+    }
 }
-unsafe fn uriAddBaseUriImplA(
+fn uriAddBaseUriImplA(
     mut absDest: *mut UriUriA,
     mut relSource: *const UriUriA,
     mut absBase: *const UriUriA,
     mut options: UriResolutionOptions,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut relSourceHasScheme: UriBool = 0;
     if php_zend_type_core::ptr_is_absent(absDest.is_null()) {
         return URI_ERROR_NULL;
@@ -278,6 +283,7 @@ unsafe fn uriAddBaseUriImplA(
     }
     (*absDest).fragment = (*relSource).fragment;
     return URI_SUCCESS;
+    }
 }
 
 

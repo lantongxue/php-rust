@@ -403,10 +403,11 @@ use php_zend_helpers::zend_memrchr;
 use php_zend_helpers::zend_mempcpy;
 
 pub const PHP_URI_PARSER_RFC3986: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"Uri\\Rfc3986\\Uri\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn php_uri_parser_rfc3986_memory_manager_malloc(
+fn php_uri_parser_rfc3986_memory_manager_malloc(
     mut memory_manager: *mut UriMemoryManager,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if true {
         _femalloc(size)
     } else if false {
@@ -478,46 +479,55 @@ unsafe fn php_uri_parser_rfc3986_memory_manager_malloc(
     } else {
         _emalloc(size)
     };
+    }
 }
-unsafe fn php_uri_parser_rfc3986_memory_manager_calloc(
+fn php_uri_parser_rfc3986_memory_manager_calloc(
     mut memory_manager: *mut UriMemoryManager,
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if true {
         _fecalloc(nmemb, size)
     } else {
         _ecalloc(nmemb, size)
     };
+    }
 }
-unsafe fn php_uri_parser_rfc3986_memory_manager_realloc(
+fn php_uri_parser_rfc3986_memory_manager_realloc(
     mut memory_manager: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if true {
         _safe_ferealloc(ptr, 1 as size_t, size, 0 as size_t)
     } else {
         _safe_erealloc(ptr, 1 as size_t, size, 0 as size_t)
     };
+    }
 }
-unsafe fn php_uri_parser_rfc3986_memory_manager_reallocarray(
+fn php_uri_parser_rfc3986_memory_manager_reallocarray(
     mut memory_manager: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if true {
         _safe_ferealloc(ptr, nmemb, size, 0 as size_t)
     } else {
         _safe_erealloc(ptr, nmemb, size, 0 as size_t)
     };
+    }
 }
-unsafe fn php_uri_parser_rfc3986_memory_manager_destroy(
+fn php_uri_parser_rfc3986_memory_manager_destroy(
     mut memory_manager: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     _efree(ptr);
+    }
 }
 static php_uri_parser_rfc3986_memory_manager: php_zend_helpers::SyncStatic<UriMemoryManager> = php_zend_helpers::SyncStatic({
     UriMemoryManagerStruct {
@@ -545,7 +555,8 @@ static php_uri_parser_rfc3986_memory_manager: php_zend_helpers::SyncStatic<UriMe
     }
 });
 static mm: php_zend_helpers::SyncStatic<*mut UriMemoryManager> = php_zend_helpers::SyncStatic({ &raw const php_uri_parser_rfc3986_memory_manager as *mut UriMemoryManager });
-unsafe fn handle_pending_oom() -> bool {
+fn handle_pending_oom() -> bool {
+    unsafe {
     if ((*executor_globals.as_ptr()).delayed_oom.state as ::core::ffi::c_uint
         != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint)
     {
@@ -553,25 +564,33 @@ unsafe fn handle_pending_oom() -> bool {
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 #[inline]
-unsafe fn get_text_range_length(mut range: *const UriTextRangeA) -> size_t {
+fn get_text_range_length(mut range: *const UriTextRangeA) -> size_t {
+    unsafe {
     return (*range).afterLast.offset_from((*range).first) as ::core::ffi::c_long as size_t;
+    }
 }
 #[inline]
-unsafe fn has_text_range(mut range: *const UriTextRangeA) -> bool {
+fn has_text_range(mut range: *const UriTextRangeA) -> bool {
+    unsafe {
     return php_zend_type_core::ptr_is_present((*range).first.is_null()) && php_zend_type_core::ptr_is_present((*range).afterLast.is_null());
+    }
 }
-unsafe fn copy_uri(
+fn copy_uri(
     mut new_uriparser_uri: *mut UriUriA,
     mut uriparser_uri: *const UriUriA,
 ) -> bool {
+    unsafe {
     let mut result: ::core::ffi::c_int = uriCopyUriMmA(new_uriparser_uri, uriparser_uri, (*mm));
     return result == URI_SUCCESS;
+    }
 }
-unsafe fn get_normalized_uri(
+fn get_normalized_uri(
     mut uriparser_uris: *mut php_uri_parser_rfc3986_uris,
 ) -> *mut UriUriA {
+    unsafe {
     if !(*uriparser_uris).normalized_uri_initialized {
         if !copy_uri(
             &raw mut (*uriparser_uris).normalized_uri,
@@ -597,11 +616,13 @@ unsafe fn get_normalized_uri(
         (*uriparser_uris).normalized_uri_initialized = true_0 != 0;
     }
     return &raw mut (*uriparser_uris).normalized_uri;
+    }
 }
-unsafe fn get_uri_for_reading(
+fn get_uri_for_reading(
     mut uriparser_uris: *mut php_uri_parser_rfc3986_uris,
     mut read_mode: php_uri_component_read_mode,
 ) -> *mut UriUriA {
+    unsafe {
     match read_mode as ::core::ffi::c_uint {
         0 => return &raw mut (*uriparser_uris).uri,
         1 | 2 => return get_normalized_uri(uriparser_uris),
@@ -609,17 +630,19 @@ unsafe fn get_uri_for_reading(
             unreachable!();
         }
     };
+    }
 }
 fn get_uri_for_writing(
     uriparser_uris: &mut php_uri_parser_rfc3986_uris,
 ) -> *mut UriUriA {
     return &raw mut (*uriparser_uris).uri;
 }
-unsafe fn php_uri_parser_rfc3986_scheme_read(
+fn php_uri_parser_rfc3986_scheme_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
     if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
@@ -638,12 +661,14 @@ unsafe fn php_uri_parser_rfc3986_scheme_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_scheme_write(
+fn php_uri_parser_rfc3986_scheme_write(
     mut uri: *mut ::core::ffi::c_void,
     mut value: *mut zval,
     mut errors: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *mut UriUriA =
         get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
@@ -685,6 +710,7 @@ unsafe fn php_uri_parser_rfc3986_scheme_write(
             return FAILURE;
         }
     };
+    }
 }
 pub fn php_uri_parser_rfc3986_userinfo_read(
     mut uri: *mut ::core::ffi::c_void,
@@ -770,11 +796,12 @@ pub fn php_uri_parser_rfc3986_userinfo_write(
     };
     }
 }
-unsafe fn php_uri_parser_rfc3986_username_read(
+fn php_uri_parser_rfc3986_username_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
     if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
@@ -818,12 +845,14 @@ unsafe fn php_uri_parser_rfc3986_username_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_password_read(
+fn php_uri_parser_rfc3986_password_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
     if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
@@ -859,12 +888,14 @@ unsafe fn php_uri_parser_rfc3986_password_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_host_read(
+fn php_uri_parser_rfc3986_host_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
     if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
@@ -903,12 +934,14 @@ unsafe fn php_uri_parser_rfc3986_host_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_host_write(
+fn php_uri_parser_rfc3986_host_write(
     mut uri: *mut ::core::ffi::c_void,
     mut value: *mut zval,
     mut errors: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *mut UriUriA =
         get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
@@ -968,23 +1001,27 @@ unsafe fn php_uri_parser_rfc3986_host_write(
             return FAILURE;
         }
     };
+    }
 }
-unsafe fn port_str_to_zend_long_checked(
+fn port_str_to_zend_long_checked(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_long {
+    unsafe {
     let text: &[u8] = if len == 0 {
         &[]
     } else {
         ::core::slice::from_raw_parts(str as *const u8, len)
     };
     return crate::uri_core::port_str_to_long_checked(text);
+    }
 }
-unsafe fn php_uri_parser_rfc3986_port_read(
+fn php_uri_parser_rfc3986_port_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
     if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
@@ -1003,12 +1040,14 @@ unsafe fn php_uri_parser_rfc3986_port_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_port_write(
+fn php_uri_parser_rfc3986_port_write(
     mut uri: *mut ::core::ffi::c_void,
     mut value: *mut zval,
     mut errors: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *mut UriUriA =
         get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
@@ -1060,12 +1099,14 @@ unsafe fn php_uri_parser_rfc3986_port_write(
             return FAILURE;
         }
     };
+    }
 }
-unsafe fn php_uri_parser_rfc3986_path_read(
+fn php_uri_parser_rfc3986_path_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
     if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
@@ -1108,12 +1149,14 @@ unsafe fn php_uri_parser_rfc3986_path_read(
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_path_write(
+fn php_uri_parser_rfc3986_path_write(
     mut uri: *mut ::core::ffi::c_void,
     mut value: *mut zval,
     mut errors: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *mut UriUriA =
         get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
@@ -1155,12 +1198,14 @@ unsafe fn php_uri_parser_rfc3986_path_write(
             return FAILURE;
         }
     };
+    }
 }
-unsafe fn php_uri_parser_rfc3986_query_read(
+fn php_uri_parser_rfc3986_query_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
     if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
@@ -1179,12 +1224,14 @@ unsafe fn php_uri_parser_rfc3986_query_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_query_write(
+fn php_uri_parser_rfc3986_query_write(
     mut uri: *mut ::core::ffi::c_void,
     mut value: *mut zval,
     mut errors: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *mut UriUriA =
         get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
@@ -1226,12 +1273,14 @@ unsafe fn php_uri_parser_rfc3986_query_write(
             return FAILURE;
         }
     };
+    }
 }
-unsafe fn php_uri_parser_rfc3986_fragment_read(
+fn php_uri_parser_rfc3986_fragment_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *const UriUriA =
         get_uri_for_reading(uri as *mut php_uri_parser_rfc3986_uris, read_mode);
     if php_zend_type_core::ptr_is_absent(uriparser_uri.is_null()) {
@@ -1250,12 +1299,14 @@ unsafe fn php_uri_parser_rfc3986_fragment_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_fragment_write(
+fn php_uri_parser_rfc3986_fragment_write(
     mut uri: *mut ::core::ffi::c_void,
     mut value: *mut zval,
     mut errors: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut uriparser_uri: *mut UriUriA =
         get_uri_for_writing(&mut *(uri as *mut php_uri_parser_rfc3986_uris));
     let mut result: ::core::ffi::c_int = 0;
@@ -1297,8 +1348,10 @@ unsafe fn php_uri_parser_rfc3986_fragment_write(
             return FAILURE;
         }
     };
+    }
 }
-unsafe fn uriparser_create_uris() -> *mut php_uri_parser_rfc3986_uris {
+fn uriparser_create_uris() -> *mut php_uri_parser_rfc3986_uris {
+    unsafe {
     let mut uriparser_uris: *mut php_uri_parser_rfc3986_uris = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_uri_parser_rfc3986_uris>() as size_t,
@@ -1306,6 +1359,7 @@ unsafe fn uriparser_create_uris() -> *mut php_uri_parser_rfc3986_uris {
         as *mut php_uri_parser_rfc3986_uris;
     (*uriparser_uris).normalized_uri_initialized = false_0 != 0;
     return uriparser_uris;
+    }
 }
 pub fn php_uri_parser_rfc3986_parse_ex(
     mut uri_str: *const ::core::ffi::c_char,
@@ -1532,9 +1586,10 @@ pub fn php_uri_parser_rfc3986_parse(
     ) as *mut ::core::ffi::c_void;
     }
 }
-unsafe fn php_uri_parser_rfc3986_clone(
+fn php_uri_parser_rfc3986_clone(
     mut uri: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut uriparser_uris: *const php_uri_parser_rfc3986_uris =
         uri as *const php_uri_parser_rfc3986_uris;
     let mut new_uriparser_uris: *mut php_uri_parser_rfc3986_uris = uriparser_create_uris();
@@ -1547,12 +1602,14 @@ unsafe fn php_uri_parser_rfc3986_clone(
         return NULL_0;
     }
     return new_uriparser_uris as *mut ::core::ffi::c_void;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_to_string(
+fn php_uri_parser_rfc3986_to_string(
     mut uri: *mut ::core::ffi::c_void,
     mut recomposition_mode: php_uri_recomposition_mode,
     mut exclude_fragment: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut output_length: ::core::ffi::c_int = 0;
     let mut result: ::core::ffi::c_int = 0;
     let mut allocation_size: ::core::ffi::c_int = 0;
@@ -1633,8 +1690,10 @@ unsafe fn php_uri_parser_rfc3986_to_string(
         uri_string = ::core::ptr::null_mut::<zend_string>();
     }
     return uri_string;
+    }
 }
-unsafe fn php_uri_parser_rfc3986_destroy(mut uri: *mut ::core::ffi::c_void) {
+fn php_uri_parser_rfc3986_destroy(mut uri: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut uriparser_uris: *mut php_uri_parser_rfc3986_uris =
         uri as *mut php_uri_parser_rfc3986_uris;
     if php_zend_type_core::ptr_is_absent(uriparser_uris.is_null()) {
@@ -1643,6 +1702,7 @@ unsafe fn php_uri_parser_rfc3986_destroy(mut uri: *mut ::core::ffi::c_void) {
     uriFreeUriMembersMmA(&raw mut (*uriparser_uris).uri, (*mm));
     uriFreeUriMembersMmA(&raw mut (*uriparser_uris).normalized_uri, (*mm));
     _efree(uriparser_uris as *mut ::core::ffi::c_void);
+    }
 }
 pub static php_uri_parser_rfc3986: php_zend_helpers::SyncStatic<php_uri_parser> = php_zend_helpers::SyncStatic({
     php_uri_parser {

@@ -948,12 +948,14 @@ use php_zend_helpers::add_next_index_zval;
 use php_zend_helpers::add_property_long;
 
 #[inline(always)]
-unsafe fn add_property_zval(
+fn add_property_zval(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut value: *mut zval,
 ) {
+    unsafe {
     add_property_zval_ex(arg, key, strlen(key), value);
+    }
 }
 use php_zend_helpers::zend_str_has_nul_byte;
 
@@ -1095,7 +1097,8 @@ pub fn zm_globals_ctor_snmp(mut snmp_globals_0: *mut zend_snmp_globals) {
     (*snmp_globals_0).valueretrieval = SNMP_VALUE_LIBRARY;
     }
 }
-unsafe fn snmp_session_free(mut session: *mut *mut php_snmp_session) {
+fn snmp_session_free(mut session: *mut *mut php_snmp_session) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*session).is_null()) {
         if !(**session).peername.is_null() {
             _efree((**session).peername as *mut ::core::ffi::c_void);
@@ -1120,15 +1123,19 @@ unsafe fn snmp_session_free(mut session: *mut *mut php_snmp_session) {
         _efree(*session as *mut ::core::ffi::c_void);
         *session = ::core::ptr::null_mut::<php_snmp_session>();
     }
+    }
 }
-unsafe fn php_snmp_object_free_storage(mut object: *mut zend_object) {
+fn php_snmp_object_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_snmp_object = php_snmp_fetch_object(object);
     snmp_session_free(&raw mut (*intern).session);
     zend_object_std_dtor(&raw mut (*intern).zo);
+    }
 }
-unsafe fn php_snmp_object_new(
+fn php_snmp_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_snmp_object = ::core::ptr::null_mut::<php_snmp_object>();
     intern = zend_object_alloc(
         ::core::mem::size_of::<php_snmp_object>() as size_t,
@@ -1137,6 +1144,7 @@ unsafe fn php_snmp_object_new(
     zend_object_std_init(&raw mut (*intern).zo, class_type);
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
+    }
 }
 unsafe extern "C" fn php_snmp_error(
     mut object: *mut zval,
@@ -1187,11 +1195,12 @@ unsafe extern "C" fn php_snmp_error(
         );
     };
 }
-unsafe fn php_snmp_getvalue(
+fn php_snmp_getvalue(
     mut vars: *mut variable_list,
     mut snmpval: *mut zval,
     mut valueretrieval: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1663,14 +1672,16 @@ unsafe fn php_snmp_getvalue(
     if php_zend_type_core::ptr_is_present(dbuf.is_null()) {
         _efree(dbuf as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn php_snmp_internal(
+fn php_snmp_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut st: ::core::ffi::c_int,
     mut session: *mut snmp_session,
     mut objid_query: *mut objid_query,
 ) {
+    unsafe {
     let mut ss: *mut snmp_session = ::core::ptr::null_mut::<snmp_session>();
     let mut pdu: *mut snmp_pdu = ::core::ptr::null_mut::<snmp_pdu>();
     let mut response: *mut snmp_pdu = ::core::ptr::null_mut::<snmp_pdu>();
@@ -2322,22 +2333,26 @@ unsafe fn php_snmp_internal(
         }
     }
     snmp_close(ss as *mut netsnmp_session);
+    }
 }
-unsafe fn php_snmp_zend_string_release_from_char_pointer(
+fn php_snmp_zend_string_release_from_char_pointer(
     mut ptr: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(ptr.is_null()) {
         let mut pptr: *mut zend_string = ptr
             .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string;
         zend_string_release(pptr as *mut zend_string);
     }
+    }
 }
-unsafe fn php_free_objid_query(
+fn php_free_objid_query(
     mut objid_query: *mut objid_query,
     mut oid_ht: *mut HashTable,
     mut value_ht: *const HashTable,
     mut st: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(oid_ht.is_null()) {
         let mut count: uint32_t = zend_hash_num_elements(&*(oid_ht));
         let mut i: uint32_t = 0 as uint32_t;
@@ -2355,8 +2370,9 @@ unsafe fn php_free_objid_query(
         }
     }
     _efree((*objid_query).vars as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn php_snmp_parse_oid(
+fn php_snmp_parse_oid(
     mut object: *mut zval,
     mut st: ::core::ffi::c_int,
     mut objid_query: *mut objid_query,
@@ -2367,6 +2383,7 @@ unsafe fn php_snmp_parse_oid(
     mut value_str: *mut zend_string,
     mut value_ht: *mut HashTable,
 ) -> bool {
+    unsafe {
     let mut pptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2757,8 +2774,9 @@ unsafe fn php_snmp_parse_oid(
     (*objid_query).offset = 0 as ::core::ffi::c_int;
     (*objid_query).step = (*objid_query).count;
     return (*objid_query).count > 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn snmp_session_init(
+fn snmp_session_init(
     mut session_p: *mut *mut php_snmp_session,
     mut version: ::core::ffi::c_int,
     mut hostname: *mut zend_string,
@@ -2768,6 +2786,7 @@ unsafe fn snmp_session_init(
     mut hostname_argument_offset: ::core::ffi::c_int,
     mut timeout_argument_offset: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let mut session: *mut php_snmp_session = ::core::ptr::null_mut::<php_snmp_session>();
     let mut pptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -3125,11 +3144,13 @@ unsafe fn snmp_session_init(
     (*session).retries = retries as ::core::ffi::c_int;
     (*session).timeout = timeout as ::core::ffi::c_long;
     return true_0 != 0;
+    }
 }
-unsafe fn snmp_session_set_sec_level(
+fn snmp_session_set_sec_level(
     mut s: *mut snmp_session,
     mut level: *mut zend_string,
 ) -> bool {
+    unsafe {
     match crate::snmp_core::sec_level(::core::slice::from_raw_parts(
         &raw const (*level).val as *const u8,
         (*level).len,
@@ -3146,11 +3167,13 @@ unsafe fn snmp_session_set_sec_level(
             false_0 != 0
         }
     }
+    }
 }
-unsafe fn snmp_session_set_auth_protocol(
+fn snmp_session_set_auth_protocol(
     mut s: *mut snmp_session,
     mut prot: *mut zend_string,
 ) -> bool {
+    unsafe {
     match crate::snmp_core::auth_protocol(::core::slice::from_raw_parts(
         &raw const (*prot).val as *const u8,
         (*prot).len,
@@ -3185,11 +3208,13 @@ unsafe fn snmp_session_set_auth_protocol(
             false_0 != 0
         }
     }
+    }
 }
-unsafe fn snmp_session_set_sec_protocol(
+fn snmp_session_set_sec_protocol(
     mut s: *mut snmp_session,
     mut prot: *mut zend_string,
 ) -> bool {
+    unsafe {
     match crate::snmp_core::priv_protocol(::core::slice::from_raw_parts(
         &raw const (*prot).val as *const u8,
         (*prot).len,
@@ -3212,11 +3237,13 @@ unsafe fn snmp_session_set_sec_protocol(
             false_0 != 0
         }
     }
+    }
 }
-unsafe fn snmp_session_gen_auth_key(
+fn snmp_session_gen_auth_key(
     mut s: *mut snmp_session,
     mut pass: *mut zend_string,
 ) -> bool {
+    unsafe {
     let mut snmp_errno: ::core::ffi::c_int = 0;
     (*s).securityAuthKeyLen = USM_AUTH_KU_LEN as size_t;
     snmp_errno = generate_Ku(
@@ -3239,11 +3266,13 @@ unsafe fn snmp_session_gen_auth_key(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn snmp_session_gen_sec_key(
+fn snmp_session_gen_sec_key(
     mut s: *mut snmp_session,
     mut pass: *mut zend_string,
 ) -> bool {
+    unsafe {
     let mut snmp_errno: ::core::ffi::c_int = 0;
     (*s).securityPrivKeyLen = USM_PRIV_KU_LEN as size_t;
     snmp_errno = generate_Ku(
@@ -3266,11 +3295,13 @@ unsafe fn snmp_session_gen_sec_key(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn snmp_session_set_contextEngineID(
+fn snmp_session_set_contextEngineID(
     mut s: *mut snmp_session,
     mut contextEngineID: *mut zend_string,
 ) -> bool {
+    unsafe {
     let mut ebuf_len: size_t = 32 as size_t;
     let mut eout_len: size_t = 0 as size_t;
     let mut ebuf: *mut uint8_t = (if false {
@@ -3365,8 +3396,9 @@ unsafe fn snmp_session_set_contextEngineID(
     (*s).contextEngineID = ebuf as *mut u_char;
     (*s).contextEngineIDLen = eout_len;
     return true_0 != 0;
+    }
 }
-unsafe fn snmp_session_set_security(
+fn snmp_session_set_security(
     mut session: *mut snmp_session,
     mut sec_level: *mut zend_string,
     mut auth_protocol: *mut zend_string,
@@ -3377,6 +3409,7 @@ unsafe fn snmp_session_set_security(
     mut contextEngineID: *mut zend_string,
     mut auth_protocol_argnum: uint32_t,
 ) -> bool {
+    unsafe {
     if !snmp_session_set_sec_level(session, sec_level) {
         return false_0 != 0;
     }
@@ -3446,13 +3479,15 @@ unsafe fn snmp_session_set_security(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn php_snmp(
+fn php_snmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut st: ::core::ffi::c_int,
     mut version: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut oid_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut type_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -5562,6 +5597,7 @@ unsafe fn php_snmp(
             glob_snmp_object.oid_output_format,
         );
     };
+    }
 }
 pub fn zif_snmpget(
     mut execute_data: *mut zend_execute_data,
@@ -6265,12 +6301,13 @@ pub fn php_snmp_write_property(
         as *mut zval;
     }
 }
-unsafe fn php_snmp_has_property(
+fn php_snmp_has_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -6326,19 +6363,23 @@ unsafe fn php_snmp_has_property(
         ret = zend_std_has_property(object, name, has_set_exists, cache_slot);
     }
     return ret;
+    }
 }
-unsafe fn php_snmp_get_gc(
+fn php_snmp_get_gc(
     mut object: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_data_count: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     *gc_data = ::core::ptr::null_mut::<zval>();
     *gc_data_count = 0 as ::core::ffi::c_int;
     return zend_std_get_properties(object);
+    }
 }
-unsafe fn php_snmp_get_properties(
+fn php_snmp_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
+    unsafe {
     let mut obj: *mut php_snmp_object = ::core::ptr::null_mut::<php_snmp_object>();
     let mut hnd: *mut php_snmp_prop_handler = ::core::ptr::null_mut::<
         php_snmp_prop_handler,
@@ -6383,13 +6424,15 @@ unsafe fn php_snmp_get_properties(
         _p = _p.offset(1);
     }
     return (*obj).zo.properties;
+    }
 }
-unsafe fn php_snmp_get_property_ptr_ptr(
+fn php_snmp_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     let mut hnd: *mut php_snmp_prop_handler = zend_hash_find_ptr(
         php_snmp_properties.as_ptr(),
         name as *mut zend_string,
@@ -6407,11 +6450,13 @@ unsafe fn php_snmp_get_property_ptr_ptr(
         *fresh8 = *fresh7;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-unsafe fn php_snmp_read_info(
+fn php_snmp_read_info(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -6462,11 +6507,13 @@ unsafe fn php_snmp_read_info(
         &raw mut val,
     );
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_read_max_oids(
+fn php_snmp_read_max_oids(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*snmp_object).max_oids > 0 as ::core::ffi::c_int {
         let mut __z: *mut zval = retval;
         (*__z).value.lval = (*snmp_object).max_oids as zend_long;
@@ -6475,71 +6522,85 @@ unsafe fn php_snmp_read_max_oids(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_read_oid_increasing_check(
+fn php_snmp_read_oid_increasing_check(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*snmp_object).oid_increasing_check) {
         IS_TRUE
     } else {
         IS_FALSE
     }) as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_read_quick_print(
+fn php_snmp_read_quick_print(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*snmp_object).quick_print) {
         IS_TRUE
     } else {
         IS_FALSE
     }) as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_read_enum_print(
+fn php_snmp_read_enum_print(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*retval).u1.type_info = (if php_zend_type_core::value_is_nonzero((*snmp_object).enum_print) {
         IS_TRUE
     } else {
         IS_FALSE
     }) as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_read_valueretrieval(
+fn php_snmp_read_valueretrieval(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut __z: *mut zval = retval;
     (*__z).value.lval = (*snmp_object).valueretrieval as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_read_oid_output_format(
+fn php_snmp_read_oid_output_format(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut __z: *mut zval = retval;
     (*__z).value.lval = (*snmp_object).oid_output_format as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_read_exceptions_enabled(
+fn php_snmp_read_exceptions_enabled(
     mut snmp_object: *mut php_snmp_object,
     mut retval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut __z: *mut zval = retval;
     (*__z).value.lval = (*snmp_object).exceptions_enabled as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_write_max_oids(
+fn php_snmp_write_max_oids(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut lval: zend_long = 0;
     if zval_get_type(newval) as ::core::ffi::c_int == IS_NULL {
         (*snmp_object).max_oids = 0 as ::core::ffi::c_int;
@@ -6555,11 +6616,13 @@ unsafe fn php_snmp_write_max_oids(
     }
     (*snmp_object).max_oids = lval as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_write_valueretrieval(
+fn php_snmp_write_valueretrieval(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut lval: zend_long = zval_get_long(newval);
     if php_zend_type_core::value_is_nonnegative(lval)
         && lval
@@ -6574,11 +6637,13 @@ unsafe fn php_snmp_write_valueretrieval(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_write_quick_print(
+fn php_snmp_write_quick_print(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ztmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -6603,11 +6668,13 @@ unsafe fn php_snmp_write_quick_print(
         0 as ::core::ffi::c_int
     };
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_write_enum_print(
+fn php_snmp_write_enum_print(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ztmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -6631,11 +6698,13 @@ unsafe fn php_snmp_write_enum_print(
         0 as ::core::ffi::c_int
     };
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_write_oid_increasing_check(
+fn php_snmp_write_oid_increasing_check(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ztmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -6660,11 +6729,13 @@ unsafe fn php_snmp_write_oid_increasing_check(
         0 as ::core::ffi::c_int
     };
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_snmp_write_oid_output_format(
+fn php_snmp_write_oid_output_format(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut lval: zend_long = zval_get_long(newval);
     match lval {
         1 | 2 | 3 | 4 | 5 | 6 => {
@@ -6679,21 +6750,26 @@ unsafe fn php_snmp_write_oid_output_format(
             return FAILURE as ::core::ffi::c_int;
         }
     };
+    }
 }
-unsafe fn php_snmp_write_exceptions_enabled(
+fn php_snmp_write_exceptions_enabled(
     mut snmp_object: *mut php_snmp_object,
     mut newval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
     (*snmp_object).exceptions_enabled = zval_get_long(newval) as ::core::ffi::c_int;
     return ret;
+    }
 }
-unsafe fn free_php_snmp_properties(mut el: *mut zval) {
+fn free_php_snmp_properties(mut el: *mut zval) {
+    unsafe {
     if true {
         free((*el).value.ptr);
     } else {
         _efree((*el).value.ptr);
     };
+    }
 }
 pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_prop_handler; 9]> = php_zend_helpers::SyncStatic([
         _ptp_snmp_prop_handler {
@@ -11776,7 +11852,8 @@ static class_SNMP_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 10
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_snmp_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_snmp_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"SNMP_OID_OUTPUT_SUFFIX\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
@@ -11945,8 +12022,10 @@ unsafe fn register_snmp_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_SNMP() -> *mut zend_class_entry {
+fn register_class_SNMP() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -12661,10 +12740,12 @@ unsafe fn register_class_SNMP() -> *mut zend_class_entry {
     );
     zend_string_release(property_exceptions_enabled_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_SNMPException(
+fn register_class_SNMPException(
     mut class_entry_RuntimeException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -12822,6 +12903,7 @@ unsafe fn register_class_SNMPException(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

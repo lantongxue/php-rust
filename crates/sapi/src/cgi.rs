@@ -60,13 +60,15 @@ struct UserConfigCacheEntry {
 }
 
 /// user_config_cache_entry_dtor (cgi_main.c:181-188).
-unsafe fn user_config_cache_entry_dtor(el: *mut crate::zend_hash::zval) {
+fn user_config_cache_entry_dtor(el: *mut crate::zend_hash::zval) {
+    unsafe {
     let entry = (*el).value.ptr as *mut UserConfigCacheEntry;
     crate::zend_hash::zend_hash_destroy(std::mem::transmute(
         (*entry).user_config,
     ));
     libc::free((*entry).user_config as *mut c_void);
     libc::free(entry as *mut c_void);
+    }
 }
 
 /// php_cgi_globals_ctor (cgi_main.c:1586-1600): the defaults are
@@ -351,11 +353,13 @@ pub fn redirect_status_env() -> *mut c_char {
 }
 
 /// PHPWRITE_H (main/php_output.h:159): unbuffered output write.
-unsafe fn phpwrite_h(bytes: &[u8]) {
+fn phpwrite_h(bytes: &[u8]) {
+    unsafe {
     crate::main_output::php_output_write_unbuffered(
         bytes.as_ptr() as *const c_char,
         bytes.len(),
     );
+    }
 }
 
 /// Reason phrases (main/http_status_codes.h http_status_map);
@@ -620,10 +624,11 @@ pub fn sapi_cgi_getenv(
 
 /// _sapi_cgi_putenv (cgi_main.c:576-603, HAVE_SETENV +
 /// HAVE_UNSETENV): setenv/unsetenv, return getenv(name).
-unsafe fn sapi_cgi_putenv(
+fn sapi_cgi_putenv(
     name: *const c_char,
     value: Option<*const c_char>,
 ) -> *mut c_char {
+    unsafe {
     match value {
         Some(v) => {
             libc::setenv(name, v, 1);
@@ -633,6 +638,7 @@ unsafe fn sapi_cgi_putenv(
         }
     }
     libc::getenv(name)
+    }
 }
 
 /// sapi_cgi_read_cookies (cgi_main.c:605-608).
@@ -689,9 +695,10 @@ static mut ORIG_IMPORT_ENV: Option<
 /// cgi_php_import_environment_variables (cgi_main.c:625-647,
 /// non-FastCGI arm): with 'E' in variables_order, $_SERVER gets
 /// a dup of the already-built $_ENV instead of a second import.
-unsafe fn cgi_import_environment_variables(
+fn cgi_import_environment_variables(
     array_ptr: *mut crate::main_variables::zval,
 ) {
+    unsafe {
     let pg = crate::main_main::core_globals.as_ptr();
     let order = (*pg).variables_order;
     if crate::zend_type_core::ptr_is_present(order.is_null()) {
@@ -747,18 +754,20 @@ unsafe fn cgi_import_environment_variables(
             std::mem::transmute(array_ptr),
         );
     }
+    }
 }
 
 /// cgi_php_load_env_var (cgi_main.c:655-664): register one
 /// FastCGI param into $_ENV/$_SERVER through the input filter
 /// (PARSE_ENV=4 when the target is $_ENV, else PARSE_SERVER=5; main/php_variables.h).
-unsafe fn cgi_php_load_env_var(
+fn cgi_php_load_env_var(
     var: *const c_char,
     var_len: u32,
     val: *mut c_char,
     _val_len: u32,
     arg: *mut c_void,
 ) {
+    unsafe {
     let array_ptr = arg as *mut crate::main_variables::zval;
     let pg = crate::main_main::core_globals.as_ptr();
     let env_zval = (&raw mut (*pg).http_globals
@@ -795,6 +804,7 @@ unsafe fn cgi_php_load_env_var(
             new_val_len,
             array_ptr,
         );
+    }
     }
 }
 
@@ -894,10 +904,11 @@ pub fn sapi_cgi_register_variables(
 /// php_cgi_ini_activate_user_config (cgi_main.c:782-863): the
 /// .user.ini scan from DOCUMENT_ROOT down to the script dir,
 /// cached per directory with user_ini_cache_ttl expiry.
-unsafe fn php_cgi_ini_activate_user_config(
+fn php_cgi_ini_activate_user_config(
     path: &[u8],
     doc_root: &[u8],
 ) {
+    unsafe {
     let request_time =
         crate::zend_alloc_shim::sapi_get_request_time() as libc::time_t;
     // Find or create the cache entry keyed by path.
@@ -1002,6 +1013,7 @@ unsafe fn php_cgi_ini_activate_user_config(
         2,
         4,
     );
+    }
 }
 
 /// sapi_cgi_activate (cgi_main.c:865-940): per-host config,
@@ -1161,11 +1173,12 @@ fn is_valid_path(path: *const c_char) -> bool {
 /// CGI_GETENV (cgi_main.c:1083-1086): the FastCGI params when
 /// the request carries an env, the process environment
 /// otherwise. `name` is NUL-terminated.
-unsafe fn getenv_c(
+fn getenv_c(
     request: *mut crate::main_fastcgi::fcgi_request,
     has_env: bool,
     name: &[u8],
 ) -> *mut c_char {
+    unsafe {
     if has_env {
         crate::main_fastcgi::fcgi_getenv(
             request,
@@ -1175,15 +1188,17 @@ unsafe fn getenv_c(
     } else {
         libc::getenv(name.as_ptr() as *const c_char)
     }
+    }
 }
 
 /// CGI_PUTENV (cgi_main.c:1088-1091).
-unsafe fn putenv_c(
+fn putenv_c(
     request: *mut crate::main_fastcgi::fcgi_request,
     has_env: bool,
     name: &[u8],
     value: Option<*const c_char>,
 ) -> *mut c_char {
+    unsafe {
     // CGI_PUTENV(name, NULL) unsets (cgi_main.c _sapi_cgi_putenv
     // with a NULL value); callers pass env pointers that may be
     // NULL (e.g. SCRIPT_NAME unset in 009.phpt).
@@ -1197,6 +1212,7 @@ unsafe fn putenv_c(
         )
     } else {
         sapi_cgi_putenv(name.as_ptr() as *const c_char, value)
+    }
     }
 }
 

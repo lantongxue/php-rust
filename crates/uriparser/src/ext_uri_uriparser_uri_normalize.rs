@@ -204,10 +204,11 @@ pub fn uriPreventLeakageA(
     }
 }
 #[inline]
-unsafe fn uriContainsUppercaseLettersA(
+fn uriContainsUppercaseLettersA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_present(first.is_null()) && php_zend_type_core::ptr_is_present(afterLast.is_null()) && afterLast > first {
         let mut i: *const ::core::ffi::c_char = first;
         while i < afterLast {
@@ -220,12 +221,14 @@ unsafe fn uriContainsUppercaseLettersA(
         }
     }
     return URI_FALSE;
+    }
 }
 #[inline]
-unsafe fn uriContainsUglyPercentEncodingA(
+fn uriContainsUglyPercentEncodingA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
+    unsafe {
     if php_zend_type_core::ptr_is_present(first.is_null()) && php_zend_type_core::ptr_is_present(afterLast.is_null()) && afterLast > first {
         let mut i: *const ::core::ffi::c_char = first;
         while i.offset(2 as ::core::ffi::c_int as isize) < afterLast {
@@ -260,12 +263,14 @@ unsafe fn uriContainsUglyPercentEncodingA(
         }
     }
     return URI_FALSE;
+    }
 }
 #[inline]
-unsafe fn uriLowercaseInplaceA(
+fn uriLowercaseInplaceA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(first.is_null()) && php_zend_type_core::ptr_is_present(afterLast.is_null()) && afterLast > first {
         let mut i: *mut ::core::ffi::c_char = first as *mut ::core::ffi::c_char;
         let lowerUpperDiff: ::core::ffi::c_int = 'a' as i32 - 'A' as i32;
@@ -278,12 +283,14 @@ unsafe fn uriLowercaseInplaceA(
             i = i.offset(1);
         }
     }
+    }
 }
 #[inline]
-unsafe fn uriLowercaseInplaceExceptPercentEncodingA(
+fn uriLowercaseInplaceExceptPercentEncodingA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(first.is_null()) && php_zend_type_core::ptr_is_present(afterLast.is_null()) && afterLast > first {
         let mut i: *mut ::core::ffi::c_char = first as *mut ::core::ffi::c_char;
         let lowerUpperDiff: ::core::ffi::c_int = 'a' as i32 - 'A' as i32;
@@ -303,13 +310,15 @@ unsafe fn uriLowercaseInplaceExceptPercentEncodingA(
             i = i.offset(1);
         }
     }
+    }
 }
 #[inline]
-unsafe fn uriLowercaseMallocA(
+fn uriLowercaseMallocA(
     mut first: *mut *const ::core::ffi::c_char,
     mut afterLast: *mut *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let lowerUpperDiff: ::core::ffi::c_int = 'a' as i32 - 'A' as i32;
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -356,14 +365,16 @@ unsafe fn uriLowercaseMallocA(
     *first = buffer;
     *afterLast = buffer.offset(lenInChars as isize);
     return URI_TRUE;
+    }
 }
 #[inline]
-unsafe fn uriFixPercentEncodingEngineA(
+fn uriFixPercentEncodingEngineA(
     mut inFirst: *const ::core::ffi::c_char,
     mut inAfterLast: *const ::core::ffi::c_char,
     mut outFirst: *const ::core::ffi::c_char,
     mut outAfterLast: *mut *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut write: *mut ::core::ffi::c_char = outFirst as *mut ::core::ffi::c_char;
     let lenInChars: size_t = inAfterLast.offset_from(inFirst) as ::core::ffi::c_long
         as size_t;
@@ -411,23 +422,27 @@ unsafe fn uriFixPercentEncodingEngineA(
         i = i.wrapping_add(1);
     }
     *outAfterLast = write;
+    }
 }
 #[inline]
-unsafe fn uriFixPercentEncodingInplaceA(
+fn uriFixPercentEncodingInplaceA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *mut *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) || php_zend_type_core::ptr_is_absent((*afterLast).is_null()) {
         return;
     }
     uriFixPercentEncodingEngineA(first, *afterLast, first, afterLast);
+    }
 }
 #[inline]
-unsafe fn uriFixPercentEncodingMallocA(
+fn uriFixPercentEncodingMallocA(
     mut first: *mut *const ::core::ffi::c_char,
     mut afterLast: *mut *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -461,14 +476,16 @@ unsafe fn uriFixPercentEncodingMallocA(
     uriFixPercentEncodingEngineA(*first, *afterLast, buffer, afterLast);
     *first = buffer;
     return URI_TRUE;
+    }
 }
 #[inline]
-unsafe fn uriMakeRangeOwnerA(
+fn uriMakeRangeOwnerA(
     mut revertMask: *mut ::core::ffi::c_uint,
     mut maskTest: ::core::ffi::c_uint,
     mut range: *mut UriTextRangeA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if *revertMask & maskTest == 0 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*range).first.is_null())
         && php_zend_type_core::ptr_is_present((*range).afterLast.is_null()) && (*range).afterLast > (*range).first
     {
@@ -478,13 +495,15 @@ unsafe fn uriMakeRangeOwnerA(
         *revertMask |= maskTest;
     }
     return URI_TRUE;
+    }
 }
 #[inline]
-unsafe fn uriMakeOwnerEngineA(
+fn uriMakeOwnerEngineA(
     mut uri: *mut UriUriA,
     mut revertMask: *mut ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut walker: *mut UriPathSegmentA = (*uri).pathHead;
     if uriMakeRangeOwnerA(
         revertMask,
@@ -610,6 +629,7 @@ unsafe fn uriMakeOwnerEngineA(
         return URI_FALSE;
     }
     return URI_TRUE;
+    }
 }
 
 
@@ -634,10 +654,11 @@ pub fn uriNormalizeSyntaxExMmA(
     }
 }
 
-unsafe fn uriPastLeadingZerosA(
+fn uriPastLeadingZerosA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut remainderFirst: *const ::core::ffi::c_char = first;
     while remainderFirst < afterLast
         && *remainderFirst.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -649,11 +670,13 @@ unsafe fn uriPastLeadingZerosA(
         remainderFirst = remainderFirst.wrapping_offset(-1);
     }
     return remainderFirst;
+    }
 }
-unsafe fn uriDropLeadingZerosInplaceA(
+fn uriDropLeadingZerosInplaceA(
     mut first: *mut ::core::ffi::c_char,
     mut afterLast: *mut *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if first == *afterLast as *mut ::core::ffi::c_char {
         return;
     }
@@ -670,24 +693,28 @@ unsafe fn uriDropLeadingZerosInplaceA(
         *first.offset(remainderLen as isize) = '\0' as i32 as ::core::ffi::c_char;
         *afterLast = first.offset(remainderLen as isize);
     }
+    }
 }
-unsafe fn uriAdvancePastLeadingZerosA(
+fn uriAdvancePastLeadingZerosA(
     mut first: *mut *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if *first == afterLast {
         return;
     }
     let remainderFirst: *const ::core::ffi::c_char = uriPastLeadingZerosA(*first, afterLast) as *const ::core::ffi::c_char;
     *first = remainderFirst;
+    }
 }
 #[inline]
-unsafe fn uriNormalizeSyntaxEngineA(
+fn uriNormalizeSyntaxEngineA(
     mut uri: *mut UriUriA,
     mut inMask: ::core::ffi::c_uint,
     mut outMask: *mut ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut revertMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
         as ::core::ffi::c_uint;
     php_zend_type_core::ptr_is_absent(outMask.is_null());
@@ -1010,6 +1037,7 @@ unsafe fn uriNormalizeSyntaxEngineA(
         (*uri).owner = URI_TRUE as UriBool;
     }
     return URI_SUCCESS;
+    }
 }
 pub fn uriMakeOwnerMmA(
     mut uri: *mut UriUriA,
@@ -1175,12 +1203,13 @@ pub fn uriPreventLeakageW(
 
 
 #[inline]
-unsafe fn uriMakeRangeOwnerW(
+fn uriMakeRangeOwnerW(
     mut revertMask: *mut ::core::ffi::c_uint,
     mut maskTest: ::core::ffi::c_uint,
     mut range: *mut UriTextRangeW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if *revertMask & maskTest == 0 as ::core::ffi::c_uint && php_zend_type_core::ptr_is_present((*range).first.is_null())
         && php_zend_type_core::ptr_is_present((*range).afterLast.is_null()) && (*range).afterLast > (*range).first
     {
@@ -1190,13 +1219,15 @@ unsafe fn uriMakeRangeOwnerW(
         *revertMask |= maskTest;
     }
     return URI_TRUE;
+    }
 }
 #[inline]
-unsafe fn uriMakeOwnerEngineW(
+fn uriMakeOwnerEngineW(
     mut uri: *mut UriUriW,
     mut revertMask: *mut ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut walker: *mut UriPathSegmentW = (*uri).pathHead;
     if uriMakeRangeOwnerW(
         revertMask,
@@ -1322,6 +1353,7 @@ unsafe fn uriMakeOwnerEngineW(
         return URI_FALSE;
     }
     return URI_TRUE;
+    }
 }
 
 

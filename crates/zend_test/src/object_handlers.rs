@@ -337,12 +337,13 @@ use php_zend_helpers::zend_parse_arg_long;
 use php_zend_helpers::zend_parse_arg_double;
 
 #[inline(always)]
-unsafe fn zend_parse_arg_number(
+fn zend_parse_arg_number(
     mut arg: *mut zval,
     mut dest: *mut *mut zval,
     mut check_null: bool,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     if (zval_get_type(arg) as ::core::ffi::c_int == 4 as ::core::ffi::c_int
         || zval_get_type(arg) as ::core::ffi::c_int == 5 as ::core::ffi::c_int)
     {
@@ -355,6 +356,7 @@ unsafe fn zend_parse_arg_number(
         return zend_parse_arg_number_slow(arg, dest, arg_num)
     }
     return true;
+    }
 }
 use php_zend_helpers::zend_string_falloc;
 
@@ -702,7 +704,8 @@ static class_VmInterruptComparable_methods: php_zend_helpers::SyncStatic<[zend_f
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_DoOperationNoCast() -> *mut zend_class_entry {
+fn register_class_DoOperationNoCast() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -885,8 +888,10 @@ unsafe fn register_class_DoOperationNoCast() -> *mut zend_class_entry {
     );
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_LongCastableNoOperations() -> *mut zend_class_entry {
+fn register_class_LongCastableNoOperations() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1069,8 +1074,10 @@ unsafe fn register_class_LongCastableNoOperations() -> *mut zend_class_entry {
     );
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_FloatCastableNoOperations() -> *mut zend_class_entry {
+fn register_class_FloatCastableNoOperations() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1255,8 +1262,10 @@ unsafe fn register_class_FloatCastableNoOperations() -> *mut zend_class_entry {
     );
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_NumericCastableNoOperations() -> *mut zend_class_entry {
+fn register_class_NumericCastableNoOperations() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1442,8 +1451,10 @@ unsafe fn register_class_NumericCastableNoOperations() -> *mut zend_class_entry 
     );
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_VmInterruptComparable() -> *mut zend_class_entry {
+fn register_class_VmInterruptComparable() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1626,8 +1637,10 @@ unsafe fn register_class_VmInterruptComparable() -> *mut zend_class_entry {
     );
     zend_string_release(property_val_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_DimensionHandlersNoArrayAccess() -> *mut zend_class_entry {
+fn register_class_DimensionHandlersNoArrayAccess() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1993,6 +2006,7 @@ unsafe fn register_class_DimensionHandlersNoArrayAccess() -> *mut zend_class_ent
     );
     zend_string_release(property_offset_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
@@ -2036,10 +2050,11 @@ static donc_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = 
     compare: None,
     get_properties_for: None,
 });
-unsafe fn donc_object_create_ex(
+fn donc_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
     (*obj).handlers = donc_object_handlers.as_ptr();
@@ -2048,23 +2063,29 @@ unsafe fn donc_object_create_ex(
     (*__z).value.lval = l;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return obj;
+    }
 }
-unsafe fn donc_object_create(
+fn donc_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return donc_object_create_ex(ce, 0 as zend_long);
+    }
 }
 #[inline]
-unsafe fn donc_create(mut target: *mut zval, mut l: zend_long) {
+fn donc_create(mut target: *mut zval, mut l: zend_long) {
+    unsafe {
     let mut __z: *mut zval = target;
     (*__z).value.obj = donc_object_create_ex(donc_ce.get(), l) as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-unsafe fn donc_add(
+fn donc_add(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
+    unsafe {
     let mut val_1: zend_long = 0;
     let mut val_2: zend_long = 0;
     if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT
@@ -2090,12 +2111,14 @@ unsafe fn donc_add(
         val_2 = zval_get_long(op2);
     }
     donc_create(result, val_1 + val_2);
+    }
 }
-unsafe fn donc_mul(
+fn donc_mul(
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) {
+    unsafe {
     let mut val_1: zend_long = 0;
     let mut val_2: zend_long = 0;
     if zval_get_type(op1) as ::core::ffi::c_int == IS_OBJECT
@@ -2121,13 +2144,15 @@ unsafe fn donc_mul(
         val_2 = zval_get_long(op2);
     }
     donc_create(result, val_1 * val_2);
+    }
 }
-unsafe fn donc_do_operation(
+fn donc_do_operation(
     mut opcode: zend_uchar,
     mut result: *mut zval,
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut op1_copy: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2172,6 +2197,7 @@ unsafe fn donc_do_operation(
         zval_ptr_dtor(op1 as *mut zval);
     }
     return status;
+    }
 }
 fn zim_DoOperationNoCast___construct(
     mut execute_data: *mut zend_execute_data,
@@ -2286,10 +2312,11 @@ static long_castable_no_operation_object_handlers: php_zend_helpers::SyncCell<ze
     compare: None,
     get_properties_for: None,
 });
-unsafe fn long_castable_no_operation_object_create_ex(
+fn long_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
     (*obj).handlers = long_castable_no_operation_object_handlers.as_ptr();
@@ -2298,17 +2325,21 @@ unsafe fn long_castable_no_operation_object_create_ex(
     (*__z).value.lval = l;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return obj;
+    }
 }
-unsafe fn long_castable_no_operation_object_create(
+fn long_castable_no_operation_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return long_castable_no_operation_object_create_ex(ce, 0 as zend_long);
+    }
 }
-unsafe fn long_castable_no_operation_cast_object(
+fn long_castable_no_operation_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == IS_LONG {
         let mut _z1: *mut zval = result;
         let mut _z2: *const zval = (&raw mut (*obj).properties_table as *mut zval)
@@ -2323,6 +2354,7 @@ unsafe fn long_castable_no_operation_cast_object(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 use self::zim_DoOperationNoCast___construct as zim_LongCastableNoOperations___construct;
 static float_castable_no_operation_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
@@ -2356,10 +2388,11 @@ static float_castable_no_operation_object_handlers: php_zend_helpers::SyncCell<z
     compare: None,
     get_properties_for: None,
 });
-unsafe fn float_castable_no_operation_object_create_ex(
+fn float_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut d: ::core::ffi::c_double,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
     (*obj).handlers = float_castable_no_operation_object_handlers.as_ptr();
@@ -2368,17 +2401,21 @@ unsafe fn float_castable_no_operation_object_create_ex(
     (*__z).value.dval = d;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
     return obj;
+    }
 }
-unsafe fn float_castable_no_operation_object_create(
+fn float_castable_no_operation_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return float_castable_no_operation_object_create_ex(ce, 0.0f64);
+    }
 }
-unsafe fn float_castable_no_operation_cast_object(
+fn float_castable_no_operation_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == IS_DOUBLE {
         let mut _z1: *mut zval = result;
         let mut _z2: *const zval = (&raw mut (*obj).properties_table as *mut zval)
@@ -2393,6 +2430,7 @@ unsafe fn float_castable_no_operation_cast_object(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 fn zim_FloatCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
@@ -2507,10 +2545,11 @@ static numeric_castable_no_operation_object_handlers: php_zend_helpers::SyncCell
     compare: None,
     get_properties_for: None,
 });
-unsafe fn numeric_castable_no_operation_object_create_ex(
+fn numeric_castable_no_operation_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut n: *const zval,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
     (*obj).handlers = numeric_castable_no_operation_object_handlers.as_ptr();
@@ -2525,10 +2564,12 @@ unsafe fn numeric_castable_no_operation_object_create_ex(
         zend_gc_addref(&mut (*_gc).gc);
     }
     return obj;
+    }
 }
-unsafe fn numeric_castable_no_operation_object_create(
+fn numeric_castable_no_operation_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2538,12 +2579,14 @@ unsafe fn numeric_castable_no_operation_object_create(
     (*__z).value.lval = 0 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return numeric_castable_no_operation_object_create_ex(ce, &raw mut tmp);
+    }
 }
-unsafe fn numeric_castable_no_operation_cast_object(
+fn numeric_castable_no_operation_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == _IS_NUMBER {
         let mut _z1: *mut zval = result;
         let mut _z2: *const zval = (&raw mut (*obj).properties_table as *mut zval)
@@ -2558,6 +2601,7 @@ unsafe fn numeric_castable_no_operation_cast_object(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
 fn zim_NumericCastableNoOperations___construct(
     mut execute_data: *mut zend_execute_data,
@@ -2677,10 +2721,11 @@ static vm_interrupt_comparable_object_handlers: php_zend_helpers::SyncCell<zend_
     compare: None,
     get_properties_for: None,
 });
-unsafe fn vm_interrupt_comparable_object_create_ex(
+fn vm_interrupt_comparable_object_create_ex(
     mut ce: *mut zend_class_entry,
     mut l: zend_long,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut zend_object = zend_objects_new(ce);
     object_properties_init(obj, ce);
     (*obj).handlers = vm_interrupt_comparable_object_handlers.as_ptr();
@@ -2689,16 +2734,20 @@ unsafe fn vm_interrupt_comparable_object_create_ex(
     (*__z).value.lval = l;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return obj;
+    }
 }
-unsafe fn vm_interrupt_comparable_object_create(
+fn vm_interrupt_comparable_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return vm_interrupt_comparable_object_create_ex(ce, 0 as zend_long);
+    }
 }
-unsafe fn vm_interrupt_comparable_compare(
+fn vm_interrupt_comparable_compare(
     mut op1: *mut zval,
     mut op2: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int != IS_OBJECT
         || zval_get_type(op2) as ::core::ffi::c_int != IS_OBJECT
         || (*(*(*op1).value.obj).handlers).compare
@@ -2730,6 +2779,7 @@ unsafe fn vm_interrupt_comparable_compare(
     } else {
         1 as ::core::ffi::c_int
     };
+    }
 }
 use self::zim_DoOperationNoCast___construct as zim_VmInterruptComparable___construct;
 static dimension_handlers_no_ArrayAccess_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
@@ -2763,19 +2813,22 @@ static dimension_handlers_no_ArrayAccess_object_handlers: php_zend_helpers::Sync
     compare: None,
     get_properties_for: None,
 });
-unsafe fn dimension_handlers_no_ArrayAccess_object_create(
+fn dimension_handlers_no_ArrayAccess_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut object: *mut zend_object = zend_objects_new(ce);
     object_properties_init(object, ce);
     (*object).handlers = dimension_handlers_no_ArrayAccess_object_handlers.as_ptr();
     return object;
+    }
 }
-unsafe fn dimension_common_helper(
+fn dimension_common_helper(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut prop_access_type: ::core::ffi::c_int,
 ) {
+    unsafe {
     (*(&raw mut (*object).properties_table as *mut zval)
         .offset(prop_access_type as isize))
         .u1
@@ -2797,13 +2850,15 @@ unsafe fn dimension_common_helper(
             zend_gc_addref(&mut (*_gc).gc);
         }
     }
+    }
 }
-unsafe fn dimension_handlers_no_ArrayAccess_read_dimension(
+fn dimension_handlers_no_ArrayAccess_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     dimension_common_helper(object, offset, 0 as ::core::ffi::c_int);
     let mut __z: *mut zval = (&raw mut (*object).properties_table as *mut zval)
         .offset(4 as ::core::ffi::c_int as isize) as *mut zval;
@@ -2812,31 +2867,38 @@ unsafe fn dimension_handlers_no_ArrayAccess_read_dimension(
     (*rv).u1.type_info = (if true { IS_TRUE } else { IS_FALSE })
         as uint32_t;
     return rv;
+    }
 }
-unsafe fn dimension_handlers_no_ArrayAccess_write_dimension(
+fn dimension_handlers_no_ArrayAccess_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
+    unsafe {
     dimension_common_helper(object, offset, 1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn dimension_handlers_no_ArrayAccess_has_dimension(
+fn dimension_handlers_no_ArrayAccess_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut __z: *mut zval = (&raw mut (*object).properties_table as *mut zval)
         .offset(6 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z).value.lval = check_empty as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     dimension_common_helper(object, offset, 2 as ::core::ffi::c_int);
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn dimension_handlers_no_ArrayAccess_unset_dimension(
+fn dimension_handlers_no_ArrayAccess_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
+    unsafe {
     dimension_common_helper(object, offset, 3 as ::core::ffi::c_int);
+    }
 }
 pub fn zend_test_object_handlers_init() {
     unsafe {

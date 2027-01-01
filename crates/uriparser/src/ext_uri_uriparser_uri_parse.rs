@@ -78,31 +78,36 @@ pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 #[inline]
-unsafe fn uriStopSyntaxA(
+fn uriStopSyntaxA(
     mut state: *mut UriParserStateA,
     mut errorPos: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     uriFreeUriMembersMmA((*state).uri, memory);
     (*state).errorPos = errorPos;
     (*state).errorCode = URI_ERROR_SYNTAX;
+    }
 }
 #[inline]
-unsafe fn uriStopMallocA(
+fn uriStopMallocA(
     mut state: *mut UriParserStateA,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     uriFreeUriMembersMmA((*state).uri, memory);
     (*state).errorPos = ::core::ptr::null::<::core::ffi::c_char>();
     (*state).errorCode = URI_ERROR_MALLOC;
+    }
 }
 #[inline]
-unsafe fn uriParseAuthorityA(
+fn uriParseAuthorityA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         (*(*state).uri).hostText.first = *uriSafeToPointToA;
         (*(*state).uri).hostText.afterLast = *uriSafeToPointToA;
@@ -138,13 +143,15 @@ unsafe fn uriParseAuthorityA(
             return first;
         }
     };
+    }
 }
 #[inline]
-unsafe fn uriParseAuthorityTwoA(
+fn uriParseAuthorityTwoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -161,11 +168,13 @@ unsafe fn uriParseAuthorityTwoA(
         }
         _ => return first,
     };
+    }
 }
-unsafe fn uriParseHexZeroA(
+fn uriParseHexZeroA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -180,14 +189,16 @@ unsafe fn uriParseHexZeroA(
         first = first.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     return first;
+    }
 }
 #[inline]
-unsafe fn uriParseHierPartA(
+fn uriParseHierPartA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -210,13 +221,15 @@ unsafe fn uriParseHierPartA(
         }
         _ => return first,
     };
+    }
 }
-unsafe fn uriParseIpFutLoopA(
+fn uriParseIpFutLoopA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let originalFirst: *const ::core::ffi::c_char = first;
     while first < afterLast {
         match *first as ::core::ffi::c_int {
@@ -237,13 +250,15 @@ unsafe fn uriParseIpFutLoopA(
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     return first;
+    }
 }
-unsafe fn uriParseIpFutureA(
+fn uriParseIpFutureA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxA(state, afterLast, memory);
         return ::core::ptr::null::<::core::ffi::c_char>();
@@ -294,14 +309,16 @@ unsafe fn uriParseIpFutureA(
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
     };
+    }
 }
 #[inline]
-unsafe fn uriParseIpLit2A(
+fn uriParseIpLit2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxA(state, afterLast, memory);
         return ::core::ptr::null::<::core::ffi::c_char>();
@@ -348,13 +365,15 @@ unsafe fn uriParseIpLit2A(
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
     };
+    }
 }
-unsafe fn uriParseIPv6address2A(
+fn uriParseIPv6address2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut zipperEver: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut quadsDone: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut digitCount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -774,13 +793,15 @@ unsafe fn uriParseIPv6address2A(
             }
         }
     };
+    }
 }
-unsafe fn uriParseMustBeSegmentNzNcA(
+fn uriParseMustBeSegmentNzNcA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     loop {
         if first >= afterLast {
             if uriPushPathSegmentA(state, (*(*state).uri).scheme.first, first, memory)
@@ -886,14 +907,16 @@ unsafe fn uriParseMustBeSegmentNzNcA(
             }
         }
     };
+    }
 }
 #[inline]
-unsafe fn uriParseOwnHostA(
+fn uriParseOwnHostA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         (*(*state).uri).hostText.afterLast = afterLast;
         return afterLast;
@@ -915,13 +938,15 @@ unsafe fn uriParseOwnHostA(
         }
         _ => return uriParseOwnHost2A(state, first, afterLast, memory),
     };
+    }
 }
 #[inline]
-unsafe fn uriOnExitOwnHost2A(
+fn uriOnExitOwnHost2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     (*(*state).uri).hostText.afterLast = first;
     (*(*state).uri).hostData.ip4 = (*memory)
         .malloc
@@ -951,13 +976,15 @@ unsafe fn uriOnExitOwnHost2A(
         (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
+    }
 }
-unsafe fn uriParseOwnHost2A(
+fn uriParseOwnHost2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     loop {
         if first >= afterLast {
             if uriOnExitOwnHost2A(state, first, memory) == 0 {
@@ -993,13 +1020,15 @@ unsafe fn uriParseOwnHost2A(
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     return uriParseAuthorityTwoA(state, first, afterLast);
+    }
 }
 #[inline]
-unsafe fn uriOnExitOwnHostUserInfoA(
+fn uriOnExitOwnHostUserInfoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     (*(*state).uri).hostText.first = (*(*state).uri).userInfo.first;
     (*(*state).uri).userInfo.first = ::core::ptr::null::<::core::ffi::c_char>();
     (*(*state).uri).hostText.afterLast = first;
@@ -1031,13 +1060,15 @@ unsafe fn uriOnExitOwnHostUserInfoA(
         (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
+    }
 }
-unsafe fn uriParseOwnHostUserInfoNzA(
+fn uriParseOwnHostUserInfoNzA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let originalFirst: *const ::core::ffi::c_char = first;
     while first < afterLast {
         match *first as ::core::ffi::c_int {
@@ -1098,13 +1129,15 @@ unsafe fn uriParseOwnHostUserInfoNzA(
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     return first;
+    }
 }
 #[inline]
-unsafe fn uriOnExitOwnPortUserInfoA(
+fn uriOnExitOwnPortUserInfoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     (*(*state).uri).hostText.first = (*(*state).uri).userInfo.first;
     (*(*state).uri).userInfo.first = ::core::ptr::null::<::core::ffi::c_char>();
     (*(*state).uri).portText.afterLast = first;
@@ -1136,13 +1169,15 @@ unsafe fn uriOnExitOwnPortUserInfoA(
         (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
+    }
 }
-unsafe fn uriParseOwnPortUserInfoA(
+fn uriParseOwnPortUserInfoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut afterPct: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1213,13 +1248,15 @@ unsafe fn uriParseOwnPortUserInfoA(
             }
         }
     };
+    }
 }
-unsafe fn uriParseOwnUserInfoA(
+fn uriParseOwnUserInfoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     loop {
         if first >= afterLast {
             uriStopSyntaxA(state, afterLast, memory);
@@ -1263,18 +1300,22 @@ unsafe fn uriParseOwnUserInfoA(
             }
         }
     };
+    }
 }
 #[inline]
-unsafe fn uriOnExitPartHelperTwoA(mut state: *mut UriParserStateA) {
+fn uriOnExitPartHelperTwoA(mut state: *mut UriParserStateA) {
+    unsafe {
     (*(*state).uri).absolutePath = URI_TRUE as UriBool;
+    }
 }
 #[inline]
-unsafe fn uriParsePartHelperTwoA(
+fn uriParsePartHelperTwoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         uriOnExitPartHelperTwoA(state);
         return afterLast;
@@ -1307,13 +1348,15 @@ unsafe fn uriParsePartHelperTwoA(
             return uriParsePathAbsNoLeadSlashA(state, first, afterLast, memory);
         }
     };
+    }
 }
-unsafe fn uriParsePathAbsEmptyA(
+fn uriParsePathAbsEmptyA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -1346,14 +1389,16 @@ unsafe fn uriParsePathAbsEmptyA(
         first = afterSegment;
     }
     return first;
+    }
 }
 #[inline]
-unsafe fn uriParsePathAbsNoLeadSlashA(
+fn uriParsePathAbsNoLeadSlashA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -1381,14 +1426,16 @@ unsafe fn uriParsePathAbsNoLeadSlashA(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParsePathRootlessA(
+fn uriParsePathRootlessA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let afterSegmentNz: *const ::core::ffi::c_char = uriParseSegmentNzA(
         state,
         first,
@@ -1402,13 +1449,15 @@ unsafe fn uriParsePathRootlessA(
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     return uriParseZeroMoreSlashSegsA(state, afterSegmentNz, afterLast, memory);
+    }
 }
-unsafe fn uriParsePcharA(
+fn uriParsePcharA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxA(state, afterLast, memory);
         return ::core::ptr::null::<::core::ffi::c_char>();
@@ -1426,13 +1475,15 @@ unsafe fn uriParsePcharA(
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
     };
+    }
 }
-unsafe fn uriParsePctEncodedA(
+fn uriParsePctEncodedA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxA(state, afterLast, memory);
         return ::core::ptr::null::<::core::ffi::c_char>();
@@ -1474,13 +1525,15 @@ unsafe fn uriParsePctEncodedA(
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
     };
+    }
 }
-unsafe fn uriParsePctSubUnresA(
+fn uriParsePctSubUnresA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxA(state, afterLast, memory);
         return ::core::ptr::null::<::core::ffi::c_char>();
@@ -1498,11 +1551,13 @@ unsafe fn uriParsePctSubUnresA(
             return ::core::ptr::null::<::core::ffi::c_char>();
         }
     };
+    }
 }
-unsafe fn uriParsePortA(
+fn uriParsePortA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -1516,13 +1571,15 @@ unsafe fn uriParsePortA(
         first = first.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     return first;
+    }
 }
-unsafe fn uriParseQueryFragA(
+fn uriParseQueryFragA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -1554,13 +1611,15 @@ unsafe fn uriParseQueryFragA(
         }
     }
     return first;
+    }
 }
-unsafe fn uriParseSegmentA(
+fn uriParseSegmentA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -1588,14 +1647,16 @@ unsafe fn uriParseSegmentA(
         first = afterPchar;
     }
     return first;
+    }
 }
 #[inline]
-unsafe fn uriParseSegmentNzA(
+fn uriParseSegmentNzA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let afterPchar: *const ::core::ffi::c_char = uriParsePcharA(
         state,
         first,
@@ -1606,25 +1667,29 @@ unsafe fn uriParseSegmentNzA(
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     return uriParseSegmentA(state, afterPchar, afterLast, memory);
+    }
 }
 #[inline]
-unsafe fn uriOnExitSegmentNzNcOrScheme2A(
+fn uriOnExitSegmentNzNcOrScheme2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if uriPushPathSegmentA(state, (*(*state).uri).scheme.first, first, memory) == 0 {
         return URI_FALSE;
     }
     (*(*state).uri).scheme.first = ::core::ptr::null::<::core::ffi::c_char>();
     return URI_TRUE;
+    }
 }
-unsafe fn uriParseSegmentNzNcOrScheme2A(
+fn uriParseSegmentNzNcOrScheme2A(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     loop {
         if first >= afterLast {
             if uriOnExitSegmentNzNcOrScheme2A(state, first, memory) == 0 {
@@ -1740,13 +1805,15 @@ unsafe fn uriParseSegmentNzNcOrScheme2A(
             }
         }
     };
+    }
 }
-unsafe fn uriParseUriReferenceA(
+fn uriParseUriReferenceA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -1800,14 +1867,16 @@ unsafe fn uriParseUriReferenceA(
         }
         _ => return uriParseUriTailA(state, first, afterLast, memory),
     };
+    }
 }
 #[inline]
-unsafe fn uriParseUriTailA(
+fn uriParseUriTailA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -1843,14 +1912,16 @@ unsafe fn uriParseUriTailA(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParseUriTailTwoA(
+fn uriParseUriTailTwoA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -1872,10 +1943,12 @@ unsafe fn uriParseUriTailTwoA(
         }
         _ => return first,
     };
+    }
 }
 use self::uriParsePathAbsEmptyA as uriParseZeroMoreSlashSegsA;
 #[inline]
-unsafe fn uriResetParserStateExceptUriA(mut state: *mut UriParserStateA) {
+fn uriResetParserStateExceptUriA(mut state: *mut UriParserStateA) {
+    unsafe {
     let uriBackup: *mut UriUriA = (*state).uri;
     memset(
         state as *mut ::core::ffi::c_void,
@@ -1883,14 +1956,16 @@ unsafe fn uriResetParserStateExceptUriA(mut state: *mut UriParserStateA) {
         ::core::mem::size_of::<UriParserStateA>() as size_t,
     );
     (*state).uri = uriBackup;
+    }
 }
 #[inline]
-unsafe fn uriPushPathSegmentA(
+fn uriPushPathSegmentA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut segment: *mut UriPathSegmentA = (*memory)
         .calloc
         .expect(
@@ -1918,14 +1993,16 @@ unsafe fn uriPushPathSegmentA(
         (*(*state).uri).pathTail = segment;
     }
     return URI_TRUE;
+    }
 }
 
-unsafe fn uriParseUriExMmA(
+fn uriParseUriExMmA(
     mut state: *mut UriParserStateA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut afterUriReference: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1957,6 +2034,7 @@ unsafe fn uriParseUriExMmA(
         return (*state).errorCode;
     }
     return URI_SUCCESS;
+    }
 }
 
 
@@ -2151,31 +2229,36 @@ pub fn uriFreeUriMembersMmA(
 
 
 #[inline]
-unsafe fn uriStopSyntaxW(
+fn uriStopSyntaxW(
     mut state: *mut UriParserStateW,
     mut errorPos: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     uriFreeUriMembersMmW((*state).uri, memory);
     (*state).errorPos = errorPos;
     (*state).errorCode = URI_ERROR_SYNTAX;
+    }
 }
 #[inline]
-unsafe fn uriStopMallocW(
+fn uriStopMallocW(
     mut state: *mut UriParserStateW,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     uriFreeUriMembersMmW((*state).uri, memory);
     (*state).errorPos = ::core::ptr::null::<wchar_t>();
     (*state).errorCode = URI_ERROR_MALLOC;
+    }
 }
 #[inline]
-unsafe fn uriParseAuthorityW(
+fn uriParseAuthorityW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         (*(*state).uri).hostText.first = uriSafeToPointToW;
         (*(*state).uri).hostText.afterLast = uriSafeToPointToW;
@@ -2211,13 +2294,15 @@ unsafe fn uriParseAuthorityW(
             return first;
         }
     };
+    }
 }
 #[inline]
-unsafe fn uriParseAuthorityTwoW(
+fn uriParseAuthorityTwoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -2234,11 +2319,13 @@ unsafe fn uriParseAuthorityTwoW(
         }
         _ => return first,
     };
+    }
 }
-unsafe fn uriParseHexZeroW(
+fn uriParseHexZeroW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -2253,14 +2340,16 @@ unsafe fn uriParseHexZeroW(
         first = first.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     return first;
+    }
 }
 #[inline]
-unsafe fn uriParseHierPartW(
+fn uriParseHierPartW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -2283,13 +2372,15 @@ unsafe fn uriParseHierPartW(
         }
         _ => return first,
     };
+    }
 }
-unsafe fn uriParseIpFutLoopW(
+fn uriParseIpFutLoopW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     let originalFirst: *const wchar_t = first;
     while first < afterLast {
         match *first {
@@ -2310,13 +2401,15 @@ unsafe fn uriParseIpFutLoopW(
         return ::core::ptr::null::<wchar_t>();
     }
     return first;
+    }
 }
-unsafe fn uriParseIpFutureW(
+fn uriParseIpFutureW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxW(state, afterLast, memory);
         return ::core::ptr::null::<wchar_t>();
@@ -2365,14 +2458,16 @@ unsafe fn uriParseIpFutureW(
             return ::core::ptr::null::<wchar_t>();
         }
     };
+    }
 }
 #[inline]
-unsafe fn uriParseIpLit2W(
+fn uriParseIpLit2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxW(state, afterLast, memory);
         return ::core::ptr::null::<wchar_t>();
@@ -2419,13 +2514,15 @@ unsafe fn uriParseIpLit2W(
             return ::core::ptr::null::<wchar_t>();
         }
     };
+    }
 }
-unsafe fn uriParseIPv6address2W(
+fn uriParseIPv6address2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     let mut zipperEver: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut quadsDone: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut digitCount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2844,13 +2941,15 @@ unsafe fn uriParseIPv6address2W(
             }
         }
     };
+    }
 }
-unsafe fn uriParseMustBeSegmentNzNcW(
+fn uriParseMustBeSegmentNzNcW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     loop {
         if first >= afterLast {
             if uriPushPathSegmentW(state, (*(*state).uri).scheme.first, first, memory)
@@ -2950,14 +3049,16 @@ unsafe fn uriParseMustBeSegmentNzNcW(
             }
         }
     };
+    }
 }
 #[inline]
-unsafe fn uriParseOwnHostW(
+fn uriParseOwnHostW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         (*(*state).uri).hostText.afterLast = afterLast;
         return afterLast;
@@ -2979,13 +3080,15 @@ unsafe fn uriParseOwnHostW(
         }
         _ => return uriParseOwnHost2W(state, first, afterLast, memory),
     };
+    }
 }
 #[inline]
-unsafe fn uriOnExitOwnHost2W(
+fn uriOnExitOwnHost2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     (*(*state).uri).hostText.afterLast = first;
     (*(*state).uri).hostData.ip4 = (*memory)
         .malloc
@@ -3015,13 +3118,15 @@ unsafe fn uriOnExitOwnHost2W(
         (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
+    }
 }
-unsafe fn uriParseOwnHost2W(
+fn uriParseOwnHost2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     loop {
         if first >= afterLast {
             if uriOnExitOwnHost2W(state, first, memory) == 0 {
@@ -3057,13 +3162,15 @@ unsafe fn uriParseOwnHost2W(
         return ::core::ptr::null::<wchar_t>();
     }
     return uriParseAuthorityTwoW(state, first, afterLast);
+    }
 }
 #[inline]
-unsafe fn uriOnExitOwnHostUserInfoW(
+fn uriOnExitOwnHostUserInfoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     (*(*state).uri).hostText.first = (*(*state).uri).userInfo.first;
     (*(*state).uri).userInfo.first = ::core::ptr::null::<wchar_t>();
     (*(*state).uri).hostText.afterLast = first;
@@ -3095,13 +3202,15 @@ unsafe fn uriOnExitOwnHostUserInfoW(
         (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
+    }
 }
-unsafe fn uriParseOwnHostUserInfoNzW(
+fn uriParseOwnHostUserInfoNzW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     let originalFirst: *const wchar_t = first;
     while first < afterLast {
         match *first {
@@ -3162,13 +3271,15 @@ unsafe fn uriParseOwnHostUserInfoNzW(
         return ::core::ptr::null::<wchar_t>();
     }
     return first;
+    }
 }
 #[inline]
-unsafe fn uriOnExitOwnPortUserInfoW(
+fn uriOnExitOwnPortUserInfoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     (*(*state).uri).hostText.first = (*(*state).uri).userInfo.first;
     (*(*state).uri).userInfo.first = ::core::ptr::null::<wchar_t>();
     (*(*state).uri).portText.afterLast = first;
@@ -3200,13 +3311,15 @@ unsafe fn uriOnExitOwnPortUserInfoW(
         (*(*state).uri).hostData.ip4 = ::core::ptr::null_mut::<UriIp4>();
     }
     return URI_TRUE;
+    }
 }
-unsafe fn uriParseOwnPortUserInfoW(
+fn uriParseOwnPortUserInfoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     let mut afterPct: *const wchar_t = ::core::ptr::null::<wchar_t>();
     loop {
         if first >= afterLast {
@@ -3265,13 +3378,15 @@ unsafe fn uriParseOwnPortUserInfoW(
             }
         }
     };
+    }
 }
-unsafe fn uriParseOwnUserInfoW(
+fn uriParseOwnUserInfoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     loop {
         if first >= afterLast {
             uriStopSyntaxW(state, afterLast, memory);
@@ -3315,18 +3430,22 @@ unsafe fn uriParseOwnUserInfoW(
             }
         }
     };
+    }
 }
 #[inline]
-unsafe fn uriOnExitPartHelperTwoW(mut state: *mut UriParserStateW) {
+fn uriOnExitPartHelperTwoW(mut state: *mut UriParserStateW) {
+    unsafe {
     (*(*state).uri).absolutePath = URI_TRUE as UriBool;
+    }
 }
 #[inline]
-unsafe fn uriParsePartHelperTwoW(
+fn uriParsePartHelperTwoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         uriOnExitPartHelperTwoW(state);
         return afterLast;
@@ -3357,13 +3476,15 @@ unsafe fn uriParsePartHelperTwoW(
             return uriParsePathAbsNoLeadSlashW(state, first, afterLast, memory);
         }
     };
+    }
 }
-unsafe fn uriParsePathAbsEmptyW(
+fn uriParsePathAbsEmptyW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -3396,14 +3517,16 @@ unsafe fn uriParsePathAbsEmptyW(
         first = afterSegment;
     }
     return first;
+    }
 }
 #[inline]
-unsafe fn uriParsePathAbsNoLeadSlashW(
+fn uriParsePathAbsNoLeadSlashW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -3431,14 +3554,16 @@ unsafe fn uriParsePathAbsNoLeadSlashW(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParsePathRootlessW(
+fn uriParsePathRootlessW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     let afterSegmentNz: *const wchar_t = uriParseSegmentNzW(
         state,
         first,
@@ -3452,13 +3577,15 @@ unsafe fn uriParsePathRootlessW(
         return ::core::ptr::null::<wchar_t>();
     }
     return uriParseZeroMoreSlashSegsW(state, afterSegmentNz, afterLast, memory);
+    }
 }
-unsafe fn uriParsePcharW(
+fn uriParsePcharW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxW(state, afterLast, memory);
         return ::core::ptr::null::<wchar_t>();
@@ -3476,13 +3603,15 @@ unsafe fn uriParsePcharW(
             return ::core::ptr::null::<wchar_t>();
         }
     };
+    }
 }
-unsafe fn uriParsePctEncodedW(
+fn uriParsePctEncodedW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxW(state, afterLast, memory);
         return ::core::ptr::null::<wchar_t>();
@@ -3524,13 +3653,15 @@ unsafe fn uriParsePctEncodedW(
             return ::core::ptr::null::<wchar_t>();
         }
     };
+    }
 }
-unsafe fn uriParsePctSubUnresW(
+fn uriParsePctSubUnresW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         uriStopSyntaxW(state, afterLast, memory);
         return ::core::ptr::null::<wchar_t>();
@@ -3548,11 +3679,13 @@ unsafe fn uriParsePctSubUnresW(
             return ::core::ptr::null::<wchar_t>();
         }
     };
+    }
 }
-unsafe fn uriParsePortW(
+fn uriParsePortW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> *const wchar_t {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -3566,13 +3699,15 @@ unsafe fn uriParsePortW(
         first = first.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     return first;
+    }
 }
-unsafe fn uriParseQueryFragW(
+fn uriParseQueryFragW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -3604,13 +3739,15 @@ unsafe fn uriParseQueryFragW(
         }
     }
     return first;
+    }
 }
-unsafe fn uriParseSegmentW(
+fn uriParseSegmentW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     loop {
         if first >= afterLast {
             return afterLast;
@@ -3634,39 +3771,45 @@ unsafe fn uriParseSegmentW(
         first = afterPchar;
     }
     return first;
+    }
 }
 #[inline]
-unsafe fn uriParseSegmentNzW(
+fn uriParseSegmentNzW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     let afterPchar: *const wchar_t = uriParsePcharW(state, first, afterLast, memory)
         as *const wchar_t;
     if php_zend_type_core::ptr_is_absent(afterPchar.is_null()) {
         return ::core::ptr::null::<wchar_t>();
     }
     return uriParseSegmentW(state, afterPchar, afterLast, memory);
+    }
 }
 #[inline]
-unsafe fn uriOnExitSegmentNzNcOrScheme2W(
+fn uriOnExitSegmentNzNcOrScheme2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     if uriPushPathSegmentW(state, (*(*state).uri).scheme.first, first, memory) == 0 {
         return URI_FALSE;
     }
     (*(*state).uri).scheme.first = ::core::ptr::null::<wchar_t>();
     return URI_TRUE;
+    }
 }
-unsafe fn uriParseSegmentNzNcOrScheme2W(
+fn uriParseSegmentNzNcOrScheme2W(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     loop {
         if first >= afterLast {
             if uriOnExitSegmentNzNcOrScheme2W(state, first, memory) == 0 {
@@ -3780,13 +3923,15 @@ unsafe fn uriParseSegmentNzNcOrScheme2W(
             }
         }
     };
+    }
 }
-unsafe fn uriParseUriReferenceW(
+fn uriParseUriReferenceW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -3840,14 +3985,16 @@ unsafe fn uriParseUriReferenceW(
         }
         _ => return uriParseUriTailW(state, first, afterLast, memory),
     };
+    }
 }
 #[inline]
-unsafe fn uriParseUriTailW(
+fn uriParseUriTailW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -3883,14 +4030,16 @@ unsafe fn uriParseUriTailW(
         }
         _ => return first,
     };
+    }
 }
 #[inline]
-unsafe fn uriParseUriTailTwoW(
+fn uriParseUriTailTwoW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> *const wchar_t {
+    unsafe {
     if first >= afterLast {
         return afterLast;
     }
@@ -3912,10 +4061,12 @@ unsafe fn uriParseUriTailTwoW(
         }
         _ => return first,
     };
+    }
 }
 use self::uriParsePathAbsEmptyW as uriParseZeroMoreSlashSegsW;
 #[inline]
-unsafe fn uriResetParserStateExceptUriW(mut state: *mut UriParserStateW) {
+fn uriResetParserStateExceptUriW(mut state: *mut UriParserStateW) {
+    unsafe {
     let uriBackup: *mut UriUriW = (*state).uri;
     memset(
         state as *mut ::core::ffi::c_void,
@@ -3923,14 +4074,16 @@ unsafe fn uriResetParserStateExceptUriW(mut state: *mut UriParserStateW) {
         ::core::mem::size_of::<UriParserStateW>() as size_t,
     );
     (*state).uri = uriBackup;
+    }
 }
 #[inline]
-unsafe fn uriPushPathSegmentW(
+fn uriPushPathSegmentW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let mut segment: *mut UriPathSegmentW = (*memory)
         .calloc
         .expect(
@@ -3958,14 +4111,16 @@ unsafe fn uriPushPathSegmentW(
         (*(*state).uri).pathTail = segment;
     }
     return URI_TRUE;
+    }
 }
 
-unsafe fn uriParseUriExMmW(
+fn uriParseUriExMmW(
     mut state: *mut UriParserStateW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut afterUriReference: *const wchar_t = ::core::ptr::null::<wchar_t>();
     let mut uri: *mut UriUriW = ::core::ptr::null_mut::<UriUriW>();
     if php_zend_type_core::ptr_is_absent(state.is_null()) || php_zend_type_core::ptr_is_absent(first.is_null()) || php_zend_type_core::ptr_is_absent(afterLast.is_null()) {
@@ -3995,6 +4150,7 @@ unsafe fn uriParseUriExMmW(
         return (*state).errorCode;
     }
     return URI_SUCCESS;
+    }
 }
 
 

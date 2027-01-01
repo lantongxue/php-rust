@@ -333,9 +333,10 @@ fn sysvshm_from_obj(mut obj: *mut zend_object) -> *mut sysvshm_shm {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut sysvshm_shm;
 }
-unsafe fn sysvshm_create_object(
+fn sysvshm_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut sysvshm_shm = zend_object_alloc(
         ::core::mem::size_of::<sysvshm_shm>() as size_t,
         class_type,
@@ -343,23 +344,28 @@ unsafe fn sysvshm_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn sysvshm_get_constructor(
+fn sysvshm_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct SysvSharedMemory, use shm_attach() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn sysvshm_free_obj(mut object: *mut zend_object) {
+fn sysvshm_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut sysvshm: *mut sysvshm_shm = sysvshm_from_obj(object);
     if php_zend_type_core::ptr_is_present((*sysvshm).ptr.is_null()) {
         shmdt((*sysvshm).ptr as *mut ::core::ffi::c_void);
     }
     zend_object_std_dtor(&raw mut (*sysvshm).std);
+    }
 }
 pub static sysvshm_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
@@ -929,11 +935,12 @@ pub fn zif_shm_remove_var(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn php_put_shm_data(
+fn php_put_shm_data(
     mut ptr: *mut sysvshm_chunk_head,
     mut key: zend_long,
     mut data: *const zend_string,
 ) -> bool {
+    unsafe {
     let mut shm_var: *mut sysvshm_chunk = ::core::ptr::null_mut::<sysvshm_chunk>();
     let mut shm_varpos: ssize_t = 0;
     let mut total_size: size_t = ((*data)
@@ -964,11 +971,13 @@ unsafe fn php_put_shm_data(
     (*ptr).end = (*ptr).end.wrapping_add(total_size);
     (*ptr).free = (*ptr).free.wrapping_sub(total_size);
     return true_0 != 0;
+    }
 }
-unsafe fn php_check_shm_data(
+fn php_check_shm_data(
     mut ptr: *mut sysvshm_chunk_head,
     mut key: zend_long,
 ) -> ssize_t {
+    unsafe {
     let mut shm_var: *mut sysvshm_chunk = ::core::ptr::null_mut::<sysvshm_chunk>();
     let mut pos: size_t = (*ptr).start;
     loop {
@@ -985,11 +994,13 @@ unsafe fn php_check_shm_data(
             return -(1 as ::core::ffi::c_int) as ssize_t;
         }
     };
+    }
 }
-unsafe fn php_remove_shm_data(
+fn php_remove_shm_data(
     mut ptr: *mut sysvshm_chunk_head,
     mut shm_varpos: size_t,
 ) {
+    unsafe {
     let mut chunk_ptr: *mut sysvshm_chunk = ::core::ptr::null_mut::<sysvshm_chunk>();
     let mut next_chunk_ptr: *mut sysvshm_chunk = ::core::ptr::null_mut::<
         sysvshm_chunk,
@@ -1011,6 +1022,7 @@ unsafe fn php_remove_shm_data(
             next_chunk_ptr as *const ::core::ffi::c_void,
             memcpy_len,
         );
+    }
     }
 }
 pub const PHP_SYSVSHM_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
@@ -1885,7 +1897,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 8]>
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_SysvSharedMemory() -> *mut zend_class_entry {
+fn register_class_SysvSharedMemory() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2044,6 +2057,7 @@ unsafe fn register_class_SysvSharedMemory() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 use php_zend_helpers::smart_str_free_ex;
 

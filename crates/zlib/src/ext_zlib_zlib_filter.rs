@@ -388,36 +388,42 @@ pub const Z_BUF_ERROR: ::core::ffi::c_int = -(5 as ::core::ffi::c_int);
 pub const Z_DEFAULT_COMPRESSION: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const Z_TEXT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const Z_ASCII: ::core::ffi::c_int = Z_TEXT;
-unsafe fn php_zlib_alloc(
+fn php_zlib_alloc(
     mut opaque: voidpf,
     mut items: uInt,
     mut size: uInt,
 ) -> voidpf {
+    unsafe {
     return if (*(opaque as *mut php_zlib_filter_data)).persistent != 0 {
         _safe_malloc(items as size_t, size as size_t, 0 as size_t)
     } else {
         _safe_emalloc(items as size_t, size as size_t, 0 as size_t)
     };
+    }
 }
-unsafe fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
+fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
+    unsafe {
     if (*(opaque as *mut php_zlib_filter_data)).persistent != 0 {
         free(address);
     } else {
         _efree(address);
     };
+    }
 }
 // The filter owns the stream until its destructor; bucket pointers stay live
 // for the duration of each call into the decoder.
-unsafe fn run_inflate_filter(
+fn run_inflate_filter(
     stream: *mut zlib_rs::c_api::z_stream,
     flush: zlib_rs::InflateFlush,
 ) -> ::core::ffi::c_int {
+    unsafe {
     match { zlib_rs::inflate::InflateStream::from_stream_mut(stream) } {
         Some(state) => ({ zlib_rs::inflate::inflate(state, flush) }) as ::core::ffi::c_int,
         None => zlib_rs::ReturnCode::StreamError as ::core::ffi::c_int,
     }
+    }
 }
-unsafe fn php_zlib_inflate_filter(
+fn php_zlib_inflate_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -425,6 +431,7 @@ unsafe fn php_zlib_inflate_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut data: *mut php_zlib_filter_data = ::core::ptr::null_mut::<
         php_zlib_filter_data,
     >();
@@ -539,8 +546,10 @@ unsafe fn php_zlib_inflate_filter(
         *bytes_consumed = consumed;
     }
     return exit_status;
+    }
 }
-unsafe fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filter) {
+fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filter) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_zlib_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_zlib_filter_data;
@@ -563,6 +572,7 @@ unsafe fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filter) {
             _efree(data as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
 static php_zlib_inflate_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
@@ -576,7 +586,7 @@ static php_zlib_inflate_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops>
         label: b"zlib.inflate\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn php_zlib_deflate_filter(
+fn php_zlib_deflate_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -584,6 +594,7 @@ unsafe fn php_zlib_deflate_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut data: *mut php_zlib_filter_data = ::core::ptr::null_mut::<
         php_zlib_filter_data,
     >();
@@ -686,8 +697,10 @@ unsafe fn php_zlib_deflate_filter(
         *bytes_consumed = consumed;
     }
     return exit_status;
+    }
 }
-unsafe fn php_zlib_deflate_dtor(mut thisfilter: *mut php_stream_filter) {
+fn php_zlib_deflate_dtor(mut thisfilter: *mut php_stream_filter) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_zlib_filter_data = (*thisfilter).abstract_0.value.ptr
             as *mut php_zlib_filter_data;
@@ -708,6 +721,7 @@ unsafe fn php_zlib_deflate_dtor(mut thisfilter: *mut php_stream_filter) {
             _efree(data as *mut ::core::ffi::c_void);
         };
     }
+    }
 }
 static php_zlib_deflate_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
@@ -721,11 +735,12 @@ static php_zlib_deflate_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops>
         label: b"zlib.deflate\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn php_zlib_filter_create(
+fn php_zlib_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     let mut fops: *const php_stream_filter_ops = ::core::ptr::null::<
         php_stream_filter_ops,
     >();
@@ -1161,6 +1176,7 @@ unsafe fn php_zlib_filter_create(
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
     return _php_stream_filter_alloc(fops, data as *mut ::core::ffi::c_void, persistent);
+    }
 }
 pub static php_zlib_filter_factory: php_stream_filter_factory = {
     _php_stream_filter_factory {

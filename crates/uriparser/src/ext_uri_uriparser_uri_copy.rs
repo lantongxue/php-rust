@@ -57,11 +57,12 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-unsafe fn uriPreventLeakageAfterCopyA(
+fn uriPreventLeakageAfterCopyA(
     mut uri: *mut UriUriA,
     mut revertMask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     uriPreventLeakageA(uri, revertMask, memory);
     if php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null()) {
         (*memory)
@@ -99,6 +100,7 @@ unsafe fn uriPreventLeakageAfterCopyA(
         }
         (*uri).portText.first = ::core::ptr::null::<::core::ffi::c_char>();
         (*uri).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
+    }
     }
 }
 pub fn uriCopyUriMmA(

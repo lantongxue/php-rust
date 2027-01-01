@@ -471,9 +471,10 @@ fn sysvmsg_queue_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut sysvmsg_queue_t;
 }
-unsafe fn sysvmsg_queue_create_object(
+fn sysvmsg_queue_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut sysvmsg_queue_t = zend_object_alloc(
         ::core::mem::size_of::<sysvmsg_queue_t>() as size_t,
         class_type,
@@ -481,20 +482,25 @@ unsafe fn sysvmsg_queue_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn sysvmsg_queue_get_constructor(
+fn sysvmsg_queue_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct SysvMessageQueue, use msg_get_queue() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn sysvmsg_queue_free_obj(mut object: *mut zend_object) {
+fn sysvmsg_queue_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut sysvmsg_queue: *mut sysvmsg_queue_t = sysvmsg_queue_from_obj(object);
     zend_object_std_dtor(&raw mut (*sysvmsg_queue).std);
+    }
 }
 pub fn zm_startup_sysvmsg(
     mut type_0: ::core::ffi::c_int,
@@ -2592,7 +2598,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 8]>
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_sysvmsg_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_sysvmsg_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"MSG_IPC_NOWAIT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -2633,8 +2640,10 @@ unsafe fn register_sysvmsg_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_SysvMessageQueue() -> *mut zend_class_entry {
+fn register_class_SysvMessageQueue() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2793,6 +2802,7 @@ unsafe fn register_class_SysvMessageQueue() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 use php_zend_helpers::smart_str_free_ex;
 

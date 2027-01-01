@@ -1058,10 +1058,11 @@ use php_dom_helpers::php_libxml_node_fetch_object;
 
 use php_dom_helpers::php_dom_next_in_tree_order;
 
-unsafe fn php_xsl_xslt_apply_params(
+fn php_xsl_xslt_apply_params(
     mut ctxt: xsltTransformContextPtr,
     mut params: *mut HashTable,
 ) -> zend_result {
+    unsafe {
     let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = params;
@@ -1104,13 +1105,15 @@ unsafe fn php_xsl_xslt_apply_params(
         _p = _p.offset(1);
     }
     return SUCCESS;
+    }
 }
-unsafe fn xsl_proxy_factory(
+fn xsl_proxy_factory(
     mut node: xmlNodePtr,
     mut child: *mut zval,
     mut intern: *mut dom_object,
     mut ctxt: xmlXPathParserContextPtr,
 ) {
+    unsafe {
     let mut transform_ctxt: xsltTransformContextPtr = (*(*ctxt).context).extra
         as xsltTransformContextPtr;
     if (*node).doc != (*(*transform_ctxt).document).doc {
@@ -1121,10 +1124,12 @@ unsafe fn xsl_proxy_factory(
         );
     }
     php_dom_create_object(node, child, intern);
+    }
 }
-unsafe fn xsl_ext_fetch_intern(
+fn xsl_ext_fetch_intern(
     mut ctxt: xmlXPathParserContextPtr,
 ) -> *mut xsl_object {
+    unsafe {
     if !zend_is_executing() {
         xsltGenericError
             .expect(
@@ -1161,12 +1166,14 @@ unsafe fn xsl_ext_fetch_intern(
         return ::core::ptr::null_mut::<xsl_object>();
     }
     return intern;
+    }
 }
-unsafe fn xsl_ext_function_php(
+fn xsl_ext_function_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
     mut evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
 ) {
+    unsafe {
     let mut intern: *mut xsl_object = xsl_ext_fetch_intern(ctxt);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         php_dom_xpath_callbacks_clean_argument_stack(ctxt, nargs as uint32_t);
@@ -1183,6 +1190,7 @@ unsafe fn xsl_ext_function_php(
             ),
         );
     };
+    }
 }
 pub fn xsl_ext_function_string_php(
     mut ctxt: xmlXPathParserContextPtr,
@@ -1200,10 +1208,11 @@ pub fn xsl_ext_function_object_php(
     xsl_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_NODESET);
     }
 }
-unsafe fn xsl_ext_function_trampoline(
+fn xsl_ext_function_trampoline(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut intern: *mut xsl_object = xsl_ext_fetch_intern(ctxt);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
         php_dom_xpath_callbacks_clean_argument_stack(ctxt, nargs as uint32_t);
@@ -1220,8 +1229,10 @@ unsafe fn xsl_ext_function_trampoline(
             ),
         );
     };
+    }
 }
-unsafe fn xsl_add_ns_def(mut node: xmlNodePtr) {
+fn xsl_add_ns_def(mut node: xmlNodePtr) {
+    unsafe {
     if (*node).type_0 as ::core::ffi::c_uint
         == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1265,8 +1276,10 @@ unsafe fn xsl_add_ns_def(mut node: xmlNodePtr) {
             attr = (*attr).next as xmlAttrPtr;
         }
     }
+    }
 }
-unsafe fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
+fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
+    unsafe {
     let mut base: xmlNodePtr = doc as xmlNodePtr;
     let mut node: xmlNodePtr = (*base).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
@@ -1275,6 +1288,7 @@ unsafe fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
             node as *const xmlNode,
             base as *const xmlNode,
         );
+    }
     }
 }
 pub fn zim_XSLTProcessor_importStylesheet(
@@ -1489,11 +1503,12 @@ pub fn zim_XSLTProcessor_importStylesheet(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn php_xsl_delayed_lib_registration(
+fn php_xsl_delayed_lib_registration(
     mut ctxt: *mut ::core::ffi::c_void,
     mut ns: *const zend_string,
     mut name: *const zend_string,
 ) {
+    unsafe {
     let mut xsl: xsltTransformContextPtr = ctxt as xsltTransformContextPtr;
     xsltRegisterExtFunction(
         xsl,
@@ -1504,13 +1519,15 @@ unsafe fn php_xsl_delayed_lib_registration(
                ,
         ),
     );
+    }
 }
-unsafe fn php_xsl_apply_stylesheet(
+fn php_xsl_apply_stylesheet(
     mut id: *mut zval,
     mut intern: *mut xsl_object,
     mut style: xsltStylesheetPtr,
     mut docp: *mut zval,
 ) -> xmlDocPtr {
+    unsafe {
     let mut max_template_depth: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut max_template_vars: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut secPrefsValue: zend_long = 0;
@@ -1879,6 +1896,7 @@ unsafe fn php_xsl_apply_stylesheet(
     (*intern).doc = ::core::ptr::null_mut::<php_libxml_node_object>();
     (*intern).transform_depth = (*intern).transform_depth.wrapping_sub(1);
     return newdocp;
+    }
 }
 pub fn zim_XSLTProcessor_transformToDoc(
     mut execute_data: *mut zend_execute_data,
@@ -2061,11 +2079,12 @@ pub fn zim_XSLTProcessor_transformToXml(
     }
     }
 }
-unsafe fn xsl_create_parameter_key(
+fn xsl_create_parameter_key(
     mut arg_num: uint32_t,
     mut namespace: *const zend_string,
     mut name: *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let key_kind = crate::xsl_core::parameter_key_kind(
         php_zend_type_core::value_is_zero((*namespace).len),
         ::core::slice::from_raw_parts(&raw const (*name).val as *const u8, (*name).len),
@@ -2115,6 +2134,7 @@ unsafe fn xsl_create_parameter_key(
         (*name).len.wrapping_add(1 as size_t),
     );
     return clark_str;
+    }
 }
 pub fn zim_XSLTProcessor_setParameter(
     mut execute_data: *mut zend_execute_data,

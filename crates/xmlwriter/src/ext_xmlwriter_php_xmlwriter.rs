@@ -654,23 +654,28 @@ static xmlwriter_object_handlers: php_zend_helpers::SyncCell<zend_object_handler
     get_properties_for: None,
 });
 #[inline(always)]
-unsafe fn xmlwriter_destroy_libxml_objects(
+fn xmlwriter_destroy_libxml_objects(
     mut intern: *mut ze_xmlwriter_object,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         xmlFreeTextWriter((*intern).ptr);
         (*intern).ptr = ::core::ptr::null_mut::<xmlTextWriter>();
         (*intern).output = ::core::ptr::null_mut::<smart_str>();
     }
+    }
 }
-unsafe fn xmlwriter_object_dtor(mut object: *mut zend_object) {
+fn xmlwriter_object_dtor(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut ze_xmlwriter_object = php_xmlwriter_fetch_object(object);
     xmlwriter_destroy_libxml_objects(intern);
     zend_objects_destroy_object(object);
+    }
 }
-unsafe fn xmlwriter_object_new(
+fn xmlwriter_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut ze_xmlwriter_object = ::core::ptr::null_mut::<
         ze_xmlwriter_object,
     >();
@@ -681,12 +686,14 @@ unsafe fn xmlwriter_object_new(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn _xmlwriter_get_valid_file_path(
+fn _xmlwriter_get_valid_file_path(
     mut source: *mut ::core::ffi::c_char,
     mut resolved_path: *mut ::core::ffi::c_char,
     mut resolved_path_len: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut uri: *mut xmlURI = ::core::ptr::null_mut::<xmlURI>();
     let mut escsource: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
     let mut file_dest: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -774,13 +781,15 @@ unsafe fn _xmlwriter_get_valid_file_path(
     }
     xmlFreeURI(uri as xmlURIPtr);
     return file_dest;
+    }
 }
-unsafe fn xml_writer_create_static(
+fn xml_writer_create_static(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut writer: xmlTextWriterPtr,
     mut output: *mut smart_str,
 ) {
+    unsafe {
     if object_init_with_constructor(
         return_value,
         (*execute_data).This.value.ce as *mut zend_class_entry,
@@ -797,6 +806,7 @@ unsafe fn xml_writer_create_static(
     } else {
         xmlFreeTextWriter(writer);
     };
+    }
 }
 static xmlwriter_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
@@ -845,12 +855,13 @@ pub static xmlwriter_module_entry: php_zend_helpers::SyncCell<zend_module_entry>
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn php_xmlwriter_string_arg(
+fn php_xmlwriter_string_arg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut internal_function: xmlwriter_read_one_char_t,
     mut subject_name: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut ptr: xmlTextWriterPtr = ::core::ptr::null_mut::<xmlTextWriter>();
     let mut name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -915,12 +926,14 @@ unsafe fn php_xmlwriter_string_arg(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-unsafe fn php_xmlwriter_end(
+fn php_xmlwriter_end(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut internal_function: xmlwriter_read_int_t,
 ) {
+    unsafe {
     let mut ptr: xmlTextWriterPtr = ::core::ptr::null_mut::<xmlTextWriter>();
     let mut retval: ::core::ffi::c_int = 0;
     let mut self_0: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -958,6 +971,7 @@ unsafe fn php_xmlwriter_end(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 pub fn zif_xmlwriter_set_indent(
     mut execute_data: *mut zend_execute_data,
@@ -2759,26 +2773,31 @@ pub fn zim_XMLWriter_toUri(
     );
     }
 }
-unsafe fn xml_writer_stream_write_memory(
+fn xml_writer_stream_write_memory(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut output: *mut smart_str = context as *mut smart_str;
     smart_str_appendl(output, buffer, len as size_t);
     return len;
+    }
 }
-unsafe fn xml_writer_stream_close_memory(
+fn xml_writer_stream_close_memory(
     mut context: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut output: *mut smart_str = context as *mut smart_str;
     smart_str_free_ex(output, false_0 != 0);
     _efree(output as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xml_writer_create_in_memory(
+fn xml_writer_create_in_memory(
     mut output_ptr: *mut *mut smart_str,
 ) -> xmlTextWriterPtr {
+    unsafe {
     let mut output: *mut smart_str = (if false {
         if ::core::mem::size_of::<smart_str>() as usize <= 8 as usize {
             _emalloc_8()
@@ -2877,6 +2896,7 @@ unsafe fn xml_writer_create_in_memory(
     }
     *output_ptr = output;
     return writer;
+    }
 }
 pub fn zif_xmlwriter_open_memory(
     mut execute_data: *mut zend_execute_data,
@@ -2956,24 +2976,28 @@ pub fn zim_XMLWriter_toMemory(
     xml_writer_create_static(execute_data, return_value, writer, output);
     }
 }
-unsafe fn xml_writer_stream_write(
+fn xml_writer_stream_write(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut resource: *mut zend_resource = context as *mut zend_resource;
     if php_zend_type_core::ptr_is_present((*resource).ptr.is_null()) {
         let mut stream: *mut php_stream = (*resource).ptr as *mut php_stream;
         return _php_stream_write(stream, buffer, len as size_t) as ::core::ffi::c_int;
     }
     return -(1 as ::core::ffi::c_int);
+    }
 }
-unsafe fn xml_writer_stream_close(
+fn xml_writer_stream_close(
     mut context: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut resource: *mut zend_resource = context as *mut zend_resource;
     zend_list_delete(resource);
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn zim_XMLWriter_toStream(
     mut execute_data: *mut zend_execute_data,
@@ -3097,11 +3121,12 @@ pub fn zim_XMLWriter_toStream(
     );
     }
 }
-unsafe fn php_xmlwriter_flush(
+fn php_xmlwriter_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut force_string: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut ptr: xmlTextWriterPtr = ::core::ptr::null_mut::<xmlTextWriter>();
     let mut empty: bool = true;
     let mut output_bytes: ::core::ffi::c_int = 0;
@@ -3186,6 +3211,7 @@ unsafe fn php_xmlwriter_flush(
         (*__z_3).value.lval = output_bytes as zend_long;
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
     };
+    }
 }
 pub fn zif_xmlwriter_output_memory(
     mut execute_data: *mut zend_execute_data,
@@ -12120,7 +12146,8 @@ static class_XMLWriter_methods: php_zend_helpers::SyncStatic<[zend_function_entr
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_XMLWriter() -> *mut zend_class_entry {
+fn register_class_XMLWriter() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -12279,6 +12306,7 @@ unsafe fn register_class_XMLWriter() -> *mut zend_class_entry {
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const PHP_XMLWRITER_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]

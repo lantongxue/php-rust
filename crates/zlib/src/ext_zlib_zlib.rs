@@ -601,24 +601,28 @@ struct RustInflateContext {
     std: zend_object,
 }
 
-unsafe fn with_rust_inflate(
+fn with_rust_inflate(
     stream: *mut zlib_rs::c_api::z_stream,
     f: impl FnOnce(&mut zlib_rs::inflate::InflateStream<'_>) -> zlib_rs::ReturnCode,
 ) -> ::core::ffi::c_int {
+    unsafe {
     match { zlib_rs::inflate::InflateStream::from_stream_mut(stream) } {
         Some(state) => f(state) as ::core::ffi::c_int,
         None => zlib_rs::ReturnCode::StreamError as ::core::ffi::c_int,
     }
+    }
 }
 
-unsafe fn rust_inflate_dictionary(
+fn rust_inflate_dictionary(
     stream: *mut zlib_rs::c_api::z_stream,
     dict: *const u8,
     len: usize,
 ) -> ::core::ffi::c_int {
+    unsafe {
     // The caller owns the initialized dictionary and passes a non-null pointer.
     let slice = { ::core::slice::from_raw_parts(dict, len) };
     { with_rust_inflate(stream, |state| zlib_rs::inflate::set_dictionary(state, slice)) }
+    }
 }
 
 #[derive(Copy, Clone)]
@@ -3889,7 +3893,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 31]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_zlib_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_zlib_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"FORCE_GZIP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
@@ -4106,8 +4111,10 @@ unsafe fn register_zlib_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_InflateContext() -> *mut zend_class_entry {
+fn register_class_InflateContext() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4266,8 +4273,10 @@ unsafe fn register_class_InflateContext() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_DeflateContext() -> *mut zend_class_entry {
+fn register_class_DeflateContext() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4426,6 +4435,7 @@ unsafe fn register_class_DeflateContext() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 pub static zlib_globals: php_zend_helpers::SyncCell<zend_zlib_globals> = php_zend_helpers::SyncCell::new(_zend_zlib_globals {
     output_compression: 0,
@@ -4475,9 +4485,10 @@ fn inflate_context_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_sub(::core::mem::offset_of!(RustInflateContext, std)) as *mut RustInflateContext;
 }
-unsafe fn inflate_context_create_object(
+fn inflate_context_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut RustInflateContext = zend_object_alloc(
         ::core::mem::size_of::<RustInflateContext>() as size_t,
         class_type,
@@ -4490,24 +4501,29 @@ unsafe fn inflate_context_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn inflate_context_get_constructor(
+fn inflate_context_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct InflateContext, use inflate_init() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn inflate_context_free_obj(mut object: *mut zend_object) {
+fn inflate_context_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut RustInflateContext = inflate_context_from_obj(object);
     if php_zend_type_core::ptr_is_present((*intern).inflateDict.is_null()) {
         _efree((*intern).inflateDict as *mut ::core::ffi::c_void);
     }
     zlib_rs::inflate::end(&mut (*intern).stream);
     zend_object_std_dtor(&raw mut (*intern).std);
+    }
 }
 pub static deflate_context_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -4547,9 +4563,10 @@ fn deflate_context_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(176 as ::core::ffi::c_ulong as isize)) as *mut php_zlib_context;
 }
-unsafe fn deflate_context_create_object(
+fn deflate_context_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_zlib_context = zend_object_alloc(
         ::core::mem::size_of::<php_zlib_context>() as size_t,
         class_type,
@@ -4557,36 +4574,46 @@ unsafe fn deflate_context_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn deflate_context_get_constructor(
+fn deflate_context_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct DeflateContext, use deflate_init() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn deflate_context_free_obj(mut object: *mut zend_object) {
+fn deflate_context_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_zlib_context = deflate_context_from_obj(object);
     deflateEnd(&raw mut (*intern).Z);
     zend_object_std_dtor(&raw mut (*intern).std);
+    }
 }
-unsafe fn php_zlib_alloc(
+fn php_zlib_alloc(
     mut opaque: voidpf,
     mut items: uInt,
     mut size: uInt,
 ) -> voidpf {
+    unsafe {
     return _safe_emalloc(items as size_t, size as size_t, 0 as size_t);
+    }
 }
-unsafe fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
+fn php_zlib_free(mut opaque: voidpf, mut address: voidpf) {
+    unsafe {
     _efree(address);
+    }
 }
-unsafe fn php_zlib_output_conflict_check(
+fn php_zlib_output_conflict_check(
     mut handler_name: *const ::core::ffi::c_char,
     mut handler_name_len: size_t,
 ) -> zend_result {
+    unsafe {
     if php_output_get_level() > 0 as ::core::ffi::c_int {
         if php_output_handler_conflict(
             handler_name,
@@ -4621,8 +4648,10 @@ unsafe fn php_zlib_output_conflict_check(
         }
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_zlib_output_encoding() -> ::core::ffi::c_int {
+fn php_zlib_output_encoding() -> ::core::ffi::c_int {
+    unsafe {
     let mut enc: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::value_is_zero((*zlib_globals.as_ptr()).compression_coding) {
         if !(*executor_globals.as_ptr()).active {
@@ -4669,11 +4698,13 @@ unsafe fn php_zlib_output_encoding() -> ::core::ffi::c_int {
         }
     }
     return (*zlib_globals.as_ptr()).compression_coding;
+    }
 }
-unsafe fn php_zlib_output_handler_ex(
+fn php_zlib_output_handler_ex(
     mut ctx: *mut php_zlib_context,
     mut output_context: *mut php_output_context,
 ) -> zend_result {
+    unsafe {
     let mut flags: ::core::ffi::c_int = Z_SYNC_FLUSH;
     if php_zend_type_core::flags_any_set((*output_context).op, PHP_OUTPUT_HANDLER_START) {
         if Z_OK
@@ -4872,11 +4903,13 @@ unsafe fn php_zlib_output_handler_ex(
         }
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_zlib_output_handler(
+fn php_zlib_output_handler(
     mut handler_context: *mut *mut ::core::ffi::c_void,
     mut output_context: *mut php_output_context,
 ) -> zend_result {
+    unsafe {
     let mut ctx: *mut php_zlib_context = *(handler_context
         as *mut *mut php_zlib_context);
     if php_zlib_output_encoding() == 0 {
@@ -4959,8 +4992,10 @@ unsafe fn php_zlib_output_handler(
         }
     }
     return SUCCESS;
+    }
 }
-unsafe fn php_zlib_output_handler_context_init() -> *mut php_zlib_context {
+fn php_zlib_output_handler_context_init() -> *mut php_zlib_context {
+    unsafe {
     let mut ctx: *mut php_zlib_context = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<php_zlib_context>() as size_t,
@@ -4970,10 +5005,12 @@ unsafe fn php_zlib_output_handler_context_init() -> *mut php_zlib_context {
     );
     (*ctx).Z.zfree = Some(php_zlib_free);
     return ctx;
+    }
 }
-unsafe fn php_zlib_output_handler_context_dtor(
+fn php_zlib_output_handler_context_dtor(
     mut opaq: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut ctx: *mut php_zlib_context = opaq as *mut php_zlib_context;
     if php_zend_type_core::ptr_is_present(ctx.is_null()) {
         if php_zend_type_core::ptr_is_present((*ctx).buffer.data.is_null()) {
@@ -4981,13 +5018,15 @@ unsafe fn php_zlib_output_handler_context_dtor(
         }
         _efree(ctx as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn php_zlib_output_handler_init(
+fn php_zlib_output_handler_init(
     mut handler_name: *const ::core::ffi::c_char,
     mut handler_name_len: size_t,
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> *mut php_output_handler {
+    unsafe {
     let mut h: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     if php_zend_type_core::value_is_zero((*zlib_globals.as_ptr()).output_compression) {
         (*zlib_globals.as_ptr()).output_compression = (if php_zend_type_core::value_is_nonzero(chunk_size) {
@@ -5018,8 +5057,10 @@ unsafe fn php_zlib_output_handler_init(
         );
     }
     return h;
+    }
 }
-unsafe fn php_zlib_output_compression_start() {
+fn php_zlib_output_compression_start() {
+    unsafe {
     let mut zoh: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5080,13 +5121,15 @@ unsafe fn php_zlib_output_compression_start() {
         }
         _ => {}
     };
+    }
 }
-unsafe fn php_zlib_encode(
+fn php_zlib_encode(
     mut in_buf: *const ::core::ffi::c_char,
     mut in_len: size_t,
     mut encoding: ::core::ffi::c_int,
     mut level: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut status: ::core::ffi::c_int = 0;
     let mut Z: z_stream = z_stream_s {
         next_in: ::core::ptr::null_mut::<Bytef>(),
@@ -5162,14 +5205,16 @@ unsafe fn php_zlib_encode(
         rust_zlib_error_message(status),
     );
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[inline]
-unsafe fn php_zlib_inflate_rounds(
+fn php_zlib_inflate_rounds(
     stream: &mut zlib_rs::c_api::z_stream,
     mut max: size_t,
     mut buf: *mut *mut ::core::ffi::c_char,
     mut len: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut status: ::core::ffi::c_int = 0;
     let mut round: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut buffer: php_zlib_buffer = _php_zlib_buffer {
@@ -5254,8 +5299,9 @@ unsafe fn php_zlib_inflate_rounds(
         status = if status == Z_OK { Z_DATA_ERROR } else { status };
     }
     return status;
+    }
 }
-unsafe fn php_zlib_decode(
+fn php_zlib_decode(
     in_buf: *const ::core::ffi::c_char,
     in_len: size_t,
     out_buf: *mut *mut ::core::ffi::c_char,
@@ -5263,6 +5309,7 @@ unsafe fn php_zlib_decode(
     mut encoding: ::core::ffi::c_int,
     max_len: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     use ::core::mem::MaybeUninit;
     use zlib_rs::{c_api::z_stream as RustStream, InflateConfig, ReturnCode};
 
@@ -5306,14 +5353,17 @@ unsafe fn php_zlib_decode(
         status.error_message(),
     );
     FAILURE as ::core::ffi::c_int
+    }
 }
-unsafe fn php_zlib_cleanup_ob_gzhandler_mess() {
+fn php_zlib_cleanup_ob_gzhandler_mess() {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*zlib_globals.as_ptr()).ob_gzhandler.is_null()) {
         deflateEnd(&raw mut (*(*zlib_globals.as_ptr()).ob_gzhandler).Z);
         php_zlib_output_handler_context_dtor(
             (*zlib_globals.as_ptr()).ob_gzhandler as *mut ::core::ffi::c_void,
         );
         (*zlib_globals.as_ptr()).ob_gzhandler = ::core::ptr::null_mut::<php_zlib_context>();
+    }
     }
 }
 pub fn zif_ob_gzhandler(
@@ -14362,11 +14412,12 @@ pub fn zif_gzuncompress(
     _efree(out_buf as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn zlib_create_dictionary_string(
+fn zlib_create_dictionary_string(
     mut options: *mut HashTable,
     mut dict: *mut *mut ::core::ffi::c_char,
     mut dictlen: *mut size_t,
 ) -> bool {
+    unsafe {
     let mut option_buffer: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::ptr_is_present(options.is_null())
         && {
@@ -14640,6 +14691,7 @@ unsafe fn zlib_create_dictionary_string(
         }
     }
     return true;
+    }
 }
 pub fn zif_inflate_init(
     mut execute_data: *mut zend_execute_data,
@@ -14753,12 +14805,13 @@ pub fn zif_inflate_init(
     }
     }
 }
-unsafe fn php_zlib_inflate_grow(
+fn php_zlib_inflate_grow(
     mut out: *mut *mut zend_string,
     mut buffer_used: size_t,
     mut chunk_size: size_t,
     mut Z: *mut zlib_rs::c_api::z_stream,
 ) -> bool {
+    unsafe {
     let mut grown: *mut zend_string = zend_string_fextend(
         *out,
         (**out).len.wrapping_add(chunk_size),
@@ -14774,6 +14827,7 @@ unsafe fn php_zlib_inflate_grow(
     (*Z).next_out = (&raw mut (*grown).val as *mut ::core::ffi::c_char as *mut Bytef)
         .offset(buffer_used as isize);
     return true_0 != 0;
+    }
 }
 pub fn zif_inflate_add(
     mut execute_data: *mut zend_execute_data,
@@ -15312,7 +15366,7 @@ pub fn zif_deflate_add(
     };
     }
 }
-unsafe fn OnUpdate_zlib_output_compression(
+fn OnUpdate_zlib_output_compression(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -15320,6 +15374,7 @@ unsafe fn OnUpdate_zlib_output_compression(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut int_value: ::core::ffi::c_int = 0;
     let mut ini_value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -15396,8 +15451,9 @@ unsafe fn OnUpdate_zlib_output_compression(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdate_zlib_output_handler(
+fn OnUpdate_zlib_output_handler(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -15405,6 +15461,7 @@ unsafe fn OnUpdate_zlib_output_handler(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if stage == PHP_INI_STAGE_RUNTIME && php_zend_type_core::flags_any_set(php_output_get_status(), PHP_OUTPUT_SENT) {
         php_error_docref(
             b"ref.outcontrol\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15415,6 +15472,7 @@ unsafe fn OnUpdate_zlib_output_handler(
         return FAILURE as ::core::ffi::c_int;
     }
     return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -15601,10 +15659,11 @@ pub fn zm_startup_zlib(
     return SUCCESS;
     }
 }
-unsafe fn zm_shutdown_zlib(
+fn zm_shutdown_zlib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     php_unregister_url_stream_wrapper(
         b"zlib\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -15613,6 +15672,7 @@ unsafe fn zm_shutdown_zlib(
     );
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
 pub fn zm_activate_zlib(
     mut type_0: ::core::ffi::c_int,
@@ -15637,7 +15697,8 @@ pub fn zm_deactivate_zlib(
     return SUCCESS;
     }
 }
-unsafe fn zm_info_zlib(mut zend_module: *mut zend_module_entry) {
+fn zm_info_zlib(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -15666,6 +15727,7 @@ unsafe fn zm_info_zlib(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub fn zm_globals_ctor_zlib(mut zlib_globals_0: *mut zend_zlib_globals) {
     unsafe {
@@ -15745,7 +15807,9 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
+    unsafe {
+    }
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

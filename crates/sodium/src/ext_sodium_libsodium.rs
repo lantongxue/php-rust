@@ -953,10 +953,11 @@ static sodium_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = 
     zend_class_entry,
 >() as *mut zend_class_entry);
 #[inline(always)]
-unsafe fn zend_string_checked_alloc(
+fn zend_string_checked_alloc(
     mut len: size_t,
     mut persistent: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut zs: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (24 as size_t)
         .wrapping_add(len)
@@ -975,6 +976,7 @@ unsafe fn zend_string_checked_alloc(
     *(&raw mut (*zs).val as *mut ::core::ffi::c_char).offset(len as isize) = 0
         as ::core::ffi::c_char;
     return zs;
+    }
 }
 static sodium_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
@@ -1026,9 +1028,10 @@ pub static sodium_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = 
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn sodium_remove_param_values_from_backtrace(
+fn sodium_remove_param_values_from_backtrace(
     mut obj: *mut zend_object,
 ) {
+    unsafe {
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1079,10 +1082,12 @@ unsafe fn sodium_remove_param_values_from_backtrace(
             _count = _count.wrapping_sub(1);
         }
     }
+    }
 }
-unsafe fn sodium_exception_create_object(
+fn sodium_exception_create_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut obj: *mut zend_object = (*zend_ce_exception.get())
         .c2rust_unnamed_0
         .create_object
@@ -1090,8 +1095,10 @@ unsafe fn sodium_exception_create_object(
         as *mut zend_object;
     sodium_remove_param_values_from_backtrace(obj);
     return obj;
+    }
 }
-unsafe fn sodium_separate_string(mut zv: *mut zval) {
+fn sodium_separate_string(mut zv: *mut zval) {
+    unsafe {
     if !(php_zend_type_core::TypeFlags::new((*zv).u1.v.type_flags).is_nonzero())
         || zval_refcount_p(zv) > 1 as uint32_t
     {
@@ -1116,6 +1123,7 @@ unsafe fn sodium_separate_string(mut zv: *mut zval) {
     } else {
         zend_string_forget_hash_val((*zv).value.str_0 as *mut zend_string);
     };
+    }
 }
 pub fn zm_startup_sodium(
     mut type_0: ::core::ffi::c_int,
@@ -20685,7 +20693,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 105
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_string_constant(
         b"SODIUM_LIBRARY_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
@@ -22517,10 +22526,12 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_string,
         0 as uint32_t,
     );
+    }
 }
-unsafe fn register_class_SodiumException(
+fn register_class_SodiumException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -22678,6 +22689,7 @@ unsafe fn register_class_SodiumException(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

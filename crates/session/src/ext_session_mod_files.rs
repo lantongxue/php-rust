@@ -164,12 +164,13 @@ pub static ps_mod_files: php_zend_helpers::SyncStatic<ps_module> = php_zend_help
         ),
     }
 });
-unsafe fn ps_files_path_create(
+fn ps_files_path_create(
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,
     mut data: *mut ps_files,
     mut key: *const zend_string,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut i: ::core::ffi::c_int = 0;
     let mut n: size_t = 0;
@@ -229,14 +230,18 @@ unsafe fn ps_files_path_create(
     n = n.wrapping_add((*key).len);
     *buf.offset(n as isize) = '\0' as i32 as ::core::ffi::c_char;
     return buf;
+    }
 }
-unsafe fn ps_files_close(mut data: *mut ps_files) {
+fn ps_files_close(mut data: *mut ps_files) {
+    unsafe {
     if (*data).fd != -(1 as ::core::ffi::c_int) {
         close((*data).fd);
         (*data).fd = -(1 as ::core::ffi::c_int);
     }
+    }
 }
-unsafe fn ps_files_open(mut data: *mut ps_files, mut key: *mut zend_string) {
+fn ps_files_open(mut data: *mut ps_files, mut key: *mut zend_string) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut sbuf: stat = stat {
         st_dev: 0 as __dev_t,
@@ -343,12 +348,14 @@ unsafe fn ps_files_open(mut data: *mut ps_files, mut key: *mut zend_string) {
             );
         }
     }
+    }
 }
-unsafe fn ps_files_write(
+fn ps_files_write(
     mut data: *mut ps_files,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut n: size_t = 0 as size_t;
     ps_files_open(data, key);
     if (*data).fd < 0 as ::core::ffi::c_int {
@@ -390,11 +397,13 @@ unsafe fn ps_files_write(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn ps_files_cleanup_dir(
+fn ps_files_cleanup_dir(
     mut dirname: *const zend_string,
     mut maxlifetime: zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut dir: *mut DIR = ::core::ptr::null_mut::<DIR>();
     let mut entry: *mut dirent = ::core::ptr::null_mut::<dirent>();
     let mut sbuf: zend_stat_t = stat {
@@ -490,11 +499,13 @@ unsafe fn ps_files_cleanup_dir(
     }
     closedir(dir);
     return nrdels;
+    }
 }
-unsafe fn ps_files_key_exists(
+fn ps_files_key_exists(
     mut data: *mut ps_files,
     mut key: *const zend_string,
 ) -> zend_result {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut sbuf: zend_stat_t = stat {
         st_dev: 0 as __dev_t,
@@ -528,6 +539,7 @@ unsafe fn ps_files_key_exists(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 pub fn ps_open_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,

@@ -317,12 +317,13 @@ pub static ps_mod_user: php_zend_helpers::SyncStatic<ps_module> = php_zend_helpe
         ),
     }
 });
-unsafe fn ps_call_handler(
+fn ps_call_handler(
     mut func: *mut zval,
     mut argc: ::core::ffi::c_int,
     mut argv: *mut zval,
     mut retval: *mut zval,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if (*ps_globals.as_ptr()).in_save_handler {
         (*ps_globals.as_ptr()).in_save_handler = false;
@@ -356,10 +357,12 @@ unsafe fn ps_call_handler(
         zval_ptr_dtor(argv.offset(i as isize) as *mut zval);
         i += 1;
     }
+    }
 }
-unsafe fn verify_bool_return_type_userland_calls(
+fn verify_bool_return_type_userland_calls(
     mut value: *const zval,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(value) as ::core::ffi::c_int == IS_UNDEF {
         return FAILURE;
     }
@@ -405,6 +408,7 @@ unsafe fn verify_bool_return_type_userland_calls(
         );
     }
     return FAILURE;
+    }
 }
 pub fn ps_open_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,

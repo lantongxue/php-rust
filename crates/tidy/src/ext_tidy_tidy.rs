@@ -1043,10 +1043,11 @@ use php_zend_helpers::zval_get_tmp_string;
 use php_zend_helpers::zend_tmp_string_release;
 
 #[inline(always)]
-unsafe fn zval_try_get_tmp_string(
+fn zval_try_get_tmp_string(
     mut op: *mut zval,
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
     {
         let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
@@ -1056,6 +1057,7 @@ unsafe fn zval_try_get_tmp_string(
         *tmp = zval_try_get_string_func(op);
         return *tmp;
     };
+    }
 }
 use php_zend_helpers::zend_object_properties_size;
 
@@ -1236,7 +1238,8 @@ pub static tidy_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn php_tidy_malloc(mut len: size_t) -> *mut ::core::ffi::c_void {
+fn php_tidy_malloc(mut len: size_t) -> *mut ::core::ffi::c_void {
+    unsafe {
     return if false {
         if len <= 8 as size_t {
             _emalloc_8()
@@ -1306,17 +1309,23 @@ unsafe fn php_tidy_malloc(mut len: size_t) -> *mut ::core::ffi::c_void {
     } else {
         _emalloc(len)
     };
+    }
 }
-unsafe fn php_tidy_realloc(
+fn php_tidy_realloc(
     mut buf: *mut ::core::ffi::c_void,
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return _erealloc(buf, len);
+    }
 }
-unsafe fn php_tidy_free(mut buf: *mut ::core::ffi::c_void) {
+fn php_tidy_free(mut buf: *mut ::core::ffi::c_void) {
+    unsafe {
     _efree(buf);
+    }
 }
-unsafe fn php_tidy_panic(mut msg: ctmbstr) {
+fn php_tidy_panic(mut msg: ctmbstr) {
+    unsafe {
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
         E_ERROR,
@@ -1324,11 +1333,13 @@ unsafe fn php_tidy_panic(mut msg: ctmbstr) {
             as *const ::core::ffi::c_char,
         msg as *const ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn php_tidy_load_config(
+fn php_tidy_load_config(
     mut doc: TidyDoc,
     mut path: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut ret: ::core::ffi::c_int = tidyLoadConfig(doc, path as ctmbstr);
     if ret < 0 as ::core::ffi::c_int {
         php_error_docref(
@@ -1347,13 +1358,15 @@ unsafe fn php_tidy_load_config(
             path,
         );
     }
+    }
 }
-unsafe fn php_tidy_apply_config(
+fn php_tidy_apply_config(
     mut doc: TidyDoc,
     mut str_string: *const zend_string,
     mut ht_options: *const HashTable,
     mut arg: uint32_t,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present(ht_options.is_null()) {
         return _php_tidy_apply_config_array(doc, ht_options, arg)
     } else if php_zend_type_core::ptr_is_present(str_string.is_null()) {
@@ -1369,8 +1382,10 @@ unsafe fn php_tidy_apply_config(
         );
     }
     return SUCCESS;
+    }
 }
-unsafe fn tidy_node_validate(mut obj: *const PHPTidyObj) -> zend_result {
+fn tidy_node_validate(mut obj: *const PHPTidyObj) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*obj).ptdoc.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1388,12 +1403,14 @@ unsafe fn tidy_node_validate(mut obj: *const PHPTidyObj) -> zend_result {
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn tidy_create_node_object(
+fn tidy_create_node_object(
     mut zv: *mut zval,
     mut ptdoc: *mut PHPTidyDoc,
     mut node: TidyNode,
 ) {
+    unsafe {
     object_init_ex(zv, tidy_ce_node.get());
     let mut newobj: *mut PHPTidyObj = php_tidy_fetch_object(
         (*zv).value.obj as *mut zend_object,
@@ -1404,12 +1421,14 @@ unsafe fn tidy_create_node_object(
     (*newobj).ptdoc = ptdoc;
     (*(*newobj).ptdoc).ref_count = (*(*newobj).ptdoc).ref_count.wrapping_add(1);
     tidy_add_node_default_properties(newobj);
+    }
 }
-unsafe fn php_tidy_quick_repair(
+fn php_tidy_quick_repair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut is_file: bool,
 ) {
+    unsafe {
     let mut enc: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1943,11 +1962,13 @@ unsafe fn php_tidy_quick_repair(
     tidyBufFree(errbuf);
     _efree(errbuf as *mut ::core::ffi::c_void);
     tidyRelease(doc);
+    }
 }
-unsafe fn php_tidy_file_to_mem(
+fn php_tidy_file_to_mem(
     mut filename: *const zend_string,
     mut use_include_path: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut data: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     stream = _php_stream_open_wrapper_ex(
@@ -1974,8 +1995,10 @@ unsafe fn php_tidy_file_to_mem(
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return data;
+    }
 }
-unsafe fn tidy_object_free_storage(mut object: *mut zend_object) {
+fn tidy_object_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut PHPTidyObj = php_tidy_fetch_object(object);
     zend_object_std_dtor(&raw mut (*intern).std);
     if php_zend_type_core::ptr_is_present((*intern).ptdoc.is_null()) {
@@ -1987,12 +2010,14 @@ unsafe fn tidy_object_free_storage(mut object: *mut zend_object) {
             _efree((*intern).ptdoc as *mut ::core::ffi::c_void);
         }
     }
+    }
 }
-unsafe fn tidy_object_new(
+fn tidy_object_new(
     mut class_type: *mut zend_class_entry,
     mut handlers: *const zend_object_handlers,
     mut objtype: tidy_obj_type,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut PHPTidyObj = ::core::ptr::null_mut::<PHPTidyObj>();
     intern = zend_object_alloc(
         ::core::mem::size_of::<PHPTidyObj>() as size_t,
@@ -2193,22 +2218,28 @@ unsafe fn tidy_object_new(
     }
     (*intern).std.handlers = handlers;
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn tidy_object_new_node(
+fn tidy_object_new_node(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return tidy_object_new(class_type, tidy_object_handlers_node.as_ptr(), is_node);
+    }
 }
-unsafe fn tidy_object_new_doc(
+fn tidy_object_new_doc(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return tidy_object_new(class_type, tidy_object_handlers_doc.as_ptr(), is_doc);
+    }
 }
-unsafe fn tidy_doc_cast_handler(
+fn tidy_doc_cast_handler(
     mut in_0: *mut zend_object,
     mut out: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut output: TidyBuffer = _TidyBuffer {
         allocator: ::core::ptr::null_mut::<TidyAllocator>(),
         bp: ::core::ptr::null_mut::<byte>(),
@@ -2255,12 +2286,14 @@ unsafe fn tidy_doc_cast_handler(
         _ => return FAILURE,
     }
     return SUCCESS;
+    }
 }
-unsafe fn tidy_node_cast_handler(
+fn tidy_node_cast_handler(
     mut in_0: *mut zend_object,
     mut out: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut buf: TidyBuffer = _TidyBuffer {
         allocator: ::core::ptr::null_mut::<TidyAllocator>(),
         bp: ::core::ptr::null_mut::<byte>(),
@@ -2314,8 +2347,10 @@ unsafe fn tidy_node_cast_handler(
         _ => return FAILURE,
     }
     return SUCCESS;
+    }
 }
-unsafe fn tidy_doc_update_properties(mut obj: *mut PHPTidyObj) {
+fn tidy_doc_update_properties(mut obj: *mut PHPTidyObj) {
+    unsafe {
     let mut output: TidyBuffer = _TidyBuffer {
         allocator: ::core::ptr::null_mut::<TidyAllocator>(),
         bp: ::core::ptr::null_mut::<byte>(),
@@ -2348,8 +2383,10 @@ unsafe fn tidy_doc_update_properties(mut obj: *mut PHPTidyObj) {
             (*(*(*obj).ptdoc).errbuf).size.wrapping_sub(1 as uint) as size_t,
         );
     }
+    }
 }
-unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
+fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
+    unsafe {
     let mut buf: TidyBuffer = _TidyBuffer {
         allocator: ::core::ptr::null_mut::<TidyAllocator>(),
         bp: ::core::ptr::null_mut::<byte>(),
@@ -2545,12 +2582,14 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
         &raw mut children,
     );
     zval_ptr_dtor(&raw mut children);
+    }
 }
-unsafe fn php_tidy_get_opt_val(
+fn php_tidy_get_opt_val(
     mut ptdoc: *const PHPTidyDoc,
     mut opt: TidyOption,
     mut type_0: *mut TidyOptionType,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     *type_0 = tidyOptGetType(opt);
     if *type_0 as ::core::ffi::c_uint
         == TidyString as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -2574,12 +2613,14 @@ unsafe fn php_tidy_get_opt_val(
         return tidyOptGetBool((*ptdoc).doc, tidyOptGetId(opt))
             as *mut ::core::ffi::c_void
     };
+    }
 }
-unsafe fn php_tidy_create_node(
+fn php_tidy_create_node(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut node_type: tidy_base_nodetypes,
 ) {
+    unsafe {
     let mut node: TidyNode = ::core::ptr::null::<_TidyNode>();
     let mut obj: *mut PHPTidyObj = ::core::ptr::null_mut::<PHPTidyObj>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2622,13 +2663,15 @@ unsafe fn php_tidy_create_node(
         return;
     }
     tidy_create_node_object(return_value, (*obj).ptdoc, node);
+    }
 }
-unsafe fn php_tidy_set_tidy_opt(
+fn php_tidy_set_tidy_opt(
     mut doc: TidyDoc,
     mut optname: *const ::core::ffi::c_char,
     mut value: *mut zval,
     mut arg: uint32_t,
 ) -> bool {
+    unsafe {
     let mut opt: TidyOption = tidyGetOptionByName(doc, optname as ctmbstr);
     let mut lval: zend_long = 0;
     let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2735,12 +2778,14 @@ unsafe fn php_tidy_set_tidy_opt(
         lval = zval_get_long(value);
         return php_zend_type_core::value_is_nonzero(tidyOptSetBool(doc, tidyOptGetId(opt), lval as Bool) as u64);
     };
+    }
 }
-unsafe fn _php_tidy_apply_config_array(
+fn _php_tidy_apply_config_array(
     mut doc: TidyDoc,
     mut ht_options: *const HashTable,
     mut arg: uint32_t,
 ) -> zend_result {
+    unsafe {
     let mut opt_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut opt_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if !(php_zend_type_core::flags_any_set((*ht_options).u.flags, HASH_FLAG_PACKED as uint32_t)) {
@@ -2796,12 +2841,14 @@ unsafe fn _php_tidy_apply_config_array(
         );
         return FAILURE;
     };
+    }
 }
-unsafe fn php_tidy_parse_string(
+fn php_tidy_parse_string(
     mut obj: *mut PHPTidyObj,
     mut string: *const zend_string,
     mut enc: *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut buf: TidyBuffer = _TidyBuffer {
         allocator: ::core::ptr::null_mut::<TidyAllocator>(),
         bp: ::core::ptr::null_mut::<byte>(),
@@ -2842,6 +2889,7 @@ unsafe fn php_tidy_parse_string(
     }
     tidy_doc_update_properties(obj);
     return SUCCESS;
+    }
 }
 pub fn zm_startup_tidy(
     mut type_0: ::core::ffi::c_int,
@@ -2952,14 +3000,17 @@ pub fn zm_deactivate_tidy(
     return SUCCESS;
     }
 }
-unsafe fn zm_shutdown_tidy(
+fn zm_shutdown_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-unsafe fn zm_info_tidy(mut zend_module: *mut zend_module_entry) {
+fn zm_info_tidy(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -2978,8 +3029,9 @@ unsafe fn zm_info_tidy(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
-unsafe fn php_tidy_set_clean_output(
+fn php_tidy_set_clean_output(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -2987,6 +3039,7 @@ unsafe fn php_tidy_set_clean_output(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut status: ::core::ffi::c_int = 0;
     let mut value: bool = false;
     value = zend_ini_parse_bool(new_value);
@@ -3026,11 +3079,13 @@ unsafe fn php_tidy_set_clean_output(
         }
     }
     return status;
+    }
 }
-unsafe fn php_tidy_clean_output_start(
+fn php_tidy_clean_output_start(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) {
+    unsafe {
     let mut h: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     if php_zend_type_core::value_is_nonzero((*tidy_globals.as_ptr()).clean_output as ::core::ffi::c_int)
         && {
@@ -3045,13 +3100,15 @@ unsafe fn php_tidy_clean_output_start(
     {
         php_output_handler_start(php_zend_helpers::transmute_const(h as *const ()));
     }
+    }
 }
-unsafe fn php_tidy_output_handler_init(
+fn php_tidy_output_handler_init(
     mut handler_name: *const ::core::ffi::c_char,
     mut handler_name_len: size_t,
     mut chunk_size: size_t,
     mut flags: ::core::ffi::c_int,
 ) -> *mut php_output_handler {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(chunk_size) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3074,11 +3131,13 @@ unsafe fn php_tidy_output_handler_init(
         chunk_size,
         flags,
     ));
+    }
 }
-unsafe fn php_tidy_output_handler(
+fn php_tidy_output_handler(
     mut nothing: *mut *mut ::core::ffi::c_void,
     mut output_context: *mut php_output_context,
 ) -> zend_result {
+    unsafe {
     let mut status: zend_result = FAILURE;
     let mut doc: TidyDoc = ::core::ptr::null::<_TidyDoc>();
     let mut inbuf: TidyBuffer = _TidyBuffer {
@@ -3159,6 +3218,7 @@ unsafe fn php_tidy_output_handler(
         tidyBufFree(&raw mut errbuf);
     }
     return status;
+    }
 }
 pub fn zif_tidy_parse_string(
     mut execute_data: *mut zend_execute_data,
@@ -8925,7 +8985,8 @@ static class_tidyNode_methods: php_zend_helpers::SyncStatic<[zend_function_entry
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_tidy_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_tidy_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"TIDY_NODETYPE_ROOT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
@@ -10214,8 +10275,10 @@ unsafe fn register_tidy_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_tidy() -> *mut zend_class_entry {
+fn register_class_tidy() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -10418,8 +10481,10 @@ unsafe fn register_class_tidy() -> *mut zend_class_entry {
         },
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_tidyNode() -> *mut zend_class_entry {
+fn register_class_tidyNode() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -10774,6 +10839,7 @@ unsafe fn register_class_tidyNode() -> *mut zend_class_entry {
     );
     zend_string_release(property_child_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

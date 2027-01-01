@@ -428,14 +428,17 @@ static ancillary_registry: php_zend_helpers::SyncCell<C2RustUnnamed_18> = php_ze
         pDestructor: None,
     },
 });
-unsafe fn ancillary_registery_free_elem(mut el: *mut zval) {
+fn ancillary_registery_free_elem(mut el: *mut zval) {
+    unsafe {
     if true {
         free((*el).value.ptr);
     } else {
         _efree((*el).value.ptr);
     };
+    }
 }
-unsafe fn init_ancillary_registry() {
+fn init_ancillary_registry() {
+    unsafe {
     let mut entry: ancillary_reg_entry = ancillary_reg_entry {
         size: 0,
         var_el_size: 0,
@@ -557,11 +560,14 @@ unsafe fn init_ancillary_registry() {
         &raw mut entry as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<ancillary_reg_entry>() as size_t,
     );
+    }
 }
-unsafe fn destroy_ancillary_registry() {
+fn destroy_ancillary_registry() {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*ancillary_registry.as_ptr()).initialized) {
         zend_hash_destroy(&raw mut (*ancillary_registry.as_ptr()).ht);
         (*ancillary_registry.as_ptr()).initialized = 0 as ::core::ffi::c_int;
+    }
     }
 }
 #[no_mangle]

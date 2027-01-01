@@ -22,44 +22,54 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 
-unsafe fn uriDefaultMalloc(
+fn uriDefaultMalloc(
     mut unused_memory: *mut UriMemoryManager,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return malloc(size);
+    }
 }
-unsafe fn uriDefaultCalloc(
+fn uriDefaultCalloc(
     mut unused_memory: *mut UriMemoryManager,
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return calloc(nmemb, size);
+    }
 }
-unsafe fn uriDefaultRealloc(
+fn uriDefaultRealloc(
     mut unused_memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return realloc(ptr, size);
+    }
 }
-unsafe fn uriDefaultReallocarray(
+fn uriDefaultReallocarray(
     mut unused_memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let total_size: size_t = nmemb.wrapping_mul(size);
     if php_zend_type_core::value_is_nonzero(nmemb) && total_size.wrapping_div(nmemb) != size {
         *__errno_location() = ENOMEM;
         return NULL;
     }
     return realloc(ptr, total_size);
+    }
 }
-unsafe fn uriDefaultFree(
+fn uriDefaultFree(
     mut unused_memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     free(ptr);
+    }
 }
 pub fn uriMemoryManagerIsComplete(
     mut memory: *const UriMemoryManager,

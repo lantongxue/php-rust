@@ -257,10 +257,11 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_tmp_string_release;
 
 #[inline(always)]
-unsafe fn zval_try_get_tmp_string(
+fn zval_try_get_tmp_string(
     mut op: *mut zval,
     mut tmp: *mut *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     if (zval_get_type(op) as ::core::ffi::c_int == 6 as ::core::ffi::c_int)
     {
         let mut ret: *mut zend_string = (*op).value.str_0 as *mut zend_string;
@@ -270,6 +271,7 @@ unsafe fn zval_try_get_tmp_string(
         *tmp = zval_try_get_string_func(op);
         return *tmp;
     };
+    }
 }
 pub const PF_INET: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
@@ -308,10 +310,11 @@ pub fn php_string_to_if_index(
     };
     }
 }
-unsafe fn php_get_if_index_from_zval(
+fn php_get_if_index_from_zval(
     mut val: *mut zval,
     mut out: *mut ::core::ffi::c_uint,
 ) -> zend_result {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     if zval_get_type(val) as ::core::ffi::c_int == IS_LONG {
         if php_zend_type_core::value_is_negative((*val).value.lval)
@@ -342,13 +345,15 @@ unsafe fn php_get_if_index_from_zval(
         zend_tmp_string_release(tmp_str);
     }
     return ret as zend_result;
+    }
 }
-unsafe fn php_get_if_index_from_array(
+fn php_get_if_index_from_array(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
     mut sock: *mut php_socket,
     mut if_index: *mut ::core::ffi::c_uint,
 ) -> zend_result {
+    unsafe {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     val = zend_hash_str_find(ht, key, strlen(key)) as *mut zval;
     if php_zend_type_core::ptr_is_absent(val.is_null()) {
@@ -356,14 +361,16 @@ unsafe fn php_get_if_index_from_array(
         return SUCCESS;
     }
     return php_get_if_index_from_zval(val, if_index);
+    }
 }
-unsafe fn php_get_address_from_array(
+fn php_get_address_from_array(
     mut ht: *const HashTable,
     mut key: *const ::core::ffi::c_char,
     mut sock: *mut php_socket,
     mut ss: *mut php_sockaddr_storage,
     mut ss_len: *mut socklen_t,
 ) -> zend_result {
+    unsafe {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -386,6 +393,7 @@ unsafe fn php_get_address_from_array(
     }
     zend_tmp_string_release(tmp_str);
     return SUCCESS;
+    }
 }
 fn php_mcast_option_name(
     mut optname: ::core::ffi::c_int,
@@ -416,12 +424,13 @@ fn php_mcast_option_name(
         }
     };
 }
-unsafe fn php_do_mcast_opt(
+fn php_do_mcast_opt(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut optname: ::core::ffi::c_int,
     mut arg4: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut current_block: u64;
     let mut opt_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut if_index: ::core::ffi::c_uint = 0;
@@ -639,6 +648,7 @@ unsafe fn php_do_mcast_opt(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 pub fn php_do_setsockopt_ip_mcast(
     mut php_sock: *mut php_socket,
@@ -960,7 +970,7 @@ pub fn php_mcast_unblock_source(
     );
     }
 }
-unsafe fn _php_mcast_join_leave(
+fn _php_mcast_join_leave(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -968,6 +978,7 @@ unsafe fn _php_mcast_join_leave(
     mut if_index: ::core::ffi::c_uint,
     mut join: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut greq: group_req = group_req {
         gr_interface: 0 as uint32_t,
         gr_group: sockaddr_storage {
@@ -989,8 +1000,9 @@ unsafe fn _php_mcast_join_leave(
         &raw mut greq as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         ::core::mem::size_of::<group_req>() as socklen_t,
     );
+    }
 }
-unsafe fn _php_mcast_source_op(
+fn _php_mcast_source_op(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
     mut group: *mut sockaddr,
@@ -1000,6 +1012,7 @@ unsafe fn _php_mcast_source_op(
     mut if_index: ::core::ffi::c_uint,
     mut sop: source_op,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut gsreq: group_source_req = group_source_req {
         gsr_interface: 0 as uint32_t,
         gsr_group: sockaddr_storage {
@@ -1031,6 +1044,7 @@ unsafe fn _php_mcast_source_op(
         &raw mut gsreq as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         ::core::mem::size_of::<group_source_req>() as socklen_t,
     );
+    }
 }
 fn _php_source_op_to_rfc3678_op(
     mut sop: source_op,

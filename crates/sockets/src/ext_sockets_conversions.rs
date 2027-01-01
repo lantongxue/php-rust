@@ -450,18 +450,20 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::_zend_handle_numeric_str;
 
 #[inline(always)]
-unsafe fn zend_symtable_str_update(
+fn zend_symtable_str_update(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut pData: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut idx: zend_ulong = 0;
     if _zend_handle_numeric_str(str, len, &raw mut idx) {
         return zend_hash_index_update(ht, idx, pData)
     } else {
         return zend_hash_str_update(ht, str, len, pData)
     };
+    }
 }
 use php_zend_helpers::zend_hash_str_add_ptr;
 
@@ -489,10 +491,11 @@ pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 #[inline]
-unsafe fn __cmsg_nxthdr(
+fn __cmsg_nxthdr(
     mut __mhdr: *mut msghdr,
     mut __cmsg: *mut cmsghdr,
 ) -> *mut cmsghdr {
+    unsafe {
     let mut __msg_control_ptr: *mut ::core::ffi::c_uchar = (*__mhdr).msg_control
         as *mut ::core::ffi::c_uchar;
     let mut __cmsg_ptr: *mut ::core::ffi::c_uchar = __cmsg as *mut ::core::ffi::c_uchar;
@@ -529,6 +532,7 @@ unsafe fn __cmsg_nxthdr(
                 as isize,
         ) as *mut cmsghdr;
     return __cmsg;
+    }
 }
 pub const INET_ADDRSTRLEN: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const INET6_ADDRSTRLEN: ::core::ffi::c_int = 46 as ::core::ffi::c_int;
@@ -548,23 +552,26 @@ pub static empty_key_value_list: php_zend_helpers::SyncStatic<[key_value; 1]> = 
         value: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     },
 ]);
-unsafe fn param_get_bool(
+fn param_get_bool(
     mut ctx: *mut ::core::ffi::c_void,
     mut key: *const ::core::ffi::c_char,
     mut def: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut elem: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<
         ::core::ffi::c_int,
     >();
     elem = zend_hash_str_find_ptr(ctx as *const HashTable, key, strlen(key))
         as *mut ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present(elem.is_null()) { return *elem } else { return def };
+    }
 }
 #[inline]
-unsafe fn accounted_emalloc(
+fn accounted_emalloc(
     mut alloc_size: size_t,
     mut ctx: *mut ser_context,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = if false {
         if alloc_size <= 8 as size_t {
             _emalloc_8()
@@ -639,27 +646,31 @@ unsafe fn accounted_emalloc(
         &raw mut ret as *const ::core::ffi::c_void,
     );
     return ret;
+    }
 }
 #[inline]
-unsafe fn accounted_ecalloc(
+fn accounted_ecalloc(
     mut nmemb: size_t,
     mut alloc_size: size_t,
     mut ctx: *mut ser_context,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = _ecalloc(nmemb, alloc_size);
     zend_llist_add_element(
         &raw mut (*ctx).allocations,
         &raw mut ret as *const ::core::ffi::c_void,
     );
     return ret;
+    }
 }
 #[inline]
-unsafe fn accounted_safe_ecalloc(
+fn accounted_safe_ecalloc(
     mut nmemb: size_t,
     mut alloc_size: size_t,
     mut offset: size_t,
     mut ctx: *mut ser_context,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut ret: *mut ::core::ffi::c_void = _safe_emalloc(nmemb, alloc_size, offset);
     memset(ret, '\0' as i32, nmemb.wrapping_mul(alloc_size).wrapping_add(offset));
     zend_llist_add_element(
@@ -667,14 +678,16 @@ unsafe fn accounted_safe_ecalloc(
         &raw mut ret as *const ::core::ffi::c_void,
     );
     return ret;
+    }
 }
-unsafe fn do_from_to_zval_err(
+fn do_from_to_zval_err(
     mut err: *mut err_s,
     mut keys: *mut zend_llist,
     mut what_conv: *const ::core::ffi::c_char,
     mut fmt: *const ::core::ffi::c_char,
     mut ap: ::core::ffi::VaList<'_>,
 ) {
+    unsafe {
     let mut path: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -730,6 +743,7 @@ unsafe fn do_from_to_zval_err(
     (*err).should_free = 1 as ::core::ffi::c_int;
     _efree(user_msg as *mut ::core::ffi::c_void);
     smart_str_free(&raw mut path);
+    }
 }
 unsafe extern "C" fn do_from_zval_err(
     mut ctx: *mut ser_context,
@@ -782,12 +796,13 @@ pub fn allocations_dispose(mut allocations: *mut *mut zend_llist) {
     *allocations = ::core::ptr::null_mut::<zend_llist>();
     }
 }
-unsafe fn from_array_iterate(
+fn from_array_iterate(
     mut arr: *const zval,
     mut func: php_zend_layout::OptRustFn4<*mut zval, ::core::ffi::c_uint, *mut *mut ::core::ffi::c_void, *mut ser_context, ()>,
     mut args: *mut *mut ::core::ffi::c_void,
     mut ctx: *mut ser_context,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut buf: [::core::ffi::c_char; 20] = [0; 20];
@@ -838,13 +853,15 @@ unsafe fn from_array_iterate(
         _count = _count.wrapping_sub(1);
     }
     return i.wrapping_sub(1 as ::core::ffi::c_uint);
+    }
 }
-unsafe fn from_zval_write_aggregation(
+fn from_zval_write_aggregation(
     mut container: *const zval,
     mut structure: *mut ::core::ffi::c_char,
     mut descriptors: *const field_descriptor,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut descr: *const field_descriptor = ::core::ptr::null::<field_descriptor>();
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     if zval_get_type(container) as ::core::ffi::c_int != IS_ARRAY {
@@ -892,13 +909,15 @@ unsafe fn from_zval_write_aggregation(
         }
         descr = descr.offset(1);
     }
+    }
 }
-unsafe fn to_zval_read_aggregation(
+fn to_zval_read_aggregation(
     mut structure: *const ::core::ffi::c_char,
     mut zarr: *mut zval,
     mut descriptors: *const field_descriptor,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut descr: *const field_descriptor = ::core::ptr::null::<field_descriptor>();
     descr = descriptors;
     while php_zend_type_core::ptr_is_present((*descr).name.is_null()) && php_zend_type_core::value_is_zero((*ctx).err.has_error) {
@@ -937,11 +956,13 @@ unsafe fn to_zval_read_aggregation(
             descr = descr.offset(1);
         }
     }
+    }
 }
-unsafe fn from_zval_integer_common(
+fn from_zval_integer_common(
     mut arr_value: *const zval,
     mut ctx: *mut ser_context,
 ) -> zend_long {
+    unsafe {
     let mut current_block: u64;
     let mut ret: zend_long = 0 as zend_long;
     let mut lzval: zval = _zval_struct {
@@ -1036,6 +1057,7 @@ unsafe fn from_zval_integer_common(
     }
     zval_ptr_dtor(&raw mut lzval);
     return ret;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn from_zval_write_int(
@@ -1065,11 +1087,12 @@ pub unsafe extern "C" fn from_zval_write_int(
         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
     );
 }
-unsafe extern "C" fn from_zval_write_uint32(
+extern "C" fn from_zval_write_uint32(
     mut arr_value: *const zval,
     mut field: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut lval: zend_long = 0;
     let mut ival: uint32_t = 0;
     lval = from_zval_integer_common(arr_value, ctx);
@@ -1094,12 +1117,14 @@ unsafe extern "C" fn from_zval_write_uint32(
         &raw mut ival as *const ::core::ffi::c_void,
         ::core::mem::size_of::<uint32_t>() as size_t,
     );
+    }
 }
-unsafe extern "C" fn from_zval_write_net_uint16(
+extern "C" fn from_zval_write_net_uint16(
     mut arr_value: *const zval,
     mut field: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut lval: zend_long = 0;
     let mut ival: uint16_t = 0;
     lval = from_zval_integer_common(arr_value, ctx);
@@ -1121,12 +1146,14 @@ unsafe extern "C" fn from_zval_write_net_uint16(
         &raw mut ival as *const ::core::ffi::c_void,
         ::core::mem::size_of::<uint16_t>() as size_t,
     );
+    }
 }
-unsafe extern "C" fn from_zval_write_sa_family(
+extern "C" fn from_zval_write_sa_family(
     mut arr_value: *const zval,
     mut field: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut lval: zend_long = 0;
     let mut ival: sa_family_t = 0;
     lval = from_zval_integer_common(arr_value, ctx);
@@ -1151,12 +1178,14 @@ unsafe extern "C" fn from_zval_write_sa_family(
         &raw mut ival as *const ::core::ffi::c_void,
         ::core::mem::size_of::<sa_family_t>() as size_t,
     );
+    }
 }
-unsafe extern "C" fn from_zval_write_pid_t(
+extern "C" fn from_zval_write_pid_t(
     mut arr_value: *const zval,
     mut field: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut lval: zend_long = 0;
     let mut ival: pid_t = 0;
     lval = from_zval_integer_common(arr_value, ctx);
@@ -1178,12 +1207,14 @@ unsafe extern "C" fn from_zval_write_pid_t(
         &raw mut ival as *const ::core::ffi::c_void,
         ::core::mem::size_of::<pid_t>() as size_t,
     );
+    }
 }
-unsafe extern "C" fn from_zval_write_uid_t(
+extern "C" fn from_zval_write_uid_t(
     mut arr_value: *const zval,
     mut field: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut lval: zend_long = 0;
     let mut ival: uid_t = 0;
     lval = from_zval_integer_common(arr_value, ctx);
@@ -1220,6 +1251,7 @@ unsafe extern "C" fn from_zval_write_uid_t(
         &raw mut ival as *const ::core::ffi::c_void,
         ::core::mem::size_of::<uid_t>() as size_t,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn to_zval_read_int(
@@ -1237,11 +1269,12 @@ pub unsafe extern "C" fn to_zval_read_int(
     (*__z).value.lval = ival as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn to_zval_read_net_uint16(
+extern "C" fn to_zval_read_net_uint16(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut ival: uint16_t = 0;
     memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
@@ -1251,12 +1284,14 @@ unsafe extern "C" fn to_zval_read_net_uint16(
     let mut __z: *mut zval = zv;
     (*__z).value.lval = __bswap_16(ival as __uint16_t) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe extern "C" fn to_zval_read_sa_family(
+extern "C" fn to_zval_read_sa_family(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut ival: sa_family_t = 0;
     memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
@@ -1266,12 +1301,14 @@ unsafe extern "C" fn to_zval_read_sa_family(
     let mut __z: *mut zval = zv;
     (*__z).value.lval = ival as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe extern "C" fn to_zval_read_unsigned(
+extern "C" fn to_zval_read_unsigned(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut ival: ::core::ffi::c_uint = 0;
     memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
@@ -1281,12 +1318,14 @@ unsafe extern "C" fn to_zval_read_unsigned(
     let mut __z: *mut zval = zv;
     (*__z).value.lval = ival as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe extern "C" fn to_zval_read_uint32(
+extern "C" fn to_zval_read_uint32(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut ival: uint32_t = 0;
     memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
@@ -1296,12 +1335,14 @@ unsafe extern "C" fn to_zval_read_uint32(
     let mut __z: *mut zval = zv;
     (*__z).value.lval = ival as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe extern "C" fn to_zval_read_pid_t(
+extern "C" fn to_zval_read_pid_t(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut ival: pid_t = 0;
     memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
@@ -1311,12 +1352,14 @@ unsafe extern "C" fn to_zval_read_pid_t(
     let mut __z: *mut zval = zv;
     (*__z).value.lval = ival as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe extern "C" fn to_zval_read_uid_t(
+extern "C" fn to_zval_read_uid_t(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut ival: uid_t = 0;
     memcpy(
         &raw mut ival as *mut ::core::ffi::c_void,
@@ -1326,12 +1369,14 @@ unsafe extern "C" fn to_zval_read_uid_t(
     let mut __z: *mut zval = zv;
     (*__z).value.lval = ival as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe extern "C" fn from_zval_write_sin_addr(
+extern "C" fn from_zval_write_sin_addr(
     mut zaddr_str: *const zval,
     mut inaddr: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut res: ::core::ffi::c_int = 0;
     let mut saddr: sockaddr_in = sockaddr_in {
         sin_family: 0 as sa_family_t,
@@ -1368,12 +1413,14 @@ unsafe extern "C" fn from_zval_write_sin_addr(
         );
     }
     zend_tmp_string_release(tmp_addr_str);
+    }
 }
-unsafe extern "C" fn to_zval_read_sin_addr(
+extern "C" fn to_zval_read_sin_addr(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut addr: *const in_addr = data as *const in_addr;
     let mut size: socklen_t = INET_ADDRSTRLEN as socklen_t;
     let mut str: *mut zend_string = zend_string_alloc(
@@ -1408,6 +1455,7 @@ unsafe extern "C" fn to_zval_read_sin_addr(
     (*(*zv).value.str_0).len = strlen(
         &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char,
     );
+    }
 }
 static descriptors_sockaddr_in: php_zend_helpers::SyncStatic<[field_descriptor; 4]> = php_zend_helpers::SyncStatic({
     [
@@ -1466,35 +1514,40 @@ static descriptors_sockaddr_in: php_zend_helpers::SyncStatic<[field_descriptor; 
         },
     ]
 });
-unsafe fn from_zval_write_sockaddr_in(
+fn from_zval_write_sockaddr_in(
     mut container: *const zval,
     mut sockaddr: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     from_zval_write_aggregation(
         container,
         sockaddr,
         &raw const descriptors_sockaddr_in as *const field_descriptor,
         ctx,
     );
+    }
 }
-unsafe fn to_zval_read_sockaddr_in(
+fn to_zval_read_sockaddr_in(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     to_zval_read_aggregation(
         data,
         zv,
         &raw const descriptors_sockaddr_in as *const field_descriptor,
         ctx,
     );
+    }
 }
-unsafe extern "C" fn from_zval_write_sin6_addr(
+extern "C" fn from_zval_write_sin6_addr(
     mut zaddr_str: *const zval,
     mut addr6: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut res: ::core::ffi::c_int = 0;
     let mut saddr6: sockaddr_in6 = sockaddr_in6 {
         sin6_family: 0 as sa_family_t,
@@ -1536,12 +1589,14 @@ unsafe extern "C" fn from_zval_write_sin6_addr(
         );
     }
     zend_tmp_string_release(tmp_addr_str);
+    }
 }
-unsafe extern "C" fn to_zval_read_sin6_addr(
+extern "C" fn to_zval_read_sin6_addr(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut addr: *const in6_addr = data as *const in6_addr;
     let mut size: socklen_t = INET6_ADDRSTRLEN as socklen_t;
     let mut str: *mut zend_string = zend_string_alloc(
@@ -1576,6 +1631,7 @@ unsafe extern "C" fn to_zval_read_sin6_addr(
     (*(*zv).value.str_0).len = strlen(
         &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char,
     );
+    }
 }
 static descriptors_sockaddr_in6: php_zend_helpers::SyncStatic<[field_descriptor; 6]> = php_zend_helpers::SyncStatic({
     [
@@ -1664,35 +1720,40 @@ static descriptors_sockaddr_in6: php_zend_helpers::SyncStatic<[field_descriptor;
         },
     ]
 });
-unsafe fn from_zval_write_sockaddr_in6(
+fn from_zval_write_sockaddr_in6(
     mut container: *const zval,
     mut sockaddr6: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     from_zval_write_aggregation(
         container,
         sockaddr6,
         &raw const descriptors_sockaddr_in6 as *const field_descriptor,
         ctx,
     );
+    }
 }
-unsafe fn to_zval_read_sockaddr_in6(
+fn to_zval_read_sockaddr_in6(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     to_zval_read_aggregation(
         data,
         zv,
         &raw const descriptors_sockaddr_in6 as *const field_descriptor,
         ctx,
     );
+    }
 }
-unsafe extern "C" fn from_zval_write_sun_path(
+extern "C" fn from_zval_write_sun_path(
     mut path: *const zval,
     mut sockaddr_un_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut path_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_path_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut saddr: *mut sockaddr_un = sockaddr_un_c as *mut sockaddr_un;
@@ -1725,12 +1786,14 @@ unsafe extern "C" fn from_zval_write_sun_path(
     );
     (*saddr).sun_path[(*path_str).len as usize] = '\0' as i32 as ::core::ffi::c_char;
     zend_tmp_string_release(tmp_path_str);
+    }
 }
-unsafe extern "C" fn to_zval_read_sun_path(
+extern "C" fn to_zval_read_sun_path(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut saddr: *mut sockaddr_un = data as *mut sockaddr_un;
     let mut nul_pos: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1757,6 +1820,7 @@ unsafe extern "C" fn to_zval_read_sun_path(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 static descriptors_sockaddr_un: php_zend_helpers::SyncStatic<[field_descriptor; 3]> = php_zend_helpers::SyncStatic({
     [
@@ -1800,36 +1864,41 @@ static descriptors_sockaddr_un: php_zend_helpers::SyncStatic<[field_descriptor; 
         },
     ]
 });
-unsafe fn from_zval_write_sockaddr_un(
+fn from_zval_write_sockaddr_un(
     mut container: *const zval,
     mut sockaddr: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     from_zval_write_aggregation(
         container,
         sockaddr,
         &raw const descriptors_sockaddr_un as *const field_descriptor,
         ctx,
     );
+    }
 }
-unsafe fn to_zval_read_sockaddr_un(
+fn to_zval_read_sockaddr_un(
     mut data: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     to_zval_read_aggregation(
         data,
         zv,
         &raw const descriptors_sockaddr_un as *const field_descriptor,
         ctx,
     );
+    }
 }
-unsafe fn from_zval_write_sockaddr_aux(
+fn from_zval_write_sockaddr_aux(
     mut container: *const zval,
     mut sockaddr_ptr: *mut *mut sockaddr,
     mut sockaddr_len: *mut socklen_t,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut family: ::core::ffi::c_int = 0;
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut fill_sockaddr: ::core::ffi::c_int = 0;
@@ -1975,12 +2044,14 @@ unsafe fn from_zval_write_sockaddr_aux(
             );
         }
     };
+    }
 }
-unsafe fn to_zval_read_sockaddr_aux(
+fn to_zval_read_sockaddr_aux(
     mut sockaddr_c: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut saddr: *const sockaddr = sockaddr_c as *mut sockaddr;
     if php_zend_type_core::value_is_zero((*saddr).sa_family as ::core::ffi::c_int) {
         (*zv).u1.type_info = IS_NULL as uint32_t;
@@ -2017,8 +2088,9 @@ unsafe fn to_zval_read_sockaddr_aux(
             );
         }
     };
+    }
 }
-unsafe fn from_zval_write_control(
+fn from_zval_write_control(
     mut arr: *const zval,
     mut control_buf: *mut *mut ::core::ffi::c_void,
     mut alloc: *mut zend_llist_element,
@@ -2026,6 +2098,7 @@ unsafe fn from_zval_write_control(
     mut offset: *mut size_t,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut cmsghdr: *mut cmsghdr = ::core::ptr::null_mut::<cmsghdr>();
     let mut level: ::core::ffi::c_int = 0;
     let mut type_0: ::core::ffi::c_int = 0;
@@ -2206,12 +2279,14 @@ unsafe fn from_zval_write_control(
         ctx,
     );
     *offset = (*offset).wrapping_add(req_space);
+    }
 }
-unsafe extern "C" fn from_zval_write_control_array(
+extern "C" fn from_zval_write_control_array(
     mut arr: *const zval,
     mut msghdr_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 20] = [0; 20];
     let mut bufp: *mut ::core::ffi::c_char = &raw mut buf as *mut ::core::ffi::c_char;
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2324,12 +2399,14 @@ unsafe extern "C" fn from_zval_write_control_array(
     }
     (*msg).msg_control = control_buf;
     (*msg).msg_controllen = cur_offset;
+    }
 }
-unsafe extern "C" fn to_zval_read_cmsg_data(
+extern "C" fn to_zval_read_cmsg_data(
     mut cmsghdr_c: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut cmsg: *const cmsghdr = cmsghdr_c as *const cmsghdr;
     let mut entry: *mut ancillary_reg_entry = ::core::ptr::null_mut::<
         ancillary_reg_entry,
@@ -2400,12 +2477,14 @@ unsafe extern "C" fn to_zval_read_cmsg_data(
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
+    }
 }
-unsafe fn to_zval_read_control(
+fn to_zval_read_control(
     mut cmsghdr_c: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     static mut descriptors: [field_descriptor; 4] = {
         [
             field_descriptor {
@@ -2472,12 +2551,14 @@ unsafe fn to_zval_read_control(
         &raw const descriptors as *const field_descriptor,
         ctx,
     );
+    }
 }
-unsafe extern "C" fn to_zval_read_control_array(
+extern "C" fn to_zval_read_control_array(
     mut msghdr_c: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut msg: *mut msghdr = msghdr_c as *mut msghdr;
     let mut cmsg: *mut cmsghdr = ::core::ptr::null_mut::<cmsghdr>();
     let mut buf: [::core::ffi::c_char; 20] = [0; 20];
@@ -2537,12 +2618,14 @@ unsafe extern "C" fn to_zval_read_control_array(
         zend_llist_remove_tail(&raw mut (*ctx).keys);
         cmsg = __cmsg_nxthdr(msg, cmsg);
     }
+    }
 }
-unsafe extern "C" fn from_zval_write_name(
+extern "C" fn from_zval_write_name(
     mut zname_arr: *const zval,
     mut msghdr_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut sockaddr: *mut sockaddr = ::core::ptr::null_mut::<sockaddr>();
     let mut sockaddr_len: socklen_t = 0;
     let mut msghdr: *mut msghdr = msghdr_c as *mut msghdr;
@@ -2554,12 +2637,14 @@ unsafe extern "C" fn from_zval_write_name(
     );
     (*msghdr).msg_name = sockaddr as *mut ::core::ffi::c_void;
     (*msghdr).msg_namelen = sockaddr_len;
+    }
 }
-unsafe extern "C" fn to_zval_read_name(
+extern "C" fn to_zval_read_name(
     mut sockaddr_p: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut name: *mut ::core::ffi::c_void = *(sockaddr_p
         as *mut *mut ::core::ffi::c_void);
     if php_zend_type_core::ptr_is_absent(name.is_null()) {
@@ -2567,12 +2652,14 @@ unsafe extern "C" fn to_zval_read_name(
     } else {
         to_zval_read_sockaddr_aux(name as *const ::core::ffi::c_char, zv, ctx);
     };
+    }
 }
-unsafe extern "C" fn from_zval_write_msghdr_buffer_size(
+extern "C" fn from_zval_write_msghdr_buffer_size(
     mut elem: *const zval,
     mut msghdr_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut lval: zend_long = 0;
     let mut msghdr: *mut msghdr = msghdr_c as *mut msghdr;
     lval = from_zval_integer_common(elem, ctx);
@@ -2599,13 +2686,15 @@ unsafe extern "C" fn from_zval_write_msghdr_buffer_size(
     *fresh3 = accounted_emalloc(lval as size_t, ctx);
     (*(*msghdr).msg_iov.offset(0 as ::core::ffi::c_int as isize)).iov_len = lval
         as size_t;
+    }
 }
-unsafe fn from_zval_write_iov_array_aux(
+fn from_zval_write_iov_array_aux(
     mut elem: *mut zval,
     mut i: ::core::ffi::c_uint,
     mut args: *mut *mut ::core::ffi::c_void,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut msg: *mut msghdr = *args.offset(0 as ::core::ffi::c_int as isize)
         as *mut msghdr;
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2625,12 +2714,14 @@ unsafe fn from_zval_write_iov_array_aux(
         (*str).len,
     );
     zend_tmp_string_release(tmp_str);
+    }
 }
-unsafe extern "C" fn from_zval_write_iov_array(
+extern "C" fn from_zval_write_iov_array(
     mut arr: *const zval,
     mut msghdr_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut num_elem: uint32_t = 0;
     let mut msg: *mut msghdr = msghdr_c as *mut msghdr;
     if zval_get_type(arr) as ::core::ffi::c_int != IS_ARRAY {
@@ -2661,12 +2752,14 @@ unsafe extern "C" fn from_zval_write_iov_array(
         &raw mut msg as *mut *mut ::core::ffi::c_void,
         ctx,
     );
+    }
 }
-unsafe extern "C" fn from_zval_write_controllen(
+extern "C" fn from_zval_write_controllen(
     mut elem: *const zval,
     mut msghdr_c: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut msghdr: *mut msghdr = msghdr_c as *mut msghdr;
     let mut len: uint32_t = 0 as uint32_t;
     from_zval_write_uint32(elem, &raw mut len as *mut ::core::ffi::c_char, ctx);
@@ -2682,6 +2775,7 @@ unsafe extern "C" fn from_zval_write_controllen(
     }
     (*msghdr).msg_control = accounted_emalloc(len as size_t, ctx);
     (*msghdr).msg_controllen = len as size_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn from_zval_write_msghdr_send(
@@ -2847,11 +2941,12 @@ pub unsafe extern "C" fn from_zval_write_msghdr_recv(
             as size_t;
     }
 }
-unsafe extern "C" fn to_zval_read_iov(
+extern "C" fn to_zval_read_iov(
     mut msghdr_c: *const ::core::ffi::c_char,
     mut zv: *mut zval,
     mut ctx: *mut res_context,
 ) {
+    unsafe {
     let mut msghdr: *const msghdr = msghdr_c as *const msghdr;
     let mut iovlen: size_t = (*msghdr).msg_iovlen;
     let mut recvmsg_ret: *mut ssize_t = ::core::ptr::null_mut::<ssize_t>();
@@ -2925,6 +3020,7 @@ unsafe extern "C" fn to_zval_read_iov(
         add_next_index_zval(zv, &raw mut elem);
         bytes_left = (bytes_left as size_t).wrapping_sub(len) as ssize_t as ssize_t;
         i = i.wrapping_add(1);
+    }
     }
 }
 #[no_mangle]
@@ -3012,11 +3108,12 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
         ctx,
     );
 }
-unsafe extern "C" fn from_zval_write_ifindex(
+extern "C" fn from_zval_write_ifindex(
     mut zv: *const zval,
     mut uinteger: *mut ::core::ffi::c_char,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut ret: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     if zval_get_type(zv) as ::core::ffi::c_int == IS_LONG {
         if php_zend_type_core::value_is_negative((*zv).value.lval)
@@ -3053,6 +3150,7 @@ unsafe extern "C" fn from_zval_write_ifindex(
             &raw mut ret as *const ::core::ffi::c_void,
             ::core::mem::size_of::<::core::ffi::c_uint>() as size_t,
         );
+    }
     }
 }
 static descriptors_in6_pktinfo: php_zend_helpers::SyncStatic<[field_descriptor; 3]> = php_zend_helpers::SyncStatic({
@@ -3257,12 +3355,13 @@ pub unsafe extern "C" fn calculate_scm_rights_space(
     return (num_elems as size_t)
         .wrapping_mul(::core::mem::size_of::<::core::ffi::c_int>() as size_t);
 }
-unsafe fn from_zval_write_fd_array_aux(
+fn from_zval_write_fd_array_aux(
     mut elem: *mut zval,
     mut i: ::core::ffi::c_uint,
     mut args: *mut *mut ::core::ffi::c_void,
     mut ctx: *mut ser_context,
 ) {
+    unsafe {
     let mut iarr: *mut ::core::ffi::c_int = *args
         .offset(0 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_int;
     if zval_get_type(elem) as ::core::ffi::c_int == IS_OBJECT
@@ -3319,6 +3418,7 @@ unsafe fn from_zval_write_fd_array_aux(
                 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn from_zval_write_fd_array(
@@ -3466,10 +3566,12 @@ pub unsafe extern "C" fn to_zval_read_fd_array(
         i = i.wrapping_add(1);
     }
 }
-unsafe fn free_from_zval_allocation(
+fn free_from_zval_allocation(
     mut alloc_ptr_ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     _efree(*(alloc_ptr_ptr as *mut *mut ::core::ffi::c_void));
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn from_zval_run_conversions(

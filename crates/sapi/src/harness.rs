@@ -341,7 +341,8 @@ pub extern "C" fn php_cli_get_shell_callbacks() -> *mut CliShellCallbacks {
     CLI_SHELL_CALLBACKS.as_ptr()
 }
 
-unsafe fn capture_write(s: *const c_char, len: usize) -> usize {
+fn capture_write(s: *const c_char, len: usize) -> usize {
+    unsafe {
     // Round 542: C's sapi_cli_ub_write / sapi_cli_single_write
     // (php_cli.c:246-290): the ub_write callback runs first
     // (readline's records php_last_char and returns -1, so the
@@ -370,6 +371,7 @@ unsafe fn capture_write(s: *const c_char, len: usize) -> usize {
     let bytes = { std::slice::from_raw_parts(s as *const u8, len) };
     output_write(bytes);
     len
+    }
 }
 
 pub fn activate_interned_strings() {
@@ -885,8 +887,10 @@ static CLI_SERVER_INI_ENTRIES: php_zend_helpers::SyncStatic<[zi::zend_ini_entry_
 /// is just DISPLAY_INI_ENTRIES (php_cli_server.c:483-486). Cross-module
 /// fn pointer, so it needs the usual transmute (via a typed binding —
 /// transmuting the zero-sized fn item directly is rejected).
-unsafe fn zm_info_cli_server(module: *mut c::_zend_module_entry) {
+fn zm_info_cli_server(module: *mut c::_zend_module_entry) {
+    unsafe {
     ini::display_ini_entries(std::mem::transmute(module));
+    }
 }
 
 // Round 547: the cgi-fcgi module entry (cgi_main.c
@@ -930,7 +934,8 @@ fn cli_server_module_entry() -> *mut c::_zend_module_entry {
     unsafe { CLI_SERVER_ENTRY.get() }
 }
 
-unsafe fn registry_add(name: &str, module: *mut c::_zend_module_entry) {
+fn registry_add(name: &str, module: *mut c::_zend_module_entry) {
+    unsafe {
     // Mirror zend_hash_str_add_ptr (Zend/zend_API.h): a zval holding
     // the pointer, type IS_PTR.
     let mut tmp = h::_zval_struct {
@@ -945,13 +950,16 @@ unsafe fn registry_add(name: &str, module: *mut c::_zend_module_entry) {
     );
     let name_c = CString::new(name).unwrap();
     h::zend_hash_str_add(ht, name_c.as_ptr(), name.len(), &raw mut tmp);
+    }
 }
 
-unsafe fn set_current_module(module: *mut c::_zend_module_entry) {
+fn set_current_module(module: *mut c::_zend_module_entry) {
+    unsafe {
     (*ea::executor_globals.as_ptr()).current_module = std::mem::transmute::<
         *mut c::_zend_module_entry,
         *mut ea::_zend_module_entry,
     >(module);
+    }
 }
 
 /// Minimal request startup: the `zend_activate()` sequence minus the
@@ -975,7 +983,8 @@ unsafe fn set_current_module(module: *mut c::_zend_module_entry) {
 /// entry at request start — ACTIVATE stage here is the same
 /// outcome. Used by the CLI HARDCODED_INI below and the -d loop
 /// in run_script_inner.
-unsafe fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
+fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
+    unsafe {
     let n = CString::new(name).unwrap();
     let v = CString::new(value).unwrap();
     let name_zstr = zend_string_init(n.as_ptr(), name.len(), false);
@@ -1005,6 +1014,7 @@ unsafe fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
     );
     zend_string_release(name_zstr);
     rc
+    }
 }
 
 /// Round 41: set an ini entry's BASE value without marking it
@@ -1045,7 +1055,8 @@ unsafe fn apply_ini_entry(name: &str, value: &str) -> zi::zend_result {
 /// cannot restore the value away. Guarded to unmodified entries
 /// only: a modified entry belongs to deactivate, which restores
 /// it to orig_value at request end.
-unsafe fn set_ini_base_value(name: &str, value: &str) {
+fn set_ini_base_value(name: &str, value: &str) {
+    unsafe {
     // The translated modules each re-declare the same C structs, so
     // pointers cross module boundaries only via transmute (the
     // codebase-wide idiom — see print_ini_diff's zstr_bytes calls).
@@ -1099,6 +1110,7 @@ unsafe fn set_ini_base_value(name: &str, value: &str) {
         // default stands, as in registration's fallback) or the
         // handler installed its own value; our string is unused.
         zend_string_release(new_value);
+    }
     }
 }
 
@@ -1203,7 +1215,8 @@ fn php_auto_globals_create_globals(
     false
 }
 
-unsafe fn cli_register_file_handles() {
+fn cli_register_file_handles() {
+    unsafe {
     let s_in = ms::_php_stream_open_wrapper_ex(
         b"php://stdin\0".as_ptr() as *const c_char,
         b"rb\0".as_ptr() as *const c_char,
@@ -1292,6 +1305,7 @@ unsafe fn cli_register_file_handles() {
             attributes: ::core::ptr::null_mut(),
         };
         zc::zend_register_constant(&raw mut constant);
+    }
     }
 }
 
@@ -1479,7 +1493,8 @@ struct RegistrationSnapshot {
 static REGISTRATION_SNAPSHOT: Mutex<Option<RegistrationSnapshot>> =
     Mutex::new(None);
 
-unsafe fn snapshot_table(table: *mut h::HashTable) -> TableSnapshot {
+fn snapshot_table(table: *mut h::HashTable) -> TableSnapshot {
+    unsafe {
     // HT layout (zend_types.h): the union stores arData; the
     // hash array sits before it, HT_HASH_SIZE(nTableMask) =
     // (-nTableMask) * 4 bytes, then nTableSize buckets.
@@ -1504,9 +1519,11 @@ unsafe fn snapshot_table(table: *mut h::HashTable) -> TableSnapshot {
         n_next_free_element: (*table).nNextFreeElement,
         bytes,
     }
+    }
 }
 
-unsafe fn restore_table(snap: &TableSnapshot) {
+fn restore_table(snap: &TableSnapshot) {
+    unsafe {
     // Round 625: keep a grown table block instead of leaking it
     // (the old code malloc'd a fresh snapshot-size block on every
     // request whose predecessor grew the table, leaking the grown
@@ -1581,6 +1598,7 @@ unsafe fn restore_table(snap: &TableSnapshot) {
     (*table).nNumOfElements = snap.n_num_of_elements;
     (*table).nInternalPointer = 0;
     (*table).nNextFreeElement = snap.n_next_free_element;
+    }
 }
 
 /// Round 625: destroy the user entries a request added above the
@@ -1600,7 +1618,8 @@ unsafe fn restore_table(snap: &TableSnapshot) {
 /// table destroy, before the arena free.
 /// Round 625: zend_hash_release (zend_types.h inline, no
 /// exported symbol) for constant attributes.
-unsafe fn hash_release(ht: *mut h::HashTable) {
+fn hash_release(ht: *mut h::HashTable) {
+    unsafe {
     if ht.is_null() {
         return;
     }
@@ -1617,9 +1636,11 @@ unsafe fn hash_release(ht: *mut h::HashTable) {
             crate::zend_alloc::_efree(ht as *mut std::ffi::c_void);
         }
     }
+    }
 }
 
-unsafe fn destroy_user_entries_above_snapshot() {
+fn destroy_user_entries_above_snapshot() {
+    unsafe {
     if !long_lived_sapi() {
         return;
     }
@@ -1794,6 +1815,7 @@ unsafe fn destroy_user_entries_above_snapshot() {
             }
         }
     }
+    }
 }
 
 /// Round 625: main-script op_arrays of the current request,
@@ -1804,7 +1826,8 @@ unsafe fn destroy_user_entries_above_snapshot() {
 /// old code never destroyed it at all.
 static MAIN_OP_ARRAYS: Mutex<Vec<usize>> = Mutex::new(Vec::new());
 
-unsafe fn destroy_main_op_arrays() {
+fn destroy_main_op_arrays() {
+    unsafe {
     let ops: Vec<usize> = std::mem::take(&mut *MAIN_OP_ARRAYS.lock().unwrap());
     for op in ops {
         let op = op as *mut c::zend_op_array;
@@ -1814,6 +1837,7 @@ unsafe fn destroy_main_op_arrays() {
         crate::zend_opcode::zend_destroy_static_vars(std::mem::transmute(op));
         crate::zend_opcode::destroy_op_array(std::mem::transmute(op));
         crate::zend_alloc::_efree(op as *mut std::ffi::c_void);
+    }
     }
 }
 
@@ -1836,10 +1860,12 @@ fn tracked_cstring(
     ptr
 }
 
-unsafe fn free_tracked_cstrings(registry: &Mutex<Vec<usize>>) {
+fn free_tracked_cstrings(registry: &Mutex<Vec<usize>>) {
+    unsafe {
     let ptrs: Vec<usize> = std::mem::take(&mut *registry.lock().unwrap());
     for ptr in ptrs {
         drop(CString::from_raw(ptr as *mut c_char));
+    }
     }
 }
 
@@ -1851,7 +1877,8 @@ fn long_lived_sapi() -> bool {
 /// Round 620: capture the registration snapshot at the end of
 /// the module-startup-only pass (see above). No-op outside the
 /// long-lived SAPIs or when already captured.
-unsafe fn capture_registration_snapshot() {
+fn capture_registration_snapshot() {
+    unsafe {
     if !long_lived_sapi() {
         return;
     }
@@ -1873,13 +1900,15 @@ unsafe fn capture_registration_snapshot() {
             (*c::compiler_globals.as_ptr()).auto_globals as *mut h::HashTable,
         ),
     });
+    }
 }
 
 /// Round 620: restore the snapshot tables for a fast request.
 /// Returns true when the snapshot exists (the caller then skips
 /// the fresh-table allocation and the standard-constants
 /// registration, and sets FAST_REGISTRATION for the region).
-unsafe fn restore_registration_snapshot() -> bool {
+fn restore_registration_snapshot() -> bool {
+    unsafe {
     if !long_lived_sapi() {
         return false;
     }
@@ -1901,6 +1930,7 @@ unsafe fn restore_registration_snapshot() -> bool {
         snap.constants.table as *mut ea::HashTable;
     FAST_REGISTRATION.store(true, std::sync::atomic::Ordering::Relaxed);
     true
+    }
 }
 
 pub fn request_startup() {
@@ -2314,10 +2344,12 @@ pub fn request_startup() {
     // layout-identical `zend_string` / `zval` types. Must run before
     // PHP_INIT_CONFIG below (C wires it in zend_startup, before
     // php_module_startup runs php_init_config).
-    unsafe fn get_configuration_directive_for_zend(
+    fn get_configuration_directive_for_zend(
         name: *mut z::zend_string,
     ) -> *mut z::zval {
+        unsafe {
         std::mem::transmute(ini::cfg_get_entry_ex(std::mem::transmute(name)))
+            }
     }
     z::zend_get_configuration_directive_p.set(Some(get_configuration_directive_for_zend));
     // Round 27 (moved up from below, where round 25 put it):
@@ -8499,7 +8531,8 @@ fn print_ini_diff_inner() {
 
 /// Byte-compare two zend_strings (zend_string_equals) — NULL only
 /// equals NULL. Used by cli_error_cb's repeated-error check.
-unsafe fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
+fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent(a.is_null()) || crate::zend_type_core::ptr_is_absent(b.is_null()) {
         return crate::zend_type_core::ptr_is_absent(a.is_null()) && crate::zend_type_core::ptr_is_absent(b.is_null());
     }
@@ -8510,6 +8543,7 @@ unsafe fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
     let sa = { std::slice::from_raw_parts((*a).val.as_ptr() as *const u8, la) };
     let sb = { std::slice::from_raw_parts((*b).val.as_ptr() as *const u8, lb) };
     sa == sb
+    }
 }
 
 /// Read a zend_string's bytes, length-aware (round 25).
@@ -8521,11 +8555,13 @@ unsafe fn zstr_equal(a: *mut z::zend_string, b: *mut z::zend_string) -> bool {
 /// harness printed `Class "foo` and dropped the rest of the message,
 /// the stack trace and the `\n  thrown` line. Use this wherever a
 /// message / filename / trace zend_string is turned into Rust text.
-unsafe fn zstr_bytes<'a>(s: *mut z::zend_string) -> &'a [u8] {
+fn zstr_bytes<'a>(s: *mut z::zend_string) -> &'a [u8] {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent(s.is_null()) {
         b""
     } else {
         std::slice::from_raw_parts((*s).val.as_ptr() as *const u8, (*s).len)
+    }
     }
 }
 
@@ -8598,12 +8634,13 @@ pub fn last_fatal_error() -> Option<(String, String, i32)> {
 /// echo, so errors interleave with script output in execution order
 /// (the default callback writes to real stderr, which would put every
 /// error before the script's output in the merged .phpt stream).
-unsafe fn cli_error_cb(
+fn cli_error_cb(
     type_0: ::core::ffi::c_int,
     error_filename: *mut z::zend_string,
     error_lineno: u32,
     message: *mut z::zend_string,
 ) {
+    unsafe {
     // Round 18: mirror php_error_cb (main/main.c:1389) — in
     // EH_THROW mode (set by zend_replace_error_handling, e.g. the
     // SplFileObject constructor around its stream open), warnings
@@ -9216,6 +9253,7 @@ unsafe fn cli_error_cb(
                 line!() as u32,
             );
         }
+    }
     }
 }
 
@@ -10274,10 +10312,11 @@ fn normalize_ini_value_fallback(raw_value: &str) -> Option<String> {
 /// filename stays the real path (round 33). `primary_script` is set like
 /// `cli_seek_file_begin` does. The handle is destroyed right after
 /// compile, like the translated `compile_filename` does for includes.
-unsafe fn compile_file_primary(
+fn compile_file_primary(
     filename: &str,
     resolved: Option<&str>,
 ) -> Option<*mut c::zend_op_array> {
+    unsafe {
     let fname_c = CString::new(filename).ok()?;
     let fp = libc::fopen(fname_c.as_ptr(), b"rb\0".as_ptr() as *const c_char);
     if crate::zend_type_core::ptr_is_absent(fp.is_null()) {
@@ -10308,6 +10347,7 @@ unsafe fn compile_file_primary(
     // function, same layout — the handle pointer is transmuted).
     zs::zend_destroy_file_handle(std::mem::transmute(&mut fh));
     Some(op_array)
+    }
 }
 
 /// Round 40: compile bytes through the translated `zend_compile_file.get()`
@@ -10335,7 +10375,8 @@ unsafe fn compile_file_primary(
 /// → fclose), like `compile_file_primary` above, so no explicit
 /// fclose here. `primary_script` is set like C does for the stdin
 /// handle (php_cli.c:916) and `cli_seek_file_begin` does for files.
-unsafe fn compile_bytes_via_file(bytes: &[u8], filename: &str) -> *mut c::zend_op_array {
+fn compile_bytes_via_file(bytes: &[u8], filename: &str) -> *mut c::zend_op_array {
+    unsafe {
     let fp = libc::tmpfile();
     if crate::zend_type_core::ptr_is_absent(fp.is_null()) {
         return std::ptr::null_mut();
@@ -10361,6 +10402,7 @@ unsafe fn compile_bytes_via_file(bytes: &[u8], filename: &str) -> *mut c::zend_o
     // Same private-extern note as compile_file_primary above.
     zs::zend_destroy_file_handle(std::mem::transmute(&mut fh));
     std::mem::transmute(op_array)
+    }
 }
 
 /// The `zend_compile_string.get()` path (string sources: `-r`, stdin, eval,
@@ -10376,11 +10418,12 @@ unsafe fn compile_bytes_via_file(bytes: &[u8], filename: &str) -> *mut c::zend_o
 /// 54, Rust 60 for the same -r code). Raw user code (-r/-B/-R/-E)
 /// now compiles AFTER_OPEN_TAG with no wrap; snippets and lib-test
 /// code keep AT_OPEN_TAG (they carry their own `<?php` prefix).
-unsafe fn compile_string_path(
+fn compile_string_path(
     src: *mut crate::zend_string::zend_string,
     compile_filename: &str,
     after_open_tag: bool,
 ) -> *mut c::zend_op_array {
+    unsafe {
     // Call through the `zend_compile_string.get()` pointer, the real engine
     // dispatch path (set by request_startup above).
     let compile = (*c::zend_compile_string.as_ptr()).expect("zend_compile_string wired");
@@ -10394,6 +10437,7 @@ unsafe fn compile_string_path(
             s::ZEND_COMPILE_POSITION_AT_OPEN_TAG as c::zend_compile_position
         },
     )
+    }
 }
 
 /// Round 42: expand a script path the way eval_code_unit does
@@ -10402,7 +10446,8 @@ unsafe fn compile_string_path(
 /// eval_code_unit and the auto_prepend/auto_append
 /// pre-registration below. A NUL in the name resolves to None
 /// (the old inline code panicked in CString::new instead).
-unsafe fn expand_path(filename: &str) -> Option<String> {
+fn expand_path(filename: &str) -> Option<String> {
+    unsafe {
     let cname = CString::new(filename).ok()?;
     let mut realbuf = vec![0 as c_char; 4096];
     let real = mfw::expand_filepath(cname.as_ptr(), realbuf.as_mut_ptr());
@@ -10414,6 +10459,7 @@ unsafe fn expand_path(filename: &str) -> Option<String> {
                 .to_string_lossy()
                 .into_owned(),
         )
+    }
     }
 }
 
@@ -10430,7 +10476,8 @@ unsafe fn expand_path(filename: &str) -> Option<String> {
 /// stdin / "Command line *" names are never registered (same
 /// skip rule as eval_code_unit's own registration, which runs
 /// again after compile — a duplicate add is a no-op).
-unsafe fn register_primary_included_file(filename: &str) {
+fn register_primary_included_file(filename: &str) {
+    unsafe {
     if SERVER_MODE.load(std::sync::atomic::Ordering::SeqCst)
         || CGI_MODE.load(std::sync::atomic::Ordering::SeqCst)
     {
@@ -10459,6 +10506,7 @@ unsafe fn register_primary_included_file(filename: &str) {
             zend_string_release(std::mem::transmute(zstr));
         }
     }
+    }
 }
 
 /// Round 42: compile a file by NAME through the translated
@@ -10475,11 +10523,13 @@ unsafe fn register_primary_included_file(filename: &str) {
 /// opened_path in EG(included_files) and destroys the handle;
 /// the filename string is copied by init_filename_ex, so the
 /// caller's copy is released here.
-unsafe fn compile_file_by_name(filename: &[u8]) -> *mut c::zend_op_array {
+fn compile_file_by_name(filename: &[u8]) -> *mut c::zend_op_array {
+    unsafe {
     let fname = zend_string_init(filename.as_ptr() as *const c_char, filename.len(), false);
     let op = s::compile_filename(s::ZEND_REQUIRE, std::mem::transmute(fname));
     zend_string_release(std::mem::transmute(fname));
     std::mem::transmute(op)
+    }
 }
 
 /// Round 42: read PG(auto_prepend_file)/PG(auto_append_file)
@@ -10487,7 +10537,8 @@ unsafe fn compile_file_by_name(filename: &[u8]) -> *mut c::zend_op_array {
 /// or empty → None, matching C's `PG(x) && PG(x)[0]` guard in
 /// php_execute_script_ex. Returned as bytes: the value is a C
 /// string, and the filename handle below takes raw bytes + len.
-unsafe fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
+fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
+    unsafe {
     let read = |p: *mut c_char| -> Option<Vec<u8>> {
         if crate::zend_type_core::ptr_is_absent(p.is_null()) {
             return None;
@@ -10503,6 +10554,7 @@ unsafe fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
         read((*mm::core_globals.as_ptr()).auto_prepend_file),
         read((*mm::core_globals.as_ptr()).auto_append_file),
     )
+    }
 }
 
 /// Round 42: execute one auto_prepend/auto_append file the way
@@ -10516,9 +10568,11 @@ unsafe fn auto_prepend_append() -> (Option<Vec<u8>>, Option<Vec<u8>>) {
 /// skips the main script, exit() in the main skips the append).
 /// The display name is the lossy decode; the compile step uses
 /// the raw bytes.
-unsafe fn execute_auto_file(path: &[u8], cli_mode: bool) -> (Option<i32>, bool, bool) {
+fn execute_auto_file(path: &[u8], cli_mode: bool) -> (Option<i32>, bool, bool) {
+    unsafe {
     let name = String::from_utf8_lossy(path);
     eval_code_unit_full("", &name, cli_mode, false, None, Some(path), false)
+    }
 }
 
 /// Round 43: VCWD_CHDIR_FILE(filename) — chdir to the directory
@@ -10552,10 +10606,11 @@ fn chdir_to_script_dir(filename: &str) -> Option<std::path::PathBuf> {
 /// means no decline, even if the primary returned false before
 /// a later step failed — C only tests retval when result is
 /// SUCCESS (sapi/cli/php_cli_server.c:2301-2306).
-unsafe fn execute_with_auto_files(
+fn execute_with_auto_files(
     primary: impl FnOnce() -> (Option<i32>, bool, bool),
     cli_mode: bool,
 ) -> (Option<i32>, bool) {
+    unsafe {
     let (pre, app) = auto_prepend_append();
     let mut forced = None;
     if let Some(pre) = &pre {
@@ -10584,6 +10639,7 @@ unsafe fn execute_with_auto_files(
         }
     }
     (forced, retval_is_false)
+    }
 }
 
 /// Round 43: one php_execute_script_ex dispatch — the unit the
@@ -10611,7 +10667,7 @@ unsafe fn execute_with_auto_files(
 /// next dispatch chdirs it elsewhere; the next served script
 /// chdirs first, and the router is the only path that can
 /// observe it.
-unsafe fn execute_file_script(
+fn execute_file_script(
     code: &str,
     filename: &str,
     cli_mode: bool,
@@ -10623,6 +10679,7 @@ unsafe fn execute_file_script(
     // compile_string_path) — threaded from run_script_inner.
     after_open_tag: bool,
 ) -> (Option<i32>, bool) {
+    unsafe {
     register_primary_included_file(filename);
     let chdir_old = if chdir_to_script {
         chdir_to_script_dir(filename)
@@ -10639,6 +10696,7 @@ unsafe fn execute_file_script(
         let _ = std::env::set_current_dir(&old);
     }
     (forced, declined)
+    }
 }
 
 /// Round 32: compile + optimize + execute ONE code string inside
@@ -10678,7 +10736,7 @@ unsafe fn execute_file_script(
 /// auto_prepend/auto_append files (see compile_file_by_name);
 /// None keeps the existing string / fp-file / stdin-bytes
 /// selection.
-unsafe fn eval_code_unit_full(
+fn eval_code_unit_full(
     code: &str,
     filename: &str,
     cli_mode: bool,
@@ -10689,6 +10747,7 @@ unsafe fn eval_code_unit_full(
     // compile_string_path) — true only for raw -r/-B/-R/-E code.
     after_open_tag: bool,
 ) -> (Option<i32>, bool, bool) {
+    unsafe {
     // Round 49: C clears PG(during_request_startup) at the top of
     // php_execute_script (main/main.c:2634) — from here on, errors
     // attribute to the running code, not "PHP Request Startup".
@@ -10980,13 +11039,14 @@ unsafe fn eval_code_unit_full(
         // normal return below; the exit code is EG(exit_status).
     }
     (None, false, retval_is_false)
+    }
 }
 
 /// Round 42: thin wrapper over eval_code_unit_full preserving
 /// the old return contract (Some(255) = fatal printed, None =
 /// completed normally incl. unwind-exit) for the -B/-R/-F/-E
 /// and Execute call sites that do not need the abort signal.
-unsafe fn eval_code_unit(
+fn eval_code_unit(
     code: &str,
     filename: &str,
     cli_mode: bool,
@@ -10996,7 +11056,9 @@ unsafe fn eval_code_unit(
     // compile_string_path) — true for raw -B/-R/-E code.
     after_open_tag: bool,
 ) -> Option<i32> {
+    unsafe {
     eval_code_unit_full(code, filename, cli_mode, resolve_filename, stdin_bytes, None, after_open_tag).0
+    }
 }
 
 /// Round 32: set $argn (the line, trailing \n/\r stripped) and
@@ -11005,7 +11067,8 @@ unsafe fn eval_code_unit(
 /// + zend_hash_str_update). The update copies the zvals (addrefing
 /// the string), so the stack zvals are left to leak like the
 /// harness's other per-request CStrings — the CLI is short-lived.
-unsafe fn set_argn_argi(line: &[u8], index: i64) {
+fn set_argn_argi(line: &[u8], index: i64) {
+    unsafe {
     let mut argn = h::_zval_struct {
         value: h::_zend_value { lval: 0 },
         u1: h::C2RustUnnamed_0 { type_info: 0 },
@@ -11033,6 +11096,7 @@ unsafe fn set_argn_argi(line: &[u8], index: i64) {
         4,
         &raw mut argi,
     );
+    }
 }
 
 /// Round 68: the deprecated/removed-directive check, extracted from
@@ -11050,7 +11114,8 @@ unsafe fn set_argn_argi(line: &[u8], index: i64) {
 static DIRECTIVE_CHECKS_DONE: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
 
-unsafe fn check_deprecated_removed_directives() {
+fn check_deprecated_removed_directives() {
+    unsafe {
     if DIRECTIVE_CHECKS_DONE.swap(true, std::sync::atomic::Ordering::SeqCst) {
         return;
     }
@@ -11201,6 +11266,7 @@ unsafe fn check_deprecated_removed_directives() {
         if crate::zend_type_core::value_is_nonzero(value) {
             z::zend_error(level, phrase, name);
         }
+    }
     }
 }
 
@@ -12240,7 +12306,8 @@ unsafe fn run_script_inner(
 
 /// The end-of-request tail (mirrors RSHUTDOWN pieces): flush output
 /// buffers, run the pcre RSHUTDOWN, clear the tick-function list.
-unsafe fn request_tail() {
+fn request_tail() {
+    unsafe {
     // Round 55: C's cli-server dispatch suppresses the default
     // Content-Type for a 304 response (php_cli_server.c:2351-2353:
     // after dispatch_script, `if (SG(sapi_headers).
@@ -12852,6 +12919,7 @@ unsafe fn request_tail() {
     // Round 506: end-of-shutdown delayed-OOM reset (see the entry
     // reset above; main/main.c:2087).
     (*ea::executor_globals.as_ptr()).delayed_oom.state = ea::ZEND_OOM_STATE_NONE;
+    }
 }
 // ---------------------------------------------------------------------------
 // Built-in server support (round 19, -S; src/cli_server.rs).
@@ -13283,7 +13351,8 @@ pub(crate) fn request_headers_orig_snapshot() -> Vec<(String, String)> {
 /// sapi_handle_post at request startup.
 static SERVER_BODY: Mutex<(Vec<u8>, usize)> = Mutex::new((Vec::new(), 0));
 
-unsafe fn server_read_post(buf: *mut c_char, count: usize) -> usize {
+fn server_read_post(buf: *mut c_char, count: usize) -> usize {
+    unsafe {
     let mut g = SERVER_BODY.lock().unwrap();
     let avail = g.0.len().saturating_sub(g.1);
     let n = avail.min(count);
@@ -13292,6 +13361,7 @@ unsafe fn server_read_post(buf: *mut c_char, count: usize) -> usize {
         g.1 += n;
     }
     n
+    }
 }
 
 /// Round 19: describe one server request to the engine. Called by
@@ -13428,7 +13498,8 @@ static SENT_STATUS_LINE: std::sync::Mutex<Option<String>> =
 /// SENT_STATUS_LINE, if a live line exists and no snapshot was
 /// taken yet this request. Called from the shim's
 /// sapi_send_headers just before it frees the line.
-pub(crate) unsafe fn snapshot_status_line() {
+pub(crate) fn snapshot_status_line() {
+    unsafe {
     let sg = shim::sapi_globals.as_ptr();
     if crate::zend_type_core::ptr_is_absent((*sg).sapi_headers.http_status_line.is_null()) {
         return;
@@ -13439,6 +13510,7 @@ pub(crate) unsafe fn snapshot_status_line() {
             .to_string_lossy()
             .into_owned();
         *slot = Some(line);
+    }
     }
 }
 

@@ -382,7 +382,7 @@ pub fn zend_test_mm_custom_handlers_rinit() {
     }
     }
 }
-unsafe fn OnUpdateZendTestMMCustomHandlersEnabled(
+fn OnUpdateZendTestMMCustomHandlersEnabled(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -390,6 +390,7 @@ unsafe fn OnUpdateZendTestMMCustomHandlersEnabled(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -401,6 +402,7 @@ unsafe fn OnUpdateZendTestMMCustomHandlersEnabled(
         zend_test_mm_custom_handlers_shutdown();
     }
     return OnUpdateBool(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
+    }
 }
 static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {

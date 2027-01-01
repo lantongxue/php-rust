@@ -400,20 +400,23 @@ use php_zend_helpers::zend_string_release_ex;
 pub const S_IFDIR: ::core::ffi::c_int = __S_IFDIR;
 pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
 #[inline(always)]
-pub(crate) unsafe fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {
+pub(crate) fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {
+    unsafe {
     return if php_zend_type_core::ptr_is_present((*obj).archive.is_null()) {
         (*(*obj).archive).za
     } else {
         ::core::ptr::null_mut::<zip>()
     };
+    }
 }
 pub const ZIP_CREATE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZIP_FL_NOCASE: ::core::ffi::c_uint = 1 as ::core::ffi::c_uint;
-unsafe fn php_zip_ops_read(
+fn php_zip_ops_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut n: ssize_t = 0 as ssize_t;
     let mut self_0: *mut php_zip_stream_data_t = (*stream).abstract_0
         as *mut php_zip_stream_data_t;
@@ -443,6 +446,7 @@ unsafe fn php_zip_ops_read(
         }
     }
     return n;
+    }
 }
 fn php_zip_ops_write(
     mut stream: *mut php_stream,
@@ -454,10 +458,11 @@ fn php_zip_ops_write(
     }
     return count as ssize_t;
 }
-unsafe fn php_zip_ops_close(
+fn php_zip_ops_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut self_0: *mut php_zip_stream_data_t = (*stream).abstract_0
         as *mut php_zip_stream_data_t;
     if php_zend_type_core::value_is_nonzero(close_handle) {
@@ -477,6 +482,7 @@ unsafe fn php_zip_ops_close(
     _efree(self_0 as *mut ::core::ffi::c_void);
     (*stream).abstract_0 = NULL;
     return EOF;
+    }
 }
 fn php_zip_ops_flush(
     mut stream: *mut php_stream,
@@ -486,10 +492,11 @@ fn php_zip_ops_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn php_zip_ops_stat(
+fn php_zip_ops_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sb: zip_stat = zip_stat {
         valid: 0,
         name: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -605,6 +612,7 @@ unsafe fn php_zip_ops_stat(
         false,
     );
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub static php_stream_zipio_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {

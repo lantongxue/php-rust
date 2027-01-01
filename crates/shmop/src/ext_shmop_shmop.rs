@@ -467,9 +467,10 @@ fn shmop_from_obj(mut obj: *mut zend_object) -> *mut php_shmop {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_shmop;
 }
-unsafe fn shmop_create_object(
+fn shmop_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_shmop = zend_object_alloc(
         ::core::mem::size_of::<php_shmop>() as size_t,
         class_type,
@@ -477,21 +478,26 @@ unsafe fn shmop_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn shmop_get_constructor(
+fn shmop_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Shmop, use shmop_open() instead\0" as *const u8
             as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn shmop_free_obj(mut object: *mut zend_object) {
+fn shmop_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut shmop: *mut php_shmop = shmop_from_obj(object);
     shmdt((*shmop).addr as *const ::core::ffi::c_void);
     zend_object_std_dtor(&raw mut (*shmop).std);
+    }
 }
 pub fn zm_startup_shmop(
     mut type_0: ::core::ffi::c_int,
@@ -1776,7 +1782,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 7]>
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_shmop_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_shmop_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     let mut attribute_Deprecated_func_shmop_close_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
             (*compiler_globals.as_ptr()).function_table,
@@ -1835,8 +1842,10 @@ unsafe fn register_shmop_symbols(mut module_number: ::core::ffi::c_int) {
         .name;
     *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
-unsafe fn register_class_Shmop() -> *mut zend_class_entry {
+fn register_class_Shmop() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1995,6 +2004,7 @@ unsafe fn register_class_Shmop() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const SHM_RDONLY: ::core::ffi::c_int = 0o10000 as ::core::ffi::c_int;
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

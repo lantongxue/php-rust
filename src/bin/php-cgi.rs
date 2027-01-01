@@ -248,13 +248,14 @@ impl Scan {
     }
     /// One php_getopt step; returns the option char, -1 at end,
     /// PHP_GETOPT_INVALID_ARG on error.
-    unsafe fn next(
+    fn next(
         &mut self,
         argc: c_int,
         argv: *const *mut c_char,
         opts: *const opt_struct,
         show_err: c_int,
     ) -> c_int {
+        unsafe {
         php_getopt(
             argc,
             argv,
@@ -264,8 +265,10 @@ impl Scan {
             show_err,
             1,
         )
+            }
     }
-    unsafe fn optarg_string(&self) -> String {
+    fn optarg_string(&self) -> String {
+        unsafe {
         if self.optarg.is_null() {
             String::new()
         } else {
@@ -273,6 +276,7 @@ impl Scan {
                 .to_string_lossy()
                 .into_owned()
         }
+            }
     }
 }
 
@@ -972,7 +976,8 @@ static FCGI_OLD_QUIT: php_zend_helpers::SyncCell<Option<libc::sigaction>> = php_
 /// fastcgi_cleanup (cgi_main.c:1458-1474): kill the process
 /// group; the waiting parent records the exit signal and
 /// returns from wait(), everyone else _exit(0)s.
-unsafe fn fastcgi_cleanup(_signal: c_int) {
+fn fastcgi_cleanup(_signal: c_int) {
+    unsafe {
     if let Some(old) = FCGI_OLD_TERM.get() {
         libc::sigaction(libc::SIGTERM, &old, std::ptr::null_mut());
     }
@@ -981,6 +986,7 @@ unsafe fn fastcgi_cleanup(_signal: c_int) {
         FCGI_EXIT_SIGNAL.set(true);
     } else {
         libc::_exit(0);
+    }
     }
 }
 

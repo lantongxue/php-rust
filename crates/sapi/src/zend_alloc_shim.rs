@@ -114,23 +114,28 @@ pub unsafe extern "C" fn sapi_flush() -> ::core::ffi::c_int {
 // ---------------------------------------------------------------------------
 
 /// `sapi_free_header` (main/SAPI.c:105): efree the header string.
-unsafe fn sapi_free_header(
+fn sapi_free_header(
     h: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*h).header.is_null()) {
         crate::zend_alloc::_efree((*h).header as *mut ::core::ffi::c_void);
+    }
     }
 }
 
 /// llist dtor wrapper for the headers list (zend_llist_init takes
 /// `fn(*mut c_void)`; the element data is a sapi_header_struct).
-unsafe fn sapi_free_header_llist(data: *mut ::core::ffi::c_void) {
+fn sapi_free_header_llist(data: *mut ::core::ffi::c_void) {
+    unsafe {
     sapi_free_header(data as *mut crate::ext_opcache_zend_accelerator::sapi_header_struct);
+    }
 }
 
 /// `sapi_update_response_code` (main/SAPI.c:590): no-op if the code did
 /// not change; else free the status line and set the new code.
-unsafe fn sapi_update_response_code(ncode: ::core::ffi::c_int) {
+fn sapi_update_response_code(ncode: ::core::ffi::c_int) {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     if (*sg).sapi_headers.http_response_code == ncode {
         return;
@@ -142,13 +147,15 @@ unsafe fn sapi_update_response_code(ncode: ::core::ffi::c_int) {
         (*sg).sapi_headers.http_status_line = ::core::ptr::null_mut();
     }
     (*sg).sapi_headers.http_response_code = ncode;
+    }
 }
 
 /// `sapi_extract_response_code` (main/SAPI.c:574): the code after the
 /// first non-doubled space in a status line, or 200.
-unsafe fn sapi_extract_response_code(
+fn sapi_extract_response_code(
     header_line: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ptr = header_line;
     while *ptr != 0 {
         if *ptr == b' ' as ::core::ffi::c_char
@@ -159,15 +166,17 @@ unsafe fn sapi_extract_response_code(
         ptr = ptr.offset(1);
     }
     200
+    }
 }
 
 /// `sapi_apply_default_charset` (main/SAPI.c:369): if the mimetype is
 /// text/* without a charset, append ";charset=<default_charset>" (from
 /// SG(default_charset), or "UTF-8") and return the new length; else 0.
-unsafe fn sapi_apply_default_charset(
+fn sapi_apply_default_charset(
     mimetype: *mut *mut ::core::ffi::c_char,
     len: usize,
 ) -> usize {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     let charset: *const ::core::ffi::c_char = if crate::zend_type_core::ptr_is_present((*sg).default_charset.is_null()) {
         (*sg).default_charset
@@ -205,13 +214,15 @@ unsafe fn sapi_apply_default_charset(
         return newlen;
     }
     0
+    }
 }
 
 /// `get_default_content_type` (main/SAPI.c:303): "<mimetype>[; charset=
 /// <charset>]", from SG(default_mimetype)/SG(default_charset) or the
 /// SAPI defaults ("text/html" / "UTF-8"). Only the prefix_len=0 form
 /// is used here (sapi_send_headers calls it with 0).
-unsafe fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::c_char {
+fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::c_char {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     let mimetype: *const ::core::ffi::c_char = if crate::zend_type_core::ptr_is_present((*sg).default_mimetype.is_null()) {
         (*sg).default_mimetype
@@ -253,6 +264,7 @@ unsafe fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::
         std::ptr::copy_nonoverlapping(mimetype, content_type, mimetype_len as usize + 1);
     }
     content_type
+    }
 }
 
 /// `sapi_remove_header` (main/SAPI.c:609): remove every list entry
@@ -260,12 +272,13 @@ unsafe fn sapi_get_default_content_type(len_out: *mut u32) -> *mut ::core::ffi::
 /// for DELETE_PREFIX, anything past prefix_len). Walks the llist by
 /// hand like the C does; the SG list is the ext_opcache module's
 /// layout-identical copy, transmuted once to the zend_llist.rs type.
-unsafe fn sapi_remove_header(
+fn sapi_remove_header(
     l: *mut crate::zend_llist::zend_llist,
     name: *const ::core::ffi::c_char,
     len: usize,
     prefix_len: usize,
 ) {
+    unsafe {
     let mut current = (*l).head;
     while crate::zend_type_core::ptr_is_present(current.is_null()) {
         let header = (*current).data.as_mut_ptr()
@@ -292,26 +305,30 @@ unsafe fn sapi_remove_header(
         }
         current = next;
     }
+    }
 }
 
 /// The SG headers list as the zend_llist.rs type (the SG copy lives in
 /// the ext_opcache module; the two structs are layout-identical).
-unsafe fn sg_headers_llist() -> *mut crate::zend_llist::zend_llist {
+fn sg_headers_llist() -> *mut crate::zend_llist::zend_llist {
+    unsafe {
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
     std::mem::transmute::<
         *mut crate::ext_opcache_zend_accelerator::zend_llist,
         *mut crate::zend_llist::zend_llist,
     >(&raw mut (*sg).sapi_headers.headers)
+    }
 }
 
 /// `sapi_header_add_op` (main/SAPI.c:661): hand the header to the SAPI
 /// header handler; if there is none, or it returns SAPI_HEADER_ADD,
 /// store the header in the list (REPLACE removes a same-name entry
 /// first); else free it.
-unsafe fn sapi_header_add_op(
+fn sapi_header_add_op(
     op: crate::ext_standard_head::sapi_header_op_enum,
     sapi_header: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
 ) {
+    unsafe {
     let module = crate::zend_alloc_shim_generated::sapi_module.as_ptr();
     let store = match (*module).header_handler {
         None => true,
@@ -344,6 +361,7 @@ unsafe fn sapi_header_add_op(
         );
     } else {
         sapi_free_header(sapi_header);
+    }
     }
 }
 
@@ -692,9 +710,10 @@ pub unsafe extern "C" fn sapi_header_op(
 // pointer, layout-identical), call it, dtor the retval; any failure
 // warns "Could not call the sapi_header_callback".
 // ---------------------------------------------------------------------------
-unsafe fn sapi_run_header_callback(
+fn sapi_run_header_callback(
     callback: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
+    unsafe {
     let mut fci: crate::zend_API::zend_fcall_info = { ::core::mem::zeroed() };
     let mut callback_error: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let sg = crate::zend_alloc_shim_generated::sapi_globals.as_ptr();
@@ -734,6 +753,7 @@ unsafe fn sapi_run_header_callback(
     }
     if crate::zend_type_core::ptr_is_present(callback_error.is_null()) {
         crate::zend_alloc::_efree(callback_error as *mut ::core::ffi::c_void);
+    }
     }
 }
 
@@ -1073,12 +1093,13 @@ pub static CLI_SCRIPT_FILENAME: php_zend_helpers::SyncCell<*mut ::core::ffi::c_c
 // one via php_startup_sapi_content_types, so None skips silently.
 // Round 35: extracted from sapi_cli_register_variables (it was a
 // nested fn) so the server register function below can share it.
-unsafe fn register_one(
+fn register_one(
     input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
     name: *const ::core::ffi::c_char,
     mut value: *mut ::core::ffi::c_char,
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent(value.is_null()) {
         value = b"\0" as *const u8 as *mut ::core::ffi::c_char;
     }
@@ -1097,6 +1118,7 @@ unsafe fn register_one(
                 *mut crate::main_variables::zval,
             >(track_vars_array),
         );
+    }
     }
 }
 
@@ -1920,10 +1942,11 @@ pub unsafe extern "C" fn sapi_get_stat() -> *mut crate::ext_standard_basic_funct
 // (ext/opcache/jit/zend_jit.h:36-48).
 // ZEND_JIT_DEBUG_PERSISTENT = 0x1f0 (zend_jit.h:87).
 
-unsafe fn jit_str_equals_literal_ci(
+fn jit_str_equals_literal_ci(
     s: *mut crate::zend::zend_string,
     lit: &[u8],
 ) -> bool {
+    unsafe {
     // zend_string_equals_literal_ci (Zend/zend_string.h:468): length
     // check + zend_binary_strcasecmp against the literal (no NUL).
     (*s).len == lit.len()
@@ -1933,9 +1956,11 @@ unsafe fn jit_str_equals_literal_ci(
             lit.as_ptr() as *const ::core::ffi::c_char,
             lit.len(),
         ) == 0
+    }
 }
 
-unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi::c_int {
+fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi::c_int {
+    unsafe {
     // zend_jit.c:3715 (round 558 re-audit against current C),
     // C-static. Decodes a 4-digit number into
     // opt_level / trigger / opt_flags / on; FAILURE on any bad
@@ -1978,6 +2003,7 @@ unsafe fn zend_jit_parse_config_num(mut jit: ::core::ffi::c_long) -> ::core::ffi
     (*jg).opt_flags = opt_flags;
     (*jg).on = true;
     0
+    }
 }
 
 #[no_mangle]

@@ -70,13 +70,14 @@ pub fn uriToStringA(
     }
 }
 #[inline]
-unsafe fn uriToStringEngineA(
+fn uriToStringEngineA(
     mut dest: *mut ::core::ffi::c_char,
     mut uri: *const UriUriA,
     mut maxChars: ::core::ffi::c_int,
     mut charsWritten: *mut ::core::ffi::c_int,
     mut charsRequired: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut written: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_absent(uri.is_null()) || php_zend_type_core::ptr_is_absent(dest.is_null()) && php_zend_type_core::ptr_is_absent(charsRequired.is_null()) {
         if php_zend_type_core::ptr_is_present(charsWritten.is_null()) {
@@ -970,6 +971,7 @@ unsafe fn uriToStringEngineA(
         }
     }
     return URI_SUCCESS;
+    }
 }
 
 

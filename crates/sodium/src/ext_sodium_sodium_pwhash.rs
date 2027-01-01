@@ -243,11 +243,12 @@ pub const crypto_pwhash_MEMLIMIT_MIN: ::core::ffi::c_uint = crypto_pwhash_argon2
 pub const PHP_SODIUM_PWHASH_MEMLIMIT: ::core::ffi::c_int = PHP_PASSWORD_ARGON2_MEMORY_COST;
 pub const PHP_SODIUM_PWHASH_OPSLIMIT: ::core::ffi::c_int = PHP_PASSWORD_ARGON2_TIME_COST;
 #[inline]
-unsafe fn get_options(
+fn get_options(
     mut options: *mut zend_array,
     mut memlimit: *mut size_t,
     mut opslimit: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut opt: *mut zval = ::core::ptr::null_mut::<zval>();
     *opslimit = PHP_SODIUM_PWHASH_OPSLIMIT as size_t;
     *memlimit = (PHP_SODIUM_PWHASH_MEMLIMIT << 10 as ::core::ffi::c_int) as size_t;
@@ -313,12 +314,14 @@ unsafe fn get_options(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_sodium_argon2_hash(
+fn php_sodium_argon2_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
     mut alg: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     let mut opslimit: size_t = 0;
     let mut memlimit: size_t = 0;
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -357,11 +360,13 @@ unsafe fn php_sodium_argon2_hash(
     *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset((*ret).len as isize) = 0
         as ::core::ffi::c_char;
     return ret;
+    }
 }
-unsafe fn php_sodium_argon2_verify(
+fn php_sodium_argon2_verify(
     mut password: *const zend_string,
     mut hash: *const zend_string,
 ) -> bool {
+    unsafe {
     if (*password).len >= 0xffffffff as ::core::ffi::c_uint as size_t
         || (*hash).len >= 0xffffffff as ::core::ffi::c_uint as size_t
     {
@@ -372,11 +377,13 @@ unsafe fn php_sodium_argon2_verify(
         &raw const (*password).val as *const ::core::ffi::c_char,
         (*password).len as ::core::ffi::c_ulonglong,
     ) == 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_sodium_argon2_needs_rehash(
+fn php_sodium_argon2_needs_rehash(
     mut hash: *const zend_string,
     mut options: *mut zend_array,
 ) -> bool {
+    unsafe {
     let mut opslimit: size_t = 0;
     let mut memlimit: size_t = 0;
     if get_options(options, &raw mut memlimit, &raw mut opslimit)
@@ -389,11 +396,13 @@ unsafe fn php_sodium_argon2_needs_rehash(
         opslimit as ::core::ffi::c_ulonglong,
         memlimit,
     ) != 0;
+    }
 }
-unsafe fn php_sodium_argon2_get_info(
+fn php_sodium_argon2_get_info(
     mut return_value: *mut zval,
     mut hash: *const zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut v: zend_long = 0 as zend_long;
     let mut threads: zend_long = 1 as zend_long;
@@ -456,12 +465,15 @@ unsafe fn php_sodium_argon2_get_info(
         threads,
     );
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_sodium_argon2i_hash(
+fn php_sodium_argon2i_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {
+    unsafe {
     return php_sodium_argon2_hash(password, options, crypto_pwhash_ALG_ARGON2I13);
+    }
 }
 static sodium_algo_argon2i: php_zend_helpers::SyncStatic<php_password_algo> = php_zend_helpers::SyncStatic({
     _php_password_algo {
@@ -485,11 +497,13 @@ static sodium_algo_argon2i: php_zend_helpers::SyncStatic<php_password_algo> = ph
         valid: None,
     }
 });
-unsafe fn php_sodium_argon2id_hash(
+fn php_sodium_argon2id_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {
+    unsafe {
     return php_sodium_argon2_hash(password, options, crypto_pwhash_ALG_ARGON2ID13);
+    }
 }
 static sodium_algo_argon2id: php_zend_helpers::SyncStatic<php_password_algo> = php_zend_helpers::SyncStatic({
     _php_password_algo {
@@ -548,9 +562,10 @@ pub fn zm_startup_sodium_password_hash(
     return SUCCESS;
     }
 }
-unsafe fn register_sodium_pwhash_symbols(
+fn register_sodium_pwhash_symbols(
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     zend_register_string_constant(
         b"PASSWORD_ARGON2I\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
@@ -601,6 +616,7 @@ unsafe fn register_sodium_pwhash_symbols(
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

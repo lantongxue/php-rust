@@ -308,11 +308,12 @@ pub const PHP_STREAM_OPTION_META_DATA_API: ::core::ffi::c_int = 11;
 pub const PHP_STREAM_OPTION_RETURN_NOTIMPL: ::core::ffi::c_int = -(2
     as ::core::ffi::c_int);
 pub const REPORT_ERRORS: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
-unsafe fn php_gziop_report_errors(
+fn php_gziop_report_errors(
     mut stream: *mut php_stream,
     mut count: size_t,
     mut verb: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::flags_are_clear((*stream).flags, PHP_STREAM_FLAG_SUPPRESS_ERRORS as uint32_t) {
         let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
             as *mut php_gz_stream_data_t;
@@ -331,12 +332,14 @@ unsafe fn php_gziop_report_errors(
             );
         }
     }
+    }
 }
-unsafe fn php_gziop_read(
+fn php_gziop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
         as *mut php_gz_stream_data_t;
     let mut total_read: ssize_t = 0 as ssize_t;
@@ -373,12 +376,14 @@ unsafe fn php_gziop_read(
         }
     }
     return total_read;
+    }
 }
-unsafe fn php_gziop_write(
+fn php_gziop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
         as *mut php_gz_stream_data_t;
     let mut total_written: ssize_t = 0 as ssize_t;
@@ -418,13 +423,15 @@ unsafe fn php_gziop_write(
         }
     }
     return total_written;
+    }
 }
-unsafe fn php_gziop_seek(
+fn php_gziop_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
         as *mut php_gz_stream_data_t;
     if whence == SEEK_END {
@@ -441,11 +448,13 @@ unsafe fn php_gziop_seek(
     }
     *newoffs = new_offset as zend_off_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_gziop_close(
+fn php_gziop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
         as *mut php_gz_stream_data_t;
     let mut ret: ::core::ffi::c_int = EOF;
@@ -461,18 +470,22 @@ unsafe fn php_gziop_close(
     }
     _efree(self_0 as *mut ::core::ffi::c_void);
     return ret;
+    }
 }
-unsafe fn php_gziop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn php_gziop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+    unsafe {
     let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
         as *mut php_gz_stream_data_t;
     return gzflush((*self_0).gz_file, Z_SYNC_FLUSH);
+    }
 }
-unsafe fn php_gziop_set_option(
+fn php_gziop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
     mut ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut self_0: *mut php_gz_stream_data_t = (*stream).abstract_0
         as *mut php_gz_stream_data_t;
     match option {
@@ -486,6 +499,7 @@ unsafe fn php_gziop_set_option(
         _ => {}
     }
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
+    }
 }
 pub static php_stream_gzio_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -525,9 +539,10 @@ struct RustGzipStream {
 }
 
 #[cfg(unix)]
-unsafe fn rust_gzip_read(
+fn rust_gzip_read(
     stream: *mut php_stream, dst: *mut ::core::ffi::c_char, len: usize,
 ) -> ssize_t {
+    unsafe {
     if php_zend_type_core::value_is_zero(len) { return 0; }
     if php_zend_type_core::ptr_is_absent(dst.is_null()) || len > isize::MAX as usize { return -1; }
     // PHP supplies writable output storage, which need not have been initialized.
@@ -563,13 +578,15 @@ unsafe fn rust_gzip_read(
         }
     }
     read as ssize_t
+    }
 }
 
 #[cfg(unix)]
-unsafe fn rust_gzip_seek(
+fn rust_gzip_seek(
     stream: *mut php_stream, offset: zend_off_t, whence: ::core::ffi::c_int,
     newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let relative = match whence {
         0 => false,
         1 => true,
@@ -592,12 +609,14 @@ unsafe fn rust_gzip_seek(
         }
         None => -1,
     }
+    }
 }
 
 #[cfg(unix)]
-unsafe fn rust_gzip_close(
+fn rust_gzip_close(
     stream: *mut php_stream, close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     use std::os::fd::IntoRawFd;
     // The abstract state was allocated by Box::into_raw in try_open_rust_gzip.
     let state = { Box::from_raw((*stream).abstract_0.cast::<RustGzipStream>()) };
@@ -612,14 +631,17 @@ unsafe fn rust_gzip_close(
         else if incomplete { -5 } else { Z_OK };
     { _php_stream_free(inner, PHP_STREAM_FREE_CLOSE); }
     status
+    }
 }
 
 #[cfg(unix)]
-unsafe fn rust_gzip_write(
+fn rust_gzip_write(
     stream: *mut php_stream, _: *const ::core::ffi::c_char, _: usize,
 ) -> ssize_t {
+    unsafe {
     let state = { &*(*stream).abstract_0.cast::<RustGzipStream>() };
     if state.reader.failed() { -1 } else { 0 }
+    }
 }
 
 #[cfg(unix)]
@@ -628,10 +650,11 @@ fn rust_gzip_flush(_: *mut php_stream) -> ::core::ffi::c_int {
 }
 
 #[cfg(unix)]
-unsafe fn rust_gzip_set_option(
+fn rust_gzip_set_option(
     stream: *mut php_stream, option: ::core::ffi::c_int, value: ::core::ffi::c_int,
     ptrparam: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let state = { &*(*stream).abstract_0.cast::<RustGzipStream>() };
     match option {
         PHP_STREAM_OPTION_LOCKING | PHP_STREAM_OPTION_META_DATA_API => {
@@ -640,6 +663,7 @@ unsafe fn rust_gzip_set_option(
             )
         },
         _ => PHP_STREAM_OPTION_RETURN_NOTIMPL,
+    }
     }
 }
 
@@ -659,10 +683,11 @@ static RUST_GZIP_OPS: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_he
 /// The caller retains ownership of fd on fallback. On success the stream owns
 /// it; a failed PHP allocation returns it to the legacy backend.
 #[cfg(unix)]
-unsafe fn try_open_rust_gzip(
+fn try_open_rust_gzip(
     fd: ::core::ffi::c_int, mode: *const ::core::ffi::c_char, inner: *mut php_stream,
     context: *mut php_stream_context,
 ) -> Option<*mut php_stream> {
+    unsafe {
     use std::{fs::File, io::Seek, mem::ManuallyDrop, os::fd::{FromRawFd, IntoRawFd}};
     if php_zend_type_core::value_is_negative(fd) || !matches!({ ::std::ffi::CStr::from_ptr(mode) }.to_bytes(), b"r" | b"rb") {
         return None;
@@ -694,6 +719,7 @@ unsafe fn try_open_rust_gzip(
     }
     { (*stream).flags |= PHP_STREAM_FLAG_NO_BUFFER as uint32_t; }
     Some(stream)
+    }
 }
 
 pub fn php_stream_gzopen(

@@ -122,10 +122,11 @@ pub fn uriIsWellFormedPathA(
     return URI_TRUE;
     }
 }
-unsafe fn uriDropEmptyFirstPathSegmentA(
+fn uriDropEmptyFirstPathSegmentA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     let originalHead: *mut UriPathSegmentA = (*uri).pathHead;
     (*uri).pathHead = (*(*uri).pathHead).next as *mut UriPathSegmentA;
     (*originalHead).text.first = ::core::ptr::null::<::core::ffi::c_char>();
@@ -138,11 +139,13 @@ unsafe fn uriDropEmptyFirstPathSegmentA(
         memory as *mut UriMemoryManagerStruct,
         originalHead as *mut ::core::ffi::c_void,
     );
+    }
 }
-unsafe fn uriTransformEmptyLeadPathSegmentsA(
+fn uriTransformEmptyLeadPathSegmentsA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
+    unsafe {
     if uriHasHostA(uri) == URI_TRUE || php_zend_type_core::ptr_is_absent((*uri).pathHead.is_null())
         || (*(*uri).pathHead).text.first != (*(*uri).pathHead).text.afterLast
     {
@@ -150,13 +153,15 @@ unsafe fn uriTransformEmptyLeadPathSegmentsA(
     }
     uriDropEmptyFirstPathSegmentA(uri, memory);
     (*uri).absolutePath = URI_TRUE as UriBool;
+    }
 }
-unsafe fn uriInternalSetPathA(
+fn uriInternalSetPathA(
     mut destUri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if uriHasHostA(destUri) == URI_TRUE {
         first = first.offset(1);
     } else if first == afterLast {
@@ -295,6 +300,7 @@ unsafe fn uriInternalSetPathA(
         return URI_ERROR_MALLOC;
     }
     return URI_SUCCESS;
+    }
 }
 pub fn uriSetPathMmA(
     mut uri: *mut UriUriA,

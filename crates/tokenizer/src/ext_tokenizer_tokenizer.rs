@@ -714,7 +714,8 @@ use php_zend_helpers::zval_ptr_dtor_nogc;
 use php_zend_helpers::zval_ptr_dtor_str;
 
 #[inline(always)]
-unsafe fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
+fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
+    unsafe {
     let mut arena: *mut zend_arena = (if false {
         if size <= 8 as size_t {
             _emalloc_8()
@@ -793,6 +794,7 @@ unsafe fn zend_arena_create(mut size: size_t) -> *mut zend_arena {
     (*arena).end = (arena as *mut ::core::ffi::c_char).offset(size as isize);
     (*arena).prev = ::core::ptr::null_mut::<zend_arena>();
     return arena;
+    }
 }
 use php_zend_helpers::zend_arena_destroy;
 
@@ -831,7 +833,8 @@ pub static tokenizer_module_entry: php_zend_helpers::SyncCell<zend_module_entry>
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn php_token_get_id(mut obj: *mut zval) -> *mut zval {
+fn php_token_get_id(mut obj: *mut zval) -> *mut zval {
+    unsafe {
     let mut id: *mut zval = (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;
     if zval_get_type(id) as ::core::ffi::c_int == IS_UNDEF {
@@ -847,8 +850,10 @@ unsafe fn php_token_get_id(mut obj: *mut zval) -> *mut zval {
         id = &raw mut (*(*id).value.ref_0).val as *mut zval;
     }
     return id;
+    }
 }
-unsafe fn php_token_get_text(mut obj: *mut zval) -> *mut zend_string {
+fn php_token_get_text(mut obj: *mut zval) -> *mut zend_string {
+    unsafe {
     let mut text_zval: *mut zval = (&raw mut (*(*obj).value.obj).properties_table
         as *mut zval)
         .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
@@ -865,6 +870,7 @@ unsafe fn php_token_get_text(mut obj: *mut zval) -> *mut zend_string {
         text_zval = &raw mut (*(*text_zval).value.ref_0).val as *mut zval;
     }
     return (*text_zval).value.str_0 as *mut zend_string;
+    }
 }
 pub fn zim_PhpToken_tokenize(
     mut execute_data: *mut zend_execute_data,
@@ -1494,11 +1500,12 @@ pub fn zm_info_tokenizer(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     }
 }
-unsafe fn make_str(
+fn make_str(
     mut text: *mut ::core::ffi::c_uchar,
     mut leng: size_t,
     mut interned_strings: *mut HashTable,
 ) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::value_is_one(leng) {
         return (*zend_one_char_string.as_ptr())[*text.offset(0 as ::core::ffi::c_int as isize)
             as usize]
@@ -1535,8 +1542,9 @@ unsafe fn make_str(
             true_0 != 0,
         ) as *mut zend_string
     };
+    }
 }
-unsafe fn add_token(
+fn add_token(
     mut return_value_ht: *mut HashTable,
     mut token_type: ::core::ffi::c_int,
     mut text: *mut ::core::ffi::c_uchar,
@@ -1545,6 +1553,7 @@ unsafe fn add_token(
     mut token_class: *mut zend_class_entry,
     mut interned_strings: *mut HashTable,
 ) -> bool {
+    unsafe {
     let mut token: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1682,12 +1691,14 @@ unsafe fn add_token(
     }
     zend_hash_next_index_insert_new(return_value_ht, &raw mut token);
     return true_0 != 0;
+    }
 }
-unsafe fn tokenize(
+fn tokenize(
     mut return_value: *mut zval,
     mut source: *mut zend_string,
     mut token_class: *mut zend_class_entry,
 ) -> bool {
+    unsafe {
     let mut source_zval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1878,12 +1889,14 @@ unsafe fn tokenize(
     zend_restore_lexical_state(&raw mut original_lex_state);
     zend_hash_destroy(&raw mut interned_strings);
     return success;
+    }
 }
-unsafe fn extract_token_id_to_replace(
+fn extract_token_id_to_replace(
     mut token_zv: *mut zval,
     mut text: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> *mut zval {
+    unsafe {
     let mut id_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut text_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     if zval_get_type(token_zv) as ::core::ffi::c_int == IS_ARRAY {
@@ -1910,8 +1923,9 @@ unsafe fn extract_token_id_to_replace(
         return id_zv;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-unsafe fn on_event(
+fn on_event(
     mut event: zend_php_scanner_event,
     mut token: ::core::ffi::c_int,
     mut line: ::core::ffi::c_int,
@@ -1919,6 +1933,7 @@ unsafe fn on_event(
     mut length: size_t,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut ctx: *mut event_context = context as *mut event_context;
     if (*ctx).oom {
         return;
@@ -2005,12 +2020,14 @@ unsafe fn on_event(
         }
         _ => {}
     };
+    }
 }
-unsafe fn tokenize_parse(
+fn tokenize_parse(
     mut return_value: *mut zval,
     mut source: *mut zend_string,
     mut token_class: *mut zend_class_entry,
 ) -> bool {
+    unsafe {
     let mut source_zval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2133,13 +2150,15 @@ unsafe fn tokenize_parse(
     (*compiler_globals.as_ptr()).in_compilation = original_in_compilation;
     zval_ptr_dtor_str(&raw mut source_zval);
     return success;
+    }
 }
-unsafe fn tokenize_common(
+fn tokenize_common(
     mut return_value: *mut zval,
     mut source: *mut zend_string,
     mut flags: zend_long,
     mut token_class: *mut zend_class_entry,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::flags_any_set(flags, TOKEN_PARSE as zend_long) {
         return tokenize_parse(return_value, source, token_class)
     } else {
@@ -2148,6 +2167,7 @@ unsafe fn tokenize_common(
         zend_clear_exception();
         return php_zend_type_core::value_is_nonzero(success);
     };
+    }
 }
 pub fn zif_token_get_all(
     mut execute_data: *mut zend_execute_data,
@@ -2364,9 +2384,10 @@ pub fn zif_token_name(
 pub const PHP_TOKENIZER_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const TOKEN_PARSE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-unsafe fn register_tokenizer_data_symbols(
+fn register_tokenizer_data_symbols(
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     zend_register_long_constant(
         b"T_LNUMBER\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
@@ -3593,6 +3614,7 @@ unsafe fn register_tokenizer_data_symbols(
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
 static arginfo_token_get_all: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
@@ -4433,7 +4455,8 @@ static class_PhpToken_methods: php_zend_helpers::SyncStatic<[zend_function_entry
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_tokenizer_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_tokenizer_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"TOKEN_PARSE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
@@ -4442,10 +4465,12 @@ unsafe fn register_tokenizer_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_PhpToken(
+fn register_class_PhpToken(
     mut class_entry_Stringable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4695,6 +4720,7 @@ unsafe fn register_class_PhpToken(
     );
     zend_string_release(property_pos_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;

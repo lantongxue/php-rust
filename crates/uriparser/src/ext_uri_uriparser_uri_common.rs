@@ -743,10 +743,11 @@ pub fn uriFixAmbiguityA(
     return URI_TRUE;
     }
 }
-unsafe fn uriPrependNewDotSegmentA(
+fn uriPrependNewDotSegmentA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let segment: *mut UriPathSegmentA = (*memory)
         .malloc
         .expect(
@@ -784,6 +785,7 @@ unsafe fn uriPrependNewDotSegmentA(
     }
     (*uri).pathHead = segment;
     return URI_TRUE;
+    }
 }
 pub fn uriFixPathNoSchemeA(
     mut uri: *mut UriUriA,
@@ -1579,10 +1581,11 @@ pub fn uriFixAmbiguityW(
     return URI_TRUE;
     }
 }
-unsafe fn uriPrependNewDotSegmentW(
+fn uriPrependNewDotSegmentW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
+    unsafe {
     let segment: *mut UriPathSegmentW = (*memory)
         .malloc
         .expect(
@@ -1620,6 +1623,7 @@ unsafe fn uriPrependNewDotSegmentW(
     }
     (*uri).pathHead = segment;
     return URI_TRUE;
+    }
 }
 pub fn uriFixPathNoSchemeW(
     mut uri: *mut UriUriW,

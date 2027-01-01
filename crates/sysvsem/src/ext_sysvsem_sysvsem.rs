@@ -768,7 +768,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 5]>
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_SysvSemaphore() -> *mut zend_class_entry {
+fn register_class_SysvSemaphore() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -927,6 +928,7 @@ unsafe fn register_class_SysvSemaphore() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 pub static sysvsem_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
@@ -1000,9 +1002,10 @@ fn sysvsem_from_obj(mut obj: *mut zend_object) -> *mut sysvsem_sem {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut sysvsem_sem;
 }
-unsafe fn sysvsem_create_object(
+fn sysvsem_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut sysvsem_sem = zend_object_alloc(
         ::core::mem::size_of::<sysvsem_sem>() as size_t,
         class_type,
@@ -1010,18 +1013,22 @@ unsafe fn sysvsem_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn sysvsem_get_constructor(
+fn sysvsem_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct SysvSemaphore, use sem_get() instead\0" as *const u8
             as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn sysvsem_free_obj(mut object: *mut zend_object) {
+fn sysvsem_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut sem_ptr: *mut sysvsem_sem = sysvsem_from_obj(object);
     let mut sop: [sembuf; 2] = [sembuf {
         sem_num: 0,
@@ -1048,6 +1055,7 @@ unsafe fn sysvsem_free_obj(mut object: *mut zend_object) {
     }
     semop((*sem_ptr).semid, &raw mut sop as *mut sembuf, opcount as size_t);
     zend_object_std_dtor(&raw mut (*sem_ptr).std);
+    }
 }
 pub fn zm_startup_sysvsem(
     mut type_0: ::core::ffi::c_int,
@@ -1217,11 +1225,12 @@ pub fn zif_sem_get(
     (*sem_ptr).auto_release = auto_release as ::core::ffi::c_int;
     }
 }
-unsafe fn php_sysvsem_semop(
+fn php_sysvsem_semop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut acquire: bool,
 ) {
+    unsafe {
     let mut arg_id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut nowait: bool = false;
     let mut sem_ptr: *mut sysvsem_sem = ::core::ptr::null_mut::<sysvsem_sem>();
@@ -1304,6 +1313,7 @@ unsafe fn php_sysvsem_semop(
             1 as ::core::ffi::c_int
         };
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub fn zif_sem_acquire(
     mut execute_data: *mut zend_execute_data,

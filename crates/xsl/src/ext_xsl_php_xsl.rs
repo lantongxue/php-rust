@@ -937,11 +937,12 @@ pub static xsl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn xsl_objects_get_gc(
+fn xsl_objects_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut intern: *mut xsl_object = php_xsl_fetch_object(object);
     return php_dom_xpath_callbacks_get_gc_for_whole_object(
         &raw mut (*intern).xpath_callbacks,
@@ -949,6 +950,7 @@ unsafe fn xsl_objects_get_gc(
         table,
         n,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xsl_free_sheet(mut intern: *mut xsl_object) {
@@ -1106,13 +1108,14 @@ pub fn xsl_prop_max_template_vars(
         .offset(3 as ::core::ffi::c_int as isize) as *mut zval;
     }
 }
-unsafe fn xsl_objects_write_property_with_validation(
+fn xsl_objects_write_property_with_validation(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut property: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut old_property_value: zend_long = (*property).value.lval;
     zend_std_write_property(
         object,
@@ -1133,13 +1136,15 @@ unsafe fn xsl_objects_write_property_with_validation(
         return &raw mut (*executor_globals.as_ptr()).error_zval;
     }
     return property;
+    }
 }
-unsafe fn xsl_objects_write_property(
+fn xsl_objects_write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     if zend_string_equals_cstr(
         member,
         b"maxTemplateDepth\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1172,33 +1177,39 @@ unsafe fn xsl_objects_write_property(
         return zend_std_write_property(object, member, value as *mut zval, cache_slot)
             as *mut zval
     };
+    }
 }
-unsafe fn xsl_is_validated_property(mut member: *const zend_string) -> bool {
+fn xsl_is_validated_property(mut member: *const zend_string) -> bool {
+    unsafe {
     let name = ::core::slice::from_raw_parts(
         &raw const (*member).val as *const u8,
         (*member).len,
     );
     return crate::xsl_core::is_validated_property(name);
+    }
 }
-unsafe fn xsl_objects_get_property_ptr_ptr(
+fn xsl_objects_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> *mut zval {
+    unsafe {
     if xsl_is_validated_property(member) {
         return ::core::ptr::null_mut::<zval>();
     }
     return zend_std_get_property_ptr_ptr(object, member, type_0, cache_slot)
         as *mut zval;
+    }
 }
-unsafe fn xsl_objects_read_property(
+fn xsl_objects_read_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if type_0 != BP_VAR_IS && type_0 != BP_VAR_R
         && php_zend_type_core::value_is_nonzero(xsl_is_validated_property(member) as ::core::ffi::c_int)
     {
@@ -1213,12 +1224,14 @@ unsafe fn xsl_objects_read_property(
     }
     return zend_std_read_property(object, member, type_0, cache_slot, rv as *mut zval)
         as *mut zval;
+    }
 }
-unsafe fn xsl_objects_unset_property(
+fn xsl_objects_unset_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if xsl_is_validated_property(member) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1229,14 +1242,16 @@ unsafe fn xsl_objects_unset_property(
         return;
     }
     zend_std_unset_property(object, member, cache_slot);
+    }
 }
-unsafe fn xsl_try_output_replaced_error_message(
+fn xsl_try_output_replaced_error_message(
     mut ctx: *mut ::core::ffi::c_void,
     mut msg: *const ::core::ffi::c_char,
     mut search: *const ::core::ffi::c_char,
     mut search_len: size_t,
     mut replace: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut msg_replace_location: *const ::core::ffi::c_char = strstr(msg, search);
     if php_zend_type_core::ptr_is_present(msg_replace_location.is_null()) {
         php_libxml_ctx_error(
@@ -1251,6 +1266,7 @@ unsafe fn xsl_try_output_replaced_error_message(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 unsafe extern "C" fn xsl_libxslt_error_handler(
     mut ctx: *mut ::core::ffi::c_void,
@@ -1366,12 +1382,14 @@ pub fn zm_startup_xsl(
     return SUCCESS;
     }
 }
-unsafe fn xsl_object_set_data(
+fn xsl_object_set_data(
     mut obj: *mut ::core::ffi::c_void,
     mut wrapper: *mut zval,
 ) {
+    unsafe {
     let ref mut fresh0 = (*(obj as xsltStylesheetPtr))._private;
     *fresh0 = wrapper as *mut ::core::ffi::c_void;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_xsl_set_object(
@@ -3143,7 +3161,8 @@ static class_XSLTProcessor_methods: php_zend_helpers::SyncStatic<[zend_function_
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_php_xsl_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_php_xsl_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"XSL_CLONE_AUTO\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
@@ -3257,8 +3276,10 @@ unsafe fn register_php_xsl_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_XSLTProcessor() -> *mut zend_class_entry {
+fn register_class_XSLTProcessor() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3515,6 +3536,7 @@ unsafe fn register_class_XSLTProcessor() -> *mut zend_class_entry {
     );
     zend_string_release(property_maxTemplateVars_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

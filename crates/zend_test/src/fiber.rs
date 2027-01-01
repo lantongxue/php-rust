@@ -434,11 +434,12 @@ static zend_test_fiber_handlers: php_zend_helpers::SyncCell<zend_object_handlers
     compare: None,
     get_properties_for: None,
 });
-unsafe fn zend_test_fiber_switch_to(
+fn zend_test_fiber_switch_to(
     mut context: *mut zend_fiber_context,
     mut value: *mut zval,
     mut exception: bool,
 ) -> zend_fiber_transfer {
+    unsafe {
     let mut transfer: zend_fiber_transfer = _zend_fiber_transfer {
         context: context,
         value: _zval_struct {
@@ -475,12 +476,14 @@ unsafe fn zend_test_fiber_switch_to(
         );
     }
     return transfer;
+    }
 }
-unsafe fn zend_test_fiber_resume(
+fn zend_test_fiber_resume(
     mut fiber: *mut zend_test_fiber,
     mut value: *mut zval,
     mut exception: bool,
 ) -> zend_fiber_transfer {
+    unsafe {
     let mut previous: *mut zend_test_fiber = (*zend_test_globals.as_ptr()).active_fiber;
     (*fiber).caller = (*executor_globals.as_ptr()).current_fiber_context;
     (*zend_test_globals.as_ptr()).active_fiber = fiber;
@@ -491,17 +494,21 @@ unsafe fn zend_test_fiber_resume(
     );
     (*zend_test_globals.as_ptr()).active_fiber = previous;
     return transfer;
+    }
 }
-unsafe fn zend_test_fiber_suspend(
+fn zend_test_fiber_suspend(
     mut fiber: *mut zend_test_fiber,
     mut value: *mut zval,
 ) -> zend_fiber_transfer {
+    unsafe {
     let mut caller: *mut zend_fiber_context = (*fiber).caller;
     (*fiber).previous = (*executor_globals.as_ptr()).current_fiber_context;
     (*fiber).caller = ::core::ptr::null_mut::<zend_fiber_context>();
     return zend_test_fiber_switch_to(caller, value, false_0 != 0);
+    }
 }
-unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
+fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
+    unsafe {
     let mut fiber: *mut zend_test_fiber = (*zend_test_globals.as_ptr()).active_fiber;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -622,10 +629,12 @@ unsafe fn zend_test_fiber_execute(mut transfer: *mut zend_fiber_transfer) {
         (*transfer).context = (*fiber).caller;
     }
     (*fiber).caller = ::core::ptr::null_mut::<zend_fiber_context>();
+    }
 }
-unsafe fn zend_test_fiber_object_create(
+fn zend_test_fiber_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut fiber: *mut zend_test_fiber = ::core::ptr::null_mut::<zend_test_fiber>();
     fiber = (if false {
         if ::core::mem::size_of::<zend_test_fiber>() as usize <= 8 as usize {
@@ -705,8 +714,10 @@ unsafe fn zend_test_fiber_object_create(
     );
     zend_object_std_init(&raw mut (*fiber).std, ce);
     return &raw mut (*fiber).std;
+    }
 }
-unsafe fn zend_test_fiber_object_destroy(mut object: *mut zend_object) {
+fn zend_test_fiber_object_destroy(mut object: *mut zend_object) {
+    unsafe {
     let mut fiber: *mut zend_test_fiber = object as *mut zend_test_fiber;
     if (*fiber).context.status as ::core::ffi::c_uint
         != ZEND_FIBER_STATUS_SUSPENDED as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -742,8 +753,10 @@ unsafe fn zend_test_fiber_object_destroy(mut object: *mut zend_object) {
         zval_ptr_dtor(&raw mut transfer.value);
         (*executor_globals.as_ptr()).exception = exception;
     };
+    }
 }
-unsafe fn zend_test_fiber_object_free(mut object: *mut zend_object) {
+fn zend_test_fiber_object_free(mut object: *mut zend_object) {
+    unsafe {
     let mut fiber: *mut zend_test_fiber = object as *mut zend_test_fiber;
     if (*fiber).context.status as ::core::ffi::c_uint
         == ZEND_FIBER_STATUS_INIT as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -755,14 +768,16 @@ unsafe fn zend_test_fiber_object_free(mut object: *mut zend_object) {
     }
     zval_ptr_dtor(&raw mut (*fiber).result);
     zend_object_std_dtor(&raw mut (*fiber).std);
+    }
 }
 #[inline(always)]
-unsafe fn delegate_transfer_result(
+fn delegate_transfer_result(
     mut fiber: *mut zend_test_fiber,
     mut transfer: *mut zend_fiber_transfer,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::flags_any_set((*transfer).flags as ::core::ffi::c_int, ZEND_FIBER_TRANSFER_FLAG_ERROR as ::core::ffi::c_int)
     {
         zend_throw_exception_internal((*transfer).value.value.obj as *mut zend_object);
@@ -781,6 +796,7 @@ unsafe fn delegate_transfer_result(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
 fn zim__ZendTestFiber___construct(
     mut execute_data: *mut zend_execute_data,
@@ -1716,7 +1732,8 @@ static class__ZendTestFiber_methods: php_zend_helpers::SyncStatic<[zend_function
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class__ZendTestFiber() -> *mut zend_class_entry {
+fn register_class__ZendTestFiber() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1875,6 +1892,7 @@ unsafe fn register_class__ZendTestFiber() -> *mut zend_class_entry {
         ZEND_ACC_FINAL as uint32_t,
     );
     return class_entry;
+    }
 }
 use php_zend_helpers::zend_rethrow_exception;
 
