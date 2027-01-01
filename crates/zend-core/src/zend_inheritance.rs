@@ -850,11 +850,12 @@ use php_zend_helpers::zend_hash_num_elements;
 use php_zend_helpers::zend_hash_add_ptr;
 
 #[inline(always)]
-pub unsafe fn zend_hash_add_new_ptr(
+pub fn zend_hash_add_new_ptr(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
     mut pData: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -869,6 +870,7 @@ pub unsafe fn zend_hash_add_new_ptr(
     } else {
         return NULL;
     };
+    }
 }
 use php_zend_helpers::zend_hash_update_ptr;
 
@@ -1924,12 +1926,13 @@ unsafe fn zend_is_intersection_subtype_of_type(
         INHERITANCE_ERROR as ::core::ffi::c_int
     }) as inheritance_status;
 }
-pub unsafe fn zend_perform_covariant_type_check(
+pub fn zend_perform_covariant_type_check(
     mut fe_scope: *mut zend_class_entry,
     fe_type: zend_type,
     mut proto_scope: *mut zend_class_entry,
     proto_type: zend_type,
 ) -> inheritance_status {
+    unsafe {
     if proto_type.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t == MAY_BE_ANY as uint32_t
         && !(fe_type.type_mask & (1 as uint32_t) << 14 as ::core::ffi::c_int != 0 as uint32_t)
     {
@@ -2039,6 +2042,7 @@ pub unsafe fn zend_perform_covariant_type_check(
     register_unresolved_classes(fe_scope, fe_type);
     register_unresolved_classes(proto_scope, proto_type);
     return INHERITANCE_UNRESOLVED;
+    }
 }
 unsafe fn zend_do_perform_arg_type_hint_check(
     mut fe_scope: *mut zend_class_entry,
@@ -3693,7 +3697,8 @@ unsafe fn do_inherit_class_constant(
         );
     }
 }
-pub unsafe fn zend_build_properties_info_table(mut ce: *mut zend_class_entry) {
+pub fn zend_build_properties_info_table(mut ce: *mut zend_class_entry) {
+    unsafe {
     let mut table: *mut *mut zend_property_info =
         ::core::ptr::null_mut::<*mut zend_property_info>();
     let mut prop: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
@@ -3865,12 +3870,14 @@ pub unsafe fn zend_build_properties_info_table(mut ce: *mut zend_class_entry) {
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zend_verify_hooked_property(
+pub fn zend_verify_hooked_property(
     mut ce: *const zend_class_entry,
     mut prop_info: *mut zend_property_info,
     mut prop_name: *mut zend_string,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent((*prop_info).hooks.is_null()) {
         return;
     }
@@ -3983,12 +3990,14 @@ pub unsafe fn zend_verify_hooked_property(
             &raw mut (*prop_name).val as *mut ::core::ffi::c_char,
         );
     }
+    }
 }
-pub unsafe fn zend_hooked_property_variance_error_ex(
+pub fn zend_hooked_property_variance_error_ex(
     mut value_param_name: *mut zend_string,
     mut class_name: *mut zend_string,
     mut prop_name: *mut zend_string,
 ) -> ! {
+    unsafe {
     zend_error_noreturn(
         E_COMPILE_ERROR,
         b"Type of parameter $%s of hook %s::$%s::set must be compatible with property type\0"
@@ -3997,10 +4006,12 @@ pub unsafe fn zend_hooked_property_variance_error_ex(
         &raw mut (*class_name).val as *mut ::core::ffi::c_char,
         zend_get_unmangled_property_name(prop_name),
     );
+    }
 }
-pub unsafe fn zend_hooked_property_variance_error(
+pub fn zend_hooked_property_variance_error(
     mut prop_info: *const zend_property_info,
 ) -> ! {
+    unsafe {
     let mut value_param_name: *mut zend_string = (*(**(*prop_info)
         .hooks
         .offset(ZEND_PROPERTY_HOOK_SET as ::core::ffi::c_int as isize))
@@ -4013,11 +4024,13 @@ pub unsafe fn zend_hooked_property_variance_error(
         (*(*prop_info).ce).name,
         (*prop_info).name,
     );
+    }
 }
-pub unsafe fn zend_verify_property_hook_variance(
+pub fn zend_verify_property_hook_variance(
     mut prop_info: *const zend_property_info,
     mut func: *const zend_function,
 ) -> zend_inheritance_status {
+    unsafe {
     let mut value_arg_info: *mut zend_arg_info = (*func)
         .op_array
         .arg_info
@@ -4032,12 +4045,14 @@ pub unsafe fn zend_verify_property_hook_variance(
     let mut ce: *mut zend_class_entry = (*prop_info).ce;
     return zend_perform_covariant_type_check(ce, (*prop_info).type_0, ce, (*value_arg_info).type_0)
         as zend_inheritance_status;
+    }
 }
-pub unsafe fn zend_do_inheritance_ex(
+pub fn zend_do_inheritance_ex(
     mut ce: *mut zend_class_entry,
     mut parent_ce: *mut zend_class_entry,
     mut checked: bool,
 ) {
+    unsafe {
     let mut property_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if ((*ce).ce_flags & ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t != 0)
@@ -5216,6 +5231,7 @@ pub unsafe fn zend_do_inheritance_ex(
             | ZEND_ACC_USE_GUARDS
             | ZEND_ACC_NOT_SERIALIZABLE
             | ZEND_ACC_ALLOW_DYNAMIC_PROPERTIES) as uint32_t;
+    }
 }
 #[inline(always)]
 unsafe fn check_trait_property_or_constant_value_compatibility(
@@ -5613,10 +5629,11 @@ unsafe fn do_interface_implementation(
         zend_do_inherit_interfaces(ce, iface);
     }
 }
-pub unsafe fn zend_do_implement_interface(
+pub fn zend_do_implement_interface(
     mut ce: *mut zend_class_entry,
     mut iface: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut ignore: bool = false_0 != 0;
     let mut current_iface_num: uint32_t = (*ce).num_interfaces;
     let mut parent_iface_num: uint32_t = if crate::zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
@@ -5708,6 +5725,7 @@ pub unsafe fn zend_do_implement_interface(
         *fresh2 = iface as *mut zend_class_entry;
         do_interface_implementation(ce, iface);
     };
+    }
 }
 unsafe fn zend_do_implement_interfaces(
     mut ce: *mut zend_class_entry,
@@ -5828,7 +5846,8 @@ unsafe fn zend_do_implement_interfaces(
         i = i.wrapping_add(1);
     }
 }
-pub unsafe fn zend_inheritance_check_override(mut ce: *const zend_class_entry) {
+pub fn zend_inheritance_check_override(mut ce: *const zend_class_entry) {
+    unsafe {
     if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_TRAIT as uint32_t) {
         return;
     }
@@ -5922,6 +5941,7 @@ pub unsafe fn zend_inheritance_check_override(mut ce: *const zend_class_entry) {
             }
         }
         _p_0 = _p_0.offset(1);
+    }
     }
 }
 unsafe fn fixup_trait_scope(
@@ -7326,7 +7346,8 @@ fn zend_verify_abstract_class_function(
     }
     (*ai).cnt += 1;
 }
-pub unsafe fn zend_verify_abstract_class(mut ce: *mut zend_class_entry) {
+pub fn zend_verify_abstract_class(mut ce: *mut zend_class_entry) {
+    unsafe {
     let mut func: *const zend_function = ::core::ptr::null::<zend_function>();
     let mut ai: zend_abstract_info = _zend_abstract_info {
         afn: [::core::ptr::null::<zend_function>(); 4],
@@ -7724,6 +7745,7 @@ pub unsafe fn zend_verify_abstract_class(mut ce: *mut zend_class_entry) {
     } else {
         (*ce).ce_flags &= !ZEND_ACC_IMPLICIT_ABSTRACT_CLASS as uint32_t;
     };
+    }
 }
 unsafe fn variance_obligation_dtor(mut zv: *mut zval) {
     _efree((*zv).value.ptr);

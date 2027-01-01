@@ -459,10 +459,11 @@ pub fn zend_get_opcode_flags(mut opcode: uint8_t) -> uint32_t {
     }
     return zend_vm_opcodes_flags[opcode as usize];
 }
-pub unsafe fn zend_get_opcode_id(
+pub fn zend_get_opcode_id(
     mut name: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> uint8_t {
+    unsafe {
     let mut opcode: uint8_t = 0;
     opcode = 0 as uint8_t;
     while (opcode as usize)
@@ -477,5 +478,6 @@ pub unsafe fn zend_get_opcode_id(
         opcode = opcode.wrapping_add(1);
     }
     return (ZEND_VM_LAST_OPCODE + 1 as ::core::ffi::c_int) as uint8_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -800,13 +800,14 @@ unsafe fn ini_error(mut msg: *const ::core::ffi::c_char) {
     }
     _efree(error_buf as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zend_parse_ini_file(
+pub fn zend_parse_ini_file(
     mut fh: *mut zend_file_handle,
     mut unbuffered_errors: bool,
     mut scanner_mode: ::core::ffi::c_int,
     mut ini_parser_cb: zend_ini_parser_cb_t,
     mut arg: *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     let mut retval: ::core::ffi::c_int = 0;
     let mut ini_parser_param: zend_ini_parser_param = _zend_ini_parser_param {
         ini_parser_cb: None,
@@ -828,14 +829,16 @@ pub unsafe fn zend_parse_ini_file(
     } else {
         return FAILURE;
     };
+    }
 }
-pub unsafe fn zend_parse_ini_string(
+pub fn zend_parse_ini_string(
     mut str: *const ::core::ffi::c_char,
     mut unbuffered_errors: bool,
     mut scanner_mode: ::core::ffi::c_int,
     mut ini_parser_cb: zend_ini_parser_cb_t,
     mut arg: *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     let mut retval: ::core::ffi::c_int = 0;
     let mut ini_parser_param: zend_ini_parser_param = _zend_ini_parser_param {
         ini_parser_cb: None,
@@ -857,6 +860,7 @@ pub unsafe fn zend_parse_ini_string(
     } else {
         return FAILURE;
     };
+    }
 }
 unsafe fn zval_ini_dtor(mut zv: *mut zval) {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING {

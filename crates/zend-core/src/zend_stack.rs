@@ -12,16 +12,19 @@ pub type zend_stack_apply_direction = ::core::ffi::c_uint;
 pub const ZEND_STACK_APPLY_BOTTOMUP: zend_stack_apply_direction = 1;
 pub const ZEND_STACK_APPLY_TOPDOWN: zend_stack_apply_direction = 0;
 pub const STACK_BLOCK_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-pub unsafe fn zend_stack_init(mut stack: *mut zend_stack, mut size: ::core::ffi::c_int) {
+pub fn zend_stack_init(mut stack: *mut zend_stack, mut size: ::core::ffi::c_int) {
+    unsafe {
     (*stack).size = size;
     (*stack).top = 0 as ::core::ffi::c_int;
     (*stack).max = 0 as ::core::ffi::c_int;
     (*stack).elements = NULL;
+    }
 }
-pub unsafe fn zend_stack_push(
+pub fn zend_stack_push(
     mut stack: *mut zend_stack,
     mut element: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*stack).top >= (*stack).max {
         (*stack).max += STACK_BLOCK_SIZE;
         (*stack).elements = _safe_erealloc(
@@ -40,8 +43,10 @@ pub unsafe fn zend_stack_push(
     let fresh0 = (*stack).top;
     (*stack).top = (*stack).top + 1;
     return fresh0;
+    }
 }
-pub unsafe fn zend_stack_top(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
+pub fn zend_stack_top(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
+    unsafe {
     if (*stack).top > 0 as ::core::ffi::c_int {
         return ((*stack).elements as *mut ::core::ffi::c_char)
             .offset(((*stack).size * ((*stack).top - 1 as ::core::ffi::c_int)) as isize)
@@ -49,40 +54,54 @@ pub unsafe fn zend_stack_top(mut stack: *const zend_stack) -> *mut ::core::ffi::
     } else {
         return NULL;
     };
+    }
 }
-pub unsafe fn zend_stack_del_top(mut stack: *mut zend_stack) {
+pub fn zend_stack_del_top(mut stack: *mut zend_stack) {
+    unsafe {
     (*stack).top -= 1;
+    }
 }
-pub unsafe fn zend_stack_int_top(mut stack: *const zend_stack) -> ::core::ffi::c_int {
+pub fn zend_stack_int_top(mut stack: *const zend_stack) -> ::core::ffi::c_int {
+    unsafe {
     let mut e: *mut ::core::ffi::c_int = zend_stack_top(stack) as *mut ::core::ffi::c_int;
     if crate::zend_type_core::ptr_is_present(e.is_null()) {
         return *e;
     } else {
         return FAILURE as ::core::ffi::c_int;
     };
+    }
 }
-pub unsafe fn zend_stack_is_empty(mut stack: *const zend_stack) -> bool {
+pub fn zend_stack_is_empty(mut stack: *const zend_stack) -> bool {
+    unsafe {
     return (*stack).top == 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn zend_stack_destroy(mut stack: *mut zend_stack) {
+pub fn zend_stack_destroy(mut stack: *mut zend_stack) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*stack).elements.is_null()) {
         _efree((*stack).elements);
         (*stack).elements = NULL;
     }
+    }
 }
-pub unsafe fn zend_stack_base(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
+pub fn zend_stack_base(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
+    unsafe {
     return (*stack).elements;
+    }
 }
-pub unsafe fn zend_stack_count(mut stack: *const zend_stack) -> ::core::ffi::c_int {
+pub fn zend_stack_count(mut stack: *const zend_stack) -> ::core::ffi::c_int {
+    unsafe {
     return (*stack).top;
+    }
 }
 
-pub unsafe fn zend_stack_apply_with_argument(
+pub fn zend_stack_apply_with_argument(
     mut stack: *mut zend_stack,
     mut type_0: zend_stack_apply_direction,
     mut apply_function: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     match type_0 as ::core::ffi::c_uint {
         0 => {
@@ -117,12 +136,14 @@ pub unsafe fn zend_stack_apply_with_argument(
         }
         _ => {}
     };
+    }
 }
-pub unsafe fn zend_stack_clean(
+pub fn zend_stack_clean(
     mut stack: *mut zend_stack,
     mut func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     mut free_elements: bool,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if func.is_some() {
         i = 0 as ::core::ffi::c_int;
@@ -141,6 +162,7 @@ pub unsafe fn zend_stack_clean(
         }
         (*stack).max = 0 as ::core::ffi::c_int;
         (*stack).top = (*stack).max;
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

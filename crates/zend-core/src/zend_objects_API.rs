@@ -270,10 +270,11 @@ pub const EG_FLAGS_OBJECT_STORE_NO_REUSE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const OBJ_BUCKET_INVALID: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
-pub unsafe fn zend_objects_store_init(
+pub fn zend_objects_store_init(
     mut objects: *mut zend_objects_store,
     mut init_size: uint32_t,
 ) {
+    unsafe {
     (*objects).object_buckets = (if false {
         if (init_size as usize).wrapping_mul(::core::mem::size_of::<*mut zend_object>() as usize)
             <= 8 as usize
@@ -455,12 +456,16 @@ pub unsafe fn zend_objects_store_init(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<*mut zend_object>() as size_t,
     );
+    }
 }
-pub unsafe fn zend_objects_store_destroy(mut objects: *mut zend_objects_store) {
+pub fn zend_objects_store_destroy(mut objects: *mut zend_objects_store) {
+    unsafe {
     _efree((*objects).object_buckets as *mut ::core::ffi::c_void);
     (*objects).object_buckets = ::core::ptr::null_mut::<*mut zend_object>();
+    }
 }
-pub unsafe fn zend_objects_store_call_destructors(mut objects: *mut zend_objects_store) {
+pub fn zend_objects_store_call_destructors(mut objects: *mut zend_objects_store) {
+    unsafe {
     (*executor_globals.as_ptr()).flags =
         ((*executor_globals.as_ptr()).flags as ::core::ffi::c_int | EG_FLAGS_OBJECT_STORE_NO_REUSE) as uint8_t;
     if (*objects).top > 1 as uint32_t {
@@ -490,8 +495,10 @@ pub unsafe fn zend_objects_store_call_destructors(mut objects: *mut zend_objects
             i = i.wrapping_add(1);
         }
     }
+    }
 }
-pub unsafe fn zend_objects_store_mark_destructed(mut objects: *mut zend_objects_store) {
+pub fn zend_objects_store_mark_destructed(mut objects: *mut zend_objects_store) {
+    unsafe {
     if !(*objects).object_buckets.is_null() && (*objects).top > 1 as uint32_t {
         let mut obj_ptr: *mut *mut zend_object = (*objects)
             .object_buckets
@@ -509,11 +516,13 @@ pub unsafe fn zend_objects_store_mark_destructed(mut objects: *mut zend_objects_
             }
         }
     }
+    }
 }
-pub unsafe fn zend_objects_store_free_object_storage(
+pub fn zend_objects_store_free_object_storage(
     mut objects: *mut zend_objects_store,
     mut fast_shutdown: bool,
 ) {
+    unsafe {
     let mut obj_ptr: *mut *mut zend_object = ::core::ptr::null_mut::<*mut zend_object>();
     let mut end: *mut *mut zend_object = ::core::ptr::null_mut::<*mut zend_object>();
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
@@ -566,6 +575,7 @@ pub unsafe fn zend_objects_store_free_object_storage(
             }
         }
     };
+    }
 }
 #[inline(never)]
 unsafe fn zend_objects_store_put_cold(mut object: *mut zend_object) {
@@ -586,7 +596,8 @@ unsafe fn zend_objects_store_put_cold(mut object: *mut zend_object) {
         .offset(handle as isize);
     *fresh3 = object;
 }
-pub unsafe fn zend_objects_store_put(mut object: *mut zend_object) {
+pub fn zend_objects_store_put(mut object: *mut zend_object) {
+    unsafe {
     let mut handle: ::core::ffi::c_int = 0;
     if (*executor_globals.as_ptr()).objects_store.free_list_head != -(1 as ::core::ffi::c_int)
         && ((*executor_globals.as_ptr()).flags as ::core::ffi::c_int
@@ -615,6 +626,7 @@ pub unsafe fn zend_objects_store_put(mut object: *mut zend_object) {
         .object_buckets
         .offset(handle as isize);
     *fresh1 = object;
+    }
 }
 #[no_mangle]
 pub unsafe fn zend_objects_store_del(mut object: *mut zend_object) {

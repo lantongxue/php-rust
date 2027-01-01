@@ -369,11 +369,12 @@ unsafe fn zend_stream_fsize(mut file_handle: *mut zend_file_handle) -> size_t {
         .fsizer
         .expect("non-null function pointer")((*file_handle).handle.stream.handle);
 }
-pub unsafe fn zend_stream_init_fp(
+pub fn zend_stream_init_fp(
     mut handle: *mut zend_file_handle,
     mut fp: *mut FILE,
     mut filename: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     memset(
         handle as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -386,11 +387,13 @@ pub unsafe fn zend_stream_init_fp(
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
+    }
 }
-pub unsafe fn zend_stream_init_filename(
+pub fn zend_stream_init_filename(
     mut handle: *mut zend_file_handle,
     mut filename: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     memset(
         handle as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -402,11 +405,13 @@ pub unsafe fn zend_stream_init_filename(
     } else {
         ::core::ptr::null_mut::<zend_string>()
     };
+    }
 }
-pub unsafe fn zend_stream_init_filename_ex(
+pub fn zend_stream_init_filename_ex(
     mut handle: *mut zend_file_handle,
     mut filename: *mut zend_string,
 ) {
+    unsafe {
     memset(
         handle as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -414,8 +419,10 @@ pub unsafe fn zend_stream_init_filename_ex(
     );
     (*handle).type_0 = ZEND_HANDLE_FILENAME as ::core::ffi::c_int as uint8_t;
     (*handle).filename = zend_string_copy(filename as *mut zend_string);
+    }
 }
-pub unsafe fn zend_stream_open(mut handle: *mut zend_file_handle) -> zend_result {
+pub fn zend_stream_open(mut handle: *mut zend_file_handle) -> zend_result {
+    unsafe {
     let mut opened_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (*zend_stream_open_function.as_ptr()).is_some() {
         return (*zend_stream_open_function.as_ptr()).expect("non-null function pointer")(handle);
@@ -429,6 +436,7 @@ pub unsafe fn zend_stream_open(mut handle: *mut zend_file_handle) -> zend_result
     }
     (*handle).type_0 = ZEND_HANDLE_FP as ::core::ffi::c_int as uint8_t;
     return SUCCESS;
+    }
 }
 unsafe fn zend_stream_getc(
     mut file_handle: *mut zend_file_handle,
@@ -743,7 +751,8 @@ unsafe fn zend_compare_file_handles(
         _ => return 0 as ::core::ffi::c_int,
     };
 }
-pub unsafe fn zend_destroy_file_handle(mut file_handle: *mut zend_file_handle) {
+pub fn zend_destroy_file_handle(mut file_handle: *mut zend_file_handle) {
+    unsafe {
     if (*file_handle).in_list {
         zend_llist_del_element(
             &raw mut (*compiler_globals.as_ptr()).open_files,
@@ -761,8 +770,10 @@ pub unsafe fn zend_destroy_file_handle(mut file_handle: *mut zend_file_handle) {
     } else {
         zend_file_handle_dtor(file_handle);
     };
+    }
 }
-pub unsafe fn zend_stream_init() {
+pub fn zend_stream_init() {
+    unsafe {
     zend_llist_init(
         &raw mut (*compiler_globals.as_ptr()).open_files,
         ::core::mem::size_of::<zend_file_handle>() as size_t,
@@ -774,9 +785,12 @@ pub unsafe fn zend_stream_init() {
         )),
         0 as ::core::ffi::c_uchar,
     );
+    }
 }
-pub unsafe fn zend_stream_shutdown() {
+pub fn zend_stream_shutdown() {
+    unsafe {
     zend_llist_destroy(&raw mut (*compiler_globals.as_ptr()).open_files);
+    }
 }
 pub const ZEND_MMAP_AHEAD: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -310,7 +310,8 @@ pub unsafe extern "C" fn zend_add_system_entropy(
     }
     return FAILURE;
 }
-pub unsafe fn zend_startup_system_id() {
+pub fn zend_startup_system_id() {
+    unsafe {
     finalized.set(0 as ::core::ffi::c_int);
     PHP_MD5InitArgs(&raw mut context, ::core::ptr::null_mut::<HashTable>());
     PHP_MD5Update(
@@ -365,6 +366,7 @@ pub unsafe fn zend_startup_system_id() {
     }
     (*zend_system_id.as_ptr())[0 as ::core::ffi::c_int as usize] = '\0' as i32
         as ::core::ffi::c_char;
+    }
 }
 pub const ZEND_HOOK_AST_PROCESS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
@@ -376,7 +378,8 @@ pub const ZEND_HOOK_EXECUTE_INTERNAL: ::core::ffi::c_int = (1 as ::core::ffi::c_
     << 3 as ::core::ffi::c_int;
 pub const ZEND_HOOK_INTERRUPT_FUNCTION: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
-pub unsafe fn zend_finalize_system_id() {
+pub fn zend_finalize_system_id() {
+    unsafe {
     let mut digest: [::core::ffi::c_uchar; 16] = [0; 16];
     let mut hooks: uint8_t = 0 as uint8_t;
     let mut current_block_1: u64;
@@ -590,6 +593,7 @@ pub unsafe fn zend_finalize_system_id() {
         ::core::mem::size_of::<[::core::ffi::c_uchar; 16]>() as size_t,
     );
     finalized.set(1 as ::core::ffi::c_int);
+    }
 }
 use php_zend_helpers::php_hash_bin2hex;
 

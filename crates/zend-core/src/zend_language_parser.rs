@@ -30914,7 +30914,8 @@ unsafe fn yydestruct(
         _ => {}
     };
 }
-pub unsafe fn zendparse() -> ::core::ffi::c_int {
+pub fn zendparse() -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
     static yyval_default: php_zend_helpers::SyncStatic<ZENDSTYPE> = php_zend_helpers::SyncStatic(_zend_parser_stack_elem {
@@ -35267,5 +35268,6 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
         free(yymsg as *mut ::core::ffi::c_void);
     }
     return yyresult;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

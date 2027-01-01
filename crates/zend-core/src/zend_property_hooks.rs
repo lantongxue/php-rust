@@ -757,9 +757,10 @@ unsafe fn zho_build_properties_ex(
     }
     return properties;
 }
-pub unsafe fn zend_hooked_object_build_properties(
+pub fn zend_hooked_object_build_properties(
     mut zobj: *mut zend_object,
 ) -> *mut zend_array {
+    unsafe {
     if zend_lazy_object_must_init(zobj) {
         zobj = zend_lazy_object_init(zobj);
         if crate::zend_type_core::ptr_is_absent(zobj.is_null()) {
@@ -767,6 +768,7 @@ pub unsafe fn zend_hooked_object_build_properties(
         }
     }
     return zho_build_properties_ex(zobj, false_0 != 0, false_0 != 0, true_0 != 0);
+    }
 }
 unsafe fn zho_dynamic_it_init(mut hooked_iter: *mut zend_hooked_object_iterator) {
     let mut zobj: *mut zend_object = (*hooked_iter).it.data.value.obj as *mut zend_object;
@@ -1283,11 +1285,12 @@ static zend_hooked_object_it_funcs: php_zend_helpers::SyncStatic<zend_object_ite
         ),
     }
 });
-pub unsafe fn zend_hooked_object_get_iterator(
+pub fn zend_hooked_object_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
+    unsafe {
     let mut zobj: *mut zend_object = (*object).value.obj as *mut zend_object;
     if zend_lazy_object_must_init(zobj) {
         zobj = zend_lazy_object_init(zobj);
@@ -1385,6 +1388,7 @@ pub unsafe fn zend_hooked_object_get_iterator(
     (*iterator).current_key.u1.type_info = IS_UNDEF as uint32_t;
     (*iterator).current_data.u1.type_info = IS_UNDEF as uint32_t;
     return &raw mut (*iterator).it;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

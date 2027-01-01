@@ -349,7 +349,8 @@ static iterator_object_handlers: php_zend_helpers::SyncStatic<zend_object_handle
         get_properties_for: None,
     }
 });
-pub unsafe fn zend_register_iterator_wrapper() {
+pub fn zend_register_iterator_wrapper() {
+    unsafe {
     memset(
         zend_iterator_class_entry.as_ptr() as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -364,6 +365,7 @@ pub unsafe fn zend_register_iterator_wrapper() {
     (*zend_iterator_class_entry.as_ptr()).info.internal.builtin_functions =
         ::core::ptr::null::<_zend_function_entry>();
     (*zend_iterator_class_entry.as_ptr()).default_object_handlers = &raw const iterator_object_handlers as *const _;
+    }
 }
 unsafe fn iter_wrapper_free(mut object: *mut zend_object) {
     let mut iter: *mut zend_object_iterator = object as *mut zend_object_iterator;
@@ -397,12 +399,14 @@ pub unsafe fn zend_iterator_dtor(mut iter: *mut zend_object_iterator) {
     }
     zend_objects_store_del((&raw mut (*iter).std) as *mut _);
 }
-pub unsafe fn zend_iterator_unwrap(
+pub fn zend_iterator_unwrap(
     mut array_ptr: *mut zval,
 ) -> *mut zend_object_iterator {
+    unsafe {
     if (*(*array_ptr).value.obj).handlers == &raw const iterator_object_handlers as *const _ {
         return (*array_ptr).value.obj as *mut zend_object_iterator;
     }
     return ::core::ptr::null_mut::<zend_object_iterator>();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

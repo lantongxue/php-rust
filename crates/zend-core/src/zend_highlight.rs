@@ -402,7 +402,8 @@ use php_zend_helpers::zval_delref_p;
 
 use php_zend_helpers::zval_ptr_dtor_str;
 
-pub unsafe fn zend_html_putc(mut c: ::core::ffi::c_char) {
+pub fn zend_html_putc(mut c: ::core::ffi::c_char) {
+    unsafe {
     match crate::zend_highlight_core::html_escape(c as u8) {
         Some(rep) => {
             (*zend_write.as_ptr()).expect("non-null function pointer")(
@@ -414,8 +415,10 @@ pub unsafe fn zend_html_putc(mut c: ::core::ffi::c_char) {
             (*zend_write.as_ptr()).expect("non-null function pointer")(&raw mut c, 1 as size_t);
         }
     };
+    }
 }
-pub unsafe fn zend_html_puts(mut s: *const ::core::ffi::c_char, mut len: size_t) {
+pub fn zend_html_puts(mut s: *const ::core::ffi::c_char, mut len: size_t) {
+    unsafe {
     let mut ptr: *const ::core::ffi::c_uchar = s as *const ::core::ffi::c_uchar;
     let mut end: *const ::core::ffi::c_uchar = ptr.offset(len as isize);
     let mut filtered: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -450,10 +453,12 @@ pub unsafe fn zend_html_puts(mut s: *const ::core::ffi::c_char, mut len: size_t)
     if language_scanner_globals.output_filter.is_some() {
         _efree(filtered as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn zend_highlight(
+pub fn zend_highlight(
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
 ) {
+    unsafe {
     let mut token: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -537,8 +542,10 @@ pub unsafe fn zend_highlight(
         b"</code></pre>\0" as *const u8 as *const ::core::ffi::c_char,
     );
     zend_clear_exception();
+    }
 }
-pub unsafe fn zend_strip() {
+pub fn zend_strip() {
+    unsafe {
     let mut token: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -608,5 +615,6 @@ pub unsafe fn zend_strip() {
         token.u1.type_info = IS_UNDEF as uint32_t;
     }
     zend_clear_exception();
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

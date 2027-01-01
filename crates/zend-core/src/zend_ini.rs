@@ -454,7 +454,8 @@ unsafe fn free_ini_entry(mut zv: *mut zval) {
     }
     free(entry as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zend_ini_startup() {
+pub fn zend_ini_startup() {
+    unsafe {
     registered_zend_ini_directives.set(malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable);
     (*executor_globals.as_ptr()).ini_directives = registered_zend_ini_directives.get();
     (*executor_globals.as_ptr()).modified_ini_directives = ::core::ptr::null_mut::<HashTable>();
@@ -465,16 +466,22 @@ pub unsafe fn zend_ini_startup() {
         Some(free_ini_entry),
         true,
     );
+    }
 }
-pub unsafe fn zend_ini_shutdown() {
+pub fn zend_ini_shutdown() {
+    unsafe {
     zend_ini_dtor((*executor_globals.as_ptr()).ini_directives);
+    }
 }
-pub unsafe fn zend_ini_dtor(mut ini_directives: *mut HashTable) {
+pub fn zend_ini_dtor(mut ini_directives: *mut HashTable) {
+    unsafe {
     zend_hash_destroy(ini_directives);
     free(ini_directives as *mut ::core::ffi::c_void);
+    }
 }
 
-pub unsafe fn zend_ini_deactivate() {
+pub fn zend_ini_deactivate() {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*executor_globals.as_ptr()).modified_ini_directives.is_null()) {
         let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
         let mut __ht: *const HashTable = (*executor_globals.as_ptr()).modified_ini_directives;
@@ -578,6 +585,7 @@ pub unsafe fn zend_ini_deactivate() {
         }
         (*executor_globals.as_ptr()).modified_ini_directives = ::core::ptr::null_mut::<HashTable>();
     }
+    }
 }
 unsafe fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
     if crate::zend_type_core::ptr_is_absent((*f).key.is_null()) && crate::zend_type_core::ptr_is_absent((*s).key.is_null()) {
@@ -600,7 +608,8 @@ unsafe fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi
         );
     };
 }
-pub unsafe fn zend_ini_sort_entries() {
+pub fn zend_ini_sort_entries() {
+    unsafe {
     zend_hash_sort(
         (*executor_globals.as_ptr()).ini_directives,
         Some(
@@ -608,12 +617,14 @@ pub unsafe fn zend_ini_sort_entries() {
         ),
         false,
     );
+    }
 }
-pub unsafe fn zend_register_ini_entries_ex(
+pub fn zend_register_ini_entries_ex(
     mut ini_entry: *const zend_ini_entry_def,
     mut module_number: ::core::ffi::c_int,
     mut module_type: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut p: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     let mut default_value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut directives: *mut HashTable = registered_zend_ini_directives.get();
@@ -766,11 +777,13 @@ pub unsafe fn zend_register_ini_entries_ex(
         ini_entry = ini_entry.offset(1);
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zend_register_ini_entries(
+pub fn zend_register_ini_entries(
     mut ini_entry: *const zend_ini_entry_def,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut __ht: *const HashTable = module_registry.as_ptr();
     let mut _idx: uint32_t = (*__ht).nNumUsed;
@@ -800,11 +813,13 @@ pub unsafe fn zend_register_ini_entries(
         _idx = _idx.wrapping_sub(1);
     }
     return FAILURE;
+    }
 }
-pub unsafe fn zend_unregister_ini_entries_ex(
+pub fn zend_unregister_ini_entries_ex(
     mut module_number: ::core::ffi::c_int,
     mut module_type: ::core::ffi::c_int,
 ) {
+    unsafe {
     static mut ini_directives: *mut HashTable = ::core::ptr::null::<HashTable>() as *mut HashTable;
     if module_type == MODULE_TEMPORARY {
         ini_directives = (*executor_globals.as_ptr()).ini_directives;
@@ -819,8 +834,10 @@ pub unsafe fn zend_unregister_ini_entries_ex(
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zend_unregister_ini_entries(mut module_number: ::core::ffi::c_int) {
+pub fn zend_unregister_ini_entries(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut __ht: *const HashTable = module_registry.as_ptr();
     let mut _idx: uint32_t = (*__ht).nNumUsed;
@@ -849,6 +866,7 @@ pub unsafe fn zend_unregister_ini_entries(mut module_number: ::core::ffi::c_int)
         }
         _idx = _idx.wrapping_sub(1);
     }
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_alter_ini_entry(
@@ -865,13 +883,14 @@ pub unsafe extern "C" fn zend_alter_ini_entry(
         false,
     );
 }
-pub unsafe fn zend_alter_ini_entry_chars(
+pub fn zend_alter_ini_entry_chars(
     mut name: *mut zend_string,
     mut value: *const ::core::ffi::c_char,
     mut value_length: size_t,
     mut modify_type: ::core::ffi::c_int,
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut ret: zend_result = SUCCESS;
     let mut new_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     new_value = zend_string_init(value, value_length, crate::zend_type_core::flags_are_clear(stage, ZEND_INI_STAGE_IN_REQUEST))
@@ -885,8 +904,9 @@ pub unsafe fn zend_alter_ini_entry_chars(
     );
     zend_string_release(new_value as *mut zend_string);
     return ret;
+    }
 }
-pub unsafe fn zend_alter_ini_entry_chars_ex(
+pub fn zend_alter_ini_entry_chars_ex(
     mut name: *mut zend_string,
     mut value: *const ::core::ffi::c_char,
     mut value_length: size_t,
@@ -894,6 +914,7 @@ pub unsafe fn zend_alter_ini_entry_chars_ex(
     mut stage: ::core::ffi::c_int,
     mut force_change: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut ret: zend_result = SUCCESS;
     let mut new_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     new_value = zend_string_init(value, value_length, crate::zend_type_core::flags_are_clear(stage, ZEND_INI_STAGE_IN_REQUEST))
@@ -901,14 +922,16 @@ pub unsafe fn zend_alter_ini_entry_chars_ex(
     ret = zend_alter_ini_entry_ex(name, new_value, modify_type, stage, crate::zend_type_core::value_is_nonzero(force_change));
     zend_string_release(new_value as *mut zend_string);
     return ret;
+    }
 }
-pub unsafe fn zend_alter_ini_entry_ex(
+pub fn zend_alter_ini_entry_ex(
     mut name: *mut zend_string,
     mut new_value: *mut zend_string,
     mut modify_type: ::core::ffi::c_int,
     mut stage: ::core::ffi::c_int,
     mut force_change: bool,
 ) -> zend_result {
+    unsafe {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     let mut duplicate: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut modifiable: uint8_t = 0;
@@ -1040,11 +1063,13 @@ pub unsafe fn zend_alter_ini_entry_ex(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zend_restore_ini_entry(
+pub fn zend_restore_ini_entry(
     mut name: *mut zend_string,
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     ini_entry = zend_hash_find_ptr((*executor_globals.as_ptr()).ini_directives, name as *mut zend_string)
         as *mut zend_ini_entry;
@@ -1067,13 +1092,15 @@ pub unsafe fn zend_restore_ini_entry(
         }
     }
     return SUCCESS;
+    }
 }
 
-pub unsafe fn zend_ini_long(
+pub fn zend_ini_long(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: ::core::ffi::c_int,
 ) -> zend_long {
+    unsafe {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     ini_entry = zend_hash_str_find_ptr((*executor_globals.as_ptr()).ini_directives, name, name_length)
         as *mut zend_ini_entry;
@@ -1101,12 +1128,14 @@ pub unsafe fn zend_ini_long(
         }
     }
     return 0 as zend_long;
+    }
 }
-pub unsafe fn zend_ini_double(
+pub fn zend_ini_double(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: ::core::ffi::c_int,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     ini_entry = zend_hash_str_find_ptr((*executor_globals.as_ptr()).ini_directives, name, name_length)
         as *mut zend_ini_entry;
@@ -1132,38 +1161,44 @@ pub unsafe fn zend_ini_double(
         }
     }
     return 0.0f64;
+    }
 }
-pub unsafe fn zend_ini_string_ex(
+pub fn zend_ini_string_ex(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: ::core::ffi::c_int,
     mut exists: *mut bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut str: *mut zend_string = zend_ini_str_ex(name, name_length, crate::zend_type_core::value_is_nonzero(orig), exists);
     return if crate::zend_type_core::ptr_is_present(str.is_null()) {
         &raw mut (*str).val as *mut ::core::ffi::c_char
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
+    }
 }
-pub unsafe fn zend_ini_string(
+pub fn zend_ini_string(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut str: *mut zend_string = zend_ini_str(name, name_length, crate::zend_type_core::value_is_nonzero(orig));
     return if crate::zend_type_core::ptr_is_present(str.is_null()) {
         &raw mut (*str).val as *mut ::core::ffi::c_char
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
+    }
 }
-pub unsafe fn zend_ini_str_ex(
+pub fn zend_ini_str_ex(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: bool,
     mut exists: *mut bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     ini_entry = zend_hash_str_find_ptr((*executor_globals.as_ptr()).ini_directives, name, name_length)
         as *mut zend_ini_entry;
@@ -1190,12 +1225,14 @@ pub unsafe fn zend_ini_str_ex(
         }
         return ::core::ptr::null_mut::<zend_string>();
     };
+    }
 }
-pub unsafe fn zend_ini_str(
+pub fn zend_ini_str(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut exists: bool = true;
     let mut return_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     return_value = zend_ini_str_ex(name, name_length, orig, &raw mut exists);
@@ -1205,8 +1242,10 @@ pub unsafe fn zend_ini_str(
         return_value = zend_empty_string.get() as *mut zend_string;
     }
     return return_value;
+    }
 }
-pub unsafe fn zend_ini_get_value(mut name: *mut zend_string) -> *mut zend_string {
+pub fn zend_ini_get_value(mut name: *mut zend_string) -> *mut zend_string {
+    unsafe {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     ini_entry = zend_hash_find_ptr((*executor_globals.as_ptr()).ini_directives, name as *mut zend_string)
         as *mut zend_ini_entry;
@@ -1219,8 +1258,10 @@ pub unsafe fn zend_ini_get_value(mut name: *mut zend_string) -> *mut zend_string
     } else {
         return ::core::ptr::null_mut::<zend_string>();
     };
+    }
 }
-pub unsafe fn zend_ini_parse_bool(mut str: *mut zend_string) -> bool {
+pub fn zend_ini_parse_bool(mut str: *mut zend_string) -> bool {
+    unsafe {
     // pure-Rust line: logic in forbid zend_ini_quantity_core;
     // locale isspace passed in.
     let bytes: &[u8] = ::core::slice::from_raw_parts(
@@ -1234,6 +1275,7 @@ pub unsafe fn zend_ini_parse_bool(mut str: *mut zend_string) -> bool {
             != 0
     };
     return crate::zend_ini_quantity_core::parse_bool(bytes, &isspace);
+    }
 }
 unsafe fn zend_ini_parse_quantity_internal(
     mut value: *mut zend_string,
@@ -1274,23 +1316,28 @@ unsafe fn zend_ini_parse_quantity_internal(
     };
     return retval;
 }
-pub unsafe fn zend_ini_parse_quantity(
+pub fn zend_ini_parse_quantity(
     mut value: *mut zend_string,
     mut errstr: *mut *mut zend_string,
 ) -> zend_long {
+    unsafe {
     return zend_ini_parse_quantity_internal(value, ZEND_INI_PARSE_QUANTITY_SIGNED, errstr)
         as zend_long;
+    }
 }
-pub unsafe fn zend_ini_parse_uquantity(
+pub fn zend_ini_parse_uquantity(
     mut value: *mut zend_string,
     mut errstr: *mut *mut zend_string,
 ) -> zend_ulong {
+    unsafe {
     return zend_ini_parse_quantity_internal(value, ZEND_INI_PARSE_QUANTITY_UNSIGNED, errstr);
+    }
 }
-pub unsafe fn zend_ini_parse_quantity_warn(
+pub fn zend_ini_parse_quantity_warn(
     mut value: *mut zend_string,
     mut setting: *mut zend_string,
 ) -> zend_long {
+    unsafe {
     let mut errstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut retval: zend_long = zend_ini_parse_quantity(value, &raw mut errstr);
     if crate::zend_type_core::ptr_is_present(errstr.is_null()) {
@@ -1303,11 +1350,13 @@ pub unsafe fn zend_ini_parse_quantity_warn(
         zend_string_release(errstr as *mut zend_string);
     }
     return retval;
+    }
 }
-pub unsafe fn zend_ini_parse_uquantity_warn(
+pub fn zend_ini_parse_uquantity_warn(
     mut value: *mut zend_string,
     mut setting: *mut zend_string,
 ) -> zend_ulong {
+    unsafe {
     let mut errstr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut retval: zend_ulong = zend_ini_parse_uquantity(value, &raw mut errstr);
     if crate::zend_type_core::ptr_is_present(errstr.is_null()) {
@@ -1320,11 +1369,13 @@ pub unsafe fn zend_ini_parse_uquantity_warn(
         zend_string_release(errstr as *mut zend_string);
     }
     return retval;
+    }
 }
-pub unsafe fn zend_ini_boolean_displayer_cb(
+pub fn zend_ini_boolean_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut value: ::core::ffi::c_int = 0;
     let mut tmp_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if type_0 == ZEND_INI_DISPLAY_ORIG && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
@@ -1354,11 +1405,13 @@ pub unsafe fn zend_ini_boolean_displayer_cb(
             strlen(b"Off\0" as *const u8 as *const ::core::ffi::c_char),
         );
     };
+    }
 }
-pub unsafe fn zend_ini_color_displayer_cb(
+pub fn zend_ini_color_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if type_0 == ZEND_INI_DISPLAY_ORIG && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
@@ -1388,11 +1441,13 @@ pub unsafe fn zend_ini_color_displayer_cb(
             strlen(b"no value\0" as *const u8 as *const ::core::ffi::c_char),
         );
     };
+    }
 }
-pub unsafe fn display_link_numbers(
+pub fn display_link_numbers(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if type_0 == ZEND_INI_DISPLAY_ORIG && crate::zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int) {
         value = &raw mut (*(*ini_entry).orig_value).val as *mut ::core::ffi::c_char;
@@ -1414,8 +1469,9 @@ pub unsafe fn display_link_numbers(
             );
         }
     }
+    }
 }
-pub unsafe fn OnUpdateBool(
+pub fn OnUpdateBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1423,12 +1479,14 @@ pub unsafe fn OnUpdateBool(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut bool =
         (mh_arg2 as *mut ::core::ffi::c_char).offset(mh_arg1 as size_t as isize) as *mut bool;
     *p = zend_ini_parse_bool(new_value);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn OnUpdateLong(
+pub fn OnUpdateLong(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1436,12 +1494,14 @@ pub unsafe fn OnUpdateLong(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut zend_long =
         (mh_arg2 as *mut ::core::ffi::c_char).offset(mh_arg1 as size_t as isize) as *mut zend_long;
     *p = zend_ini_parse_quantity_warn(new_value, (*entry).name);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn OnUpdateLongGEZero(
+pub fn OnUpdateLongGEZero(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1449,6 +1509,7 @@ pub unsafe fn OnUpdateLongGEZero(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tmp: zend_long = zend_ini_parse_quantity_warn(new_value, (*entry).name);
     if crate::zend_type_core::value_is_negative(tmp) {
         return FAILURE as ::core::ffi::c_int;
@@ -1457,8 +1518,9 @@ pub unsafe fn OnUpdateLongGEZero(
         (mh_arg2 as *mut ::core::ffi::c_char).offset(mh_arg1 as size_t as isize) as *mut zend_long;
     *p = tmp;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn OnUpdateReal(
+pub fn OnUpdateReal(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1466,6 +1528,7 @@ pub unsafe fn OnUpdateReal(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut ::core::ffi::c_double = (mh_arg2 as *mut ::core::ffi::c_char)
         .offset(mh_arg1 as size_t as isize)
         as *mut ::core::ffi::c_double;
@@ -1474,8 +1537,9 @@ pub unsafe fn OnUpdateReal(
         ::core::ptr::null_mut::<*const ::core::ffi::c_char>(),
     );
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn OnUpdateString(
+pub fn OnUpdateString(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1483,6 +1547,7 @@ pub unsafe fn OnUpdateString(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut *mut ::core::ffi::c_char = (mh_arg2 as *mut ::core::ffi::c_char)
         .offset(mh_arg1 as size_t as isize)
         as *mut *mut ::core::ffi::c_char;
@@ -1492,8 +1557,9 @@ pub unsafe fn OnUpdateString(
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn OnUpdateStringUnempty(
+pub fn OnUpdateStringUnempty(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1501,6 +1567,7 @@ pub unsafe fn OnUpdateStringUnempty(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if crate::zend_type_core::ptr_is_present(new_value.is_null())
         && *(&raw mut (*new_value).val as *mut ::core::ffi::c_char)
             .offset(0 as ::core::ffi::c_int as isize)
@@ -1517,8 +1584,9 @@ pub unsafe fn OnUpdateStringUnempty(
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn OnUpdateStr(
+pub fn OnUpdateStr(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1526,13 +1594,15 @@ pub unsafe fn OnUpdateStr(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut *mut zend_string = (mh_arg2 as *mut ::core::ffi::c_char)
         .offset(mh_arg1 as size_t as isize)
         as *mut *mut zend_string;
     *p = new_value;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn OnUpdateStrNotEmpty(
+pub fn OnUpdateStrNotEmpty(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1540,6 +1610,7 @@ pub unsafe fn OnUpdateStrNotEmpty(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if crate::zend_type_core::ptr_is_present(new_value.is_null()) && crate::zend_type_core::value_is_zero((*new_value).len) {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -1548,6 +1619,7 @@ pub unsafe fn OnUpdateStrNotEmpty(
         as *mut *mut zend_string;
     *p = new_value;
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 use php_zend_helpers::smart_str_free_ex;
 

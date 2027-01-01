@@ -614,13 +614,18 @@ unsafe fn gc_globals_ctor_ex(mut gc_globals_0: *mut zend_gc_globals) {
     (*gc_globals_0).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
     (*gc_globals_0).dtor_fiber_running = false_0 != 0;
 }
-pub unsafe fn gc_globals_ctor() {
+pub fn gc_globals_ctor() {
+    unsafe {
     gc_globals_ctor_ex(gc_globals.as_ptr());
+    }
 }
-pub unsafe fn gc_globals_dtor() {
+pub fn gc_globals_dtor() {
+    unsafe {
     root_buffer_dtor(gc_globals.as_ptr());
+    }
 }
-pub unsafe fn gc_reset() {
+pub fn gc_reset() {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*gc_globals.as_ptr()).buf.is_null()) {
         (*gc_globals.as_ptr()).gc_active = false;
         (*gc_globals.as_ptr()).gc_protected = false;
@@ -639,6 +644,7 @@ pub unsafe fn gc_reset() {
         (*gc_globals.as_ptr()).dtor_fiber_running = false_0 != 0;
     }
     (*gc_globals.as_ptr()).activated_at = zend_hrtime();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn gc_enable(mut enable: bool) -> bool {
@@ -842,8 +848,10 @@ pub unsafe fn gc_protect(mut protect: bool) -> bool {
     (*gc_globals.as_ptr()).gc_protected = protect;
     return old_protected;
 }
-pub unsafe fn gc_protected() -> bool {
+pub fn gc_protected() -> bool {
+    unsafe {
     return (*gc_globals.as_ptr()).gc_protected;
+    }
 }
 unsafe fn gc_grow_root_buffer() {
     let mut new_size: size_t = 0;
@@ -2721,7 +2729,8 @@ unsafe fn gc_call_destructors_in_fiber(mut end: uint32_t) {
         zend_rethrow_exception((*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data);
     }
 }
-pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
+pub fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
+    unsafe {
     let mut total_count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut should_rerun_gc: bool = false;
     let mut did_rerun_gc: bool = false;
@@ -2933,8 +2942,10 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
         .collector_time
         .wrapping_add(zend_hrtime().wrapping_sub(start_time));
     return total_count;
+    }
 }
-pub unsafe fn zend_gc_get_status(mut status: *mut zend_gc_status) {
+pub fn zend_gc_get_status(mut status: *mut zend_gc_status) {
+    unsafe {
     (*status).active = (*gc_globals.as_ptr()).gc_active;
     (*status).gc_protected = (*gc_globals.as_ptr()).gc_protected;
     (*status).full = (*gc_globals.as_ptr()).gc_full;
@@ -2947,11 +2958,14 @@ pub unsafe fn zend_gc_get_status(mut status: *mut zend_gc_status) {
     (*status).collector_time = (*gc_globals.as_ptr()).collector_time;
     (*status).dtor_time = (*gc_globals.as_ptr()).dtor_time;
     (*status).free_time = (*gc_globals.as_ptr()).free_time;
+    }
 }
-pub unsafe fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
+pub fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
+    unsafe {
     let mut gc_buffer: *mut zend_get_gc_buffer = &raw mut (*executor_globals.as_ptr()).get_gc_buffer;
     (*gc_buffer).cur = (*gc_buffer).start;
     return gc_buffer;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_gc_buffer_grow(mut gc_buffer: *mut zend_get_gc_buffer) {
@@ -3140,13 +3154,15 @@ static gc_destructor_fiber: php_zend_helpers::SyncCell<zend_internal_function> =
         reserved: [::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void; 6],
     }
 });
-pub unsafe fn gc_init() {
+pub fn gc_init() {
+    unsafe {
     (*gc_destructor_fiber.as_ptr()).function_name = zend_string_init_interned.get()
         .expect("non-null function pointer")(
         b"gc_destructor_fiber\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"gc_destructor_fiber\0" as *const u8 as *const ::core::ffi::c_char),
         true_0 != 0,
     ) as *mut zend_string;
+    }
 }
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;

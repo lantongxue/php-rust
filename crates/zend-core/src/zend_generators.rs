@@ -531,11 +531,12 @@ use php_zend_helpers::zend_parse_arg_zval_deref;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe fn zend_hash_index_add_new_ptr(
+pub fn zend_hash_index_add_new_ptr(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -546,6 +547,7 @@ pub unsafe fn zend_hash_index_add_new_ptr(
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add_new(ht, h, &raw mut tmp);
     return if crate::zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
+    }
 }
 use php_zend_helpers::i_zval_ptr_dtor;
 
@@ -637,7 +639,8 @@ static zend_generator_handlers: php_zend_helpers::SyncCell<zend_object_handlers>
     compare: None,
     get_properties_for: None,
 });
-pub unsafe fn zend_generator_restore_call_stack(mut generator: *mut zend_generator) {
+pub fn zend_generator_restore_call_stack(mut generator: *mut zend_generator) {
+    unsafe {
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut new_call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut prev_call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
@@ -667,10 +670,12 @@ pub unsafe fn zend_generator_restore_call_stack(mut generator: *mut zend_generat
     (*(*generator).execute_data).call = prev_call;
     _efree((*generator).frozen_call_stack as *mut ::core::ffi::c_void);
     (*generator).frozen_call_stack = ::core::ptr::null_mut::<zend_execute_data>();
+    }
 }
-pub unsafe fn zend_generator_freeze_call_stack(
+pub fn zend_generator_freeze_call_stack(
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
+    unsafe {
     let mut used_stack: size_t = 0;
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut new_call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
@@ -818,6 +823,7 @@ pub unsafe fn zend_generator_freeze_call_stack(
     }
     (*execute_data).call = ::core::ptr::null_mut::<zend_execute_data>();
     return prev_call;
+    }
 }
 unsafe fn zend_generator_revert_call_stack(
     mut call: *mut zend_execute_data,
@@ -853,10 +859,11 @@ unsafe fn zend_generator_cleanup_unfinished_execution(
         zend_cleanup_unfinished_execution(execute_data, op_num, catch_op_num);
     }
 }
-pub unsafe fn zend_generator_close(
+pub fn zend_generator_close(
     mut generator: *mut zend_generator,
     mut finished_execution: bool,
 ) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*generator).execute_data.is_null()) {
         let mut execute_data: *mut zend_execute_data = (*generator).execute_data;
         (*generator).execute_data = ::core::ptr::null_mut::<zend_execute_data>();
@@ -879,6 +886,7 @@ pub unsafe fn zend_generator_close(
             zend_generator_cleanup_unfinished_execution(generator, execute_data, 0 as uint32_t);
         }
         _efree(execute_data as *mut ::core::ffi::c_void);
+    }
     }
 }
 unsafe fn zend_generator_remove_child(
@@ -1145,10 +1153,11 @@ unsafe fn zend_generator_free_storage(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*generator).std);
 }
-pub unsafe fn zend_generator_frame_gc(
+pub fn zend_generator_frame_gc(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut generator: *mut zend_generator,
 ) -> *mut HashTable {
+    unsafe {
     let mut execute_data: *mut zend_execute_data = (*generator).execute_data;
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*generator).value);
@@ -1167,6 +1176,7 @@ pub unsafe fn zend_generator_frame_gc(
         zend_get_gc_buffer_add_obj(gc_buffer, &raw mut (*(*generator).node.parent).std);
     }
     return ht;
+    }
 }
 unsafe fn zend_generator_get_gc(
     mut object: *mut zend_object,
@@ -1304,9 +1314,10 @@ unsafe fn zend_generator_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-pub unsafe fn zend_generator_check_placeholder_frame(
+pub fn zend_generator_check_placeholder_frame(
     mut ptr: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent((*ptr).func.is_null())
         && zval_get_type(&raw const (*ptr).This) as ::core::ffi::c_int == IS_OBJECT
     {
@@ -1323,6 +1334,7 @@ pub unsafe fn zend_generator_check_placeholder_frame(
         }
     }
     return ptr;
+    }
 }
 unsafe fn zend_generator_throw_exception(
     mut generator: *mut zend_generator,
@@ -1450,10 +1462,11 @@ unsafe fn zend_generator_add_child(
     }
     (*node).children = (*node).children.wrapping_add(1);
 }
-pub unsafe fn zend_generator_yield_from(
+pub fn zend_generator_yield_from(
     mut generator: *mut zend_generator,
     mut from: *mut zend_generator,
 ) {
+    unsafe {
     let mut leaf: *mut zend_generator = clear_link_to_leaf(generator);
     if crate::zend_type_core::ptr_is_present(leaf.is_null()) && crate::zend_type_core::ptr_is_absent((*from).node.parent.is_null()) && crate::zend_type_core::ptr_is_absent((*from).node.ptr.leaf.is_null()) {
         (*from).node.ptr.leaf = leaf;
@@ -1463,10 +1476,12 @@ pub unsafe fn zend_generator_yield_from(
     zend_generator_add_child(from, generator);
     (*generator).flags = ((*generator).flags as ::core::ffi::c_int
         | ZEND_GENERATOR_DO_INIT as ::core::ffi::c_int) as uint8_t;
+    }
 }
-pub unsafe fn zend_generator_update_root(
+pub fn zend_generator_update_root(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
+    unsafe {
     let mut root: *mut zend_generator = (*generator).node.parent;
     while crate::zend_type_core::ptr_is_present((*root).node.parent.is_null()) {
         root = (*root).node.parent;
@@ -1475,6 +1490,7 @@ pub unsafe fn zend_generator_update_root(
     (*root).node.ptr.leaf = generator;
     (*generator).node.ptr.root = root;
     return root;
+    }
 }
 unsafe fn get_new_root(
     mut generator: *mut zend_generator,
@@ -1491,9 +1507,10 @@ unsafe fn get_new_root(
     }
     return generator;
 }
-pub unsafe fn zend_generator_update_current(
+pub fn zend_generator_update_current(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
+    unsafe {
     let mut old_root: *mut zend_generator = (*generator).node.ptr.root;
     let mut new_root: *mut zend_generator = get_new_root(generator, old_root);
     (*generator).node.ptr.root = new_root;
@@ -1563,6 +1580,7 @@ pub unsafe fn zend_generator_update_current(
     (*new_root).node.parent = ::core::ptr::null_mut::<zend_generator>();
     zend_object_release(&raw mut (*new_root_parent).std);
     return new_root;
+    }
 }
 unsafe fn zend_generator_get_next_delegated_value(
     mut generator: *mut zend_generator,
@@ -1748,7 +1766,8 @@ unsafe fn zend_generator_get_next_delegated_value(
         }
     };
 }
-pub unsafe fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
+pub fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
+    unsafe {
     let mut original_execute_data: *mut zend_execute_data =
         ::core::ptr::null_mut::<zend_execute_data>();
     let mut original_jit_trace_num: uint32_t = 0;
@@ -1902,6 +1921,7 @@ pub unsafe fn zend_generator_resume(mut orig_generator: *mut zend_generator) {
     (*orig_generator).flags = ((*orig_generator).flags as ::core::ffi::c_int
         & !(ZEND_GENERATOR_IN_FIBER as ::core::ffi::c_int))
         as uint8_t;
+    }
 }
 #[inline]
 unsafe fn zend_generator_ensure_initialized(mut generator: *mut zend_generator) {
@@ -2619,7 +2639,8 @@ unsafe fn zend_generator_get_iterator(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return iterator;
 }
-pub unsafe fn zend_register_generator_ce() {
+pub fn zend_register_generator_ce() {
+    unsafe {
     zend_ce_generator.set(register_class_Generator(zend_ce_iterator.get()));
     (*zend_ce_generator.get()).c2rust_unnamed_0.create_object = Some(
         zend_generator_create,
@@ -2650,6 +2671,7 @@ pub unsafe fn zend_register_generator_ce() {
            ,
     );
     zend_ce_ClosedGeneratorException.set(register_class_ClosedGeneratorException(zend_ce_exception.get()));
+    }
 }
 static ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 static ZEND_GENERATOR_FORCED_CLOSE: uint8_t = 0x2 as uint8_t;

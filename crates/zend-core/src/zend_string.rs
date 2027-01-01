@@ -236,24 +236,27 @@ pub use php_zend_helpers::zend_gc_delref;
 pub const ZSTR_COPYABLE_CONCAT_PROPERTIES: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
+pub fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
+    unsafe {
     return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
         zend_string_hash_func(s as *mut zend_string)
     };
+    }
 }
 pub use php_zend_helpers::zend_string_delref;
 pub use php_zend_helpers::zend_string_falloc;
 pub use php_zend_helpers::zend_string_alloc;
 #[inline(always)]
-pub unsafe fn zend_string_safe_falloc(
+pub fn zend_string_safe_falloc(
     mut n: size_t,
     mut m: size_t,
     mut l: size_t,
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = (if crate::zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         _safe_malloc(
             n,
@@ -307,6 +310,7 @@ pub unsafe fn zend_string_safe_falloc(
     (*ret).h = 0 as zend_ulong;
     (*ret).len = n.wrapping_mul(m).wrapping_add(l);
     return ret;
+    }
 }
 #[no_mangle]
 #[inline(always)]
@@ -326,12 +330,13 @@ pub unsafe fn zend_string_init(
     return ret;
 }
 #[inline(always)]
-pub unsafe fn zend_string_finit(
+pub fn zend_string_finit(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string =
         zend_string_safe_falloc(len, 1 as size_t, 0 as size_t, persistent, fallible);
     if (if false {
@@ -351,30 +356,35 @@ pub unsafe fn zend_string_finit(
     *(&raw mut (*ret).val as *mut ::core::ffi::c_char).offset(len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     return ret;
+    }
 }
 pub use php_zend_helpers::zend_string_release;
 pub use php_zend_helpers::zend_string_equals_cstr;
 #[inline(always)]
-pub unsafe fn zend_string_equal_content(
+pub fn zend_string_equal_content(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
+    unsafe {
     return (*s1).len == (*s2).len
         && zend_string_equal_val(s1 as *const zend_string, s2 as *const zend_string)
             as ::core::ffi::c_int
             != 0;
+    }
 }
 #[inline(always)]
-pub unsafe fn zend_inline_hash_func(
+pub fn zend_inline_hash_func(
     str: *const ::core::ffi::c_char,
     len: size_t,
 ) -> zend_ulong {
+    unsafe {
     let bytes = if crate::zend_type_core::value_is_zero(len) {
         &[][..]
     } else {
         ::core::slice::from_raw_parts(str.cast::<u8>(), len)
     };
     crate::zend_hash_core::inline_hash_func(bytes)
+    }
 }
 pub static zend_new_interned_string: php_zend_helpers::SyncCell<zend_new_interned_string_func_t> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
@@ -544,10 +554,11 @@ static known_strings: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 
     ::core::ptr::null::<::core::ffi::c_char>(),
 ]);
 #[inline(always)]
-pub unsafe fn zend_init_interned_strings_ht(
+pub fn zend_init_interned_strings_ht(
     mut interned_strings: *mut HashTable,
     mut permanent: bool,
 ) {
+    unsafe {
     _zend_hash_init(
         interned_strings,
         1024 as uint32_t,
@@ -557,8 +568,10 @@ pub unsafe fn zend_init_interned_strings_ht(
     if permanent {
         zend_hash_real_init_mixed(interned_strings);
     }
+    }
 }
-pub unsafe fn zend_interned_strings_init() {
+pub fn zend_interned_strings_init() {
+    unsafe {
     let mut s: [::core::ffi::c_char; 2] = [0; 2];
     interned_string_request_handler.set(Some(
         zend_new_interned_string_request
@@ -885,18 +898,22 @@ pub unsafe fn zend_interned_strings_init() {
         (**(*zend_known_strings.as_ptr()).offset(i_0 as isize)).gc.u.type_info = crate::zend_type_core::TypeInfo::new((**(*zend_known_strings.as_ptr()).offset(i_0 as isize)).gc.u.type_info).with_bits_set(1 << 9).bits();
         i_0 = i_0.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn zend_interned_strings_dtor() {
+pub fn zend_interned_strings_dtor() {
+    unsafe {
     zend_hash_destroy(interned_strings_permanent.as_ptr());
     free(zend_known_strings.get() as *mut ::core::ffi::c_void);
     zend_known_strings.set(::core::ptr::null_mut::<*mut zend_string>());
+    }
 }
-pub unsafe fn zend_string_finit_existing_interned(
+pub fn zend_string_finit_existing_interned(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut permanent: bool,
     mut fallible: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut was_fallible: bool = (*compiler_globals.as_ptr()).interned_strings_fallible;
     (*compiler_globals.as_ptr()).interned_strings_fallible = fallible;
     let mut ret: *mut zend_string = zend_string_init_existing_interned.get()
@@ -904,14 +921,16 @@ pub unsafe fn zend_string_finit_existing_interned(
         as *mut zend_string;
     (*compiler_globals.as_ptr()).interned_strings_fallible = was_fallible;
     return ret as *mut zend_string;
+    }
 }
 #[inline(always)]
-pub unsafe fn zend_interned_string_ht_lookup_ex(
+pub fn zend_interned_string_ht_lookup_ex(
     mut h: zend_ulong,
     mut str: *const ::core::ffi::c_char,
     mut size: size_t,
     mut interned_strings: *mut HashTable,
 ) -> *mut zend_string {
+    unsafe {
     let mut nIndex: uint32_t = 0;
     let mut idx: uint32_t = 0;
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
@@ -931,12 +950,14 @@ pub unsafe fn zend_interned_string_ht_lookup_ex(
         idx = (*p).val.u2.next;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[inline(always)]
-pub unsafe fn zend_interned_string_ht_lookup(
+pub fn zend_interned_string_ht_lookup(
     mut str: *mut zend_string,
     mut interned_strings: *mut HashTable,
 ) -> *mut zend_string {
+    unsafe {
     let mut h: zend_ulong = (*str).h;
     let mut nIndex: uint32_t = 0;
     let mut idx: uint32_t = 0;
@@ -957,13 +978,15 @@ pub unsafe fn zend_interned_string_ht_lookup(
         idx = (*p).val.u2.next;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[inline(always)]
-pub unsafe fn zend_add_interned_string(
+pub fn zend_add_interned_string(
     mut str: *mut zend_string,
     mut interned_strings: *mut HashTable,
     mut flags: uint32_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -977,12 +1000,14 @@ pub unsafe fn zend_add_interned_string(
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     zend_hash_add_new(interned_strings, str as *mut zend_string, &raw mut val);
     return str;
+    }
 }
 
-pub unsafe fn zend_init_string_for_interning(
+pub fn zend_init_string_for_interning(
     mut str: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut flags: uint32_t =
         zval_gc_flags((*str).gc.u.type_info) & ZSTR_COPYABLE_CONCAT_PROPERTIES as uint32_t;
     let mut h: zend_ulong = (*str).h;
@@ -995,10 +1020,12 @@ pub unsafe fn zend_init_string_for_interning(
     (*str).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*str).gc.u.type_info).with_bits_set(flags << GC_FLAGS_SHIFT).bits();
     (*str).h = h;
     return str;
+    }
 }
-pub unsafe fn zend_new_interned_string_permanent(
+pub fn zend_new_interned_string_permanent(
     mut str: *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*str).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return str;
@@ -1017,10 +1044,12 @@ pub unsafe fn zend_new_interned_string_permanent(
         interned_strings_permanent.as_ptr(),
         IS_STR_PERMANENT as uint32_t,
     );
+    }
 }
-pub unsafe fn zend_new_interned_string_request(
+pub fn zend_new_interned_string_request(
     mut str: *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*str).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return str;
@@ -1045,12 +1074,14 @@ pub unsafe fn zend_new_interned_string_request(
         0 as uint32_t,
     );
     return ret;
+    }
 }
-pub unsafe fn zend_string_init_interned_permanent(
+pub fn zend_string_init_interned_permanent(
     mut str: *const ::core::ffi::c_char,
     mut size: size_t,
     mut permanent: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     ret = zend_interned_string_ht_lookup_ex(h, str, size, interned_strings_permanent.as_ptr());
@@ -1064,12 +1095,14 @@ pub unsafe fn zend_string_init_interned_permanent(
         interned_strings_permanent.as_ptr(),
         IS_STR_PERMANENT as uint32_t,
     );
+    }
 }
-pub unsafe fn zend_string_init_existing_interned_permanent(
+pub fn zend_string_init_existing_interned_permanent(
     mut str: *const ::core::ffi::c_char,
     mut size: size_t,
     mut permanent: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     let mut ret: *mut zend_string =
         zend_interned_string_ht_lookup_ex(h, str, size, interned_strings_permanent.as_ptr());
@@ -1087,12 +1120,14 @@ pub unsafe fn zend_string_init_existing_interned_permanent(
     }
     (*ret).h = h;
     return ret;
+    }
 }
-pub unsafe fn zend_string_init_interned_request(
+pub fn zend_string_init_interned_request(
     mut str: *const ::core::ffi::c_char,
     mut size: size_t,
     mut permanent: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut ret: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     ret = zend_interned_string_ht_lookup_ex(h, str, size, interned_strings_permanent.as_ptr());
@@ -1111,12 +1146,14 @@ pub unsafe fn zend_string_init_interned_request(
         &raw mut (*compiler_globals.as_ptr()).interned_strings,
         0 as uint32_t,
     );
+    }
 }
-pub unsafe fn zend_string_init_existing_interned_request(
+pub fn zend_string_init_existing_interned_request(
     mut str: *const ::core::ffi::c_char,
     mut size: size_t,
     mut permanent: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut h: zend_ulong = zend_inline_hash_func(str, size);
     let mut ret: *mut zend_string =
         zend_interned_string_ht_lookup_ex(h, str, size, interned_strings_permanent.as_ptr());
@@ -1139,26 +1176,34 @@ pub unsafe fn zend_string_init_existing_interned_request(
     }
     (*ret).h = h;
     return ret;
+    }
 }
-pub unsafe fn zend_interned_strings_activate() {
+pub fn zend_interned_strings_activate() {
+    unsafe {
     zend_init_interned_strings_ht(
         &raw mut (*compiler_globals.as_ptr()).interned_strings,
         false,
     );
+    }
 }
-pub unsafe fn zend_interned_strings_deactivate() {
+pub fn zend_interned_strings_deactivate() {
+    unsafe {
     zend_hash_destroy(&raw mut (*compiler_globals.as_ptr()).interned_strings);
+    }
 }
-pub unsafe fn zend_interned_strings_set_request_storage_handlers(
+pub fn zend_interned_strings_set_request_storage_handlers(
     mut handler: zend_new_interned_string_func_t,
     mut init_handler: zend_string_init_interned_func_t,
     mut init_existing_handler: zend_string_init_existing_interned_func_t,
 ) {
+    unsafe {
     interned_string_request_handler.set(handler);
     interned_string_init_request_handler.set(init_handler);
     interned_string_init_existing_request_handler = init_existing_handler;
+    }
 }
-pub unsafe fn zend_interned_strings_switch_storage(mut request: bool) {
+pub fn zend_interned_strings_switch_storage(mut request: bool) {
+    unsafe {
     if request {
         zend_new_interned_string.set(interned_string_request_handler.get());
         zend_string_init_interned.set(interned_string_init_request_handler.get());
@@ -1177,6 +1222,7 @@ pub unsafe fn zend_interned_strings_switch_storage(mut request: bool) {
                ,
         ));
     };
+    }
 }
 
 #[no_mangle]
@@ -1195,12 +1241,13 @@ pub unsafe extern "C" fn zend_string_equal_val(
         (*s1).len,
     ) == 0;
 }
-pub unsafe fn zend_string_concat2(
+pub fn zend_string_concat2(
     mut str1: *const ::core::ffi::c_char,
     mut str1_len: size_t,
     mut str2: *const ::core::ffi::c_char,
     mut str2_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut len: size_t = str1_len.wrapping_add(str2_len);
     let mut res: *mut zend_string =
         zend_string_alloc(len, false) as *mut zend_string;
@@ -1218,8 +1265,9 @@ pub unsafe fn zend_string_concat2(
     *(&raw mut (*res).val as *mut ::core::ffi::c_char).offset(len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     return res as *mut zend_string;
+    }
 }
-pub unsafe fn zend_string_concat3(
+pub fn zend_string_concat3(
     mut str1: *const ::core::ffi::c_char,
     mut str1_len: size_t,
     mut str2: *const ::core::ffi::c_char,
@@ -1227,6 +1275,7 @@ pub unsafe fn zend_string_concat3(
     mut str3: *const ::core::ffi::c_char,
     mut str3_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut len: size_t = str1_len.wrapping_add(str2_len).wrapping_add(str3_len);
     let mut res: *mut zend_string =
         zend_string_alloc(len, false) as *mut zend_string;
@@ -1251,6 +1300,7 @@ pub unsafe fn zend_string_concat3(
     *(&raw mut (*res).val as *mut ::core::ffi::c_char).offset(len as isize) =
         '\0' as i32 as ::core::ffi::c_char;
     return res as *mut zend_string;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -1270,19 +1320,22 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
 // ---------------------------------------------------------------------------
 
 #[inline(always)]
-pub unsafe fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
+pub fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
+    unsafe {
     // C (zend_string.h): if (!ZSTR_IS_INTERNED(s)) { GC_ADDREF(s); } return s;
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*s).gc.refcount = (*s).gc.refcount.wrapping_add(1);
     }
     s
+    }
 }
 
 #[inline(always)]
-pub unsafe fn zend_string_dup(
+pub fn zend_string_dup(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {
+    unsafe {
     // C (zend_string.h): if (ZSTR_IS_INTERNED(s)) return s;
     // else return zend_string_init(ZSTR_VAL(s), ZSTR_LEN(s), persistent);
     if crate::zend_type_core::flags_any_set(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
@@ -1293,4 +1346,5 @@ pub unsafe fn zend_string_dup(
         (*s).len,
         persistent,
     )
+    }
 }

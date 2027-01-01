@@ -431,7 +431,8 @@ pub unsafe fn zend_object_dtor_dynamic_properties(mut object: *mut zend_object) 
         }
     }
 }
-pub unsafe fn zend_object_dtor_property(mut object: *mut zend_object, mut p: *mut zval) {
+pub fn zend_object_dtor_property(mut object: *mut zend_object, mut p: *mut zval) {
+    unsafe {
     if crate::zend_type_core::TypeFlags::new((*p).u1.v.type_flags).is_nonzero() {
         if (zval_get_type(p) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
             && (crate::zend_type_core::value_is_nonzero(ZEND_DEBUG) || !(*(*p).value.ref_0).sources.ptr.is_null())
@@ -443,6 +444,7 @@ pub unsafe fn zend_object_dtor_property(mut object: *mut zend_object, mut p: *mu
             }
         }
         i_zval_ptr_dtor(p as *mut zval);
+    }
     }
 }
 #[no_mangle]
@@ -562,7 +564,8 @@ pub unsafe fn zend_object_std_dtor(mut object: *mut zend_object) {
         }
     }
 }
-pub unsafe fn zend_objects_destroy_object(mut object: *mut zend_object) {
+pub fn zend_objects_destroy_object(mut object: *mut zend_object) {
+    unsafe {
     let mut destructor: *mut zend_function = (*(*object).ce).destructor as *mut zend_function;
     if crate::zend_type_core::ptr_is_present(destructor.is_null()) {
         if (crate::zend_type_core::value_is_nonzero(zend_object_is_lazy(&*(object)) as ::core::ffi::c_int)
@@ -657,8 +660,10 @@ pub unsafe fn zend_objects_destroy_object(mut object: *mut zend_object) {
         }
         zend_object_release(object);
     }
+    }
 }
-pub unsafe fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+pub fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+    unsafe {
     let mut object: *mut zend_object = (if false {
         if (::core::mem::size_of::<zend_object>() as usize)
             .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
@@ -832,8 +837,10 @@ pub unsafe fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut zend_objec
     }) as *mut zend_object;
     _zend_object_std_init(object, ce);
     return object;
+    }
 }
-pub unsafe fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mut zend_object {
+pub fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mut zend_object {
+    unsafe {
     let mut object: *mut zend_object = (if true {
         _femalloc(
             (::core::mem::size_of::<zend_object>() as size_t)
@@ -1016,6 +1023,7 @@ pub unsafe fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mut zend_obje
     _zend_object_std_init(object, ce);
     (*object).handlers = &raw const std_object_handlers as *const _;
     return object;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_objects_clone_members(
@@ -1172,11 +1180,12 @@ pub unsafe extern "C" fn zend_objects_clone_members(
         }
     }
 }
-pub unsafe fn zend_objects_clone_obj_with(
+pub fn zend_objects_clone_obj_with(
     mut old_object: *mut zend_object,
     mut scope: *const zend_class_entry,
     mut properties: *const HashTable,
 ) -> *mut zend_object {
+    unsafe {
     let mut new_object: *mut zend_object = (*(*old_object).handlers)
         .clone_obj
         .expect("non-null function pointer")(old_object);
@@ -1285,10 +1294,12 @@ pub unsafe fn zend_objects_clone_obj_with(
         }
     }
     return new_object;
+    }
 }
-pub unsafe fn zend_objects_clone_obj(
+pub fn zend_objects_clone_obj(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     if zend_object_is_lazy(&*(old_object)) {
         return zend_lazy_object_clone(old_object);
@@ -1307,6 +1318,7 @@ pub unsafe fn zend_objects_clone_obj(
     }
     zend_objects_clone_members(new_object, old_object);
     return new_object;
+    }
 }
 use php_zend_helpers::zend_rethrow_exception;
 

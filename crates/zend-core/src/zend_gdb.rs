@@ -51,8 +51,10 @@ pub static mut __jit_debug_descriptor: zend_gdbjit_descriptor = _zend_gdbjit_des
     first_entry: ::core::ptr::null::<_zend_gdbjit_code_entry>() as *mut _zend_gdbjit_code_entry,
 };
 #[inline(never)]
-pub unsafe fn __jit_debug_register_code() {
+pub fn __jit_debug_register_code() {
+    unsafe {
     asm!("\n", options(preserves_flags, att_syntax));
+    }
 }
 
 

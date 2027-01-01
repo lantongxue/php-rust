@@ -41251,13 +41251,14 @@ unsafe fn is_recursive_tail_call(
     }
     return false;
 }
-pub unsafe fn zend_get_return_info_from_signature_only(
+pub fn zend_get_return_info_from_signature_only(
     mut func: *const zend_function,
     mut script: *const zend_script,
     mut ce: *mut *mut zend_class_entry,
     mut ce_is_instanceof: *mut bool,
     mut use_tentative_return_info: bool,
 ) -> uint32_t {
+    unsafe {
     let mut type_0: uint32_t = 0;
     let mut current_block_6: u64;
     if crate::zend_type_core::flags_any_set((*func).common.fn_flags, ZEND_ACC_HAS_RETURN_TYPE as uint32_t)
@@ -41304,6 +41305,7 @@ pub unsafe fn zend_get_return_info_from_signature_only(
         _ => {}
     }
     return type_0;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_init_func_return_info(

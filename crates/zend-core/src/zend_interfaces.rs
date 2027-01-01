@@ -610,22 +610,26 @@ pub unsafe extern "C" fn zend_call_method(
     );
     return retval_ptr;
 }
-pub unsafe fn zend_user_it_new_iterator(
+pub fn zend_user_it_new_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut retval: *mut zval,
 ) {
+    unsafe {
     zend_call_known_instance_method_with_0_params(
         (*(*ce).iterator_funcs_ptr).zf_new_iterator as *mut zend_function,
         (*object).value.obj as *mut zend_object,
         retval,
     );
+    }
 }
-pub unsafe fn zend_user_it_invalidate_current(mut _iter: *mut zend_object_iterator) {
+pub fn zend_user_it_invalidate_current(mut _iter: *mut zend_object_iterator) {
+    unsafe {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     if !(zval_get_type(&raw const (*iter).value) as ::core::ffi::c_int == IS_UNDEF) {
         zval_ptr_dtor(&raw mut (*iter).value);
         (*iter).value.u1.type_info = IS_UNDEF as uint32_t;
+    }
     }
 }
 unsafe fn zend_user_it_dtor(mut _iter: *mut zend_object_iterator) {
@@ -634,7 +638,8 @@ unsafe fn zend_user_it_dtor(mut _iter: *mut zend_object_iterator) {
     zend_user_it_invalidate_current(_iter);
     zval_ptr_dtor(object as *mut zval);
 }
-pub unsafe fn zend_user_it_valid(mut _iter: *mut zend_object_iterator) -> zend_result {
+pub fn zend_user_it_valid(mut _iter: *mut zend_object_iterator) -> zend_result {
+    unsafe {
     if crate::zend_type_core::ptr_is_present(_iter.is_null()) {
         let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
         let mut object: *mut zval = &raw mut (*iter).it.data;
@@ -657,10 +662,12 @@ pub unsafe fn zend_user_it_valid(mut _iter: *mut zend_object_iterator) -> zend_r
         }) as zend_result;
     }
     return FAILURE;
+    }
 }
-pub unsafe fn zend_user_it_get_current_data(
+pub fn zend_user_it_get_current_data(
     mut _iter: *mut zend_object_iterator,
 ) -> *mut zval {
+    unsafe {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     let mut object: *mut zval = &raw mut (*iter).it.data;
     if zval_get_type(&raw const (*iter).value) as ::core::ffi::c_int == IS_UNDEF {
@@ -671,11 +678,13 @@ pub unsafe fn zend_user_it_get_current_data(
         );
     }
     return &raw mut (*iter).value;
+    }
 }
-pub unsafe fn zend_user_it_get_current_key(
+pub fn zend_user_it_get_current_key(
     mut _iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
+    unsafe {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     let mut object: *mut zval = &raw mut (*iter).it.data;
     zend_call_known_instance_method_with_0_params(
@@ -689,8 +698,10 @@ pub unsafe fn zend_user_it_get_current_key(
     {
         zend_unwrap_reference(key as *mut zval);
     }
+    }
 }
-pub unsafe fn zend_user_it_move_forward(mut _iter: *mut zend_object_iterator) {
+pub fn zend_user_it_move_forward(mut _iter: *mut zend_object_iterator) {
+    unsafe {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     let mut object: *mut zval = &raw mut (*iter).it.data;
     zend_user_it_invalidate_current(_iter);
@@ -699,8 +710,10 @@ pub unsafe fn zend_user_it_move_forward(mut _iter: *mut zend_object_iterator) {
         (*object).value.obj as *mut zend_object,
         ::core::ptr::null_mut::<zval>(),
     );
+    }
 }
-pub unsafe fn zend_user_it_rewind(mut _iter: *mut zend_object_iterator) {
+pub fn zend_user_it_rewind(mut _iter: *mut zend_object_iterator) {
+    unsafe {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     let mut object: *mut zval = &raw mut (*iter).it.data;
     zend_user_it_invalidate_current(_iter);
@@ -709,12 +722,14 @@ pub unsafe fn zend_user_it_rewind(mut _iter: *mut zend_object_iterator) {
         (*object).value.obj as *mut zend_object,
         ::core::ptr::null_mut::<zval>(),
     );
+    }
 }
-pub unsafe fn zend_user_it_get_gc(
+pub fn zend_user_it_get_gc(
     mut _iter: *mut zend_object_iterator,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     if zval_get_type(&raw const (*iter).value) as ::core::ffi::c_int == IS_UNDEF {
         *table = &raw mut (*iter).it.data as *mut zval;
@@ -726,6 +741,7 @@ pub unsafe fn zend_user_it_get_gc(
         zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     }
     return ::core::ptr::null_mut::<HashTable>();
+    }
 }
 static zend_interface_iterator_funcs_iterator: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
@@ -849,11 +865,12 @@ unsafe fn zend_user_it_get_iterator(
     (*iterator).value.u1.type_info = IS_UNDEF as uint32_t;
     return iterator as *mut zend_object_iterator;
 }
-pub unsafe fn zend_user_it_get_new_iterator(
+pub fn zend_user_it_get_new_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
+    unsafe {
     let mut iterator: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -901,6 +918,7 @@ pub unsafe fn zend_user_it_get_new_iterator(
     ) as *mut zend_object_iterator;
     zval_ptr_dtor(&raw mut iterator);
     return new_iterator;
+    }
 }
 unsafe fn zend_implement_traversable(
     mut interface: *mut zend_class_entry,
@@ -1397,12 +1415,13 @@ unsafe fn zend_implement_arrayaccess(
     ) as *mut zend_function;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn zend_user_serialize(
+pub fn zend_user_serialize(
     mut object: *mut zval,
     mut buffer: *mut *mut ::core::ffi::c_uchar,
     mut buf_len: *mut size_t,
     mut data: *mut zend_serialize_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ce: *mut zend_class_entry = (*(*object).value.obj).ce as *mut zend_class_entry;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1448,14 +1467,16 @@ pub unsafe fn zend_user_serialize(
         );
     }
     return result as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn zend_user_unserialize(
+pub fn zend_user_unserialize(
     mut object: *mut zval,
     mut ce: *mut zend_class_entry,
     mut buf: *const ::core::ffi::c_uchar,
     mut buf_len: size_t,
     mut data: *mut zend_unserialize_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zdata: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1487,6 +1508,7 @@ pub unsafe fn zend_user_unserialize(
     } else {
         return SUCCESS as ::core::ffi::c_int;
     };
+    }
 }
 unsafe fn zend_implement_serializable(
     mut interface: *mut zend_class_entry,
@@ -1877,7 +1899,8 @@ pub fn zim_InternalIterator_rewind(
     (*(*intern).iter).index = 0 as zend_ulong;
     }
 }
-pub unsafe fn zend_register_interfaces() {
+pub fn zend_register_interfaces() {
+    unsafe {
     zend_ce_traversable.set(register_class_Traversable());
     (*zend_ce_traversable.get())
         .c2rust_unnamed_0
@@ -1935,6 +1958,7 @@ pub unsafe fn zend_register_interfaces() {
     (*zend_internal_iterator_handlers.as_ptr()).clone_obj = None;
     (*zend_internal_iterator_handlers.as_ptr()).free_obj =
         Some(zend_internal_iterator_free);
+    }
 }
 use php_zend_helpers::zend_call_method_with_0_params;
 

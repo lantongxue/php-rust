@@ -520,11 +520,12 @@ unsafe fn zend_extension_op_array_dtor_handler(
             .expect("non-null function pointer")(op_array);
     }
 }
-pub unsafe fn init_op_array(
+pub fn init_op_array(
     mut op_array: *mut zend_op_array,
     mut type_0: uint8_t,
     mut initial_ops_size: ::core::ffi::c_int,
 ) {
+    unsafe {
     (*op_array).type_0 = type_0;
     (*op_array).arg_flags[0 as ::core::ffi::c_int as usize] = 0 as uint8_t;
     (*op_array).arg_flags[1 as ::core::ffi::c_int as usize] = 0 as uint8_t;
@@ -817,9 +818,11 @@ pub unsafe fn init_op_array(
             op_array as *mut ::core::ffi::c_void,
         );
     }
+    }
 }
 
-pub unsafe fn zend_type_release(mut type_0: zend_type, mut persistent: bool) {
+pub fn zend_type_release(mut type_0: zend_type, mut persistent: bool) {
+    unsafe {
     if type_0.type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         let mut list_type: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
         let mut _list: *mut zend_type =
@@ -841,8 +844,10 @@ pub unsafe fn zend_type_release(mut type_0: zend_type, mut persistent: bool) {
     } else if type_0.type_mask & _ZEND_TYPE_NAME_BIT as uint32_t != 0 as uint32_t {
         zend_string_release(type_0.ptr as *mut zend_string);
     }
+    }
 }
-pub unsafe fn zend_free_internal_arg_info(mut function: *mut zend_internal_function) {
+pub fn zend_free_internal_arg_info(mut function: *mut zend_internal_function) {
+    unsafe {
     if (*function).fn_flags & (ZEND_ACC_HAS_RETURN_TYPE | ZEND_ACC_HAS_TYPE_HINTS) as uint32_t != 0
         && crate::zend_type_core::ptr_is_present((*function).arg_info.is_null())
     {
@@ -864,8 +869,10 @@ pub unsafe fn zend_free_internal_arg_info(mut function: *mut zend_internal_funct
         }
         free(arg_info as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn zend_function_dtor(mut zv: *mut zval) {
+pub fn zend_function_dtor(mut zv: *mut zval) {
+    unsafe {
     let mut function: *mut zend_function = (*zv).value.ptr as *mut zend_function;
     if (*function).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
         destroy_op_array(&raw mut (*function).op_array);
@@ -896,8 +903,10 @@ pub unsafe fn zend_function_dtor(mut zv: *mut zval) {
             };
         }
     };
+    }
 }
-pub unsafe fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
+pub fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*ce).static_members_table__ptr.is_null())
         && !((if (*ce).static_members_table__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
@@ -980,6 +989,7 @@ pub unsafe fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
             p = p.offset(1);
         }
         _efree(static_members as *mut ::core::ffi::c_void);
+    }
     }
 }
 unsafe fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
@@ -1067,7 +1077,8 @@ unsafe fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
         _efree((*ce).trait_precedences as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
+pub fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
+    unsafe {
     let mut mutable_data: *mut zend_class_mutable_data =
         *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*ce).mutable_data__ptr as intptr_t as isize)
@@ -1126,8 +1137,10 @@ pub unsafe fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
             as *mut *mut ::core::ffi::c_void;
         *__p = ::core::ptr::null_mut::<::core::ffi::c_void>();
     }
+    }
 }
-pub unsafe fn destroy_zend_class(mut zv: *mut zval) {
+pub fn destroy_zend_class(mut zv: *mut zval) {
+    unsafe {
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<zend_property_info>();
     let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;
     let mut fn_0: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -1512,9 +1525,11 @@ pub unsafe fn destroy_zend_class(mut zv: *mut zval) {
         }
         _ => {}
     };
+    }
 }
 
-pub unsafe fn zend_destroy_static_vars(mut op_array: *mut zend_op_array) {
+pub fn zend_destroy_static_vars(mut op_array: *mut zend_op_array) {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*op_array).static_variables_ptr__ptr.is_null()) {
         let mut ht: *mut HashTable = (if (*op_array).static_variables_ptr__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t
@@ -1542,8 +1557,10 @@ pub unsafe fn zend_destroy_static_vars(mut op_array: *mut zend_op_array) {
             }
         }
     }
+    }
 }
-pub unsafe fn destroy_op_array(mut op_array: *mut zend_op_array) {
+pub fn destroy_op_array(mut op_array: *mut zend_op_array) {
+    unsafe {
     let mut i: uint32_t = 0;
     if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_HEAP_RT_CACHE as uint32_t)
         && crate::zend_type_core::ptr_is_present((*op_array).run_time_cache__ptr.is_null())
@@ -1752,6 +1769,7 @@ pub unsafe fn destroy_op_array(mut op_array: *mut zend_op_array) {
             i = i.wrapping_add(1);
         }
         _efree((*op_array).dynamic_func_defs as *mut ::core::ffi::c_void);
+    }
     }
 }
 unsafe fn zend_update_extended_stmts(mut op_array: *mut zend_op_array) {
@@ -2439,16 +2457,19 @@ unsafe fn zend_calc_live_ranges(
         _efree(last_use as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn zend_recalc_live_ranges(
+pub fn zend_recalc_live_ranges(
     mut op_array: *mut zend_op_array,
     mut needs_live_range: zend_needs_live_range_cb,
 ) {
+    unsafe {
     _efree((*op_array).live_range as *mut ::core::ffi::c_void);
     (*op_array).live_range = ::core::ptr::null_mut::<zend_live_range>();
     (*op_array).last_live_range = 0 as ::core::ffi::c_int;
     zend_calc_live_ranges(op_array, needs_live_range);
+    }
 }
-pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
+pub fn pass_two(mut op_array: *mut zend_op_array) {
+    unsafe {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     if !((*op_array).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION) {
@@ -2752,8 +2773,10 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
         opline = opline.offset(1);
     }
     zend_calc_live_ranges(op_array, None);
+    }
 }
-pub unsafe fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
+pub fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
+    unsafe {
     match opcode {
         ZEND_BW_NOT => {
             return ::core::mem::transmute::<
@@ -2775,6 +2798,7 @@ pub unsafe fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
             return None;
         }
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary_op_type {

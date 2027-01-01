@@ -291,10 +291,12 @@ pub const Big0: ::core::ffi::c_int = Frac_mask1
 pub const Big1: ::core::ffi::c_uint = 0xffffffff as ::core::ffi::c_uint;
 pub const FFFFFFFF: ::core::ffi::c_ulong = 0xffffffff as ::core::ffi::c_ulong;
 pub const Kmax: ::core::ffi::c_int = ZEND_STRTOD_K_MAX;
-pub unsafe fn zend_shutdown_strtod() -> ::core::ffi::c_int {
+pub fn zend_shutdown_strtod() -> ::core::ffi::c_int {
+    unsafe {
     destroy_freelist();
     free_p5s();
     return 1 as ::core::ffi::c_int;
+    }
 }
 unsafe fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
     let mut x: ::core::ffi::c_int = 0;
@@ -1394,10 +1396,11 @@ unsafe fn bigcomp(
         }
     };
 }
-pub unsafe fn zend_strtod(
+pub fn zend_strtod(
     mut s00: *const ::core::ffi::c_char,
     mut se: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut current_block: u64;
     let mut bb2: ::core::ffi::c_int = 0;
     let mut bb5: ::core::ffi::c_int = 0;
@@ -2475,6 +2478,7 @@ pub unsafe fn zend_strtod(
         *se = s as *mut ::core::ffi::c_char;
     }
     return if crate::zend_type_core::value_is_nonzero(sign) { -rv.d } else { rv.d };
+    }
 }
 unsafe fn rv_alloc(mut i: ::core::ffi::c_int) -> *mut ::core::ffi::c_char {
     let mut j: ::core::ffi::c_int = 0;
@@ -2525,7 +2529,8 @@ unsafe fn nrv_alloc(
     }
     return rv;
 }
-pub unsafe fn zend_freedtoa(mut s: *mut ::core::ffi::c_char) {
+pub fn zend_freedtoa(mut s: *mut ::core::ffi::c_char) {
+    unsafe {
     let mut b: *mut _zend_strtod_bigint = (s as *mut ::core::ffi::c_int)
         .offset(-(1 as ::core::ffi::c_int as isize)) as *mut _zend_strtod_bigint;
     (*b).k = *(b as *mut ::core::ffi::c_int);
@@ -2536,8 +2541,9 @@ pub unsafe fn zend_freedtoa(mut s: *mut ::core::ffi::c_char) {
             ::core::ffi::c_char,
         >();
     }
+    }
 }
-pub unsafe fn zend_dtoa(
+pub fn zend_dtoa(
     mut dd: ::core::ffi::c_double,
     mut mode: ::core::ffi::c_int,
     mut ndigits: ::core::ffi::c_int,
@@ -2545,6 +2551,7 @@ pub unsafe fn zend_dtoa(
     mut sign: *mut bool,
     mut rve: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut current_block: u64;
     let mut bbits: ::core::ffi::c_int = 0;
     let mut b2: ::core::ffi::c_int = 0;
@@ -3347,11 +3354,13 @@ pub unsafe fn zend_dtoa(
         *rve = s;
     }
     return s0;
+    }
 }
-pub unsafe fn zend_hex_strtod(
+pub fn zend_hex_strtod(
     mut str: *const ::core::ffi::c_char,
     mut endptr: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut s: *const ::core::ffi::c_char = str;
     let mut c: ::core::ffi::c_char = 0;
     let mut any: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3401,11 +3410,13 @@ pub unsafe fn zend_hex_strtod(
         };
     }
     return value;
+    }
 }
-pub unsafe fn zend_oct_strtod(
+pub fn zend_oct_strtod(
     mut str: *const ::core::ffi::c_char,
     mut endptr: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut s: *const ::core::ffi::c_char = str;
     let mut c: ::core::ffi::c_char = 0;
     let mut value: ::core::ffi::c_double = 0 as ::core::ffi::c_int
@@ -3442,11 +3453,13 @@ pub unsafe fn zend_oct_strtod(
         };
     }
     return value;
+    }
 }
-pub unsafe fn zend_bin_strtod(
+pub fn zend_bin_strtod(
     mut str: *const ::core::ffi::c_char,
     mut endptr: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let mut s: *const ::core::ffi::c_char = str;
     let mut c: ::core::ffi::c_char = 0;
     let mut value: ::core::ffi::c_double = 0 as ::core::ffi::c_int
@@ -3485,14 +3498,16 @@ pub unsafe fn zend_bin_strtod(
         }) as *mut ::core::ffi::c_char;
     }
     return value;
+    }
 }
-pub unsafe fn zend_gcvt(
+pub fn zend_gcvt(
     mut value: ::core::ffi::c_double,
     mut ndigit: ::core::ffi::c_int,
     mut dec_point: ::core::ffi::c_char,
     mut exponent: ::core::ffi::c_char,
     mut buf: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut digits: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -3684,6 +3699,7 @@ pub unsafe fn zend_gcvt(
     }
     zend_freedtoa(digits);
     return buf;
+    }
 }
 unsafe fn destroy_freelist() {
     let mut i: ::core::ffi::c_int = 0;

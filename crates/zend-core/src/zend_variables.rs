@@ -422,7 +422,8 @@ pub unsafe extern "C" fn zval_ptr_safe_dtor(mut zval_ptr: *mut zval) {
         }
     }
 }
-pub unsafe fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
+pub fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
+    unsafe {
     if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&mut (*ref_0).gc) == 0 as uint32_t {
@@ -437,6 +438,7 @@ pub unsafe fn zval_internal_ptr_dtor(mut zval_ptr: *mut zval) {
                 );
             }
         }
+    }
     }
 }
 #[no_mangle]
@@ -467,7 +469,8 @@ pub unsafe extern "C" fn zval_add_ref(mut p: *mut zval) {
         }
     }
 }
-pub unsafe fn zval_copy_ctor_func(mut zvalue: *mut zval) {
+pub fn zval_copy_ctor_func(mut zvalue: *mut zval) {
+    unsafe {
     // pure-Rust line: dispatch in forbid zend-type-core.
     match crate::zend_type_core::copy_ctor_decision(zval_get_type(zvalue) as i32) {
         crate::zend_type_core::CopyCtorDecision::Array => {
@@ -489,6 +492,7 @@ pub unsafe fn zval_copy_ctor_func(mut zvalue: *mut zval) {
         crate::zend_type_core::CopyCtorDecision::Unreachable => {
             unreachable!();
         }
+    }
     }
 }
 use php_zend_helpers::gc_check_possible_root;

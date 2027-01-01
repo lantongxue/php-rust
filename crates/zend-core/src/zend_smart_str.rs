@@ -458,11 +458,12 @@ unsafe fn zend_compute_escaped_string_len(
     };
     crate::zend_smart_str_core::escaped_string_len(bytes)
 }
-pub unsafe fn smart_str_append_escaped(
+pub fn smart_str_append_escaped(
     str: *mut smart_str,
     s: *const ::core::ffi::c_char,
     l: size_t,
 ) {
+    unsafe {
     let bytes = if crate::zend_type_core::value_is_zero(l) {
         &[][..]
     } else {
@@ -475,13 +476,15 @@ pub unsafe fn smart_str_append_escaped(
     (*(*str).s).len = (*(*str).s).len.wrapping_add(len);
     let out = ::core::slice::from_raw_parts_mut(res, len);
     crate::zend_smart_str_core::write_escaped(bytes, out);
+    }
 }
-pub unsafe fn smart_str_append_double(
+pub fn smart_str_append_double(
     mut str: *mut smart_str,
     mut num: ::core::ffi::c_double,
     mut precision: ::core::ffi::c_int,
     mut zero_fraction: bool,
 ) {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 1077] = [0; 1077];
     zend_gcvt(
         num,
@@ -504,6 +507,7 @@ pub unsafe fn smart_str_append_double(
             b".0\0" as *const u8 as *const ::core::ffi::c_char,
             2 as size_t,
         );
+    }
     }
 }
 pub unsafe extern "C" fn smart_str_append_printf(
@@ -963,11 +967,12 @@ pub unsafe extern "C" fn _smart_string_alloc(mut str: *mut smart_string, mut len
         ) as *mut ::core::ffi::c_char;
     };
 }
-pub unsafe fn smart_str_append_escaped_truncated(
+pub fn smart_str_append_escaped_truncated(
     mut str: *mut smart_str,
     mut value: *const zend_string,
     mut length: size_t,
 ) {
+    unsafe {
     smart_str_append_escaped(
         str,
         &raw const (*value).val as *const ::core::ffi::c_char,
@@ -985,12 +990,14 @@ pub unsafe fn smart_str_append_escaped_truncated(
                 .wrapping_sub(1 as size_t),
         );
     }
+    }
 }
-pub unsafe fn smart_str_append_scalar(
+pub fn smart_str_append_scalar(
     mut dest: *mut smart_str,
     mut value: *const zval,
     mut truncate: size_t,
 ) {
+    unsafe {
     match zval_get_type(value) as ::core::ffi::c_int {
         IS_UNDEF | IS_NULL => {
             smart_str_appendl(
@@ -1030,12 +1037,14 @@ pub unsafe fn smart_str_append_scalar(
             unreachable!();
         }
     };
+    }
 }
-pub unsafe fn smart_str_append_zval(
+pub fn smart_str_append_zval(
     mut dest: *mut smart_str,
     mut value: *const zval,
     mut truncate: size_t,
 ) -> zend_result {
+    unsafe {
     if zval_get_type(value) as ::core::ffi::c_int <= IS_STRING {
         smart_str_append_scalar(dest, value, truncate);
     } else if zval_get_type(value) as ::core::ffi::c_int == IS_OBJECT
@@ -1053,6 +1062,7 @@ pub unsafe fn smart_str_append_zval(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
 use php_zend_helpers::smart_str_falloc;
 

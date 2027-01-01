@@ -531,7 +531,8 @@ unsafe fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t
         i = i.wrapping_add(1);
     }
 }
-pub unsafe fn zend_func_info_startup() -> zend_result {
+pub fn zend_func_info_startup() -> zend_result {
+    unsafe {
     if zend_func_info_rid.get() == -(1 as ::core::ffi::c_int) {
         zend_func_info_rid.set(zend_get_resource_handle(
             b"Zend Optimizer\0" as *const u8 as *const ::core::ffi::c_char,
@@ -562,13 +563,16 @@ pub unsafe fn zend_func_info_startup() -> zend_result {
         );
     }
     return SUCCESS;
+    }
 }
-pub unsafe fn zend_func_info_shutdown() -> zend_result {
+pub fn zend_func_info_shutdown() -> zend_result {
+    unsafe {
     if zend_func_info_rid.get() != -(1 as ::core::ffi::c_int) {
         zend_hash_destroy(&raw mut func_info);
         zend_func_info_rid.set(-(1 as ::core::ffi::c_int));
     }
     return SUCCESS;
+    }
 }
 use php_zend_helpers::_const_op_type;
 

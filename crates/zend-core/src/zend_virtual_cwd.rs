@@ -255,7 +255,8 @@ unsafe fn cwd_globals_dtor(mut cwd_g: *mut virtual_cwd_globals) {
         &raw mut (*cwd_g).realpath_cache_size,
     );
 }
-pub unsafe fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
+pub fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
+    unsafe {
     let mut cwd: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut result: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if crate::zend_type_core::value_is_nonzero(reinit) {
@@ -270,16 +271,22 @@ pub unsafe fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
     }
     (*main_cwd_state.as_ptr()).cwd_length = strlen(&raw mut cwd as *mut ::core::ffi::c_char);
     (*main_cwd_state.as_ptr()).cwd = strdup(&raw mut cwd as *mut ::core::ffi::c_char);
+    }
 }
-pub unsafe fn virtual_cwd_startup() {
+pub fn virtual_cwd_startup() {
+    unsafe {
     virtual_cwd_main_cwd_init(0 as uint8_t);
     cwd_globals_ctor(cwd_globals.as_ptr());
+    }
 }
-pub unsafe fn virtual_cwd_shutdown() {
+pub fn virtual_cwd_shutdown() {
+    unsafe {
     cwd_globals_dtor(cwd_globals.as_ptr());
     free((*main_cwd_state.as_ptr()).cwd as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn virtual_cwd_activate() {
+pub fn virtual_cwd_activate() {
+    unsafe {
     if crate::zend_type_core::ptr_is_absent((*cwd_globals.as_ptr()).cwd.cwd.is_null()) {
         (*cwd_globals.as_ptr()).cwd.cwd_length = (*main_cwd_state.as_ptr()).cwd_length;
         (*cwd_globals.as_ptr()).cwd.cwd = (if false {
@@ -358,15 +365,19 @@ pub unsafe fn virtual_cwd_activate() {
             (*main_cwd_state.as_ptr()).cwd_length.wrapping_add(1 as size_t),
         );
     }
+    }
 }
-pub unsafe fn virtual_cwd_deactivate() {
+pub fn virtual_cwd_deactivate() {
+    unsafe {
     if crate::zend_type_core::ptr_is_present((*cwd_globals.as_ptr()).cwd.cwd.is_null()) {
         _efree((*cwd_globals.as_ptr()).cwd.cwd as *mut ::core::ffi::c_void);
         (*cwd_globals.as_ptr()).cwd.cwd_length = 0 as size_t;
         (*cwd_globals.as_ptr()).cwd.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-pub unsafe fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::core::ffi::c_char {
+pub fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut state: *mut cwd_state = ::core::ptr::null_mut::<cwd_state>();
     state = &raw mut (*cwd_globals.as_ptr()).cwd;
     if crate::zend_type_core::value_is_zero((*state).cwd_length) {
@@ -451,6 +462,7 @@ pub unsafe fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::core::ffi::c_
     }
     *length = (*state).cwd_length;
     return _estrdup((*state).cwd);
+    }
 }
 
 #[inline]
@@ -470,7 +482,8 @@ unsafe fn realpath_cache_key(
     }
     return h;
 }
-pub unsafe fn realpath_cache_clean() {
+pub fn realpath_cache_clean() {
+    unsafe {
     realpath_cache_clean_helper(
         (::core::mem::size_of::<[*mut realpath_cache_bucket; 1024]>() as usize)
             .wrapping_div(::core::mem::size_of::<*mut realpath_cache_bucket>() as usize)
@@ -478,6 +491,7 @@ pub unsafe fn realpath_cache_clean() {
         &raw mut (*cwd_globals.as_ptr()).realpath_cache as *mut *mut realpath_cache_bucket,
         &raw mut (*cwd_globals.as_ptr()).realpath_cache_size,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn realpath_cache_del(
@@ -1055,12 +1069,13 @@ unsafe fn tsrm_realpath_r(
         }
     }
 }
-pub unsafe fn virtual_file_ex(
+pub fn virtual_file_ex(
     mut state: *mut cwd_state,
     mut path: *const ::core::ffi::c_char,
     mut verify_path: verify_path_func,
     mut use_realpath: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut path_length: size_t = strlen(path);
     let mut resolved_path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut start: size_t = 1 as size_t;
@@ -1285,12 +1300,14 @@ pub unsafe fn virtual_file_ex(
         ret = 0 as ::core::ffi::c_int;
     }
     return ret;
+    }
 }
 
-pub unsafe fn virtual_chdir_file(
+pub fn virtual_chdir_file(
     mut path: *const ::core::ffi::c_char,
     mut p_chdir: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut length: size_t = strlen(path);
     let mut temp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1406,6 +1423,7 @@ pub unsafe fn virtual_chdir_file(
         _efree(temp as *mut ::core::ffi::c_void);
     }
     return retval;
+    }
 }
 
 
@@ -1425,10 +1443,11 @@ pub unsafe fn virtual_chdir_file(
 
 
 
-pub unsafe fn tsrm_realpath(
+pub fn tsrm_realpath(
     mut path: *const ::core::ffi::c_char,
     mut real_path: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut new_state: cwd_state = _cwd_state {
         cwd: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
         cwd_length: 0,
@@ -1611,6 +1630,7 @@ pub unsafe fn tsrm_realpath(
     } else {
         return new_state.cwd;
     };
+    }
 }
 pub const __S_IFMT: ::core::ffi::c_int = 0o170000 as ::core::ffi::c_int;
 pub const PATH_MAX: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
