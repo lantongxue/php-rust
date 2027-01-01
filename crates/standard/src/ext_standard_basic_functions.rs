@@ -59516,7 +59516,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"crypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -59528,7 +59528,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
     );
     let mut attribute_Deprecated_func_strptime_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"strptime\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -59587,7 +59587,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
     let mut attribute_Deprecated_func_assert_options_0: *mut zend_attribute =
         zend_add_function_attribute(
             zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"assert_options\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -59620,7 +59620,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
     let mut attribute_Deprecated_func_utf8_encode_0: *mut zend_attribute =
         zend_add_function_attribute(
             zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"utf8_encode\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -59683,7 +59683,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
     let mut attribute_Deprecated_func_utf8_decode_0: *mut zend_attribute =
         zend_add_function_attribute(
             zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"utf8_decode\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -59735,7 +59735,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
         as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"password_hash\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -59747,7 +59747,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"password_verify\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -59760,7 +59760,7 @@ pub unsafe fn register_basic_functions_symbols(mut module_number: ::core::ffi::c
     let mut attribute_Deprecated_func_socket_set_timeout_0: *mut zend_attribute =
         zend_add_function_attribute(
             zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"socket_set_timeout\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                     .wrapping_sub(1 as size_t),

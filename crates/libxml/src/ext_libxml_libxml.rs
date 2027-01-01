@@ -5910,7 +5910,7 @@ unsafe fn register_libxml_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_func_libxml_disable_entity_loader_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"libxml_disable_entity_loader\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),

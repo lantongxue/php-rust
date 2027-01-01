@@ -6358,7 +6358,7 @@ unsafe fn soap_real_error_handler(
     let mut _old_http_status_line: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    _old_in_compilation = compiler_globals.in_compilation;
+    _old_in_compilation = (*compiler_globals.as_ptr()).in_compilation;
     _old_current_execute_data = executor_globals.current_execute_data
         as *mut zend_execute_data;
     _old_http_response_code = sapi_globals.sapi_headers.http_response_code;
@@ -6516,7 +6516,7 @@ unsafe fn soap_real_error_handler(
             }
         } else {
             executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
-            compiler_globals.in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
+            (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
             executor_globals.current_execute_data = _old_current_execute_data
                 as *mut _zend_execute_data;
             if php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.http_status_line.is_null()) {
@@ -6633,7 +6633,7 @@ pub unsafe fn zim_SoapClient___construct(
     let _old_error_object_ptr = &raw mut _old_error_object;
     let mut _old_soap_version: ::core::ffi::c_int = (*soap_globals.as_ptr()).soap_version;
     let _old_soap_version_ptr = &raw mut _old_soap_version;
-    let mut _old_in_compilation: bool = compiler_globals.in_compilation;
+    let mut _old_in_compilation: bool = (*compiler_globals.as_ptr()).in_compilation;
     let _old_in_compilation_ptr = &raw mut _old_in_compilation;
     let mut _old_current_execute_data: *mut zend_execute_data = executor_globals
         .current_execute_data as *mut zend_execute_data;
@@ -7280,7 +7280,7 @@ pub unsafe fn zim_SoapClient___construct(
         }
     } else {
         executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
-        compiler_globals.in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
+        (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
         executor_globals.current_execute_data = _old_current_execute_data
             as *mut _zend_execute_data;
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())
@@ -7572,7 +7572,7 @@ unsafe fn do_soap_call(
     let _old_error_object_ptr = &raw mut _old_error_object;
     let mut _old_soap_version: ::core::ffi::c_int = (*soap_globals.as_ptr()).soap_version;
     let _old_soap_version_ptr = &raw mut _old_soap_version;
-    let mut _old_in_compilation: bool = compiler_globals.in_compilation;
+    let mut _old_in_compilation: bool = (*compiler_globals.as_ptr()).in_compilation;
     let _old_in_compilation_ptr = &raw mut _old_in_compilation;
     let mut _old_current_execute_data: *mut zend_execute_data = executor_globals
         .current_execute_data as *mut zend_execute_data;
@@ -8005,7 +8005,7 @@ unsafe fn do_soap_call(
         }
     } else {
         executor_globals.bailout = ::core::ptr::read_volatile(__orig_bailout_ptr);
-        compiler_globals.in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
+        (*compiler_globals.as_ptr()).in_compilation = ::core::ptr::read_volatile(_old_in_compilation_ptr);
         executor_globals.current_execute_data = _old_current_execute_data
             as *mut _zend_execute_data;
         if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null())

@@ -1721,11 +1721,11 @@ pub unsafe fn spl_perform_autoload(
                 || ((zend_gc_refcount(&(*class_name).gc).wrapping_sub(1 as uint32_t)
                     as usize)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                    < compiler_globals.map_ptr_last) as ::core::ffi::c_int
+                    < (*compiler_globals.as_ptr()).map_ptr_last) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset(zend_gc_refcount(&(*class_name).gc) as isize)
                     as *mut *mut ::core::ffi::c_void
                     as *mut *mut zend_class_entry)
@@ -1738,11 +1738,11 @@ pub unsafe fn spl_perform_autoload(
                 || ((zend_gc_refcount(&(*class_name).gc).wrapping_sub(1 as uint32_t)
                     as usize)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                    < compiler_globals.map_ptr_last) as ::core::ffi::c_int
+                    < (*compiler_globals.as_ptr()).map_ptr_last) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset(zend_gc_refcount(&(*class_name).gc) as isize)
                     as *mut *mut ::core::ffi::c_void
                     as *mut *mut zend_class_entry)
@@ -2252,7 +2252,7 @@ pub unsafe fn zif_spl_autoload_register(
             _emalloc(::core::mem::size_of::<autoload_func_info>() as size_t)
         }) as *mut autoload_func_info;
         (*alfi).func_ptr = zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"spl_autoload\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),

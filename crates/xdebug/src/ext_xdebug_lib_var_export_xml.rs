@@ -577,7 +577,7 @@ unsafe fn object_item_add_zend_prop_to_merged_hash(
     (*item).zv = ((if (*ce).static_members_table__ptr as uintptr_t
         & 1 as ::core::ffi::c_long as uintptr_t != 0
     {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*ce).static_members_table__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {
@@ -1183,7 +1183,7 @@ unsafe fn xdebug_var_xml_attach_property_with_contents(
             ((if (*class_entry).static_members_table__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset(
                         (*class_entry).static_members_table__ptr as intptr_t as isize,
                     ) as *mut *mut ::core::ffi::c_void)
@@ -1205,7 +1205,7 @@ unsafe fn xdebug_var_xml_attach_property_with_contents(
             ((if (*class_entry).static_members_table__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset(
                         (*class_entry).static_members_table__ptr as intptr_t as isize,
                     ) as *mut *mut ::core::ffi::c_void)
@@ -1354,7 +1354,7 @@ pub unsafe fn xdebug_var_xml_attach_static_vars(
         && ((if (*ce).static_members_table__ptr as uintptr_t
             & 1 as ::core::ffi::c_long as uintptr_t != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).static_members_table__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {

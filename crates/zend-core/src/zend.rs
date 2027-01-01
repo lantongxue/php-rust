@@ -1071,7 +1071,7 @@ unsafe fn OnUpdateScriptEncoding(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    if !compiler_globals.multibyte {
+    if !(*compiler_globals.as_ptr()).multibyte {
         return FAILURE as ::core::ffi::c_int;
     }
     if zend_multibyte_get_functions().is_null() {
@@ -1314,7 +1314,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 14]> = php
                    ,
             ),
             mh_arg1: 440 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut compiler_globals as *mut ::core::ffi::c_void,
+            mh_arg2: compiler_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1354,7 +1354,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 14]> = php
                    ,
             ),
             mh_arg1: 441 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut compiler_globals as *mut ::core::ffi::c_void,
+            mh_arg2: compiler_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2082,9 +2082,9 @@ unsafe fn zend_fopen_wrapper(
 pub const short_tags_default: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const compiler_options_default: ::core::ffi::c_int = ZEND_COMPILE_DEFAULT;
 unsafe fn zend_set_default_compile_time_values() {
-    compiler_globals.short_tags = short_tags_default != 0;
-    compiler_globals.compiler_options = compiler_options_default as uint32_t;
-    compiler_globals.rtd_key_counter = 0 as uint32_t;
+    (*compiler_globals.as_ptr()).short_tags = short_tags_default != 0;
+    (*compiler_globals.as_ptr()).compiler_options = compiler_options_default as uint32_t;
+    (*compiler_globals.as_ptr()).rtd_key_counter = 0 as uint32_t;
 }
 pub unsafe fn zend_init_exception_op() {
     memset(
@@ -2198,28 +2198,28 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_version_info.set(strdup(ZEND_CORE_VERSION_INFO.as_ptr()));
     zend_version_info_length.set((::core::mem::size_of::<[::core::ffi::c_char; 58]>() as usize)
         .wrapping_sub(1 as usize) as uint32_t);
-    compiler_globals.function_table =
+    (*compiler_globals.as_ptr()).function_table =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
-    compiler_globals.class_table =
+    (*compiler_globals.as_ptr()).class_table =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
-    compiler_globals.auto_globals =
+    (*compiler_globals.as_ptr()).auto_globals =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
     executor_globals.zend_constants =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
     _zend_hash_init(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         1024 as uint32_t,
         Some(zend_function_dtor),
         true,
     );
     _zend_hash_init(
-        compiler_globals.class_table,
+        (*compiler_globals.as_ptr()).class_table,
         64 as uint32_t,
         Some(destroy_zend_class),
         true,
     );
     _zend_hash_init(
-        compiler_globals.auto_globals,
+        (*compiler_globals.as_ptr()).auto_globals,
         8 as uint32_t,
         Some(auto_global_dtor),
         true,
@@ -2240,16 +2240,16 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     ini_scanner_globals_ctor((ini_scanner_globals.as_ptr()) as *mut _);
     php_scanner_globals_ctor(&raw mut language_scanner_globals);
     zend_set_default_compile_time_values();
-    compiler_globals.map_ptr_real_base = NULL_0;
-    compiler_globals.map_ptr_base = (::core::ptr::null_mut::<::core::ffi::c_void>() as uintptr_t)
+    (*compiler_globals.as_ptr()).map_ptr_real_base = NULL_0;
+    (*compiler_globals.as_ptr()).map_ptr_base = (::core::ptr::null_mut::<::core::ffi::c_void>() as uintptr_t)
         .wrapping_add(
             (zend_map_ptr_static_size.get() as uintptr_t)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as uintptr_t),
         )
         .wrapping_sub(1 as ::core::ffi::c_int as uintptr_t)
         as *mut ::core::ffi::c_void;
-    compiler_globals.map_ptr_size = 0 as size_t;
-    compiler_globals.map_ptr_last = 0 as size_t;
+    (*compiler_globals.as_ptr()).map_ptr_size = 0 as size_t;
+    (*compiler_globals.as_ptr()).map_ptr_last = 0 as size_t;
     executor_globals.error_reporting = E_ALL & !E_NOTICE;
     executor_globals.fatal_error_backtrace_on = false_0 != 0;
     executor_globals.last_fatal_error_backtrace.u1.type_info = IS_UNDEF as uint32_t;
@@ -2291,7 +2291,7 @@ pub unsafe extern "C" fn zend_post_startup() -> zend_result {
             return FAILURE;
         }
     }
-    global_map_ptr_last = compiler_globals.map_ptr_last;
+    global_map_ptr_last = (*compiler_globals.as_ptr()).map_ptr_last;
     zend_call_stack_init();
     gc_init();
     return SUCCESS;
@@ -2331,28 +2331,28 @@ pub unsafe fn zend_shutdown() {
     zend_destroy_modules();
     virtual_cwd_deactivate();
     virtual_cwd_shutdown();
-    zend_hash_destroy(compiler_globals.function_table);
-    zend_hash_graceful_reverse_destroy(compiler_globals.class_table);
+    zend_hash_destroy((*compiler_globals.as_ptr()).function_table);
+    zend_hash_graceful_reverse_destroy((*compiler_globals.as_ptr()).class_table);
     zend_flf_capacity.set(0 as size_t);
     zend_flf_count.set(0 as size_t);
     free(zend_flf_functions as *mut ::core::ffi::c_void);
     free(zend_flf_handlers as *mut ::core::ffi::c_void);
     zend_flf_functions = ::core::ptr::null_mut::<*mut zend_function>();
     zend_flf_handlers = ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
-    zend_hash_destroy(compiler_globals.auto_globals);
-    free(compiler_globals.auto_globals as *mut ::core::ffi::c_void);
+    zend_hash_destroy((*compiler_globals.as_ptr()).auto_globals);
+    free((*compiler_globals.as_ptr()).auto_globals as *mut ::core::ffi::c_void);
     zend_shutdown_extensions();
     free(zend_version_info.get() as *mut ::core::ffi::c_void);
-    free(compiler_globals.function_table as *mut ::core::ffi::c_void);
-    free(compiler_globals.class_table as *mut ::core::ffi::c_void);
+    free((*compiler_globals.as_ptr()).function_table as *mut ::core::ffi::c_void);
+    free((*compiler_globals.as_ptr()).class_table as *mut ::core::ffi::c_void);
     zend_hash_destroy(executor_globals.zend_constants);
     free(executor_globals.zend_constants as *mut ::core::ffi::c_void);
     zend_shutdown_strtod();
     zend_attributes_shutdown();
-    if crate::zend_type_core::ptr_is_present(compiler_globals.map_ptr_real_base.is_null()) {
-        free(compiler_globals.map_ptr_real_base);
-        compiler_globals.map_ptr_real_base = NULL_0;
-        compiler_globals.map_ptr_base = (::core::ptr::null_mut::<::core::ffi::c_void>()
+    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).map_ptr_real_base.is_null()) {
+        free((*compiler_globals.as_ptr()).map_ptr_real_base);
+        (*compiler_globals.as_ptr()).map_ptr_real_base = NULL_0;
+        (*compiler_globals.as_ptr()).map_ptr_base = (::core::ptr::null_mut::<::core::ffi::c_void>()
             as uintptr_t)
             .wrapping_add(
                 (zend_map_ptr_static_size.get() as uintptr_t)
@@ -2360,20 +2360,20 @@ pub unsafe fn zend_shutdown() {
             )
             .wrapping_sub(1 as ::core::ffi::c_int as uintptr_t)
             as *mut ::core::ffi::c_void;
-        compiler_globals.map_ptr_size = 0 as size_t;
+        (*compiler_globals.as_ptr()).map_ptr_size = 0 as size_t;
     }
-    if crate::zend_type_core::ptr_is_present(compiler_globals.script_encoding_list.is_null()) {
-        free(compiler_globals.script_encoding_list as *mut ::core::ffi::c_void);
-        compiler_globals.script_encoding_list = ::core::ptr::null_mut::<*const zend_encoding>();
-        compiler_globals.script_encoding_list_size = 0 as size_t;
+    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).script_encoding_list.is_null()) {
+        free((*compiler_globals.as_ptr()).script_encoding_list as *mut ::core::ffi::c_void);
+        (*compiler_globals.as_ptr()).script_encoding_list = ::core::ptr::null_mut::<*const zend_encoding>();
+        (*compiler_globals.as_ptr()).script_encoding_list_size = 0 as size_t;
     }
-    if crate::zend_type_core::ptr_is_present(compiler_globals.internal_run_time_cache.is_null()) {
+    if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).internal_run_time_cache.is_null()) {
         if true {
-            free(compiler_globals.internal_run_time_cache);
+            free((*compiler_globals.as_ptr()).internal_run_time_cache);
         } else {
-            _efree(compiler_globals.internal_run_time_cache);
+            _efree((*compiler_globals.as_ptr()).internal_run_time_cache);
         };
-        compiler_globals.internal_run_time_cache = NULL_0;
+        (*compiler_globals.as_ptr()).internal_run_time_cache = NULL_0;
     }
     zend_map_ptr_static_last.set(0 as size_t);
     zend_map_ptr_static_size.set(0 as size_t);
@@ -2387,7 +2387,7 @@ pub unsafe fn zend_set_utility_values(mut utility_values: *mut zend_utility_valu
     zend_uv.set(*utility_values);
 }
 pub unsafe fn zenderror(mut error: *const ::core::ffi::c_char) {
-    compiler_globals.parse_error = 0 as uint8_t;
+    (*compiler_globals.as_ptr()).parse_error = 0 as uint8_t;
     if !crate::zend_type_core::zenderror_throws(
         crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
     ) {
@@ -2413,10 +2413,10 @@ pub unsafe extern "C" fn _zend_bailout(
         exit(crate::zend_type_core::bailout_exit_code());
     }
     gc_protect(true);
-    compiler_globals.unclean_shutdown = true;
-    compiler_globals.active_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
-    compiler_globals.in_compilation = false;
-    compiler_globals.memoize_mode = ZEND_MEMOIZE_NONE;
+    (*compiler_globals.as_ptr()).unclean_shutdown = true;
+    (*compiler_globals.as_ptr()).active_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
+    (*compiler_globals.as_ptr()).in_compilation = false;
+    (*compiler_globals.as_ptr()).memoize_mode = ZEND_MEMOIZE_NONE;
     executor_globals.current_execute_data = ::core::ptr::null_mut::<_zend_execute_data>();
     siglongjmp(
         &raw mut *executor_globals.bailout as *mut __jmp_buf_tag,
@@ -2468,13 +2468,13 @@ pub unsafe fn zend_activate() {
     init_executor();
     startup_scanner();
     if crate::zend_type_core::activate_clear_map_ptr(
-        compiler_globals.map_ptr_last,
+        (*compiler_globals.as_ptr()).map_ptr_last,
     ) {
         memset(
-            (compiler_globals.map_ptr_real_base as *mut *mut ::core::ffi::c_void)
+            ((*compiler_globals.as_ptr()).map_ptr_real_base as *mut *mut ::core::ffi::c_void)
                 .offset(zend_map_ptr_static_size.get() as isize) as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
-            compiler_globals
+            compiler_globals.get()
                 .map_ptr_last
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
         );
@@ -2548,7 +2548,7 @@ pub unsafe fn zend_deactivate() {
     }
     executor_globals.bailout = __orig_bailout_1;
     zend_destroy_rsrc_list(&raw mut executor_globals.regular_list);
-    if zend_hash_num_elements(&compiler_globals.interned_strings) > 0 as uint32_t {
+    if zend_hash_num_elements(&(*compiler_globals.as_ptr()).interned_strings) > 0 as uint32_t {
         zend_map_ptr_reset();
     }
     zend_mm_oom_info_dtor(&raw mut executor_globals.delayed_oom);
@@ -2844,38 +2844,38 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                 (*_z1).value.counted = _gc;
                 (*_z1).u1.type_info = _t;
                 executor_globals.user_error_handler.u1.type_info = IS_UNDEF as uint32_t;
-                in_compilation = compiler_globals.in_compilation;
+                in_compilation = (*compiler_globals.as_ptr()).in_compilation;
                 if in_compilation {
-                    saved_class_entry = compiler_globals.active_class_entry;
-                    compiler_globals.active_class_entry =
+                    saved_class_entry = (*compiler_globals.as_ptr()).active_class_entry;
+                    (*compiler_globals.as_ptr()).active_class_entry =
                         ::core::ptr::null_mut::<zend_class_entry>();
-                    if compiler_globals.loop_var_stack.top != 0 {
+                    if (*compiler_globals.as_ptr()).loop_var_stack.top != 0 {
                         memcpy(
                             &raw mut loop_var_stack as *mut ::core::ffi::c_void,
-                            &raw mut compiler_globals.loop_var_stack as *const ::core::ffi::c_void,
+                            &raw mut (*compiler_globals.as_ptr()).loop_var_stack as *const ::core::ffi::c_void,
                             ::core::mem::size_of::<zend_stack>() as size_t,
                         );
-                        compiler_globals.loop_var_stack.max = 0 as ::core::ffi::c_int;
-                        compiler_globals.loop_var_stack.top = compiler_globals.loop_var_stack.max;
-                        compiler_globals.loop_var_stack.elements = NULL_0;
+                        (*compiler_globals.as_ptr()).loop_var_stack.max = 0 as ::core::ffi::c_int;
+                        (*compiler_globals.as_ptr()).loop_var_stack.top = (*compiler_globals.as_ptr()).loop_var_stack.max;
+                        (*compiler_globals.as_ptr()).loop_var_stack.elements = NULL_0;
                     } else {
                         loop_var_stack.top = 0 as ::core::ffi::c_int;
                     }
-                    if compiler_globals.delayed_oplines_stack.top != 0 {
+                    if (*compiler_globals.as_ptr()).delayed_oplines_stack.top != 0 {
                         memcpy(
                             &raw mut delayed_oplines_stack as *mut ::core::ffi::c_void,
-                            &raw mut compiler_globals.delayed_oplines_stack
+                            &raw mut (*compiler_globals.as_ptr()).delayed_oplines_stack
                                 as *const ::core::ffi::c_void,
                             ::core::mem::size_of::<zend_stack>() as size_t,
                         );
-                        compiler_globals.delayed_oplines_stack.max = 0 as ::core::ffi::c_int;
-                        compiler_globals.delayed_oplines_stack.top =
-                            compiler_globals.delayed_oplines_stack.max;
-                        compiler_globals.delayed_oplines_stack.elements = NULL_0;
+                        (*compiler_globals.as_ptr()).delayed_oplines_stack.max = 0 as ::core::ffi::c_int;
+                        (*compiler_globals.as_ptr()).delayed_oplines_stack.top =
+                            (*compiler_globals.as_ptr()).delayed_oplines_stack.max;
+                        (*compiler_globals.as_ptr()).delayed_oplines_stack.elements = NULL_0;
                     } else {
                         delayed_oplines_stack.top = 0 as ::core::ffi::c_int;
                     }
-                    compiler_globals.in_compilation = false;
+                    (*compiler_globals.as_ptr()).in_compilation = false;
                 }
                 orig_record_errors = executor_globals.record_errors;
                 orig_num_errors = executor_globals.num_errors;
@@ -2919,25 +2919,25 @@ pub unsafe extern "C" fn zend_error_zstr_at(
                     );
                 }
                 if in_compilation {
-                    compiler_globals.active_class_entry = saved_class_entry;
+                    (*compiler_globals.as_ptr()).active_class_entry = saved_class_entry;
                     if loop_var_stack.top != 0 {
-                        zend_stack_destroy(&raw mut compiler_globals.loop_var_stack);
+                        zend_stack_destroy(&raw mut (*compiler_globals.as_ptr()).loop_var_stack);
                         memcpy(
-                            &raw mut compiler_globals.loop_var_stack as *mut ::core::ffi::c_void,
+                            &raw mut (*compiler_globals.as_ptr()).loop_var_stack as *mut ::core::ffi::c_void,
                             &raw mut loop_var_stack as *const ::core::ffi::c_void,
                             ::core::mem::size_of::<zend_stack>() as size_t,
                         );
                     }
                     if delayed_oplines_stack.top != 0 {
-                        zend_stack_destroy(&raw mut compiler_globals.delayed_oplines_stack);
+                        zend_stack_destroy(&raw mut (*compiler_globals.as_ptr()).delayed_oplines_stack);
                         memcpy(
-                            &raw mut compiler_globals.delayed_oplines_stack
+                            &raw mut (*compiler_globals.as_ptr()).delayed_oplines_stack
                                 as *mut ::core::ffi::c_void,
                             &raw mut delayed_oplines_stack as *const ::core::ffi::c_void,
                             ::core::mem::size_of::<zend_stack>() as size_t,
                         );
                     }
-                    compiler_globals.in_compilation = true;
+                    (*compiler_globals.as_ptr()).in_compilation = true;
                 }
                 zval_ptr_dtor(
                     (&raw mut params as *mut zval).offset(2 as ::core::ffi::c_int as isize)
@@ -3218,7 +3218,7 @@ pub unsafe extern "C" fn zend_throw_error(
     let mut message: *mut zend_string = zend_vstrpprintf(0 as size_t, format, va.as_va_list());
     if crate::zend_type_core::throw_error_throws(
         crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()),
-        compiler_globals.in_compilation,
+        (*compiler_globals.as_ptr()).in_compilation,
     ) {
         // Round 25: C (Zend/zend.c:1849-1852) uses "%S" here "so that
         // the message can contain null bytes" — the old code passed
@@ -3590,34 +3590,34 @@ pub unsafe fn free_estring(mut str_p: *mut *mut ::core::ffi::c_char) {
 pub static zend_map_ptr_static_size: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 pub static zend_map_ptr_static_last: php_zend_helpers::SyncCell<size_t> = php_zend_helpers::SyncCell::new(0);
 pub unsafe fn zend_map_ptr_reset() {
-    compiler_globals.map_ptr_last = global_map_ptr_last;
+    (*compiler_globals.as_ptr()).map_ptr_last = global_map_ptr_last;
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_map_ptr_new() -> *mut ::core::ffi::c_void {
     let mut ptr: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
-    if compiler_globals.map_ptr_last >= compiler_globals.map_ptr_size {
-        compiler_globals.map_ptr_size = compiler_globals
+    if (*compiler_globals.as_ptr()).map_ptr_last >= (*compiler_globals.as_ptr()).map_ptr_size {
+        (*compiler_globals.as_ptr()).map_ptr_size = compiler_globals.get()
             .map_ptr_last
             .wrapping_add(1 as size_t)
             .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
             & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t;
-        compiler_globals.map_ptr_real_base = if true {
+        (*compiler_globals.as_ptr()).map_ptr_real_base = if true {
             __zend_realloc(
-                compiler_globals.map_ptr_real_base,
+                (*compiler_globals.as_ptr()).map_ptr_real_base,
                 zend_map_ptr_static_size.get()
-                    .wrapping_add(compiler_globals.map_ptr_size)
+                    .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
             )
         } else {
             _erealloc(
-                compiler_globals.map_ptr_real_base,
+                (*compiler_globals.as_ptr()).map_ptr_real_base,
                 zend_map_ptr_static_size.get()
-                    .wrapping_add(compiler_globals.map_ptr_size)
+                    .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
             )
         };
-        compiler_globals.map_ptr_base = (compiler_globals.map_ptr_real_base as uintptr_t)
+        (*compiler_globals.as_ptr()).map_ptr_base = ((*compiler_globals.as_ptr()).map_ptr_real_base as uintptr_t)
             .wrapping_add(
                 (zend_map_ptr_static_size.get() as uintptr_t)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as uintptr_t),
@@ -3625,13 +3625,13 @@ pub unsafe extern "C" fn zend_map_ptr_new() -> *mut ::core::ffi::c_void {
             .wrapping_sub(1 as ::core::ffi::c_int as uintptr_t)
             as *mut ::core::ffi::c_void;
     }
-    ptr = (compiler_globals.map_ptr_real_base as *mut *mut ::core::ffi::c_void)
+    ptr = ((*compiler_globals.as_ptr()).map_ptr_real_base as *mut *mut ::core::ffi::c_void)
         .offset(zend_map_ptr_static_size.get() as isize)
-        .offset(compiler_globals.map_ptr_last as isize);
+        .offset((*compiler_globals.as_ptr()).map_ptr_last as isize);
     *ptr = NULL_0;
-    compiler_globals.map_ptr_last = compiler_globals.map_ptr_last.wrapping_add(1);
+    (*compiler_globals.as_ptr()).map_ptr_last = (*compiler_globals.as_ptr()).map_ptr_last.wrapping_add(1);
     return (ptr as *mut ::core::ffi::c_char)
-        .offset_from(compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        .offset_from((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as *mut ::core::ffi::c_void;
 }
 #[no_mangle]
@@ -3643,234 +3643,234 @@ pub unsafe extern "C" fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void {
         let mut new_base: *mut ::core::ffi::c_void = if true {
             __zend_malloc(
                 zend_map_ptr_static_size.get()
-                    .wrapping_add(compiler_globals.map_ptr_size)
+                    .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
             )
         } else if false {
             if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 8 as size_t
             {
                 _emalloc_8()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 16 as size_t
             {
                 _emalloc_16()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 24 as size_t
             {
                 _emalloc_24()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 32 as size_t
             {
                 _emalloc_32()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 40 as size_t
             {
                 _emalloc_40()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 48 as size_t
             {
                 _emalloc_48()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 56 as size_t
             {
                 _emalloc_56()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 64 as size_t
             {
                 _emalloc_64()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 80 as size_t
             {
                 _emalloc_80()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 96 as size_t
             {
                 _emalloc_96()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 112 as size_t
             {
                 _emalloc_112()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 128 as size_t
             {
                 _emalloc_128()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 160 as size_t
             {
                 _emalloc_160()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 192 as size_t
             {
                 _emalloc_192()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 224 as size_t
             {
                 _emalloc_224()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 256 as size_t
             {
                 _emalloc_256()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 320 as size_t
             {
                 _emalloc_320()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 384 as size_t
             {
                 _emalloc_384()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 448 as size_t
             {
                 _emalloc_448()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 512 as size_t
             {
                 _emalloc_512()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 640 as size_t
             {
                 _emalloc_640()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 768 as size_t
             {
                 _emalloc_768()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 896 as size_t
             {
                 _emalloc_896()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 1024 as size_t
             {
                 _emalloc_1024()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 1280 as size_t
             {
                 _emalloc_1280()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 1536 as size_t
             {
                 _emalloc_1536()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 1792 as size_t
             {
                 _emalloc_1792()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 2048 as size_t
             {
                 _emalloc_2048()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 2560 as size_t
             {
                 _emalloc_2560()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= 3072 as size_t
             {
                 _emalloc_3072()
             } else if zend_map_ptr_static_size.get()
-                .wrapping_add(compiler_globals.map_ptr_size)
+                .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t)
                 <= ZEND_MM_MAX_LARGE_SIZE
             {
                 _emalloc_large(
                     zend_map_ptr_static_size.get()
-                        .wrapping_add(compiler_globals.map_ptr_size)
+                        .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 )
             } else {
                 _emalloc_huge(
                     zend_map_ptr_static_size.get()
-                        .wrapping_add(compiler_globals.map_ptr_size)
+                        .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 )
             }
         } else {
             _emalloc(
                 zend_map_ptr_static_size.get()
-                    .wrapping_add(compiler_globals.map_ptr_size)
+                    .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
             )
         };
-        if crate::zend_type_core::ptr_is_present(compiler_globals.map_ptr_real_base.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*compiler_globals.as_ptr()).map_ptr_real_base.is_null()) {
             memcpy(
                 (new_base as *mut *mut ::core::ffi::c_void)
                     .offset(4096 as ::core::ffi::c_int as isize)
                     as *mut ::core::ffi::c_void,
-                compiler_globals.map_ptr_real_base,
-                compiler_globals
+                (*compiler_globals.as_ptr()).map_ptr_real_base,
+                compiler_globals.get()
                     .map_ptr_last
                     .wrapping_add(zend_map_ptr_static_size.get())
                     .wrapping_sub(4096 as size_t)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
             );
             if true {
-                free(compiler_globals.map_ptr_real_base);
+                free((*compiler_globals.as_ptr()).map_ptr_real_base);
             } else {
-                _efree(compiler_globals.map_ptr_real_base);
+                _efree((*compiler_globals.as_ptr()).map_ptr_real_base);
             };
         }
-        compiler_globals.map_ptr_real_base = new_base;
-        compiler_globals.map_ptr_base = (new_base as uintptr_t)
+        (*compiler_globals.as_ptr()).map_ptr_real_base = new_base;
+        (*compiler_globals.as_ptr()).map_ptr_base = (new_base as uintptr_t)
             .wrapping_add(
                 (zend_map_ptr_static_size.get() as uintptr_t)
                     .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as uintptr_t),
@@ -3878,55 +3878,55 @@ pub unsafe extern "C" fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void {
             .wrapping_sub(1 as ::core::ffi::c_int as uintptr_t)
             as *mut ::core::ffi::c_void;
     }
-    ptr = (compiler_globals.map_ptr_real_base as *mut *mut ::core::ffi::c_void)
+    ptr = ((*compiler_globals.as_ptr()).map_ptr_real_base as *mut *mut ::core::ffi::c_void)
         .offset((zend_map_ptr_static_last.get() & 4095 as size_t) as isize);
     *ptr = NULL_0;
     zend_map_ptr_static_last.set((*zend_map_ptr_static_last.as_ptr()).wrapping_add(1));
     return (ptr as *mut ::core::ffi::c_char)
-        .offset_from(compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        .offset_from((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
         as ::core::ffi::c_long as *mut ::core::ffi::c_void;
 }
 pub unsafe fn zend_map_ptr_extend(mut last: size_t) {
-    if last > compiler_globals.map_ptr_last {
+    if last > (*compiler_globals.as_ptr()).map_ptr_last {
         let mut ptr: *mut *mut ::core::ffi::c_void =
             ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
-        if last >= compiler_globals.map_ptr_size {
-            compiler_globals.map_ptr_size = last
+        if last >= (*compiler_globals.as_ptr()).map_ptr_size {
+            (*compiler_globals.as_ptr()).map_ptr_size = last
                 .wrapping_add((4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t)
                 & !(4096 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as size_t;
-            compiler_globals.map_ptr_real_base = if true {
+            (*compiler_globals.as_ptr()).map_ptr_real_base = if true {
                 __zend_realloc(
-                    compiler_globals.map_ptr_real_base,
+                    (*compiler_globals.as_ptr()).map_ptr_real_base,
                     zend_map_ptr_static_size.get()
-                        .wrapping_add(compiler_globals.map_ptr_size)
+                        .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 )
             } else {
                 _erealloc(
-                    compiler_globals.map_ptr_real_base,
+                    (*compiler_globals.as_ptr()).map_ptr_real_base,
                     zend_map_ptr_static_size.get()
-                        .wrapping_add(compiler_globals.map_ptr_size)
+                        .wrapping_add((*compiler_globals.as_ptr()).map_ptr_size)
                         .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
                 )
             };
-            compiler_globals.map_ptr_base =
-                (compiler_globals.map_ptr_real_base as uintptr_t)
+            (*compiler_globals.as_ptr()).map_ptr_base =
+                ((*compiler_globals.as_ptr()).map_ptr_real_base as uintptr_t)
                     .wrapping_add((zend_map_ptr_static_size.get() as uintptr_t).wrapping_mul(
                         ::core::mem::size_of::<*mut ::core::ffi::c_void>() as uintptr_t,
                     ))
                     .wrapping_sub(1 as ::core::ffi::c_int as uintptr_t)
                     as *mut ::core::ffi::c_void;
         }
-        ptr = (compiler_globals.map_ptr_real_base as *mut *mut ::core::ffi::c_void)
+        ptr = ((*compiler_globals.as_ptr()).map_ptr_real_base as *mut *mut ::core::ffi::c_void)
             .offset(zend_map_ptr_static_size.get() as isize)
-            .offset(compiler_globals.map_ptr_last as isize);
+            .offset((*compiler_globals.as_ptr()).map_ptr_last as isize);
         memset(
             ptr as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
-            last.wrapping_sub(compiler_globals.map_ptr_last)
+            last.wrapping_sub((*compiler_globals.as_ptr()).map_ptr_last)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
         );
-        compiler_globals.map_ptr_last = last;
+        (*compiler_globals.as_ptr()).map_ptr_last = last;
     }
 }
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =

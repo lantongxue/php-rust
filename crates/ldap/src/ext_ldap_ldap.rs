@@ -18542,7 +18542,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"ldap_bind\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -18555,7 +18555,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"ldap_bind_ext\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -18568,7 +18568,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"ldap_sasl_bind\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -18581,7 +18581,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"ldap_exop_passwd\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -18594,7 +18594,7 @@ unsafe fn register_ldap_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"ldap_exop_passwd\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),

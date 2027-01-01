@@ -952,7 +952,7 @@ pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as 
 pub static zend_ast_process: zend_ast_process_t = None;
 #[inline]
 unsafe fn zend_ast_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
-    return zend_arena_alloc(&raw mut compiler_globals.ast_arena, size);
+    return zend_arena_alloc(&raw mut (*compiler_globals.as_ptr()).ast_arena, size);
 }
 #[inline]
 unsafe fn zend_ast_realloc(
@@ -978,7 +978,7 @@ pub unsafe extern "C" fn zend_ast_create_znode(mut node: *const znode) -> *mut z
     ast = zend_ast_alloc(::core::mem::size_of::<zend_ast_znode>() as size_t) as *mut zend_ast_znode;
     (*ast).kind = ZEND_AST_ZNODE as ::core::ffi::c_int as zend_ast_kind;
     (*ast).attr = 0 as zend_ast_attr;
-    (*ast).lineno = compiler_globals.zend_lineno as uint32_t;
+    (*ast).lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     (*ast).node = *node;
     return ast as *mut zend_ast;
 }
@@ -987,7 +987,7 @@ pub unsafe fn zend_ast_create_fcc() -> *mut zend_ast {
     ast = zend_ast_alloc(::core::mem::size_of::<zend_ast_fcc>() as size_t) as *mut zend_ast_fcc;
     (*ast).kind = ZEND_AST_CALLABLE_CONVERT as ::core::ffi::c_int as zend_ast_kind;
     (*ast).attr = 0 as zend_ast_attr;
-    (*ast).lineno = compiler_globals.zend_lineno as uint32_t;
+    (*ast).lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     (*ast).fptr__ptr = ::core::ptr::null_mut::<zend_function>();
     return ast as *mut zend_ast;
 }
@@ -1023,11 +1023,11 @@ pub unsafe fn zend_ast_create_zval_ex(
     return zend_ast_create_zval_int(
         zv,
         attr as uint32_t,
-        compiler_globals.zend_lineno as uint32_t,
+        (*compiler_globals.as_ptr()).zend_lineno as uint32_t,
     );
 }
 pub unsafe fn zend_ast_create_zval(mut zv: *const zval) -> *mut zend_ast {
-    return zend_ast_create_zval_int(zv, 0 as uint32_t, compiler_globals.zend_lineno as uint32_t);
+    return zend_ast_create_zval_int(zv, 0 as uint32_t, (*compiler_globals.as_ptr()).zend_lineno as uint32_t);
 }
 pub unsafe fn zend_ast_create_zval_from_str(mut str: *mut zend_string) -> *mut zend_ast {
     let mut zv: zval = _zval_struct {
@@ -1047,7 +1047,7 @@ pub unsafe fn zend_ast_create_zval_from_str(mut str: *mut zend_string) -> *mut z
     return zend_ast_create_zval_int(
         &raw mut zv,
         0 as uint32_t,
-        compiler_globals.zend_lineno as uint32_t,
+        (*compiler_globals.as_ptr()).zend_lineno as uint32_t,
     );
 }
 pub unsafe fn zend_ast_create_zval_from_long(mut lval: zend_long) -> *mut zend_ast {
@@ -1062,7 +1062,7 @@ pub unsafe fn zend_ast_create_zval_from_long(mut lval: zend_long) -> *mut zend_a
     return zend_ast_create_zval_int(
         &raw mut zv,
         0 as uint32_t,
-        compiler_globals.zend_lineno as uint32_t,
+        (*compiler_globals.as_ptr()).zend_lineno as uint32_t,
     );
 }
 pub unsafe fn zend_ast_create_constant(
@@ -1082,7 +1082,7 @@ pub unsafe fn zend_ast_create_constant(
         } else {
             IS_STRING_EX
         }) as uint32_t;
-    (*ast).val.u2.lineno = compiler_globals.zend_lineno as uint32_t;
+    (*ast).val.u2.lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     return ast as *mut zend_ast;
 }
 pub unsafe fn zend_ast_create_op_array(
@@ -1093,7 +1093,7 @@ pub unsafe fn zend_ast_create_op_array(
         as *mut zend_ast_op_array;
     (*ast).kind = ZEND_AST_OP_ARRAY as ::core::ffi::c_int as zend_ast_kind;
     (*ast).attr = 0 as zend_ast_attr;
-    (*ast).lineno = compiler_globals.zend_lineno as uint32_t;
+    (*ast).lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     (*ast).op_array = op_array as *mut zend_op_array;
     return ast as *mut zend_ast;
 }
@@ -1142,7 +1142,7 @@ pub unsafe fn zend_ast_create_decl(
     (*ast).kind = kind;
     (*ast).attr = 0 as zend_ast_attr;
     (*ast).start_lineno = start_lineno;
-    (*ast).end_lineno = compiler_globals.zend_lineno as uint32_t;
+    (*ast).end_lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     (*ast).flags = flags;
     (*ast).doc_comment = doc_comment as *mut zend_string;
     (*ast).name = name as *mut zend_string;
@@ -1158,7 +1158,7 @@ pub unsafe fn zend_ast_create_0(mut kind: zend_ast_kind) -> *mut zend_ast {
     ast = zend_ast_alloc(zend_ast_size(0 as uint32_t)) as *mut zend_ast;
     (*ast).kind = kind;
     (*ast).attr = 0 as zend_ast_attr;
-    (*ast).lineno = compiler_globals.zend_lineno as uint32_t;
+    (*ast).lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     return ast;
 }
 #[no_mangle]
@@ -1177,7 +1177,7 @@ pub unsafe extern "C" fn zend_ast_create_1(
     if crate::zend_type_core::ptr_is_present(child.is_null()) {
         lineno = zend_ast_get_lineno(child);
     } else {
-        lineno = compiler_globals.zend_lineno as uint32_t;
+        lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     }
     (*ast).lineno = lineno;
     return ast;
@@ -1204,7 +1204,7 @@ pub unsafe extern "C" fn zend_ast_create_2(
     } else if crate::zend_type_core::ptr_is_present(child2.is_null()) {
         lineno = zend_ast_get_lineno(child2);
     } else {
-        lineno = compiler_globals.zend_lineno as uint32_t;
+        lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     }
     (*ast).lineno = lineno;
     return ast;
@@ -1237,7 +1237,7 @@ pub unsafe extern "C" fn zend_ast_create_3(
     } else if crate::zend_type_core::ptr_is_present(child3.is_null()) {
         lineno = zend_ast_get_lineno(child3);
     } else {
-        lineno = compiler_globals.zend_lineno as uint32_t;
+        lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     }
     (*ast).lineno = lineno;
     return ast;
@@ -1275,7 +1275,7 @@ pub unsafe fn zend_ast_create_4(
     } else if crate::zend_type_core::ptr_is_present(child4.is_null()) {
         lineno = zend_ast_get_lineno(child4);
     } else {
-        lineno = compiler_globals.zend_lineno as uint32_t;
+        lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     }
     (*ast).lineno = lineno;
     return ast;
@@ -1306,7 +1306,7 @@ pub unsafe fn zend_ast_create_va(
         i = i.wrapping_add(1);
     }
     if lineno == -(1 as ::core::ffi::c_int) as uint32_t {
-        lineno = compiler_globals.zend_lineno as uint32_t;
+        lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     }
     (*ast).lineno = lineno;
     return ast;
@@ -1338,7 +1338,7 @@ pub unsafe fn zend_ast_create_list_0(mut kind: zend_ast_kind) -> *mut zend_ast {
     list = ast as *mut zend_ast_list;
     (*list).kind = kind;
     (*list).attr = 0 as zend_ast_attr;
-    (*list).lineno = compiler_globals.zend_lineno as uint32_t;
+    (*list).lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     (*list).children = 0 as uint32_t;
     return ast;
 }
@@ -1360,11 +1360,11 @@ pub unsafe extern "C" fn zend_ast_create_list_1(
     *fresh16 = child;
     if crate::zend_type_core::ptr_is_present(child.is_null()) {
         lineno = zend_ast_get_lineno(child);
-        if lineno > compiler_globals.zend_lineno as uint32_t {
-            lineno = compiler_globals.zend_lineno as uint32_t;
+        if lineno > (*compiler_globals.as_ptr()).zend_lineno as uint32_t {
+            lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
         }
     } else {
-        lineno = compiler_globals.zend_lineno as uint32_t;
+        lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     }
     (*list).lineno = lineno;
     return ast;
@@ -1390,17 +1390,17 @@ pub unsafe fn zend_ast_create_list_2(
     *fresh18 = child2;
     if crate::zend_type_core::ptr_is_present(child1.is_null()) {
         lineno = zend_ast_get_lineno(child1);
-        if lineno > compiler_globals.zend_lineno as uint32_t {
-            lineno = compiler_globals.zend_lineno as uint32_t;
+        if lineno > (*compiler_globals.as_ptr()).zend_lineno as uint32_t {
+            lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
         }
     } else if crate::zend_type_core::ptr_is_present(child2.is_null()) {
         lineno = zend_ast_get_lineno(child2);
-        if lineno > compiler_globals.zend_lineno as uint32_t {
-            lineno = compiler_globals.zend_lineno as uint32_t;
+        if lineno > (*compiler_globals.as_ptr()).zend_lineno as uint32_t {
+            lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
         }
     } else {
         (*list).children = 0 as uint32_t;
-        lineno = compiler_globals.zend_lineno as uint32_t;
+        lineno = (*compiler_globals.as_ptr()).zend_lineno as uint32_t;
     }
     (*list).lineno = lineno;
     return ast;
@@ -2300,7 +2300,7 @@ pub unsafe fn zend_ast_evaluate_inner(
             }
         }
         777 => {
-            if compiler_globals.in_compilation {
+            if (*compiler_globals.as_ptr()).in_compilation {
                 return FAILURE;
             }
             let mut class_name_ast: *mut zend_ast = *(&raw mut (*ast).child as *mut *mut zend_ast)
@@ -2754,7 +2754,7 @@ pub unsafe fn zend_ast_evaluate_inner(
             return SUCCESS;
         }
         516 | 770 => {
-            if compiler_globals.in_compilation {
+            if (*compiler_globals.as_ptr()).in_compilation {
                 return FAILURE;
             }
             let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -2770,7 +2770,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                         & 1 as ::core::ffi::c_long as uintptr_t
                         != 0
                     {
-                        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                             .offset((*fcc_ast).fptr__ptr as intptr_t as isize)
                             as *mut *mut ::core::ffi::c_void)
                     } else {
@@ -2827,7 +2827,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                             != 0
                         {
                             let mut __p: *mut *mut ::core::ffi::c_void =
-                                (compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                ((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                     .offset((*fcc_ast).fptr__ptr as intptr_t as isize)
                                     as *mut *mut ::core::ffi::c_void;
                             *__p = fptr as *mut ::core::ffi::c_void;
@@ -2854,7 +2854,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                         & 1 as ::core::ffi::c_long as uintptr_t
                         != 0
                     {
-                        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                             .offset((*fcc_ast_0).fptr__ptr as intptr_t as isize)
                             as *mut *mut ::core::ffi::c_void)
                     } else {
@@ -2938,7 +2938,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                                 != 0
                             {
                                 let mut __p_0: *mut *mut ::core::ffi::c_void =
-                                    (compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                                    ((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                                         .offset((*fcc_ast_0).fptr__ptr as intptr_t as isize)
                                         as *mut *mut ::core::ffi::c_void;
                                 *__p_0 = fptr as *mut ::core::ffi::c_void;
@@ -2960,7 +2960,7 @@ pub unsafe fn zend_ast_evaluate_inner(
             return SUCCESS;
         }
         66 => {
-            if compiler_globals.in_compilation {
+            if (*compiler_globals.as_ptr()).in_compilation {
                 return FAILURE;
             }
             let mut func: *mut zend_function =

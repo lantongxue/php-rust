@@ -6014,9 +6014,9 @@ pub unsafe fn zend_file_cache_script_load_ex(
         _efree(filename as *mut ::core::ffi::c_void);
         return file_cache_validate_success_script.as_ptr();
     }
-    checkpoint = zend_arena_checkpoint(&mut *(compiler_globals.arena));
+    checkpoint = zend_arena_checkpoint(&mut *((*compiler_globals.as_ptr()).arena));
     mem = zend_arena_alloc(
-        &raw mut compiler_globals.arena,
+        &raw mut (*compiler_globals.as_ptr()).arena,
         info.mem_size
             .wrapping_add(info.str_size)
             .wrapping_add(64 as size_t),
@@ -6037,7 +6037,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
         if !accel_globals.accel_directives.file_cache_read_only {
             unlink(filename);
         }
-        zend_arena_release(&raw mut compiler_globals.arena, checkpoint);
+        zend_arena_release(&raw mut (*compiler_globals.as_ptr()).arena, checkpoint);
         _efree(filename as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<zend_persistent_script>();
     }
@@ -6068,7 +6068,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
         if !accel_globals.accel_directives.file_cache_read_only {
             unlink(filename);
         }
-        zend_arena_release(&raw mut compiler_globals.arena, checkpoint);
+        zend_arena_release(&raw mut (*compiler_globals.as_ptr()).arena, checkpoint);
         _efree(filename as *mut ::core::ffi::c_void);
         return ::core::ptr::null_mut::<zend_persistent_script>();
     }
@@ -6084,7 +6084,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
             script = zend_accel_hash_entry_data(bucket) as *mut zend_persistent_script;
             if !(*script).corrupted {
                 zend_shared_alloc_unlock();
-                zend_arena_release(&raw mut compiler_globals.arena, checkpoint);
+                zend_arena_release(&raw mut (*compiler_globals.as_ptr()).arena, checkpoint);
                 _efree(filename as *mut ::core::ffi::c_void);
                 return script;
             }
@@ -6107,7 +6107,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
             } else {
                 memcpy(buf, mem, info.mem_size);
                 zend_map_ptr_extend((*accel_shared_globals.get()).map_ptr_last);
-                orig_map_ptr_last = compiler_globals.map_ptr_last;
+                orig_map_ptr_last = (*compiler_globals.as_ptr()).map_ptr_last;
                 zend_accel_pending_ce_cache_begin();
                 current_block = 8062065914618164218;
             }
@@ -6150,18 +6150,18 @@ pub unsafe fn zend_file_cache_script_load_ex(
                 if !ok {
                     if cache_it {
                         zend_accel_pending_ce_cache_discard();
-                        compiler_globals.map_ptr_last = orig_map_ptr_last;
+                        (*compiler_globals.as_ptr()).map_ptr_last = orig_map_ptr_last;
                         zend_shared_alloc_unlock();
                         current_block = 8622135560606794815;
                     } else {
-                        zend_arena_release(&raw mut compiler_globals.arena, checkpoint);
+                        zend_arena_release(&raw mut (*compiler_globals.as_ptr()).arena, checkpoint);
                         _efree(filename as *mut ::core::ffi::c_void);
                         return ::core::ptr::null_mut::<zend_persistent_script>();
                     }
                 } else {
                     (*script).corrupted = false_0 != 0;
                     if cache_it {
-                        (*accel_shared_globals.get()).map_ptr_last = compiler_globals.map_ptr_last;
+                        (*accel_shared_globals.get()).map_ptr_last = (*compiler_globals.as_ptr()).map_ptr_last;
                         zend_accel_pending_ce_cache_commit();
                         (*script).dynamic_members.last_used = accel_globals.request_time;
                         zend_accel_hash_update(
@@ -6177,7 +6177,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
                                 as *const ::core::ffi::c_char,
                             &raw mut (*(*script).script.filename).val as *mut ::core::ffi::c_char,
                         );
-                        zend_arena_release(&raw mut compiler_globals.arena, checkpoint);
+                        zend_arena_release(&raw mut (*compiler_globals.as_ptr()).arena, checkpoint);
                     }
                     _efree(filename as *mut ::core::ffi::c_void);
                     return script;

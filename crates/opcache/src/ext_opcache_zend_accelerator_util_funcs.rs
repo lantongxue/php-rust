@@ -701,9 +701,9 @@ unsafe fn _zend_accel_function_hash_copy(
         15536258503615437297 => {
             function1 = (*p).val.value.ptr as *mut zend_function;
             function2 = (*t).value.ptr as *mut zend_function;
-            compiler_globals.in_compilation = true;
+            (*compiler_globals.as_ptr()).in_compilation = true;
             zend_set_compiled_filename((*function1).op_array.filename);
-            compiler_globals.zend_lineno = (*function1).op_array.line_start as ::core::ffi::c_int;
+            (*compiler_globals.as_ptr()).zend_lineno = (*function1).op_array.line_start as ::core::ffi::c_int;
             if (*function2).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION
                 && php_zend_type_core::value_is_positive((*function2).op_array.last)
             {
@@ -777,9 +777,9 @@ unsafe fn _zend_accel_class_hash_copy(
                     let mut ce1: *mut zend_class_entry =
                         (*p).val.value.ptr as *mut zend_class_entry;
                     if php_zend_type_core::flags_are_clear((*ce1).ce_flags, ZEND_ACC_ANON_CLASS as uint32_t) {
-                        compiler_globals.in_compilation = true;
+                        (*compiler_globals.as_ptr()).in_compilation = true;
                         zend_set_compiled_filename((*ce1).info.user.filename);
-                        compiler_globals.zend_lineno =
+                        (*compiler_globals.as_ptr()).zend_lineno =
                             (*ce1).info.user.line_start as ::core::ffi::c_int;
                         zend_class_redeclaration_error(
                             E_ERROR,
@@ -809,9 +809,9 @@ unsafe fn _zend_accel_class_hash_copy(
                             as usize)
                             .wrapping_div(
                                 ::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize
-                            ) < compiler_globals.map_ptr_last)
+                            ) < (*compiler_globals.as_ptr()).map_ptr_last)
                     {
-                        let ref mut fresh2 = *((compiler_globals.map_ptr_base
+                        let ref mut fresh2 = *(((*compiler_globals.as_ptr()).map_ptr_base
                             as *mut ::core::ffi::c_char)
                             .offset(zend_gc_refcount(&(*(*ce).name).gc) as isize)
                             as *mut *mut ::core::ffi::c_void
@@ -1188,10 +1188,10 @@ unsafe fn zend_accel_do_delayed_early_binding(
         0 as ::core::ffi::c_int,
         (*op_array).cache_size as size_t,
     );
-    let mut orig_compiled_filename: *mut zend_string = compiler_globals.compiled_filename;
-    let mut orig_in_compilation: bool = compiler_globals.in_compilation;
-    compiler_globals.compiled_filename = (*persistent_script).script.filename;
-    compiler_globals.in_compilation = true;
+    let mut orig_compiled_filename: *mut zend_string = (*compiler_globals.as_ptr()).compiled_filename;
+    let mut orig_in_compilation: bool = (*compiler_globals.as_ptr()).in_compilation;
+    (*compiler_globals.as_ptr()).compiled_filename = (*persistent_script).script.filename;
+    (*compiler_globals.as_ptr()).in_compilation = true;
     let mut i: uint32_t = 0 as uint32_t;
     while i < (*persistent_script).num_early_bindings {
         let mut early_binding: *mut zend_early_binding =
@@ -1266,8 +1266,8 @@ unsafe fn zend_accel_do_delayed_early_binding(
         }
         i = i.wrapping_add(1);
     }
-    compiler_globals.compiled_filename = orig_compiled_filename;
-    compiler_globals.in_compilation = orig_in_compilation;
+    (*compiler_globals.as_ptr()).compiled_filename = orig_compiled_filename;
+    (*compiler_globals.as_ptr()).in_compilation = orig_in_compilation;
 }
 pub unsafe fn zend_accel_load_script(
     mut persistent_script: *mut zend_persistent_script,
@@ -1345,7 +1345,7 @@ pub unsafe fn zend_accel_load_script(
     }) as *mut zend_op_array;
     *op_array = (*persistent_script).script.main_op_array;
     if (php_zend_type_core::value_is_nonzero(from_shared_memory)) {
-        if (*accel_shared_globals.get()).map_ptr_last > compiler_globals.map_ptr_last {
+        if (*accel_shared_globals.get()).map_ptr_last > (*compiler_globals.as_ptr()).map_ptr_last {
             zend_map_ptr_extend((*accel_shared_globals.get()).map_ptr_last);
         }
         if php_zend_type_core::value_is_nonzero((*persistent_script).compiler_halt_offset)
@@ -1378,12 +1378,12 @@ pub unsafe fn zend_accel_load_script(
             != 0
         {
             zend_accel_function_hash_copy(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 &raw mut (*persistent_script).script.function_table,
             );
         } else {
             zend_accel_function_hash_copy_notify(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 &raw mut (*persistent_script).script.function_table,
             );
         }
@@ -1391,12 +1391,12 @@ pub unsafe fn zend_accel_load_script(
     if zend_hash_num_elements(&(*persistent_script).script.class_table) > 0 as uint32_t {
         if !zend_observer_class_linked_observed.get() {
             zend_accel_class_hash_copy(
-                compiler_globals.class_table,
+                (*compiler_globals.as_ptr()).class_table,
                 &raw mut (*persistent_script).script.class_table,
             );
         } else {
             zend_accel_class_hash_copy_notify(
-                compiler_globals.class_table,
+                (*compiler_globals.as_ptr()).class_table,
                 &raw mut (*persistent_script).script.class_table,
             );
         }

@@ -764,7 +764,7 @@ unsafe fn userfilter_filter(
         u2: C2RustUnnamed { next: 0 },
     }; 4];
     let mut call_result: ::core::ffi::c_int = 0;
-    if compiler_globals.unclean_shutdown {
+    if (*compiler_globals.as_ptr()).unclean_shutdown {
         return ret as php_stream_filter_status_t;
     }
     let mut orig_no_fclose: uint32_t = (*stream).flags & PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;

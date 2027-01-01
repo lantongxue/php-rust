@@ -1172,7 +1172,7 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
     }
     if show_globals {
         zend_hash_apply(
-            compiler_globals.auto_globals,
+            (*compiler_globals.as_ptr()).auto_globals,
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn1<*mut zval, ::core::ffi::c_int>,
                 apply_func_t,

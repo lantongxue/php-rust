@@ -4069,11 +4069,11 @@ unsafe fn _class_exists_impl(
         ce = if false
             || ((zend_gc_refcount(&*(&(*name).gc)).wrapping_sub(1 as uint32_t) as usize)
                 .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                < compiler_globals.map_ptr_last) as ::core::ffi::c_int
+                < (*compiler_globals.as_ptr()).map_ptr_last) as ::core::ffi::c_int
                 as ::core::ffi::c_long
                 != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset(zend_gc_refcount(&*(&(*name).gc)) as isize)
                 as *mut *mut ::core::ffi::c_void as *mut *mut zend_class_entry)
         } else {
@@ -7755,7 +7755,7 @@ pub unsafe fn zif_get_extension_funcs(
     } else {
         array = false;
     }
-    let mut __ht: *const HashTable = compiler_globals.function_table;
+    let mut __ht: *const HashTable = (*compiler_globals.as_ptr()).function_table;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

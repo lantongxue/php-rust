@@ -26677,7 +26677,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_x509_check_private_key\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
@@ -26691,7 +26691,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_func_openssl_x509_free_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_x509_free\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26749,7 +26749,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkcs12_export_to_file\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
@@ -26763,7 +26763,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkcs12_export_to_file\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
@@ -26777,7 +26777,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkcs12_export\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26790,7 +26790,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkcs12_export\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26803,7 +26803,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkcs12_read\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26816,7 +26816,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_csr_sign\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26829,7 +26829,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_csr_new\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26842,7 +26842,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkey_export_to_file\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26855,7 +26855,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkey_export_to_file\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26868,7 +26868,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkey_export\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26881,7 +26881,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkey_export\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26894,7 +26894,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_func_openssl_pkey_free_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkey_free\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -26952,7 +26952,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     let mut attribute_Deprecated_func_openssl_free_key_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_free_key\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27001,7 +27001,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkey_get_private\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27014,7 +27014,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkey_get_private\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27027,7 +27027,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_get_privatekey\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27040,7 +27040,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_get_privatekey\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27053,7 +27053,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pbkdf2\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27066,7 +27066,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkcs7_sign\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27079,7 +27079,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkcs7_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27092,7 +27092,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkcs7_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27105,7 +27105,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_cms_sign\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27118,7 +27118,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_cms_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27131,7 +27131,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_cms_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27144,7 +27144,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_private_encrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27157,7 +27157,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_private_encrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27170,7 +27170,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_private_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27183,7 +27183,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_private_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27196,7 +27196,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_public_encrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27209,7 +27209,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_public_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27222,7 +27222,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_sign\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27235,7 +27235,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_seal\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27248,7 +27248,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_open\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27261,7 +27261,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_open\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27274,7 +27274,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_encrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27287,7 +27287,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_encrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27300,7 +27300,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_decrypt\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27313,7 +27313,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_dh_compute_key\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27326,7 +27326,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_pkey_derive\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -27339,7 +27339,7 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"openssl_spki_new\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),

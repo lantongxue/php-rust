@@ -1561,7 +1561,7 @@ unsafe fn xdebug_prefill_code_coverage(mut op_array: *mut zend_op_array) {
     {
         prefill_from_oparray((*op_array).filename, op_array);
     }
-    let mut __ht: *const HashTable = compiler_globals.function_table;
+    let mut __ht: *const HashTable = (*compiler_globals.as_ptr()).function_table;
     let mut _idx: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
         .wrapping_add(
@@ -1586,10 +1586,10 @@ unsafe fn xdebug_prefill_code_coverage(mut op_array: *mut zend_op_array) {
         }
         _idx = _idx.wrapping_sub(1);
     }
-    xdebug_globals.globals.coverage.prefill_function_count = (*compiler_globals
+    xdebug_globals.globals.coverage.prefill_function_count = (*compiler_globals.get()
         .function_table)
         .nNumUsed as size_t;
-    let mut __ht_0: *const HashTable = compiler_globals.class_table;
+    let mut __ht_0: *const HashTable = (*compiler_globals.as_ptr()).class_table;
     let mut _idx_0: uint32_t = (*__ht_0).nNumUsed;
     let mut _size_0: size_t = (::core::mem::size_of::<zval>() as size_t)
         .wrapping_add(
@@ -1616,7 +1616,7 @@ unsafe fn xdebug_prefill_code_coverage(mut op_array: *mut zend_op_array) {
         }
         _idx_0 = _idx_0.wrapping_sub(1);
     }
-    xdebug_globals.globals.coverage.prefill_class_count = (*compiler_globals.class_table)
+    xdebug_globals.globals.coverage.prefill_class_count = (*(*compiler_globals.as_ptr()).class_table)
         .nNumUsed as size_t;
 }
 pub unsafe fn xdebug_code_coverage_start_of_function(

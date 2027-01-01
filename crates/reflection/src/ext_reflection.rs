@@ -995,7 +995,7 @@ unsafe fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut Hash
         && php_zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
         if php_zend_type_core::ptr_is_present(mutable_data.is_null()) && php_zend_type_core::ptr_is_present((*mutable_data).constants_table.is_null()) {
@@ -1015,7 +1015,7 @@ unsafe fn zend_class_default_properties_table(
         && php_zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
         return (*mutable_data).default_properties_table;
@@ -2591,7 +2591,7 @@ unsafe fn _function_closure_string(
         & 1 as ::core::ffi::c_long as uintptr_t
         != 0
     {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*fptr).op_array.static_variables_ptr__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
     } else {
@@ -3329,7 +3329,7 @@ unsafe fn _extension_string(
     smart_str_free(&raw mut str_constants);
     let mut fptr: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut first: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-    let mut __ht_1: *const HashTable = compiler_globals.function_table;
+    let mut __ht_1: *const HashTable = (*compiler_globals.as_ptr()).function_table;
     let mut _p_1: *mut Bucket = (*__ht_1)
         .c2rust_unnamed
         .arData
@@ -4760,7 +4760,7 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getClosureUsedVariables(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ops).static_variables_ptr__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -5232,7 +5232,7 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getStaticVariables(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*fptr).op_array.static_variables_ptr__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -5244,7 +5244,7 @@ pub unsafe fn zim_ReflectionFunctionAbstract_getStaticVariables(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                let mut __p: *mut *mut ::core::ffi::c_void = (compiler_globals.map_ptr_base
+                let mut __p: *mut *mut ::core::ffi::c_void = ((*compiler_globals.as_ptr()).map_ptr_base
                     as *mut ::core::ffi::c_char)
                     .offset((*fptr).op_array.static_variables_ptr__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void;
@@ -9334,7 +9334,7 @@ pub unsafe fn zim_ReflectionClass_getStaticProperties(
         && ((if (*ce).static_members_table__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).static_members_table__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -9380,7 +9380,7 @@ pub unsafe fn zim_ReflectionClass_getStaticProperties(
                         & 1 as ::core::ffi::c_long as uintptr_t
                         != 0
                     {
-                        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                             .offset((*ce).static_members_table__ptr as intptr_t as isize)
                             as *mut *mut ::core::ffi::c_void)
                     } else {
@@ -13371,7 +13371,7 @@ pub unsafe fn zim_ReflectionClass_getTraitAliases(
                     j = 0 as uint32_t;
                     while j < (*ce).num_traits {
                         let mut trait_0: *mut zend_class_entry = zend_hash_find_ptr(
-                            compiler_globals.class_table,
+                            (*compiler_globals.as_ptr()).class_table,
                             (*(*ce).trait_names.offset(j as isize)).lc_name as *mut zend_string,
                         )
                             as *mut zend_class_entry;
@@ -17194,7 +17194,7 @@ pub unsafe fn zim_ReflectionExtension_getFunctions(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-    let mut __ht: *const HashTable = compiler_globals.function_table;
+    let mut __ht: *const HashTable = (*compiler_globals.as_ptr()).function_table;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

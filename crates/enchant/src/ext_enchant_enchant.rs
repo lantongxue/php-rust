@@ -4158,7 +4158,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_func_enchant_broker_free_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"enchant_broker_free\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -4216,7 +4216,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_broker_set_dict_path_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"enchant_broker_set_dict_path\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -4247,7 +4247,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_broker_get_dict_path_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"enchant_broker_get_dict_path\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -4278,7 +4278,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_broker_free_dict_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"enchant_broker_free_dict\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -4336,7 +4336,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_dict_add_to_personal_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"enchant_dict_add_to_personal\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -4393,7 +4393,7 @@ unsafe fn register_enchant_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     let mut attribute_Deprecated_func_enchant_dict_is_in_session_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"enchant_dict_is_in_session\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
                 .wrapping_sub(1 as size_t),

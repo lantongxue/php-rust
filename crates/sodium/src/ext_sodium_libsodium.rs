@@ -21321,7 +21321,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_aes256gcm_decrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 37]>() as size_t)
@@ -21335,7 +21335,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_aes256gcm_encrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 37]>() as size_t)
@@ -21349,7 +21349,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_aes256gcm_encrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 37]>() as size_t)
@@ -21363,7 +21363,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_chacha20poly1305_decrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 44]>() as size_t)
@@ -21377,7 +21377,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_chacha20poly1305_encrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 44]>() as size_t)
@@ -21391,7 +21391,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_chacha20poly1305_encrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 44]>() as size_t)
@@ -21405,7 +21405,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_chacha20poly1305_ietf_decrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 49]>() as size_t)
@@ -21419,7 +21419,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_chacha20poly1305_ietf_encrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 49]>() as size_t)
@@ -21433,7 +21433,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_chacha20poly1305_ietf_encrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 49]>() as size_t)
@@ -21447,7 +21447,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_xchacha20poly1305_ietf_decrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 50]>() as size_t)
@@ -21461,7 +21461,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_xchacha20poly1305_ietf_encrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 50]>() as size_t)
@@ -21475,7 +21475,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_aead_xchacha20poly1305_ietf_encrypt\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 50]>() as size_t)
@@ -21489,7 +21489,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_auth\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21502,7 +21502,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_auth_verify\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21515,7 +21515,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21528,7 +21528,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21541,7 +21541,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box_seed_keypair\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
@@ -21555,7 +21555,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box_keypair_from_secretkey_and_publickey\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 55]>() as size_t)
@@ -21569,7 +21569,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box_open\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21582,7 +21582,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box_publickey\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21595,7 +21595,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box_publickey_from_secretkey\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 43]>() as size_t)
@@ -21609,7 +21609,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box_seal\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 23]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21622,7 +21622,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box_seal_open\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21635,7 +21635,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_box_secretkey\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21648,7 +21648,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_kx_publickey\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21661,7 +21661,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_kx_secretkey\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21674,7 +21674,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_kx_seed_keypair\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
@@ -21688,7 +21688,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_kx_client_session_keys\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 37]>() as size_t)
@@ -21702,7 +21702,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_kx_server_session_keys\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 37]>() as size_t)
@@ -21716,7 +21716,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_generichash\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21729,7 +21729,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_generichash_init\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
@@ -21743,7 +21743,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_kdf_derive_from_key\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as size_t)
@@ -21757,7 +21757,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_pwhash\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21770,7 +21770,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_pwhash_str\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21783,7 +21783,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_pwhash_str_verify\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
@@ -21797,7 +21797,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_pwhash_scryptsalsa208sha256\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 42]>() as size_t)
@@ -21811,7 +21811,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_pwhash_scryptsalsa208sha256_str\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 46]>() as size_t)
@@ -21825,7 +21825,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_pwhash_scryptsalsa208sha256_str_verify\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 53]>() as size_t)
@@ -21839,7 +21839,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_secretbox\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21852,7 +21852,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_secretbox\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21865,7 +21865,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_secretbox_open\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21878,7 +21878,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_secretstream_xchacha20poly1305_init_push\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 55]>() as size_t)
@@ -21892,7 +21892,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_secretstream_xchacha20poly1305_push\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 50]>() as size_t)
@@ -21906,7 +21906,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_secretstream_xchacha20poly1305_init_pull\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 55]>() as size_t)
@@ -21920,7 +21920,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_shorthash\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21933,7 +21933,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_sign\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21946,7 +21946,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_sign_detached\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -21959,7 +21959,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_sign_ed25519_sk_to_curve25519\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 44]>() as size_t)
@@ -21973,7 +21973,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_sign_keypair_from_secretkey_and_publickey\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 56]>() as size_t)
@@ -21987,7 +21987,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_sign_publickey\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22000,7 +22000,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_sign_secretkey\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 29]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22013,7 +22013,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_sign_publickey_from_secretkey\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 44]>() as size_t)
@@ -22027,7 +22027,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_sign_seed_keypair\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t)
@@ -22041,7 +22041,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_stream\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22054,7 +22054,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_stream_xor\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22067,7 +22067,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_stream_xor\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22080,7 +22080,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_stream_xchacha20\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
@@ -22094,7 +22094,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_stream_xchacha20_xor\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 35]>() as size_t)
@@ -22108,7 +22108,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_stream_xchacha20_xor\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 35]>() as size_t)
@@ -22122,7 +22122,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_stream_xchacha20_xor_ic\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 38]>() as size_t)
@@ -22136,7 +22136,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_stream_xchacha20_xor_ic\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 38]>() as size_t)
@@ -22150,7 +22150,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_compare\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22163,7 +22163,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_compare\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22176,7 +22176,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_memcmp\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22189,7 +22189,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_memcmp\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22202,7 +22202,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_memzero\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22215,7 +22215,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_pad\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22228,7 +22228,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_unpad\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22241,7 +22241,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_bin2hex\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22254,7 +22254,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_hex2bin\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22267,7 +22267,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_bin2base64\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22280,7 +22280,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_base642bin\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -22293,7 +22293,7 @@ unsafe fn register_libsodium_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"sodium_crypto_scalarmult_base\0" as *const u8
                 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)

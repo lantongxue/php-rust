@@ -2061,7 +2061,7 @@ unsafe fn ct_eval_func_call(
     mut args: *mut *mut zval,
 ) -> zend_result {
     let mut func: *mut zend_function =
-        zend_hash_find_ptr(compiler_globals.function_table, name as *mut zend_string)
+        zend_hash_find_ptr((*compiler_globals.as_ptr()).function_table, name as *mut zend_string)
             as *mut zend_function;
     if crate::zend_type_core::ptr_is_absent(func.is_null()) || (*func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION {
         return FAILURE;

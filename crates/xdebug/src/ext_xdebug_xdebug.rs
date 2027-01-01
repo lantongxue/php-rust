@@ -3506,7 +3506,7 @@ pub unsafe fn zm_activate_xdebug(
         xdebug_tracing_rinit();
     }
     xdebug_init_auto_globals();
-    compiler_globals.compiler_options = compiler_globals.compiler_options
+    (*compiler_globals.as_ptr()).compiler_options = (*compiler_globals.as_ptr()).compiler_options
         | ZEND_COMPILE_EXTENDED_STMT as uint32_t;
     xdebug_base_rinit();
     return SUCCESS;

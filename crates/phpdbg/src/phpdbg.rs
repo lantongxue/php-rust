@@ -4111,7 +4111,7 @@ unsafe fn main_0(
                     }
                     cleaning = -(1 as ::core::ffi::c_int) as ::core::ffi::c_long;
                     if ext_stmt {
-                        compiler_globals.compiler_options
+                        (*compiler_globals.as_ptr()).compiler_options
                             |= ZEND_COMPILE_EXTENDED_INFO as uint32_t;
                     }
                     phpdbg_globals.flags = (phpdbg_globals.flags
@@ -4351,7 +4351,7 @@ unsafe fn main_0(
                                                     break;
                                                 }
                                             }
-                                            compiler_globals.unclean_shutdown = 0 as ::core::ffi::c_int
+                                            (*compiler_globals.as_ptr()).unclean_shutdown = 0 as ::core::ffi::c_int
                                                 != 0;
                                             phpdbg_interactive(
                                                 true,
@@ -4422,7 +4422,7 @@ unsafe fn main_0(
                 if php_zend_type_core::flags_are_clear(phpdbg_globals.flags as ::core::ffi::c_ulonglong, PHPDBG_IS_RUNNING)
                 {
                     is_exit = !phpdbg_globals.in_execution;
-                    compiler_globals.unclean_shutdown = is_exit as ::core::ffi::c_int
+                    (*compiler_globals.as_ptr()).unclean_shutdown = is_exit as ::core::ffi::c_int
                         != 0 || php_zend_type_core::value_is_nonzero(phpdbg_globals.unclean_eval as ::core::ffi::c_int);
                 }
                 if phpdbg_globals.flags as ::core::ffi::c_ulonglong

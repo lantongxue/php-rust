@@ -2808,7 +2808,7 @@ unsafe fn zend_allocate_mutable_data(
     let mut mutable_data: *mut zend_class_mutable_data =
         ::core::ptr::null_mut::<zend_class_mutable_data>();
     mutable_data = zend_arena_alloc(
-        &raw mut compiler_globals.arena,
+        &raw mut (*compiler_globals.as_ptr()).arena,
         ::core::mem::size_of::<zend_class_mutable_data>() as size_t,
     ) as *mut zend_class_mutable_data;
     memset(
@@ -2817,7 +2817,7 @@ unsafe fn zend_allocate_mutable_data(
         ::core::mem::size_of::<zend_class_mutable_data>() as size_t,
     );
     (*mutable_data).ce_flags = (*class_type).ce_flags;
-    let mut __p: *mut *mut ::core::ffi::c_void = (compiler_globals.map_ptr_base
+    let mut __p: *mut *mut ::core::ffi::c_void = ((*compiler_globals.as_ptr()).map_ptr_base
         as *mut ::core::ffi::c_char)
         .offset((*class_type).mutable_data__ptr as intptr_t as isize)
         as *mut *mut ::core::ffi::c_void;
@@ -2835,7 +2835,7 @@ pub unsafe extern "C" fn zend_separate_class_constants_table(
     let mut new_c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     constants_table = zend_arena_alloc(
-        &raw mut compiler_globals.arena,
+        &raw mut (*compiler_globals.as_ptr()).arena,
         ::core::mem::size_of::<HashTable>() as size_t,
     ) as *mut HashTable;
     _zend_hash_init(
@@ -2872,7 +2872,7 @@ pub unsafe extern "C" fn zend_separate_class_constants_table(
                     || crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags, ZEND_ACC_DEPRECATED as uint32_t)
                 {
                     new_c = zend_arena_alloc(
-                        &raw mut compiler_globals.arena,
+                        &raw mut (*compiler_globals.as_ptr()).arena,
                         ::core::mem::size_of::<zend_class_constant>() as size_t,
                     ) as *mut zend_class_constant;
                     memcpy(
@@ -2898,7 +2898,7 @@ pub unsafe extern "C" fn zend_separate_class_constants_table(
         }
         _p = _p.offset(1);
     }
-    mutable_data = *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+    mutable_data = *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
         .offset((*class_type).mutable_data__ptr as intptr_t as isize)
         as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
     if crate::zend_type_core::ptr_is_absent(mutable_data.is_null()) {
@@ -3025,7 +3025,7 @@ pub unsafe extern "C" fn zend_update_class_constants(
     }
     let mut uses_mutable_data: bool = crate::zend_type_core::ptr_is_present((*class_type).mutable_data__ptr.is_null());
     if uses_mutable_data {
-        mutable_data = *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        mutable_data = *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*class_type).mutable_data__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void)
             as *mut zend_class_mutable_data;
@@ -3123,7 +3123,7 @@ pub unsafe extern "C" fn zend_update_class_constants(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*class_type).static_members_table__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -3135,7 +3135,7 @@ pub unsafe extern "C" fn zend_update_class_constants(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*class_type).static_members_table__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -3153,7 +3153,7 @@ pub unsafe extern "C" fn zend_update_class_constants(
         default_properties_table = (*mutable_data).default_properties_table as *mut zval;
         if crate::zend_type_core::ptr_is_absent(default_properties_table.is_null()) {
             default_properties_table = zend_arena_alloc(
-                &raw mut compiler_globals.arena,
+                &raw mut (*compiler_globals.as_ptr()).arena,
                 (::core::mem::size_of::<zval>() as size_t)
                     .wrapping_mul((*class_type).default_properties_count as size_t),
             ) as *mut zval;
@@ -4798,7 +4798,7 @@ pub unsafe fn zend_collect_module_handlers() {
         }
         _p_0 = _p_0.offset(1);
     }
-    let mut __ht_1: *const HashTable = compiler_globals.class_table;
+    let mut __ht_1: *const HashTable = (*compiler_globals.as_ptr()).class_table;
     let mut _p_1: *mut Bucket = (*__ht_1)
         .c2rust_unnamed
         .arData
@@ -4832,7 +4832,7 @@ pub unsafe fn zend_collect_module_handlers() {
     let ref mut fresh33 = *class_cleanup_handlers.get().offset(class_count as isize);
     *fresh33 = ::core::ptr::null_mut::<zend_class_entry>();
     if crate::zend_type_core::value_is_nonzero(class_count) {
-        let mut __ht_2: *const HashTable = compiler_globals.class_table;
+        let mut __ht_2: *const HashTable = (*compiler_globals.as_ptr()).class_table;
         let mut _p_2: *mut Bucket = (*__ht_2)
             .c2rust_unnamed
             .arData
@@ -5608,7 +5608,7 @@ unsafe fn zend_normalize_internal_type(mut type_0: *mut zend_type) {
 unsafe fn fast_existing_class(
     name: *mut zend_string,
 ) -> *mut zend_class_entry {
-    if name.is_null() || compiler_globals.class_table.is_null() {
+    if name.is_null() || (*compiler_globals.as_ptr()).class_table.is_null() {
         return ::core::ptr::null_mut();
     }
     let len = (*name).len;
@@ -5621,7 +5621,7 @@ unsafe fn fast_existing_class(
             .to_ascii_lowercase();
     }
     zend_hash_str_find_ptr(
-        compiler_globals.class_table,
+        (*compiler_globals.as_ptr()).class_table,
         buf.as_ptr() as *const ::core::ffi::c_char,
         len,
     ) as *mut zend_class_entry
@@ -5654,7 +5654,7 @@ pub unsafe extern "C" fn zend_register_functions(
         error_type = E_WARNING;
     }
     if crate::zend_type_core::ptr_is_absent(target_function_table.is_null()) {
-        target_function_table = compiler_globals.function_table;
+        target_function_table = (*compiler_globals.as_ptr()).function_table;
     }
     (*internal_function).type_0 = ZEND_INTERNAL_FUNCTION as uint8_t;
     (*internal_function).module = executor_globals.current_module;
@@ -5702,7 +5702,7 @@ pub unsafe extern "C" fn zend_register_functions(
         }
         if executor_globals.active {
             (*internal_function).run_time_cache__ptr = zend_arena_calloc(
-                &raw mut compiler_globals.arena,
+                &raw mut (*compiler_globals.as_ptr()).arena,
                 1 as size_t,
                 zend_internal_run_time_cache_reserved_size(),
             )
@@ -6167,7 +6167,7 @@ pub unsafe fn zend_unregister_functions(
     let mut lowercase_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut fname_len: size_t = 0;
     if crate::zend_type_core::ptr_is_absent(target_function_table.is_null()) {
-        target_function_table = compiler_globals.function_table;
+        target_function_table = (*compiler_globals.as_ptr()).function_table;
     }
     while crate::zend_type_core::ptr_is_present((*ptr).fname.is_null()) {
         if count != -(1 as ::core::ffi::c_int) && i >= count {
@@ -6239,7 +6239,7 @@ unsafe fn clean_module_function(
 }
 unsafe fn clean_module_functions(mut module: *mut zend_module_entry) {
     zend_hash_apply_with_argument(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         Some(
             clean_module_function
                ,
@@ -6613,9 +6613,9 @@ unsafe fn do_register_internal_class(
         && (zend_gc_refcount(&*(&(*(*class_entry).name).gc))
             .wrapping_sub(1 as uint32_t) as usize)
             .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-            < compiler_globals.map_ptr_last
+            < (*compiler_globals.as_ptr()).map_ptr_last
     {
-        *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+        *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
             .offset(zend_gc_refcount(&*(&(*(*class_entry).name).gc)) as isize)
             as *mut *mut ::core::ffi::c_void as *mut *mut zend_class_entry) = class_entry;
     }
@@ -6643,7 +6643,7 @@ unsafe fn do_register_internal_class(
         lowercase_name as *mut zend_string,
     ) as *mut zend_string;
     zend_hash_update_ptr(
-        compiler_globals.class_table,
+        (*compiler_globals.as_ptr()).class_table,
         lowercase_name as *mut zend_string,
         class_entry as *mut ::core::ffi::c_void,
     );
@@ -6759,7 +6759,7 @@ pub unsafe extern "C" fn zend_register_class_alias_ex(
         }
         let start = if buf.first() == Some(&b'\\') { 1 } else { 0 };
         if !zend_hash_str_find_ptr(
-            compiler_globals.class_table,
+            (*compiler_globals.as_ptr()).class_table,
             buf.as_ptr().add(start) as *const ::core::ffi::c_char,
             name_len - start,
         )
@@ -6807,7 +6807,7 @@ pub unsafe extern "C" fn zend_register_class_alias_ex(
     zv.value.ptr = ce as *mut ::core::ffi::c_void;
     zv.u1.type_info = IS_ALIAS_PTR as uint32_t;
     ret = zend_hash_add(
-        compiler_globals.class_table,
+        (*compiler_globals.as_ptr()).class_table,
         lcname as *mut zend_string,
         &raw mut zv,
     ) as *mut zval;
@@ -6852,7 +6852,7 @@ unsafe fn zend_disable_function(
         return;
     }
     zend_hash_str_del(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         function_name,
         function_name_length,
     );
@@ -6882,7 +6882,7 @@ pub unsafe fn zend_disable_functions(mut function_list: *const ::core::ffi::c_ch
     if crate::zend_type_core::ptr_is_present(s.is_null()) {
         zend_disable_function(s, e.offset_from(s) as ::core::ffi::c_long as size_t);
     }
-    zend_hash_rehash(compiler_globals.function_table);
+    zend_hash_rehash((*compiler_globals.as_ptr()).function_table);
 }
 #[inline(always)]
 unsafe fn get_scope(mut frame: *mut zend_execute_data) -> *mut zend_class_entry {
@@ -8188,11 +8188,11 @@ unsafe fn zend_is_callable_check_func(
             && !(if false
                 || ((zend_gc_refcount(&*(&(*cname).gc)).wrapping_sub(1 as uint32_t) as usize)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                    < compiler_globals.map_ptr_last) as ::core::ffi::c_int
+                    < (*compiler_globals.as_ptr()).map_ptr_last) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset(zend_gc_refcount(&*(&(*cname).gc)) as isize)
                     as *mut *mut ::core::ffi::c_void
                     as *mut *mut zend_class_entry)
@@ -8204,11 +8204,11 @@ unsafe fn zend_is_callable_check_func(
             (*fcc).calling_scope = if false
                 || ((zend_gc_refcount(&*(&(*cname).gc)).wrapping_sub(1 as uint32_t) as usize)
                     .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                    < compiler_globals.map_ptr_last) as ::core::ffi::c_int
+                    < (*compiler_globals.as_ptr()).map_ptr_last) as ::core::ffi::c_int
                     as ::core::ffi::c_long
                     != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset(zend_gc_refcount(&*(&(*cname).gc)) as isize)
                     as *mut *mut ::core::ffi::c_void
                     as *mut *mut zend_class_entry)
@@ -8951,7 +8951,7 @@ pub unsafe extern "C" fn zend_declare_typed_property(
         }) as *mut zend_property_info;
     } else {
         property_info = zend_arena_alloc(
-            &raw mut compiler_globals.arena,
+            &raw mut (*compiler_globals.as_ptr()).arena,
             ::core::mem::size_of::<zend_property_info>() as size_t,
         ) as *mut zend_property_info;
         if zval_get_type(property) as ::core::ffi::c_int == IS_CONSTANT_AST {
@@ -9636,7 +9636,7 @@ pub unsafe extern "C" fn zend_declare_typed_class_constant(
         type_0.type_mask & _ZEND_TYPE_MAY_BE_MASK as uint32_t != MAY_BE_ANY as uint32_t;
     } else {
         c = zend_arena_alloc(
-            &raw mut compiler_globals.arena,
+            &raw mut (*compiler_globals.as_ptr()).arena,
             ::core::mem::size_of::<zend_class_constant>() as size_t,
         ) as *mut zend_class_constant;
     }
@@ -10201,8 +10201,8 @@ unsafe fn get_default_via_ast(
     let mut const_expr_ast_ptr: *mut *mut zend_ast =
         (&raw mut (*statement_list).child as *mut *mut zend_ast)
             .offset(0 as ::core::ffi::c_int as isize) as *mut *mut zend_ast;
-    let mut original_ast_arena: *mut zend_arena = compiler_globals.ast_arena;
-    let mut original_compiler_options: uint32_t = compiler_globals.compiler_options;
+    let mut original_ast_arena: *mut zend_arena = (*compiler_globals.as_ptr()).ast_arena;
+    let mut original_compiler_options: uint32_t = (*compiler_globals.as_ptr()).compiler_options;
     let mut original_file_context: zend_file_context = _zend_file_context {
         declarables: _zend_declarables { ticks: 0 },
         current_namespace: ::core::ptr::null::<zend_string>() as *mut zend_string,
@@ -10236,14 +10236,14 @@ unsafe fn get_default_via_ast(
             pDestructor: None,
         },
     };
-    compiler_globals.ast_arena = ast_arena;
-    compiler_globals.compiler_options |= (ZEND_COMPILE_NO_CONSTANT_SUBSTITUTION
+    (*compiler_globals.as_ptr()).ast_arena = ast_arena;
+    (*compiler_globals.as_ptr()).compiler_options |= (ZEND_COMPILE_NO_CONSTANT_SUBSTITUTION
         | ZEND_COMPILE_NO_PERSISTENT_CONSTANT_SUBSTITUTION)
         as uint32_t;
     zend_file_context_begin(&raw mut original_file_context);
     zend_const_expr_to_zval(default_value_zval, const_expr_ast_ptr, true_0 != 0);
-    compiler_globals.ast_arena = original_ast_arena;
-    compiler_globals.compiler_options = original_compiler_options;
+    (*compiler_globals.as_ptr()).ast_arena = original_ast_arena;
+    (*compiler_globals.as_ptr()).compiler_options = original_compiler_options;
     zend_file_context_end(&raw mut original_file_context);
     zend_ast_destroy(ast);
     zend_arena_destroy(ast_arena);

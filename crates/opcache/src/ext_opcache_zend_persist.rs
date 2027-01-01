@@ -2975,9 +2975,9 @@ pub unsafe fn zend_persist_class_entry(
                     || ((zend_gc_refcount(&(*(*ce).name).gc).wrapping_sub(1 as uint32_t)
                         as usize)
                         .wrapping_div(::core::mem::size_of::<*mut ::core::ffi::c_void>() as usize)
-                        < compiler_globals.map_ptr_last)
+                        < (*compiler_globals.as_ptr()).map_ptr_last)
                 {
-                    let ref mut fresh21 = *((compiler_globals.map_ptr_base
+                    let ref mut fresh21 = *(((*compiler_globals.as_ptr()).map_ptr_base
                         as *mut ::core::ffi::c_char)
                         .offset(zend_gc_refcount(&(*(*ce).name).gc) as isize)
                         as *mut *mut ::core::ffi::c_void
@@ -5691,7 +5691,7 @@ pub unsafe fn zend_accel_script_persist(
     (*script).early_bindings =
         zend_persist_early_bindings((*script).num_early_bindings, (*script).early_bindings);
     if php_zend_type_core::value_is_nonzero(for_shm) {
-        (*accel_shared_globals.get()).map_ptr_last = compiler_globals.map_ptr_last;
+        (*accel_shared_globals.get()).map_ptr_last = (*compiler_globals.as_ptr()).map_ptr_last;
         (*accel_shared_globals.get()).map_ptr_static_last = zend_map_ptr_static_last.get();
         zend_accel_pending_ce_cache_commit();
     }

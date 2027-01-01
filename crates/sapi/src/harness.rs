@@ -1673,7 +1673,7 @@ unsafe fn destroy_user_entries_above_snapshot() {
     // Functions: user op_arrays only (internal = dl() temporary
     // or a re-registered handler, not ours to free).
     {
-        let ht = c::compiler_globals.function_table as *mut h::HashTable;
+        let ht = (*c::compiler_globals.as_ptr()).function_table as *mut h::HashTable;
         if !ht.is_null() && !(*ht).c2rust_unnamed.arData.is_null() {
             let mut idx = (*ht).nNumUsed;
             while idx > fn_used {
@@ -1713,7 +1713,7 @@ unsafe fn destroy_user_entries_above_snapshot() {
     // their map_ptr slots, so a second visit is a no-op, and
     // destroy_zend_class is refcounted per bucket like C.
     {
-        let ht = c::compiler_globals.class_table as *mut h::HashTable;
+        let ht = (*c::compiler_globals.as_ptr()).class_table as *mut h::HashTable;
         if !ht.is_null() && !(*ht).c2rust_unnamed.arData.is_null() {
             let used = (*ht).nNumUsed;
             for idx in (0..used).rev() {
@@ -1851,16 +1851,16 @@ unsafe fn capture_registration_snapshot() {
     }
     *slot = Some(RegistrationSnapshot {
         function_table: snapshot_table(
-            c::compiler_globals.function_table as *mut h::HashTable,
+            (*c::compiler_globals.as_ptr()).function_table as *mut h::HashTable,
         ),
         class_table: snapshot_table(
-            c::compiler_globals.class_table as *mut h::HashTable,
+            (*c::compiler_globals.as_ptr()).class_table as *mut h::HashTable,
         ),
         constants: snapshot_table(
             ea::executor_globals.zend_constants as *mut h::HashTable,
         ),
         auto_globals: snapshot_table(
-            c::compiler_globals.auto_globals as *mut h::HashTable,
+            (*c::compiler_globals.as_ptr()).auto_globals as *mut h::HashTable,
         ),
     });
 }
@@ -1881,11 +1881,11 @@ unsafe fn restore_registration_snapshot() -> bool {
     restore_table(&snap.class_table);
     restore_table(&snap.constants);
     restore_table(&snap.auto_globals);
-    c::compiler_globals.function_table =
+    (*c::compiler_globals.as_ptr()).function_table =
         snap.function_table.table as *mut c::_zend_array;
-    c::compiler_globals.class_table =
+    (*c::compiler_globals.as_ptr()).class_table =
         snap.class_table.table as *mut c::_zend_array;
-    c::compiler_globals.auto_globals =
+    (*c::compiler_globals.as_ptr()).auto_globals =
         snap.auto_globals.table as *mut c::_zend_array;
     ea::executor_globals.zend_constants =
         snap.constants.table as *mut ea::HashTable;
@@ -2144,10 +2144,10 @@ pub unsafe fn request_startup() {
     // base, exactly where the previous request's user-class
     // slots are truncated away.
     let map_ptr_base = *MAP_PTR_LAST_BASE.lock().unwrap();
-    c::compiler_globals.map_ptr_last = map_ptr_base;
-    if crate::zend_type_core::value_is_nonzero(map_ptr_base) && crate::zend_type_core::ptr_is_present(c::compiler_globals.map_ptr_real_base.is_null()) {
+    (*c::compiler_globals.as_ptr()).map_ptr_last = map_ptr_base;
+    if crate::zend_type_core::value_is_nonzero(map_ptr_base) && crate::zend_type_core::ptr_is_present((*c::compiler_globals.as_ptr()).map_ptr_real_base.is_null()) {
         std::ptr::write_bytes(
-            (c::compiler_globals.map_ptr_real_base as *mut *mut std::ffi::c_void)
+            ((*c::compiler_globals.as_ptr()).map_ptr_real_base as *mut *mut std::ffi::c_void)
                 .add(z::zend_map_ptr_static_size.get()),
             0u8,
             map_ptr_base,
@@ -2174,9 +2174,9 @@ pub unsafe fn request_startup() {
         h::_zend_hash_init(ct, 64, None, true);
         let ag = libc::malloc(std::mem::size_of::<h::HashTable>()) as *mut h::HashTable;
         h::_zend_hash_init(ag, 8, None, true);
-        c::compiler_globals.function_table = ft as *mut c::_zend_array;
-        c::compiler_globals.class_table = ct as *mut c::_zend_array;
-        c::compiler_globals.auto_globals = ag as *mut c::_zend_array;
+        (*c::compiler_globals.as_ptr()).function_table = ft as *mut c::_zend_array;
+        (*c::compiler_globals.as_ptr()).class_table = ct as *mut c::_zend_array;
+        (*c::compiler_globals.as_ptr()).auto_globals = ag as *mut c::_zend_array;
     }
     // Mirror php_module_startup (main/main.c:2268): init the observer
     // lists and set both observer extensions to -1. Without this the
@@ -7493,10 +7493,10 @@ pub unsafe fn request_startup() {
         // Later requests re-register internal functions with the
         // reserved size already non-zero, so their arena slots
         // are real and this Once does not run again.
-        if crate::zend_type_core::ptr_is_present(c::compiler_globals.internal_run_time_cache.is_null()) {
+        if crate::zend_type_core::ptr_is_present((*c::compiler_globals.as_ptr()).internal_run_time_cache.is_null()) {
             let rt_size = ze::zend_internal_run_time_cache_reserved_size();
-            let mut ptr = c::compiler_globals.internal_run_time_cache as *mut u8;
-            let end = ptr.add(c::compiler_globals.internal_run_time_cache_size as usize);
+            let mut ptr = (*c::compiler_globals.as_ptr()).internal_run_time_cache as *mut u8;
+            let end = ptr.add((*c::compiler_globals.as_ptr()).internal_run_time_cache_size as usize);
             let mut assign = |table: *mut h::HashTable, ptr: &mut *mut u8| {
                 if crate::zend_type_core::ptr_is_absent(table.is_null()) || crate::zend_type_core::ptr_is_absent((*table).c2rust_unnamed.arData.is_null()) {
                     return;
@@ -7516,11 +7516,11 @@ pub unsafe fn request_startup() {
                 }
             };
             assign(
-                std::mem::transmute(c::compiler_globals.function_table),
+                std::mem::transmute((*c::compiler_globals.as_ptr()).function_table),
                 &mut ptr,
             );
             let classes: *mut h::HashTable =
-                std::mem::transmute(c::compiler_globals.class_table);
+                std::mem::transmute((*c::compiler_globals.as_ptr()).class_table);
             if crate::zend_type_core::ptr_is_present(classes.is_null()) && crate::zend_type_core::ptr_is_present((*classes).c2rust_unnamed.arData.is_null()) {
                 for i in 0..(*classes).nNumUsed as isize {
                     let bucket = (*classes).c2rust_unnamed.arData.offset(i);
@@ -7705,15 +7705,15 @@ pub unsafe fn request_startup() {
                 c::init_compiler();
                 ea::init_executor();
                 s::startup_scanner();
-                if c::compiler_globals.map_ptr_last != 0
-                    && crate::zend_type_core::ptr_is_present(c::compiler_globals.map_ptr_real_base.is_null())
+                if (*c::compiler_globals.as_ptr()).map_ptr_last != 0
+                    && crate::zend_type_core::ptr_is_present((*c::compiler_globals.as_ptr()).map_ptr_real_base.is_null())
                 {
                     std::ptr::write_bytes(
-                        (c::compiler_globals.map_ptr_real_base
+                        ((*c::compiler_globals.as_ptr()).map_ptr_real_base
                             as *mut *mut std::ffi::c_void)
                             .add(z::zend_map_ptr_static_size.get()),
                         0u8,
-                        c::compiler_globals.map_ptr_last,
+                        (*c::compiler_globals.as_ptr()).map_ptr_last,
                     );
                 }
                 ze::zend_reset_internal_run_time_cache();
@@ -7724,9 +7724,9 @@ pub unsafe fn request_startup() {
                 // alias the harness's init_executor established
                 // (see the preloading arm above).
                 ea::executor_globals.function_table =
-                    std::mem::transmute(c::compiler_globals.function_table);
+                    std::mem::transmute((*c::compiler_globals.as_ptr()).function_table);
                 ea::executor_globals.class_table =
-                    std::mem::transmute(c::compiler_globals.class_table);
+                    std::mem::transmute((*c::compiler_globals.as_ptr()).class_table);
             }
         }
     });
@@ -7863,7 +7863,7 @@ pub unsafe fn request_startup() {
     {
         let mut base = MAP_PTR_LAST_BASE.lock().unwrap();
         if *base == 0 {
-            *base = c::compiler_globals.map_ptr_last;
+            *base = (*c::compiler_globals.as_ptr()).map_ptr_last;
             z::php_harness_post_startup_map_ptr(*base);
         }
     }
@@ -9171,7 +9171,7 @@ unsafe fn cli_error_cb(
             zend_objects_store_mark_destructed(
                 &raw mut ea::executor_globals.objects_store,
             );
-            if c::compiler_globals.in_compilation
+            if (*c::compiler_globals.as_ptr()).in_compilation
                 && (type_ == z::E_COMPILE_ERROR || type_ == z::E_PARSE)
             {
                 c::shutdown_compiler();
@@ -11305,7 +11305,7 @@ unsafe fn run_script_inner(
     // and NOT server mode. Assigned per request, not just set:
     // lib tests share one process, and a server-mode request
     // must see it cleared again.
-    c::compiler_globals.skip_shebang = if CGI_MODE
+    (*c::compiler_globals.as_ptr()).skip_shebang = if CGI_MODE
         .load(std::sync::atomic::Ordering::SeqCst)
     {
         // Round 547: CGI gates the shebang skip on
@@ -12132,7 +12132,7 @@ unsafe fn run_script_inner(
     // router's served script drops its shebang too.
     let is_router = decline.is_some();
     if is_router {
-        c::compiler_globals.skip_shebang = true;
+        (*c::compiler_globals.as_ptr()).skip_shebang = true;
     }
     let (forced, declined) = if resolve_filename || stdin_bytes.is_some() {
         execute_file_script(
@@ -12792,8 +12792,8 @@ unsafe fn request_tail() {
         // leak-by-design lifecycle. CG(arena) is nulled so a
         // second tail cannot double-free; init_compiler
         // re-creates it next request.
-        let mut arena = c::compiler_globals.arena;
-        c::compiler_globals.arena = std::ptr::null_mut();
+        let mut arena = (*c::compiler_globals.as_ptr()).arena;
+        (*c::compiler_globals.as_ptr()).arena = std::ptr::null_mut();
         while crate::zend_type_core::ptr_is_present(arena.is_null()) {
             let prev = (*arena).prev;
             crate::zend_alloc::_efree(arena as *mut std::ffi::c_void);

@@ -7446,7 +7446,7 @@ pub unsafe fn phar_compile_file(
         == 0 as ::core::ffi::c_int
     {
         failed = 0 as ::core::ffi::c_int;
-        compiler_globals.zend_lineno = 0 as ::core::ffi::c_int;
+        (*compiler_globals.as_ptr()).zend_lineno = 0 as ::core::ffi::c_int;
         res = phar_orig_compile_file.get()
             .expect("non-null function pointer")(file_handle, type_0);
     } else {

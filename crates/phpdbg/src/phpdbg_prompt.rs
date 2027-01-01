@@ -2326,7 +2326,7 @@ pub unsafe fn phpdbg_compile() -> ::core::ffi::c_int {
         && zend_stream_fixup((&raw mut fh) as *mut _, &raw mut buf, &raw mut len)
             as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
-        compiler_globals.skip_shebang = true;
+        (*compiler_globals.as_ptr()).skip_shebang = true;
         phpdbg_globals.ops = zend_compile_file
             .expect("non-null function pointer")(&raw mut fh, ZEND_INCLUDE);
         zend_destroy_file_handle((&raw mut fh) as *mut _);
@@ -3498,7 +3498,7 @@ pub unsafe fn phpdbg_do_ev(
         phpdbg_globals.flags = (phpdbg_globals.flags as ::core::ffi::c_ulonglong
             | PHPDBG_IS_STEPPING) as uint64_t;
     }
-    compiler_globals.unclean_shutdown = false;
+    (*compiler_globals.as_ptr()).unclean_shutdown = false;
     php_output_deactivate();
     *output_globals_ptr = original_output_globals;
     return SUCCESS as ::core::ffi::c_int;

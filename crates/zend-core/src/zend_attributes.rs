@@ -1131,7 +1131,7 @@ unsafe fn validate_nodiscard(
     mut target: uint32_t,
     mut scope: *mut zend_class_entry,
 ) -> *mut zend_string {
-    let mut prop_info_name: *const zend_string = compiler_globals.context.active_property_info_name;
+    let mut prop_info_name: *const zend_string = (*compiler_globals.as_ptr()).context.active_property_info_name;
     if crate::zend_type_core::nodiscard_rejected(crate::zend_type_core::ptr_is_present(prop_info_name.is_null())) {
         return zend_string_init(
             crate::zend_type_core::nodiscard_format().as_ptr()
@@ -1143,7 +1143,7 @@ unsafe fn validate_nodiscard(
             false,
         ) as *mut zend_string;
     }
-    let mut op_array: *mut zend_op_array = compiler_globals.active_op_array;
+    let mut op_array: *mut zend_op_array = (*compiler_globals.as_ptr()).active_op_array;
     (*op_array).fn_flags |= crate::zend_type_core::nodiscard_flag();
     return ::core::ptr::null_mut::<zend_string>();
 }

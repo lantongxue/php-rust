@@ -5664,7 +5664,7 @@ unsafe fn main_0(
                     return FPM_EXIT_SOFTWARE;
                 }
                 if php_zend_type_core::value_is_nonzero(use_extended_info) {
-                    compiler_globals.compiler_options
+                    (*compiler_globals.as_ptr()).compiler_options
                         |= ZEND_COMPILE_EXTENDED_INFO as uint32_t;
                 }
                 ret = fpm_init(

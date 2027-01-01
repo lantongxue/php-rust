@@ -14753,7 +14753,7 @@ unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_func_odbc_result_all_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"odbc_result_all\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -14784,7 +14784,7 @@ unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"odbc_connect\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -14797,7 +14797,7 @@ unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
     );
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"odbc_pconnect\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                 .wrapping_sub(1 as size_t),

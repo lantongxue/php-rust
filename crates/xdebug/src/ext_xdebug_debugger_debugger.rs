@@ -2294,7 +2294,7 @@ pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
         return;
     }
     file_function_lines_list = get_file_function_line_list((*op_array).filename);
-    let mut __ht: *const HashTable = compiler_globals.function_table;
+    let mut __ht: *const HashTable = (*compiler_globals.as_ptr()).function_table;
     let mut _idx: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
         .wrapping_add(
@@ -2326,9 +2326,9 @@ pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
         }
         _idx = _idx.wrapping_sub(1);
     }
-    xdebug_globals.globals.debugger.function_count = (*compiler_globals.function_table)
+    xdebug_globals.globals.debugger.function_count = (*(*compiler_globals.as_ptr()).function_table)
         .nNumUsed as size_t;
-    let mut __ht_0: *const HashTable = compiler_globals.class_table;
+    let mut __ht_0: *const HashTable = (*compiler_globals.as_ptr()).class_table;
     let mut _idx_0: uint32_t = (*__ht_0).nNumUsed;
     let mut _size_0: size_t = (::core::mem::size_of::<zval>() as size_t)
         .wrapping_add(
@@ -2361,7 +2361,7 @@ pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
         }
         _idx_0 = _idx_0.wrapping_sub(1);
     }
-    xdebug_globals.globals.debugger.class_count = (*compiler_globals.class_table)
+    xdebug_globals.globals.debugger.class_count = (*(*compiler_globals.as_ptr()).class_table)
         .nNumUsed as size_t;
     add_function_to_lines_list(file_function_lines_list, op_array);
     if !xdebug_globals.globals.debugger.remote_connection_enabled {

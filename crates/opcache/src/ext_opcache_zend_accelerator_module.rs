@@ -2895,7 +2895,7 @@ pub unsafe fn zend_accel_override_file_functions() {
             return;
         }
         old_function = zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"file_exists\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -2915,7 +2915,7 @@ pub unsafe fn zend_accel_override_file_functions() {
             }
         }
         old_function = zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"is_file\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -2935,7 +2935,7 @@ pub unsafe fn zend_accel_override_file_functions() {
             }
         }
         old_function = zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"is_readable\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -4429,9 +4429,9 @@ pub unsafe fn zif_opcache_compile_file(
     }
     zend_stream_init_filename_ex((&raw mut handle) as *mut _, script_name as *mut zend_string);
     orig_execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
-    orig_compiler_options = compiler_globals.compiler_options as uint32_t;
-    compiler_globals.compiler_options |= ZEND_COMPILE_WITHOUT_EXECUTION as uint32_t;
-    if php_zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
+    orig_compiler_options = (*compiler_globals.as_ptr()).compiler_options as uint32_t;
+    (*compiler_globals.as_ptr()).compiler_options |= ZEND_COMPILE_WITHOUT_EXECUTION as uint32_t;
+    if php_zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_PRELOAD as uint32_t) {
         op_array = persistent_compile_file(&raw mut handle, ZEND_INCLUDE);
     } else {
         let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;
@@ -4459,7 +4459,7 @@ pub unsafe fn zif_opcache_compile_file(
         }
         executor_globals.bailout = __orig_bailout;
     }
-    compiler_globals.compiler_options = orig_compiler_options as uint32_t;
+    (*compiler_globals.as_ptr()).compiler_options = orig_compiler_options as uint32_t;
     if php_zend_type_core::ptr_is_present(op_array.is_null()) {
         destroy_op_array(op_array);
         _efree(op_array as *mut ::core::ffi::c_void);

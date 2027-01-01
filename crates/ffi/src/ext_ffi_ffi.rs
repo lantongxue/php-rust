@@ -9357,7 +9357,7 @@ unsafe fn zend_ffi_validate_api_restriction(
         if php_zend_type_core::value_is_nonzero(ffi_globals.is_cli as ::core::ffi::c_int)
             || php_zend_type_core::ptr_is_present((*execute_data).prev_execute_data.is_null())
                 && php_zend_type_core::flags_any_set((*(*(*execute_data).prev_execute_data).func).common.fn_flags, ZEND_ACC_PRELOADED as uint32_t)
-            || php_zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD as uint32_t)
+            || php_zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_PRELOAD as uint32_t)
         {
             return true;
         }
@@ -10845,7 +10845,7 @@ pub unsafe fn zim_FFI_load(
         }
         return;
     }
-    if php_zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD_IN_CHILD as uint32_t)
+    if php_zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_PRELOAD_IN_CHILD as uint32_t)
     {
         zend_throw_error(
             zend_ffi_exception_ce.get() as *mut zend_class_entry,
@@ -10856,7 +10856,7 @@ pub unsafe fn zim_FFI_load(
     }
     ffi = zend_ffi_load(
         &raw mut (*fn_0).val as *mut ::core::ffi::c_char,
-        php_zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_PRELOAD as uint32_t),
+        php_zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_PRELOAD as uint32_t),
     );
     if php_zend_type_core::ptr_is_present(ffi.is_null()) {
         let mut __z_0: *mut zval = return_value;

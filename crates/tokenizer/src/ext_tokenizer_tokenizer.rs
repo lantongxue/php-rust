@@ -1839,7 +1839,7 @@ unsafe fn tokenize(
                             .offset_from(language_scanner_globals.yy_cursor)
                             as ::core::ffi::c_long as size_t,
                         token_line
-                            + compiler_globals.increment_lineno as ::core::ffi::c_int,
+                            + (*compiler_globals.as_ptr()).increment_lineno as ::core::ffi::c_int,
                         token_class,
                         &raw mut interned_strings,
                     ) {
@@ -1851,11 +1851,11 @@ unsafe fn tokenize(
             } else if token_type == T_HALT_COMPILER as ::core::ffi::c_int {
                 need_tokens = 3 as ::core::ffi::c_int;
             }
-            if compiler_globals.increment_lineno {
-                compiler_globals.zend_lineno += 1;
-                compiler_globals.increment_lineno = false;
+            if (*compiler_globals.as_ptr()).increment_lineno {
+                (*compiler_globals.as_ptr()).zend_lineno += 1;
+                (*compiler_globals.as_ptr()).increment_lineno = false;
             }
-            token_line = compiler_globals.zend_lineno;
+            token_line = (*compiler_globals.as_ptr()).zend_lineno;
         }
     }
     zval_ptr_dtor_str(&raw mut source_zval);
@@ -1980,8 +1980,8 @@ unsafe fn on_event(
                         .yy_limit
                         .offset_from(language_scanner_globals.yy_cursor)
                         as ::core::ffi::c_long as size_t,
-                    compiler_globals.zend_lineno
-                        + compiler_globals.increment_lineno as ::core::ffi::c_int,
+                    (*compiler_globals.as_ptr()).zend_lineno
+                        + (*compiler_globals.as_ptr()).increment_lineno as ::core::ffi::c_int,
                     (*ctx).token_class,
                     ::core::ptr::null_mut::<HashTable>(),
                 );
@@ -2067,8 +2067,8 @@ unsafe fn tokenize_parse(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
-    original_in_compilation = compiler_globals.in_compilation;
-    compiler_globals.in_compilation = true;
+    original_in_compilation = (*compiler_globals.as_ptr()).in_compilation;
+    (*compiler_globals.as_ptr()).in_compilation = true;
     zend_save_lexical_state(&raw mut original_lex_state);
     zend_prepare_string_for_scanning(
         &raw mut source_zval,
@@ -2089,8 +2089,8 @@ unsafe fn tokenize_parse(
     ctx.tokens = token_stream.value.arr as *mut HashTable;
     ctx.token_class = token_class;
     ctx.oom = false_0 != 0;
-    compiler_globals.ast = ::core::ptr::null_mut::<zend_ast>();
-    compiler_globals.ast_arena = zend_arena_create(
+    (*compiler_globals.as_ptr()).ast = ::core::ptr::null_mut::<zend_ast>();
+    (*compiler_globals.as_ptr()).ast_arena = zend_arena_create(
         (1024 as ::core::ffi::c_int * 32 as ::core::ffi::c_int) as size_t,
     );
     language_scanner_globals.yy_state = yycINITIAL as ::core::ffi::c_int;
@@ -2111,10 +2111,10 @@ unsafe fn tokenize_parse(
     } else {
         zval_ptr_dtor(&raw mut token_stream);
     }
-    zend_ast_destroy(compiler_globals.ast);
-    zend_arena_destroy(compiler_globals.ast_arena);
+    zend_ast_destroy((*compiler_globals.as_ptr()).ast);
+    zend_arena_destroy((*compiler_globals.as_ptr()).ast_arena);
     zend_restore_lexical_state(&raw mut original_lex_state);
-    compiler_globals.in_compilation = original_in_compilation;
+    (*compiler_globals.as_ptr()).in_compilation = original_in_compilation;
     zval_ptr_dtor_str(&raw mut source_zval);
     return success;
 }

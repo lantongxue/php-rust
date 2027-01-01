@@ -748,7 +748,7 @@ unsafe fn zend_class_constants_table(
     if (*ce).ce_flags & ZEND_ACC_HAS_AST_CONSTANTS as uint32_t != 0
         && !(*ce).mutable_data__ptr.is_null()
     {
-        let mut mutable_data: *mut zend_class_mutable_data = *((compiler_globals
+        let mut mutable_data: *mut zend_class_mutable_data = *((compiler_globals.get()
             .map_ptr_base as *mut ::core::ffi::c_char)
             .offset((*ce).mutable_data__ptr as intptr_t as isize)
             as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;

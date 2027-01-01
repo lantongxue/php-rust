@@ -4872,7 +4872,7 @@ unsafe fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
         ),
     ] {
         let func = zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             fname.as_ptr() as *const ::core::ffi::c_char,
             fname.len() - 1,
         ) as *mut zend_function;

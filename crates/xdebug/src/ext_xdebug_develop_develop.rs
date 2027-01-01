@@ -326,7 +326,7 @@ pub static orig_var_dump_func: php_zend_helpers::SyncCell<zif_handler> = php_zen
 unsafe fn xdebug_develop_overloaded_functions_setup() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"var_dump\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),

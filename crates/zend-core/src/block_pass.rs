@@ -598,7 +598,7 @@ pub unsafe fn zend_optimizer_get_persistent_constant(
         if crate::zend_type_core::flags_any_set((*c).value.u2.constant_flags & 0xff as uint32_t, CONST_PERSISTENT as uint32_t)
             && crate::zend_type_core::flags_are_clear((*c).value.u2.constant_flags & 0xff as uint32_t, CONST_DEPRECATED as uint32_t)
             && (crate::zend_type_core::flags_are_clear((*c).value.u2.constant_flags & 0xff as uint32_t, CONST_NO_FILE_CACHE as uint32_t)
-                || crate::zend_type_core::flags_are_clear(compiler_globals.compiler_options, ZEND_COMPILE_WITH_FILE_CACHE as uint32_t))
+                || crate::zend_type_core::flags_are_clear((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_WITH_FILE_CACHE as uint32_t))
         {
             let mut _z1: *mut zval = result;
             let mut _z2: *const zval = &raw mut (*c).value;

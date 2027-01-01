@@ -702,7 +702,7 @@ unsafe fn cli_is_valid_code(
     let bytes = ::core::slice::from_raw_parts(code as *const u8, len);
     let (valid, shape) = crate::readline_core::valid_code(
         bytes,
-        compiler_globals.short_tags as ::core::ffi::c_int != 0,
+        (*compiler_globals.as_ptr()).short_tags as ::core::ffi::c_int != 0,
     );
     let (spec, ch): (*const u8, u8) = match shape {
         crate::readline_core::Prompt::SingleQuote => (b"php\0" as *const u8, b'\''),

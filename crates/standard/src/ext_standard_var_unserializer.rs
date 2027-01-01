@@ -612,7 +612,7 @@ unsafe fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut Hash
         && php_zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
         let mut mutable_data: *mut zend_class_mutable_data =
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*ce).mutable_data__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void) as *mut zend_class_mutable_data;
         if php_zend_type_core::ptr_is_present(mutable_data.is_null()) && php_zend_type_core::ptr_is_present((*mutable_data).constants_table.is_null()) {
@@ -2925,12 +2925,12 @@ unsafe fn php_var_unserialize_internal(
                                             >(
                                             )
                                                 as usize)
-                                            < compiler_globals.map_ptr_last)
+                                            < (*compiler_globals.as_ptr()).map_ptr_last)
                                             as ::core::ffi::c_int
                                             as ::core::ffi::c_long
                                             != 0
                                     {
-                                        *((compiler_globals.map_ptr_base
+                                        *(((*compiler_globals.as_ptr()).map_ptr_base
                                             as *mut ::core::ffi::c_char)
                                             .offset(zend_gc_refcount(&(*class_name).gc)
                                                 as isize)
@@ -2990,12 +2990,12 @@ unsafe fn php_var_unserialize_internal(
                                                         >(
                                                         )
                                                             as usize)
-                                                        < compiler_globals.map_ptr_last)
+                                                        < (*compiler_globals.as_ptr()).map_ptr_last)
                                                         as ::core::ffi::c_int
                                                         as ::core::ffi::c_long
                                                         != 0
                                                 {
-                                                    *((compiler_globals.map_ptr_base
+                                                    *(((*compiler_globals.as_ptr()).map_ptr_base
                                                         as *mut ::core::ffi::c_char)
                                                         .offset(zend_gc_refcount(&(*class_name).gc)
                                                             as isize)

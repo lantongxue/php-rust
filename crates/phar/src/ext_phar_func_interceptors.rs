@@ -2634,7 +2634,7 @@ pub unsafe fn phar_intercept_functions_init() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     phar_globals.orig_fopen = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"fopen\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2648,7 +2648,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_file_get_contents = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"file_get_contents\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2662,7 +2662,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_is_file = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"is_file\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2676,7 +2676,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_is_link = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"is_link\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2690,7 +2690,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_is_dir = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"is_dir\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2704,7 +2704,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_opendir = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"opendir\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2718,7 +2718,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_file_exists = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"file_exists\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2732,7 +2732,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_fileperms = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"fileperms\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2746,7 +2746,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_fileinode = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"fileinode\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2760,7 +2760,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_filesize = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"filesize\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2774,7 +2774,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_fileowner = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"fileowner\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2788,7 +2788,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_filegroup = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"filegroup\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2802,7 +2802,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_fileatime = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"fileatime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2816,7 +2816,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_filemtime = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"filemtime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2830,7 +2830,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_filectime = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"filectime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2844,7 +2844,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_filetype = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"filetype\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2858,7 +2858,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_is_writable = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"is_writable\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2872,7 +2872,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_is_readable = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"is_readable\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2886,7 +2886,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_is_executable = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"is_executable\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2900,7 +2900,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_lstat = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"lstat\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2914,7 +2914,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_stat = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"stat\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2928,7 +2928,7 @@ pub unsafe fn phar_intercept_functions_init() {
     }
     phar_globals.orig_readfile = None;
     orig = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"readfile\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
@@ -2947,7 +2947,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_fopen.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"fopen\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -2961,7 +2961,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_file_get_contents.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"file_get_contents\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -2975,7 +2975,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_is_file.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"is_file\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -2989,7 +2989,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_is_link.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"is_link\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3003,7 +3003,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_is_dir.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"is_dir\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3017,7 +3017,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_opendir.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"opendir\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3031,7 +3031,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_file_exists.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"file_exists\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3045,7 +3045,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_fileperms.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"fileperms\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3059,7 +3059,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_fileinode.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"fileinode\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3073,7 +3073,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_filesize.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"filesize\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3087,7 +3087,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_fileowner.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"fileowner\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3101,7 +3101,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_filegroup.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"filegroup\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3115,7 +3115,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_fileatime.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"fileatime\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3129,7 +3129,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_filemtime.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"filemtime\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3143,7 +3143,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_filectime.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"filectime\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3157,7 +3157,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_filetype.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"filetype\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3171,7 +3171,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_is_writable.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"is_writable\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3185,7 +3185,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_is_readable.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"is_readable\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3199,7 +3199,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_is_executable.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"is_executable\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3213,7 +3213,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_lstat.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"lstat\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3227,7 +3227,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_stat.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"stat\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                     .wrapping_sub(1 as size_t),
@@ -3241,7 +3241,7 @@ pub unsafe fn phar_intercept_functions_shutdown() {
     if phar_globals.orig_readfile.is_some()
         && {
             orig = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"readfile\0" as *const u8 as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                     .wrapping_sub(1 as size_t),

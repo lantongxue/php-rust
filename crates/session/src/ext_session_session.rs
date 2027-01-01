@@ -6673,7 +6673,7 @@ pub unsafe fn zif_session_set_save_handler(
                 param_count: 0 as uint32_t,
             };
             let mut fn_entry: *mut zend_function = zend_hash_str_find_ptr(
-                compiler_globals.function_table,
+                (*compiler_globals.as_ptr()).function_table,
                 b"session_register_shutdown\0" as *const u8
                     as *const ::core::ffi::c_char,
                 (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
@@ -8157,7 +8157,7 @@ pub unsafe fn zif_session_register_shutdown(
         return;
     }
     let mut fn_entry: *mut zend_function = zend_hash_str_find_ptr(
-        compiler_globals.function_table,
+        (*compiler_globals.as_ptr()).function_table,
         b"session_write_close\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
             .wrapping_sub(1 as size_t),

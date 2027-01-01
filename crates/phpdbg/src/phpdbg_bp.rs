@@ -3932,7 +3932,7 @@ unsafe fn phpdbg_create_conditional_break(
         hash: 0,
         ops: ::core::ptr::null_mut::<zend_op_array>(),
     };
-    let mut cops: uint32_t = compiler_globals.compiler_options;
+    let mut cops: uint32_t = (*compiler_globals.as_ptr()).compiler_options;
     let mut bp_code: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_present(param.is_null()) {
         match (*param).type_0 as ::core::ffi::c_uint {
@@ -3994,8 +3994,8 @@ unsafe fn phpdbg_create_conditional_break(
     } else {
         new_break.paramed = false;
     }
-    cops = compiler_globals.compiler_options;
-    compiler_globals.compiler_options = ZEND_COMPILE_DEFAULT_FOR_EVAL as uint32_t;
+    cops = (*compiler_globals.as_ptr()).compiler_options;
+    (*compiler_globals.as_ptr()).compiler_options = ZEND_COMPILE_DEFAULT_FOR_EVAL as uint32_t;
     new_break.code = _estrndup(expr, expr_len);
     new_break.code_len = expr_len;
     bp_code = zend_string_concat3(
@@ -4052,7 +4052,7 @@ unsafe fn phpdbg_create_conditional_break(
         _efree(new_break.code as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
         phpdbg_globals.bp_count -= 1;
     }
-    compiler_globals.compiler_options = cops;
+    (*compiler_globals.as_ptr()).compiler_options = cops;
 }
 pub unsafe fn phpdbg_set_breakpoint_expression(
     mut expr: *const ::core::ffi::c_char,

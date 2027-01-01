@@ -2739,7 +2739,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 82 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut compiler_globals as *mut ::core::ffi::c_void,
+            mh_arg2: compiler_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -4670,7 +4670,7 @@ unsafe fn php_error_cb(
                 if php_zend_type_core::flags_are_clear(orig_type, E_DONT_BAIL) {
                     zend_set_memory_limit(core_globals.memory_limit as size_t);
                     zend_objects_store_mark_destructed(&raw mut executor_globals.objects_store);
-                    if php_zend_type_core::value_is_nonzero(compiler_globals.in_compilation as ::core::ffi::c_int)
+                    if php_zend_type_core::value_is_nonzero((*compiler_globals.as_ptr()).in_compilation as ::core::ffi::c_int)
                         && (type_0 == E_COMPILE_ERROR || type_0 == E_PARSE)
                     {
                         shutdown_compiler();
@@ -5257,7 +5257,7 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
         php_shutdown_stream_hashes();
     }
     executor_globals.bailout = __orig_bailout_6;
-    zend_arena_destroy(compiler_globals.arena);
+    zend_arena_destroy((*compiler_globals.as_ptr()).arena);
     zend_interned_strings_deactivate();
     clear_last_error();
     let mut __orig_bailout_7: *mut sigjmp_buf = executor_globals.bailout;
@@ -5273,7 +5273,7 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
     ) == 0 as ::core::ffi::c_int
     {
         shutdown_memory_manager(
-            compiler_globals.unclean_shutdown as ::core::ffi::c_int != 0 || !report_memleaks,
+            (*compiler_globals.as_ptr()).unclean_shutdown as ::core::ffi::c_int != 0 || !report_memleaks,
             false,
         );
     }
@@ -5646,7 +5646,7 @@ pub unsafe fn php_module_shutdown() {
     clear_last_error();
     zend_ini_shutdown();
     shutdown_memory_manager(
-        compiler_globals.unclean_shutdown,
+        (*compiler_globals.as_ptr()).unclean_shutdown,
         true,
     );
     php_output_shutdown();

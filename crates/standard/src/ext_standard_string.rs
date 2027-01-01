@@ -3989,7 +3989,7 @@ pub unsafe fn php_basename(
     match crate::string_codec_core::basename_range(
         path,
         suffix_slice,
-        compiler_globals.ascii_compatible_locale,
+        (*compiler_globals.as_ptr()).ascii_compatible_locale,
         &mut mb,
         &mut mb_reset,
     ) {

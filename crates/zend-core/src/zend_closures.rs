@@ -1927,7 +1927,7 @@ unsafe fn zend_closure_get_debug_info(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*closure).func.op_array.static_variables_ptr__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -2118,7 +2118,7 @@ unsafe fn zend_closure_get_gc(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*closure).func.op_array.static_variables_ptr__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -2239,7 +2239,7 @@ pub unsafe fn zend_closure_bind_var_ex(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*closure).func.op_array.static_variables_ptr__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -3085,7 +3085,7 @@ unsafe fn zend_create_closure_ex(
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
-                *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                     .offset((*func).op_array.static_variables_ptr__ptr as intptr_t as isize)
                     as *mut *mut ::core::ffi::c_void)
             } else {
@@ -3111,7 +3111,7 @@ unsafe fn zend_create_closure_ex(
                     != 0
                 {
                     let mut __p: *mut *mut ::core::ffi::c_void =
-                        (compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(
+                        ((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
                             (*func).op_array.static_variables_ptr__ptr as intptr_t as isize,
                         ) as *mut *mut ::core::ffi::c_void;
                     *__p = ht as *mut ::core::ffi::c_void;
@@ -3129,7 +3129,7 @@ unsafe fn zend_create_closure_ex(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                 .offset((*func).op_array.run_time_cache__ptr as intptr_t as isize)
                 as *mut *mut ::core::ffi::c_void)
         } else {
@@ -3150,7 +3150,7 @@ unsafe fn zend_create_closure_ex(
                     (*func).common.scope = scope;
                 }
                 ptr = zend_arena_alloc(
-                    &raw mut compiler_globals.arena,
+                    &raw mut (*compiler_globals.as_ptr()).arena,
                     (*func).op_array.cache_size as size_t,
                 );
                 // ZEND_MAP_PTR_SET(func->op_array.run_time_cache, ptr)
@@ -3159,7 +3159,7 @@ unsafe fn zend_create_closure_ex(
                     != 0
                 {
                     let mut __p: *mut *mut ::core::ffi::c_void =
-                        (compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(
+                        ((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
                             (*func).op_array.run_time_cache__ptr as intptr_t as isize,
                         ) as *mut *mut ::core::ffi::c_void;
                     *__p = ptr;

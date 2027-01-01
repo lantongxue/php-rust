@@ -17285,7 +17285,7 @@ unsafe fn register_curl_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_func_curl_close_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"curl_close\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -17343,7 +17343,7 @@ unsafe fn register_curl_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     let mut attribute_Deprecated_func_curl_share_close_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"curl_share_close\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),

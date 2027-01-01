@@ -6457,7 +6457,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
     );
     let mut attribute_Deprecated_func_xml_set_object_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"xml_set_object\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
@@ -6515,7 +6515,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     let mut attribute_Deprecated_func_xml_parser_free_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
-            compiler_globals.function_table,
+            (*compiler_globals.as_ptr()).function_table,
             b"xml_parser_free\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),

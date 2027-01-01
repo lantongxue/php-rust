@@ -687,7 +687,7 @@ unsafe fn object_with_missing_closure_variables(
             & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char).offset(
+            *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
                 (*closure).func.op_array.static_variables_ptr__ptr as intptr_t as isize,
             ) as *mut *mut ::core::ffi::c_void)
         } else {
@@ -1062,7 +1062,7 @@ unsafe fn fetch_zval_from_symbol_table(
                 && !((if (*cce).static_members_table__ptr as uintptr_t
                     & 1 as ::core::ffi::c_long as uintptr_t != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*cce).static_members_table__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -1074,7 +1074,7 @@ unsafe fn fetch_zval_from_symbol_table(
                 let mut _z2: *const zval = ((if (*cce).static_members_table__ptr
                     as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t != 0
                 {
-                    *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
+                    *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char)
                         .offset((*cce).static_members_table__ptr as intptr_t as isize)
                         as *mut *mut ::core::ffi::c_void)
                 } else {
@@ -1128,7 +1128,7 @@ unsafe fn fetch_zval_from_symbol_table(
                                 .static_members_table__ptr as uintptr_t
                                 & 1 as ::core::ffi::c_long as uintptr_t != 0
                             {
-                                *((compiler_globals.map_ptr_base
+                                *(((*compiler_globals.as_ptr()).map_ptr_base
                                     as *mut ::core::ffi::c_char)
                                     .offset(
                                         (*cce).static_members_table__ptr as intptr_t as isize,
