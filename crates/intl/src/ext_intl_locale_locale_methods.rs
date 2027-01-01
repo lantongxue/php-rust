@@ -190,17 +190,20 @@ fn is_id_separator(a: u8) -> bool {
 }
 
 // findOffset
-unsafe fn find_offset(list: &[&[u8]], key: *const ::core::ffi::c_char) -> i16 {
+fn find_offset(list: &[&[u8]], key: *const ::core::ffi::c_char) -> i16 {
+    unsafe {
     for (i, item) in list.iter().enumerate() {
         if libc_strcasecmp(key, cstr(item)) == 0 {
             return i as i16;
         }
     }
     -1
+    }
 }
 
 // getPreferredTag
-unsafe fn get_preferred_tag(gf_tag: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char {
+fn get_preferred_tag(gf_tag: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char {
+    unsafe {
     let gr_offset = find_offset(LOC_GRANDFATHERED, gf_tag);
     if php_zend_type_core::value_is_negative(gr_offset) {
         return ::core::ptr::null_mut();
@@ -210,10 +213,12 @@ unsafe fn get_preferred_tag(gf_tag: *const ::core::ffi::c_char) -> *mut ::core::
     } else {
         _estrdup(cstr(LOC_GRANDFATHERED[gr_offset as usize]))
     }
+    }
 }
 
 // getStrrtokenPos
-unsafe fn get_strrtoken_pos(mut str_: *const ::core::ffi::c_char, saved_pos: i64) -> i64 {
+fn get_strrtoken_pos(mut str_: *const ::core::ffi::c_char, saved_pos: i64) -> i64 {
+    unsafe {
     let mut result: i64 = -1;
     let mut i = saved_pos - 1;
     while php_zend_type_core::value_is_nonnegative(i) {
@@ -232,10 +237,12 @@ unsafe fn get_strrtoken_pos(mut str_: *const ::core::ffi::c_char, saved_pos: i64
         result = -1;
     }
     result
+    }
 }
 
 // getSingletonPos
-unsafe fn get_singleton_pos(str_: *const ::core::ffi::c_char) -> i64 {
+fn get_singleton_pos(str_: *const ::core::ffi::c_char) -> i64 {
+    unsafe {
     let mut result: i64 = -1;
     if php_zend_type_core::ptr_is_present(str_.is_null()) {
         let len = libc_strlen(str_);
@@ -254,6 +261,7 @@ unsafe fn get_singleton_pos(str_: *const ::core::ffi::c_char) -> i64 {
         }
     }
     result
+    }
 }
 
 /// PHP_FUNCTION(locale_get_default)
@@ -312,12 +320,13 @@ pub fn zif_locale_set_default(
 }
 
 // get_icu_value_internal: result 0 error, 1 success, -1 no value
-unsafe fn get_icu_value_internal(
+fn get_icu_value_internal(
     loc_name: *const ::core::ffi::c_char,
     tag_name: &[u8],
     result: &mut i32,
     from_parse_locale: i32,
 ) -> *mut zend_string {
+    unsafe {
     let mut tag_value: *mut zend_string = ::core::ptr::null_mut();
     let mut mod_loc_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut buflen: i32 = 512;
@@ -414,14 +423,16 @@ unsafe fn get_icu_value_internal(
     }
     zstr_set_len(tag_value, libc_strlen(zstr_val(tag_value)));
     tag_value
+    }
 }
 
 // get_icu_value_src_php
-unsafe fn get_icu_value_src_php(
+fn get_icu_value_src_php(
     tag_name: &[u8],
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut loc_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut loc_name_len: usize = 0;
     let mut result: i32 = 0;
@@ -468,6 +479,7 @@ unsafe fn get_icu_value_src_php(
         );
         retval_null(&mut *(return_value));
     }
+    }
 }
 
 /// PHP_FUNCTION(locale_get_script)
@@ -508,11 +520,12 @@ pub fn zif_locale_canonicalize(
 }
 
 // get_icu_disp_value_src_php
-unsafe fn get_icu_disp_value_src_php(
+fn get_icu_disp_value_src_php(
     tag_name: &[u8],
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut loc_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut loc_name_len: usize = 0;
     let mut disp_loc_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -635,6 +648,7 @@ unsafe fn get_icu_disp_value_src_php(
         return;
     }
     retval_str(return_value, u8str);
+    }
 }
 
 /// PHP_FUNCTION(locale_get_display_name)
@@ -768,11 +782,12 @@ pub fn zif_locale_get_keywords(
 }
 
 // append_key_value (smart_str -> Vec<u8>)
-unsafe fn append_key_value(
+fn append_key_value(
     loc_name: &mut Vec<u8>,
     hash_arr: *const zend_array,
     key_name: &[u8],
 ) -> i32 {
+    unsafe {
     let ele_value =
         zend_hash_str_find_deref(hash_arr, cstr(key_name), key_name.len() - 1);
     if php_zend_type_core::ptr_is_present(ele_value.is_null()) {
@@ -792,6 +807,7 @@ unsafe fn append_key_value(
         return SUCCESS;
     }
     LOC_NOT_FOUND
+    }
 }
 
 // add_prefix
@@ -802,11 +818,12 @@ fn add_prefix(loc_name: &mut Vec<u8>, key_name: &[u8]) {
 }
 
 // append_multiple_key_values
-unsafe fn append_multiple_key_values(
+fn append_multiple_key_values(
     loc_name: &mut Vec<u8>,
     hash_arr: *const zend_array,
     key_name: &[u8],
 ) -> i32 {
+    unsafe {
     let ele_value =
         zend_hash_str_find_deref(hash_arr, cstr(key_name), key_name.len() - 1);
     if php_zend_type_core::ptr_is_present(ele_value.is_null()) {
@@ -885,10 +902,12 @@ unsafe fn append_multiple_key_values(
         }
     }
     SUCCESS
+    }
 }
 
 // handleAppendResult
-unsafe fn handle_append_result(result: i32) -> bool {
+fn handle_append_result(result: i32) -> bool {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
     if result == FAILURE {
         intl_error_set(
@@ -900,6 +919,7 @@ unsafe fn handle_append_result(result: i32) -> bool {
         return false;
     }
     true
+    }
 }
 
 /// PHP_FUNCTION(locale_compose)
@@ -970,7 +990,8 @@ pub fn zif_locale_compose(
 }
 
 // get_private_subtags
-unsafe fn get_private_subtags(loc_name: *const ::core::ffi::c_char) -> *mut zend_string {
+fn get_private_subtags(loc_name: *const ::core::ffi::c_char) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::ptr_is_present(loc_name.is_null()) {
         let mut len = libc_strlen(loc_name);
         if php_zend_type_core::value_is_positive(len) {
@@ -1004,11 +1025,13 @@ unsafe fn get_private_subtags(loc_name: *const ::core::ffi::c_char) -> *mut zend
         }
     }
     ::core::ptr::null_mut()
+    }
 }
 
 // php_strtok_r equivalent over "-_": returns tokens (slices of
 // the mutable buffer, NUL-terminated in place like strtok).
-unsafe fn strtok_tokens(buf: *mut ::core::ffi::c_char) -> Vec<*mut ::core::ffi::c_char> {
+fn strtok_tokens(buf: *mut ::core::ffi::c_char) -> Vec<*mut ::core::ffi::c_char> {
+    unsafe {
     let mut tokens = Vec::new();
     let len = libc_strlen(buf);
     let mut i = 0usize;
@@ -1032,14 +1055,16 @@ unsafe fn strtok_tokens(buf: *mut ::core::ffi::c_char) -> Vec<*mut ::core::ffi::
         tokens.push(buf.add(start));
     }
     tokens
+    }
 }
 
 // add_array_entry
-unsafe fn add_array_entry(
+fn add_array_entry(
     loc_name: *const ::core::ffi::c_char,
     hash_arr: *mut zval,
     key_name: &[u8],
 ) -> i32 {
+    unsafe {
     let mut result: i32 = 0;
     let mut cur_result: i32 = 0;
     let key_value = if libc_strcmp(cstr(key_name), cstr(LOC_PRIVATE_TAG)) == 0 {
@@ -1087,6 +1112,7 @@ unsafe fn add_array_entry(
         }
     }
     cur_result
+    }
 }
 
 /// PHP_FUNCTION(locale_parse)
@@ -1176,7 +1202,8 @@ pub fn zif_locale_get_all_variants(
 }
 
 // strToMatch: lowercase + hyphens to underscores
-unsafe fn str_to_match(str_: *const ::core::ffi::c_char, retstr: *mut ::core::ffi::c_char) -> i32 {
+fn str_to_match(str_: *const ::core::ffi::c_char, retstr: *mut ::core::ffi::c_char) -> i32 {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(str_.is_null()) || *str_ == 0 {
         return 0;
     }
@@ -1192,6 +1219,7 @@ unsafe fn str_to_match(str_: *const ::core::ffi::c_char, retstr: *mut ::core::ff
     }
     *retstr.add(i) = 0;
     1
+    }
 }
 
 /// PHP_FUNCTION(locale_filter_matches)
@@ -1345,11 +1373,12 @@ pub fn zif_locale_filter_matches(
 }
 
 // lookup_loc_range
-unsafe fn lookup_loc_range(
+fn lookup_loc_range(
     loc_range_in: *const ::core::ffi::c_char,
     hash_arr: *const zend_array,
     canonicalize: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut cur_arr: Vec<(*mut ::core::ffi::c_char, *const ::core::ffi::c_char)> = Vec::new();
     let mut result: i32 = 0;
     let mut failed: Option<*mut zend_string> = None;
@@ -1493,6 +1522,7 @@ unsafe fn lookup_loc_range(
     _efree(cur_loc_range as *mut ::core::ffi::c_void);
     cleanup(&cur_arr);
     ::core::ptr::null_mut()
+    }
 }
 
 /// PHP_FUNCTION(locale_lookup)

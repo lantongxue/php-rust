@@ -36,24 +36,31 @@ static CONV_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zen
 fn conv_from_zo(zo: *mut ::core::ffi::c_void) -> *mut converter_layout {
     (zo as *mut u8).wrapping_sub(CONV_ZO_OFFSET) as *mut converter_layout
 }
-unsafe fn conv_fetch(object: *mut zval) -> *mut converter_layout {
+fn conv_fetch(object: *mut zval) -> *mut converter_layout {
+    unsafe {
     conv_from_zo(obj_of_zval(object))
+    }
 }
-unsafe fn conv_err(obj: *mut converter_layout) -> *mut intl_error_layout {
+fn conv_err(obj: *mut converter_layout) -> *mut intl_error_layout {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(obj.is_null()) {
         ::core::ptr::null_mut()
     } else {
         &raw mut (*obj).error
     }
+    }
 }
 
 /// php_converter_throw_failure
-unsafe fn throw_failure(obj: *mut converter_layout, error: UErrorCode, msg: &[u8]) {
+fn throw_failure(obj: *mut converter_layout, error: UErrorCode, msg: &[u8]) {
+    unsafe {
     let c = cstring(msg);
     intl_errors_set(conv_err(obj), error, c.as_ptr() as *const ::core::ffi::c_char);
+    }
 }
 /// THROW_UFAILURE
-unsafe fn throw_ufailure(obj: *mut converter_layout, error: UErrorCode) {
+fn throw_ufailure(obj: *mut converter_layout, error: UErrorCode) {
+    unsafe {
     let name = u_errorName(error);
     let name = if php_zend_type_core::ptr_is_absent(name.is_null()) {
         b"".to_vec()
@@ -63,15 +70,17 @@ unsafe fn throw_ufailure(obj: *mut converter_layout, error: UErrorCode) {
     let mut msg = format!("returned error {}: ", error).into_bytes();
     msg.extend_from_slice(&name);
     throw_failure(obj, error, &msg);
+    }
 }
 
 /// php_converter_default_callback
-unsafe fn default_callback(
+fn default_callback(
     return_value: *mut zval,
     zobj: *mut zval,
     reason: i64,
     error: *mut zval,
 ) {
+    unsafe {
     // UCNV_UNASSIGNED 0, UCNV_ILLEGAL 1, UCNV_IRREGULAR 2
     if php_zend_type_core::value_is_nonzero(reason) && php_zend_type_core::value_is_not_one(reason) && reason != 2 {
         return;
@@ -115,6 +124,7 @@ unsafe fn default_callback(
         chars.as_ptr() as *const ::core::ffi::c_char,
         chars_len as usize,
     );
+    }
 }
 
 pub fn zim_UConverter_toUCallback(
@@ -165,7 +175,8 @@ pub fn zim_UConverter_fromUCallback(
 }
 
 /// php_converter_check_limits
-unsafe fn check_limits(obj: *mut converter_layout, available: i64, needed: i64) -> bool {
+fn check_limits(obj: *mut converter_layout, available: i64, needed: i64) -> bool {
+    unsafe {
     if available < needed {
         let msg = format!(
             "Buffer overrun {} bytes needed, {} available",
@@ -175,6 +186,7 @@ unsafe fn check_limits(obj: *mut converter_layout, available: i64, needed: i64) 
         return false;
     }
     true
+    }
 }
 
 /// U8_NEXT equivalent: decode one codepoint (ICU semantics:
@@ -220,11 +232,12 @@ fn u8_next(s: &[u8], i: &mut usize) -> i32 {
 }
 
 /// php_converter_append_toUnicode_target
-unsafe fn append_to_unicode_target(
+fn append_to_unicode_target(
     val: *mut zval,
     args: *mut UConverterToUnicodeArgs,
     objval: *mut converter_layout,
 ) {
+    unsafe {
     let val = zval_deref(val);
     match (*val).u1 & 0xff {
         IS_NULL => {}
@@ -286,12 +299,14 @@ unsafe fn append_to_unicode_target(
             );
         }
     }
+    }
 }
 
 /// ZVAL_MAKE_REF on a long zval: allocate zend_reference.
 /// zend_reference { gc(8); zval val; HashTable *sources; }
 /// size 32. IS_REFERENCE_EX = IS_REFERENCE|refcounted|collectable.
-unsafe fn make_ref_long(zv: *mut zval) {
+fn make_ref_long(zv: *mut zval) {
+    unsafe {
     let ref_ = _emalloc(32) as *mut u8;
     *(ref_ as *mut u32) = 1; // gc.refcount
     *((ref_.add(4)) as *mut u32) = IS_REFERENCE | (2 << 4); // GC_REFERENCE|NOT_COLLECTABLE? measured below
@@ -300,13 +315,15 @@ unsafe fn make_ref_long(zv: *mut zval) {
     (*zv).value.ptr = ref_ as *mut ::core::ffi::c_void;
     (*zv).u1 = IS_REFERENCE | (1 << 8) | (2 << 8);
     (*zv).u2 = 0;
+    }
 }
 
-unsafe fn call_callback(
+fn call_callback(
     cache: *mut zend_fcall_info_cache,
     retval: *mut zval,
     zargs: *mut zval,
 ) {
+    unsafe {
     // zend_call_known_fcc inline -> zend_call_known_function
     zend_call_known_function(
         (*cache).function_handler,
@@ -317,8 +334,10 @@ unsafe fn call_callback(
         zargs,
         ::core::ptr::null_mut(),
     );
+    }
 }
-unsafe fn read_error_arg(zargs: *mut zval, p_error: *mut UErrorCode) {
+fn read_error_arg(zargs: *mut zval, p_error: *mut UErrorCode) {
+    unsafe {
     let a3 = zargs.add(3);
     if (*a3).u1 & 0xff == IS_LONG {
         *p_error = (*a3).value.lval as UErrorCode;
@@ -328,10 +347,11 @@ unsafe fn read_error_arg(zargs: *mut zval, p_error: *mut UErrorCode) {
             *p_error = (*inner).value.lval as UErrorCode;
         }
     }
+    }
 }
 
 /// php_converter_to_u_callback (ICU callback)
-unsafe fn to_u_callback(
+fn to_u_callback(
     context: *const ::core::ffi::c_void,
     args: *mut UConverterToUnicodeArgs,
     code_units: *const ::core::ffi::c_char,
@@ -339,6 +359,7 @@ unsafe fn to_u_callback(
     reason: i32,
     p_error_code: *mut UErrorCode,
 ) {
+    unsafe {
     let objval = context as *mut converter_layout;
     let mut retval = zval {
         value: zend_value { lval: 0 },
@@ -374,14 +395,16 @@ unsafe fn to_u_callback(
     for a in zargs.iter_mut() {
         zval_ptr_dtor(a);
     }
+    }
 }
 
 /// php_converter_append_fromUnicode_target
-unsafe fn append_from_unicode_target(
+fn append_from_unicode_target(
     val: *mut zval,
     args: *mut UConverterFromUnicodeArgs,
     objval: *mut converter_layout,
 ) {
+    unsafe {
     let val = zval_deref(val);
     match (*val).u1 & 0xff {
         IS_NULL => {}
@@ -424,10 +447,11 @@ unsafe fn append_from_unicode_target(
             );
         }
     }
+    }
 }
 
 /// php_converter_from_u_callback (ICU callback)
-unsafe fn from_u_callback(
+fn from_u_callback(
     context: *const ::core::ffi::c_void,
     args: *mut UConverterFromUnicodeArgs,
     code_units: *const u16,
@@ -436,6 +460,7 @@ unsafe fn from_u_callback(
     reason: i32,
     p_error_code: *mut UErrorCode,
 ) {
+    unsafe {
     let objval = context as *mut converter_layout;
     let mut retval = zval {
         value: zend_value { lval: 0 },
@@ -485,10 +510,12 @@ unsafe fn from_u_callback(
     for a in zargs.iter_mut() {
         zval_ptr_dtor(a);
     }
+    }
 }
 
 /// php_converter_set_callbacks
-unsafe fn set_callbacks(objval: *mut converter_layout, cnv: *mut UConverter) -> bool {
+fn set_callbacks(objval: *mut converter_layout, cnv: *mut UConverter) -> bool {
+    unsafe {
     let mut ret = true;
     if ce_of_object((objval as *mut u8).add(CONV_ZO_OFFSET) as *mut ::core::ffi::c_void)
         == UConverter_ce_ptr.get()
@@ -522,14 +549,16 @@ unsafe fn set_callbacks(objval: *mut converter_layout, cnv: *mut UConverter) -> 
         ret = false;
     }
     ret
+    }
 }
 
 /// php_converter_set_encoding; objval may be null (transcode).
-unsafe fn set_encoding(
+fn set_encoding(
     objval: *mut converter_layout,
     pcnv: *mut *mut UConverter,
     enc: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut error: UErrorCode = U_ZERO_ERROR;
     if php_zend_type_core::ptr_is_present(objval.is_null()) && php_zend_type_core::value_is_positive((*objval).convert_depth) {
         throw_failure(
@@ -588,13 +617,15 @@ unsafe fn set_encoding(
         *pcnv = cnv;
     }
     true
+    }
 }
 
-unsafe fn do_set_encoding(
+fn do_set_encoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     is_src: bool,
 ) {
+    unsafe {
     let objval = conv_fetch(this_ptr(execute_data));
     let mut enc: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut enc_len: usize = 0;
@@ -614,6 +645,7 @@ unsafe fn do_set_encoding(
         &raw mut (*objval).dest
     };
     retval_bool(&mut *(return_value), set_encoding(objval, pcnv, enc));
+    }
 }
 pub fn zim_UConverter_setSourceEncoding(
     execute_data: *mut zend_execute_data,
@@ -632,11 +664,12 @@ pub fn zim_UConverter_setDestinationEncoding(
     }
 }
 
-unsafe fn do_get_encoding(
+fn do_get_encoding(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     is_src: bool,
 ) {
+    unsafe {
     let objval = conv_fetch(this_ptr(execute_data));
     if zend_parse_parameters(
         num_args(execute_data),
@@ -658,6 +691,7 @@ unsafe fn do_get_encoding(
         return;
     }
     retval_stringl(return_value, name, libc_strlen(name));
+    }
 }
 pub fn zim_UConverter_getSourceEncoding(
     execute_data: *mut zend_execute_data,
@@ -676,11 +710,12 @@ pub fn zim_UConverter_getDestinationEncoding(
     }
 }
 
-unsafe fn do_get_type(
+fn do_get_type(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     is_src: bool,
 ) {
+    unsafe {
     let objval = conv_fetch(this_ptr(execute_data));
     if zend_parse_parameters(
         num_args(execute_data),
@@ -702,6 +737,7 @@ unsafe fn do_get_type(
         return;
     }
     retval_long(&mut *(return_value), t as i64);
+    }
 }
 pub fn zim_UConverter_getSourceType(
     execute_data: *mut zend_execute_data,
@@ -852,13 +888,14 @@ pub fn zim_UConverter_getSubstChars(
 }
 
 /// php_converter_do_convert; objval may be null (transcode).
-unsafe fn do_convert(
+fn do_convert(
     dest_cnv: *mut UConverter,
     src_cnv: *mut UConverter,
     src: *const ::core::ffi::c_char,
     src_len: i32,
     objval: *mut converter_layout,
 ) -> *mut zend_string {
+    unsafe {
     let mut error: UErrorCode = U_ZERO_ERROR;
     if php_zend_type_core::ptr_is_absent(src_cnv.is_null()) || php_zend_type_core::ptr_is_absent(dest_cnv.is_null()) {
         throw_failure(
@@ -927,6 +964,7 @@ unsafe fn do_convert(
         return ::core::ptr::null_mut();
     }
     ret
+    }
 }
 
 pub fn zim_UConverter_reasonText(
@@ -1233,7 +1271,8 @@ pub fn zim_UConverter_getStandards(
 
 // ---- create/clone/free/register ----
 
-unsafe fn conv_free_obj(object: *mut ::core::ffi::c_void) {
+fn conv_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let objval = conv_from_zo(object);
     (*objval).convert_depth += 1;
     if php_zend_type_core::ptr_is_present((*objval).src.is_null()) {
@@ -1244,14 +1283,16 @@ unsafe fn conv_free_obj(object: *mut ::core::ffi::c_void) {
     }
     intl_error_reset(conv_err(objval) as *mut intl_error);
     zend_object_std_dtor(object);
+    }
 }
 
 /// php_converter_resolve_callback
-unsafe fn resolve_callback(
+fn resolve_callback(
     fcc: *mut zend_fcall_info_cache,
     obj: *mut ::core::ffi::c_void,
     name: &[u8],
 ) {
+    unsafe {
     let ce = ce_of_object(obj);
     let fn_table = (ce as *const u8).add(64) as *const zend_array;
     let func = zend_hash_str_find_ptr(
@@ -1264,11 +1305,13 @@ unsafe fn resolve_callback(
     (*fcc).called_scope = ce;
     (*fcc).calling_scope = ::core::ptr::null_mut();
     (*fcc).closure = ::core::ptr::null_mut();
+    }
 }
 
-unsafe fn conv_create_object(
+fn conv_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = alloc_object(CONV_OBJECT_SIZE, CONV_ZO_OFFSET, ce);
     let objval = obj as *mut converter_layout;
     intl_error_init(conv_err(objval));
@@ -1285,11 +1328,13 @@ unsafe fn conv_create_object(
         b"fromucallback\0",
     );
     zo as *mut ::core::ffi::c_void
+    }
 }
 
-unsafe fn conv_clone_obj(
+fn conv_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let old = conv_from_zo(object);
     let retval = conv_create_object(ce_of_object(object));
     let objval = conv_from_zo(retval);
@@ -1310,6 +1355,7 @@ unsafe fn conv_clone_obj(
     set_callbacks(objval, (*objval).dest);
     zend_objects_clone_members(retval, object);
     retval
+    }
 }
 
 /// php_converter_minit

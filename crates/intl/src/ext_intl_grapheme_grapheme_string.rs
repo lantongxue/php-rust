@@ -150,7 +150,7 @@ pub fn zif_grapheme_strlen(
 }
 
 // Shared strpos-family parse: (haystack, needle, offset=0, locale="")
-unsafe fn parse_strpos(
+fn parse_strpos(
     execute_data: *mut zend_execute_data,
     haystack: &mut *mut ::core::ffi::c_char,
     haystack_len: &mut usize,
@@ -160,6 +160,7 @@ unsafe fn parse_strpos(
     locale: &mut *mut ::core::ffi::c_char,
     locale_len: &mut usize,
 ) -> bool {
+    unsafe {
     zend_parse_parameters(
         num_args(execute_data),
         b"ss|lp\0".as_ptr() as *const ::core::ffi::c_char,
@@ -171,6 +172,7 @@ unsafe fn parse_strpos(
         locale,
         locale_len,
     ) != FAILURE
+    }
 }
 
 /// PHP_FUNCTION(grapheme_strpos)
@@ -691,11 +693,12 @@ pub fn zif_grapheme_substr(
 }
 
 /// strstr_common_handler
-unsafe fn strstr_common_handler(
+fn strstr_common_handler(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     f_ignore_case: i32,
 ) {
+    unsafe {
     let (mut haystack, mut needle, mut locale) = (
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -777,6 +780,7 @@ unsafe fn strstr_common_handler(
             haystack_len - ret_pos as usize,
         );
     }
+    }
 }
 
 /// PHP_FUNCTION(grapheme_strstr)
@@ -800,12 +804,13 @@ pub fn zif_grapheme_stristr(
 }
 
 // grapheme_extract iterators (operate on UTF-8 UText positions)
-unsafe fn grapheme_extract_charcount_iter(
+fn grapheme_extract_charcount_iter(
     bi: *mut UBreakIterator,
     mut csize: i32,
     pstr: *const u8,
     str_len: i32,
 ) -> i32 {
+    unsafe {
     let mut ret_pos = 0;
     let mut count = 0;
     loop {
@@ -844,13 +849,15 @@ unsafe fn grapheme_extract_charcount_iter(
         ret_pos = break_pos;
     }
     ret_pos
+    }
 }
-unsafe fn grapheme_extract_bytecount_iter(
+fn grapheme_extract_bytecount_iter(
     bi: *mut UBreakIterator,
     bsize: i32,
     _pstr: *const u8,
     _str_len: i32,
 ) -> i32 {
+    unsafe {
     let mut ret_pos = 0;
     loop {
         let pos = ubrk_next(bi);
@@ -863,13 +870,15 @@ unsafe fn grapheme_extract_bytecount_iter(
         ret_pos = pos;
     }
     ret_pos
+    }
 }
-unsafe fn grapheme_extract_count_iter(
+fn grapheme_extract_count_iter(
     bi: *mut UBreakIterator,
     mut size: i32,
     _pstr: *const u8,
     _str_len: i32,
 ) -> i32 {
+    unsafe {
     let mut ret_pos = 0;
     while php_zend_type_core::value_is_nonzero(size) {
         let next_pos = ubrk_next(bi);
@@ -880,6 +889,7 @@ unsafe fn grapheme_extract_count_iter(
         size -= 1;
     }
     ret_pos
+    }
 }
 
 /// PHP_FUNCTION(grapheme_extract)

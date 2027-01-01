@@ -821,7 +821,7 @@ pub unsafe extern "C" fn canonicalize_locale_string(
     }
     return _estrdup(&raw mut canonicalized as *mut ::core::ffi::c_char);
 }
-unsafe fn OnUpdateErrorLevel(
+fn OnUpdateErrorLevel(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -829,6 +829,7 @@ unsafe fn OnUpdateErrorLevel(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut zend_long = (mh_arg2 as *mut ::core::ffi::c_char)
         .offset(mh_arg1 as size_t as isize) as *mut zend_long;
     *p = zend_ini_parse_quantity_warn(new_value, (*entry).name);
@@ -841,6 +842,7 @@ unsafe fn OnUpdateErrorLevel(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -4650,7 +4652,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 188
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"INTL_MAX_LOCALE_LEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
@@ -4909,10 +4912,12 @@ unsafe fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
                 *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize);
         }
     }
+    }
 }
-unsafe fn register_class_IntlException(
+fn register_class_IntlException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -5070,6 +5075,7 @@ unsafe fn register_class_IntlException(
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

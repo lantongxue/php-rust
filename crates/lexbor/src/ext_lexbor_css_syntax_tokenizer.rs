@@ -1457,12 +1457,13 @@ pub fn lxb_css_syntax_tokenizer_lookup_important(
     return lxb_css_syntax_tokenizer_lookup_important_ch(tkz, p, end, stop_ch);
     }
 }
-unsafe fn lxb_css_syntax_tokenizer_lookup_important_ch(
+fn lxb_css_syntax_tokenizer_lookup_important_ch(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut p: *const lxb_char_t,
     mut end: *const lxb_char_t,
     stop_ch: lxb_char_t,
 ) -> bool {
+    unsafe {
     if !(end.offset_from(p) as ::core::ffi::c_long as size_t >= *length_0
         && lexbor_str_data_ncasecmp(
             p,
@@ -1473,13 +1474,15 @@ unsafe fn lxb_css_syntax_tokenizer_lookup_important_ch(
         return false_0 != 0;
     }
     return lxb_css_syntax_tokenizer_lookup_important_end(tkz, p.wrapping_offset(*length_0 as isize), end, stop_ch);
+    }
 }
-unsafe fn lxb_css_syntax_tokenizer_lookup_important_end(
+fn lxb_css_syntax_tokenizer_lookup_important_end(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut p: *const lxb_char_t,
     mut end: *const lxb_char_t,
     stop_ch: lxb_char_t,
 ) -> bool {
+    unsafe {
     while p < end {
         match *p as ::core::ffi::c_int {
             59 => return true_0 != 0,
@@ -1493,6 +1496,7 @@ unsafe fn lxb_css_syntax_tokenizer_lookup_important_end(
         }
     }
     return true_0 != 0;
+    }
 }
 pub fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,

@@ -323,12 +323,14 @@ static lxb_css_blank_declaration: php_zend_helpers::SyncStatic<lxb_css_syntax_cb
 
 
 
-unsafe fn lxb_css_blank_list_rules_next(
+fn lxb_css_blank_list_rules_next(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     return lxb_css_parser_success(parser);
+    }
 }
 fn lxb_css_blank_list_rules_end(
     mut parser: *mut lxb_css_parser_t,
@@ -346,11 +348,12 @@ fn lxb_css_blank_at_rule_begin(
 ) -> *const lxb_css_syntax_cb_at_rule_t {
     return &raw const lxb_css_blank_at_rule as *const _;
 }
-pub(crate) unsafe fn lxb_css_blank_at_rule_prelude(
+pub(crate) fn lxb_css_blank_at_rule_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
+    unsafe {
     while php_zend_type_core::ptr_is_present(token.is_null())
         && (*token).type_0 as ::core::ffi::c_uint
             != LXB_CSS_SYNTAX_TOKEN__END as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -359,6 +362,7 @@ pub(crate) unsafe fn lxb_css_blank_at_rule_prelude(
         token = lxb_css_syntax_parser_token(parser);
     }
     return lxb_css_parser_success(parser);
+    }
 }
 fn lxb_css_blank_at_rule_prelude_end(
     mut parser: *mut lxb_css_parser_t,

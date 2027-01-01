@@ -118,12 +118,13 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 #[inline]
-unsafe fn lxb_encoding_encode_init(
+fn lxb_encoding_encode_init(
     mut encode: *mut lxb_encoding_encode_t,
     mut encoding_data: *const lxb_encoding_data_t,
     mut buffer_out: *mut lxb_char_t,
     mut buffer_length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
@@ -136,17 +137,20 @@ unsafe fn lxb_encoding_encode_init(
     (*encode).buffer_length = buffer_length;
     (*encode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_encode_finish(
+fn lxb_encoding_encode_finish(
     mut encode: *mut lxb_encoding_encode_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*(*encode).encoding_data).encoding as ::core::ffi::c_uint
         == LXB_ENCODING_ISO_2022_JP as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return lxb_encoding_encode_iso_2022_jp_eof(encode);
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_encoding_encode_buf(encode: &lxb_encoding_encode_t) -> *mut lxb_char_t {
@@ -171,25 +175,28 @@ fn lxb_encoding_encode_buf_used(encode: &lxb_encoding_encode_t) -> size_t {
     return encode.buffer_used;
 }
 #[inline]
-unsafe fn lxb_encoding_encode_replace_set(
+fn lxb_encoding_encode_replace_set(
     mut encode: *mut lxb_encoding_encode_t,
     mut replace: *const lxb_char_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*encode).buffer_out.is_null()) || (*encode).buffer_length < length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
     (*encode).replace_to = replace;
     (*encode).replace_len = length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 #[inline]
-unsafe fn lxb_encoding_decode_buf_add_to(
+fn lxb_encoding_decode_buf_add_to(
     mut decode: *mut lxb_encoding_decode_t,
     mut data: *const lxb_codepoint_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*decode).buffer_used.wrapping_add(length) > (*decode).buffer_length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
@@ -201,14 +208,16 @@ unsafe fn lxb_encoding_decode_buf_add_to(
     );
     (*decode).buffer_used = (*decode).buffer_used.wrapping_add(length);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_decode_init(
+fn lxb_encoding_decode_init(
     mut decode: *mut lxb_encoding_decode_t,
     mut encoding_data: *const lxb_encoding_data_t,
     mut buffer_out: *mut lxb_codepoint_t,
     mut buffer_length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
@@ -221,11 +230,13 @@ unsafe fn lxb_encoding_decode_init(
     (*decode).buffer_length = buffer_length;
     (*decode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-unsafe fn lxb_encoding_decode_finish(
+fn lxb_encoding_decode_finish(
     mut decode: *mut lxb_encoding_decode_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     if (*decode).status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         if (*(*decode).encoding_data).encoding as ::core::ffi::c_uint
@@ -249,6 +260,7 @@ unsafe fn lxb_encoding_decode_finish(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
 fn lxb_encoding_decode_buf(decode: &lxb_encoding_decode_t) -> *mut lxb_codepoint_t {
@@ -273,23 +285,26 @@ fn lxb_encoding_decode_buf_used(decode: &lxb_encoding_decode_t) -> size_t {
     return decode.buffer_used;
 }
 #[inline]
-unsafe fn lxb_encoding_decode_replace_set(
+fn lxb_encoding_decode_replace_set(
     mut decode: *mut lxb_encoding_decode_t,
     mut replace: *const lxb_codepoint_t,
     mut length: size_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*decode).buffer_out.is_null()) || (*decode).buffer_length < length {
         return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as lxb_status_t;
     }
     (*decode).replace_to = replace;
     (*decode).replace_len = length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 #[inline]
-pub(crate) unsafe fn lxb_encoding_encode_init_single(
+pub(crate) fn lxb_encoding_encode_init_single(
     mut encode: *mut lxb_encoding_encode_t,
     mut encoding_data: *const lxb_encoding_data_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
@@ -300,13 +315,15 @@ pub(crate) unsafe fn lxb_encoding_encode_init_single(
     );
     (*encode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 #[inline]
-unsafe fn lxb_encoding_decode_init_single(
+fn lxb_encoding_decode_init_single(
     mut decode: *mut lxb_encoding_decode_t,
     mut encoding_data: *const lxb_encoding_data_t,
 ) -> lxb_status_t {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(encoding_data.is_null()) {
         return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
     }
@@ -317,6 +334,7 @@ unsafe fn lxb_encoding_decode_init_single(
     );
     (*decode).encoding_data = encoding_data;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 

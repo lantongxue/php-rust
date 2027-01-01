@@ -264,12 +264,14 @@ fn lxb_css_syntax_tokenizer_buffer_set(
     (*tkz).in_end = (data as *const lxb_char_t).wrapping_offset(size as isize);
 }
 #[inline]
-unsafe fn lxb_css_parser_buffer_set(
+fn lxb_css_parser_buffer_set(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) {
+    unsafe {
     lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
+    }
 }
 
 
@@ -368,11 +370,12 @@ pub fn lxb_css_syntax_anb_handler(
     return lxb_css_syntax_anb_state_ident_data(parser, anb, token, data, end);
     }
 }
-unsafe fn lxb_css_syntax_anb_state_ident(
+fn lxb_css_syntax_anb_state_ident(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut anb: *mut lxb_css_syntax_anb_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut length: size_t = 0;
     let mut c: lxb_char_t = 0;
     let mut data: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -435,14 +438,16 @@ unsafe fn lxb_css_syntax_anb_state_ident(
         return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t
     }
     return lxb_css_syntax_anb_state_ident_data(parser, anb, token, data, end);
+    }
 }
-unsafe fn lxb_css_syntax_anb_state_ident_data(
+fn lxb_css_syntax_anb_state_ident_data(
     mut parser: *mut lxb_css_parser_t,
     mut anb: *mut lxb_css_syntax_anb_t,
     mut token: *const lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut sign: ::core::ffi::c_uint = 0;
     let mut c: lxb_char_t = 0;
@@ -580,6 +585,7 @@ unsafe fn lxb_css_syntax_anb_state_ident_data(
     }
     lxb_css_syntax_parser_consume(parser);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lxb_css_syntax_anb_serialize(
     mut anb: *mut lxb_css_syntax_anb_t,

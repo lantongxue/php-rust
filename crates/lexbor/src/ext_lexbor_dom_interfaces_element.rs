@@ -992,10 +992,11 @@ pub fn lxb_dom_element_qualified_name_upper(
     return lexbor_hash_entry_str(&raw mut (*data).entry);
     }
 }
-unsafe fn lxb_dom_element_upper_update(
+fn lxb_dom_element_upper_update(
     mut element: *mut lxb_dom_element_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut length: size_t = 0;
     let mut data: *mut lxb_tag_data_t = ::core::ptr::null_mut::<lxb_tag_data_t>();
     let mut name: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -1019,6 +1020,7 @@ unsafe fn lxb_dom_element_upper_update(
     }
     (*element).upper_name = data as lxb_tag_id_t as lxb_dom_attr_id_t;
     return lexbor_hash_entry_str(&raw mut (*data).entry);
+    }
 }
 
 

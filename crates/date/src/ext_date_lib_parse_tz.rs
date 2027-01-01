@@ -125,10 +125,11 @@ fn timelib_conv_int64_unsigned(mut value: uint64_t) -> uint64_t {
         .wrapping_add((value & 0xff000000000000 as uint64_t) >> 40 as ::core::ffi::c_int)
         .wrapping_add((value & 0xff00000000000000 as uint64_t) >> 56 as ::core::ffi::c_int);
 }
-unsafe fn read_php_preamble(
+fn read_php_preamble(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut version: uint32_t = 0;
     version = (*(*tzf).offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int - '0' as i32)
         as uint32_t;
@@ -147,11 +148,13 @@ unsafe fn read_php_preamble(
     *tzf = (*tzf).offset(2 as ::core::ffi::c_int as isize);
     *tzf = (*tzf).offset(13 as ::core::ffi::c_int as isize);
     return version as ::core::ffi::c_int;
+    }
 }
-unsafe fn read_tzif_preamble(
+fn read_tzif_preamble(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut version: uint32_t = 0;
     match *(*tzf).wrapping_offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int {
         0 => {
@@ -178,12 +181,14 @@ unsafe fn read_tzif_preamble(
         '\0' as i32 as ::core::ffi::c_char;
     *tzf = (*tzf).wrapping_offset(15 as ::core::ffi::c_int as isize);
     return version as ::core::ffi::c_int;
+    }
 }
-unsafe fn read_preamble(
+fn read_preamble(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
     mut type_0: *mut ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if memcmp(
         *tzf as *const ::core::ffi::c_void,
         b"PHP\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -203,11 +208,13 @@ unsafe fn read_preamble(
     } else {
         return -(1 as ::core::ffi::c_int);
     };
+    }
 }
-unsafe fn read_32bit_header(
+fn read_32bit_header(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) {
+    unsafe {
     let mut buffer: [uint32_t; 6] = [0; 6];
     memcpy(
         &raw mut buffer as *mut ::core::ffi::c_void,
@@ -221,6 +228,7 @@ unsafe fn read_32bit_header(
     (*tz)._bit32.typecnt = timelib_conv_int_unsigned(buffer[4 as ::core::ffi::c_int as usize]);
     (*tz)._bit32.charcnt = timelib_conv_int_unsigned(buffer[5 as ::core::ffi::c_int as usize]);
     *tzf = (*tzf).offset(::core::mem::size_of::<[uint32_t; 6]>() as usize as isize);
+    }
 }
 fn detect_slim_file(tz: &mut timelib_tzinfo) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_zero((*tz)._bit32.ttisgmtcnt)
@@ -234,10 +242,11 @@ fn detect_slim_file(tz: &mut timelib_tzinfo) -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn read_64bit_transitions(
+fn read_64bit_transitions(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buffer: *mut int64_t = ::core::ptr::null_mut::<int64_t>();
     let mut i: uint32_t = 0;
     let mut cbuffer: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -751,6 +760,7 @@ unsafe fn read_64bit_transitions(
     (*tz).trans = buffer;
     (*tz).trans_idx = cbuffer;
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn skip_32bit_transitions(
     tzf: &mut *const ::core::ffi::c_uchar,
@@ -767,10 +777,11 @@ fn skip_32bit_transitions(
         );
     }
 }
-unsafe fn read_64bit_types(
+fn read_64bit_types(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buffer: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     let mut leap_buffer: *mut int32_t = ::core::ptr::null_mut::<int32_t>();
     let mut i: ::core::ffi::c_uint = 0;
@@ -2166,6 +2177,7 @@ unsafe fn read_64bit_types(
         _efree(buffer as *mut ::core::ffi::c_void);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn skip_32bit_types(
     tzf: &mut *const ::core::ffi::c_uchar,
@@ -2200,10 +2212,11 @@ fn skip_32bit_types(
         );
     }
 }
-unsafe fn read_posix_string(
+fn read_posix_string(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) {
+    unsafe {
     let mut begin: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
     *tzf = (*tzf).offset(1);
     begin = *tzf;
@@ -2220,13 +2233,15 @@ unsafe fn read_posix_string(
         (*tzf).offset_from(begin) as ::core::ffi::c_long as size_t,
     );
     *tzf = (*tzf).offset(1);
+    }
 }
-unsafe fn find_ttinfo_index(
+fn find_ttinfo_index(
     mut tz: *mut timelib_tzinfo,
     mut offset: int32_t,
     mut isdst: ::core::ffi::c_int,
     mut abbr: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: uint64_t = 0;
     i = 0 as uint64_t;
     while i < (*tz).bit64.typecnt {
@@ -2245,11 +2260,13 @@ unsafe fn find_ttinfo_index(
         i = i.wrapping_add(1);
     }
     return TIMELIB_UNSET;
+    }
 }
-unsafe fn add_abbr(
+fn add_abbr(
     mut tz: *mut timelib_tzinfo,
     mut abbr: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     let mut old_length: size_t = (*tz).bit64.charcnt as size_t;
     let mut new_length: size_t = old_length
         .wrapping_add(strlen(abbr))
@@ -2266,13 +2283,15 @@ unsafe fn add_abbr(
         .timezone_abbr
         .offset(new_length.wrapping_sub(1 as size_t) as isize) = '\0' as i32 as ::core::ffi::c_char;
     return old_length as ::core::ffi::c_uint;
+    }
 }
-unsafe fn add_new_ttinfo_index(
+fn add_new_ttinfo_index(
     mut tz: *mut timelib_tzinfo,
     mut offset: int32_t,
     mut isdst: ::core::ffi::c_int,
     mut abbr: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*(*tz).type_0.offset((*tz).bit64.typecnt as isize)).offset = offset;
     (*(*tz).type_0.offset((*tz).bit64.typecnt as isize)).isdst = isdst;
     (*(*tz).type_0.offset((*tz).bit64.typecnt as isize)).abbr_idx = add_abbr(tz, abbr);
@@ -2280,8 +2299,10 @@ unsafe fn add_new_ttinfo_index(
     (*(*tz).type_0.offset((*tz).bit64.typecnt as isize)).isgmtcnt = 0 as ::core::ffi::c_uint;
     (*tz).bit64.typecnt = (*tz).bit64.typecnt.wrapping_add(1);
     return (*tz).bit64.typecnt.wrapping_sub(1 as uint64_t) as ::core::ffi::c_int;
+    }
 }
-unsafe fn integrate_posix_string(mut tz: *mut timelib_tzinfo) -> ::core::ffi::c_int {
+fn integrate_posix_string(mut tz: *mut timelib_tzinfo) -> ::core::ffi::c_int {
+    unsafe {
     (*tz).posix_info = timelib_parse_posix_str((*tz).posix_string);
     if php_zend_type_core::ptr_is_absent((*tz).posix_info.is_null()) {
         return 0 as ::core::ffi::c_int;
@@ -2320,11 +2341,13 @@ unsafe fn integrate_posix_string(mut tz: *mut timelib_tzinfo) -> ::core::ffi::c_
         return 1 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn read_location(
+fn read_location(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) {
+    unsafe {
     let mut buffer: [uint32_t; 3] = [0; 3];
     let mut comments_len: uint32_t = 0;
     memcpy(
@@ -2420,11 +2443,13 @@ unsafe fn read_location(
     );
     *(*tz).location.comments.offset(comments_len as isize) = '\0' as i32 as ::core::ffi::c_char;
     *tzf = (*tzf).offset(comments_len as isize);
+    }
 }
-unsafe fn set_default_location_and_comments(
+fn set_default_location_and_comments(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) {
+    unsafe {
     (*tz).location.latitude = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*tz).location.longitude = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
     (*tz).location.comments = (if false {
@@ -2504,15 +2529,17 @@ unsafe fn set_default_location_and_comments(
         .location
         .comments
         .offset(1 as ::core::ffi::c_int as isize) = '\0' as i32 as ::core::ffi::c_char;
+    }
 }
 
 
 
-unsafe fn seek_to_tz_position(
+fn seek_to_tz_position(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut timezone: *const ::core::ffi::c_char,
     mut tzdb: *const timelib_tzdb,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut left: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut right: ::core::ffi::c_int = (*tzdb).index_size - 1 as ::core::ffi::c_int;
     if (*tzdb).index_size == 0 as ::core::ffi::c_int {
@@ -2540,6 +2567,7 @@ unsafe fn seek_to_tz_position(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub fn timelib_builtin_db() -> *const timelib_tzdb {
@@ -2561,10 +2589,11 @@ pub fn timelib_timezone_id_is_valid(
     return seek_to_tz_position(&raw mut tzf, timezone, tzdb);
     }
 }
-unsafe fn skip_64bit_preamble(
+fn skip_64bit_preamble(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if memcmp(
         *tzf as *const ::core::ffi::c_void,
         b"TZif2\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -2592,11 +2621,13 @@ unsafe fn skip_64bit_preamble(
     } else {
         return 0 as ::core::ffi::c_int;
     };
+    }
 }
-unsafe fn read_64bit_header(
+fn read_64bit_header(
     mut tzf: *mut *const ::core::ffi::c_uchar,
     mut tz: *mut timelib_tzinfo,
 ) {
+    unsafe {
     let mut buffer: [uint32_t; 6] = [0; 6];
     memcpy(
         &raw mut buffer as *mut ::core::ffi::c_void,
@@ -2616,10 +2647,12 @@ unsafe fn read_64bit_header(
     (*tz).bit64.charcnt =
         timelib_conv_int_unsigned(buffer[5 as ::core::ffi::c_int as usize]) as uint64_t;
     *tzf = (*tzf).offset(::core::mem::size_of::<[uint32_t; 6]>() as usize as isize);
+    }
 }
-unsafe fn timelib_tzinfo_ctor(
+fn timelib_tzinfo_ctor(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut timelib_tzinfo {
+    unsafe {
     let mut t: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
     t = _ecalloc(
         1 as size_t,
@@ -2627,6 +2660,7 @@ unsafe fn timelib_tzinfo_ctor(
     ) as *mut timelib_tzinfo;
     (*t).name = _estrdup(name);
     return t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_parse_tzfile(
@@ -3853,10 +3887,11 @@ pub fn timelib_fetch_timezone_offset(
         .offset(*(*tz).trans_idx.offset(left as isize) as isize) as *mut ttinfo;
     }
 }
-unsafe fn fetch_leaptime_offset(
+fn fetch_leaptime_offset(
     mut tz: *mut timelib_tzinfo,
     mut ts: timelib_sll,
 ) -> *mut tlinfo {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::value_is_zero((*tz).bit64.leapcnt) || php_zend_type_core::ptr_is_absent((*tz).leap_times.is_null()) {
         return ::core::ptr::null_mut::<tlinfo>();
@@ -3869,6 +3904,7 @@ unsafe fn fetch_leaptime_offset(
         i -= 1;
     }
     return ::core::ptr::null_mut::<tlinfo>();
+    }
 }
 
 #[no_mangle]

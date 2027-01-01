@@ -49,7 +49,8 @@ static LISTFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> 
     rest: [::core::ptr::null_mut(); 22],
 });
 
-unsafe fn listformatter_free_obj(object: *mut ::core::ffi::c_void) {
+fn listformatter_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let obj = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     if php_zend_type_core::ptr_is_present((*obj).handle.is_null()) {
         ulistfmt_close((*obj).handle as *mut UListFormatter);
@@ -57,10 +58,12 @@ unsafe fn listformatter_free_obj(object: *mut ::core::ffi::c_void) {
     (*obj).handle = ::core::ptr::null_mut();
     intl_error_reset(err_ptr(&mut *(obj)) as *mut intl_error);
     zend_object_std_dtor(zo_ptr(obj));
+    }
 }
-unsafe fn listformatter_create_object(
+fn listformatter_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = zend_object_alloc(INTL_OBJECT_SIZE, ce);
     (*obj).handle = ::core::ptr::null_mut();
     intl_error_reset(err_ptr(&mut *(obj)) as *mut intl_error);
@@ -70,6 +73,7 @@ unsafe fn listformatter_create_object(
     *((zo_ptr(obj) as *mut u8).add(24) as *mut *const zend_object_handlers) =
         (LISTFORMATTER_HANDLERS.as_ptr() as *const _);
     zo_ptr(obj)
+    }
 }
 
 pub fn zim_IntlListFormatter___construct(

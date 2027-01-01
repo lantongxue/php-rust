@@ -285,24 +285,28 @@ pub(crate) fn lxb_css_syntax_tokenizer_buffer_set(
 }
 use crate::ext_lexbor_css_declaration::lxb_css_rule_create as lxb_css_rule_create;
 #[inline]
-pub(crate) unsafe fn lxb_css_rule_list_create(
+pub(crate) fn lxb_css_rule_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_list_t {
+    unsafe {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_list_t>() as size_t,
         LXB_CSS_RULE_LIST,
     ) as *mut lxb_css_rule_list_t;
+    }
 }
 #[inline]
-pub(crate) unsafe fn lxb_css_rule_declaration_list_create(
+pub(crate) fn lxb_css_rule_declaration_list_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_declaration_list_t {
+    unsafe {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_declaration_list_t>() as size_t,
         LXB_CSS_RULE_DECLARATION_LIST,
     ) as *mut lxb_css_rule_declaration_list_t;
+    }
 }
 #[inline]
 pub(crate) fn lxb_css_parser_is_running(
@@ -312,12 +316,14 @@ pub(crate) fn lxb_css_parser_is_running(
         == LXB_CSS_PARSER_RUN as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
 #[inline]
-pub(crate) unsafe fn lxb_css_parser_buffer_set(
+pub(crate) fn lxb_css_parser_buffer_set(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) {
+    unsafe {
     lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
+    }
 }
 static lxb_css_syntax_str_ws: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
         data: b" \0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,

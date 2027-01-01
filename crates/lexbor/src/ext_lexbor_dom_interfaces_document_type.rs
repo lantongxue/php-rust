@@ -208,39 +208,46 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-unsafe fn lexbor_hash_entry_str(
+fn lexbor_hash_entry_str(
     mut entry: *const lexbor_hash_entry_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     if (*entry).length <= LEXBOR_HASH_SHORT_SIZE as size_t {
         return &raw const (*entry).u.short_str as *const lxb_char_t as *mut lxb_char_t;
     }
     return (*entry).u.long_str;
+    }
 }
 
 #[inline]
-unsafe fn lxb_dom_document_create_text(
+fn lxb_dom_document_create_text(
     mut document: *mut lxb_dom_document_t,
     mut len: size_t,
 ) -> *mut lxb_char_t {
+    unsafe {
     return lexbor_mraw_alloc(
         (*document).text,
         (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(len),
     ) as *mut lxb_char_t;
+    }
 }
 
 
 #[inline]
-unsafe fn lxb_dom_document_owner(
+fn lxb_dom_document_owner(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
+    unsafe {
     return (*(document as *mut lxb_dom_node_t)).owner_document;
+    }
 }
 
 #[inline]
-unsafe fn lxb_dom_document_type_name(
+fn lxb_dom_document_type_name(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut data: *const lxb_dom_attr_data_t = ::core::ptr::null::<
         lxb_dom_attr_data_t,
     >();
@@ -262,26 +269,31 @@ unsafe fn lxb_dom_document_type_name(
         *len = (*data).entry.length;
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
+    }
 }
 #[inline]
-unsafe fn lxb_dom_document_type_public_id(
+fn lxb_dom_document_type_public_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*doc_type).public_id.length;
     }
     return (*doc_type).public_id.data;
+    }
 }
 #[inline]
-unsafe fn lxb_dom_document_type_system_id(
+fn lxb_dom_document_type_system_id(
     mut doc_type: *mut lxb_dom_document_type_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
+    unsafe {
     if php_zend_type_core::ptr_is_present(len.is_null()) {
         *len = (*doc_type).system_id.length;
     }
     return (*doc_type).system_id.data;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_type_interface_create(

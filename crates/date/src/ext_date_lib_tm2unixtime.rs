@@ -118,7 +118,7 @@ fn dec_month(y: &mut timelib_sll, m: &mut timelib_sll) {
         *y -= 1;
     }
 }
-unsafe fn do_range_limit_days_relative(
+fn do_range_limit_days_relative(
     mut base_y: *mut timelib_sll,
     mut base_m: *mut timelib_sll,
     mut y: *mut timelib_sll,
@@ -126,6 +126,7 @@ unsafe fn do_range_limit_days_relative(
     mut d: *mut timelib_sll,
     mut invert: timelib_sll,
 ) {
+    unsafe {
     let mut leapyear: timelib_sll = 0;
     let mut month: timelib_sll = 0;
     let mut year: timelib_sll = 0;
@@ -164,12 +165,14 @@ unsafe fn do_range_limit_days_relative(
             inc_month(&mut year, &mut month);
         }
     };
+    }
 }
-unsafe fn do_range_limit_days(
+fn do_range_limit_days(
     mut y: *mut timelib_sll,
     mut m: *mut timelib_sll,
     mut d: *mut timelib_sll,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut leapyear: timelib_sll = 0;
     let mut previous_month: timelib_sll = 0;
     let mut previous_year: timelib_sll = 0;
@@ -221,8 +224,10 @@ unsafe fn do_range_limit_days(
         retval = 1 as ::core::ffi::c_int;
     }
     return retval;
+    }
 }
-unsafe fn do_adjust_for_weekday(mut time: *mut timelib_time) {
+fn do_adjust_for_weekday(mut time: *mut timelib_time) {
+    unsafe {
     let mut current_dow: timelib_sll = 0;
     let mut difference: timelib_sll = 0;
     current_dow = timelib_day_of_week((*time).y, (*time).m, (*time).d);
@@ -251,6 +256,7 @@ unsafe fn do_adjust_for_weekday(mut time: *mut timelib_time) {
             7 as timelib_sll - (abs((*time).relative.weekday) as timelib_sll - current_dow);
     }
     (*time).relative.have_weekday_relative = 0 as ::core::ffi::c_uint;
+    }
 }
 pub fn timelib_do_rel_normalize(
     mut base: *mut timelib_time,
@@ -301,7 +307,8 @@ pub fn timelib_do_normalize(mut time: *mut timelib_time) {
     do_range_limit(1 as timelib_sll, 13 as timelib_sll, 12 as timelib_sll, &mut (*time).m, &mut (*time).y);
     }
 }
-unsafe fn do_adjust_relative(mut time: *mut timelib_time) {
+fn do_adjust_relative(mut time: *mut timelib_time) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*time).relative.have_weekday_relative) {
         do_adjust_for_weekday(time);
     }
@@ -326,8 +333,10 @@ unsafe fn do_adjust_relative(mut time: *mut timelib_time) {
         _ => {}
     }
     timelib_do_normalize(time);
+    }
 }
-unsafe fn do_adjust_special_weekday(mut time: *mut timelib_time) {
+fn do_adjust_special_weekday(mut time: *mut timelib_time) {
+    unsafe {
     let mut count: timelib_sll = 0;
     let mut dow: timelib_sll = 0;
     let mut rem: timelib_sll = 0;
@@ -359,8 +368,10 @@ unsafe fn do_adjust_special_weekday(mut time: *mut timelib_time) {
         (*time).d -= 2 as timelib_sll;
     }
     (*time).d += rem;
+    }
 }
-unsafe fn do_adjust_special(mut time: *mut timelib_time) {
+fn do_adjust_special(mut time: *mut timelib_time) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*time).relative.have_special_relative) {
         match (*time).relative.special.type_0 {
             1 => {
@@ -375,8 +386,10 @@ unsafe fn do_adjust_special(mut time: *mut timelib_time) {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<C2RustUnnamed_3>() as size_t,
     );
+    }
 }
-unsafe fn do_adjust_special_early(mut time: *mut timelib_time) {
+fn do_adjust_special_early(mut time: *mut timelib_time) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*time).relative.have_special_relative) {
         match (*time).relative.special.type_0 {
             2 => {
@@ -403,8 +416,10 @@ unsafe fn do_adjust_special_early(mut time: *mut timelib_time) {
         _ => {}
     }
     timelib_do_normalize(time);
+    }
 }
-unsafe fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut timelib_tzinfo) {
+fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut timelib_tzinfo) {
+    unsafe {
     match (*tz).zone_type {
         1 => {
             (*tz).is_localtime = 1 as ::core::ffi::c_uint;
@@ -497,6 +512,7 @@ unsafe fn do_adjust_timezone(mut tz: *mut timelib_time, mut tzi: *mut timelib_tz
     }
     (*tz).sse += adjustment;
     timelib_set_timezone(tz, tzi);
+    }
 }
 pub fn timelib_epoch_days_from_time(mut time: *mut timelib_time) -> timelib_sll {
     unsafe {

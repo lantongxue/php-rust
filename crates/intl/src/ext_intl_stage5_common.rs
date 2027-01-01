@@ -1409,7 +1409,7 @@ pub fn try_convert_to_string(zv: *mut zval) -> bool {
 /// zend_call_method_with_{0,1}_params are static inlines
 /// upstream; equivalent via function_table lookup +
 /// zend_call_known_function.
-unsafe fn call_method_impl(
+fn call_method_impl(
     obj: *mut ::core::ffi::c_void,
     ce: *mut zend_class_entry,
     method_name: *const ::core::ffi::c_char,
@@ -1417,6 +1417,7 @@ unsafe fn call_method_impl(
     params: *mut zval,
     param_count: u32,
 ) -> *mut zval {
+    unsafe {
     let ce = if php_zend_type_core::ptr_is_absent(ce.is_null()) { ce_of_object(obj) } else { ce };
     let fn_table = (ce as *const u8).add(64) as *const zend_array;
     let func = zend_hash_str_find_ptr(fn_table, method_name, libc_strlen(method_name));
@@ -1433,6 +1434,7 @@ unsafe fn call_method_impl(
         ::core::ptr::null_mut(),
     );
     retval
+    }
 }
 pub fn zend_call_method_with_0_params(
     obj: *mut ::core::ffi::c_void,

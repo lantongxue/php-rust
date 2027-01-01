@@ -79,16 +79,19 @@ static BI_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_
 fn bio_from_zo(zo: &mut ::core::ffi::c_void) -> *mut breakiter_layout {
     ((zo as *mut ::core::ffi::c_void) as *mut u8).wrapping_sub(BI_ZO_OFFSET) as *mut breakiter_layout
 }
-unsafe fn bio_fetch(object: *mut zval) -> *mut breakiter_layout {
+fn bio_fetch(object: *mut zval) -> *mut breakiter_layout {
+    unsafe {
     bio_from_zo(&mut *(obj_of_zval(object)))
+    }
 }
 fn bio_err(bio: &mut breakiter_layout) -> *mut intl_error_layout {
     &raw mut (*bio).err
 }
 /// BREAKITER_METHOD_FETCH_OBJECT (after INIT_VARS global reset)
-unsafe fn bio_fetch_constructed(
+fn bio_fetch_constructed(
     execute_data: *mut zend_execute_data,
 ) -> *mut breakiter_layout {
+    unsafe {
     let bio = bio_fetch(this_ptr(execute_data));
     intl_error_reset(bio_err(&mut *(bio)) as *mut intl_error);
     if php_zend_type_core::ptr_is_absent((*bio).biter.is_null()) {
@@ -99,9 +102,11 @@ unsafe fn bio_fetch_constructed(
         return ::core::ptr::null_mut();
     }
     bio
+    }
 }
 
-unsafe fn state_free(state: *mut BreakState) {
+fn state_free(state: *mut BreakState) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(state.is_null()) {
         return;
     }
@@ -112,9 +117,11 @@ unsafe fn state_free(state: *mut BreakState) {
     if php_zend_type_core::ptr_is_present(boxed.utext.is_null()) {
         utext_close(boxed.utext);
     }
+    }
 }
 
-unsafe fn bi_free_obj(object: *mut ::core::ffi::c_void) {
+fn bi_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let bio = bio_from_zo(&mut *(object));
     zval_ptr_dtor(&raw mut (*bio).text);
     if php_zend_type_core::ptr_is_present((*bio).biter.is_null()) {
@@ -127,10 +134,12 @@ unsafe fn bi_free_obj(object: *mut ::core::ffi::c_void) {
     }
     intl_error_reset(bio_err(&mut *(bio)) as *mut intl_error);
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn bi_create_object(
+fn bi_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = alloc_object(BI_OBJECT_SIZE, BI_ZO_OFFSET, ce);
     let bio = obj as *mut breakiter_layout;
     intl_error_init(bio_err(&mut *(bio)));
@@ -140,10 +149,12 @@ unsafe fn bi_create_object(
     let zo = obj.add(BI_ZO_OFFSET);
     set_handlers(zo, (BI_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
+    }
 }
 
 /// Clone the boxed state; null on ubrk_clone failure.
-unsafe fn state_clone(state: *mut BreakState) -> *mut BreakState {
+fn state_clone(state: *mut BreakState) -> *mut BreakState {
+    unsafe {
     match (*state).kind {
         BreakKind::RuleBased => {
             let mut status: UErrorCode = U_ZERO_ERROR;
@@ -175,11 +186,13 @@ unsafe fn state_clone(state: *mut BreakState) -> *mut BreakState {
             }))
         }
     }
+    }
 }
 
-unsafe fn bi_clone_obj(
+fn bi_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let orig = bio_from_zo(&mut *(object));
     let ret_val = bi_create_object(ce_of_object(object));
     let new = bio_from_zo(&mut *(ret_val));
@@ -208,10 +221,12 @@ unsafe fn bi_clone_obj(
         );
     }
     ret_val
+    }
 }
 
 /// Binary rules of an RBBI state (ubrk_getBinaryRules).
-unsafe fn binary_rules(state: *mut BreakState) -> Option<Vec<u8>> {
+fn binary_rules(state: *mut BreakState) -> Option<Vec<u8>> {
+    unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let len = ubrk_getBinaryRules(
         (*state).ubrk,
@@ -234,12 +249,14 @@ unsafe fn binary_rules(state: *mut BreakState) -> Option<Vec<u8>> {
         return None;
     }
     Some(buf)
+    }
 }
 
-unsafe extern "C" fn bi_compare_objects(
+extern "C" fn bi_compare_objects(
     object1: *mut zval,
     object2: *mut zval,
 ) -> i32 {
+    unsafe {
     // ZEND_COMPARE_OBJECTS_FALLBACK: different ce/handlers -> 1
     let ce1 = ce_of_object(obj_of_zval(object1));
     let ce2 = ce_of_object(obj_of_zval(object2));
@@ -289,12 +306,14 @@ unsafe extern "C" fn bi_compare_objects(
             }
         }
     }
+    }
 }
 
-unsafe extern "C" fn bi_get_debug_info(
+extern "C" fn bi_get_debug_info(
     object: *mut ::core::ffi::c_void,
     is_temp: *mut i32,
 ) -> *mut zend_array {
+    unsafe {
     *is_temp = 1;
     let debug_info = zend_new_array(8);
     let bio = bio_from_zo(&mut *(object));
@@ -354,18 +373,22 @@ unsafe extern "C" fn bi_get_debug_info(
         &raw mut val,
     );
     debug_info
+    }
 }
 
 // ---- position operations (dispatch RBBI / CodePoint) ----
 
-unsafe fn bi_current(bio: *mut breakiter_layout) -> i32 {
+fn bi_current(bio: *mut breakiter_layout) -> i32 {
+    unsafe {
     let state = (*bio).biter;
     match (*state).kind {
         BreakKind::RuleBased => ubrk_current((*state).ubrk),
         BreakKind::CodePoint => utext_getNativeIndex((*state).utext) as i32,
     }
+    }
 }
-unsafe fn bi_first(bio: *mut breakiter_layout) -> i32 {
+fn bi_first(bio: *mut breakiter_layout) -> i32 {
+    unsafe {
     let state = (*bio).biter;
     match (*state).kind {
         BreakKind::RuleBased => ubrk_first((*state).ubrk),
@@ -375,8 +398,10 @@ unsafe fn bi_first(bio: *mut breakiter_layout) -> i32 {
             0
         }
     }
+    }
 }
-unsafe fn bi_last(bio: *mut breakiter_layout) -> i32 {
+fn bi_last(bio: *mut breakiter_layout) -> i32 {
+    unsafe {
     let state = (*bio).biter;
     match (*state).kind {
         BreakKind::RuleBased => ubrk_last((*state).ubrk),
@@ -387,8 +412,10 @@ unsafe fn bi_last(bio: *mut breakiter_layout) -> i32 {
             pos as i32
         }
     }
+    }
 }
-unsafe fn bi_previous(bio: *mut breakiter_layout) -> i32 {
+fn bi_previous(bio: *mut breakiter_layout) -> i32 {
+    unsafe {
     let state = (*bio).biter;
     match (*state).kind {
         BreakKind::RuleBased => ubrk_previous((*state).ubrk),
@@ -401,8 +428,10 @@ unsafe fn bi_previous(bio: *mut breakiter_layout) -> i32 {
             }
         }
     }
+    }
 }
-unsafe fn bi_next(bio: *mut breakiter_layout) -> i32 {
+fn bi_next(bio: *mut breakiter_layout) -> i32 {
+    unsafe {
     let state = (*bio).biter;
     match (*state).kind {
         BreakKind::RuleBased => ubrk_next((*state).ubrk),
@@ -415,8 +444,10 @@ unsafe fn bi_next(bio: *mut breakiter_layout) -> i32 {
             }
         }
     }
+    }
 }
-unsafe fn bi_next_n(bio: *mut breakiter_layout, n: i32) -> i32 {
+fn bi_next_n(bio: *mut breakiter_layout, n: i32) -> i32 {
+    unsafe {
     let state = (*bio).biter;
     match (*state).kind {
         BreakKind::RuleBased => {
@@ -451,8 +482,10 @@ unsafe fn bi_next_n(bio: *mut breakiter_layout, n: i32) -> i32 {
             }
         }
     }
+    }
 }
-unsafe fn bi_following(bio: *mut breakiter_layout, offset: i32) -> i32 {
+fn bi_following(bio: *mut breakiter_layout, offset: i32) -> i32 {
+    unsafe {
     let state = (*bio).biter;
     match (*state).kind {
         BreakKind::RuleBased => ubrk_following((*state).ubrk, offset),
@@ -465,8 +498,10 @@ unsafe fn bi_following(bio: *mut breakiter_layout, offset: i32) -> i32 {
             }
         }
     }
+    }
 }
-unsafe fn bi_preceding(bio: *mut breakiter_layout, offset: i32) -> i32 {
+fn bi_preceding(bio: *mut breakiter_layout, offset: i32) -> i32 {
+    unsafe {
     let state = (*bio).biter;
     match (*state).kind {
         BreakKind::RuleBased => ubrk_preceding((*state).ubrk, offset),
@@ -479,8 +514,10 @@ unsafe fn bi_preceding(bio: *mut breakiter_layout, offset: i32) -> i32 {
             }
         }
     }
+    }
 }
-unsafe fn bi_is_boundary(bio: *mut breakiter_layout, offset: i32) -> bool {
+fn bi_is_boundary(bio: *mut breakiter_layout, offset: i32) -> bool {
+    unsafe {
     let state = (*bio).biter;
     match (*state).kind {
         BreakKind::RuleBased => ubrk_isBoundary((*state).ubrk, offset) != 0,
@@ -488,6 +525,7 @@ unsafe fn bi_is_boundary(bio: *mut breakiter_layout, offset: i32) -> bool {
             utext_setNativeIndex((*state).utext, offset as i64);
             offset as i64 == utext_getNativeIndex((*state).utext)
         }
+    }
     }
 }
 
@@ -580,11 +618,12 @@ pub fn zim_IntlBreakIterator___construct(
 
 /// _breakiter_factory: UBRK_CHARACTER 0, WORD 1, LINE 2,
 /// SENTENCE 3, TITLE 4.
-unsafe fn bi_factory(
+fn bi_factory(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     type_: i32,
 ) {
+    unsafe {
     let mut locale_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut dummy: usize = 0;
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -625,6 +664,7 @@ unsafe fn bi_factory(
         utext: ::core::ptr::null_mut(),
         last_cp: DONE,
     }));
+    }
 }
 
 macro_rules! factory {
@@ -769,11 +809,12 @@ pub fn zim_IntlBreakIterator_setText(
 }
 
 /// INTL_METHOD_CHECK_STATUS for the breakiter layout.
-unsafe fn bi_check_status(
+fn bi_check_status(
     bio: *mut breakiter_layout,
     msg: &[u8],
     return_value: *mut zval,
 ) -> bool {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), (*bio).err.code);
     if php_zend_type_core::value_is_positive((*bio).err.code) {
         intl_errors_set_custom_msg(bio_err(&mut *(bio)), msg.as_ptr() as *const ::core::ffi::c_char);
@@ -781,13 +822,15 @@ unsafe fn bi_check_status(
         return true;
     }
     false
+    }
 }
 
-unsafe fn bi_no_args(
+fn bi_no_args(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     f: unsafe fn(*mut breakiter_layout) -> i32,
 ) {
+    unsafe {
     reset_global_error();
     if zend_parse_parameters(
         num_args(execute_data),
@@ -801,12 +844,14 @@ unsafe fn bi_no_args(
         return;
     }
     retval_long(&mut *(return_value), f(bio) as i64);
+    }
 }
-unsafe fn bi_int32_arg(
+fn bi_int32_arg(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     f: unsafe fn(*mut breakiter_layout, i32) -> i32,
 ) {
+    unsafe {
     let mut arg: i64 = 0;
     reset_global_error();
     if zend_parse_parameters(
@@ -834,6 +879,7 @@ unsafe fn bi_int32_arg(
         return;
     }
     retval_long(&mut *(return_value), f(bio, arg as i32) as i64);
+    }
 }
 
 macro_rules! no_args_method {
@@ -1358,9 +1404,10 @@ pub fn zim_IntlCodePointBreakIterator_getLastCodePoint(
 // ---- BreakIterator plain iterator (foreach over positions) ----
 
 /// _breakiter_prolog: bio or null-state error set.
-unsafe fn bi_iter_prolog(
+fn bi_iter_prolog(
     iter: *mut zend_object_iterator_layout,
 ) -> *mut breakiter_layout {
+    unsafe {
     let bio = bio_fetch(&raw mut (*iter).data);
     intl_errors_reset(bio_err(&mut *(bio)));
     if php_zend_type_core::ptr_is_absent((*bio).biter.is_null()) {
@@ -1372,11 +1419,15 @@ unsafe fn bi_iter_prolog(
         );
     }
     bio
+    }
 }
-unsafe fn bi_iter_destroy_it(iter: *mut zend_object_iterator_layout) {
+fn bi_iter_destroy_it(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     zval_ptr_dtor(&raw mut (*iter).data);
+    }
 }
-unsafe fn bi_iter_move_forward(iter: *mut zend_object_iterator_layout) {
+fn bi_iter_move_forward(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let bio = bi_iter_prolog(iter);
     let zoi = iter as *mut zoi_with_current_layout;
     zoi_with_current_invalidate_current(iter);
@@ -1387,8 +1438,10 @@ unsafe fn bi_iter_move_forward(iter: *mut zend_object_iterator_layout) {
     if pos != DONE {
         retval_long(&mut (*zoi).current, pos as i64);
     }
+    }
 }
-unsafe fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
+fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let bio = bi_iter_prolog(iter);
     let zoi = iter as *mut zoi_with_current_layout;
     if php_zend_type_core::ptr_is_absent((*bio).biter.is_null()) {
@@ -1396,9 +1449,12 @@ unsafe fn bi_iter_rewind(iter: *mut zend_object_iterator_layout) {
     }
     let pos = bi_first(bio);
     retval_long(&mut (*zoi).current, pos as i64);
+    }
 }
-unsafe fn bi_iter_dtor_self(iter: *mut zend_object_iterator_layout) {
+fn bi_iter_dtor_self(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     bi_iter_destroy_it(iter);
+    }
 }
 
 static BI_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
@@ -1414,11 +1470,12 @@ static BI_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
     };
 
 /// _breakiterator_get_iterator (ce->get_iterator)
-unsafe extern "C" fn bi_get_iterator(
+extern "C" fn bi_get_iterator(
     _ce: *mut zend_class_entry,
     object: *mut zval,
     by_ref: i32,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_exception(
             ::core::ptr::null_mut(),
@@ -1453,6 +1510,7 @@ unsafe extern "C" fn bi_get_iterator(
     (*iter).wrapping_obj.u1 = IS_UNDEF;
     (*iter).current.u1 = IS_UNDEF;
     iter as *mut ::core::ffi::c_void
+    }
 }
 
 // ---- IntlPartsIterator ----
@@ -1469,18 +1527,21 @@ struct parts_iter_layout {
 }
 
 use self::bi_iter_destroy_it as parts_destroy_it;
-unsafe fn parts_get_current_key(
+fn parts_get_current_key(
     iter: *mut zend_object_iterator_layout,
     key: *mut zval,
 ) {
+    unsafe {
     let zoi_bit = iter as *mut parts_iter_layout;
     if (*zoi_bit).key_type == 2 && php_zend_type_core::value_is_zero((*iter).index) {
         retval_long(&mut *(key), (*zoi_bit).index_right as i64);
     } else {
         retval_long(&mut *(key), (*iter).index as i64);
     }
+    }
 }
-unsafe fn parts_move_forward(iter: *mut zend_object_iterator_layout) {
+fn parts_move_forward(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let zoi_bit = iter as *mut parts_iter_layout;
     let bio = (*zoi_bit).bio;
     zoi_with_current_invalidate_current(iter);
@@ -1508,8 +1569,10 @@ unsafe fn parts_move_forward(iter: *mut zend_object_iterator_layout) {
     );
     *zstr_val(res).add((next - cur) as usize) = 0;
     retval_str(&raw mut (*zoi_bit).zoi_cur.current, res);
+    }
 }
-unsafe fn parts_rewind(iter: *mut zend_object_iterator_layout) {
+fn parts_rewind(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let zoi_bit = iter as *mut parts_iter_layout;
     let bio = (*zoi_bit).bio;
     if (*zoi_bit).zoi_cur.current.u1 & 0xff != IS_UNDEF {
@@ -1517,6 +1580,7 @@ unsafe fn parts_rewind(iter: *mut zend_object_iterator_layout) {
     }
     bi_first(bio);
     parts_move_forward(iter);
+    }
 }
 
 static PARTS_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
@@ -1532,11 +1596,12 @@ static PARTS_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
     };
 
 /// IntlIterator_from_BreakIterator_parts
-unsafe fn parts_iterator_from_breakiterator(
+fn parts_iterator_from_breakiterator(
     break_iter_zv: *mut zval,
     object: *mut zval,
     key_type: i32,
 ) {
+    unsafe {
     object_init_ex(object, IntlPartsIterator_ce_ptr.get());
     let ii = iterator_fetch_no_check(object);
     let iter = _emalloc(::core::mem::size_of::<parts_iter_layout>())
@@ -1559,12 +1624,14 @@ unsafe fn parts_iterator_from_breakiterator(
     (*iter).key_type = key_type;
     (*iter).index_right = 0;
     (*ii).handle = iter as *mut ::core::ffi::c_void;
+    }
 }
 
 /// INTLITERATOR_METHOD_FETCH_OBJECT for parts methods.
-unsafe fn parts_fetch_constructed(
+fn parts_fetch_constructed(
     execute_data: *mut zend_execute_data,
 ) -> *mut intl_object_layout {
+    unsafe {
     reset_global_error();
     if zend_parse_parameters(
         num_args(execute_data),
@@ -1583,6 +1650,7 @@ unsafe fn parts_fetch_constructed(
         return ::core::ptr::null_mut();
     }
     ii
+    }
 }
 
 pub fn zim_IntlPartsIterator_getBreakIterator(

@@ -989,11 +989,12 @@ pub fn lxb_css_syntax_token_serialize_str(
     );
     }
 }
-unsafe fn lxb_css_syntax_token_str_cb(
+fn lxb_css_syntax_token_str_cb(
     mut data: *const lxb_char_t,
     mut len: size_t,
     mut cb_ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut ptr: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut ctx: *mut lxb_css_syntax_token_ctx_t = cb_ctx
         as *mut lxb_css_syntax_token_ctx_t;
@@ -1002,6 +1003,7 @@ unsafe fn lxb_css_syntax_token_str_cb(
         return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lxb_css_syntax_token_serialize_char(
     mut token: *const lxb_css_syntax_token_t,
@@ -1076,10 +1078,11 @@ pub unsafe extern "C" fn lxb_css_syntax_token_error(
     lexbor_free(name as *mut ::core::ffi::c_void);
     return msg;
 }
-unsafe fn lxb_css_syntax_token_encode_utf_8(
+fn lxb_css_syntax_token_encode_utf_8(
     mut data: *mut lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
+    unsafe {
     if cp < 0x80 as lxb_codepoint_t {
         *data = cp as lxb_char_t;
         return 1 as int8_t;
@@ -1121,6 +1124,7 @@ unsafe fn lxb_css_syntax_token_encode_utf_8(
         return 4 as int8_t;
     }
     return 0 as int8_t;
+    }
 }
 
 

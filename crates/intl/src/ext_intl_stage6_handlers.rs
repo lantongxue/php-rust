@@ -42,14 +42,17 @@ static RB_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_
 fn rb_from_zo(zo: &mut ::core::ffi::c_void) -> *mut resourcebundle_layout {
     ((zo as *mut ::core::ffi::c_void) as *mut u8).wrapping_sub(RB_ZO_OFFSET) as *mut resourcebundle_layout
 }
-unsafe fn rb_fetch(object: *mut zval) -> *mut resourcebundle_layout {
+fn rb_fetch(object: *mut zval) -> *mut resourcebundle_layout {
+    unsafe {
     rb_from_zo(&mut *(obj_of_zval(object)))
+    }
 }
 fn rb_err(rb: &mut resourcebundle_layout) -> *mut intl_error_layout {
     &raw mut (*rb).err
 }
 
-unsafe fn rb_free_obj(object: *mut ::core::ffi::c_void) {
+fn rb_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let rb = rb_from_zo(&mut *(object));
     intl_error_reset(rb_err(&mut *(rb)) as *mut intl_error);
     if php_zend_type_core::ptr_is_present((*rb).me.is_null()) {
@@ -59,10 +62,12 @@ unsafe fn rb_free_obj(object: *mut ::core::ffi::c_void) {
         ures_close((*rb).child);
     }
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn rb_create_object(
+fn rb_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = alloc_object(RB_OBJECT_SIZE, RB_ZO_OFFSET, ce);
     let rb = obj as *mut resourcebundle_layout;
     intl_error_init(rb_err(&mut *(rb)));
@@ -71,10 +76,12 @@ unsafe fn rb_create_object(
     let zo = obj.add(RB_ZO_OFFSET);
     set_handlers(zo, (RB_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
+    }
 }
 
 /// resourcebundle_extract_value
-unsafe fn rb_extract_value(return_value: *mut zval, source: *mut resourcebundle_layout) {
+fn rb_extract_value(return_value: *mut zval, source: *mut resourcebundle_layout) {
+    unsafe {
     // UResType: STRING 0, BINARY 1, TABLE 2, INT 7, ARRAY 8,
     // INT_VECTOR 14
     match ures_getType((*source).child) {
@@ -147,17 +154,19 @@ unsafe fn rb_extract_value(return_value: *mut zval, source: *mut resourcebundle_
         }
         _ => {}
     }
+    }
 }
 
 /// INTL_METHOD_CHECK_STATUS for the RB layout: true = failed
 /// (RETURN_FALSE set). Note extract_value's caller may have
 /// return_value already holding a value only in the table case,
 /// which does not check.
-unsafe fn rb_check_status(
+fn rb_check_status(
     rb: *mut resourcebundle_layout,
     msg: &[u8],
     return_value: *mut zval,
 ) -> bool {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), (*rb).err.code);
     if php_zend_type_core::value_is_positive((*rb).err.code) {
         intl_errors_set_custom_msg(rb_err(&mut *(rb)), msg.as_ptr() as *const ::core::ffi::c_char);
@@ -165,14 +174,16 @@ unsafe fn rb_check_status(
         return true;
     }
     false
+    }
 }
 
 /// resourcebundle_ctor: object is return_value (this or fresh).
 /// Returns false on FAILURE.
-unsafe fn rb_ctor(
+fn rb_ctor(
     execute_data: *mut zend_execute_data,
     object: *mut zval,
 ) -> bool {
+    unsafe {
     let mut bundlename: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut bundlename_len: usize = 0;
     let mut locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -251,6 +262,7 @@ unsafe fn rb_ctor(
         return false;
     }
     true
+    }
 }
 
 pub fn zim_ResourceBundle___construct(
@@ -279,7 +291,7 @@ pub fn zif_resourcebundle_create(
 }
 
 /// resource_bundle_array_fetch: null return = throw.
-unsafe fn rb_array_fetch(
+fn rb_array_fetch(
     object: *mut ::core::ffi::c_void,
     offset_str: *mut zend_string,
     offset_int: i64,
@@ -287,6 +299,7 @@ unsafe fn rb_array_fetch(
     fallback: bool,
     offset_arg_num: u32,
 ) -> *mut zval {
+    unsafe {
     let rb = rb_from_zo(&mut *(object));
     intl_error_reset(::core::ptr::null_mut());
     intl_error_reset(rb_err(&mut *(rb)) as *mut intl_error);
@@ -387,15 +400,17 @@ unsafe fn rb_array_fetch(
     }
     rb_extract_value(return_value, rb);
     return_value
+    }
 }
 
 /// resourcebundle_array_get (read_dimension)
-unsafe extern "C" fn rb_read_dimension(
+extern "C" fn rb_read_dimension(
     object: *mut ::core::ffi::c_void,
     offset: *mut zval,
     type_: i32,
     rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut(),
@@ -415,13 +430,15 @@ unsafe extern "C" fn rb_read_dimension(
             ::core::ptr::null_mut()
         }
     }
+    }
 }
 
 /// resourcebundle_array_count (count_elements)
-unsafe extern "C" fn rb_count_elements(
+extern "C" fn rb_count_elements(
     object: *mut ::core::ffi::c_void,
     count: *mut i64,
 ) -> i32 {
+    unsafe {
     let rb = rb_from_zo(&mut *(object));
     if php_zend_type_core::ptr_is_absent((*rb).me.is_null()) {
         intl_errors_set(
@@ -433,6 +450,7 @@ unsafe extern "C" fn rb_count_elements(
     }
     *count = ures_getSize((*rb).me) as i64;
     SUCCESS
+    }
 }
 
 pub fn zif_resourcebundle_get(
@@ -505,10 +523,11 @@ pub fn zim_ResourceBundle_get(
 /// RESOURCEBUNDLE_METHOD_FETCH_OBJECT for zif_ functions reused
 /// as methods: zend_parse_method_parameters "O" + unconstructed
 /// check. Returns null rb when thrown / parse failed.
-unsafe fn rb_method_fetch(
+fn rb_method_fetch(
     execute_data: *mut zend_execute_data,
     check_constructed: bool,
 ) -> *mut resourcebundle_layout {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(
@@ -534,6 +553,7 @@ unsafe fn rb_method_fetch(
         }
     }
     rb
+    }
 }
 
 pub fn zif_resourcebundle_count(
@@ -673,7 +693,8 @@ struct rb_iterator_layout {
     i: i64,
 }
 
-unsafe fn rb_iterator_read(iterator: *mut rb_iterator_layout) {
+fn rb_iterator_read(iterator: *mut rb_iterator_layout) {
+    unsafe {
     let mut icuerror: UErrorCode = U_ZERO_ERROR;
     let rb = (*iterator).subject;
     (*rb).child = ures_getByIndex(
@@ -690,8 +711,10 @@ unsafe fn rb_iterator_read(iterator: *mut rb_iterator_layout) {
     } else {
         (*iterator).current.u1 = IS_UNDEF;
     }
+    }
 }
-unsafe fn rb_iterator_invalidate(iter: *mut zend_object_iterator_layout) {
+fn rb_iterator_invalidate(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
     if (*iterator).current.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*iterator).current);
@@ -701,30 +724,38 @@ unsafe fn rb_iterator_invalidate(iter: *mut zend_object_iterator_layout) {
         _efree((*iterator).currentkey as *mut ::core::ffi::c_void);
         (*iterator).currentkey = ::core::ptr::null_mut();
     }
+    }
 }
-unsafe fn rb_iterator_dtor(iter: *mut zend_object_iterator_layout) {
+fn rb_iterator_dtor(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
     rb_iterator_invalidate(iter);
     zval_ptr_dtor(&raw mut (*iterator).intern.data);
+    }
 }
-unsafe fn rb_iterator_has_more(iter: *mut zend_object_iterator_layout) -> i32 {
+fn rb_iterator_has_more(iter: *mut zend_object_iterator_layout) -> i32 {
+    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
     if (*iterator).i < (*iterator).length {
         SUCCESS
     } else {
         FAILURE
     }
+    }
 }
-unsafe fn rb_iterator_current(
+fn rb_iterator_current(
     iter: *mut zend_object_iterator_layout,
 ) -> *mut zval {
+    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
     if (*iterator).current.u1 & 0xff == IS_UNDEF {
         rb_iterator_read(iterator);
     }
     &raw mut (*iterator).current
+    }
 }
-unsafe fn rb_iterator_key(iter: *mut zend_object_iterator_layout, key: *mut zval) {
+fn rb_iterator_key(iter: *mut zend_object_iterator_layout, key: *mut zval) {
+    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
     if (*iterator).current.u1 & 0xff == IS_UNDEF {
         rb_iterator_read(iterator);
@@ -738,16 +769,21 @@ unsafe fn rb_iterator_key(iter: *mut zend_object_iterator_layout, key: *mut zval
     } else {
         retval_long(&mut *(key), (*iterator).i);
     }
+    }
 }
-unsafe fn rb_iterator_step(iter: *mut zend_object_iterator_layout) {
+fn rb_iterator_step(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
     (*iterator).i += 1;
     rb_iterator_invalidate(iter);
+    }
 }
-unsafe fn rb_iterator_reset(iter: *mut zend_object_iterator_layout) {
+fn rb_iterator_reset(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
     (*iterator).i = 0;
     rb_iterator_invalidate(iter);
+    }
 }
 
 static RB_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
@@ -763,11 +799,12 @@ static RB_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
     };
 
 /// resourcebundle_get_iterator (ce->get_iterator)
-unsafe extern "C" fn rb_get_iterator(
+extern "C" fn rb_get_iterator(
     _ce: *mut zend_class_entry,
     object: *mut zval,
     byref: i32,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(byref) {
         zend_throw_error(
             ::core::ptr::null_mut(),
@@ -795,6 +832,7 @@ unsafe extern "C" fn rb_get_iterator(
     (*iterator).currentkey = ::core::ptr::null_mut();
     (*iterator).i = 0;
     iterator as *mut ::core::ffi::c_void
+    }
 }
 
 /// resourcebundle_register_class
@@ -828,10 +866,13 @@ pub fn resourcebundle_register_class() {
 pub static IntlDatePatternGenerator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 static DTPG_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(handlers_box());
 
-unsafe fn dtpg_fetch(object: *mut zval) -> *mut intl_object_layout {
+fn dtpg_fetch(object: *mut zval) -> *mut intl_object_layout {
+    unsafe {
     fetch_intl_object(object)
+    }
 }
-unsafe fn dtpg_free_obj(object: *mut ::core::ffi::c_void) {
+fn dtpg_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     if php_zend_type_core::ptr_is_present((*co).handle.is_null()) {
         udatpg_close((*co).handle as *mut UDateTimePatternGenerator);
@@ -839,10 +880,12 @@ unsafe fn dtpg_free_obj(object: *mut ::core::ffi::c_void) {
     }
     intl_error_reset(err_ptr(&mut *(co)) as *mut intl_error);
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn dtpg_create_object(
+fn dtpg_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = alloc_object(INTL_OBJECT_SIZE, INTL_OBJECT_ZO_OFFSET, ce);
     let co = obj as *mut intl_object_layout;
     intl_error_init(err_ptr(&mut *(co)));
@@ -850,10 +893,12 @@ unsafe fn dtpg_create_object(
     let zo = obj.add(INTL_OBJECT_ZO_OFFSET);
     set_handlers(zo, (DTPG_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
+    }
 }
-unsafe fn dtpg_clone_obj(
+fn dtpg_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let orig = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     let ret_val = dtpg_create_object(ce_of_object(object));
     let new = (ret_val as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
@@ -881,10 +926,12 @@ unsafe fn dtpg_clone_obj(
         );
     }
     ret_val
+    }
 }
 
 /// dtpg_ctor: object is return_value. False on FAILURE.
-unsafe fn dtpg_ctor(execute_data: *mut zend_execute_data, object: *mut zval) -> bool {
+fn dtpg_ctor(execute_data: *mut zend_execute_data, object: *mut zval) -> bool {
+    unsafe {
     let mut locale_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut locale_len: usize = 0;
     intl_error_reset(::core::ptr::null_mut());
@@ -933,6 +980,7 @@ unsafe fn dtpg_ctor(execute_data: *mut zend_execute_data, object: *mut zval) -> 
         return false;
     }
     true
+    }
 }
 
 pub fn zim_IntlDatePatternGenerator_create(
@@ -1088,9 +1136,10 @@ fn spoof_err(co: &mut spoof_layout) -> *mut intl_error_layout {
     &raw mut (*co).err
 }
 /// SPOOFCHECKER_METHOD_FETCH_OBJECT
-unsafe fn spoof_fetch_constructed(
+fn spoof_fetch_constructed(
     execute_data: *mut zend_execute_data,
 ) -> *mut spoof_layout {
+    unsafe {
     let co = spoof_from_zo(&mut *(obj_of_zval(this_ptr(execute_data))));
     intl_error_reset(spoof_err(&mut *(co)) as *mut intl_error);
     if php_zend_type_core::ptr_is_absent((*co).uspoof.is_null()) {
@@ -1101,8 +1150,10 @@ unsafe fn spoof_fetch_constructed(
         return ::core::ptr::null_mut();
     }
     co
+    }
 }
-unsafe fn spoof_destroy(co: *mut spoof_layout) {
+fn spoof_destroy(co: *mut spoof_layout) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*co).uspoof.is_null()) {
         uspoof_close((*co).uspoof);
         (*co).uspoof = ::core::ptr::null_mut();
@@ -1112,15 +1163,19 @@ unsafe fn spoof_destroy(co: *mut spoof_layout) {
         (*co).uspoofres = ::core::ptr::null_mut();
     }
     intl_error_reset(spoof_err(&mut *(co)) as *mut intl_error);
+    }
 }
-unsafe fn spoof_free_obj(object: *mut ::core::ffi::c_void) {
+fn spoof_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let co = spoof_from_zo(&mut *(object));
     zend_object_std_dtor(object);
     spoof_destroy(co);
+    }
 }
-unsafe fn spoof_create_object(
+fn spoof_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = alloc_object(SPOOF_OBJECT_SIZE, SPOOF_ZO_OFFSET, ce);
     let co = obj as *mut spoof_layout;
     intl_error_init(spoof_err(&mut *(co)));
@@ -1129,10 +1184,12 @@ unsafe fn spoof_create_object(
     let zo = obj.add(SPOOF_ZO_OFFSET);
     set_handlers(zo, (SPOOF_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
+    }
 }
-unsafe fn spoof_clone_obj(
+fn spoof_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let orig = spoof_from_zo(&mut *(object));
     let new_obj = spoof_create_object(ce_of_object(object));
     let new = spoof_from_zo(&mut *(new_obj));
@@ -1155,6 +1212,7 @@ unsafe fn spoof_clone_obj(
         );
     }
     new_obj
+    }
 }
 
 /// spoofchecker_register_Spoofchecker_class
@@ -1219,7 +1277,8 @@ pub fn zim_Spoofchecker___construct(
     }
 }
 
-unsafe fn spoof_warn(co: *mut spoof_layout) {
+fn spoof_warn(co: *mut spoof_layout) {
+    unsafe {
     php_error_docref(
         ::core::ptr::null_mut(),
         2, // E_WARNING
@@ -1227,6 +1286,7 @@ unsafe fn spoof_warn(co: *mut spoof_layout) {
         (*co).err.code,
         u_errorName((*co).err.code),
     );
+    }
 }
 
 pub fn zim_Spoofchecker_isSuspicious(

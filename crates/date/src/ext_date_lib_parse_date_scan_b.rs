@@ -694,10 +694,11 @@ use crate::ext_date_lib_parse_date_core::timelib_get_nr as timelib_get_nr;
 use crate::ext_date_lib_parse_date_scan_a::timelib_get_frac_nr as timelib_get_frac_nr;
 use crate::ext_date_lib_parse_date_core::timelib_get_signed_nr as timelib_get_signed_nr;
 
-unsafe fn timelib_lookup_relative_text(
+fn timelib_lookup_relative_text(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut behavior: *mut ::core::ffi::c_int,
 ) -> timelib_sll {
+    unsafe {
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -744,11 +745,13 @@ unsafe fn timelib_lookup_relative_text(
     }
     _efree(word as *mut ::core::ffi::c_void);
     return value;
+    }
 }
-unsafe fn timelib_get_relative_text(
+fn timelib_get_relative_text(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut behavior: *mut ::core::ffi::c_int,
 ) -> timelib_sll {
+    unsafe {
     while **ptr as ::core::ffi::c_int == ' ' as i32
         || **ptr as ::core::ffi::c_int == '\t' as i32
         || **ptr as ::core::ffi::c_int == '-' as i32
@@ -757,6 +760,7 @@ unsafe fn timelib_get_relative_text(
         *ptr = (*ptr).offset(1);
     }
     return timelib_lookup_relative_text(ptr, behavior);
+    }
 }
 use crate::ext_date_lib_parse_date_core::timelib_lookup_month as timelib_lookup_month;
 
@@ -766,13 +770,14 @@ use crate::ext_date_lib_parse_date_core::timelib_eat_spaces as timelib_eat_space
 use crate::ext_date_lib_parse_date_core::timelib_lookup_relunit as timelib_lookup_relunit;
 
 use crate::ext_date_lib_parse_date_scan_a::add_with_overflow as add_with_overflow;
-unsafe fn timelib_set_relative(
+fn timelib_set_relative(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut amount: timelib_sll,
     mut behavior: ::core::ffi::c_int,
     mut s: *mut Scanner,
     mut time_part: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut relunit: *const timelib_relunit = ::core::ptr::null::<timelib_relunit>();
     let mut current_block_1: u64;
     relunit = timelib_lookup_relunit(ptr);
@@ -928,6 +933,7 @@ unsafe fn timelib_set_relative(
         }
         _ => {}
     };
+    }
 }
 pub fn timelib_scan_b(
     mut s: *mut Scanner,

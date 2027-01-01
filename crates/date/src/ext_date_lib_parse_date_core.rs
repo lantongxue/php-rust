@@ -7975,10 +7975,11 @@ static timelib_month_lookup: php_zend_helpers::SyncStatic<[timelib_lookup_table;
         value: 0 as ::core::ffi::c_int,
     },
 ]);
-pub(crate) unsafe fn alloc_error_message(
+pub(crate) fn alloc_error_message(
     mut messages: *mut *mut timelib_error_message,
     mut count: *mut ::core::ffi::c_int,
 ) -> *mut timelib_error_message {
+    unsafe {
     let mut is_pow2: ::core::ffi::c_int = (*count & *count - 1 as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
     let mut current_block_1: u64;
@@ -8007,13 +8008,15 @@ pub(crate) unsafe fn alloc_error_message(
     let fresh0 = *count;
     *count = *count + 1;
     return (*messages).offset(fresh0 as isize);
+    }
 }
 
-pub(crate) unsafe fn add_warning(
+pub(crate) fn add_warning(
     mut s: *mut Scanner,
     mut error_code: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut current_block_1: u64;
     if (*(*s).errors).warning_count >= TIMELIB_MAX_ERRORS {
         current_block_1 = 18088007599891946824;
@@ -8040,12 +8043,14 @@ pub(crate) unsafe fn add_warning(
         0 as ::core::ffi::c_int
     }) as ::core::ffi::c_char;
     (*message).message = _estrdup(error);
+    }
 }
-pub(crate) unsafe fn add_error(
+pub(crate) fn add_error(
     mut s: *mut Scanner,
     mut error_code: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut current_block_1: u64;
     if (*(*s).errors).error_count >= TIMELIB_MAX_ERRORS {
         current_block_1 = 18088007599891946824;
@@ -8072,15 +8077,17 @@ pub(crate) unsafe fn add_error(
         0 as ::core::ffi::c_int
     }) as ::core::ffi::c_char;
     (*message).message = _estrdup(error);
+    }
 }
 
-unsafe fn add_pbf_warning(
+fn add_pbf_warning(
     mut s: *mut Scanner,
     mut error_code: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
     mut sptr: *const ::core::ffi::c_char,
     mut cptr: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut current_block_1: u64;
     if (*(*s).errors).warning_count >= TIMELIB_MAX_ERRORS {
         current_block_1 = 18088007599891946824;
@@ -8100,14 +8107,16 @@ unsafe fn add_pbf_warning(
         as ::core::ffi::c_int;
     (*message).character = *cptr;
     (*message).message = _estrdup(error);
+    }
 }
-unsafe fn add_pbf_error(
+fn add_pbf_error(
     mut s: *mut Scanner,
     mut error_code: ::core::ffi::c_int,
     mut error: *const ::core::ffi::c_char,
     mut sptr: *const ::core::ffi::c_char,
     mut cptr: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut current_block_1: u64;
     if (*(*s).errors).error_count >= TIMELIB_MAX_ERRORS {
         current_block_1 = 18088007599891946824;
@@ -8127,11 +8136,13 @@ unsafe fn add_pbf_error(
         as ::core::ffi::c_int;
     (*message).character = *cptr;
     (*message).message = _estrdup(error);
+    }
 }
-unsafe fn timelib_meridian_with_check(
+fn timelib_meridian_with_check(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut h: timelib_sll,
 ) -> timelib_sll {
+    unsafe {
     let mut retval: timelib_sll = 0 as timelib_sll;
     while **ptr as ::core::ffi::c_int != 0
         && strchr(
@@ -8243,12 +8254,14 @@ unsafe fn timelib_meridian_with_check(
         }
     }
     return retval;
+    }
 }
-pub(crate) unsafe fn timelib_get_nr_ex(
+pub(crate) fn timelib_get_nr_ex(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
     mut scanned_length: *mut ::core::ffi::c_int,
 ) -> timelib_sll {
+    unsafe {
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -8311,20 +8324,24 @@ pub(crate) unsafe fn timelib_get_nr_ex(
     ) as timelib_sll;
     _efree(str as *mut ::core::ffi::c_void);
     return tmp_nr;
+    }
 }
 
-pub(crate) unsafe fn timelib_get_nr(
+pub(crate) fn timelib_get_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
 ) -> timelib_sll {
+    unsafe {
     return timelib_get_nr_ex(
         ptr,
         max_length,
         ::core::ptr::null_mut::<::core::ffi::c_int>(),
     );
+    }
 }
 
-pub(crate) unsafe fn timelib_skip_day_suffix(mut ptr: *mut *const ::core::ffi::c_char) {
+pub(crate) fn timelib_skip_day_suffix(mut ptr: *mut *const ::core::ffi::c_char) {
+    unsafe {
     let mut current_block_1: u64;
     if *(*__ctype_b_loc())
         .offset(**ptr as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
@@ -8372,12 +8389,14 @@ pub(crate) unsafe fn timelib_skip_day_suffix(mut ptr: *mut *const ::core::ffi::c
         }
         _ => {}
     };
+    }
 }
-pub(crate) unsafe fn timelib_get_signed_nr(
+pub(crate) fn timelib_get_signed_nr(
     mut s: *mut Scanner,
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
 ) -> timelib_ull {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -8495,11 +8514,13 @@ pub(crate) unsafe fn timelib_get_signed_nr(
     }
     _efree(str as *mut ::core::ffi::c_void);
     return tmp_nr as timelib_ull;
+    }
 }
 
-pub(crate) unsafe fn timelib_lookup_month(
+pub(crate) fn timelib_lookup_month(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> timelib_long {
+    unsafe {
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -8545,9 +8566,11 @@ pub(crate) unsafe fn timelib_lookup_month(
     }
     _efree(word as *mut ::core::ffi::c_void);
     return value;
+    }
 }
 
-pub(crate) unsafe fn timelib_eat_spaces(mut ptr: *mut *const ::core::ffi::c_char) {
+pub(crate) fn timelib_eat_spaces(mut ptr: *mut *const ::core::ffi::c_char) {
+    unsafe {
     let mut current_block_2: u64;
     loop {
         if **ptr as ::core::ffi::c_int == ' ' as i32
@@ -8591,11 +8614,13 @@ pub(crate) unsafe fn timelib_eat_spaces(mut ptr: *mut *const ::core::ffi::c_char
             }
         }
     };
+    }
 }
 
-unsafe fn timelib_eat_until_separator(
+fn timelib_eat_until_separator(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) {
+    unsafe {
     *ptr = (*ptr).offset(1);
     while strchr(
             b" \t.,:;/-0123456789\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8605,10 +8630,12 @@ unsafe fn timelib_eat_until_separator(
     {
         *ptr = (*ptr).offset(1);
     }
+    }
 }
-pub(crate) unsafe fn timelib_lookup_relunit(
+pub(crate) fn timelib_lookup_relunit(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> *const timelib_relunit {
+    unsafe {
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -8661,13 +8688,15 @@ pub(crate) unsafe fn timelib_lookup_relunit(
     }
     _efree(word as *mut ::core::ffi::c_void);
     return value;
+    }
 }
 
-pub(crate) unsafe fn abbr_search(
+pub(crate) fn abbr_search(
     mut word: *const ::core::ffi::c_char,
     mut gmtoffset: timelib_long,
     mut isdst: ::core::ffi::c_int,
 ) -> *const timelib_tz_lookup_table {
+    unsafe {
     let mut first_found: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut tp: *const timelib_tz_lookup_table = ::core::ptr::null::<
         timelib_tz_lookup_table,
@@ -8767,11 +8796,13 @@ pub(crate) unsafe fn abbr_search(
         fmp = fmp.offset(1);
     }
     return ::core::ptr::null::<timelib_tz_lookup_table>();
+    }
 }
-unsafe fn timelib_parse_tz_minutes(
+fn timelib_parse_tz_minutes(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut t: *mut timelib_time,
 ) -> timelib_long {
+    unsafe {
     let mut retval: timelib_long = TIMELIB_UNSET as timelib_long;
     let mut begin: *const ::core::ffi::c_char = *ptr;
     let mut current_block_1: u64;
@@ -8837,6 +8868,7 @@ unsafe fn timelib_parse_tz_minutes(
         }
     }
     return retval;
+    }
 }
 pub const YYMAXFILL: ::core::ffi::c_int = 36 as ::core::ffi::c_int;
 #[no_mangle]
@@ -9310,7 +9342,8 @@ pub unsafe extern "C" fn timelib_strtotime(
     }
     return in_0.time;
 }
-unsafe fn timelib_time_reset_fields(mut time: *mut timelib_time) {
+fn timelib_time_reset_fields(mut time: *mut timelib_time) {
+    unsafe {
     (*time).y = 1970 as timelib_sll;
     (*time).m = 1 as timelib_sll;
     (*time).d = 1 as timelib_sll;
@@ -9319,8 +9352,10 @@ unsafe fn timelib_time_reset_fields(mut time: *mut timelib_time) {
     (*time).h = (*time).i;
     (*time).us = 0 as timelib_sll;
     (*time).tz_info = ::core::ptr::null_mut::<timelib_tzinfo>();
+    }
 }
-unsafe fn timelib_time_reset_unset_fields(mut time: *mut timelib_time) {
+fn timelib_time_reset_unset_fields(mut time: *mut timelib_time) {
+    unsafe {
     let mut current_block_1: u64;
     if (*time).y == TIMELIB_UNSET as timelib_sll {
         current_block_1 = 9386390421034826751;
@@ -9405,6 +9440,7 @@ unsafe fn timelib_time_reset_unset_fields(mut time: *mut timelib_time) {
         }
         _ => {}
     };
+    }
 }
 static default_format_map: php_zend_helpers::SyncStatic<[timelib_format_specifier; 47]> = php_zend_helpers::SyncStatic([
     _timelib_format_specifier {
@@ -9602,10 +9638,11 @@ static default_format_config: php_zend_helpers::SyncStatic<timelib_format_config
         prefix_char: '\0' as i32 as ::core::ffi::c_char,
     }
 });
-unsafe fn timelib_lookup_format(
+fn timelib_lookup_format(
     mut input: ::core::ffi::c_char,
     mut format_map: *const timelib_format_specifier,
 ) -> timelib_format_specifier_code {
+    unsafe {
     while php_zend_type_core::ptr_is_present(format_map.is_null())
         && (*format_map).specifier as ::core::ffi::c_int != '\0' as i32
     {
@@ -9622,6 +9659,7 @@ unsafe fn timelib_lookup_format(
         format_map = format_map.offset(1);
     }
     return TIMELIB_FORMAT_LITERAL;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_parse_from_format(

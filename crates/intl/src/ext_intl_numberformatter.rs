@@ -191,40 +191,51 @@ static NUMBERFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers
 fn unum_of(nfo: &mut intl_object_layout) -> *mut UNumberFormat {
     (*nfo).handle as *mut UNumberFormat
 }
-unsafe fn fetch_fmt(object: *mut zval) -> *mut intl_object_layout {
+fn fetch_fmt(object: *mut zval) -> *mut intl_object_layout {
+    unsafe {
     fetch_constructed(object, b"Found unconstructed NumberFormatter\0")
+    }
 }
 
 // ---- formatter_data.c / formatter_class.c ----
 
-unsafe fn formatter_data_init(nfo: *mut intl_object_layout) {
+fn formatter_data_init(nfo: *mut intl_object_layout) {
+    unsafe {
     (*nfo).handle = ::core::ptr::null_mut();
     intl_error_reset(err_ptr(&mut *(nfo)) as *mut intl_error);
+    }
 }
-unsafe fn formatter_data_free(nfo: *mut intl_object_layout) {
+fn formatter_data_free(nfo: *mut intl_object_layout) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*nfo).handle.is_null()) {
         unum_close(unum_of(&mut *(nfo)));
     }
     (*nfo).handle = ::core::ptr::null_mut();
     intl_error_reset(err_ptr(&mut *(nfo)) as *mut intl_error);
+    }
 }
-unsafe fn numberformatter_object_free(object: *mut ::core::ffi::c_void) {
+fn numberformatter_object_free(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let nfo = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_object_std_dtor(zo_ptr(nfo));
     formatter_data_free(nfo);
+    }
 }
-unsafe fn numberformatter_object_create(
+fn numberformatter_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let intern = zend_object_alloc(INTL_OBJECT_SIZE, ce);
     formatter_data_init(intern);
     zend_object_std_init(zo_ptr(intern), ce);
     object_properties_init(zo_ptr(intern), ce);
     zo_ptr(intern)
+    }
 }
-unsafe fn numberformatter_object_clone(
+fn numberformatter_object_clone(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let nfo = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     let ce = *((object as *const u8).add(16) as *const *mut zend_class_entry);
     let new_obj = numberformatter_object_create(ce);
@@ -247,11 +258,13 @@ unsafe fn numberformatter_object_clone(
         );
     }
     new_obj
+    }
 }
 
 // ---- formatter_main.c ----
 
-unsafe fn numfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut zval) -> i32 {
+fn numfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut zval) -> i32 {
+    unsafe {
     let mut locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut pattern: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut locale_len: usize = 0;
@@ -329,6 +342,7 @@ unsafe fn numfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
         return FAILURE;
     }
     SUCCESS
+    }
 }
 #[no_mangle]
 

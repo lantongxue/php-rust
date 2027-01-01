@@ -129,8 +129,10 @@ extern "C" {
 }
 
 // INTL_G(grapheme_iterator): 4th pointer-sized field.
-unsafe fn grapheme_iterator_slot() -> *mut *mut UBreakIterator {
+fn grapheme_iterator_slot() -> *mut *mut UBreakIterator {
+    unsafe {
     (&raw mut intl_globals as *mut *mut UBreakIterator).add(3)
+    }
 }
 
 /// grapheme_close_global_iterator - clean up
@@ -353,12 +355,13 @@ pub fn grapheme_strrpos_ascii(
 
 // Find the next match that starts at or after "from" (upstream
 // grapheme_usearch_next_from, contraction handling).
-unsafe fn grapheme_usearch_next_from(
+fn grapheme_usearch_next_from(
     src: *mut UStringSearch,
     bi: *mut UBreakIterator,
     from: i32,
     status: *mut UErrorCode,
 ) -> i32 {
+    unsafe {
     let mut pos = usearch_next(src, status);
     let mut boundary = from;
     while *status <= U_ZERO_ERROR && pos != USEARCH_DONE && pos < from {
@@ -370,6 +373,7 @@ unsafe fn grapheme_usearch_next_from(
         pos = usearch_next(src, status);
     }
     pos
+    }
 }
 
 /// grapheme_strpos_utf16
@@ -416,7 +420,7 @@ pub fn grapheme_strpos_utf16(
             }
         };
     }
-    unsafe fn finish(
+    fn finish(
         ret_pos: i32,
         uhaystack: *mut u16,
         uneedle: *mut u16,
@@ -424,6 +428,7 @@ pub fn grapheme_strpos_utf16(
         src: *mut UStringSearch,
         coll: *mut UCollator,
     ) -> i32 {
+        unsafe {
         if php_zend_type_core::ptr_is_present(uhaystack.is_null()) {
             _efree(uhaystack as *mut ::core::ffi::c_void);
         }
@@ -440,6 +445,7 @@ pub fn grapheme_strpos_utf16(
             ucol_close(coll);
         }
         ret_pos
+            }
     }
 
     status = U_ZERO_ERROR;

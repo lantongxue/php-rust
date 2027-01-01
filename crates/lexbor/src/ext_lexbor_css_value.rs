@@ -6049,11 +6049,12 @@ pub fn lxb_css_value_hue_sr(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
 }
-unsafe fn lxb_css_value_color_hex_sr(
+fn lxb_css_value_color_hex_sr(
     mut hex: *const lxb_css_value_color_hex_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut rgba: *const lxb_css_value_color_hex_rgba_t = &raw const (*hex).rgba;
     let mut hmo: *const lxb_char_t = &raw const lexbor_str_res_map_hex_to_char_lowercase
@@ -6159,13 +6160,15 @@ unsafe fn lxb_css_value_color_hex_sr(
         _ => {}
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_css_value_color_rgb_sr(
+fn lxb_css_value_color_rgb_sr(
     mut rgb: *const lxb_css_value_color_rgba_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
     mut type_0: lxb_css_value_type_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut sep: *const lexbor_str_t = ::core::ptr::null::<lexbor_str_t>();
     if type_0 == LXB_CSS_COLOR_RGB as ::core::ffi::c_int as lxb_css_value_type_t {
@@ -6229,13 +6232,15 @@ unsafe fn lxb_css_value_color_rgb_sr(
     }
     return cb
         .expect("non-null function pointer")(lxb_str_rp.data, lxb_str_rp.length, ctx);
+    }
 }
-unsafe fn lxb_css_value_color_hsl_sr(
+fn lxb_css_value_color_hsl_sr(
     mut hsl: *const lxb_css_value_color_hsla_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
     mut type_0: lxb_css_value_type_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut sep: *const lexbor_str_t = ::core::ptr::null::<lexbor_str_t>();
     match type_0 {
@@ -6306,13 +6311,15 @@ unsafe fn lxb_css_value_color_hsl_sr(
     }
     return cb
         .expect("non-null function pointer")(lxb_str_rp.data, lxb_str_rp.length, ctx);
+    }
 }
-unsafe fn lxb_css_value_color_lab_sr(
+fn lxb_css_value_color_lab_sr(
     mut lab: *const lxb_css_value_color_lab_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
     mut type_0: lxb_css_value_type_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     match type_0 {
         224 => {
@@ -6377,13 +6384,15 @@ unsafe fn lxb_css_value_color_lab_sr(
     }
     return cb
         .expect("non-null function pointer")(lxb_str_rp.data, lxb_str_rp.length, ctx);
+    }
 }
-unsafe fn lxb_css_value_color_lch_sr(
+fn lxb_css_value_color_lch_sr(
     mut lch: *const lxb_css_value_color_lch_t,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
     mut type_0: lxb_css_value_type_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     match type_0 {
         225 => {
@@ -6448,6 +6457,7 @@ unsafe fn lxb_css_value_color_lch_sr(
     }
     return cb
         .expect("non-null function pointer")(lxb_str_rp.data, lxb_str_rp.length, ctx);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_value_color_serialize(
@@ -6494,7 +6504,8 @@ pub unsafe extern "C" fn lxb_css_value_color_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
+    unsafe {
     str_lch.set(lexbor_str_t {
         data: b"lch(\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -6545,6 +6556,7 @@ unsafe fn run_static_initializers() {
         length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
             .wrapping_sub(1 as size_t),
     });
+    }
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

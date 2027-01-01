@@ -51,7 +51,8 @@ extern "C" {
 }
 
 // php_intl_idn_check_status
-unsafe fn php_intl_idn_check_status(err: UErrorCode, msg: &[u8]) -> i32 {
+fn php_intl_idn_check_status(err: UErrorCode, msg: &[u8]) -> i32 {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), err);
     if err > U_ZERO_ERROR {
         intl_error_set_custom_msg(
@@ -61,16 +62,18 @@ unsafe fn php_intl_idn_check_status(err: UErrorCode, msg: &[u8]) -> i32 {
         return FAILURE;
     }
     SUCCESS
+    }
 }
 
 // php_intl_idn_to_46
-unsafe fn php_intl_idn_to_46(
+fn php_intl_idn_to_46(
     return_value: *mut zval,
     domain: *mut zend_string,
     option: u32,
     mode: i32,
     idna_info: *mut zval,
 ) {
+    unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;
     // UIDNA_INFO_INITIALIZER: size = sizeof(UIDNAInfo)
     let mut info = UIDNAInfo {
@@ -149,14 +152,16 @@ unsafe fn php_intl_idn_to_46(
         retval_bool(&mut *(return_value), false);
     }
     uidna_close(uts46);
+    }
 }
 
 // php_intl_idn_handoff
-unsafe fn php_intl_idn_handoff(
+fn php_intl_idn_handoff(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     mode: i32,
 ) {
+    unsafe {
     let mut domain: *mut zend_string = ::core::ptr::null_mut();
     let mut option: i64 = 0; // UIDNA_DEFAULT
     let mut variant: i64 = INTL_IDN_VARIANT_UTS46;
@@ -200,6 +205,7 @@ unsafe fn php_intl_idn_handoff(
         }
     }
     php_intl_idn_to_46(return_value, domain, option as u32, mode, idna_info);
+    }
 }
 
 /// PHP_FUNCTION(idn_to_ascii)

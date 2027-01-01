@@ -28,19 +28,23 @@ static COLLATOR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php
     rest: [::core::ptr::null_mut(); 22],
 });
 
-unsafe fn collator_objects_free(object: *mut ::core::ffi::c_void) {
+fn collator_objects_free(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_object_std_dtor(zo_ptr(co));
     collator_object_destroy(co);
+    }
 }
-unsafe fn collator_object_create(
+fn collator_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let intern = zend_object_alloc(INTL_OBJECT_SIZE, ce);
     collator_object_init(intern);
     zend_object_std_init(zo_ptr(intern), ce);
     object_properties_init(zo_ptr(intern), ce);
     zo_ptr(intern)
+    }
 }
 
 // ---- arginfo (collator_arginfo.h, tentative returns) ----
@@ -193,7 +197,8 @@ pub static ARGINFO_COLLATOR_GET_SORT_KEY: php_zend_helpers::SyncStatic<[zend_int
     arg_info(b"string\0".as_ptr() as *const ::core::ffi::c_char, MAY_BE_STRING, ::core::ptr::null()),
 ]);
 
-unsafe fn register_class_collator() -> *mut zend_class_entry {
+fn register_class_collator() -> *mut zend_class_entry {
+    unsafe {
     let class_entry = register_internal_class(
         b"Collator\0",
         &raw const CLASS_COLLATOR_METHODS as *const zend_function_entry,
@@ -230,6 +235,7 @@ unsafe fn register_class_collator() -> *mut zend_class_entry {
         declare_long_const(class_entry, name, value);
     }
     class_entry
+    }
 }
 
 /// collator_register_Collator_symbols()

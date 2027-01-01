@@ -39,13 +39,16 @@ pub fn cal_fetch_no_reset(object: *mut zval) -> *mut intl_object_layout {
     (obj_of_zval(object) as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout
     }
 }
-unsafe fn cal_fetch(object: *mut zval) -> *mut intl_object_layout {
+fn cal_fetch(object: *mut zval) -> *mut intl_object_layout {
+    unsafe {
     let co = cal_fetch_no_reset(object);
     intl_error_reset(&raw mut (*co).err as *mut intl_error);
     co
+    }
 }
 /// CALENDAR_METHOD_FETCH_OBJECT
-unsafe fn cal_fetch_constructed(object: *mut zval) -> *mut intl_object_layout {
+fn cal_fetch_constructed(object: *mut zval) -> *mut intl_object_layout {
+    unsafe {
     let co = cal_fetch(object);
     if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
         zend_throw_error(
@@ -55,6 +58,7 @@ unsafe fn cal_fetch_constructed(object: *mut zval) -> *mut intl_object_layout {
         return ::core::ptr::null_mut();
     }
     co
+    }
 }
 pub fn cal_handle(co: *mut intl_object_layout) -> *mut UCalendar {
     unsafe {
@@ -102,7 +106,8 @@ pub fn calendar_object_create(object: *mut zval, cal: *mut UCalendar) {
     }
 }
 
-unsafe fn calendar_free_obj(object: *mut ::core::ffi::c_void) {
+fn calendar_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     if php_zend_type_core::ptr_is_present((*co).handle.is_null()) {
         ucal_close((*co).handle as *mut UCalendar);
@@ -110,10 +115,12 @@ unsafe fn calendar_free_obj(object: *mut ::core::ffi::c_void) {
     }
     intl_error_reset(&raw mut (*co).err as *mut intl_error);
     zend_object_std_dtor(object);
+    }
 }
-unsafe fn calendar_create_object(
+fn calendar_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = alloc_object(INTL_OBJECT_SIZE, INTL_OBJECT_ZO_OFFSET, ce);
     let co = obj as *mut intl_object_layout;
     intl_error_init(&raw mut (*co).err);
@@ -121,10 +128,12 @@ unsafe fn calendar_create_object(
     let zo = obj.add(INTL_OBJECT_ZO_OFFSET);
     set_handlers(zo, (CALENDAR_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
+    }
 }
-unsafe fn calendar_clone_obj(
+fn calendar_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let co_orig = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     let ce = ce_of_object(object);
     let ret_val = calendar_create_object(ce);
@@ -149,12 +158,14 @@ unsafe fn calendar_clone_obj(
         );
     }
     ret_val
+    }
 }
 
-unsafe extern "C" fn calendar_get_debug_info(
+extern "C" fn calendar_get_debug_info(
     object: *mut ::core::ffi::c_void,
     is_temp: *mut i32,
 ) -> *mut zend_array {
+    unsafe {
     *is_temp = 1;
     let debug_info = _zend_new_array(8);
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
@@ -309,6 +320,7 @@ unsafe extern "C" fn calendar_get_debug_info(
         );
     }
     debug_info
+    }
 }
 
 /// calendar_register_IntlCalendar_class()
@@ -395,11 +407,12 @@ pub fn calendar_register_IntlCalendar_class() {
 
 // ---- helpers ----
 
-unsafe fn invalid_field(
+fn invalid_field(
     execute_data: *mut zend_execute_data,
     field: i64,
     zpp_pos: u32,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::value_is_negative(field) || field >= 24 {
         zend_argument_value_error(
             arg_pos(execute_data, zpp_pos),
@@ -408,8 +421,10 @@ unsafe fn invalid_field(
         return true;
     }
     false
+    }
 }
-unsafe fn invalid_dow(execute_data: *mut zend_execute_data, dow: i64, zpp_pos: u32) -> bool {
+fn invalid_dow(execute_data: *mut zend_execute_data, dow: i64, zpp_pos: u32) -> bool {
+    unsafe {
     if dow < 1 || dow > 7 {
         zend_argument_value_error(
             arg_pos(execute_data, zpp_pos),
@@ -418,6 +433,7 @@ unsafe fn invalid_dow(execute_data: *mut zend_execute_data, dow: i64, zpp_pos: u
         return true;
     }
     false
+    }
 }
 
 /// Open calendar for locale + zone ID; type UCAL_DEFAULT (0) or
@@ -577,11 +593,12 @@ pub fn zif_intlcal_get_available_locales(
 
 /// _php_intlcal_field_uec_ret_in32t_method with limit type, or
 /// plain get when limit_type < 0.
-unsafe fn field_limit_method(
+fn field_limit_method(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     limit_type: i32,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut field: i64 = 0;
     reset_global_error();
@@ -617,6 +634,7 @@ unsafe fn field_limit_method(
         return;
     }
     retval_long(&mut *(return_value), result as i64);
+    }
 }
 #[no_mangle]
 
@@ -677,9 +695,10 @@ pub fn zif_intlcal_get_minimum(
     }
 }
 
-unsafe fn cal_noarg_fetch(
+fn cal_noarg_fetch(
     execute_data: *mut zend_execute_data,
 ) -> *mut intl_object_layout {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(
@@ -693,6 +712,7 @@ unsafe fn cal_noarg_fetch(
         return ::core::ptr::null_mut();
     }
     cal_fetch_constructed(object)
+    }
 }
 #[no_mangle]
 
@@ -799,12 +819,13 @@ pub fn zif_intlcal_add(
     }
 }
 
-unsafe fn set_time_zone_impl(
+fn set_time_zone_impl(
     co: *mut intl_object_layout,
     timezone_object: *mut ::core::ffi::c_void,
     timezone_string: *mut zend_string,
     return_value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(timezone_object.is_null()) && php_zend_type_core::ptr_is_absent(timezone_string.is_null()) {
         retval_bool(&mut *(return_value), true);
         return;
@@ -819,6 +840,7 @@ unsafe fn set_time_zone_impl(
     let mut status: UErrorCode = U_ZERO_ERROR;
     ucal_setTimeZone(cal_handle(co), u.as_ptr(), u.len() as i32, &raw mut status);
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
@@ -879,11 +901,12 @@ pub fn zim_IntlCalendar_setTimeZone(
     }
 }
 
-unsafe fn before_after(
+fn before_after(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     after: bool,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut when_object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
@@ -921,6 +944,7 @@ unsafe fn before_after(
         return;
     }
     retval_bool(&mut *(return_value), if after { t1 > t2 } else { t1 < t2 });
+    }
 }
 #[no_mangle]
 
@@ -945,7 +969,8 @@ pub fn zif_intlcal_before(
 /// given fields; the 5-arg form clears SECOND and
 /// MILLISECOND, the 6-arg form clears MILLISECOND (so
 /// isSet(SECOND) is false after a 5-arg set until a get()).
-unsafe fn cal_set_fields(cal: *mut UCalendar, a: &[i32]) {
+fn cal_set_fields(cal: *mut UCalendar, a: &[i32]) {
+    unsafe {
     ucal_set(cal, 1, a[0]); // YEAR
     ucal_set(cal, 2, a[1]); // MONTH
     ucal_set(cal, 5, a[2]); // DAY_OF_MONTH
@@ -959,6 +984,7 @@ unsafe fn cal_set_fields(cal: *mut UCalendar, a: &[i32]) {
     } else if a.len() >= 6 {
         ucal_set(cal, 13, a[5]); // SECOND
         ucal_clearField(cal, 14);
+    }
     }
 }
 #[no_mangle]
@@ -2186,12 +2212,13 @@ pub fn zif_intlcal_get_error_message(
 
 // ---- IntlGregorianCalendar ----
 
-unsafe fn greg_fetch(
+fn greg_fetch(
     execute_data: *mut zend_execute_data,
     spec: &[u8],
     object: *mut *mut zval,
     a1: *mut i64,
 ) -> *mut intl_object_layout {
+    unsafe {
     reset_global_error();
     let rc = if php_zend_type_core::ptr_is_absent(a1.is_null()) {
         zend_parse_method_parameters(
@@ -2215,6 +2242,7 @@ unsafe fn greg_fetch(
         return ::core::ptr::null_mut();
     }
     cal_fetch_constructed(*object)
+    }
 }
 #[no_mangle]
 
@@ -2306,7 +2334,8 @@ pub fn zif_intlgregcal_is_leap_year(
 }
 
 /// set_gregorian_calendar_time_zone: PHP default zone.
-unsafe fn greg_set_default_zone(cal: *mut UCalendar) {
+fn greg_set_default_zone(cal: *mut UCalendar) {
+    unsafe {
     let tzinfo = get_timezone_info() as *const u8;
     let name = *(tzinfo as *const *const ::core::ffi::c_char);
     let id_str = String::from_utf8_lossy(::core::slice::from_raw_parts(
@@ -2318,13 +2347,15 @@ unsafe fn greg_set_default_zone(cal: *mut UCalendar) {
     let u = utf8_to_utf16(created.as_bytes()).unwrap_or_default();
     let mut status: UErrorCode = U_ZERO_ERROR;
     ucal_setTimeZone(cal, u.as_ptr(), u.len() as i32, &raw mut status);
+    }
 }
 
-unsafe fn greg_create_from_fields(
+fn greg_create_from_fields(
     largs: &[i64],
     variant: usize,
     return_value: *mut zval,
 ) -> bool {
+    unsafe {
     // GregorianCalendar(year, month, day[, hour, minute[, second]])
     // in ICU default zone, then adopt PHP default zone.
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -2376,13 +2407,15 @@ unsafe fn greg_create_from_fields(
     let co = cal_fetch_no_reset(return_value);
     (*co).handle = cal as *mut ::core::ffi::c_void;
     true
+    }
 }
 
-unsafe fn greg_constructor_body(
+fn greg_constructor_body(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     is_constructor: bool,
 ) {
+    unsafe {
     let mut timezone_object: *mut ::core::ffi::c_void = ::core::ptr::null_mut();
     let mut timezone_string: *mut zend_string = ::core::ptr::null_mut();
     let mut locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -2544,6 +2577,7 @@ unsafe fn greg_constructor_body(
         (*co).handle = (*tmp_co).handle;
         (*tmp_co).handle = ::core::ptr::null_mut();
         zval_ptr_dtor(&raw mut tmp);
+    }
     }
 }
 #[no_mangle]

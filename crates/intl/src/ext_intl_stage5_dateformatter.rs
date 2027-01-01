@@ -40,18 +40,23 @@ static DATEFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> 
 
 // ---- object plumbing ----
 
-unsafe fn dfo_fetch_no_reset(object: *mut zval) -> *mut dateformatter_object_layout {
+fn dfo_fetch_no_reset(object: *mut zval) -> *mut dateformatter_object_layout {
+    unsafe {
     (obj_of_zval(object) as *mut u8).sub(DATEFORMATTER_ZO_OFFSET)
         as *mut dateformatter_object_layout
+    }
 }
 /// DATE_FORMAT_METHOD_FETCH_OBJECT_NO_CHECK
-unsafe fn dfo_fetch(object: *mut zval) -> *mut dateformatter_object_layout {
+fn dfo_fetch(object: *mut zval) -> *mut dateformatter_object_layout {
+    unsafe {
     let dfo = dfo_fetch_no_reset(object);
     intl_error_reset(&raw mut (*dfo).err as *mut intl_error);
     dfo
+    }
 }
 /// DATE_FORMAT_METHOD_FETCH_OBJECT: null when Error thrown.
-unsafe fn dfo_fetch_constructed(object: *mut zval) -> *mut dateformatter_object_layout {
+fn dfo_fetch_constructed(object: *mut zval) -> *mut dateformatter_object_layout {
+    unsafe {
     let dfo = dfo_fetch(object);
     if php_zend_type_core::ptr_is_absent((*dfo).udatf.is_null()) {
         zend_throw_error(
@@ -61,12 +66,14 @@ unsafe fn dfo_fetch_constructed(object: *mut zval) -> *mut dateformatter_object_
         return ::core::ptr::null_mut();
     }
     dfo
+    }
 }
 fn dfo_intern(dfo: *mut dateformatter_object_layout) -> *mut intl_object_layout {
     dfo as *mut intl_object_layout
 }
 
-unsafe fn dateformatter_free_obj(object: *mut ::core::ffi::c_void) {
+fn dateformatter_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let dfo = (object as *mut u8).sub(DATEFORMATTER_ZO_OFFSET)
         as *mut dateformatter_object_layout;
     zend_object_std_dtor(object);
@@ -80,11 +87,13 @@ unsafe fn dateformatter_free_obj(object: *mut ::core::ffi::c_void) {
         (*dfo).udatf = ::core::ptr::null_mut();
     }
     intl_error_reset(&raw mut (*dfo).err as *mut intl_error);
+    }
 }
 
-unsafe fn dateformatter_create_object(
+fn dateformatter_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = alloc_object(DATEFORMATTER_OBJECT_SIZE, DATEFORMATTER_ZO_OFFSET, ce);
     let dfo = obj as *mut dateformatter_object_layout;
     intl_error_init(&raw mut (*dfo).err);
@@ -96,11 +105,13 @@ unsafe fn dateformatter_create_object(
     let zo = obj.add(DATEFORMATTER_ZO_OFFSET);
     set_handlers(zo, (DATEFORMATTER_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
+    }
 }
 
-unsafe fn dateformatter_clone_obj(
+fn dateformatter_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let dfo = (object as *mut u8).sub(DATEFORMATTER_ZO_OFFSET)
         as *mut dateformatter_object_layout;
     let ce = ce_of_object(object);
@@ -132,6 +143,7 @@ unsafe fn dateformatter_clone_obj(
         );
     }
     new_obj
+    }
 }
 
 pub fn dateformat_register_IntlDateFormatter_class() {
@@ -176,11 +188,12 @@ pub fn dateformat_register_IntlDateFormatter_class() {
 // ---- argument helpers ----
 
 /// Z_PARAM_OBJ_OR_STR_OR_NULL equivalent over a zval.
-unsafe fn timezone_arg(
+fn timezone_arg(
     execute_data: *mut zend_execute_data,
     z: *mut zval,
     pos: u32,
 ) -> Option<(*mut ::core::ffi::c_void, *mut zend_string)> {
+    unsafe {
     let z = zval_deref(z);
     match (*z).u1 & 0xff {
         IS_NULL => Some((::core::ptr::null_mut(), ::core::ptr::null_mut())),
@@ -197,13 +210,15 @@ unsafe fn timezone_arg(
             None
         }
     }
+    }
 }
 
 /// Z_PARAM_OBJ_OF_CLASS_OR_LONG_OR_NULL equivalent.
-unsafe fn calendar_arg(
+fn calendar_arg(
     z: *mut zval,
     pos: u32,
 ) -> Option<(*mut ::core::ffi::c_void, i64, bool)> {
+    unsafe {
     let z = zval_deref(z);
     match (*z).u1 & 0xff {
         IS_NULL => Some((::core::ptr::null_mut(), 0, true)),
@@ -232,13 +247,14 @@ unsafe fn calendar_arg(
             None
         }
     }
+    }
 }
 
 /// datefmt_process_calendar_arg: returns (cal, cal_type,
 /// owned). cal is a fresh UCalendar the caller owns in all
 /// cases here (object calendars are cloned), which matches
 /// upstream adopt/setCalendar outcomes.
-unsafe fn process_calendar_arg(
+fn process_calendar_arg(
     calendar_obj: *mut ::core::ffi::c_void,
     calendar_long: i64,
     calendar_is_null: bool,
@@ -246,6 +262,7 @@ unsafe fn process_calendar_arg(
     err: *mut intl_error_layout,
     zone_for_owned: Option<&str>,
 ) -> Option<(*mut UCalendar, i64, bool)> {
+    unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let (cal, cal_type, owned) = if calendar_is_null {
         (
@@ -307,12 +324,15 @@ unsafe fn process_calendar_arg(
         return None;
     }
     Some((cal, cal_type, owned))
+    }
 }
 
-unsafe fn set_cal_zone(cal: *mut UCalendar, zone_id: &str) {
+fn set_cal_zone(cal: *mut UCalendar, zone_id: &str) {
+    unsafe {
     let u = utf8_to_utf16(zone_id.as_bytes()).unwrap_or_default();
     let mut status: UErrorCode = U_ZERO_ERROR;
     ucal_setTimeZone(cal, u.as_ptr(), u.len() as i32, &raw mut status);
+    }
 }
 
 fn valid_ctor_style(v: i64) -> bool {
@@ -321,10 +341,11 @@ fn valid_ctor_style(v: i64) -> bool {
 
 /// datefmt_ctor. object_zv is return_value (create) or
 /// ZEND_THIS (constructor). Returns success.
-unsafe fn datefmt_ctor(
+fn datefmt_ctor(
     execute_data: *mut zend_execute_data,
     object_zv: *mut zval,
 ) -> bool {
+    unsafe {
     let mut locale_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut locale_len: usize = 0;
     let mut date_type: i64 = 0; // UDAT_FULL
@@ -593,6 +614,7 @@ unsafe fn datefmt_ctor(
         _efree(canonicalized as *mut ::core::ffi::c_void);
     }
     intl_error_get_code(::core::ptr::null_mut()) <= 0
+    }
 }
 #[no_mangle]
 
@@ -628,9 +650,10 @@ pub fn zim_IntlDateFormatter___construct(
 
 // ---- attribute handlers ----
 
-unsafe fn noarg_fetch(
+fn noarg_fetch(
     execute_data: *mut zend_execute_data,
 ) -> *mut dateformatter_object_layout {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     reset_global_error();
     if zend_parse_method_parameters(
@@ -644,6 +667,7 @@ unsafe fn noarg_fetch(
         return ::core::ptr::null_mut();
     }
     dfo_fetch_constructed(object)
+    }
 }
 #[no_mangle]
 
@@ -909,12 +933,13 @@ pub fn zif_datefmt_get_timezone(
     }
 }
 
-unsafe fn set_timezone_impl(
+fn set_timezone_impl(
     dfo: *mut dateformatter_object_layout,
     timezone_object: *mut ::core::ffi::c_void,
     timezone_string: *mut zend_string,
     return_value: *mut zval,
 ) {
+    unsafe {
     let Some(zone_id) =
         process_timezone_argument(timezone_object, timezone_string, &raw mut (*dfo).err)
     else {
@@ -932,6 +957,7 @@ unsafe fn set_timezone_impl(
         }
     }
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
@@ -1119,11 +1145,12 @@ pub fn zif_datefmt_set_calendar(
 
 // ---- format ----
 
-unsafe fn internal_format(
+fn internal_format(
     dfo: *mut dateformatter_object_layout,
     timestamp: f64,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut needed = udat_format(
         (*dfo).udatf,
         timestamp,
@@ -1150,13 +1177,15 @@ unsafe fn internal_format(
     }
     let n = needed.max(0).min(buf.len() as i32) as usize;
     retval_utf16(return_value, &buf[..n], &raw mut (*dfo).err);
+    }
 }
 
-unsafe fn arr_ele(
+fn arr_ele(
     dfo: *mut dateformatter_object_layout,
     hash: *const zend_array,
     key: &[u8],
 ) -> i32 {
+    unsafe {
     if php_zend_type_core::value_is_positive((*dfo).err.code) {
         return 0;
     }
@@ -1197,6 +1226,7 @@ unsafe fn arr_ele(
         return 0;
     }
     v as i32
+    }
 }
 #[no_mangle]
 
@@ -1555,11 +1585,12 @@ pub fn zif_datefmt_format_object(
 // ---- parse ----
 
 /// intl_convert_utf8_offset_to_utf16
-unsafe fn utf8_offset_to_utf16(
+fn utf8_offset_to_utf16(
     text: &[u8],
     parse_pos: &mut i32,
     status: *mut UErrorCode,
 ) -> bool {
+    unsafe {
     let off = *parse_pos;
     if php_zend_type_core::value_is_negative(off) {
         return true; // -1: parse whole string
@@ -1575,6 +1606,7 @@ unsafe fn utf8_offset_to_utf16(
             true
         }
         None => false,
+    }
     }
 }
 
@@ -1596,13 +1628,14 @@ fn utf16_offset_to_utf8(text_u: &[u16], parse_pos: i32) -> i32 {
     s.len() as i32
 }
 
-unsafe fn internal_parse_to_timestamp(
+fn internal_parse_to_timestamp(
     dfo: *mut dateformatter_object_layout,
     text: &[u8],
     parse_pos: Option<&mut i32>,
     update_calendar: bool,
     return_value: *mut zval,
 ) {
+    unsafe {
     let Some(text_u) = utf8_to_utf16_status(text, &raw mut (*dfo).err.code) else {
         check_status(
             dfo_intern(dfo),
@@ -1679,15 +1712,17 @@ unsafe fn internal_parse_to_timestamp(
     } else {
         retval_long(&mut *(return_value), result as i64);
     }
+    }
 }
 
-unsafe fn parse_common(
+fn parse_common(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
     update_calendar: bool,
     localtime: bool,
     offset_override: Option<i64>,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut text: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut text_len: usize = 0;
@@ -1762,6 +1797,7 @@ unsafe fn parse_common(
     if php_zend_type_core::ptr_is_present(z_parse_pos.is_null()) {
         try_assign_ref_long(z_parse_pos, parse_pos as i64);
     }
+    }
 }
 #[no_mangle]
 
@@ -1815,12 +1851,13 @@ pub fn zim_IntlDateFormatter_parseToCalendar(
     }
 }
 
-unsafe fn internal_parse_to_localtime(
+fn internal_parse_to_localtime(
     dfo: *mut dateformatter_object_layout,
     text: &[u8],
     parse_pos: Option<&mut i32>,
     return_value: *mut zval,
 ) {
+    unsafe {
     let Some(text_u) = utf8_to_utf16_status(text, &raw mut (*dfo).err.code) else {
         check_status(
             dfo_intern(dfo),
@@ -1907,6 +1944,7 @@ unsafe fn internal_parse_to_localtime(
         8,
         (php_zend_type_core::value_is_one(is_dst)) as i64,
     );
+    }
 }
 #[no_mangle]
 

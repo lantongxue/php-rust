@@ -248,12 +248,14 @@ fn lxb_css_syntax_tokenizer_buffer_set(
     (*tkz).in_end = (data as *const lxb_char_t).wrapping_offset(size as isize);
 }
 #[inline]
-unsafe fn lxb_css_parser_buffer_set(
+fn lxb_css_parser_buffer_set(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) {
+    unsafe {
     lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
+    }
 }
 static lxb_css_selectors_complex_list_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
@@ -359,9 +361,10 @@ pub unsafe fn lxb_css_selectors_parse_complex_list(
 
 
 
-unsafe fn lxb_css_selectors_parse_prepare(
+fn lxb_css_selectors_parse_prepare(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
+    unsafe {
     if (*parser).stage as ::core::ffi::c_uint
         != LXB_CSS_PARSER_CLEAN as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -375,13 +378,15 @@ unsafe fn lxb_css_selectors_parse_prepare(
     (*(*parser).tkz).with_comment = false_0 != 0;
     (*parser).stage = LXB_CSS_PARSER_RUN;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
-unsafe fn lxb_css_selectors_parse_process(
+fn lxb_css_selectors_parse_process(
     mut parser: *mut lxb_css_parser_t,
     mut components: *const lxb_css_syntax_cb_components_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_css_selector_list_t {
+    unsafe {
     let mut rule: *mut lxb_css_syntax_rule_t = ::core::ptr::null_mut::<
         lxb_css_syntax_rule_t,
     >();
@@ -401,16 +406,18 @@ unsafe fn lxb_css_selectors_parse_process(
         return ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     }
     return (*(*parser).selectors).list;
+    }
 }
 fn lxb_css_selectors_parse_finish(parser: &mut lxb_css_parser_t) {
     parser.stage = LXB_CSS_PARSER_END;
 }
-unsafe fn lxb_css_selectors_parse_list(
+fn lxb_css_selectors_parse_list(
     mut parser: *mut lxb_css_parser_t,
     mut components: *const lxb_css_syntax_cb_components_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) -> *mut lxb_css_selector_list_t {
+    unsafe {
     let mut my_mem: bool = false;
     let mut my_selectors: bool = false;
     let mut list: *mut lxb_css_selector_list_t = ::core::ptr::null_mut::<
@@ -461,13 +468,15 @@ unsafe fn lxb_css_selectors_parse_list(
         );
     }
     return list;
+    }
 }
-unsafe fn lxb_css_selectors_components_end(
+fn lxb_css_selectors_components_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
     mut failed: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut list: *mut lxb_css_selector_list_t = ::core::ptr::null_mut::<
         lxb_css_selector_list_t,
     >();
@@ -480,6 +489,7 @@ unsafe fn lxb_css_selectors_components_end(
         }
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 

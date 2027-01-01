@@ -44,23 +44,29 @@ pub const PI: ::core::ffi::c_double = 3.1415926535897932384f64;
 pub const RADEG: ::core::ffi::c_double = 180.0f64 / PI;
 pub const DEGRAD: ::core::ffi::c_double = PI / 180.0f64;
 pub const INV360: ::core::ffi::c_double = 1.0f64 / 360.0f64;
-unsafe fn astro_revolution(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+fn astro_revolution(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+    unsafe {
     return crate::date_core::astro_revolution(x);
+    }
 }
-unsafe fn astro_rev180(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+fn astro_rev180(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+    unsafe {
     return crate::date_core::astro_rev180(x);
+    }
 }
 fn astro_GMST0(mut d: ::core::ffi::c_double) -> ::core::ffi::c_double {
     return crate::date_core::astro_gmst0(d);
 }
-unsafe fn astro_sunpos(
+fn astro_sunpos(
     mut d: ::core::ffi::c_double,
     mut lon: *mut ::core::ffi::c_double,
     mut r: *mut ::core::ffi::c_double,
 ) {
+    unsafe {
     let (lon_v, r_v) = crate::date_core::astro_sunpos(d);
     *lon = lon_v;
     *r = r_v;
+    }
 }
 fn astro_sun_RA_dec(
     d: ::core::ffi::c_double,

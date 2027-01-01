@@ -401,11 +401,12 @@ pub fn lxb_css_serialize_str_handler(
     );
     }
 }
-unsafe fn lxb_css_str_cb(
+fn lxb_css_str_cb(
     mut data: *const lxb_char_t,
     mut len: size_t,
     mut cb_ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut ptr: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
     let mut ctx: *mut lxb_css_str_ctx_t = cb_ctx as *mut lxb_css_str_ctx_t;
     ptr = lexbor_str_append((*ctx).str_0, (*ctx).mraw, data, len);
@@ -414,6 +415,7 @@ unsafe fn lxb_css_str_cb(
     } else {
         LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
     }) as lxb_status_t;
+    }
 }
 fn run_static_initializers() {
 }

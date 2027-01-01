@@ -59,12 +59,13 @@ extern "C" {
 const CONST_PERSISTENT: ::core::ffi::c_int = 1 << 0;
 const CONST_DEPRECATED: ::core::ffi::c_int = 1 << 2;
 const IS_INTERNED_STRING_EX: u32 = 6; // IS_STRING
-unsafe fn register_long(
+fn register_long(
     name: &'static [u8],
     value: i64,
     flags: ::core::ffi::c_int,
     module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
+    unsafe {
     zend_register_long_constant(
         name.as_ptr() as *const ::core::ffi::c_char,
         name.len() - 1,
@@ -72,6 +73,7 @@ unsafe fn register_long(
         flags,
         module_number,
     )
+    }
 }
 
 pub fn intl_register_common_symbols(module_number: ::core::ffi::c_int) {

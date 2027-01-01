@@ -167,7 +167,8 @@ static CLASS_NORMALIZER_METHODS: php_zend_helpers::SyncStatic<[zend_function_ent
 
 pub static Normalizer_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
-unsafe fn register_class_normalizer() -> *mut zend_class_entry {
+fn register_class_normalizer() -> *mut zend_class_entry {
+    unsafe {
     // INIT_CLASS_ENTRY(ce, "Normalizer", class_Normalizer_methods)
     let mut ce: zend_class_entry = ::core::mem::zeroed();
     ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
@@ -220,6 +221,7 @@ unsafe fn register_class_normalizer() -> *mut zend_class_entry {
         // interned, so upstream release is a no-op.
     }
     class_entry
+    }
 }
 
 /// normalizer_register_Normalizer_class()

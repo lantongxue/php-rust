@@ -50,21 +50,28 @@ static INTLITERATOR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> =
 
 // ---- IntlTimeZone object plumbing ----
 
-unsafe fn tz_fetch(object: *mut zval) -> *mut timezone_object_layout {
+fn tz_fetch(object: *mut zval) -> *mut timezone_object_layout {
+    unsafe {
     let to = (obj_of_zval(object) as *mut u8).sub(TIMEZONE_ZO_OFFSET)
         as *mut timezone_object_layout;
     intl_error_reset(&raw mut (*to).err as *mut intl_error);
     to
+    }
 }
-unsafe fn tz_fetch_no_reset(object: *mut zval) -> *mut timezone_object_layout {
+fn tz_fetch_no_reset(object: *mut zval) -> *mut timezone_object_layout {
+    unsafe {
     (obj_of_zval(object) as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout
+    }
 }
-unsafe fn tz_id(mut to: *mut timezone_object_layout) -> String {
+fn tz_id(mut to: *mut timezone_object_layout) -> String {
+    unsafe {
     (&*((*to).handle as *const String)).clone()
+    }
 }
 
 /// TIMEZONE_METHOD_FETCH_OBJECT: null when Error thrown.
-unsafe fn tz_fetch_constructed(object: *mut zval) -> *mut timezone_object_layout {
+fn tz_fetch_constructed(object: *mut zval) -> *mut timezone_object_layout {
+    unsafe {
     let to = tz_fetch(object);
     if php_zend_type_core::ptr_is_absent((*to).handle.is_null()) {
         zend_throw_error(
@@ -74,6 +81,7 @@ unsafe fn tz_fetch_constructed(object: *mut zval) -> *mut timezone_object_layout
         return ::core::ptr::null_mut();
     }
     to
+    }
 }
 
 /// timezone_object_construct(zone, object, owned)
@@ -86,7 +94,8 @@ pub fn timezone_object_construct(id: String, object: *mut zval) {
     }
 }
 
-unsafe fn timezone_free_obj(object: *mut ::core::ffi::c_void) {
+fn timezone_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let to = (object as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout;
     if php_zend_type_core::ptr_is_present((*to).handle.is_null()) && (*to).should_delete {
         drop(Box::from_raw((*to).handle as *mut String));
@@ -94,11 +103,13 @@ unsafe fn timezone_free_obj(object: *mut ::core::ffi::c_void) {
     }
     intl_error_reset(&raw mut (*to).err as *mut intl_error);
     zend_object_std_dtor(object);
+    }
 }
 
-unsafe fn timezone_create_object(
+fn timezone_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = alloc_object(TIMEZONE_OBJECT_SIZE, TIMEZONE_ZO_OFFSET, ce);
     let to = obj as *mut timezone_object_layout;
     intl_error_init(&raw mut (*to).err);
@@ -107,11 +118,13 @@ unsafe fn timezone_create_object(
     let zo = obj.add(TIMEZONE_ZO_OFFSET);
     set_handlers(zo, (TIMEZONE_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
+    }
 }
 
-unsafe fn timezone_clone_obj(
+fn timezone_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let to_orig = (object as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout;
     let ce = ce_of_object(object);
     let ret_val = timezone_create_object(ce);
@@ -129,11 +142,13 @@ unsafe fn timezone_clone_obj(
         );
     }
     ret_val
+    }
 }
 
 /// TimeZone_compare_objects: == iff same zone ID (ICU
 /// TimeZone::operator== compares IDs); otherwise uncomparable.
-unsafe extern "C" fn timezone_compare_objects(o1: *mut zval, o2: *mut zval) -> i32 {
+extern "C" fn timezone_compare_objects(o1: *mut zval, o2: *mut zval) -> i32 {
+    unsafe {
     // ZEND_COMPARE_OBJECTS_FALLBACK: different classes / non-object
     let t1 = (*o1).u1 & 0xff;
     let t2 = (*o2).u1 & 0xff;
@@ -158,12 +173,14 @@ unsafe extern "C" fn timezone_compare_objects(o1: *mut zval, o2: *mut zval) -> i
         return 0;
     }
     1 // ZEND_UNCOMPARABLE
+    }
 }
 
-unsafe extern "C" fn timezone_get_debug_info(
+extern "C" fn timezone_get_debug_info(
     object: *mut ::core::ffi::c_void,
     is_temp: *mut i32,
 ) -> *mut zend_array {
+    unsafe {
     *is_temp = 1;
     let debug_info = _zend_new_array(8);
     let to = (object as *mut u8).sub(TIMEZONE_ZO_OFFSET) as *mut timezone_object_layout;
@@ -220,6 +237,7 @@ unsafe extern "C" fn timezone_get_debug_info(
         &raw mut zv,
     );
     debug_info
+    }
 }
 
 /// timezone_register_IntlTimeZone_class()
@@ -279,22 +297,26 @@ pub fn zim_IntlTimeZone___construct(
     }
 }
 
-unsafe fn parse_string_arg(
+fn parse_string_arg(
     execute_data: *mut zend_execute_data,
     spec: &[u8],
     str_: *mut *mut ::core::ffi::c_char,
     len: *mut usize,
 ) -> bool {
+    unsafe {
     zend_parse_parameters(
         num_args(execute_data),
         spec.as_ptr() as *const ::core::ffi::c_char,
         str_,
         len,
     ) != FAILURE
+    }
 }
 
-unsafe fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
+fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
+    unsafe {
     ::core::slice::from_raw_parts(s as *const u8, len).to_vec()
+    }
 }
 #[no_mangle]
 
@@ -1432,7 +1454,8 @@ pub fn zoi_with_current_get_gc(
 
 pub use crate::ext_intl_stage5_calendar::cal_fetch_no_reset as iterator_fetch_no_check;
 
-unsafe fn string_enum_move_forward(iter: *mut zend_object_iterator_layout) {
+fn string_enum_move_forward(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
     zoi_with_current_invalidate_current(iter);
     let se = (*iter).data.value.ptr as *mut StringEnum;
@@ -1445,8 +1468,10 @@ unsafe fn string_enum_move_forward(iter: *mut zend_object_iterator_layout) {
             s.len(),
         );
     }
+    }
 }
-unsafe fn string_enum_rewind(iter: *mut zend_object_iterator_layout) {
+fn string_enum_rewind(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
     if (*zoi).current.u1 & 0xff != IS_UNDEF {
         zoi_with_current_invalidate_current(iter);
@@ -1454,11 +1479,14 @@ unsafe fn string_enum_rewind(iter: *mut zend_object_iterator_layout) {
     let se = (*iter).data.value.ptr as *mut StringEnum;
     (*se).pos = 0;
     string_enum_move_forward(iter);
+    }
 }
-unsafe fn string_enum_destroy_it(iter: *mut zend_object_iterator_layout) {
+fn string_enum_destroy_it(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let se = (*iter).data.value.ptr as *mut StringEnum;
     if php_zend_type_core::ptr_is_present(se.is_null()) {
         drop(Box::from_raw(se));
+    }
     }
 }
 
@@ -1495,7 +1523,8 @@ pub fn intl_iterator_from_strings(items: Vec<String>, object: *mut zval) {
     }
 }
 
-unsafe fn intliterator_dtor_obj(object: *mut ::core::ffi::c_void) {
+fn intliterator_dtor_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let ii = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     if php_zend_type_core::ptr_is_present((*ii).handle.is_null()) {
         // OBJ_RELEASE(&ii->iterator->std)
@@ -1513,17 +1542,21 @@ unsafe fn intliterator_dtor_obj(object: *mut ::core::ffi::c_void) {
         }
         (*ii).handle = ::core::ptr::null_mut();
     }
+    }
 }
-unsafe fn intliterator_free_obj(object: *mut ::core::ffi::c_void) {
+fn intliterator_free_obj(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let ii = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     intl_error_reset(&raw mut (*ii).err as *mut intl_error);
     zend_object_std_dtor(object);
+    }
 }
-unsafe extern "C" fn intliterator_get_gc(
+extern "C" fn intliterator_get_gc(
     object: *mut ::core::ffi::c_void,
     table: *mut *mut zval,
     n: *mut i32,
 ) -> *mut zend_array {
+    unsafe {
     let ii = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     if php_zend_type_core::ptr_is_absent((*ii).handle.is_null()) {
         *table = ::core::ptr::null_mut();
@@ -1537,6 +1570,7 @@ unsafe extern "C" fn intliterator_get_gc(
         table,
         n,
     )
+    }
 }
 pub fn intliterator_create_object(
     ce: *mut zend_class_entry,
@@ -1551,11 +1585,12 @@ pub fn intliterator_create_object(
     zo as *mut ::core::ffi::c_void
     }
 }
-unsafe fn intliterator_get_iterator(
+fn intliterator_get_iterator(
     _ce: *mut zend_class_entry,
     object: *mut zval,
     by_ref: i32,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_exception(
             ::core::ptr::null_mut(),
@@ -1578,6 +1613,7 @@ unsafe fn intliterator_get_iterator(
     let rc = iter as *mut u32;
     *rc += 1; // GC_ADDREF
     iter as *mut ::core::ffi::c_void
+    }
 }
 
 /// intl_register_common_symbols (IntlIterator part; constants
@@ -1614,9 +1650,10 @@ pub fn intl_register_intliterator_class() {
     }
 }
 
-unsafe fn iterator_fetch_constructed(
+fn iterator_fetch_constructed(
     execute_data: *mut zend_execute_data,
 ) -> *mut intl_object_layout {
+    unsafe {
     let this = this_ptr(execute_data);
     let ii = iterator_fetch_no_check(this);
     if php_zend_type_core::ptr_is_absent((*ii).handle.is_null()) {
@@ -1627,6 +1664,7 @@ unsafe fn iterator_fetch_constructed(
         return ::core::ptr::null_mut();
     }
     ii
+    }
 }
 
 pub fn zim_IntlIterator_current(

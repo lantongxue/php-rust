@@ -279,65 +279,81 @@ fn lxb_css_parser_status_is_unexpected_data(
         == LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-unsafe fn lxb_css_parser_failed_set(
+fn lxb_css_parser_failed_set(
     mut parser: *mut lxb_css_parser_t,
     mut is: bool,
 ) {
+    unsafe {
     (*(*parser).rules).failed = is;
+    }
 }
 #[inline]
-unsafe fn lxb_css_parser_failed_set_by_id(
+fn lxb_css_parser_failed_set_by_id(
     mut parser: *mut lxb_css_parser_t,
     mut idx: ::core::ffi::c_int,
     mut is: bool,
 ) {
+    unsafe {
     let mut rules: *mut lxb_css_syntax_rule_t = (*parser).rules.wrapping_offset(idx as isize);
     if rules > (*parser).rules_begin && rules < (*parser).rules_end {
         (*rules).failed = is;
     }
+    }
 }
 #[inline]
-unsafe fn lxb_css_parser_is_failed(
+fn lxb_css_parser_is_failed(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
+    unsafe {
     return (*(*parser).rules).failed;
+    }
 }
 #[inline]
-unsafe fn lxb_css_parser_set_ok(mut parser: *mut lxb_css_parser_t) {
+fn lxb_css_parser_set_ok(mut parser: *mut lxb_css_parser_t) {
+    unsafe {
     (*(*parser).rules).failed = false_0 != 0;
     (*parser).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 
 #[inline]
-unsafe fn lxb_css_parser_buffer_set(
+fn lxb_css_parser_buffer_set(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) {
+    unsafe {
     lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
+    }
 }
 #[inline]
-unsafe fn lxb_css_parser_state(
+fn lxb_css_parser_state(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_css_parser_state_f {
+    unsafe {
     return (*(*parser).rules).state;
+    }
 }
 #[inline]
-unsafe fn lxb_css_parser_state_set(
+fn lxb_css_parser_state_set(
     mut parser: *mut lxb_css_parser_t,
     mut state: lxb_css_parser_state_f,
 ) {
+    unsafe {
     (*(*parser).rules).state = state;
+    }
 }
 #[inline]
 fn lxb_css_parser_current_rule(parser: &lxb_css_parser_t) -> *mut lxb_css_syntax_rule_t {
     return parser.rules;
 }
 #[inline]
-unsafe fn lxb_css_parser_rule_deep(
+fn lxb_css_parser_rule_deep(
     mut parser: *mut lxb_css_parser_t,
 ) -> size_t {
+    unsafe {
     return (*(*parser).rules).deep;
+    }
 }
 #[inline]
 fn lxb_css_parser_states_pop(
@@ -348,25 +364,29 @@ fn lxb_css_parser_states_pop(
     return fresh1;
 }
 #[inline]
-unsafe fn lxb_css_parser_states_to_root(
+fn lxb_css_parser_states_to_root(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
+    unsafe {
     let mut entry: *mut lxb_css_parser_state_t = (*parser).states;
     while !(*entry).root {
         entry = entry.wrapping_offset(-1);
     }
     (*parser).states = entry;
     return entry;
+    }
 }
 #[inline]
-unsafe fn lxb_css_parser_states_set_back(
+fn lxb_css_parser_states_set_back(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
+    unsafe {
     let mut entry: *const lxb_css_parser_state_t = (*parser).states;
     let mut rules: *mut lxb_css_syntax_rule_t = (*parser).rules;
     (*rules).state = (*entry).state;
     (*rules).context = (*entry).context;
     return true_0 != 0;
+    }
 }
 #[inline]
 fn lxb_css_parser_states_clean(parser: &mut lxb_css_parser_t) {
@@ -398,26 +418,32 @@ fn lxb_css_parser_token_end(
     return &raw mut (*parser).token_end;
 }
 #[inline]
-unsafe fn lxb_css_parser_set_context(
+fn lxb_css_parser_set_context(
     mut parser: *mut lxb_css_parser_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     (*(*parser).rules).context = ctx;
+    }
 }
 #[inline]
-unsafe fn lxb_css_syntax_set_return(
+fn lxb_css_syntax_set_return(
     mut parser: *mut lxb_css_parser_t,
     mut value: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let ref mut fresh2 = (*(*parser).rules.wrapping_offset(-(1 as ::core::ffi::c_int) as isize))
         .returned;
     *fresh2 = value;
+    }
 }
 #[inline]
-unsafe fn lxb_css_syntax_returned(
+fn lxb_css_syntax_returned(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return (*(*parser).rules).returned;
+    }
 }
 
 #[no_mangle]

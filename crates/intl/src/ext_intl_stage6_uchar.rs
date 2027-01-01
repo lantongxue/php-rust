@@ -17,10 +17,11 @@ static IntlChar_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_
 
 /// convert_cp: string form must be exactly one UTF-8
 /// codepoint (U8_NEXT); range UCHAR_MIN_VALUE..MAX_VALUE.
-unsafe fn convert_cp(
+fn convert_cp(
     string_codepoint: *mut zend_string,
     mut int_codepoint: i64,
 ) -> Option<i32> {
+    unsafe {
     if php_zend_type_core::ptr_is_present(string_codepoint.is_null()) {
         let bytes = zstr_bytes(string_codepoint);
         if bytes.len() > i32::MAX as usize {
@@ -52,6 +53,7 @@ unsafe fn convert_cp(
         return None;
     }
     Some(int_codepoint as i32)
+    }
 }
 
 /// U8_NEXT with ICU error semantics: invalid/truncated
@@ -146,21 +148,24 @@ fn u8_append(cp: i32) -> ([u8; 5], usize) {
     };
     (buf, len)
 }
-unsafe fn retval_cp_string(return_value: *mut zval, cp: i32) {
+fn retval_cp_string(return_value: *mut zval, cp: i32) {
+    unsafe {
     let (buf, len) = u8_append(cp);
     retval_stringl(
         return_value,
         buf.as_ptr() as *const ::core::ffi::c_char,
         len,
     );
+    }
 }
 
 /// parse_code_point_param: single str|int arg.
 /// Returns (cp, was_string); None after error/null handling
 /// is the caller's (RETURN_NULL on failure).
-unsafe fn parse_cp_arg(
+fn parse_cp_arg(
     execute_data: *mut zend_execute_data,
 ) -> Option<(i32, bool)> {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut();
     if zend_parse_parameters(
         num_args(execute_data),
@@ -173,14 +178,16 @@ unsafe fn parse_cp_arg(
     let (s, l) = parse_str_or_long(arg, 1)?;
     let cp = convert_cp(s, l)?;
     Some((cp, php_zend_type_core::ptr_is_present(s.is_null())))
+    }
 }
 
 /// INTL_CHECK_STATUS(err, msg): true = failed (false set).
-unsafe fn check_status_global(
+fn check_status_global(
     error: UErrorCode,
     msg: Option<&[u8]>,
     return_value: *mut zval,
 ) -> bool {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), error);
     if php_zend_type_core::value_is_positive(error) {
         intl_error_set_custom_msg(
@@ -192,13 +199,15 @@ unsafe fn check_status_global(
         return true;
     }
     false
+    }
 }
 /// INTL_CHECK_STATUS_OR_NULL
-unsafe fn check_status_or_null(
+fn check_status_or_null(
     error: UErrorCode,
     msg: Option<&[u8]>,
     return_value: *mut zval,
 ) -> bool {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), error);
     if php_zend_type_core::value_is_positive(error) {
         intl_error_set_custom_msg(
@@ -210,6 +219,7 @@ unsafe fn check_status_or_null(
         return true;
     }
     false
+    }
 }
 
 pub fn zim_IntlChar_chr(
@@ -244,9 +254,10 @@ pub fn zim_IntlChar_ord(
 }
 
 /// cp + long second arg (hasBinaryProperty/getIntPropertyValue)
-unsafe fn cp_and_long(
+fn cp_and_long(
     execute_data: *mut zend_execute_data,
 ) -> Option<(i32, i64)> {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut();
     let mut prop: i64 = 0;
     if zend_parse_parameters(
@@ -260,6 +271,7 @@ unsafe fn cp_and_long(
     }
     let (s, l) = parse_str_or_long(arg, 1)?;
     Some((convert_cp(s, l)?, prop))
+    }
 }
 
 pub fn zim_IntlChar_hasBinaryProperty(
@@ -366,12 +378,13 @@ struct enum_data {
     fci: zend_fcall_info,
     fcc: zend_fcall_info_cache,
 }
-unsafe fn enum_char_type_callback(
+fn enum_char_type_callback(
     context: *mut enum_data,
     start: i32,
     limit: i32,
     type_: i32,
 ) -> i8 {
+    unsafe {
     let mut retval = zval {
         value: zend_value { lval: 0 },
         u1: IS_NULL,
@@ -399,6 +412,7 @@ unsafe fn enum_char_type_callback(
     }
     zval_ptr_dtor(&raw mut retval);
     1
+    }
 }
 pub fn zim_IntlChar_enumCharTypes(
     execute_data: *mut zend_execute_data,
@@ -427,13 +441,14 @@ pub fn zim_IntlChar_enumCharTypes(
     }
 }
 
-unsafe fn enum_char_names_callback(
+fn enum_char_names_callback(
     context: *mut enum_data,
     code: i32,
     name_choice: i32,
     name: *const ::core::ffi::c_char,
     length: i32,
 ) -> i8 {
+    unsafe {
     let mut retval = zval {
         value: zend_value { lval: 0 },
         u1: IS_NULL,
@@ -463,6 +478,7 @@ unsafe fn enum_char_names_callback(
     zval_ptr_dtor(&raw mut retval);
     zval_ptr_dtor(&raw mut args[2]);
     1
+    }
 }
 pub fn zim_IntlChar_enumCharNames(
     execute_data: *mut zend_execute_data,
@@ -706,10 +722,11 @@ pub fn zim_IntlChar_getPropertyValueEnum(
 }
 
 /// cp + optional long, string-form aware (foldCase/digit)
-unsafe fn cp_and_opt_long(
+fn cp_and_opt_long(
     execute_data: *mut zend_execute_data,
     default: i64,
 ) -> Option<(i32, bool, i64)> {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut();
     let mut opt: i64 = default;
     if zend_parse_parameters(
@@ -723,6 +740,7 @@ unsafe fn cp_and_opt_long(
     }
     let (s, l) = parse_str_or_long(arg, 1)?;
     Some((convert_cp(s, l)?, php_zend_type_core::ptr_is_present(s.is_null()), opt))
+    }
 }
 
 pub fn zim_IntlChar_foldCase(

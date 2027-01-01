@@ -379,7 +379,8 @@ static CLASS_LOCALE_METHODS: php_zend_helpers::SyncStatic<[zend_function_entry; 
 
 pub static Locale_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
-unsafe fn register_class_locale() -> *mut zend_class_entry {
+fn register_class_locale() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = ::core::mem::zeroed();
     ce.name = (*zend_string_init_interned.as_ptr()).expect("non-null function pointer")(
         b"Locale\0".as_ptr() as *const ::core::ffi::c_char,
@@ -454,6 +455,7 @@ unsafe fn register_class_locale() -> *mut zend_class_entry {
         );
     }
     class_entry
+    }
 }
 
 /// locale_register_Locale_class()

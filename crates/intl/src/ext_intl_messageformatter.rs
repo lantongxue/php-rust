@@ -197,8 +197,10 @@ static MESSAGEFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handler
     rest: [::core::ptr::null_mut(); 22],
 });
 
-unsafe fn msg_fetch(object: *mut zval) -> *mut msg_object_layout {
+fn msg_fetch(object: *mut zval) -> *mut msg_object_layout {
+    unsafe {
     ((*object).value.ptr as *mut u8).sub(MSG_OBJECT_ZO_OFFSET) as *mut msg_object_layout
+    }
 }
 fn msg_as_intl(mfo: *mut msg_object_layout) -> *mut intl_object_layout {
     mfo as *mut intl_object_layout
@@ -213,7 +215,8 @@ fn msg_err_code_ptr(mfo: &mut msg_object_layout) -> *mut UErrorCode {
     &raw mut (*mfo).err.code
 }
 /// MSG_FORMAT_METHOD_FETCH_OBJECT
-unsafe fn msg_fetch_constructed(object: *mut zval) -> *mut msg_object_layout {
+fn msg_fetch_constructed(object: *mut zval) -> *mut msg_object_layout {
+    unsafe {
     let mfo = msg_fetch(object);
     intl_error_reset(msg_err_ptr(&mut *(mfo)) as *mut intl_error);
     if php_zend_type_core::ptr_is_absent((*mfo).umsgf.is_null()) {
@@ -224,8 +227,10 @@ unsafe fn msg_fetch_constructed(object: *mut zval) -> *mut msg_object_layout {
         return ::core::ptr::null_mut();
     }
     mfo
+    }
 }
-unsafe fn msg_orig_pattern(mfo: *mut msg_object_layout) -> Vec<u8> {
+fn msg_orig_pattern(mfo: *mut msg_object_layout) -> Vec<u8> {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*mfo).orig_format.is_null()) {
         return Vec::new();
     }
@@ -234,27 +239,33 @@ unsafe fn msg_orig_pattern(mfo: *mut msg_object_layout) -> Vec<u8> {
         (*mfo).orig_format_len as usize,
     )
     .to_vec()
+    }
 }
-unsafe fn msg_frozen_tz(mfo: *mut msg_object_layout) -> Option<Vec<u8>> {
+fn msg_frozen_tz(mfo: *mut msg_object_layout) -> Option<Vec<u8>> {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*mfo).arg_types.is_null()) {
         None
     } else {
         let s = (*mfo).arg_types as *mut zend_string;
         Some(std::slice::from_raw_parts(zstr_val(s) as *const u8, zstr_len(s)).to_vec())
     }
+    }
 }
 
 // ---- msgformat_data.cpp ----
 
-unsafe fn msgformat_data_init(mfo: *mut msg_object_layout) {
+fn msgformat_data_init(mfo: *mut msg_object_layout) {
+    unsafe {
     (*mfo).umsgf = ::core::ptr::null_mut();
     (*mfo).orig_format = ::core::ptr::null_mut();
     (*mfo).orig_format_len = 0;
     (*mfo).arg_types = ::core::ptr::null_mut();
     (*mfo).tz_set = 0;
     intl_error_reset(msg_err_ptr(&mut *(mfo)) as *mut intl_error);
+    }
 }
-unsafe fn msgformat_data_free(mfo: *mut msg_object_layout) {
+fn msgformat_data_free(mfo: *mut msg_object_layout) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*mfo).umsgf.is_null()) {
         umsg_close((*mfo).umsgf);
     }
@@ -270,32 +281,40 @@ unsafe fn msgformat_data_free(mfo: *mut msg_object_layout) {
     (*mfo).umsgf = ::core::ptr::null_mut();
     (*mfo).tz_set = 0;
     intl_error_reset(msg_err_ptr(&mut *(mfo)) as *mut intl_error);
+    }
 }
 
 // ---- msgformat_class.cpp ----
 
-unsafe fn messageformatter_object_free(object: *mut ::core::ffi::c_void) {
+fn messageformatter_object_free(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let mfo = (object as *mut u8).sub(MSG_OBJECT_ZO_OFFSET) as *mut msg_object_layout;
     zend_object_std_dtor(object);
     msgformat_data_free(mfo);
+    }
 }
-unsafe fn msg_alloc_object(ce: *mut zend_class_entry) -> *mut msg_object_layout {
+fn msg_alloc_object(ce: *mut zend_class_entry) -> *mut msg_object_layout {
+    unsafe {
     let intern = zend_object_alloc(MSG_OBJECT_SIZE, ce) as *mut msg_object_layout;
     msgformat_data_init(intern);
     let zo = (intern as *mut u8).add(MSG_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void;
     zend_object_std_init(zo, ce);
     object_properties_init(zo, ce);
     intern
+    }
 }
-unsafe fn messageformatter_object_create(
+fn messageformatter_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let intern = msg_alloc_object(ce);
     (intern as *mut u8).add(MSG_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void
+    }
 }
-unsafe fn messageformatter_object_clone(
+fn messageformatter_object_clone(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mfo = (object as *mut u8).sub(MSG_OBJECT_ZO_OFFSET) as *mut msg_object_layout;
     let ce = *((object as *const u8).add(16) as *const *mut zend_class_entry);
     let new_mfo = msg_alloc_object(ce);
@@ -327,11 +346,13 @@ unsafe fn messageformatter_object_clone(
         );
     }
     new_zo
+    }
 }
 
 // ---- msgformat.cpp ----
 
-unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut zval) -> i32 {
+fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut zval) -> i32 {
+    unsafe {
     let mut locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut pattern: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut locale_len: usize = 0;
@@ -399,6 +420,7 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
         return FAILURE;
     }
     SUCCESS
+    }
 }
 #[no_mangle]
 
@@ -912,11 +934,12 @@ fn pattern_has_date_arg(p: &[u8]) -> bool {
 // ---- common/common_date.cpp intl_zval_to_millis ----
 
 /// Sets *err_code and a custom message on failure.
-unsafe fn intl_zval_to_millis(
+fn intl_zval_to_millis(
     date: *mut zval,
     err: *mut intl_error_layout,
     err_code: *mut UErrorCode,
 ) -> f64 {
+    unsafe {
     let date = zval_deref(date);
     match (*date).u1 & 0xff {
         IS_STRING => {
@@ -1022,6 +1045,7 @@ unsafe fn intl_zval_to_millis(
             0.0
         }
     }
+    }
 }
 
 // ---- msgformat_format.cpp + helpers conversion loop ----
@@ -1072,12 +1096,13 @@ impl Converted {
     }
 }
 
-unsafe fn set_err_msg(
+fn set_err_msg(
     mfo: *mut msg_object_layout,
     code: UErrorCode,
     fmt: &[u8],
     arg: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(arg.is_null()) {
         intl_errors_set(msg_err_ptr(&mut *(mfo)), code, fmt.as_ptr() as *const ::core::ffi::c_char);
     } else {
@@ -1087,16 +1112,18 @@ unsafe fn set_err_msg(
         _efree(msg as *mut ::core::ffi::c_void);
     }
     *msg_err_code_ptr(&mut *(mfo)) = code;
+    }
 }
 
 /// Convert one provided argument (helpers.cpp switch). Returns
 /// None when an error/exception was set.
-unsafe fn convert_arg(
+fn convert_arg(
     mfo: *mut msg_object_layout,
     key_name: &[u8],
     elem: *mut zval,
     arg_type: Option<ArgType>,
 ) -> Option<Converted> {
+    unsafe {
     let elem = zval_deref(elem);
     let key_c = {
         let mut v = key_name.to_vec();
@@ -1207,6 +1234,7 @@ unsafe fn convert_arg(
             }
         }
     }
+    }
 }
 
 /// Rewrite the pattern to compact numbered arguments for
@@ -1248,7 +1276,8 @@ fn quote_literal(out: &mut Vec<u8>, text: &[u8]) {
 /// Pre-format a named integer outside int32 with a DECIMAL
 /// formatter (MAX_FRACTION_DIGITS=0), as ICU's integer number
 /// subformat would render it.
-unsafe fn format_int64_literal(locale: &[u8], value: i64) -> Vec<u8> {
+fn format_int64_literal(locale: &[u8], value: i64) -> Vec<u8> {
+    unsafe {
     extern "C" {
         #[link_name = "unum_open_74"]
         fn unum_open2(style: i32, pattern: *const u16, pattern_length: i32, locale: *const ::core::ffi::c_char, parse_error: *mut UParseError, status: *mut UErrorCode) -> *mut ::core::ffi::c_void;
@@ -1289,6 +1318,7 @@ unsafe fn format_int64_literal(locale: &[u8], value: i64) -> Vec<u8> {
     };
     unum_close2(fmt);
     result
+    }
 }
 
 fn rewrite_message(
@@ -1474,7 +1504,8 @@ fn rewrite_choice_style(
 
 /// Freeze the PHP default timezone on first format (upstream
 /// msgformat_set_timezone with tz_set caching).
-unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bool {
+fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bool {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*mfo).tz_set) {
         return true;
     }
@@ -1540,14 +1571,16 @@ unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bo
         as *mut ::core::ffi::c_void;
     (*mfo).tz_set = 1;
     true
+    }
 }
 
 /// msgfmt_do_format()
-unsafe fn msgfmt_do_format(
+fn msgfmt_do_format(
     mfo: *mut msg_object_layout,
     args: *mut zend_array,
     return_value: *mut zval,
 ) {
+    unsafe {
     if msg_err_code(&mut *(mfo)) > 0 {
         retval_bool(&mut *(return_value), false);
         return;
@@ -1753,6 +1786,7 @@ unsafe fn msgfmt_do_format(
         return;
     }
     retval_str(return_value, u8str);
+    }
 }
 #[no_mangle]
 
@@ -1962,11 +1996,12 @@ struct ParseCtx<'a> {
 
 /// Parse a subformat value at source[pos..]; returns
 /// (value, new_pos) or None on parse failure.
-unsafe fn parse_subformat(
+fn parse_subformat(
     ctx: &ParseCtx,
     occ: &ArgOcc,
     pos: usize,
 ) -> Option<(ParsedValue, usize)> {
+    unsafe {
     extern "C" {
         #[link_name = "unum_open_74"]
         fn unum_open3(style: i32, pattern: *const u16, pattern_length: i32, locale: *const ::core::ffi::c_char, parse_error: *mut UParseError, status: *mut UErrorCode) -> *mut ::core::ffi::c_void;
@@ -2126,19 +2161,21 @@ unsafe fn parse_subformat(
         _efree(urest as *mut ::core::ffi::c_void);
     }
     result
+    }
 }
 
 /// Recursive segment matcher with backtracking for string
 /// arguments and choice branches. Trailing source text is
 /// ignored (ICU parse does not require full consumption),
 /// except that a final string argument consumes the rest.
-unsafe fn match_segments(
+fn match_segments(
     ctx: &ParseCtx,
     segs: &[Seg],
     pos: usize,
     results: &mut BTreeMap<u64, ParsedValue>,
     max_index: &mut i64,
 ) -> bool {
+    unsafe {
     if segs.is_empty() {
         return true;
     }
@@ -2223,14 +2260,16 @@ unsafe fn match_segments(
             }
         }
     }
+    }
 }
 
-unsafe fn msgfmt_do_parse(
+fn msgfmt_do_parse(
     mfo: *mut msg_object_layout,
     source: *const ::core::ffi::c_char,
     source_len: usize,
     return_value: *mut zval,
 ) {
+    unsafe {
     // Converting parse string failed (UTF-16 validation).
     let mut sstr: *mut u16 = ::core::ptr::null_mut();
     let mut sstr_len: i32 = 0;
@@ -2296,6 +2335,7 @@ unsafe fn msgfmt_do_parse(
             }
         }
         add_next_index_zval(return_value, &raw mut value);
+    }
     }
 }
 #[no_mangle]

@@ -127,7 +127,8 @@ pub const EOI: ::core::ffi::c_int = 257 as ::core::ffi::c_int;
 pub const TIMELIB_PERIOD: ::core::ffi::c_int = 260 as ::core::ffi::c_int;
 pub const TIMELIB_ISO_DATE: ::core::ffi::c_int = 261 as ::core::ffi::c_int;
 pub const TIMELIB_MAX_ERRORS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-unsafe fn add_error(mut s: *mut Scanner, mut error: *const ::core::ffi::c_char) {
+fn add_error(mut s: *mut Scanner, mut error: *const ::core::ffi::c_char) {
+    unsafe {
     if (*(*s).errors).error_count >= TIMELIB_MAX_ERRORS {
         return;
     }
@@ -158,8 +159,10 @@ unsafe fn add_error(mut s: *mut Scanner, mut error: *const ::core::ffi::c_char) 
         .offset(((*(*s).errors).error_count - 1 as ::core::ffi::c_int) as isize))
     .message;
     *fresh0 = _estrdup(error);
+    }
 }
-unsafe fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
+fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut tmp: *mut ::core::ffi::c_char = _ecalloc(
         1 as size_t,
         ((*s).cur.offset_from((*s).tok) as ::core::ffi::c_long
@@ -171,12 +174,14 @@ unsafe fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
         (*s).cur.offset_from((*s).tok) as ::core::ffi::c_long as size_t,
     );
     return tmp;
+    }
 }
 
-unsafe fn timelib_get_nr(
+fn timelib_get_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
 ) -> timelib_sll {
+    unsafe {
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -213,11 +218,13 @@ unsafe fn timelib_get_nr(
     ) as timelib_sll;
     _efree(str as *mut ::core::ffi::c_void);
     return tmp_nr;
+    }
 }
-unsafe fn timelib_get_unsigned_nr(
+fn timelib_get_unsigned_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
 ) -> timelib_ull {
+    unsafe {
     let mut dir: timelib_ull = 1 as timelib_ull;
     while ((**ptr as ::core::ffi::c_int) < '0' as i32 || **ptr as ::core::ffi::c_int > '9' as i32)
         && **ptr as ::core::ffi::c_int != '+' as i32
@@ -235,8 +242,10 @@ unsafe fn timelib_get_unsigned_nr(
         *ptr = (*ptr).offset(1);
     }
     return dir.wrapping_mul(timelib_get_nr(ptr, max_length) as timelib_ull);
+    }
 }
-unsafe fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
+fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
+    unsafe {
     let mut yych: uchar = 0;
     let mut yyaccept: ::core::ffi::c_uint = 0;
     static yybm: [::core::ffi::c_uchar; 256] = [
@@ -1920,6 +1929,7 @@ unsafe fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
     (*s).have_period = 1 as ::core::ffi::c_int;
     _efree(str as *mut ::core::ffi::c_void);
     return TIMELIB_PERIOD;
+    }
 }
 pub const YYMAXFILL: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
 #[no_mangle]

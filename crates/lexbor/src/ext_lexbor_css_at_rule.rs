@@ -335,14 +335,16 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use crate::ext_lexbor_css_declaration::lxb_css_rule_create as lxb_css_rule_create;
 #[inline]
-unsafe fn lxb_css_rule_at_create(
+fn lxb_css_rule_at_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_rule_at_t {
+    unsafe {
     return lxb_css_rule_create(
         memory,
         ::core::mem::size_of::<lxb_css_rule_at_t>() as size_t,
         LXB_CSS_RULE_AT_RULE,
     ) as *mut lxb_css_rule_at_t;
+    }
 }
 static lxb_css_at_rule__undef_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_at_rule_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_at_rule {

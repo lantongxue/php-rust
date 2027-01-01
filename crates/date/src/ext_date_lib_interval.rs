@@ -58,22 +58,25 @@ pub type timelib_time = _timelib_time;
 pub const TIMELIB_ZONETYPE_ID: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const SECS_PER_DAY: ::core::ffi::c_int = 86400 as ::core::ffi::c_int;
 pub const SECS_PER_HOUR: ::core::ffi::c_int = 3600 as ::core::ffi::c_int;
-unsafe fn swap_times(
+fn swap_times(
     mut one: *mut *mut timelib_time,
     mut two: *mut *mut timelib_time,
     mut rt: *mut timelib_rel_time,
 ) {
+    unsafe {
     let mut swp: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
     swp = *two;
     *two = *one;
     *one = swp;
     (*rt).invert = 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn sort_old_to_new(
+fn sort_old_to_new(
     mut one: *mut *mut timelib_time,
     mut two: *mut *mut timelib_time,
     mut rt: *mut timelib_rel_time,
 ) {
+    unsafe {
     if (**one).zone_type == TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint
         && (**two).zone_type == TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint
         && strcmp((*(**one).tz_info).name, (*(**two).tz_info).name) == 0 as ::core::ffi::c_int
@@ -111,11 +114,13 @@ unsafe fn sort_old_to_new(
     if (**one).sse > (**two).sse || (**one).sse == (**two).sse && (**one).us > (**two).us {
         swap_times(one, two, rt);
     }
+    }
 }
-unsafe fn timelib_diff_with_tzid(
+fn timelib_diff_with_tzid(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,
 ) -> *mut timelib_rel_time {
+    unsafe {
     let mut rt: *mut timelib_rel_time = ::core::ptr::null_mut::<timelib_rel_time>();
     let mut dst_corr: timelib_sll = 0 as timelib_sll;
     let mut dst_h_corr: timelib_sll = 0 as timelib_sll;
@@ -193,6 +198,7 @@ unsafe fn timelib_diff_with_tzid(
         }
     }
     return rt;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_diff(

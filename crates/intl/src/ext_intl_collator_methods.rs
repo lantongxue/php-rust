@@ -76,19 +76,26 @@ pub fn globals_current_collator() -> *mut UCollator {
     *(intl_globals.as_ptr() as *mut u8 as *const *mut UCollator)
     }
 }
-unsafe fn set_globals_current_collator(v: *mut UCollator) {
+fn set_globals_current_collator(v: *mut UCollator) {
+    unsafe {
     *(intl_globals.as_ptr() as *mut u8 as *mut *mut UCollator) = v;
+    }
 }
 type CompareFunc = unsafe extern "C" fn(*mut zval, *mut zval, *mut zval) -> i32;
-unsafe fn globals_compare_func() -> CompareFunc {
+fn globals_compare_func() -> CompareFunc {
+    unsafe {
     *((intl_globals.as_ptr() as *mut u8).add(16) as *const CompareFunc)
+    }
 }
-unsafe fn set_globals_compare_func(f: CompareFunc) {
+fn set_globals_compare_func(f: CompareFunc) {
+    unsafe {
     *((intl_globals.as_ptr() as *mut u8).add(16) as *mut CompareFunc) = f;
+    }
 }
 
 /// collator_check_initialized()
-unsafe fn collator_check_initialized(co: *mut intl_object_layout) -> i32 {
+fn collator_check_initialized(co: *mut intl_object_layout) -> i32 {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*co).handle.is_null()) {
         intl_error_set_code(::core::ptr::null_mut(), err_code(co));
         intl_errors_set_custom_msg(
@@ -102,14 +109,16 @@ unsafe fn collator_check_initialized(co: *mut intl_object_layout) -> i32 {
         return FAILURE;
     }
     SUCCESS
+    }
 }
 
 /// COLLATOR_CHECK_STATUS: true = failed (RETURN_FALSE done)
-unsafe fn collator_check_status(
+fn collator_check_status(
     co: *mut intl_object_layout,
     msg: &[u8],
     return_value: *mut zval,
 ) -> bool {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), err_code(co));
     if err_code(co) > 0 {
         intl_errors_set_custom_msg(err_ptr(&mut *(co)), msg.as_ptr() as *const ::core::ffi::c_char);
@@ -117,11 +126,13 @@ unsafe fn collator_check_status(
         return true;
     }
     false
+    }
 }
 
 // ---- collator_create.c ----
 
-unsafe fn collator_ctor(execute_data: *mut zend_execute_data, return_value: *mut zval) -> i32 {
+fn collator_ctor(execute_data: *mut zend_execute_data, return_value: *mut zval) -> i32 {
+    unsafe {
     let mut locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut locale_len: usize = 0;
     intl_error_reset(::core::ptr::null_mut());
@@ -161,6 +172,7 @@ unsafe fn collator_ctor(execute_data: *mut zend_execute_data, return_value: *mut
         return FAILURE;
     }
     SUCCESS
+    }
 }
 #[no_mangle]
 
@@ -511,7 +523,8 @@ pub fn zif_collator_get_error_message(
 
 // ---- collator_is_numeric.c ----
 
-unsafe fn collator_u_strtod(nptr: *const u16, endptr: *mut *const u16) -> f64 {
+fn collator_u_strtod(nptr: *const u16, endptr: *mut *const u16) -> f64 {
+    unsafe {
     let mut u = nptr;
     let mut c = *u;
     let mut any = false;
@@ -585,14 +598,16 @@ unsafe fn collator_u_strtod(nptr: *const u16, endptr: *mut *const u16) -> f64 {
         *endptr = nptr;
     }
     0.0
+    }
 }
 
-unsafe fn collator_u_strtol(
+fn collator_u_strtol(
     nptr: *const u16,
     endptr: *mut *const u16,
     mut base: i32,
     erange: *mut bool,
 ) -> i64 {
+    unsafe {
     let mut s = nptr;
     let mut c: u16;
     let mut neg = false;
@@ -668,13 +683,16 @@ unsafe fn collator_u_strtol(
         *endptr = if php_zend_type_core::value_is_nonzero(any) { s.sub(1) } else { nptr };
     }
     acc as i64
+    }
 }
 
-unsafe fn collator_skip_ws(mut end_ptr: *const u16) -> *const u16 {
+fn collator_skip_ws(mut end_ptr: *const u16) -> *const u16 {
+    unsafe {
     while u_isspace(*end_ptr as i32) {
         end_ptr = end_ptr.add(1);
     }
     end_ptr
+    }
 }
 
 /// collator_is_numeric(): returns IS_LONG / IS_DOUBLE / 0
@@ -741,13 +759,14 @@ pub fn collator_is_numeric(
 
 // ---- collator_convert.c ----
 
-unsafe fn convert_hash_item_utf8_to_utf16(
+fn convert_hash_item_utf8_to_utf16(
     hash: *mut zend_array,
     hash_data: *mut zval,
     hash_key: *mut zend_string,
     hash_index: u64,
     status: *mut UErrorCode,
 ) {
+    unsafe {
     if (*hash_data).u1 & 0xff != IS_STRING {
         return;
     }
@@ -767,14 +786,16 @@ unsafe fn convert_hash_item_utf8_to_utf16(
     } else {
         zend_hash_index_update(hash, hash_index, &raw mut znew_val);
     }
+    }
 }
-unsafe fn convert_hash_item_utf16_to_utf8(
+fn convert_hash_item_utf16_to_utf8(
     hash: *mut zend_array,
     hash_data: *mut zval,
     hash_key: *mut zend_string,
     hash_index: u64,
     status: *mut UErrorCode,
 ) {
+    unsafe {
     if (*hash_data).u1 & 0xff != IS_STRING {
         return;
     }
@@ -793,6 +814,7 @@ unsafe fn convert_hash_item_utf16_to_utf8(
         zend_hash_update(hash, hash_key, &raw mut znew_val);
     } else {
         zend_hash_index_update(hash, hash_index, &raw mut znew_val);
+    }
     }
 }
 pub fn collator_convert_hash_from_utf8_to_utf16(
@@ -1002,11 +1024,12 @@ pub fn collator_normalize_sort_argument(
 
 // ---- collator_sort.c ----
 
-unsafe extern "C" fn collator_regular_compare_function(
+extern "C" fn collator_regular_compare_function(
     result: *mut zval,
     op1: *mut zval,
     op2: *mut zval,
 ) -> i32 {
+    unsafe {
     let mut rc = SUCCESS;
     let mut str1 = zval { value: zend_value { lval: 0 }, u1: IS_NULL, u2: 0 };
     let mut str2 = zval { value: zend_value { lval: 0 }, u1: IS_NULL, u2: 0 };
@@ -1069,13 +1092,15 @@ unsafe extern "C" fn collator_regular_compare_function(
     zval_ptr_dtor(str1_p);
     zval_ptr_dtor(str2_p);
     rc
+    }
 }
 
-unsafe extern "C" fn collator_numeric_compare_function(
+extern "C" fn collator_numeric_compare_function(
     result: *mut zval,
     op1: *mut zval,
     op2: *mut zval,
 ) -> i32 {
+    unsafe {
     let mut num1 = zval { value: zend_value { lval: 0 }, u1: IS_NULL, u2: 0 };
     let mut num2 = zval { value: zend_value { lval: 0 }, u1: IS_NULL, u2: 0 };
     let mut num1_p: *mut zval = ::core::ptr::null_mut();
@@ -1098,13 +1123,15 @@ unsafe extern "C" fn collator_numeric_compare_function(
         zval_ptr_dtor(num2_p);
     }
     SUCCESS
+    }
 }
 
-unsafe extern "C" fn collator_icu_compare_function(
+extern "C" fn collator_icu_compare_function(
     result: *mut zval,
     op1: *mut zval,
     op2: *mut zval,
 ) -> i32 {
+    unsafe {
     let str1 = collator_zval_to_string(op1);
     let str2 = collator_zval_to_string(op2);
     *result = zval_long(ucol_strcoll(
@@ -1117,10 +1144,12 @@ unsafe extern "C" fn collator_icu_compare_function(
     zend_string_release_ex(str1, false);
     zend_string_release_ex(str2, false);
     SUCCESS
+    }
 }
 
 /// bucket_compare_func_t: Bucket val at offset 0.
-unsafe fn collator_compare_func(f: *mut zval, s: *mut zval) -> i32 {
+fn collator_compare_func(f: *mut zval, s: *mut zval) -> i32 {
+    unsafe {
     let mut result = zval { value: zend_value { lval: 0 }, u1: IS_NULL, u2: 0 };
     if globals_compare_func()(&raw mut result, f, s) == FAILURE {
         return 0;
@@ -1143,6 +1172,7 @@ unsafe fn collator_compare_func(f: *mut zval, s: *mut zval) -> i32 {
     } else {
         0
     }
+    }
 }
 
 fn collator_get_compare_function(sort_flags: i64) -> CompareFunc {
@@ -1153,11 +1183,12 @@ fn collator_get_compare_function(sort_flags: i64) -> CompareFunc {
     }
 }
 
-unsafe fn collator_sort_internal(
+fn collator_sort_internal(
     renumber: bool,
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut();
     let mut array: *mut zval = ::core::ptr::null_mut();
     let mut sort_flags: i64 = COLLATOR_SORT_REGULAR;
@@ -1222,6 +1253,7 @@ unsafe fn collator_sort_internal(
     (*array).u1 = IS_ARRAY_EX;
     zval_ptr_dtor(&raw mut garbage);
     retval_bool(&mut *(return_value), true);
+    }
 }
 #[no_mangle]
 
@@ -1247,21 +1279,25 @@ struct CollatorSortKeyIndex {
     key: *mut ::core::ffi::c_char,
     zstr: *mut zval,
 }
-unsafe fn collator_cmp_sort_keys(
+fn collator_cmp_sort_keys(
     p1: *const ::core::ffi::c_void,
     p2: *const ::core::ffi::c_void,
 ) -> i32 {
+    unsafe {
     let key1 = (*(p1 as *const CollatorSortKeyIndex)).key;
     let key2 = (*(p2 as *const CollatorSortKeyIndex)).key;
     libc_strcmp(key1, key2)
+    }
 }
-unsafe fn collator_sortkey_swap(
+fn collator_sortkey_swap(
     p: *mut CollatorSortKeyIndex,
     q: *mut CollatorSortKeyIndex,
 ) {
+    unsafe {
     let t = ::core::ptr::read(p);
     ::core::ptr::write(p, ::core::ptr::read(q));
     ::core::ptr::write(q, t);
+    }
 }
 #[no_mangle]
 

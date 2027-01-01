@@ -7843,10 +7843,11 @@ use crate::ext_date_lib_parse_date_core::alloc_error_message as alloc_error_mess
 use crate::ext_date_lib_parse_date_core::add_warning as add_warning;
 use crate::ext_date_lib_parse_date_core::add_error as add_error;
 
-pub(crate) unsafe fn timelib_meridian(
+pub(crate) fn timelib_meridian(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut h: timelib_sll,
 ) -> timelib_sll {
+    unsafe {
     let mut retval: timelib_sll = 0 as timelib_sll;
     while strchr(
             b"AaPp\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7934,8 +7935,10 @@ pub(crate) unsafe fn timelib_meridian(
         _ => {}
     }
     return retval;
+    }
 }
-pub(crate) unsafe fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
+pub(crate) fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut tmp: *mut ::core::ffi::c_char = _ecalloc(
         1 as size_t,
         ((*s).cur.offset_from((*s).tok) as ::core::ffi::c_long
@@ -7947,6 +7950,7 @@ pub(crate) unsafe fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_
         (*s).cur.offset_from((*s).tok) as ::core::ffi::c_long as size_t,
     );
     return tmp;
+    }
 }
 
 use crate::ext_date_lib_parse_date_core::timelib_get_nr_ex as timelib_get_nr_ex;
@@ -7954,9 +7958,10 @@ use crate::ext_date_lib_parse_date_core::timelib_get_nr_ex as timelib_get_nr_ex;
 use crate::ext_date_lib_parse_date_core::timelib_get_nr as timelib_get_nr;
 
 use crate::ext_date_lib_parse_date_core::timelib_skip_day_suffix as timelib_skip_day_suffix;
-pub(crate) unsafe fn timelib_get_frac_nr(
+pub(crate) fn timelib_get_frac_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> timelib_sll {
+    unsafe {
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -8007,14 +8012,16 @@ pub(crate) unsafe fn timelib_get_frac_nr(
         );
     _efree(str as *mut ::core::ffi::c_void);
     return tmp_nr as timelib_sll;
+    }
 }
 use crate::ext_date_lib_parse_date_core::timelib_get_signed_nr as timelib_get_signed_nr;
 
 use crate::ext_date_lib_parse_date_core::timelib_lookup_month as timelib_lookup_month;
 
-pub(crate) unsafe fn timelib_get_month(
+pub(crate) fn timelib_get_month(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> timelib_long {
+    unsafe {
     while **ptr as ::core::ffi::c_int == ' ' as i32
         || **ptr as ::core::ffi::c_int == '\t' as i32
         || **ptr as ::core::ffi::c_int == '-' as i32
@@ -8024,17 +8031,19 @@ pub(crate) unsafe fn timelib_get_month(
         *ptr = (*ptr).offset(1);
     }
     return timelib_lookup_month(ptr);
+    }
 }
 use crate::ext_date_lib_parse_date_core::timelib_eat_spaces as timelib_eat_spaces;
 
 use crate::ext_date_lib_parse_date_core::timelib_lookup_relunit as timelib_lookup_relunit;
 
-pub(crate) unsafe fn add_with_overflow(
+pub(crate) fn add_with_overflow(
     mut s: *mut Scanner,
     mut e: *mut timelib_sll,
     mut amount: timelib_sll,
     mut multiplier: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut current_block_1: u64;
     let (fresh1, fresh2) = (*e).overflowing_add(amount * multiplier as timelib_sll);
     *e = fresh1;
@@ -8053,14 +8062,16 @@ pub(crate) unsafe fn add_with_overflow(
         }
         _ => {}
     };
+    }
 }
-unsafe fn timelib_set_relative(
+fn timelib_set_relative(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut amount: timelib_sll,
     mut behavior: ::core::ffi::c_int,
     mut s: *mut Scanner,
     mut time_part: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut relunit: *const timelib_relunit = ::core::ptr::null::<timelib_relunit>();
     let mut current_block_1: u64;
     relunit = timelib_lookup_relunit(ptr);
@@ -8216,14 +8227,16 @@ unsafe fn timelib_set_relative(
         }
         _ => {}
     };
+    }
 }
 use crate::ext_date_lib_parse_date_core::abbr_search as abbr_search;
-unsafe fn timelib_lookup_abbr(
+fn timelib_lookup_abbr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut dst: *mut ::core::ffi::c_int,
     mut tz_abbr: *mut *mut ::core::ffi::c_char,
     mut found: *mut ::core::ffi::c_int,
 ) -> timelib_long {
+    unsafe {
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -8286,11 +8299,13 @@ unsafe fn timelib_lookup_abbr(
     }
     *tz_abbr = word;
     return value;
+    }
 }
-unsafe fn timelib_parse_tz_cor(
+fn timelib_parse_tz_cor(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut tz_not_found: *mut ::core::ffi::c_int,
 ) -> timelib_long {
+    unsafe {
     let mut begin: *const ::core::ffi::c_char = *ptr;
     let mut end: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut tmp: timelib_long = 0;
@@ -8483,6 +8498,7 @@ unsafe fn timelib_parse_tz_cor(
         _ => {}
     }
     return 0 as timelib_long;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_parse_zone(
@@ -8637,11 +8653,12 @@ pub unsafe extern "C" fn timelib_parse_zone(
     }
     return retval;
 }
-unsafe fn timelib_scan_a(
+fn timelib_scan_a(
     mut s: *mut Scanner,
     mut tz_get_wrapper: timelib_tz_get_wrapper,
     mut entry: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut cursor: *mut uchar = (*s).scan_cursor;
     let mut str: *mut ::core::ffi::c_char = (*s).scan_str;
@@ -58395,6 +58412,7 @@ unsafe fn timelib_scan_a(
             }
         }
     };
+    }
 }
 pub fn timelib_scan(
     mut s: *mut Scanner,

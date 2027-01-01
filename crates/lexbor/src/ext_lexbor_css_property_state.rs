@@ -1445,11 +1445,12 @@ fn lexbor_conv_double_to_long(
     }
     return number as ::core::ffi::c_long;
 }
-unsafe fn lxb_css_property_state_length(
+fn lxb_css_property_state_length(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut length: *mut lxb_css_value_length_t,
 ) -> bool {
+    unsafe {
     let mut unit: *const lxb_css_data_t = ::core::ptr::null::<lxb_css_data_t>();
     match (*token).type_0 as ::core::ffi::c_uint {
         11 => {
@@ -1481,12 +1482,14 @@ unsafe fn lxb_css_property_state_length(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_length_percentage(
+fn lxb_css_property_state_length_percentage(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut lp: *mut lxb_css_value_length_percentage_t,
 ) -> bool {
+    unsafe {
     let mut unit: *const lxb_css_data_t = ::core::ptr::null::<lxb_css_data_t>();
     match (*token).type_0 as ::core::ffi::c_uint {
         11 => {
@@ -1533,12 +1536,14 @@ unsafe fn lxb_css_property_state_length_percentage(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_number_length_percentage(
+fn lxb_css_property_state_number_length_percentage(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut nlp: *mut lxb_css_value_number_length_percentage_t,
 ) -> bool {
+    unsafe {
     let mut unit: *const lxb_css_data_t = ::core::ptr::null::<lxb_css_data_t>();
     match (*token).type_0 as ::core::ffi::c_uint {
         11 => {
@@ -1581,12 +1586,14 @@ unsafe fn lxb_css_property_state_number_length_percentage(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_number_length(
+fn lxb_css_property_state_number_length(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut nl: *mut lxb_css_value_number_length_t,
 ) -> bool {
+    unsafe {
     let mut unit: *const lxb_css_data_t = ::core::ptr::null::<lxb_css_data_t>();
     match (*token).type_0 as ::core::ffi::c_uint {
         11 => {
@@ -1618,12 +1625,14 @@ unsafe fn lxb_css_property_state_number_length(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_number(
+fn lxb_css_property_state_number(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut number: *mut lxb_css_value_number_t,
 ) -> bool {
+    unsafe {
     if (*token).type_0 as ::core::ffi::c_uint
         != LXB_CSS_SYNTAX_TOKEN_NUMBER as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1633,12 +1642,14 @@ unsafe fn lxb_css_property_state_number(
     (*number).is_float = (*(token as *mut lxb_css_syntax_token_number_t)).is_float;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_integer(
+fn lxb_css_property_state_integer(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut intg: *mut lxb_css_value_integer_t,
 ) -> bool {
+    unsafe {
     let mut ln: ::core::ffi::c_long = 0;
     let mut num: ::core::ffi::c_double = 0.;
     if (*token).type_0 as ::core::ffi::c_uint
@@ -1655,12 +1666,14 @@ unsafe fn lxb_css_property_state_integer(
     (*intg).num = ln;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_percentage(
+fn lxb_css_property_state_percentage(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut perc: *mut lxb_css_value_percentage_t,
 ) -> bool {
+    unsafe {
     if (*token).type_0 as ::core::ffi::c_uint
         != LXB_CSS_SYNTAX_TOKEN_PERCENTAGE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
@@ -1670,12 +1683,14 @@ unsafe fn lxb_css_property_state_percentage(
     (*perc).is_float = (*(token as *mut lxb_css_syntax_token_percentage_t)).is_float;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_number_percentage_none(
+fn lxb_css_property_state_number_percentage_none(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut np: *mut lxb_css_value_number_percentage_t,
 ) -> bool {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let mut type_0: lxb_css_value_type_t = 0;
     if (*token).type_0 as ::core::ffi::c_uint
@@ -1709,12 +1724,14 @@ unsafe fn lxb_css_property_state_number_percentage_none(
     (*np).u.number.is_float = (*(token as *mut lxb_css_syntax_token_number_t)).is_float;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_percentage_none(
+fn lxb_css_property_state_percentage_none(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut np: *mut lxb_css_value_percentage_type_t,
 ) -> bool {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     let mut type_0: lxb_css_value_type_t = 0;
     if (*token).type_0 as ::core::ffi::c_uint
@@ -1744,12 +1761,14 @@ unsafe fn lxb_css_property_state_percentage_none(
         .is_float;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_number_percentage(
+fn lxb_css_property_state_number_percentage(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut np: *mut lxb_css_value_number_percentage_t,
 ) -> bool {
+    unsafe {
     let mut num: ::core::ffi::c_double = 0.;
     if (*token).type_0 as ::core::ffi::c_uint
         == LXB_CSS_SYNTAX_TOKEN_NUMBER as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1769,12 +1788,14 @@ unsafe fn lxb_css_property_state_number_percentage(
     (*np).u.number.is_float = (*(token as *mut lxb_css_syntax_token_number_t)).is_float;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_angle(
+fn lxb_css_property_state_angle(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut angle: *mut lxb_css_value_angle_t,
 ) -> bool {
+    unsafe {
     let mut unit: *const lxb_css_data_t = ::core::ptr::null::<lxb_css_data_t>();
     if (*token).type_0 as ::core::ffi::c_uint
         != LXB_CSS_SYNTAX_TOKEN_DIMENSION as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1793,6 +1814,7 @@ unsafe fn lxb_css_property_state_angle(
     (*angle).unit = (*unit).unique as lxb_css_unit_angle_t;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
 pub fn lxb_css_property_state_width_handler(
     mut parser: *mut lxb_css_parser_t,
@@ -1824,11 +1846,12 @@ pub fn lxb_css_property_state_width_handler(
     );
     }
 }
-unsafe fn lxb_css_property_state_hue(
+fn lxb_css_property_state_hue(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut hue: *mut lxb_css_value_hue_t,
 ) -> bool {
+    unsafe {
     let mut unit: *const lxb_css_data_t = ::core::ptr::null::<lxb_css_data_t>();
     match (*token).type_0 as ::core::ffi::c_uint {
         11 => {
@@ -1860,13 +1883,15 @@ unsafe fn lxb_css_property_state_hue(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_css_property_state_hue_none(
+fn lxb_css_property_state_hue_none(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut hue: *mut lxb_css_value_hue_t,
 ) -> bool {
+    unsafe {
     let mut type_0: lxb_css_value_type_t = 0;
     if (*token).type_0 as ::core::ffi::c_uint
         != LXB_CSS_SYNTAX_TOKEN_IDENT as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1883,12 +1908,14 @@ unsafe fn lxb_css_property_state_hue_none(
     (*hue).type_0 = LXB_CSS_VALUE_NONE as ::core::ffi::c_int as lxb_css_value_type_t;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_color_hex(
+fn lxb_css_property_state_color_hex(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut color: *mut lxb_css_value_color_t,
 ) -> bool {
+    unsafe {
     let mut length: size_t = 0;
     let mut chex: uint32_t = 0;
     let mut ch: lxb_char_t = 0;
@@ -1977,11 +2004,13 @@ unsafe fn lxb_css_property_state_color_hex(
     (*color).type_0 = LXB_CSS_COLOR_HEX as ::core::ffi::c_int as lxb_css_value_type_t;
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_color_rgba(
+fn lxb_css_property_state_color_rgba(
     mut parser: *mut lxb_css_parser_t,
     mut color: *mut lxb_css_value_color_t,
 ) -> bool {
+    unsafe {
     let mut res: bool = false;
     let mut type_0: lxb_css_color_type_t = 0;
     let mut rgb: *mut lxb_css_value_color_rgba_t = ::core::ptr::null_mut::<
@@ -2105,12 +2134,14 @@ unsafe fn lxb_css_property_state_color_rgba(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_color_rgba_old(
+fn lxb_css_property_state_color_rgba_old(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut color: *mut lxb_css_value_color_t,
 ) -> bool {
+    unsafe {
     let mut res: bool = false;
     let mut rgb: *mut lxb_css_value_color_rgba_t = ::core::ptr::null_mut::<
         lxb_css_value_color_rgba_t,
@@ -2180,11 +2211,13 @@ unsafe fn lxb_css_property_state_color_rgba_old(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_color_hsla(
+fn lxb_css_property_state_color_hsla(
     mut parser: *mut lxb_css_parser_t,
     mut color: *mut lxb_css_value_color_t,
 ) -> bool {
+    unsafe {
     let mut res: bool = false;
     let mut hsl: *mut lxb_css_value_color_hsla_t = ::core::ptr::null_mut::<
         lxb_css_value_color_hsla_t,
@@ -2278,12 +2311,14 @@ unsafe fn lxb_css_property_state_color_hsla(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_color_hsla_old(
+fn lxb_css_property_state_color_hsla_old(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut hsl: *mut lxb_css_value_color_hsla_t,
 ) -> bool {
+    unsafe {
     let mut res: bool = false;
     res = lxb_css_property_state_percentage(parser, token, &raw mut (*hsl).s.percentage);
     if res as ::core::ffi::c_int == false_0 {
@@ -2347,11 +2382,13 @@ unsafe fn lxb_css_property_state_color_hsla_old(
     (*hsl).l.type_0 = LXB_CSS_VALUE__PERCENTAGE as ::core::ffi::c_int
         as lxb_css_value_type_t;
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_color_lab(
+fn lxb_css_property_state_color_lab(
     mut parser: *mut lxb_css_parser_t,
     mut color: *mut lxb_css_value_color_t,
 ) -> bool {
+    unsafe {
     let mut res: bool = false;
     let mut lab: *mut lxb_css_value_color_lab_t = ::core::ptr::null_mut::<
         lxb_css_value_color_lab_t,
@@ -2443,11 +2480,13 @@ unsafe fn lxb_css_property_state_color_lab(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_color_lch(
+fn lxb_css_property_state_color_lch(
     mut parser: *mut lxb_css_parser_t,
     mut color: *mut lxb_css_value_color_t,
 ) -> bool {
+    unsafe {
     let mut res: bool = false;
     let mut lch: *mut lxb_css_value_color_lch_t = ::core::ptr::null_mut::<
         lxb_css_value_color_lch_t,
@@ -2535,13 +2574,15 @@ unsafe fn lxb_css_property_state_color_lch(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
-unsafe fn lxb_css_property_state_color_handler(
+fn lxb_css_property_state_color_handler(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut color: *mut lxb_css_value_color_t,
     mut status: *mut lxb_status_t,
 ) -> bool {
+    unsafe {
     let mut res: bool = false;
     let mut type_0: lxb_css_value_type_t = 0;
     *status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
@@ -2610,6 +2651,7 @@ unsafe fn lxb_css_property_state_color_handler(
     }
     lxb_css_syntax_parser_consume(parser);
     return true_0 != 0;
+    }
 }
 pub fn lxb_css_property_state__undef(
     mut parser: *mut lxb_css_parser_t,
@@ -3072,12 +3114,13 @@ pub fn lxb_css_property_state_max_height(
     return lxb_css_property_state_max_width(parser, token, ctx);
     }
 }
-unsafe fn lxb_css_property_state_mp(
+fn lxb_css_property_state_mp(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut declar: *mut lxb_css_rule_declaration_t,
     mut with_auto: bool,
 ) -> bool {
+    unsafe {
     let mut state: ::core::ffi::c_uint = 0;
     let mut type_0: lxb_css_value_type_t = 0;
     let mut top: *mut lxb_css_property_margin_top_t = ::core::ptr::null_mut::<
@@ -3151,13 +3194,15 @@ unsafe fn lxb_css_property_state_mp(
         }
         state = state.wrapping_add(1);
     };
+    }
 }
-unsafe fn lxb_css_property_state_mp_top(
+fn lxb_css_property_state_mp_top(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut declar: *mut lxb_css_rule_declaration_t,
     mut with_auto: bool,
 ) -> bool {
+    unsafe {
     let mut type_0: lxb_css_value_type_t = 0;
     if (*token).type_0 as ::core::ffi::c_uint
         == LXB_CSS_SYNTAX_TOKEN_IDENT as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -3199,6 +3244,7 @@ unsafe fn lxb_css_property_state_mp_top(
         return lxb_css_parser_failed(parser);
     }
     return lxb_css_parser_success(parser);
+    }
 }
 pub fn lxb_css_property_state_margin(
     mut parser: *mut lxb_css_parser_t,
@@ -3340,11 +3386,12 @@ pub fn lxb_css_property_state_padding_left(
     );
     }
 }
-unsafe fn lxb_css_property_state_line_width_style_color(
+fn lxb_css_property_state_line_width_style_color(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut border: *mut lxb_css_property_border_t,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut status: lxb_status_t = 0;
     let mut type_0: lxb_css_value_type_t = 0;
@@ -3473,6 +3520,7 @@ unsafe fn lxb_css_property_state_line_width_style_color(
             return true_0 != 0;
         }
     };
+    }
 }
 pub fn lxb_css_property_state_border(
     mut parser: *mut lxb_css_parser_t,
@@ -5198,11 +5246,12 @@ pub fn lxb_css_property_state_flex_flow(
     }
 }
 #[inline]
-unsafe fn lxb_css_property_state_flex_grow_shrink(
+fn lxb_css_property_state_flex_grow_shrink(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut flex: *mut lxb_css_property_flex_t,
 ) -> bool {
+    unsafe {
     let mut res: bool = false;
     res = lxb_css_property_state_number(parser, token, &raw mut (*flex).grow.number);
     if !res {
@@ -5221,13 +5270,15 @@ unsafe fn lxb_css_property_state_flex_grow_shrink(
             as lxb_css_value_type_t;
     }
     return true_0 != 0;
+    }
 }
 #[inline]
-unsafe fn lxb_css_property_state_flex_grow_basis(
+fn lxb_css_property_state_flex_grow_basis(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut flex: *mut lxb_css_property_flex_t,
 ) -> bool {
+    unsafe {
     let mut res: bool = false;
     let mut type_0: lxb_css_value_type_t = 0;
     res = lxb_css_property_state_width_handler(
@@ -5254,6 +5305,7 @@ unsafe fn lxb_css_property_state_flex_grow_basis(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
 pub fn lxb_css_property_state_flex(
     mut parser: *mut lxb_css_parser_t,

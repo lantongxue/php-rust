@@ -77,11 +77,12 @@ pub static Transliterator_handlers: php_zend_helpers::SyncCell<zend_object_handl
 });
 
 /// transliterator_object_construct()
-unsafe fn transliterator_object_construct(
+fn transliterator_object_construct(
     object: *mut zval,
     utrans: *mut UTransliterator,
     status: *mut UErrorCode,
 ) -> i32 {
+    unsafe {
     let to = fetch_intl_object(object);
     // assignment must happen before any return with failure
     (*to).handle = utrans as *mut ::core::ffi::c_void;
@@ -106,15 +107,19 @@ unsafe fn transliterator_object_construct(
     // GC_DELREF(u8str)
     zend_string_release_ex(u8str, false);
     SUCCESS
+    }
 }
 
-unsafe fn transliterator_object_init(to: *mut intl_object_layout) {
+fn transliterator_object_init(to: *mut intl_object_layout) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
     intl_error_init(err_ptr(&mut *(to)));
+    }
 }
-unsafe fn transliterator_object_destroy(to: *mut intl_object_layout) {
+fn transliterator_object_destroy(to: *mut intl_object_layout) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(to.is_null()) {
         return;
     }
@@ -123,24 +128,30 @@ unsafe fn transliterator_object_destroy(to: *mut intl_object_layout) {
         (*to).handle = ::core::ptr::null_mut();
     }
     intl_error_reset(err_ptr(&mut *(to)) as *mut intl_error);
+    }
 }
-unsafe fn transliterator_objects_free(object: *mut ::core::ffi::c_void) {
+fn transliterator_objects_free(object: *mut ::core::ffi::c_void) {
+    unsafe {
     let to = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_object_std_dtor(zo_ptr(to));
     transliterator_object_destroy(to);
+    }
 }
-unsafe fn transliterator_object_create(
+fn transliterator_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let intern = zend_object_alloc(INTL_OBJECT_SIZE, ce);
     zend_object_std_init(zo_ptr(intern), ce);
     object_properties_init(zo_ptr(intern), ce);
     transliterator_object_init(intern);
     zo_ptr(intern)
+    }
 }
-unsafe fn transliterator_clone_obj(
+fn transliterator_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let to_orig = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     let ce = *((object as *const u8).add(16) as *const *mut zend_class_entry);
     let ret_val = (*Transliterator_ce_ptr.get()).create_object.expect("create_object")(ce);
@@ -168,11 +179,13 @@ unsafe fn transliterator_clone_obj(
         );
     }
     ret_val
+    }
 }
 
 /// TRANSLITERATOR_METHOD_FETCH_OBJECT with unconstructed check;
 /// returns null after throwing.
-unsafe fn fetch_checked(object: *mut zval) -> *mut intl_object_layout {
+fn fetch_checked(object: *mut zval) -> *mut intl_object_layout {
+    unsafe {
     let to = fetch_and_reset(object);
     if php_zend_type_core::ptr_is_absent((*to).handle.is_null()) {
         zend_throw_error(
@@ -182,15 +195,17 @@ unsafe fn fetch_checked(object: *mut zval) -> *mut intl_object_layout {
         return ::core::ptr::null_mut();
     }
     to
+    }
 }
 
 /// create_transliterator() helper from transliterator_methods.c
-unsafe fn create_transliterator(
+fn create_transliterator(
     str_id: *const ::core::ffi::c_char,
     str_id_len: usize,
     direction: i64,
     object: *mut zval,
 ) -> i32 {
+    unsafe {
     let mut ustr_id: *mut u16 = ::core::ptr::null_mut();
     let mut ustr_id_len: i32 = 0;
     let mut parse_error: UParseError = ::core::mem::zeroed();
@@ -267,15 +282,17 @@ unsafe fn create_transliterator(
         return FAILURE;
     }
     SUCCESS
+    }
 }
 
 /// INTL_METHOD_CHECK_STATUS_OR_NULL equivalent; true = failed
 /// (return_value already set to null, object destroyed).
-unsafe fn check_status_or_null(
+fn check_status_or_null(
     to: *mut intl_object_layout,
     msg: &[u8],
     return_value: *mut zval,
 ) -> bool {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), err_code(to));
     if err_code(to) > 0 {
         intl_errors_set_custom_msg(err_ptr(&mut *(to)), msg.as_ptr() as *const ::core::ffi::c_char);
@@ -284,6 +301,7 @@ unsafe fn check_status_or_null(
         return true;
     }
     false
+    }
 }
 #[no_mangle]
 
@@ -804,7 +822,8 @@ extern "C" {
 
 /// instanceof_function(ce, Transliterator_ce_ptr.get()) via parent
 /// chain (ce->parent at offset 16).
-unsafe fn instanceof_transliterator(mut ce: *mut zend_class_entry) -> bool {
+fn instanceof_transliterator(mut ce: *mut zend_class_entry) -> bool {
+    unsafe {
     while php_zend_type_core::ptr_is_present(ce.is_null()) {
         if ce == Transliterator_ce_ptr.get() {
             return true;
@@ -812,6 +831,7 @@ unsafe fn instanceof_transliterator(mut ce: *mut zend_class_entry) -> bool {
         ce = *((ce as *const u8).add(16) as *const *mut zend_class_entry);
     }
     false
+    }
 }
 
 pub fn zim_Transliterator___construct(
@@ -1104,7 +1124,8 @@ pub static ARGINFO_TRANSLITERATOR_GET_ERROR_MESSAGE: php_zend_helpers::SyncStati
     ),
 ]);
 
-unsafe fn register_class_transliterator() -> *mut zend_class_entry {
+fn register_class_transliterator() -> *mut zend_class_entry {
+    unsafe {
     let class_entry = register_internal_class(
         b"Transliterator\0",
         &raw const CLASS_TRANSLITERATOR_METHODS as *const zend_function_entry,
@@ -1131,6 +1152,7 @@ unsafe fn register_class_transliterator() -> *mut zend_class_entry {
         },
     );
     class_entry
+    }
 }
 
 /// transliterator_register_Transliterator_class()

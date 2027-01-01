@@ -50,9 +50,10 @@ pub const TIMELIB_UNSET: ::core::ffi::c_int = -(9999999 as ::core::ffi::c_int);
 pub const SECS_PER_DAY: ::core::ffi::c_int = 86400 as ::core::ffi::c_int;
 pub const DAYS_PER_WEEK: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const DAYS_PER_YEAR: ::core::ffi::c_int = 365 as ::core::ffi::c_int;
-unsafe fn read_description_numeric_abbr(
+fn read_description_numeric_abbr(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut begin: *const ::core::ffi::c_char = (*ptr).offset(1 as ::core::ffi::c_int as isize);
     *ptr = (*ptr).offset(1);
     while **ptr as ::core::ffi::c_int != '\0' as i32 && **ptr as ::core::ffi::c_int != '>' as i32 {
@@ -73,10 +74,12 @@ unsafe fn read_description_numeric_abbr(
         begin,
         ((*ptr).offset_from(begin) as ::core::ffi::c_long - 1 as ::core::ffi::c_long) as size_t,
     );
+    }
 }
-unsafe fn read_description_abbr(
+fn read_description_abbr(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut begin: *const ::core::ffi::c_char = *ptr;
     while **ptr as ::core::ffi::c_int >= 'A' as i32 && **ptr as ::core::ffi::c_int <= 'Z' as i32
         || **ptr as ::core::ffi::c_int >= 'a' as i32 && **ptr as ::core::ffi::c_int <= 'z' as i32
@@ -90,17 +93,21 @@ unsafe fn read_description_abbr(
         begin,
         (*ptr).offset_from(begin) as ::core::ffi::c_long as size_t,
     );
+    }
 }
-unsafe fn read_description(
+fn read_description(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if **ptr as ::core::ffi::c_int == '<' as i32 {
         return read_description_numeric_abbr(ptr);
     } else {
         return read_description_abbr(ptr);
     };
+    }
 }
-unsafe fn read_sign(mut ptr: *mut *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
+fn read_sign(mut ptr: *mut *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
+    unsafe {
     let mut bias: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     if **ptr as ::core::ffi::c_int == '+' as i32 {
         *ptr = (*ptr).wrapping_offset(1);
@@ -109,8 +116,10 @@ unsafe fn read_sign(mut ptr: *mut *mut ::core::ffi::c_char) -> ::core::ffi::c_in
         *ptr = (*ptr).wrapping_offset(1);
     }
     return bias;
+    }
 }
-unsafe fn read_number(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
+fn read_number(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
+    unsafe {
     let mut begin: *const ::core::ffi::c_char = *ptr;
     let mut acc: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while **ptr as ::core::ffi::c_int == '0' as i32 {
@@ -125,8 +134,10 @@ unsafe fn read_number(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
         return TIMELIB_UNSET as timelib_sll;
     }
     return acc as timelib_sll;
+    }
 }
-unsafe fn read_offset(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
+fn read_offset(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
+    unsafe {
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut bias: ::core::ffi::c_int = read_sign(ptr);
     let mut hours: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -158,10 +169,12 @@ unsafe fn read_offset(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
         * bias
         * (hours * 3600 as ::core::ffi::c_int + minutes * 60 as ::core::ffi::c_int + seconds))
         as timelib_sll;
+    }
 }
-unsafe fn read_trans_spec_mwd(
+fn read_trans_spec_mwd(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut timelib_posix_trans_info {
+    unsafe {
     let mut tmp: *mut timelib_posix_trans_info = timelib_posix_trans_info_ctor();
     (*tmp).type_0 = TIMELIB_POSIX_TRANS_TYPE_MWD;
     *ptr = (*ptr).offset(1);
@@ -183,10 +196,12 @@ unsafe fn read_trans_spec_mwd(
     }
     timelib_posix_trans_info_dtor(tmp);
     return ::core::ptr::null_mut::<timelib_posix_trans_info>();
+    }
 }
-unsafe fn read_transition_spec(
+fn read_transition_spec(
     mut ptr: *mut *mut ::core::ffi::c_char,
 ) -> *mut timelib_posix_trans_info {
+    unsafe {
     let mut current_block: u64;
     let mut tmp: *mut timelib_posix_trans_info =
         ::core::ptr::null_mut::<timelib_posix_trans_info>();
@@ -232,8 +247,10 @@ unsafe fn read_transition_spec(
     }
     timelib_posix_trans_info_dtor(tmp);
     return ::core::ptr::null_mut::<timelib_posix_trans_info>();
+    }
 }
-unsafe fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
+fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
+    unsafe {
     let mut tmp: *mut timelib_posix_trans_info =
         ::core::ptr::null_mut::<timelib_posix_trans_info>();
     tmp = _ecalloc(
@@ -243,9 +260,12 @@ unsafe fn timelib_posix_trans_info_ctor() -> *mut timelib_posix_trans_info {
     (*tmp).type_0 = TIMELIB_POSIX_TRANS_TYPE_JULIAN_FEB29;
     (*tmp).hour = 2 as ::core::ffi::c_int * 3600 as ::core::ffi::c_int;
     return tmp;
+    }
 }
-unsafe fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_trans_info) {
+fn timelib_posix_trans_info_dtor(mut ts: *mut timelib_posix_trans_info) {
+    unsafe {
     _efree(ts as *mut ::core::ffi::c_void);
+    }
 }
 pub fn timelib_posix_str_dtor(mut ps: *mut timelib_posix_str) {
     unsafe {
@@ -356,10 +376,11 @@ static month_lengths: [[::core::ffi::c_int; 12]; 2] = [
         31 as ::core::ffi::c_int,
     ],
 ];
-unsafe fn calc_transition(
+fn calc_transition(
     mut psi: *mut timelib_posix_trans_info,
     mut year: timelib_sll,
 ) -> timelib_sll {
+    unsafe {
     let mut leap_year: ::core::ffi::c_int = (year % 4 as timelib_sll == 0 as timelib_sll
         && (year % 100 as timelib_sll != 0 as timelib_sll
             || year % 400 as timelib_sll == 0 as timelib_sll))
@@ -433,6 +454,7 @@ unsafe fn calc_transition(
         _ => {}
     }
     return 0 as timelib_sll;
+    }
 }
 fn count_leap_years(mut y: timelib_sll) -> timelib_sll {
     y -= 1;

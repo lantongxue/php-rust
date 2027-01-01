@@ -107,19 +107,24 @@ extern "C" {
 // zend_execute_data layout (measured): This zval at offset 32,
 // num_args in This.u2 at +12. getThis() is &This when it holds an
 // object, else NULL.
-unsafe fn this_ptr(execute_data: *mut zend_execute_data) -> *mut zval {
+fn this_ptr(execute_data: *mut zend_execute_data) -> *mut zval {
+    unsafe {
     let this_zval = (execute_data as *mut u8).add(32) as *mut zval;
     if (*this_zval).u1 & 0xff == IS_OBJECT {
         this_zval
     } else {
         ::core::ptr::null_mut()
     }
+    }
 }
-unsafe fn num_args(execute_data: *mut zend_execute_data) -> u32 {
+fn num_args(execute_data: *mut zend_execute_data) -> u32 {
+    unsafe {
     *((execute_data as *mut u8).add(32 + 12) as *const u32)
+    }
 }
 
-unsafe fn intl_get_normalizer(form: i64, err: *mut UErrorCode) -> *const UNormalizer2 {
+fn intl_get_normalizer(form: i64, err: *mut UErrorCode) -> *const UNormalizer2 {
+    unsafe {
     match form {
         NORMALIZER_FORM_C => unorm2_getNFCInstance(err),
         NORMALIZER_FORM_D => unorm2_getNFDInstance(err),
@@ -131,9 +136,10 @@ unsafe fn intl_get_normalizer(form: i64, err: *mut UErrorCode) -> *const UNormal
             ::core::ptr::null()
         }
     }
+    }
 }
 
-unsafe fn intl_normalize(
+fn intl_normalize(
     form: i64,
     src: *const u16,
     src_len: i32,
@@ -141,24 +147,28 @@ unsafe fn intl_normalize(
     dst_len: i32,
     err: *mut UErrorCode,
 ) -> i32 {
+    unsafe {
     let norm = intl_get_normalizer(form, err);
     if *err > U_ZERO_ERROR {
         return -1;
     }
     unorm2_normalize(norm, src, src_len, dst, dst_len, err)
+    }
 }
 
-unsafe fn intl_is_normalized(
+fn intl_is_normalized(
     form: i64,
     uinput: *const u16,
     uinput_len: i32,
     err: *mut UErrorCode,
 ) -> bool {
+    unsafe {
     let norm = intl_get_normalizer(form, err);
     if *err > U_ZERO_ERROR {
         return false;
     }
     unorm2_isNormalized(norm, uinput, uinput_len, err) != 0
+    }
 }
 
 fn retval_str(return_value: &mut zval, s: &mut zend_string) {
@@ -398,7 +408,8 @@ pub fn zif_normalizer_is_normalized(
 // advancing offset; invalid sequences yield -1. Hand translation
 // of the macro's semantics (U8_NEXT_UNSAFE core + validity checks
 // via the same leading-byte ranges).
-unsafe fn u8_next(s: *const u8, offset: &mut i32, length: i32) -> i32 {
+fn u8_next(s: *const u8, offset: &mut i32, length: i32) -> i32 {
+    unsafe {
     let i = *offset;
     if i >= length {
         // U8_NEXT on empty input still advances past the end, so
@@ -441,6 +452,7 @@ unsafe fn u8_next(s: *const u8, offset: &mut i32, length: i32) -> i32 {
         return -1;
     }
     cp
+    }
 }
 
 /// PHP_FUNCTION(normalizer_get_raw_decomposition)
