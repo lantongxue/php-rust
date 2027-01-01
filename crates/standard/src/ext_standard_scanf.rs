@@ -264,18 +264,21 @@ pub const SCAN_NOZERO: ::core::ffi::c_int = 0x40 as ::core::ffi::c_int;
 pub const SCAN_XOK: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const SCAN_PTOK: ::core::ffi::c_int = 0x100 as ::core::ffi::c_int;
 pub const SCAN_EXPOK: ::core::ffi::c_int = 0x200 as ::core::ffi::c_int;
-unsafe fn scanf_format_slice<'a>(format: *mut ::core::ffi::c_char) -> &'a [u8] {
+fn scanf_format_slice<'a>(format: *mut ::core::ffi::c_char) -> &'a [u8] {
+    unsafe {
     let len = strlen(format as *const ::core::ffi::c_char);
     if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
         ::core::slice::from_raw_parts(format as *const u8, len)
     }
+    }
 }
-unsafe fn BuildCharSet(
+fn BuildCharSet(
     mut cset: *mut CharSet,
     mut format: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     memset(
         cset as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -310,11 +313,13 @@ unsafe fn BuildCharSet(
     (*cset).nchars = nchars as ::core::ffi::c_int;
     (*cset).nranges = nranges as ::core::ffi::c_int;
     format.offset(consumed as isize)
+    }
 }
-unsafe fn CharInSet(
+fn CharInSet(
     mut cset: *mut CharSet,
     mut c: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let chars: &[u8] = if php_zend_type_core::value_is_positive((*cset).nchars) {
         ::core::slice::from_raw_parts((*cset).chars as *const u8, (*cset).nchars as usize)
     } else {
@@ -330,11 +335,14 @@ unsafe fn CharInSet(
     };
     crate::scanf_core::char_in_set(php_zend_type_core::value_is_nonzero((*cset).exclude), chars, ranges, c)
         as ::core::ffi::c_int
+    }
 }
-unsafe fn ReleaseCharSet(mut cset: *mut CharSet) {
+fn ReleaseCharSet(mut cset: *mut CharSet) {
+    unsafe {
     _efree((*cset).chars as *mut ::core::ffi::c_void);
     if php_zend_type_core::ptr_is_present((*cset).ranges.is_null()) {
         _efree((*cset).ranges as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn ValidateFormat(
@@ -1396,10 +1404,11 @@ pub fn php_sscanf_internal(
     }
 }
 #[inline]
-unsafe fn scan_set_error_return(
+fn scan_set_error_return(
     mut numVars: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(numVars) {
         let mut __z: *mut zval = return_value;
         (*__z).value.lval = -(1 as ::core::ffi::c_int) as zend_long;
@@ -1407,6 +1416,7 @@ unsafe fn scan_set_error_return(
     } else {
         convert_to_null(return_value as *mut zval);
     };
+    }
 }
 pub const SCAN_MAX_ARGS: ::core::ffi::c_int = 0xff as ::core::ffi::c_int;
 pub const SCAN_ERROR_EOF: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);

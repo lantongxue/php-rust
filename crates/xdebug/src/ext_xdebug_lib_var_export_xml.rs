@@ -342,9 +342,10 @@ pub const XDEBUG_VAR_TYPE_NORMAL: ::core::ffi::c_int = 0;
 pub const XDEBUG_VAR_TYPE_STATIC: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const XDEBUG_VAR_TYPE_CONSTANT: ::core::ffi::c_int = 2;
 pub const XDEBUG_VAR_OBJDEBUG_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn prepare_variable_name(
+fn prepare_variable_name(
     mut name: *mut xdebug_str,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut tmp_name: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     if *(*name).d.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == '$' as i32
@@ -365,11 +366,13 @@ unsafe fn prepare_variable_name(
         xdebug_str_chop(tmp_name, 2 as size_t);
     }
     return tmp_name;
+    }
 }
-unsafe fn encoding_requested(
+fn encoding_requested(
     mut value: *mut ::core::ffi::c_char,
     mut value_len: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < value_len {
@@ -380,13 +383,15 @@ unsafe fn encoding_requested(
         i = i.wrapping_add(1);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn check_if_extended_properties_are_needed(
+fn check_if_extended_properties_are_needed(
     mut options: *mut xdebug_var_export_options,
     mut name: *mut xdebug_str,
     mut fullname: *mut xdebug_str,
     mut value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*options).extended_properties) || php_zend_type_core::value_is_nonzero((*options).encode_as_extended_property)
     {
         return;
@@ -416,14 +421,16 @@ unsafe fn check_if_extended_properties_are_needed(
             return;
         }
     }
+    }
 }
-unsafe fn add_xml_attribute_or_element(
+fn add_xml_attribute_or_element(
     mut options: *mut xdebug_var_export_options,
     mut node: *mut xdebug_xml_node,
     mut field: *const ::core::ffi::c_char,
     mut field_len: ::core::ffi::c_int,
     mut value: *mut xdebug_str,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*options).encode_as_extended_property)
         || encoding_requested((*value).d, (*value).l) != 0
             && php_zend_type_core::value_is_nonzero((*options).extended_properties)
@@ -474,6 +481,7 @@ unsafe fn add_xml_attribute_or_element(
             1 as ::core::ffi::c_int,
         );
     };
+    }
 }
 pub fn xdebug_var_xml_attach_uninitialized_var(
     mut options: *mut xdebug_var_export_options,
@@ -525,11 +533,13 @@ pub const XDEBUG_OBJECT_ITEM_TYPE_STATIC_PROPERTY: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const XDEBUG_OBJECT_ITEM_TYPE_READONLY: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-unsafe fn merged_hash_object_item_dtor(mut data: *mut zval) {
+fn merged_hash_object_item_dtor(mut data: *mut zval) {
+    unsafe {
     let mut item: *mut xdebug_object_item = (*data).value.ptr as *mut xdebug_object_item;
     free(item as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn object_item_add_to_merged_hash(
+fn object_item_add_to_merged_hash(
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
     mut hash_key: *mut zend_string,
@@ -537,6 +547,7 @@ unsafe fn object_item_add_to_merged_hash(
     mut object_type: ::core::ffi::c_int,
     mut zobj: *mut zend_object,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zv: *mut *mut zval = &raw mut zv_nptr;
     let mut item: *mut xdebug_object_item = ::core::ptr::null_mut::<
         xdebug_object_item,
@@ -559,14 +570,16 @@ unsafe fn object_item_add_to_merged_hash(
     }
     zend_hash_next_index_insert_ptr(merged, item as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn object_item_add_zend_prop_to_merged_hash(
+fn object_item_add_zend_prop_to_merged_hash(
     mut zpp: *mut zend_property_info,
     mut merged: *mut HashTable,
     mut object_type: ::core::ffi::c_int,
     mut zobj: *mut zend_object,
     mut ce: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut item: *mut xdebug_object_item = ::core::ptr::null_mut::<
         xdebug_object_item,
     >();
@@ -591,12 +604,14 @@ unsafe fn object_item_add_zend_prop_to_merged_hash(
     (*item).name_len = (*(*zpp).name).len as ::core::ffi::c_int;
     zend_hash_next_index_insert_ptr(merged, item as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn add_unencoded_text_value_attribute_or_element(
+fn add_unencoded_text_value_attribute_or_element(
     mut options: *mut xdebug_var_export_options,
     mut node: *mut xdebug_xml_node,
     mut value: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*options).encode_as_extended_property) {
         let mut element: *mut xdebug_xml_node = ::core::ptr::null_mut::<
             xdebug_xml_node,
@@ -638,13 +653,15 @@ unsafe fn add_unencoded_text_value_attribute_or_element(
     } else {
         xdebug_xml_add_text(node, value);
     };
+    }
 }
-unsafe fn add_encoded_text_value_attribute_or_element(
+fn add_encoded_text_value_attribute_or_element(
     mut options: *mut xdebug_var_export_options,
     mut node: *mut xdebug_xml_node,
     mut value: *mut ::core::ffi::c_char,
     mut value_len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*options).encode_as_extended_property) {
         let mut element: *mut xdebug_xml_node = ::core::ptr::null_mut::<
             xdebug_xml_node,
@@ -693,8 +710,9 @@ unsafe fn add_encoded_text_value_attribute_or_element(
             1 as ::core::ffi::c_int,
         );
     };
+    }
 }
-unsafe fn xdebug_array_element_export_xml_node(
+fn xdebug_array_element_export_xml_node(
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
     mut hash_key: *mut zend_string,
@@ -703,6 +721,7 @@ unsafe fn xdebug_array_element_export_xml_node(
     mut parent_name: *mut xdebug_str,
     mut options: *mut xdebug_var_export_options,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zv: *mut *mut zval = &raw mut zv_nptr;
     let mut node: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
     let mut name: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
@@ -816,8 +835,9 @@ unsafe fn xdebug_array_element_export_xml_node(
     let ref mut fresh1 = (*(*options).runtime.offset(level as isize)).current_element_nr;
     *fresh1 += 1;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_object_element_export_xml_node(
+fn xdebug_object_element_export_xml_node(
     mut item_nptr: *mut xdebug_object_item,
     mut level: ::core::ffi::c_int,
     mut parent: *mut xdebug_xml_node,
@@ -825,6 +845,7 @@ unsafe fn xdebug_object_element_export_xml_node(
     mut options: *mut xdebug_var_export_options,
     mut class_name: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut item: *mut *mut xdebug_object_item = &raw mut item_nptr;
     let mut node: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
     if (*(*options).runtime.offset(level as isize)).current_element_nr
@@ -1149,8 +1170,9 @@ unsafe fn xdebug_object_element_export_xml_node(
     let ref mut fresh0 = (*(*options).runtime.offset(level as isize)).current_element_nr;
     *fresh0 += 1;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_var_xml_attach_property_with_contents(
+fn xdebug_var_xml_attach_property_with_contents(
     mut prop_info: *mut zend_property_info,
     mut node: *mut xdebug_xml_node,
     mut options: *mut xdebug_var_export_options,
@@ -1158,6 +1180,7 @@ unsafe fn xdebug_var_xml_attach_property_with_contents(
     mut class_name: *mut ::core::ffi::c_char,
     mut children_count: *mut ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut modifier: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1281,6 +1304,7 @@ unsafe fn xdebug_var_xml_attach_property_with_contents(
             ),
         );
     };
+    }
 }
 pub fn xdebug_var_xml_attach_static_vars(
     mut node: *mut xdebug_xml_node,

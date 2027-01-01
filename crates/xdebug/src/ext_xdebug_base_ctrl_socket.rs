@@ -472,9 +472,10 @@ static mut xdebug_error_codes: [xdebug_error_entry; 24] = [
         message: ::core::ptr::null::<::core::ffi::c_char>(),
     },
 ];
-unsafe fn error_message_from_code(
+fn error_message_from_code(
     mut code: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut error_entry: *mut xdebug_error_entry = (&raw mut xdebug_error_codes
         as *mut xdebug_error_entry)
         .offset(0 as ::core::ffi::c_int as isize) as *mut xdebug_error_entry;
@@ -485,6 +486,7 @@ unsafe fn error_message_from_code(
         error_entry = error_entry.offset(1);
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
+    }
 }
 static ctrl_commands: php_zend_helpers::SyncCell<[xdebug_ctrl_cmd; 3]> = php_zend_helpers::SyncCell::new({
     [
@@ -511,9 +513,10 @@ static ctrl_commands: php_zend_helpers::SyncCell<[xdebug_ctrl_cmd; 3]> = php_zen
         },
     ]
 });
-unsafe fn lookup_cmd(
+fn lookup_cmd(
     mut cmd: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_ctrl_cmd {
+    unsafe {
     let mut ptr: *mut xdebug_ctrl_cmd = ctrl_commands.as_ptr() as *mut xdebug_ctrl_cmd;
     while php_zend_type_core::ptr_is_present((*ptr).name.is_null()) {
         if strcmp((*ptr).name, cmd) == 0 as ::core::ffi::c_int {
@@ -522,8 +525,10 @@ unsafe fn lookup_cmd(
         ptr = ptr.offset(1);
     }
     return ::core::ptr::null_mut::<xdebug_ctrl_cmd>();
+    }
 }
-unsafe fn make_message(mut message: *mut xdebug_xml_node) -> *mut xdebug_str {
+fn make_message(mut message: *mut xdebug_xml_node) -> *mut xdebug_str {
+    unsafe {
     let mut xml_message: xdebug_str = xdebug_str {
         l: 0 as size_t,
         a: 0 as size_t,
@@ -545,11 +550,13 @@ unsafe fn make_message(mut message: *mut xdebug_xml_node) -> *mut xdebug_str {
     xdebug_str_addc(ret, '\0' as i32 as ::core::ffi::c_char);
     xdebug_str_destroy(&raw mut xml_message);
     return ret;
+    }
 }
-unsafe fn handle_command(
+fn handle_command(
     mut fd: ::core::ffi::c_int,
     mut line: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut cmd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -648,11 +655,13 @@ unsafe fn handle_command(
     write(fd, (*message).d as *const ::core::ffi::c_void, (*message).l);
     free(cmd as *mut ::core::ffi::c_void);
     xdebug_cmd_arg_dtor(args);
+    }
 }
-unsafe fn xdebug_ctrl_handle_ps(
+fn xdebug_ctrl_handle_ps(
     mut retval: *mut *mut xdebug_xml_node,
     mut args: *mut xdebug_dbgp_arg,
 ) {
+    unsafe {
     let mut response: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
     let mut engine: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
     let mut file: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
@@ -751,11 +760,13 @@ unsafe fn xdebug_ctrl_handle_ps(
     xdebug_xml_add_text(memory, memory_str);
     xdebug_xml_add_child(response, memory);
     xdebug_xml_add_child(*retval, response);
+    }
 }
-unsafe fn xdebug_ctrl_handle_pause(
+fn xdebug_ctrl_handle_pause(
     mut retval: *mut *mut xdebug_xml_node,
     mut args: *mut xdebug_dbgp_arg,
 ) {
+    unsafe {
     let mut response: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
     let mut pid: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
     let mut action: *mut xdebug_xml_node = ::core::ptr::null_mut::<xdebug_xml_node>();
@@ -855,8 +866,10 @@ unsafe fn xdebug_ctrl_handle_pause(
     }
     xdebug_xml_add_child(response, action);
     xdebug_xml_add_child(*retval, response);
+    }
 }
-unsafe fn xdebug_control_socket_handle() {
+fn xdebug_control_socket_handle() {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 256] = [0; 256];
     let mut bytes_read: ::core::ffi::c_int = 0;
     let mut rc: ::core::ffi::c_int = 0;
@@ -964,12 +977,15 @@ unsafe fn xdebug_control_socket_handle() {
         }
         close(new_sd);
     }
+    }
 }
-unsafe fn is_control_socket_active() -> bool {
+fn is_control_socket_active() -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.base.control_socket_path.is_null()) {
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_control_socket_dispatch() {

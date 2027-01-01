@@ -423,7 +423,8 @@ pub fn xdebug_trace_computerized_get_filename(
     return (*(*context).trace_file).name;
     }
 }
-pub(crate) unsafe fn add_single_value(mut str: *mut xdebug_str, mut zv: *mut zval) {
+pub(crate) fn add_single_value(mut str: *mut xdebug_str, mut zv: *mut zval) {
+    unsafe {
     let mut tmp_value: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     tmp_value = xdebug_get_zval_value_line(
         zv,
@@ -442,11 +443,13 @@ pub(crate) unsafe fn add_single_value(mut str: *mut xdebug_str, mut zv: *mut zva
             0 as ::core::ffi::c_int,
         );
     };
+    }
 }
-unsafe fn add_arguments(
+fn add_arguments(
     mut line_entry: *mut xdebug_str,
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut j: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut sent_variables: ::core::ffi::c_int = (*fse).varc as ::core::ffi::c_int;
     if sent_variables > 0 as ::core::ffi::c_int
@@ -481,6 +484,7 @@ unsafe fn add_arguments(
             );
         }
         j = j.wrapping_add(1);
+    }
     }
 }
 pub fn xdebug_trace_computerized_function_entry(

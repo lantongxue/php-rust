@@ -322,10 +322,11 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-unsafe fn init_function_monitor_hash(
+fn init_function_monitor_hash(
     mut internal: *mut xdebug_hash,
     mut functions_to_monitor: *mut HashTable,
 ) {
+    unsafe {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = functions_to_monitor;
     let mut _count: uint32_t = (*__ht).nNumUsed;
@@ -358,17 +359,21 @@ unsafe fn init_function_monitor_hash(
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
+    }
 }
-unsafe fn xdebug_hash_function_monitor_dtor(
+fn xdebug_hash_function_monitor_dtor(
     mut function: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     free(function as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn xdebug_monitored_function_init(
+fn xdebug_monitored_function_init(
     mut func_name: *mut ::core::ffi::c_char,
     mut filename: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
 ) -> *mut xdebug_monitored_function_entry {
+    unsafe {
     let mut tmp: *mut xdebug_monitored_function_entry = malloc(
         ::core::mem::size_of::<xdebug_monitored_function_entry>() as size_t,
     ) as *mut xdebug_monitored_function_entry;
@@ -376,6 +381,7 @@ unsafe fn xdebug_monitored_function_init(
     (*tmp).filename = zend_string_copy(filename as *mut zend_string) as *mut zend_string;
     (*tmp).lineno = lineno;
     return tmp;
+    }
 }
 pub fn xdebug_monitored_function_dtor(
     mut dummy: *mut ::core::ffi::c_void,

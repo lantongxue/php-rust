@@ -930,7 +930,7 @@ pub static xdebug_globals: php_zend_helpers::SyncCell<zend_xdebug_globals> = php
         },
     },
 });
-unsafe fn OnUpdateServer(
+fn OnUpdateServer(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -938,6 +938,7 @@ unsafe fn OnUpdateServer(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.server, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
@@ -953,8 +954,9 @@ unsafe fn OnUpdateServer(
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateGet(
+fn OnUpdateGet(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -962,6 +964,7 @@ unsafe fn OnUpdateGet(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.get, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
@@ -974,8 +977,9 @@ unsafe fn OnUpdateGet(
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdatePost(
+fn OnUpdatePost(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -983,6 +987,7 @@ unsafe fn OnUpdatePost(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.post, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
@@ -995,8 +1000,9 @@ unsafe fn OnUpdatePost(
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateCookie(
+fn OnUpdateCookie(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1004,6 +1010,7 @@ unsafe fn OnUpdateCookie(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.cookie, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
@@ -1019,8 +1026,9 @@ unsafe fn OnUpdateCookie(
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateFiles(
+fn OnUpdateFiles(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1028,6 +1036,7 @@ unsafe fn OnUpdateFiles(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.files, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
@@ -1040,8 +1049,9 @@ unsafe fn OnUpdateFiles(
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateEnv(
+fn OnUpdateEnv(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1049,6 +1059,7 @@ unsafe fn OnUpdateEnv(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.env, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
@@ -1061,8 +1072,9 @@ unsafe fn OnUpdateEnv(
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateRequest(
+fn OnUpdateRequest(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1070,6 +1082,7 @@ unsafe fn OnUpdateRequest(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.request, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
@@ -1085,8 +1098,9 @@ unsafe fn OnUpdateRequest(
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateSession(
+fn OnUpdateSession(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1094,6 +1108,7 @@ unsafe fn OnUpdateSession(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.session, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
@@ -1109,8 +1124,9 @@ unsafe fn OnUpdateSession(
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateStartWithRequest(
+fn OnUpdateStartWithRequest(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1118,6 +1134,7 @@ unsafe fn OnUpdateStartWithRequest(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -1128,8 +1145,9 @@ unsafe fn OnUpdateStartWithRequest(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateStartUponError(
+fn OnUpdateStartUponError(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1137,6 +1155,7 @@ unsafe fn OnUpdateStartUponError(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -1147,8 +1166,9 @@ unsafe fn OnUpdateStartUponError(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateRemovedSetting(
+fn OnUpdateRemovedSetting(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1156,6 +1176,7 @@ unsafe fn OnUpdateRemovedSetting(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_are_clear((*executor_globals.as_ptr()).error_reporting, E_DEPRECATED) {
         return SUCCESS as ::core::ffi::c_int;
     }
@@ -1178,8 +1199,9 @@ unsafe fn OnUpdateRemovedSetting(
         );
     }
     return FAILURE as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateChangedSetting(
+fn OnUpdateChangedSetting(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1187,6 +1209,7 @@ unsafe fn OnUpdateChangedSetting(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::flags_are_clear((*executor_globals.as_ptr()).error_reporting, E_DEPRECATED) {
         return SUCCESS as ::core::ffi::c_int;
     }
@@ -1209,8 +1232,9 @@ unsafe fn OnUpdateChangedSetting(
         );
     }
     return FAILURE as ::core::ffi::c_int;
+    }
 }
-unsafe fn OnUpdateCtrlSocket(
+fn OnUpdateCtrlSocket(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1218,6 +1242,7 @@ unsafe fn OnUpdateCtrlSocket(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(new_value.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
@@ -1228,6 +1253,7 @@ unsafe fn OnUpdateCtrlSocket(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn display_removed_setting(
     mut ini_entry: *mut zend_ini_entry,
@@ -3026,7 +3052,8 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
             modifiable: 0 as uint8_t,
         },
     ]);
-unsafe fn xdebug_init_base_globals(mut xg: *mut xdebug_base_globals_t) {
+fn xdebug_init_base_globals(mut xg: *mut xdebug_base_globals_t) {
+    unsafe {
     (*xg).stack = ::core::ptr::null_mut::<xdebug_vector>();
     (*xg).in_debug_info = false;
     (*xg).output_is_tty = OUTPUT_NOT_CHECKED;
@@ -3045,6 +3072,7 @@ unsafe fn xdebug_init_base_globals(mut xg: *mut xdebug_base_globals_t) {
         b"standard\0" as *const u8 as *const ::core::ffi::c_char,
     );
     xdebug_nanotime_init(xg);
+    }
 }
 pub fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     unsafe {
@@ -3111,7 +3139,8 @@ pub fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     }
     }
 }
-unsafe fn php_xdebug_shutdown_globals(mut xg: *mut zend_xdebug_globals) {
+fn php_xdebug_shutdown_globals(mut xg: *mut zend_xdebug_globals) {
+    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -3121,8 +3150,10 @@ unsafe fn php_xdebug_shutdown_globals(mut xg: *mut zend_xdebug_globals) {
     {
         xdebug_deinit_develop_globals(&raw mut (*xg).globals.develop);
     }
+    }
 }
-unsafe fn xdebug_env_config() {
+fn xdebug_env_config() {
+    unsafe {
     let mut config: *mut ::core::ffi::c_char = getenv(
         b"XDEBUG_CONFIG\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -3246,6 +3277,7 @@ unsafe fn xdebug_env_config() {
         i += 1;
     }
     xdebug_arg_dtor(parts);
+    }
 }
 pub fn xdebug_is_output_tty() -> ::core::ffi::c_int {
     unsafe {
@@ -3404,7 +3436,8 @@ pub fn zm_shutdown_xdebug(
     return SUCCESS;
     }
 }
-unsafe fn xdebug_init_auto_globals() {
+fn xdebug_init_auto_globals() {
+    unsafe {
     zend_is_auto_global_str(
         b"_ENV\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -3451,6 +3484,7 @@ unsafe fn xdebug_init_auto_globals() {
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
+    }
 }
 pub fn zm_activate_xdebug(
     mut type_0: ::core::ffi::c_int,
@@ -3684,7 +3718,8 @@ pub fn xdebug_zend_startup(
     return zend_startup_module(xdebug_module_entry.as_ptr()) as ::core::ffi::c_int;
     }
 }
-unsafe fn xdebug_post_startup() -> zend_result {
+fn xdebug_post_startup() -> zend_result {
+    unsafe {
     if xdebug_orig_post_startup_cb.get().is_some() {
         let mut cb: php_zend_layout::OptRustFn0<::core::ffi::c_int> = ::core::mem::transmute::<
             php_zend_layout::OptRustFn0<zend_result>,
@@ -3697,6 +3732,7 @@ unsafe fn xdebug_post_startup() -> zend_result {
     }
     xdebug_base_post_startup();
     return SUCCESS;
+    }
 }
 pub fn xdebug_zend_shutdown(mut extension: *mut zend_extension) {
     unsafe {

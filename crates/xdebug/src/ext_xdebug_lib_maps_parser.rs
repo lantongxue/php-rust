@@ -107,9 +107,10 @@ pub const LOCAL: map_element = 1;
 pub const REMOTE: map_element = 0;
 use crate::ext_xdebug_base_base::__xdebug_grow_vector_if_needed as __xdebug_grow_vector_if_needed;
 #[inline]
-unsafe fn xdebug_vector_push(
+fn xdebug_vector_push(
     mut v: *mut xdebug_vector,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp_top: *mut ::core::ffi::c_void = NULL;
     __xdebug_grow_vector_if_needed(v);
     (*v).count = (*v).count.wrapping_add(1);
@@ -119,6 +120,7 @@ unsafe fn xdebug_vector_push(
         ) as *mut ::core::ffi::c_void;
     memset(tmp_top, '\0' as i32, (*v).element_size);
     return tmp_top;
+    }
 }
 use php_zend_helpers::xdebug_vector_element_get;
 
@@ -129,9 +131,10 @@ pub const XDEBUG_PATH_MAP_TYPE_LINES: ::core::ffi::c_int = 0x3 as ::core::ffi::c
 pub const XDEBUG_PATH_MAP_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_SKIP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_MASK: ::core::ffi::c_int = 0xf0 as ::core::ffi::c_int;
-unsafe fn path_maps_parser_state_ctor(
+fn path_maps_parser_state_ctor(
     mut state: *mut path_maps_parser_state,
 ) {
+    unsafe {
     (*state).error_code = PATH_MAPS_OK;
     (*state).error_message = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*state).copy_error = false_0 != 0;
@@ -147,10 +150,12 @@ unsafe fn path_maps_parser_state_ctor(
                ,
         ),
     );
+    }
 }
-unsafe fn path_maps_parser_state_dtor(
+fn path_maps_parser_state_dtor(
     mut state: *mut path_maps_parser_state,
 ) {
+    unsafe {
     (*state).error_code = PATH_MAPS_OK;
     if php_zend_type_core::ptr_is_present((*state).error_message.is_null()) {
         free((*state).error_message as *mut ::core::ffi::c_void);
@@ -176,18 +181,21 @@ unsafe fn path_maps_parser_state_dtor(
     if php_zend_type_core::ptr_is_present((*state).file_rules.is_null()) {
         xdebug_hash_destroy((*state).file_rules);
     }
+    }
 }
-unsafe fn state_set_error(
+fn state_set_error(
     mut state: *mut path_maps_parser_state,
     mut error_code: ::core::ffi::c_int,
     mut error_message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     (*state).error_code = error_code;
     (*state).error_line = (*state).current_line_no as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present((*state).error_message.is_null()) {
         free((*state).error_message as *mut ::core::ffi::c_void);
     }
     (*state).error_message = strdup(error_message);
+    }
 }
 fn state_get_error_code(state: &path_maps_parser_state) -> ::core::ffi::c_int {
     return state.error_code;
@@ -195,15 +203,18 @@ fn state_get_error_code(state: &path_maps_parser_state) -> ::core::ffi::c_int {
 fn state_get_error_line(state: &path_maps_parser_state) -> ::core::ffi::c_int {
     return state.error_line;
 }
-unsafe fn state_get_error_message(
+fn state_get_error_message(
     mut state: *mut path_maps_parser_state,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return strdup((*state).error_message);
+    }
 }
-unsafe fn state_open_file(
+fn state_open_file(
     mut state: *mut path_maps_parser_state,
     mut filename: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut tmp: *mut FILE = fopen(
         filename,
         b"r\0" as *const u8 as *const ::core::ffi::c_char,
@@ -218,11 +229,13 @@ unsafe fn state_open_file(
     }
     (*state).current_file = tmp;
     return true_0 != 0;
+    }
 }
-unsafe fn is_valid_prefix(
+fn is_valid_prefix(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     if *prefix.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == '\0' as i32
     {
@@ -263,11 +276,13 @@ unsafe fn is_valid_prefix(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn state_set_remote_prefix(
+fn state_set_remote_prefix(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut trimmed_prefix: *mut ::core::ffi::c_char = xdebug_trim(prefix);
     if !is_valid_prefix(state, trimmed_prefix) {
         free(trimmed_prefix as *mut ::core::ffi::c_void);
@@ -275,11 +290,13 @@ unsafe fn state_set_remote_prefix(
     }
     (*state).current_remote_prefix = trimmed_prefix;
     return true_0 != 0;
+    }
 }
-unsafe fn state_set_local_prefix(
+fn state_set_local_prefix(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut trimmed_prefix: *mut ::core::ffi::c_char = xdebug_trim(prefix);
     if !is_valid_prefix(state, trimmed_prefix) {
         free(trimmed_prefix as *mut ::core::ffi::c_void);
@@ -287,6 +304,7 @@ unsafe fn state_set_local_prefix(
     }
     (*state).current_local_prefix = trimmed_prefix;
     return true_0 != 0;
+    }
 }
 pub static mapping_type_as_string: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 5]> = php_zend_helpers::SyncStatic([
     b"unknown\0" as *const u8 as *const ::core::ffi::c_char,
@@ -299,12 +317,13 @@ pub static element_name_as_string: php_zend_helpers::SyncStatic<[*const ::core::
     b"Remote\0" as *const u8 as *const ::core::ffi::c_char,
     b"Local\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-unsafe fn has_no_separator(
+fn has_no_separator(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
     mut element: map_element,
 ) -> bool {
+    unsafe {
     let mut prefix_len: size_t = if php_zend_type_core::ptr_is_present(prefix.is_null()) {
         strlen(prefix)
     } else {
@@ -327,13 +346,15 @@ unsafe fn has_no_separator(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
-unsafe fn has_double_separator(
+fn has_double_separator(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
     mut element: map_element,
 ) -> bool {
+    unsafe {
     let mut prefix_len: size_t = if php_zend_type_core::ptr_is_present(prefix.is_null()) {
         strlen(prefix)
     } else {
@@ -356,8 +377,9 @@ unsafe fn has_double_separator(
         return true_0 != 0;
     }
     return false_0 != 0;
+    }
 }
-unsafe fn extract_line_range(
+fn extract_line_range(
     mut state: *mut path_maps_parser_state,
     mut element: *const ::core::ffi::c_char,
     mut element_length: *mut ::core::ffi::c_int,
@@ -365,6 +387,7 @@ unsafe fn extract_line_range(
     mut end: *mut ::core::ffi::c_int,
     mut element_type: map_element,
 ) -> bool {
+    unsafe {
     let mut colon: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -505,8 +528,9 @@ unsafe fn extract_line_range(
     *begin = begin_lineno;
     *end = end_lineno;
     return true_0 != 0;
+    }
 }
-unsafe fn prepare_remote_element(
+fn prepare_remote_element(
     mut state: *mut path_maps_parser_state,
     mut buffer: *const ::core::ffi::c_char,
     mut equals: *const ::core::ffi::c_char,
@@ -514,6 +538,7 @@ unsafe fn prepare_remote_element(
     mut remote_begin: *mut ::core::ffi::c_int,
     mut remote_end: *mut ::core::ffi::c_int,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut remote_path: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut remote_part: *mut ::core::ffi::c_char = xdebug_strndup(
         buffer,
@@ -607,14 +632,16 @@ unsafe fn prepare_remote_element(
     free(trimmed as *mut ::core::ffi::c_void);
     free(remote_part as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<xdebug_str>();
+    }
 }
-unsafe fn prepare_local_element(
+fn prepare_local_element(
     mut state: *mut path_maps_parser_state,
     mut equals: *const ::core::ffi::c_char,
     mut type_0: *mut ::core::ffi::c_int,
     mut local_begin: *mut ::core::ffi::c_int,
     mut local_end: *mut ::core::ffi::c_int,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut current_block: u64;
     let mut local_path: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut trimmed: *mut ::core::ffi::c_char = xdebug_trim(
@@ -731,12 +758,14 @@ unsafe fn prepare_local_element(
     *type_0 = XDEBUG_PATH_MAP_TYPE_UNKNOWN;
     free(trimmed as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<xdebug_str>();
+    }
 }
-unsafe fn state_add_rule(
+fn state_add_rule(
     mut state: *mut path_maps_parser_state,
     mut buffer: *const ::core::ffi::c_char,
     mut equals: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut existing_path_mapping: *mut xdebug_path_mapping = ::core::ptr::null_mut::<
         xdebug_path_mapping,
@@ -955,10 +984,12 @@ unsafe fn state_add_rule(
         xdebug_str_free(local_path);
     }
     return false_0 != 0;
+    }
 }
-unsafe fn state_file_read_lines(
+fn state_file_read_lines(
     mut state: *mut path_maps_parser_state,
 ) -> bool {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 2048] = [0; 2048];
     (*state).current_line_no = 0 as size_t;
     while !fgets(
@@ -1067,12 +1098,14 @@ unsafe fn state_file_read_lines(
         }
     }
     return true_0 != 0;
+    }
 }
-unsafe fn copy_rule(
+fn copy_rule(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
     mut state_v: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut state: *mut path_maps_parser_state = state_v as *mut path_maps_parser_state;
     let mut new_rule: *mut xdebug_path_mapping = (*e).ptr as *mut xdebug_path_mapping;
     let mut existing_path_mapping: *mut xdebug_path_mapping = ::core::ptr::null_mut::<
@@ -1123,12 +1156,14 @@ unsafe fn copy_rule(
             tmp as *const ::core::ffi::c_void,
         );
     };
+    }
 }
-unsafe fn copy_rule_reverse(
+fn copy_rule_reverse(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
     mut state_v: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut state: *mut path_maps_parser_state = state_v as *mut path_maps_parser_state;
     let mut new_rule: *mut xdebug_path_mapping = (*e).ptr as *mut xdebug_path_mapping;
     let mut existing_path_mapping: *mut xdebug_path_mapping = ::core::ptr::null_mut::<
@@ -1242,6 +1277,7 @@ unsafe fn copy_rule_reverse(
         }
         _ => {}
     };
+    }
 }
 pub fn xdebug_path_maps_parse_file(
     mut maps: *mut xdebug_path_maps,

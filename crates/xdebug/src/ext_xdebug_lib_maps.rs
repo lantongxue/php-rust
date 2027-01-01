@@ -316,7 +316,8 @@ pub const XDEBUG_PATH_MAP_TYPE_FILE: ::core::ffi::c_int = 2;
 pub const XDEBUG_PATH_MAP_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_SKIP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_MASK: ::core::ffi::c_int = 0xf0 as ::core::ffi::c_int;
-unsafe fn scan_directory_exists(mut dir: *const ::core::ffi::c_char) -> bool {
+fn scan_directory_exists(mut dir: *const ::core::ffi::c_char) -> bool {
+    unsafe {
     let mut dir_info: stat = stat {
         st_dev: 0,
         st_ino: 0,
@@ -362,8 +363,10 @@ unsafe fn scan_directory_exists(mut dir: *const ::core::ffi::c_char) -> bool {
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn scan_directory(mut dir: *const ::core::ffi::c_char) {
+fn scan_directory(mut dir: *const ::core::ffi::c_char) {
+    unsafe {
     let mut scan_dir: *mut ::core::ffi::c_char = xdebug_sprintf(
         b"%s%c.xdebug%c*.map\0" as *const u8 as *const ::core::ffi::c_char,
         dir,
@@ -459,11 +462,13 @@ unsafe fn scan_directory(mut dir: *const ::core::ffi::c_char) {
     }
     php_globfree(&raw mut globbuf);
     free(scan_dir as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn dump_rule_info(
+fn dump_rule_info(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
 ) {
+    unsafe {
     let mut rule: *mut xdebug_path_mapping = (*e).ptr as *mut xdebug_path_mapping;
     if (*rule).type_0 & XDEBUG_PATH_MAP_FLAGS_MASK == XDEBUG_PATH_MAP_FLAGS_SKIP {
         match (*rule).type_0 & XDEBUG_PATH_MAP_TYPE_MASK {
@@ -514,8 +519,10 @@ unsafe fn dump_rule_info(
             _ => {}
         }
     };
+    }
 }
-unsafe fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
+fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
+    unsafe {
     xdebug_hash_apply(
         (*map_info).remote_to_local_map,
         NULL,
@@ -532,6 +539,7 @@ unsafe fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
                ,
         ),
     );
+    }
 }
 pub fn xdebug_path_maps_scan(
     mut script_source: *const ::core::ffi::c_char,

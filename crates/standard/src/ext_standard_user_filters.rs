@@ -549,18 +549,22 @@ pub const ZEND_CALL_FRAME_SLOT: ::core::ffi::c_int = (::core::mem::size_of::<zen
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
+fn add_property_null(mut arg: *mut zval, mut key: *const ::core::ffi::c_char) {
+    unsafe {
     add_property_null_ex(arg, key, strlen(key));
+    }
 }
 use php_zend_helpers::add_property_string;
 
 #[inline(always)]
-unsafe fn add_property_zval(
+fn add_property_zval(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut value: *mut zval,
 ) {
+    unsafe {
     add_property_zval_ex(arg, key, strlen(key), value);
+    }
 }
 pub const ZPP_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZPP_ERROR_FAILURE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -664,11 +668,13 @@ pub fn zim_php_user_filter_onClose(
 }
 static user_filter_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static stream_bucket_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-unsafe fn php_bucket_dtor(mut res: *mut zend_resource) {
+fn php_bucket_dtor(mut res: *mut zend_resource) {
+    unsafe {
     let mut bucket: *mut php_stream_bucket = (*res).ptr as *mut php_stream_bucket;
     if php_zend_type_core::ptr_is_present(bucket.is_null()) {
         php_stream_bucket_delref(bucket);
         bucket = ::core::ptr::null_mut::<php_stream_bucket>();
+    }
     }
 }
 pub fn zm_startup_user_filters(
@@ -710,7 +716,8 @@ pub fn zm_deactivate_user_filters(
     return SUCCESS;
     }
 }
-unsafe fn userfilter_release_brigade(mut brigade: *mut php_stream_bucket_brigade) {
+fn userfilter_release_brigade(mut brigade: *mut php_stream_bucket_brigade) {
+    unsafe {
     let mut bucket: *mut php_stream_bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     loop {
         bucket = (*brigade).head;
@@ -720,8 +727,10 @@ unsafe fn userfilter_release_brigade(mut brigade: *mut php_stream_bucket_brigade
         php_stream_bucket_unlink(bucket);
         php_stream_bucket_delref(bucket);
     }
+    }
 }
-unsafe fn userfilter_dtor(mut thisfilter: *mut php_stream_filter) {
+fn userfilter_dtor(mut thisfilter: *mut php_stream_filter) {
+    unsafe {
     let mut obj: *mut zval = &raw mut (*thisfilter).abstract_0;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -747,8 +756,9 @@ unsafe fn userfilter_dtor(mut thisfilter: *mut php_stream_filter) {
     zend_string_release(func_name as *mut zend_string);
     zval_ptr_dtor(&raw mut retval);
     zval_ptr_dtor(obj as *mut zval);
+    }
 }
-unsafe fn userfilter_filter(
+fn userfilter_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -756,6 +766,7 @@ unsafe fn userfilter_filter(
     mut bytes_consumed: *mut size_t,
     mut flags: ::core::ffi::c_int,
 ) -> php_stream_filter_status_t {
+    unsafe {
     let mut ret: ::core::ffi::c_int = PSFS_ERR_FATAL as ::core::ffi::c_int;
     let mut obj: *mut zval = &raw mut (*thisfilter).abstract_0;
     let mut func_name: zval = _zval_struct {
@@ -1031,6 +1042,7 @@ unsafe fn userfilter_filter(
     (*stream).flags &= !PHP_STREAM_FLAG_NO_FCLOSE as uint32_t;
     (*stream).flags |= orig_no_fclose;
     return ret as php_stream_filter_status_t;
+    }
 }
 static userfilter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
@@ -1042,11 +1054,12 @@ static userfilter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php
         label: b"user-filter\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn user_filter_factory_create(
+fn user_filter_factory_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
 ) -> *mut php_stream_filter {
+    unsafe {
     let mut fdat: *mut php_user_filter_data = ::core::ptr::null_mut::<php_user_filter_data>();
     let mut filter: *mut php_stream_filter = ::core::ptr::null_mut::<php_stream_filter>();
     let mut obj: zval = _zval_struct {
@@ -1173,6 +1186,7 @@ unsafe fn user_filter_factory_create(
     (*__z).value.obj = obj.value.obj;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return filter;
+    }
 }
 static user_filter_factory: php_zend_helpers::SyncStatic<php_stream_filter_factory> = php_zend_helpers::SyncStatic({
     _php_stream_filter_factory {
@@ -1182,13 +1196,15 @@ static user_filter_factory: php_zend_helpers::SyncStatic<php_stream_filter_facto
         ),
     }
 });
-unsafe fn filter_item_dtor(mut zv: *mut zval) {
+fn filter_item_dtor(mut zv: *mut zval) {
+    unsafe {
     let mut fdat: *mut php_user_filter_data = (*zv).value.ptr as *mut php_user_filter_data;
     zend_string_release_ex(
         (*fdat).classname as *mut zend_string,
         false,
     );
     _efree(fdat as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zif_stream_bucket_make_writeable(
     mut execute_data: *mut zend_execute_data,
@@ -1316,11 +1332,12 @@ pub fn zif_stream_bucket_make_writeable(
     };
     }
 }
-unsafe fn php_stream_bucket_attach(
+fn php_stream_bucket_attach(
     mut append: ::core::ffi::c_int,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zbrigade: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zobject: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pzbucket: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1526,6 +1543,7 @@ unsafe fn php_stream_bucket_attach(
     } else {
         php_stream_bucket_prepend(brigade, bucket);
     };
+    }
 }
 pub fn zif_stream_bucket_prepend(
     mut execute_data: *mut zend_execute_data,
@@ -2366,7 +2384,8 @@ static class_php_user_filter_methods: php_zend_helpers::SyncStatic<[zend_functio
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_user_filters_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_user_filters_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"PSFS_PASS_ON\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t).wrapping_sub(1 as size_t),
@@ -2409,8 +2428,10 @@ unsafe fn register_user_filters_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_php_user_filter() -> *mut zend_class_entry {
+fn register_class_php_user_filter() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2649,8 +2670,10 @@ unsafe fn register_class_php_user_filter() -> *mut zend_class_entry {
     );
     zend_string_release(property_stream_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_StreamBucket() -> *mut zend_class_entry {
+fn register_class_StreamBucket() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -2895,6 +2918,7 @@ unsafe fn register_class_StreamBucket() -> *mut zend_class_entry {
     );
     zend_string_release(property_dataLength_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

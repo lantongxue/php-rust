@@ -421,10 +421,11 @@ pub fn xdebug_trace_textual_get_filename(
     }
 }
 use crate::ext_xdebug_tracing_trace_computerized::add_single_value as add_single_value;
-unsafe fn add_arguments(
+fn add_arguments(
     mut line_entry: *mut xdebug_str,
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut j: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut c: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut variadic_opened: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -544,6 +545,7 @@ unsafe fn add_arguments(
     if variadic_opened != 0 {
         xdebug_str_addc(line_entry, ')' as i32 as ::core::ffi::c_char);
     }
+    }
 }
 pub fn xdebug_trace_textual_function_entry(
     mut ctxt: *mut ::core::ffi::c_void,
@@ -627,10 +629,11 @@ pub fn xdebug_trace_textual_function_entry(
     free(str.d as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn xdebug_return_trace_stack_common(
+fn xdebug_return_trace_stack_common(
     mut str: *mut xdebug_str,
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut j: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     xdebug_str_add_fmt(
         str,
@@ -661,6 +664,7 @@ unsafe fn xdebug_return_trace_stack_common(
             .wrapping_sub(1 as usize) as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
+    }
 }
 pub fn xdebug_trace_textual_function_return_value(
     mut ctxt: *mut ::core::ffi::c_void,

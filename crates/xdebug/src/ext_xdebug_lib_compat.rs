@@ -543,11 +543,12 @@ static base64_reverse_table: [::core::ffi::c_short; 256] = [
     -(2 as ::core::ffi::c_int) as ::core::ffi::c_short,
     -(2 as ::core::ffi::c_int) as ::core::ffi::c_short,
 ];
-unsafe fn xdebug_base64_encode_impl(
+fn xdebug_base64_encode_impl(
     mut in_0: *const ::core::ffi::c_uchar,
     mut inl: size_t,
     mut out: *mut ::core::ffi::c_uchar,
 ) -> *mut ::core::ffi::c_uchar {
+    unsafe {
     while inl > 2 as size_t {
         let fresh0 = out;
         out = out.wrapping_offset(1);
@@ -614,14 +615,16 @@ unsafe fn xdebug_base64_encode_impl(
     }
     *out = '\0' as i32 as ::core::ffi::c_uchar;
     return out;
+    }
 }
-unsafe fn xdebug_base64_decode_impl(
+fn xdebug_base64_decode_impl(
     mut in_0: *const ::core::ffi::c_uchar,
     mut inl: size_t,
     mut out: *mut ::core::ffi::c_uchar,
     mut outl: *mut size_t,
     mut strict: zend_bool,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut ch: ::core::ffi::c_int = 0;
     let mut i: size_t = 0 as size_t;
@@ -708,6 +711,7 @@ unsafe fn xdebug_base64_decode_impl(
         _ => {}
     }
     return false_0 != 0;
+    }
 }
 pub fn xdebug_base64_encode(
     mut data: *mut ::core::ffi::c_uchar,

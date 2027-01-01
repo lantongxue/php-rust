@@ -349,16 +349,18 @@ use php_zend_helpers::zend_string_equal_content;
 use php_zend_helpers::zend_string_equals;
 
 #[inline]
-pub(crate) unsafe fn xdebug_vector_element_get(
+pub(crate) fn xdebug_vector_element_get(
     mut v: *mut xdebug_vector,
     mut index: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if v.is_null() || index >= (*v).count {
         return NULL;
     }
     return ((*v).data as *mut ::core::ffi::c_char)
         .offset(index.wrapping_mul((*v).element_size) as isize)
         as *mut ::core::ffi::c_void;
+    }
 }
 pub const XDEBUG_JMP_EXIT: ::core::ffi::c_int = INT_MAX - 2 as ::core::ffi::c_int;
 pub const XDEBUG_BRANCH_MAX_OUTS: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
@@ -428,11 +430,12 @@ pub unsafe extern "C" fn xdebug_branch_info_update(
     }
     (*(*branch_info).branches.offset(pos as isize)).start_lineno = lineno;
 }
-unsafe fn only_leave_first_catch(
+fn only_leave_first_catch(
     mut opa: *mut zend_op_array,
     mut branch_info: *mut xdebug_branch_info,
     mut position: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut exit_jmp: ::core::ffi::c_uint = 0;
     if (*(*opa).opcodes.offset(position as isize)).opcode as ::core::ffi::c_int
         == ZEND_FETCH_CLASS
@@ -462,6 +465,7 @@ unsafe fn only_leave_first_catch(
         == ZEND_CATCH
     {
         only_leave_first_catch(opa, branch_info, exit_jmp as ::core::ffi::c_int);
+    }
     }
 }
 #[no_mangle]
@@ -533,10 +537,11 @@ pub unsafe extern "C" fn xdebug_branch_post_process(
         i = i.wrapping_add(1);
     }
 }
-unsafe fn xdebug_path_add(
+fn xdebug_path_add(
     mut path: *mut xdebug_path,
     mut nr: ::core::ffi::c_uint,
 ) {
+    unsafe {
     if path.is_null() {
         return;
     }
@@ -552,11 +557,13 @@ unsafe fn xdebug_path_add(
     }
     *(*path).elements.offset((*path).elements_count as isize) = nr;
     (*path).elements_count = (*path).elements_count.wrapping_add(1);
+    }
 }
-unsafe fn xdebug_path_info_add_path(
+fn xdebug_path_info_add_path(
     mut path_info: *mut xdebug_path_info,
     mut path: *mut xdebug_path,
 ) {
+    unsafe {
     if (*path_info).paths_count == (*path_info).paths_size {
         (*path_info).paths_size = (*path_info)
             .paths_size
@@ -570,11 +577,13 @@ unsafe fn xdebug_path_info_add_path(
     let ref mut fresh0 = *(*path_info).paths.offset((*path_info).paths_count as isize);
     *fresh0 = path;
     (*path_info).paths_count = (*path_info).paths_count.wrapping_add(1);
+    }
 }
-unsafe fn xdebug_path_info_make_sure_level_exists(
+fn xdebug_path_info_make_sure_level_exists(
     mut path_info: *mut xdebug_path_info,
     mut level: ::core::ffi::c_uint,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut orig_size: ::core::ffi::c_uint = 0;
     orig_size = (*path_info).paths_size;
@@ -601,6 +610,7 @@ unsafe fn xdebug_path_info_make_sure_level_exists(
             *fresh2 = ::core::ptr::null_mut::<xdebug_path>();
             i = i.wrapping_add(1);
         }
+    }
     }
 }
 pub fn xdebug_path_info_add_path_for_level(
@@ -649,18 +659,21 @@ pub fn xdebug_path_free(mut path: *mut xdebug_path) {
     free(path as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn xdebug_branch_find_last_element(
+fn xdebug_branch_find_last_element(
     mut path: *mut xdebug_path,
 ) -> ::core::ffi::c_uint {
+    unsafe {
     return *(*path)
         .elements
         .offset((*path).elements_count.wrapping_sub(1 as ::core::ffi::c_uint) as isize);
+    }
 }
-unsafe fn xdebug_path_exists(
+fn xdebug_path_exists(
     mut path: *mut xdebug_path,
     mut elem1: ::core::ffi::c_uint,
     mut elem2: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;
     while i < (*path).elements_count.wrapping_sub(1 as ::core::ffi::c_uint) {
@@ -674,12 +687,14 @@ unsafe fn xdebug_path_exists(
         i = i.wrapping_add(1);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_branch_find_path(
+fn xdebug_branch_find_path(
     mut nr: ::core::ffi::c_uint,
     mut branch_info: *mut xdebug_branch_info,
     mut prev_path: *mut xdebug_path,
 ) {
+    unsafe {
     let mut last: ::core::ffi::c_uint = 0;
     let mut new_path: *mut xdebug_path = ::core::ptr::null_mut::<xdebug_path>();
     let mut found: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -707,6 +722,7 @@ unsafe fn xdebug_branch_find_path(
         return;
     }
     xdebug_path_info_add_path(&raw mut (*branch_info).path_info, new_path);
+    }
 }
 pub fn xdebug_path_info_ctor() -> *mut xdebug_path_info {
     unsafe {

@@ -551,9 +551,10 @@ pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 pub const XDEBUG_REQ: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const XDEBUG_MODE_STEP_DEBUG: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
-unsafe fn xdebug_create_socket_unix(
+fn xdebug_create_socket_unix(
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sa: sockaddr_un = sockaddr_un {
         sun_family: 0,
         sun_path: [0; 108],
@@ -611,6 +612,7 @@ unsafe fn xdebug_create_socket_unix(
         );
     }
     return sockfd;
+    }
 }
 pub fn set_keepalive_options(mut fd: ::core::ffi::c_int) {
     unsafe {
@@ -698,9 +700,10 @@ pub fn set_keepalive_options(mut fd: ::core::ffi::c_int) {
     }
     }
 }
-unsafe fn resolve_pseudo_hosts(
+fn resolve_pseudo_hosts(
     mut requested_hostname: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if strncmp(
         requested_hostname,
         b"xdebug://\0" as *const u8 as *const ::core::ffi::c_char,
@@ -774,12 +777,14 @@ unsafe fn resolve_pseudo_hosts(
             ),
     );
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn xdebug_create_socket(
+fn xdebug_create_socket(
     mut hostname: *const ::core::ffi::c_char,
     mut dport: ::core::ffi::c_int,
     mut timeout: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut hints: addrinfo = addrinfo {
         ai_flags: 0,
         ai_family: 0,
@@ -1031,15 +1036,17 @@ unsafe fn xdebug_create_socket(
         (*xdebug_globals.as_ptr()).globals.debugger.context.connected_port = dport;
     }
     return sockfd;
+    }
 }
 pub fn xdebug_close_socket(mut socketfd: ::core::ffi::c_int) {
     unsafe {
     close(socketfd);
     }
 }
-unsafe fn get_client_discovery_address(
+fn get_client_discovery_address(
     mut header: *mut *mut ::core::ffi::c_char,
 ) -> *mut zval {
+    unsafe {
     let mut headers: *mut xdebug_arg = ::core::ptr::null_mut::<xdebug_arg>();
     let mut i: ::core::ffi::c_int = 0;
     let mut remote_addr: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1084,10 +1091,12 @@ unsafe fn get_client_discovery_address(
         i += 1;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-unsafe fn xdebug_init_normal_debugger(
+fn xdebug_init_normal_debugger(
     mut connection_attempts: *mut xdebug_str,
 ) {
+    unsafe {
     let mut remote_addr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1248,10 +1257,12 @@ unsafe fn xdebug_init_normal_debugger(
     if cp_found != 0 {
         *cp = ',' as i32 as ::core::ffi::c_char;
     }
+    }
 }
-unsafe fn xdebug_init_cloud_debugger(
+fn xdebug_init_cloud_debugger(
     mut cloud_id: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut crc: ::core::ffi::c_ulong = xdebug_crc32(
         cloud_id,
         strlen(cloud_id) as ::core::ffi::c_int,
@@ -1279,8 +1290,10 @@ unsafe fn xdebug_init_cloud_debugger(
         (*xdebug_globals.as_ptr()).settings.debugger.connect_timeout_ms as ::core::ffi::c_int,
     );
     free(host as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn ide_key_is_cloud_id() -> ::core::ffi::c_int {
+fn ide_key_is_cloud_id() -> ::core::ffi::c_int {
+    unsafe {
     let mut k: *const ::core::ffi::c_char = (*xdebug_globals.as_ptr()).globals.debugger.ide_key;
     if strlen(k) != 36 as size_t {
         return 0 as ::core::ffi::c_int;
@@ -1296,8 +1309,10 @@ unsafe fn ide_key_is_cloud_id() -> ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn is_opcache_enabled() -> bool {
+fn is_opcache_enabled() -> bool {
+    unsafe {
     let mut opcache_enable: *mut zend_string = zend_string_init(
         b"opcache.enable\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"opcache.enable\0" as *const u8 as *const ::core::ffi::c_char),
@@ -1356,8 +1371,10 @@ unsafe fn is_opcache_enabled() -> bool {
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn warn_if_opcache_is_loaded_after_xdebug() {
+fn warn_if_opcache_is_loaded_after_xdebug() {
+    unsafe {
     let mut xdebug_loaded: bool = false_0 != 0;
     let mut ext_ptr: *mut zend_llist_element = (*zend_extensions.as_ptr()).head;
     loop {
@@ -1389,8 +1406,10 @@ unsafe fn warn_if_opcache_is_loaded_after_xdebug() {
             break;
         }
     };
+    }
 }
-unsafe fn xdebug_init_debugger() {
+fn xdebug_init_debugger() {
+    unsafe {
     let mut connection_attempts: *mut xdebug_str = xdebug_str_new();
     (*xdebug_globals.as_ptr()).globals.debugger.context.handler = xdebug_handler_dbgp.as_ptr() as *mut _;
     warn_if_opcache_is_loaded_after_xdebug();
@@ -1478,6 +1497,7 @@ unsafe fn xdebug_init_debugger() {
         );
     }
     xdebug_str_free(connection_attempts);
+    }
 }
 pub fn xdebug_abort_debugger() {
     unsafe {
@@ -1616,13 +1636,16 @@ pub fn xdebug_debug_init_if_requested_on_xdebug_break() {
     }
     }
 }
-unsafe fn xdebug_update_ide_key(mut new_key: *mut ::core::ffi::c_char) {
+fn xdebug_update_ide_key(mut new_key: *mut ::core::ffi::c_char) {
+    unsafe {
     if !(*xdebug_globals.as_ptr()).globals.debugger.ide_key.is_null() {
         free((*xdebug_globals.as_ptr()).globals.debugger.ide_key as *mut ::core::ffi::c_void);
     }
     (*xdebug_globals.as_ptr()).globals.debugger.ide_key = strdup(new_key);
+    }
 }
-unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
+fn xdebug_handle_start_session() -> ::core::ffi::c_int {
+    unsafe {
     let mut activate_session: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut dummy: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dummy_env: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1762,8 +1785,10 @@ unsafe fn xdebug_handle_start_session() -> ::core::ffi::c_int {
         activate_session = 0 as ::core::ffi::c_int;
     }
     return activate_session;
+    }
 }
-unsafe fn xdebug_handle_stop_session() {
+fn xdebug_handle_stop_session() {
+    unsafe {
     if (!zend_hash_str_find(
             (*core_globals.as_ptr()).http_globals[1 as ::core::ffi::c_int as usize].value.arr,
             b"XDEBUG_SESSION_STOP\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1794,6 +1819,7 @@ unsafe fn xdebug_handle_stop_session() {
             1 as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
+    }
     }
 }
 pub fn xdebug_debug_init_if_requested_at_startup() {

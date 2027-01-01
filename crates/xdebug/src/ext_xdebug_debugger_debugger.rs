@@ -683,7 +683,8 @@ pub fn xdebug_init_debugger_globals(
     (*xg).context.detached_message = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
+fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut ide_key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -696,6 +697,7 @@ unsafe fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
         return ide_key;
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
 
 pub fn xdebug_debugger_bailout_if_no_exec_requested() -> ::core::ffi::c_int {
@@ -990,13 +992,14 @@ pub fn finish_condition_met(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn log_map_result(
+fn log_map_result(
     mut result: ::core::ffi::c_int,
     mut remote_filename: *const ::core::ffi::c_char,
     mut remote_lineno: ::core::ffi::c_int,
     mut local_path: *mut xdebug_str,
     mut local_line: size_t,
 ) {
+    unsafe {
     if result == XDEBUG_PATH_MAP_TYPE_UNKNOWN {
         xdebug_log_ex(
             XLOG_CHAN_PATHMAP,
@@ -1030,6 +1033,7 @@ unsafe fn log_map_result(
         (*local_path).d,
         local_line,
     );
+    }
 }
 pub fn xdebug_debugger_map_remote_to_local(
     mut remote_filename: *mut zend_string,
@@ -1543,11 +1547,12 @@ pub fn xdebug_debugger_error_cb(
     }
     }
 }
-unsafe fn handle_function_breakpoints(
+fn handle_function_breakpoints(
     mut fse: *mut function_stack_entry,
     mut breakpoint_type: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut tmp_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1675,6 +1680,7 @@ unsafe fn handle_function_breakpoints(
         xdebug_str_free(mapped_path);
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_debugger_set_has_line_breakpoints(
@@ -1700,9 +1706,10 @@ pub unsafe extern "C" fn xdebug_debugger_set_has_line_breakpoints(
         (*fse).lineno,
     );
 }
-unsafe fn mark_fse_as_having_line_breakpoints(
+fn mark_fse_as_having_line_breakpoints(
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut le: *mut xdebug_llist_element = ::core::ptr::null_mut::<
         xdebug_llist_element,
     >();
@@ -1764,12 +1771,14 @@ unsafe fn mark_fse_as_having_line_breakpoints(
         }
         le = (*le).next as *mut xdebug_llist_element;
     }
+    }
 }
-unsafe fn handle_breakpoints(
+fn handle_breakpoints(
     mut fse: *mut function_stack_entry,
     mut breakpoint_type: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut mapped_path: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     let mut mapped_lineno: size_t = 0;
@@ -1855,6 +1864,7 @@ unsafe fn handle_breakpoints(
         xdebug_str_free(mapped_path);
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_debugger_handle_breakpoints(
@@ -1870,10 +1880,11 @@ pub unsafe extern "C" fn xdebug_debugger_handle_breakpoints(
         }
     }
 }
-unsafe fn xdebug_ub_write(
+fn xdebug_ub_write(
     mut string: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> size_t {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         if -(1 as ::core::ffi::c_int)
             == (*(*xdebug_globals.as_ptr()).globals.debugger.context.handler)
@@ -1886,8 +1897,10 @@ unsafe fn xdebug_ub_write(
         }
     }
     return xdebug_orig_ub_write.get().expect("non-null function pointer")(string, length);
+    }
 }
-unsafe fn xdebug_hook_output_handlers() {
+fn xdebug_hook_output_handlers() {
+    unsafe {
     if xdebug_orig_ub_write.get().is_none() {
         xdebug_orig_ub_write.set((*sapi_module.as_ptr()).ub_write);
         (*sapi_module.as_ptr()).ub_write = Some(
@@ -1895,10 +1908,13 @@ unsafe fn xdebug_hook_output_handlers() {
                ,
         );
     }
+    }
 }
-unsafe fn xdebug_unhook_output_handlers() {
+fn xdebug_unhook_output_handlers() {
+    unsafe {
     (*sapi_module.as_ptr()).ub_write = xdebug_orig_ub_write.get();
     xdebug_orig_ub_write.set(None);
+    }
 }
 pub fn xdebug_debugger_zend_startup() {
     unsafe {
@@ -2106,13 +2122,16 @@ pub fn xdebug_debugger_get_breakable_lines_from_oparray(
     return tmp;
     }
 }
-unsafe fn xdebug_function_lines_map_dtor(
+fn xdebug_function_lines_map_dtor(
     mut lines_map: *mut xdebug_function_lines_map_item,
 ) {
+    unsafe {
     xdebug_set_free((*lines_map).lines_breakable);
     free(lines_map as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn xdebug_line_list_dtor(mut line_list: *mut xdebug_lines_list) {
+fn xdebug_line_list_dtor(mut line_list: *mut xdebug_lines_list) {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < (*line_list).count {
@@ -2121,10 +2140,12 @@ unsafe fn xdebug_line_list_dtor(mut line_list: *mut xdebug_lines_list) {
     }
     free((*line_list).functions as *mut ::core::ffi::c_void);
     free(line_list as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn get_file_function_line_list(
+fn get_file_function_line_list(
     mut filename: *mut zend_string,
 ) -> *mut xdebug_lines_list {
+    unsafe {
     let mut lines_list: *mut xdebug_lines_list = ::core::ptr::null_mut::<
         xdebug_lines_list,
     >();
@@ -2153,11 +2174,13 @@ unsafe fn get_file_function_line_list(
         lines_list as *mut ::core::ffi::c_void,
     );
     return lines_list;
+    }
 }
-unsafe fn add_function_to_lines_list(
+fn add_function_to_lines_list(
     mut lines_list: *mut xdebug_lines_list,
     mut opa: *mut zend_op_array,
 ) {
+    unsafe {
     let mut map_item: *mut xdebug_function_lines_map_item = malloc(
         ::core::mem::size_of::<xdebug_function_lines_map_item>() as size_t,
     ) as *mut xdebug_function_lines_map_item;
@@ -2191,18 +2214,22 @@ unsafe fn add_function_to_lines_list(
             i = i.wrapping_add(1);
         }
     }
+    }
 }
-unsafe fn resolve_breakpoints_for_function(
+fn resolve_breakpoints_for_function(
     mut lines_list: *mut xdebug_lines_list,
     mut opa: *mut zend_op_array,
 ) {
+    unsafe {
     add_function_to_lines_list(lines_list, opa);
+    }
 }
-unsafe fn resolve_breakpoints_for_property_hooks(
+fn resolve_breakpoints_for_property_hooks(
     mut file_function_lines_list: *mut xdebug_lines_list,
     mut ce: *mut zend_class_entry,
     mut filename: *mut zend_string,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut prop_info: *mut zend_property_info = ::core::ptr::null_mut::<
         zend_property_info,
@@ -2261,12 +2288,14 @@ unsafe fn resolve_breakpoints_for_property_hooks(
         }
         _p = _p.offset(1);
     }
+    }
 }
-unsafe fn resolve_breakpoints_for_class(
+fn resolve_breakpoints_for_class(
     mut file_function_lines_list: *mut xdebug_lines_list,
     mut ce: *mut zend_class_entry,
     mut filename: *mut zend_string,
 ) {
+    unsafe {
     let mut function_op_array: *mut zend_op_array = ::core::ptr::null_mut::<
         zend_op_array,
     >();
@@ -2308,6 +2337,7 @@ unsafe fn resolve_breakpoints_for_class(
         _count = _count.wrapping_sub(1);
     }
     resolve_breakpoints_for_property_hooks(file_function_lines_list, ce, filename);
+    }
 }
 pub fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
     unsafe {
@@ -2413,10 +2443,11 @@ pub fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
         )(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context, (*op_array).filename);
     }
 }
-unsafe fn resolve_breakpoints_for_eval(
+fn resolve_breakpoints_for_eval(
     mut eval_id: ::core::ffi::c_int,
     mut opa: *mut zend_op_array,
 ) {
+    unsafe {
     let mut lines_list: *mut xdebug_lines_list = ::core::ptr::null_mut::<
         xdebug_lines_list,
     >();
@@ -2444,6 +2475,7 @@ unsafe fn resolve_breakpoints_for_eval(
         )(&raw mut (*xdebug_globals.as_ptr()).globals.debugger.context, eval_string);
     zend_string_release(eval_string as *mut zend_string);
     free(eval_filename as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_debugger_register_eval(

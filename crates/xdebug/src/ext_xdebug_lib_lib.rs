@@ -499,29 +499,38 @@ pub unsafe extern "C" fn xdebug_init_library_globals(
     (*xdebug_globals.as_ptr()).settings.library.log_level = 0 as zend_long;
     (*xg).diagnosis_buffer = ::core::ptr::null_mut::<xdebug_str>();
 }
-pub unsafe fn xdebug_library_zend_startup() {
+pub fn xdebug_library_zend_startup() {
+    unsafe {
     xdebug_lib_zend_startup_overload_sapi_headers();
+    }
 }
-pub unsafe fn xdebug_library_zend_shutdown() {
+pub fn xdebug_library_zend_shutdown() {
+    unsafe {
     xdebug_lib_zend_shutdown_restore_sapi_headers();
+    }
 }
-pub unsafe fn xdebug_library_minit() {
+pub fn xdebug_library_minit() {
+    unsafe {
     xdebug_set_opcode_multi_handler(ZEND_ASSIGN);
     xdebug_set_opcode_multi_handler(ZEND_ASSIGN_DIM);
     xdebug_set_opcode_multi_handler(ZEND_ASSIGN_OBJ);
     xdebug_set_opcode_multi_handler(ZEND_ASSIGN_STATIC_PROP);
     xdebug_set_opcode_multi_handler(ZEND_QM_ASSIGN);
     xdebug_set_opcode_multi_handler(ZEND_INCLUDE_OR_EVAL);
+    }
 }
-unsafe fn xdebug_multi_opcode_handler_dtor(
+fn xdebug_multi_opcode_handler_dtor(
     mut ptr: *mut xdebug_multi_opcode_handler_t,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*ptr).next.is_null()) {
         xdebug_multi_opcode_handler_dtor((*ptr).next);
     }
     free(ptr as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_library_mshutdown() {
+pub fn xdebug_library_mshutdown() {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < 256 as ::core::ffi::c_int {
@@ -534,8 +543,10 @@ pub unsafe fn xdebug_library_mshutdown() {
         i += 1;
     }
     xdebug_set_free((*xdebug_globals.as_ptr()).globals.library.opcode_handlers_set);
+    }
 }
-pub unsafe fn xdebug_library_rinit() {
+pub fn xdebug_library_rinit() {
+    unsafe {
     (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer = xdebug_str_new();
     xdebug_open_log();
     (*xdebug_globals.as_ptr()).globals.library.headers = xdebug_llist_alloc(
@@ -579,8 +590,10 @@ pub unsafe fn xdebug_library_rinit() {
             }
         }
     }
+    }
 }
-pub unsafe fn xdebug_library_post_deactivate() {
+pub fn xdebug_library_post_deactivate() {
+    unsafe {
     xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.library.headers, NULL_0);
     (*xdebug_globals.as_ptr()).globals.library.headers = ::core::ptr::null_mut::<xdebug_llist>();
     xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.library.trait_location_map);
@@ -592,8 +605,10 @@ pub unsafe fn xdebug_library_post_deactivate() {
     if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.path_mapping_information.is_null()) {
         xdebug_path_maps_dtor((*xdebug_globals.as_ptr()).globals.library.path_mapping_information);
     }
+    }
 }
-pub unsafe fn xdebug_disable_opcache_optimizer() {
+pub fn xdebug_disable_opcache_optimizer() {
+    unsafe {
     let mut key: *mut zend_string = zend_string_init(
         b"opcache.optimization_level\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
@@ -609,11 +624,13 @@ pub unsafe fn xdebug_disable_opcache_optimizer() {
     zend_alter_ini_entry(key, value, ZEND_INI_SYSTEM, ZEND_INI_STAGE_STARTUP);
     zend_string_release(key as *mut zend_string);
     zend_string_release(value as *mut zend_string);
+    }
 }
-unsafe fn xdebug_lib_set_mode_item(
+fn xdebug_lib_set_mode_item(
     mut mode: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if strncmp(mode, b"off\0" as *const u8 as *const ::core::ffi::c_char, len as size_t)
         == 0 as ::core::ffi::c_int
     {
@@ -675,10 +692,12 @@ unsafe fn xdebug_lib_set_mode_item(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_lib_set_mode_from_setting(
+fn xdebug_lib_set_mode_from_setting(
     mut mode: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut mode_ptr: *const ::core::ffi::c_char = mode;
     let mut comma: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -702,10 +721,12 @@ unsafe fn xdebug_lib_set_mode_from_setting(
         += (xdebug_lib_set_mode_item(mode_ptr, strlen(mode_ptr) as ::core::ffi::c_int)
             == 0) as ::core::ffi::c_int;
     return (php_zend_type_core::value_is_zero(errors)) as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_lib_set_mode(
+pub fn xdebug_lib_set_mode(
     mut mode: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut config: *mut ::core::ffi::c_char = getenv(
         b"XDEBUG_MODE\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -739,10 +760,12 @@ pub unsafe fn xdebug_lib_set_mode(
         );
     }
     return result;
+    }
 }
-pub unsafe fn xdebug_lib_set_control_socket_granularity(
+pub fn xdebug_lib_set_control_socket_granularity(
     mut value: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if strcmp(value, b"no\0" as *const u8 as *const ::core::ffi::c_char)
         == 0 as ::core::ffi::c_int
         || *value.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -766,13 +789,17 @@ pub unsafe fn xdebug_lib_set_control_socket_granularity(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_lib_get_start_with_request() -> ::core::ffi::c_int {
+pub fn xdebug_lib_get_start_with_request() -> ::core::ffi::c_int {
+    unsafe {
     return (*xdebug_globals.as_ptr()).globals.library.start_with_request;
+    }
 }
-pub unsafe fn xdebug_lib_set_start_with_request(
+pub fn xdebug_lib_set_start_with_request(
     mut value: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if strcmp(value, b"default\0" as *const u8 as *const ::core::ffi::c_char)
         == 0 as ::core::ffi::c_int
     {
@@ -802,10 +829,12 @@ pub unsafe fn xdebug_lib_set_start_with_request(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_lib_start_with_request(
+pub fn xdebug_lib_start_with_request(
     mut for_mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.library.start_with_request == XDEBUG_START_WITH_REQUEST_YES
     {
         return 1 as ::core::ffi::c_int;
@@ -826,20 +855,26 @@ pub unsafe fn xdebug_lib_start_with_request(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_lib_never_start_with_request() -> ::core::ffi::c_int {
+pub fn xdebug_lib_never_start_with_request() -> ::core::ffi::c_int {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.library.start_with_request == XDEBUG_START_WITH_REQUEST_NO
     {
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_lib_get_start_upon_error() -> ::core::ffi::c_int {
+pub fn xdebug_lib_get_start_upon_error() -> ::core::ffi::c_int {
+    unsafe {
     return (*xdebug_globals.as_ptr()).globals.library.start_upon_error;
+    }
 }
-pub unsafe fn xdebug_lib_set_start_upon_error(
+pub fn xdebug_lib_set_start_upon_error(
     mut value: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if strcmp(value, b"default\0" as *const u8 as *const ::core::ffi::c_char)
         == 0 as ::core::ffi::c_int
     {
@@ -863,22 +898,26 @@ pub unsafe fn xdebug_lib_set_start_upon_error(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_lib_start_upon_error() -> ::core::ffi::c_int {
+pub fn xdebug_lib_start_upon_error() -> ::core::ffi::c_int {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.library.start_upon_error == XDEBUG_START_UPON_ERROR_YES {
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn xdebug_lib_mode_from_value(
     mut mode: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     return crate::xdebug_core::mode_from_value(mode).as_ptr() as *const ::core::ffi::c_char;
 }
-pub unsafe fn xdebug_lib_find_in_globals(
+pub fn xdebug_lib_find_in_globals(
     mut element: *const ::core::ffi::c_char,
     mut found_in_global: *mut *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut trigger_val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut env_value: *const ::core::ffi::c_char = getenv(element);
     let mut st: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -995,8 +1034,10 @@ pub unsafe fn xdebug_lib_find_in_globals(
         return &raw mut (*(*trigger_val).value.str_0).val as *mut ::core::ffi::c_char;
     }
     return ::core::ptr::null::<::core::ffi::c_char>();
+    }
 }
-pub unsafe fn xdebug_lib_has_shared_secret() -> ::core::ffi::c_int {
+pub fn xdebug_lib_has_shared_secret() -> ::core::ffi::c_int {
+    unsafe {
     let mut shared_secret: *mut ::core::ffi::c_char = xdebug_globals.get()
         .settings
         .library
@@ -1008,13 +1049,15 @@ pub unsafe fn xdebug_lib_has_shared_secret() -> ::core::ffi::c_int {
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn does_shared_secret_match_single(
+fn does_shared_secret_match_single(
     mut mode: ::core::ffi::c_int,
     mut trimmed_trigger_value: *const ::core::ffi::c_char,
     mut trimmed_shared_secret: *const ::core::ffi::c_char,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if strcmp(trimmed_shared_secret, trimmed_trigger_value) == 0 as ::core::ffi::c_int {
         xdebug_log_ex(
             XLOG_CHAN_CONFIG,
@@ -1032,13 +1075,15 @@ unsafe fn does_shared_secret_match_single(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn does_shared_secret_match(
+fn does_shared_secret_match(
     mut mode: ::core::ffi::c_int,
     mut trigger_name: *const ::core::ffi::c_char,
     mut trigger_value: *const ::core::ffi::c_char,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut shared_secret: *const ::core::ffi::c_char = xdebug_globals.get()
         .settings
@@ -1118,11 +1163,13 @@ unsafe fn does_shared_secret_match(
     }
     free(trimmed_trigger_value as *mut ::core::ffi::c_void);
     return retval;
+    }
 }
-unsafe fn trigger_enabled(
+fn trigger_enabled(
     mut for_mode: ::core::ffi::c_int,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trigger_value: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1222,12 +1269,14 @@ unsafe fn trigger_enabled(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn is_mode_trigger_and_enabled(
+fn is_mode_trigger_and_enabled(
     mut for_mode: ::core::ffi::c_int,
     mut force_trigger: ::core::ffi::c_int,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.library.start_with_request
         == XDEBUG_START_WITH_REQUEST_TRIGGER
     {
@@ -1259,25 +1308,30 @@ unsafe fn is_mode_trigger_and_enabled(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_lib_start_with_trigger(
+pub fn xdebug_lib_start_with_trigger(
     mut for_mode: ::core::ffi::c_int,
     mut found_trigger_value: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return is_mode_trigger_and_enabled(
         for_mode,
         0 as ::core::ffi::c_int,
         found_trigger_value,
     );
+    }
 }
-pub unsafe fn xdebug_lib_start_if_mode_is_trigger(
+pub fn xdebug_lib_start_if_mode_is_trigger(
     mut for_mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return is_mode_trigger_and_enabled(
         for_mode,
         1 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_get_stack_frame(
@@ -1299,20 +1353,24 @@ pub unsafe extern "C" fn xdebug_get_stack_frame(
             .wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
 }
-unsafe fn xdebug_used_var_hash_from_llist_dtor(
+fn xdebug_used_var_hash_from_llist_dtor(
     mut data: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut var_name: *mut xdebug_str = data as *mut xdebug_str;
     xdebug_str_free(var_name);
+    }
 }
-unsafe fn xdebug_compare_le_xdebug_str(
+fn xdebug_compare_le_xdebug_str(
     mut le1: *const ::core::ffi::c_void,
     mut le2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return strcmp(
         (*((**(le1 as *mut *mut xdebug_llist_element)).ptr as *mut xdebug_str)).d,
         (*((**(le2 as *mut *mut xdebug_llist_element)).ptr as *mut xdebug_str)).d,
     );
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_declared_var_hash_from_llist(
@@ -1375,12 +1433,16 @@ pub unsafe fn xdebug_lib_has_active_data() -> ::core::ffi::c_int {
     return php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.active_execute_data.is_null())
         as ::core::ffi::c_int;
 }
-pub unsafe fn xdebug_lib_has_active_function() -> ::core::ffi::c_int {
+pub fn xdebug_lib_has_active_function() -> ::core::ffi::c_int {
+    unsafe {
     return php_zend_type_core::ptr_is_present((*(*xdebug_globals.as_ptr()).globals.library.active_execute_data).func.is_null())
         as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn xdebug_lib_has_active_object() -> ::core::ffi::c_int {
+pub fn xdebug_lib_has_active_object() -> ::core::ffi::c_int {
+    unsafe {
     return php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.active_object.is_null()) as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_has_active_symbol_table() -> ::core::ffi::c_int {
@@ -1390,32 +1452,43 @@ pub unsafe extern "C" fn xdebug_lib_has_active_symbol_table() -> ::core::ffi::c_
 pub unsafe fn xdebug_lib_get_active_data() -> *mut zend_execute_data {
     return (*xdebug_globals.as_ptr()).globals.library.active_execute_data;
 }
-pub unsafe fn xdebug_lib_get_active_func_oparray() -> *mut zend_op_array {
+pub fn xdebug_lib_get_active_func_oparray() -> *mut zend_op_array {
+    unsafe {
     return &raw mut (*(*(*xdebug_globals.as_ptr()).globals.library.active_execute_data).func)
         .op_array;
+    }
 }
-pub unsafe fn xdebug_lib_get_active_stack_entry() -> *mut function_stack_entry {
+pub fn xdebug_lib_get_active_stack_entry() -> *mut function_stack_entry {
+    unsafe {
     return (*xdebug_globals.as_ptr()).globals.library.active_stack_entry;
+    }
 }
-pub unsafe fn xdebug_lib_get_active_symbol_table() -> *mut HashTable {
+pub fn xdebug_lib_get_active_symbol_table() -> *mut HashTable {
+    unsafe {
     return (*xdebug_globals.as_ptr()).globals.library.active_symbol_table;
+    }
 }
-pub unsafe fn xdebug_lib_get_active_object() -> *mut zval {
+pub fn xdebug_lib_get_active_object() -> *mut zval {
+    unsafe {
     return (*xdebug_globals.as_ptr()).globals.library.active_object;
+    }
 }
-pub unsafe fn xdebug_isset_opcode_handler(
+pub fn xdebug_isset_opcode_handler(
     mut opcode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_set_in_ex(
         (*xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
         opcode as ::core::ffi::c_uint,
         1 as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn xdebug_set_opcode_handler(
+pub fn xdebug_set_opcode_handler(
     mut opcode: ::core::ffi::c_int,
     mut handler: user_opcode_handler_t,
 ) {
+    unsafe {
     if xdebug_isset_opcode_handler(opcode) != 0 {
         abort();
     }
@@ -1427,10 +1500,12 @@ pub unsafe fn xdebug_set_opcode_handler(
         opcode as ::core::ffi::c_uint,
     );
     zend_set_user_opcode_handler(opcode as uint8_t, handler);
+    }
 }
-unsafe fn xdebug_opcode_multi_handler(
+fn xdebug_opcode_multi_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut cur_opcode: *const zend_op = (*execute_data).opline;
     let mut handler_ptr: *mut xdebug_multi_opcode_handler_t = xdebug_globals.get()
         .globals
@@ -1444,10 +1519,12 @@ unsafe fn xdebug_opcode_multi_handler(
         (*cur_opcode).opcode as ::core::ffi::c_int,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_set_opcode_multi_handler(
+pub fn xdebug_set_opcode_multi_handler(
     mut opcode: ::core::ffi::c_int,
 ) {
+    unsafe {
     if xdebug_isset_opcode_handler(opcode) != 0 {
         abort();
     }
@@ -1465,11 +1542,13 @@ pub unsafe fn xdebug_set_opcode_multi_handler(
                ,
         ),
     );
+    }
 }
-pub unsafe fn xdebug_register_with_opcode_multi_handler(
+pub fn xdebug_register_with_opcode_multi_handler(
     mut opcode: ::core::ffi::c_int,
     mut handler: user_opcode_handler_t,
 ) {
+    unsafe {
     let mut ptr: *mut xdebug_multi_opcode_handler_t = ::core::ptr::null_mut::<
         xdebug_multi_opcode_handler_t,
     >();
@@ -1490,8 +1569,10 @@ pub unsafe fn xdebug_register_with_opcode_multi_handler(
         ptr = (*ptr).next;
     }
     (*ptr).next = tmp;
+    }
 }
-pub unsafe fn xdebug_unset_opcode_handler(mut opcode: ::core::ffi::c_int) {
+pub fn xdebug_unset_opcode_handler(mut opcode: ::core::ffi::c_int) {
+    unsafe {
     if xdebug_set_in_ex(
         (*xdebug_globals.as_ptr()).globals.library.opcode_handlers_set,
         opcode as ::core::ffi::c_uint,
@@ -1503,11 +1584,13 @@ pub unsafe fn xdebug_unset_opcode_handler(mut opcode: ::core::ffi::c_int) {
             (*xdebug_globals.as_ptr()).globals.library.original_opcode_handlers[opcode as usize],
         );
     }
+    }
 }
-pub unsafe fn xdebug_call_original_opcode_handler_if_set(
+pub fn xdebug_call_original_opcode_handler_if_set(
     mut opcode: ::core::ffi::c_int,
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if xdebug_isset_opcode_handler(opcode) != 0 {
         let mut handler: user_opcode_handler_t = xdebug_globals.get()
             .globals
@@ -1518,8 +1601,10 @@ pub unsafe fn xdebug_call_original_opcode_handler_if_set(
         }
     }
     return ZEND_USER_OPCODE_DISPATCH;
+    }
 }
-pub unsafe fn xdebug_lib_get_output_dir() -> *mut ::core::ffi::c_char {
+pub fn xdebug_lib_get_output_dir() -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut output_dir: *mut ::core::ffi::c_char = xdebug_globals.get()
         .settings
         .library
@@ -1531,19 +1616,23 @@ pub unsafe fn xdebug_lib_get_output_dir() -> *mut ::core::ffi::c_char {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return output_dir;
+    }
 }
-pub unsafe fn xdebug_llist_string_dtor(
+pub fn xdebug_llist_string_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut s: *mut ::core::ffi::c_char = elem as *mut ::core::ffi::c_char;
     if php_zend_type_core::ptr_is_present(s.is_null()) {
         free(s as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn xdebug_get_trait_scope(
+pub fn xdebug_get_trait_scope(
     mut function: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     let mut trait_scope: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if *function.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         != '{' as i32
@@ -1561,12 +1650,14 @@ pub unsafe fn xdebug_get_trait_scope(
         return trait_scope;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
-pub unsafe fn xdebug_wrap_location_around_function_name(
+pub fn xdebug_wrap_location_around_function_name(
     mut prefix: *const ::core::ffi::c_char,
     mut opa: *mut zend_op_array,
     mut fname: *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut dummy: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -1597,11 +1688,13 @@ pub unsafe fn xdebug_wrap_location_around_function_name(
         );
     }
     return wrapped;
+    }
 }
-pub unsafe fn xdebug_wrap_closure_location_around_function_name(
+pub fn xdebug_wrap_closure_location_around_function_name(
     mut opa: *mut zend_op_array,
     mut fname: *mut zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut tmp: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_loc_info: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if *(&raw mut (*fname).val as *mut ::core::ffi::c_char)
@@ -1625,13 +1718,16 @@ pub unsafe fn xdebug_wrap_closure_location_around_function_name(
     );
     zend_string_release(tmp as *mut zend_string);
     return tmp_loc_info;
+    }
 }
-unsafe fn xdebug_declared_var_dtor(
+fn xdebug_declared_var_dtor(
     mut dummy: *mut ::core::ffi::c_void,
     mut elem: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut s: *mut xdebug_str = elem as *mut xdebug_str;
     xdebug_str_free(s);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_lib_register_compiled_variables(
@@ -1663,8 +1759,10 @@ pub unsafe extern "C" fn xdebug_lib_register_compiled_variables(
         i = i.wrapping_add(1);
     }
 }
-pub unsafe fn xdebug_lib_path_mapping_enabled() -> bool {
+pub fn xdebug_lib_path_mapping_enabled() -> bool {
+    unsafe {
     return (*xdebug_globals.as_ptr()).settings.library.path_mapping;
+    }
 }
 pub const XLOG_CRIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XLOG_WARN: ::core::ffi::c_int = 3 as ::core::ffi::c_int;

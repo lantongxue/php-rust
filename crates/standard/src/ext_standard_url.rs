@@ -539,12 +539,13 @@ pub const PHP_URL_FRAGMENT: zend_long = 7 as zend_long;
 use php_zend_helpers::smart_str_falloc;
 
 #[inline(always)]
-pub(crate) unsafe fn smart_str_fextend_ex(
+pub(crate) fn smart_str_fextend_ex(
     mut dest: *mut smart_str,
     mut len: size_t,
     mut persistent: bool,
     mut fallible: bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut new_len: size_t = smart_str_falloc(dest, len, persistent, fallible);
     if (if false {
         fallible as ::core::ffi::c_int
@@ -559,21 +560,26 @@ pub(crate) unsafe fn smart_str_fextend_ex(
         (&raw mut (*(*dest).s).val as *mut ::core::ffi::c_char).offset((*(*dest).s).len as isize);
     (*(*dest).s).len = new_len;
     return ret;
+    }
 }
 #[inline(always)]
-pub(crate) unsafe fn smart_str_extend_ex(
+pub(crate) fn smart_str_extend_ex(
     mut dest: *mut smart_str,
     mut len: size_t,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return smart_str_fextend_ex(dest, len, persistent, php_zend_type_core::value_is_nonzero(false_0));
+    }
 }
 #[inline(always)]
-pub(crate) unsafe fn smart_str_extend(
+pub(crate) fn smart_str_extend(
     mut dest: *mut smart_str,
     mut length: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     return smart_str_extend_ex(dest, length, php_zend_type_core::value_is_nonzero(false_0));
+    }
 }
 use php_zend_helpers::smart_str_get_len;
 
@@ -629,13 +635,15 @@ pub fn php_url_free(mut theurl: *mut php_url) {
     _efree(theurl as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
+fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char, mut len: size_t) {
+    unsafe {
     let buf = ::core::slice::from_raw_parts_mut(str as *mut u8, len);
     crate::url_core::replace_controlchars(buf, |c| {
         *(*__ctype_b_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             & _IScntrl as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
             != 0
     });
+    }
 }
 
 pub fn php_url_parse_ex(
@@ -688,10 +696,11 @@ pub fn php_url_parse_ex2(
             return ::core::ptr::null_mut::<php_url>();
         }
     };
-    unsafe fn init_part(
+    fn init_part(
         str: *const ::core::ffi::c_char,
         range: Option<(usize, usize)>,
     ) -> *mut zend_string {
+        unsafe {
         match range {
             Some((a, b)) => {
                 let s = zend_string_init(
@@ -707,16 +716,19 @@ pub fn php_url_parse_ex2(
             }
             None => ::core::ptr::null_mut::<zend_string>(),
         }
+            }
     }
-    unsafe fn init_part2(
+    fn init_part2(
         str: *const ::core::ffi::c_char,
         part: crate::url_core::UrlPart,
     ) -> *mut zend_string {
+        unsafe {
         match part {
             crate::url_core::UrlPart::Absent => ::core::ptr::null_mut::<zend_string>(),
             crate::url_core::UrlPart::Empty => zend_empty_string.get() as *mut zend_string,
             crate::url_core::UrlPart::Range(a, b) => init_part(str, Some((a, b))),
         }
+            }
     }
     (*ret).scheme = init_part(str, parts.scheme);
     (*ret).user = init_part(str, parts.user);
@@ -1097,22 +1109,25 @@ pub fn zif_parse_url(
     php_url_free(resource);
     }
 }
-unsafe fn php_url_encode_impl(
+fn php_url_encode_impl(
     mut to: *mut ::core::ffi::c_uchar,
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut raw: bool,
 ) -> size_t {
+    unsafe {
     let src = ::core::slice::from_raw_parts(s as *const u8, len);
     let out = ::core::slice::from_raw_parts_mut(to, len.saturating_mul(3));
     crate::url_core::url_encode(src, raw, out) as size_t
+    }
 }
 #[inline(always)]
-unsafe fn php_url_encode_helper(
+fn php_url_encode_helper(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut raw: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut result: *mut zend_string =
         zend_string_safe_alloc(3 as size_t, len, 0 as size_t, php_zend_type_core::value_is_nonzero(false_0)) as *mut zend_string;
     let mut length: size_t = php_url_encode_impl(
@@ -1125,6 +1140,7 @@ unsafe fn php_url_encode_helper(
         '\0' as i32 as ::core::ffi::c_char;
     return zend_string_truncate(result as *mut zend_string, length, php_zend_type_core::value_is_nonzero(false_0))
         as *mut zend_string;
+    }
 }
 pub fn php_url_encode(
     mut s: *const ::core::ffi::c_char,

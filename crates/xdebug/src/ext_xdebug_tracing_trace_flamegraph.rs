@@ -293,7 +293,8 @@ pub type xdebug_trace_flamegraph_context = _xdebug_trace_flamegraph_context;
 use crate::ext_xdebug_coverage_branch_info::xdebug_vector_element_get as xdebug_vector_element_get;
 pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_COST: ::core::ffi::c_int = 16;
 pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM: ::core::ffi::c_int = 32;
-unsafe fn fg_function_ctor() -> *mut flamegraph_function {
+fn fg_function_ctor() -> *mut flamegraph_function {
+    unsafe {
     let mut ret: *mut flamegraph_function = ::core::ptr::null_mut::<
         flamegraph_function,
     >();
@@ -302,18 +303,22 @@ unsafe fn fg_function_ctor() -> *mut flamegraph_function {
     (*ret).value = 0 as ::core::ffi::c_int;
     (*ret).prefix = ::core::ptr::null_mut::<xdebug_str>();
     return ret;
+    }
 }
 #[inline]
-unsafe fn fg_function_dtor(mut function: *mut flamegraph_function) {
+fn fg_function_dtor(mut function: *mut flamegraph_function) {
+    unsafe {
     if !(*function).prefix.is_null() {
         xdebug_str_free((*function).prefix);
     }
     free(function as *mut ::core::ffi::c_void);
+    }
 }
 #[inline]
-unsafe fn fg_function_key(
+fn fg_function_key(
     function_nr: ::core::ffi::c_int,
 ) -> *mut xdebug_str {
+    unsafe {
     let mut key: *mut xdebug_str = xdebug_str_new();
     xdebug_str_add_fmt(
         key,
@@ -321,13 +326,15 @@ unsafe fn fg_function_key(
         function_nr,
     );
     return key;
+    }
 }
 #[inline]
-unsafe fn fg_function_add(
+fn fg_function_add(
     mut context: *const xdebug_trace_flamegraph_context,
     function_nr: ::core::ffi::c_int,
     mut function: *const flamegraph_function,
 ) {
+    unsafe {
     let mut key: *mut xdebug_str = fg_function_key(function_nr);
     xdebug_hash_add_or_update(
         (*context).functions,
@@ -337,12 +344,14 @@ unsafe fn fg_function_add(
         function as *mut ::core::ffi::c_void,
     );
     xdebug_str_free(key);
+    }
 }
 #[inline]
-unsafe fn fg_function_find(
+fn fg_function_find(
     mut context: *const xdebug_trace_flamegraph_context,
     function_nr: ::core::ffi::c_int,
 ) -> *mut flamegraph_function {
+    unsafe {
     let mut function: *mut flamegraph_function = ::core::ptr::null_mut::<
         flamegraph_function,
     >();
@@ -356,12 +365,14 @@ unsafe fn fg_function_find(
     );
     xdebug_str_free(key);
     return function;
+    }
 }
 #[inline]
-unsafe fn fg_function_delete(
+fn fg_function_delete(
     mut context: *const xdebug_trace_flamegraph_context,
     function_nr: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut key: *mut xdebug_str = fg_function_key(function_nr);
     xdebug_hash_extended_delete(
         (*context).functions,
@@ -370,9 +381,11 @@ unsafe fn fg_function_delete(
         0 as ::core::ffi::c_ulong,
     );
     xdebug_str_free(key);
+    }
 }
 #[inline]
-unsafe fn fg_parent_find() -> *mut function_stack_entry {
+fn fg_parent_find() -> *mut function_stack_entry {
+    unsafe {
     let mut parent_fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
@@ -384,12 +397,14 @@ unsafe fn fg_parent_find() -> *mut function_stack_entry {
         parent_index as size_t,
     ) as *mut function_stack_entry;
     return parent_fse;
+    }
 }
 #[inline]
-unsafe fn compute_inclusive_value(
+fn compute_inclusive_value(
     mut context: *const xdebug_trace_flamegraph_context,
     mut fse: *const function_stack_entry,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut value: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut current_mem: ::core::ffi::c_int = 0;
     match (*context).mode {
@@ -410,6 +425,7 @@ unsafe fn compute_inclusive_value(
         _ => {}
     }
     return value;
+    }
 }
 pub fn xdebug_trace_flamegraph_init(
     mut fname: *mut ::core::ffi::c_char,

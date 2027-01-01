@@ -323,7 +323,8 @@ pub const ZEND_USER_OPCODE_CONTINUE: ::core::ffi::c_int = 0 as ::core::ffi::c_in
 pub const XDEBUG_LAST_EXCEPTION_TRACE_SLOTS: ::core::ffi::c_int = 8
     as ::core::ffi::c_int;
 pub static orig_var_dump_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
-unsafe fn xdebug_develop_overloaded_functions_setup() {
+fn xdebug_develop_overloaded_functions_setup() {
+    unsafe {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     orig = zend_hash_str_find_ptr(
         (*compiler_globals.as_ptr()).function_table,
@@ -336,6 +337,7 @@ unsafe fn xdebug_develop_overloaded_functions_setup() {
         zif_xdebug_var_dump
            ,
     );
+    }
 }
 pub fn xdebug_init_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
@@ -531,9 +533,10 @@ pub fn xdebug_develop_post_deactivate() {
     }
     }
 }
-unsafe fn xdebug_silence_handler(
+fn xdebug_silence_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
     let mut cur_opcode: *const zend_op = (*execute_data).opline;
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int != 0
@@ -558,6 +561,7 @@ unsafe fn xdebug_silence_handler(
         (*cur_opcode).opcode as ::core::ffi::c_int,
         execute_data,
     );
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

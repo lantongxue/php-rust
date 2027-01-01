@@ -493,11 +493,13 @@ pub fn xdebug_profiler_rinit() {
     (*xdebug_globals.as_ptr()).globals.profiler.active = false;
     }
 }
-unsafe fn deinit_if_active() {
+fn deinit_if_active() {
+    unsafe {
     if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_deinit();
+    }
 }
 pub fn xdebug_profiler_post_deactivate() {
     unsafe {
@@ -593,10 +595,11 @@ pub unsafe fn xdebug_profile_call_entry_dtor(
     }
     free(ce as *mut ::core::ffi::c_void);
 }
-unsafe fn profiler_write_header(
+fn profiler_write_header(
     mut file: *mut xdebug_file,
     mut script_name: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     if (*xdebug_globals.as_ptr()).settings.profiler.profiler_append {
         xdebug_file_printf(
             file,
@@ -623,6 +626,7 @@ unsafe fn profiler_write_header(
             as *const ::core::ffi::c_char,
     );
     xdebug_file_flush(file);
+    }
 }
 pub fn xdebug_profiler_init(
     mut script_name: *mut ::core::ffi::c_char,
@@ -761,7 +765,8 @@ pub fn xdebug_profiler_deinit() {
     }
 }
 #[inline]
-unsafe fn xdebug_profiler_function_push(mut fse: *mut function_stack_entry) {
+fn xdebug_profiler_function_push(mut fse: *mut function_stack_entry) {
+    unsafe {
     (*fse).profile.nanotime = (*fse)
         .profile
         .nanotime
@@ -773,14 +778,16 @@ unsafe fn xdebug_profiler_function_push(mut fse: *mut function_stack_entry) {
                 .wrapping_sub((*fse).profile.mem_mark as size_t),
         ) as ::core::ffi::c_long as ::core::ffi::c_long;
     (*fse).profile.mem_mark = 0 as ::core::ffi::c_long;
+    }
 }
 
 
 #[inline]
-unsafe fn add_filename_ref(
+fn add_filename_ref(
     mut buffer: *mut xdebug_str,
     mut name: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut ref_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -810,12 +817,14 @@ unsafe fn add_filename_ref(
         xdebug_str_addc(buffer, ' ' as i32 as ::core::ffi::c_char);
         xdebug_str_add(buffer, name, 0 as ::core::ffi::c_int);
     };
+    }
 }
 #[inline]
-unsafe fn add_functionname_ref(
+fn add_functionname_ref(
     mut buffer: *mut xdebug_str,
     mut name: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut ref_0: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -845,6 +854,7 @@ unsafe fn add_functionname_ref(
         xdebug_str_addc(buffer, ' ' as i32 as ::core::ffi::c_char);
         xdebug_str_add(buffer, name, 0 as ::core::ffi::c_int);
     };
+    }
 }
 pub fn xdebug_profiler_add_function_details_user(
     mut fse: *mut function_stack_entry,

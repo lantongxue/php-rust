@@ -384,7 +384,8 @@ pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const XDEBUG_MODE_GCSTATS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 pub static xdebug_old_gc_collect_cycles: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<::core::ffi::c_int>> = php_zend_helpers::SyncCell::new(None);
-unsafe fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
+fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut collected: uint32_t = 0;
     let mut run: *mut xdebug_gc_run = ::core::ptr::null_mut::<xdebug_gc_run>();
@@ -448,8 +449,10 @@ unsafe fn xdebug_gc_collect_cycles() -> ::core::ffi::c_int {
     xdebug_gc_stats_run_free(run);
     xdebug_func_dtor_by_ref(&raw mut tmp);
     return ret;
+    }
 }
-unsafe fn xdebug_gc_stats_run_free(mut run: *mut xdebug_gc_run) {
+fn xdebug_gc_stats_run_free(mut run: *mut xdebug_gc_run) {
+    unsafe {
     if run.is_null() {
         return;
     }
@@ -460,11 +463,13 @@ unsafe fn xdebug_gc_stats_run_free(mut run: *mut xdebug_gc_run) {
         zend_string_release((*run).class_name as *mut zend_string);
     }
     free(run as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn xdebug_gc_stats_init(
+fn xdebug_gc_stats_init(
     mut requested_filename: *mut ::core::ffi::c_char,
     mut script_name: *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut filename_to_use: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -552,8 +557,10 @@ unsafe fn xdebug_gc_stats_init(
         free(generated_filename as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_gc_stats_stop() {
+fn xdebug_gc_stats_stop() {
+    unsafe {
     (*xdebug_globals.as_ptr()).globals.gc_stats.active = false;
     if !(*xdebug_globals.as_ptr()).globals.gc_stats.file.is_null() {
         if !gc_enabled() {
@@ -573,8 +580,10 @@ unsafe fn xdebug_gc_stats_stop() {
         fclose((*xdebug_globals.as_ptr()).globals.gc_stats.file);
         (*xdebug_globals.as_ptr()).globals.gc_stats.file = ::core::ptr::null_mut::<FILE>();
     }
+    }
 }
-unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
+fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
+    unsafe {
     let mut reduction: ::core::ffi::c_double = 0.;
     if (*run).memory_before != 0 {
         reduction = (1 as ::core::ffi::c_int as ::core::ffi::c_float
@@ -631,6 +640,7 @@ unsafe fn xdebug_gc_stats_print_run(mut run: *mut xdebug_gc_run) {
         );
     }
     fflush((*xdebug_globals.as_ptr()).globals.gc_stats.file);
+    }
 }
 pub fn zif_xdebug_get_gcstats_filename(
     mut execute_data: *mut zend_execute_data,

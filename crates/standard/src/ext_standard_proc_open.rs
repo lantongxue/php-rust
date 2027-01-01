@@ -734,7 +734,8 @@ pub const PF_LOCAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PF_UNIX: ::core::ffi::c_int = PF_LOCAL;
 pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 static le_proc_open: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-unsafe fn php_array_to_envp(mut environment: *const HashTable) -> php_process_env {
+fn php_array_to_envp(mut environment: *const HashTable) -> php_process_env {
+    unsafe {
     let mut element: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut env: php_process_env = _php_process_env {
         envp: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -1029,20 +1030,24 @@ unsafe fn php_array_to_envp(mut environment: *const HashTable) -> php_process_en
         _efree(env_hash as *mut ::core::ffi::c_void);
     }
     return env;
+    }
 }
-unsafe fn _php_free_envp(mut env: php_process_env) {
+fn _php_free_envp(mut env: php_process_env) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(env.envarray.is_null()) {
         _efree(env.envarray as *mut ::core::ffi::c_void);
     }
     if php_zend_type_core::ptr_is_present(env.envp.is_null()) {
         _efree(env.envp as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn waitpid_cached(
+fn waitpid_cached(
     mut proc_0: *mut php_process_handle,
     mut wait_status: *mut ::core::ffi::c_int,
     mut options: ::core::ffi::c_int,
 ) -> pid_t {
+    unsafe {
     if (*proc_0).has_cached_exit_wait_status {
         *wait_status = (*proc_0).cached_exit_wait_status_value;
         return (*proc_0).child as pid_t;
@@ -1055,13 +1060,17 @@ unsafe fn waitpid_cached(
         (*proc_0).cached_exit_wait_status_value = *wait_status;
     }
     return wait_pid;
+    }
 }
-unsafe fn proc_open_pipe_must_not_close(mut pipe_0: *const zend_resource) -> bool {
+fn proc_open_pipe_must_not_close(mut pipe_0: *const zend_resource) -> bool {
+    unsafe {
     let mut stream: *const php_stream = (*pipe_0).ptr as *const php_stream;
     return php_zend_type_core::ptr_is_present(stream.is_null())
         && php_zend_type_core::flags_any_set((*stream).flags, PHP_STREAM_FLAG_NO_FCLOSE as uint32_t);
+    }
 }
-unsafe fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
+fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
+    unsafe {
     let mut proc_0: *mut php_process_handle = (*rsrc).ptr as *mut php_process_handle;
     let mut wstatus: ::core::ffi::c_int = 0;
     let mut waitpid_options: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1103,6 +1112,7 @@ unsafe fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
     _efree((*proc_0).pipes as *mut ::core::ffi::c_void);
     zend_string_release_ex((*proc_0).command as *mut zend_string, php_zend_type_core::value_is_nonzero(false_0));
     _efree(proc_0 as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zm_startup_proc_open(
     mut type_0: ::core::ffi::c_int,
@@ -1499,10 +1509,11 @@ pub fn zif_proc_get_status(
     );
     }
 }
-unsafe fn get_valid_arg_string(
+fn get_valid_arg_string(
     mut zv: *mut zval,
     mut elem_num: uint32_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut str: *mut zend_string = zval_try_get_string(zv as *mut zval);
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
@@ -1525,12 +1536,14 @@ unsafe fn get_valid_arg_string(
         return ::core::ptr::null_mut::<zend_string>();
     }
     return str;
+    }
 }
-unsafe fn get_command_from_array(
+fn get_command_from_array(
     mut array: *const HashTable,
     mut argv: *mut *mut *mut ::core::ffi::c_char,
     mut num_elems: uint32_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut arg_zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut command: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut i: uint32_t = 0 as uint32_t;
@@ -1578,21 +1591,25 @@ unsafe fn get_command_from_array(
     let ref mut fresh6 = *(*argv).offset(i as isize);
     *fresh6 = ::core::ptr::null_mut::<::core::ffi::c_char>();
     return command;
+    }
 }
-unsafe fn alloc_descriptor_array(
+fn alloc_descriptor_array(
     mut descriptorspec: *const HashTable,
 ) -> *mut descriptorspec_item {
+    unsafe {
     let mut ndescriptors: uint32_t = zend_hash_num_elements(&*(descriptorspec));
     return _ecalloc(
         ndescriptors as size_t,
         ::core::mem::size_of::<descriptorspec_item>() as size_t,
     ) as *mut descriptorspec_item;
+    }
 }
-unsafe fn get_string_parameter(
+fn get_string_parameter(
     mut ht: *const HashTable,
     mut index: ::core::ffi::c_uint,
     mut param_name: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     let mut array_item: *mut zval = ::core::ptr::null_mut::<zval>();
     array_item = zend_hash_index_find(ht, index as zend_ulong) as *mut zval;
     if php_zend_type_core::ptr_is_absent(array_item.is_null()) {
@@ -1603,10 +1620,12 @@ unsafe fn get_string_parameter(
         return ::core::ptr::null_mut::<zend_string>();
     }
     return zval_try_get_string(array_item as *mut zval);
+    }
 }
-unsafe fn set_proc_descriptor_to_blackhole(
+fn set_proc_descriptor_to_blackhole(
     mut desc: *mut descriptorspec_item,
 ) -> zend_result {
+    unsafe {
     (*desc).childend = open(
         b"/dev/null\0" as *const u8 as *const ::core::ffi::c_char,
         O_RDWR,
@@ -1621,12 +1640,14 @@ unsafe fn set_proc_descriptor_to_blackhole(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn set_proc_descriptor_to_pty(
+fn set_proc_descriptor_to_pty(
     mut desc: *mut descriptorspec_item,
     mut master_fd: *mut ::core::ffi::c_int,
     mut slave_fd: *mut ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if *master_fd == -(1 as ::core::ffi::c_int) {
         if openpty(
             master_fd,
@@ -1651,17 +1672,21 @@ unsafe fn set_proc_descriptor_to_pty(
     (*desc).parentend = dup(*master_fd) as php_file_descriptor_t;
     (*desc).mode_flags = O_RDWR;
     return SUCCESS;
+    }
 }
-unsafe fn make_descriptor_cloexec(
+fn make_descriptor_cloexec(
     mut fd: php_file_descriptor_t,
 ) -> php_file_descriptor_t {
+    unsafe {
     fcntl(fd as ::core::ffi::c_int, F_SETFD, FD_CLOEXEC);
     return fd;
+    }
 }
-unsafe fn set_proc_descriptor_to_pipe(
+fn set_proc_descriptor_to_pipe(
     mut desc: *mut descriptorspec_item,
     mut zmode: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut newpipe: [php_file_descriptor_t; 2] = [0; 2];
     if pipe(&raw mut newpipe as *mut ::core::ffi::c_int) != 0 {
         php_error_docref(
@@ -1688,10 +1713,12 @@ unsafe fn set_proc_descriptor_to_pipe(
     }
     (*desc).parentend = make_descriptor_cloexec((*desc).parentend);
     return SUCCESS;
+    }
 }
-unsafe fn set_proc_descriptor_to_socket(
+fn set_proc_descriptor_to_socket(
     mut desc: *mut descriptorspec_item,
 ) -> zend_result {
+    unsafe {
     let mut sock: [php_socket_t; 2] = [0; 2];
     if socketpair(
         AF_UNIX,
@@ -1715,12 +1742,14 @@ unsafe fn set_proc_descriptor_to_socket(
     (*desc).parentend = make_descriptor_cloexec(sock[0 as ::core::ffi::c_int as usize]);
     (*desc).childend = sock[1 as ::core::ffi::c_int as usize];
     return SUCCESS;
+    }
 }
-unsafe fn set_proc_descriptor_to_file(
+fn set_proc_descriptor_to_file(
     mut desc: *mut descriptorspec_item,
     mut file_path: *mut zend_string,
     mut file_mode: *mut zend_string,
 ) -> zend_result {
+    unsafe {
     let mut fd: php_socket_t = 0;
     let mut stream: *mut php_stream = _php_stream_open_wrapper_ex(
         &raw mut (*file_path).val as *mut ::core::ffi::c_char,
@@ -1744,12 +1773,14 @@ unsafe fn set_proc_descriptor_to_file(
     }
     (*desc).childend = fd as php_file_descriptor_t;
     return SUCCESS;
+    }
 }
-unsafe fn dup_proc_descriptor(
+fn dup_proc_descriptor(
     mut from: php_file_descriptor_t,
     mut to: *mut php_file_descriptor_t,
     mut nindex: zend_ulong,
 ) -> zend_result {
+    unsafe {
     *to = dup(from as ::core::ffi::c_int) as php_file_descriptor_t;
     if *to < 0 as ::core::ffi::c_int {
         php_error_docref(
@@ -1762,14 +1793,16 @@ unsafe fn dup_proc_descriptor(
         return FAILURE;
     }
     return SUCCESS;
+    }
 }
-unsafe fn redirect_proc_descriptor(
+fn redirect_proc_descriptor(
     mut desc: *mut descriptorspec_item,
     mut target: ::core::ffi::c_int,
     mut descriptors: *const descriptorspec_item,
     mut ndesc: ::core::ffi::c_int,
     mut nindex: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut redirect_to: php_file_descriptor_t = PHP_INVALID_FD;
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < ndesc {
@@ -1793,8 +1826,9 @@ unsafe fn redirect_proc_descriptor(
         redirect_to = target as php_file_descriptor_t;
     }
     return dup_proc_descriptor(redirect_to, &raw mut (*desc).childend, nindex as zend_ulong);
+    }
 }
-unsafe fn set_proc_descriptor_from_array(
+fn set_proc_descriptor_from_array(
     mut ht: *const HashTable,
     mut descriptors: *mut descriptorspec_item,
     mut ndesc: ::core::ffi::c_int,
@@ -1802,6 +1836,7 @@ unsafe fn set_proc_descriptor_from_array(
     mut pty_master_fd: *mut ::core::ffi::c_int,
     mut pty_slave_fd: *mut ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut ztype: *mut zend_string = get_string_parameter(
         ht,
         0 as ::core::ffi::c_uint,
@@ -1918,12 +1953,14 @@ unsafe fn set_proc_descriptor_from_array(
     }
     zend_string_release(ztype as *mut zend_string);
     return retval;
+    }
 }
-unsafe fn set_proc_descriptor_from_resource(
+fn set_proc_descriptor_from_resource(
     mut resource: *mut zval,
     mut desc: *mut descriptorspec_item,
     mut nindex: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut stream: *mut php_stream = zend_fetch_resource(
         (*resource).value.res,
         b"stream\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1944,12 +1981,14 @@ unsafe fn set_proc_descriptor_from_resource(
     }
     let mut fd_t: php_file_descriptor_t = fd as php_file_descriptor_t;
     return dup_proc_descriptor(fd_t, &raw mut (*desc).childend, nindex as zend_ulong);
+    }
 }
-unsafe fn close_parentends_of_pipes(
+fn close_parentends_of_pipes(
     mut actions: *mut posix_spawn_file_actions_t,
     mut descriptors: *const descriptorspec_item,
     mut ndesc: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut r: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < ndesc {
@@ -2009,11 +2048,13 @@ unsafe fn close_parentends_of_pipes(
         i += 1;
     }
     return SUCCESS;
+    }
 }
-unsafe fn close_all_descriptors(
+fn close_all_descriptors(
     mut descriptors: *mut descriptorspec_item,
     mut ndesc: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < ndesc {
         close((*descriptors.offset(i as isize)).childend as ::core::ffi::c_int);
@@ -2024,8 +2065,10 @@ unsafe fn close_all_descriptors(
         }
         i += 1;
     }
+    }
 }
-unsafe fn efree_argv(mut argv: *mut *mut ::core::ffi::c_char) {
+fn efree_argv(mut argv: *mut *mut ::core::ffi::c_char) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(argv.is_null()) {
         let mut arg: *mut *mut ::core::ffi::c_char = argv;
         while php_zend_type_core::ptr_is_present((*arg).is_null()) {
@@ -2033,6 +2076,7 @@ unsafe fn efree_argv(mut argv: *mut *mut ::core::ffi::c_char) {
             arg = arg.offset(1);
         }
         _efree(argv as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn zif_proc_open(

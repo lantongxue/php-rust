@@ -369,7 +369,7 @@ pub fn xdebug_superglobals_dump_dtor(
     free(ptr);
     }
 }
-unsafe fn dump_hash_elem(
+fn dump_hash_elem(
     mut z: *mut zval,
     mut name: *const ::core::ffi::c_char,
     mut index_key: ::core::ffi::c_long,
@@ -377,6 +377,7 @@ unsafe fn dump_hash_elem(
     mut html: ::core::ffi::c_int,
     mut str: *mut xdebug_str,
 ) {
+    unsafe {
     if html != 0 {
         if !elem.is_null() {
             xdebug_str_add_fmt(
@@ -478,8 +479,9 @@ unsafe fn dump_hash_elem(
             0 as ::core::ffi::c_int,
         );
     }
+    }
 }
-unsafe fn dump_hash_elem_va(
+fn dump_hash_elem_va(
     mut pDest: *mut zval,
     mut index_key: zend_ulong,
     mut hash_key: *mut zend_string,
@@ -487,6 +489,7 @@ unsafe fn dump_hash_elem_va(
     mut html: ::core::ffi::c_int,
     mut str: *mut xdebug_str,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if hash_key.is_null() {
         dump_hash_elem(
             pDest,
@@ -507,14 +510,16 @@ unsafe fn dump_hash_elem_va(
         );
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn dump_hash(
+fn dump_hash(
     mut l: *mut xdebug_llist,
     mut name: *const ::core::ffi::c_char,
     mut name_len: ::core::ffi::c_int,
     mut html: ::core::ffi::c_int,
     mut str: *mut xdebug_str,
 ) {
+    unsafe {
     let mut z: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut num: zend_ulong = 0;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -640,6 +645,7 @@ unsafe fn dump_hash(
         }
         elem = (*elem).next as *mut xdebug_llist_element;
         zend_string_release(s as *mut zend_string);
+    }
     }
 }
 pub fn xdebug_get_printable_superglobals(

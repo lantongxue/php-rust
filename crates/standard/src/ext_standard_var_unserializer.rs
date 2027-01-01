@@ -607,7 +607,8 @@ use php_zend_helpers::zend_get_unmangled_property_name;
 use php_zend_helpers::zend_object_is_lazy_proxy;
 
 #[inline(always)]
-unsafe fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
+fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut HashTable {
+    unsafe {
     if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_HAS_AST_CONSTANTS as uint32_t)
         && php_zend_type_core::ptr_is_present((*ce).mutable_data__ptr.is_null())
     {
@@ -623,6 +624,7 @@ unsafe fn zend_class_constants_table(mut ce: *mut zend_class_entry) -> *mut Hash
     } else {
         return &raw mut (*ce).constants_table;
     };
+    }
 }
 use php_zend_helpers::_array_finit_ex;
 
@@ -631,11 +633,12 @@ use php_zend_helpers::zend_call_known_instance_method;
 use php_zend_helpers::zend_call_known_instance_method_with_1_params;
 
 #[inline(always)]
-unsafe fn ZVAL_FSTRINGL(
+fn ZVAL_FSTRINGL(
     mut z: *mut zval,
     mut s: *const ::core::ffi::c_char,
     mut l: size_t,
 ) -> bool {
+    unsafe {
     let mut str: *mut zend_string =
         zend_string_finit(s, l, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
@@ -650,6 +653,7 @@ unsafe fn ZVAL_FSTRINGL(
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     return php_zend_type_core::value_is_nonzero(true_0);
+    }
 }
 use php_zend_helpers::zend_string_falloc;
 
@@ -693,8 +697,10 @@ use php_zend_helpers::zval_ptr_dtor_str;
 use php_zend_helpers::gc_check_possible_root;
 
 #[inline(always)]
-unsafe fn zend_string_ftolower(mut str: *mut zend_string) -> *mut zend_string {
+fn zend_string_ftolower(mut str: *mut zend_string) -> *mut zend_string {
+    unsafe {
     return zend_string_ftolower_ex(str, php_zend_type_core::value_is_nonzero(false_0));
+    }
 }
 use php_zend_helpers::zend_get_property_info_for_slot;
 
@@ -963,10 +969,11 @@ pub unsafe extern "C" fn var_push_dtor(
     }
 }
 #[inline(never)]
-unsafe fn var_push_dtor_value(
+fn var_push_dtor_value(
     mut var_hashx: *mut php_unserialize_data_t,
     mut rval: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::TypeFlags::new((*rval).u1.v.type_flags).is_nonzero() {
         let mut tmp_var_0: *mut zval = var_tmp_var(var_hashx);
         if php_zend_type_core::ptr_is_absent(tmp_var_0.is_null()) {
@@ -979,12 +986,14 @@ unsafe fn var_push_dtor_value(
         (*_z1).value.counted = _gc;
         (*_z1).u1.type_info = _t;
     }
+    }
 }
 #[inline(always)]
-unsafe fn tmp_var(
+fn tmp_var(
     mut var_hashx: *mut php_unserialize_data_t,
     mut num: zend_long,
 ) -> *mut zval {
+    unsafe {
     let mut var_hash: *mut var_dtor_entries = ::core::ptr::null_mut::<var_dtor_entries>();
     let mut used_slots: zend_long = 0;
     if php_zend_type_core::ptr_is_absent(var_hashx.is_null()) || php_zend_type_core::ptr_is_absent((*var_hashx).is_null()) || num < 1 as zend_long {
@@ -1080,6 +1089,7 @@ unsafe fn tmp_var(
         (*var_hash).used_slots += 1;
     }
     return (&raw mut (*var_hash).data as *mut zval).offset(used_slots as isize) as *mut zval;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn var_tmp_var(mut var_hashx: *mut php_unserialize_data_t) -> *mut zval {
@@ -1104,10 +1114,11 @@ pub unsafe extern "C" fn var_replace(
         var_hash = (*var_hash).next as *mut var_entries;
     }
 }
-unsafe fn var_access(
+fn var_access(
     mut var_hashx: *mut php_unserialize_data_t,
     mut id: zend_long,
 ) -> *mut zval {
+    unsafe {
     let mut var_hash: *mut var_entries = &raw mut (**var_hashx).entries;
     while id >= VAR_ENTRIES_MAX as zend_long
         && php_zend_type_core::ptr_is_present(var_hash.is_null())
@@ -1123,6 +1134,7 @@ unsafe fn var_access(
         return ::core::ptr::null_mut::<zval>();
     }
     return (*var_hash).data[id as usize];
+    }
 }
 pub fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
     unsafe {
@@ -1473,11 +1485,12 @@ pub fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
     }
     }
 }
-unsafe fn unserialize_str(
+fn unserialize_str(
     mut p: *mut *const ::core::ffi::c_uchar,
     mut len: size_t,
     mut maxlen: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut i: size_t = 0;
     let mut j: size_t = 0;
     let mut str: *mut zend_string =
@@ -1535,12 +1548,14 @@ unsafe fn unserialize_str(
         0 as ::core::ffi::c_char;
     (*str).len = i;
     return str;
+    }
 }
 #[inline]
-unsafe fn unserialize_allowed_class(
+fn unserialize_allowed_class(
     mut lcname: *mut zend_string,
     mut var_hashx: *mut php_unserialize_data_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut classes: *mut HashTable = (**var_hashx).allowed_classes;
     if php_zend_type_core::ptr_is_absent(classes.is_null()) {
         return 1 as ::core::ffi::c_int;
@@ -1549,12 +1564,14 @@ unsafe fn unserialize_allowed_class(
         return 0 as ::core::ffi::c_int;
     }
     return zend_hash_exists(classes, lcname as *mut zend_string) as ::core::ffi::c_int;
+    }
 }
 #[inline]
-unsafe fn parse_iv2(
+fn parse_iv2(
     mut p: *const ::core::ffi::c_uchar,
     mut q: *mut *const ::core::ffi::c_uchar,
 ) -> zend_long {
+    unsafe {
     let mut result: zend_ulong = 0 as zend_ulong;
     let mut neg: zend_ulong = 0 as zend_ulong;
     let mut start: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
@@ -1607,13 +1624,17 @@ unsafe fn parse_iv2(
     } else {
         result.wrapping_neg()
     }) as zend_long;
+    }
 }
 #[inline]
-unsafe fn parse_iv(mut p: *const ::core::ffi::c_uchar) -> zend_long {
+fn parse_iv(mut p: *const ::core::ffi::c_uchar) -> zend_long {
+    unsafe {
     return parse_iv2(p, ::core::ptr::null_mut::<*const ::core::ffi::c_uchar>());
+    }
 }
 #[inline]
-unsafe fn parse_uiv(mut p: *const ::core::ffi::c_uchar) -> size_t {
+fn parse_uiv(mut p: *const ::core::ffi::c_uchar) -> size_t {
+    unsafe {
     let mut cursor: ::core::ffi::c_uchar = 0;
     let mut result: size_t = 0 as size_t;
     loop {
@@ -1630,9 +1651,10 @@ unsafe fn parse_uiv(mut p: *const ::core::ffi::c_uchar) -> size_t {
         p = p.wrapping_offset(1);
     }
     return result;
+    }
 }
 #[inline(always)]
-unsafe fn process_nested_array_data(
+fn process_nested_array_data(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
@@ -1640,6 +1662,7 @@ unsafe fn process_nested_array_data(
     mut ht: *mut HashTable,
     mut elements: zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     if php_zend_type_core::ptr_is_present(var_hash.is_null()) {
         if (**var_hash).max_depth > 0 as zend_long
@@ -1759,11 +1782,13 @@ unsafe fn process_nested_array_data(
             return 1 as ::core::ffi::c_int;
         }
     };
+    }
 }
-unsafe fn is_property_visibility_changed(
+fn is_property_visibility_changed(
     mut ce: *mut zend_class_entry,
     mut key: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if zend_hash_num_elements(&(*ce).properties_info) > 0 as uint32_t {
         let mut existing_propinfo: *mut zend_property_info =
             ::core::ptr::null_mut::<zend_property_info>();
@@ -1833,9 +1858,11 @@ unsafe fn is_property_visibility_changed(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[inline(always)]
-unsafe fn is_incomplete_class_reserved_member(mut name: *const zend_string) -> bool {
+fn is_incomplete_class_reserved_member(mut name: *const zend_string) -> bool {
+    unsafe {
     return zend_string_equals_cstr(
         name as *const zend_string,
         b"__PHP_Incomplete_Class_Name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1856,9 +1883,10 @@ unsafe fn is_incomplete_class_reserved_member(mut name: *const zend_string) -> b
                 .wrapping_sub(1 as size_t),
         ) as ::core::ffi::c_int
             != 0;
+    }
 }
 #[inline(always)]
-unsafe fn process_nested_object_data(
+fn process_nested_object_data(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
@@ -1867,6 +1895,7 @@ unsafe fn process_nested_object_data(
     mut elements: zend_long,
     mut obj: *mut zend_object,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret_0: ::core::ffi::c_int = 0;
     let mut current_block: u64;
     if php_zend_type_core::ptr_is_present(var_hash.is_null()) {
@@ -2237,22 +2266,25 @@ unsafe fn process_nested_object_data(
             return 1 as ::core::ffi::c_int;
         }
     };
+    }
 }
 #[inline]
-unsafe fn finish_nested_data(
+fn finish_nested_data(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
     mut var_hash: *mut php_unserialize_data_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if *p >= max || **p as ::core::ffi::c_int != '}' as i32 {
         return 0 as ::core::ffi::c_int;
     }
     *p = (*p).offset(1);
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[inline]
-unsafe fn object_custom(
+fn object_custom(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
@@ -2260,6 +2292,7 @@ unsafe fn object_custom(
     mut ce: *mut zend_class_entry,
     mut keep_payload: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut datalen: zend_long = 0;
     datalen = parse_iv2((*p).offset(2 as ::core::ffi::c_int as isize), p);
     if (max.offset_from(*p) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
@@ -2337,9 +2370,10 @@ unsafe fn object_custom(
     }
     *p = (*p).offset((datalen + 1 as zend_long) as isize);
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[inline]
-unsafe fn object_common(
+fn object_common(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
@@ -2347,6 +2381,7 @@ unsafe fn object_common(
     mut elements: zend_long,
     mut has_unserialize: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut has_wakeup: bool = false;
     if has_unserialize {
@@ -2476,6 +2511,7 @@ unsafe fn object_common(
         (*wakeup_var).u2.extra = VAR_WAKEUP_FLAG as uint32_t;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_var_unserialize(
@@ -2506,12 +2542,13 @@ pub unsafe extern "C" fn php_var_unserialize(
     }
     return result;
 }
-unsafe fn php_var_unserialize_internal(
+fn php_var_unserialize_internal(
     mut rval: *mut zval,
     mut p: *mut *const ::core::ffi::c_uchar,
     mut max: *const ::core::ffi::c_uchar,
     mut var_hash: *mut php_unserialize_data_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ce_0: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut c: *mut zend_class_constant = ::core::ptr::null_mut::<zend_class_constant>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4730,6 +4767,7 @@ unsafe fn php_var_unserialize_internal(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const MAGIC_MEMBER_SERIALIZED: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"__PHP_Incomplete_Class_Serialized\0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MAGIC_MEMBER_ENUM_CASE: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"__PHP_Incomplete_Enum_Case\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

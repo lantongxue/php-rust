@@ -644,16 +644,18 @@ pub const STREAM_XPORT_BIND: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const STREAM_XPORT_LISTEN: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const SOCK_ERR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 #[inline]
-unsafe fn _php_check_fd_setsize(
+fn _php_check_fd_setsize(
     mut max_fd: *mut php_socket_t,
     mut setsize: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     if *max_fd >= FD_SETSIZE {
         _php_emit_fd_setsize_warning(*max_fd);
         *max_fd = (FD_SETSIZE - 1 as ::core::ffi::c_int) as php_socket_t;
         return php_zend_type_core::value_is_nonzero(false_0);
     }
     return php_zend_type_core::value_is_nonzero(true_0);
+    }
 }
 pub const PHP_SOCK_CHUNK_SIZE: ::core::ffi::c_int = 8192 as ::core::ffi::c_int;
 pub const PHP_TIMEOUT_ULL_MAX: ::core::ffi::c_ulonglong = ULLONG_MAX;
@@ -3310,11 +3312,12 @@ pub fn zif_stream_get_wrappers(
     }
     }
 }
-unsafe fn stream_array_to_fd_set(
+fn stream_array_to_fd_set(
     mut stream_array: *const HashTable,
     mut fds: *mut fd_set,
     mut max_fd: *mut php_socket_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut cnt: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3375,11 +3378,13 @@ unsafe fn stream_array_to_fd_set(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn stream_array_from_fd_set(
+fn stream_array_from_fd_set(
     mut stream_array: *mut zval,
     mut fds: *const fd_set,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dest_elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -3484,10 +3489,12 @@ unsafe fn stream_array_from_fd_set(
     (*__z_0).value.arr = __arr as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     return ret;
+    }
 }
-unsafe fn stream_array_emulate_read_fd_set(
+fn stream_array_emulate_read_fd_set(
     mut stream_array: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dest_elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -3577,6 +3584,7 @@ unsafe fn stream_array_emulate_read_fd_set(
         zend_array_destroy(ht);
     }
     return ret;
+    }
 }
 pub fn zif_stream_select(
     mut execute_data: *mut zend_execute_data,
@@ -3996,7 +4004,7 @@ pub fn zif_stream_select(
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
     }
 }
-unsafe fn user_space_stream_notifier(
+fn user_space_stream_notifier(
     mut context: *mut php_stream_context,
     mut notifycode: ::core::ffi::c_int,
     mut severity: ::core::ffi::c_int,
@@ -4006,6 +4014,7 @@ unsafe fn user_space_stream_notifier(
     mut bytes_max: size_t,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut zvs: [zval; 6] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4052,17 +4061,21 @@ unsafe fn user_space_stream_notifier(
     zval_ptr_dtor_str(
         (&raw mut zvs as *mut zval).offset(2 as ::core::ffi::c_int as isize) as *mut zval,
     );
+    }
 }
-unsafe fn user_space_stream_notifier_dtor(mut notifier: *mut php_stream_notifier) {
+fn user_space_stream_notifier_dtor(mut notifier: *mut php_stream_notifier) {
+    unsafe {
     let mut fcc: *mut zend_fcall_info_cache = (*notifier).ptr as *mut zend_fcall_info_cache;
     zend_fcc_dtor(fcc);
     _efree((*notifier).ptr);
     (*notifier).ptr = NULL_1;
+    }
 }
-unsafe fn parse_context_options(
+fn parse_context_options(
     mut context: *mut php_stream_context,
     mut options: *const HashTable,
 ) -> zend_result {
+    unsafe {
     let mut wval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut oval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut wkey: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4155,11 +4168,13 @@ unsafe fn parse_context_options(
         _count = _count.wrapping_sub(1);
     }
     return SUCCESS;
+    }
 }
-unsafe fn parse_context_params(
+fn parse_context_params(
     mut context: *mut php_stream_context,
     mut params: *const HashTable,
 ) -> zend_result {
+    unsafe {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     tmp = zend_hash_str_find(
         params,
@@ -4289,10 +4304,12 @@ unsafe fn parse_context_params(
         }
     }
     return SUCCESS;
+    }
 }
-unsafe fn decode_context_param(
+fn decode_context_param(
     mut contextresource: *mut zval,
 ) -> *mut php_stream_context {
+    unsafe {
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     context = zend_fetch_resource_ex(
         contextresource,
@@ -4320,6 +4337,7 @@ unsafe fn decode_context_param(
         }
     }
     return context;
+    }
 }
 pub fn zif_stream_context_get_options(
     mut execute_data: *mut zend_execute_data,
@@ -5297,11 +5315,12 @@ pub fn zif_stream_context_create(
     (*__z_1).u1.type_info = IS_RESOURCE_EX as uint32_t;
     }
 }
-unsafe fn apply_filter_to_stream(
+fn apply_filter_to_stream(
     mut append: bool,
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut filtername: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut filternamelen: size_t = 0;
@@ -5565,6 +5584,7 @@ unsafe fn apply_filter_to_stream(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 pub fn zif_stream_filter_prepend(
     mut execute_data: *mut zend_execute_data,

@@ -417,12 +417,13 @@ use php_zend_helpers::try_convert_to_string;
 use php_zend_helpers::zend_print_ulong_to_buf;
 
 pub const MACHINE_LITTLE_ENDIAN: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-unsafe fn php_pack(
+fn php_pack(
     mut val: *const zval,
     mut size: size_t,
     mut endianness: php_pack_endianness,
     mut output: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut zl: zend_ulong = zval_get_long(val as *const zval) as zend_ulong;
     let mut current_block_3: u64;
     if (endianness as ::core::ffi::c_uint
@@ -448,6 +449,7 @@ unsafe fn php_pack(
         &raw mut zl as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
         size,
     );
+    }
 }
 #[inline]
 fn php_pack_reverse_int16(mut arg: uint16_t) -> uint16_t {
@@ -461,35 +463,43 @@ fn php_pack_reverse_int32(mut arg: uint32_t) -> uint32_t {
 fn php_pack_reverse_int64(mut arg: uint64_t) -> uint64_t {
     crate::pack_core::reverse_int64(arg)
 }
-unsafe fn php_pack_copy_float(
+fn php_pack_copy_float(
     mut is_little_endian: ::core::ffi::c_int,
     mut dst: *mut ::core::ffi::c_void,
     mut f: ::core::ffi::c_float,
 ) {
+    unsafe {
     let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 4);
     crate::pack_core::copy_float(php_zend_type_core::value_is_nonzero(is_little_endian), out, f);
+    }
 }
-unsafe fn php_pack_copy_double(
+fn php_pack_copy_double(
     mut is_little_endian: ::core::ffi::c_int,
     mut dst: *mut ::core::ffi::c_void,
     mut d: ::core::ffi::c_double,
 ) {
+    unsafe {
     let out = ::core::slice::from_raw_parts_mut(dst as *mut u8, 8);
     crate::pack_core::copy_double(php_zend_type_core::value_is_nonzero(is_little_endian), out, d);
+    }
 }
-unsafe fn php_pack_parse_float(
+fn php_pack_parse_float(
     mut is_little_endian: ::core::ffi::c_int,
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_float {
+    unsafe {
     let inp = ::core::slice::from_raw_parts(src as *const u8, 4);
     crate::pack_core::parse_float(php_zend_type_core::value_is_nonzero(is_little_endian), inp)
+    }
 }
-unsafe fn php_pack_parse_double(
+fn php_pack_parse_double(
     mut is_little_endian: ::core::ffi::c_int,
     mut src: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_double {
+    unsafe {
     let inp = ::core::slice::from_raw_parts(src as *const u8, 8);
     crate::pack_core::parse_double(php_zend_type_core::value_is_nonzero(is_little_endian), inp)
+    }
 }
 pub fn zif_pack(
     mut execute_data: *mut zend_execute_data,

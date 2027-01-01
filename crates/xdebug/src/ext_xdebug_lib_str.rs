@@ -19,10 +19,11 @@ pub type C2RustUnnamed = php_zend_layout::GcHeaderU;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub const XDEBUG_STR_PREALLOC: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
-unsafe fn realloc_if_needed(
+fn realloc_if_needed(
     mut xs: *mut xdebug_str,
     mut size_to_fit: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*xs).a) || php_zend_type_core::value_is_zero((*xs).l)
         || (*xs).l.wrapping_add(size_to_fit as size_t)
             > (*xs).a.wrapping_sub(1 as size_t)
@@ -43,14 +44,16 @@ unsafe fn realloc_if_needed(
         *(*xs).d.offset(0 as ::core::ffi::c_int as isize) = '\0' as i32
             as ::core::ffi::c_char;
     }
+    }
 }
 #[inline]
-unsafe fn xdebug_str_internal_addl(
+fn xdebug_str_internal_addl(
     mut xs: *mut xdebug_str,
     mut str: *const ::core::ffi::c_char,
     mut le: ::core::ffi::c_int,
     mut f: ::core::ffi::c_int,
 ) {
+    unsafe {
     realloc_if_needed(xs, le);
     memcpy(
         (*xs).d.offset((*xs).l as isize) as *mut ::core::ffi::c_void,
@@ -62,6 +65,7 @@ unsafe fn xdebug_str_internal_addl(
     (*xs).l = (*xs).l.wrapping_add(le as size_t);
     if php_zend_type_core::value_is_nonzero(f) {
         free(str as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn xdebug_str_add(
@@ -301,9 +305,11 @@ pub fn xdebug_str_copy(mut orig: *mut xdebug_str) -> *mut xdebug_str {
     return orig;
     }
 }
-unsafe fn xdebug_str_free_storage(mut s: *mut xdebug_str) {
+fn xdebug_str_free_storage(mut s: *mut xdebug_str) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*s).d.is_null()) {
         free((*s).d as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn xdebug_str_destroy(mut s: *mut xdebug_str) {

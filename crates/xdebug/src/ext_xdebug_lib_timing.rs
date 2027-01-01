@@ -280,9 +280,10 @@ pub type _zend_xdebug_globals = php_zend_layout::ZendXdebugGlobals<C2RustUnnamed
 pub type C2RustUnnamed_22 = php_zend_layout::C2rustunnamed22V2<xdebug_base_settings_t, xdebug_coverage_settings_t, xdebug_debugger_settings_t, xdebug_develop_settings_t, xdebug_gc_stats_settings_t, xdebug_library_settings_t, xdebug_profiler_settings_t, xdebug_tracing_settings_t>;
 pub const CLOCK_MONOTONIC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const NANOTIME_MIN_STEP: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-unsafe fn xdebug_get_nanotime_abs(
+fn xdebug_get_nanotime_abs(
     mut nanotime_context: *mut xdebug_nanotime_context,
 ) -> uint64_t {
+    unsafe {
     let mut tp: timeval = timeval { tv_sec: 0, tv_usec: 0 };
     if gettimeofday(&raw mut tp, NULL) == 0 as ::core::ffi::c_int {
         return (tp.tv_sec as uint64_t)
@@ -297,10 +298,12 @@ unsafe fn xdebug_get_nanotime_abs(
             as *const u8 as *const ::core::ffi::c_char,
     );
     return 0 as uint64_t;
+    }
 }
-unsafe fn xdebug_get_nanotime_rel(
+fn xdebug_get_nanotime_rel(
     mut nanotime_context: *mut xdebug_nanotime_context,
 ) -> uint64_t {
+    unsafe {
     let mut ts: timespec = timespec { tv_sec: 0, tv_nsec: 0 };
     if clock_gettime(CLOCK_MONOTONIC, &raw mut ts) == 0 as ::core::ffi::c_int {
         return (ts.tv_sec as uint64_t)
@@ -308,6 +311,7 @@ unsafe fn xdebug_get_nanotime_rel(
             .wrapping_add(ts.tv_nsec as uint64_t);
     }
     return 0 as uint64_t;
+    }
 }
 pub fn detect_linux_working_tsc_clock() -> bool {
     unsafe {

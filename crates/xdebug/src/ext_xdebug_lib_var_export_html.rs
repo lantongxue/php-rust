@@ -349,7 +349,7 @@ pub const COLOR_EMPTY: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"#888
 
 
 pub const COLOR_RESOURCE: [::core::ffi::c_char; 8] = { const __S: &[u8; 8] = b"#2e3436\0"; let mut __a = [0 as ::core::ffi::c_char; 8]; let mut __i = 0usize; while __i < 8 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn xdebug_array_element_export_html(
+fn xdebug_array_element_export_html(
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
     mut hash_key: *mut zend_string,
@@ -358,6 +358,7 @@ unsafe fn xdebug_array_element_export_html(
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zv: *mut *mut zval = &raw mut zv_nptr;
     let mut newlen: size_t = 0;
     let mut tmp_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -431,8 +432,9 @@ unsafe fn xdebug_array_element_export_html(
     let ref mut fresh1 = (*(*options).runtime.offset(level as isize)).current_element_nr;
     *fresh1 += 1;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_object_element_export_html(
+fn xdebug_object_element_export_html(
     mut object: *mut zval,
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
@@ -443,6 +445,7 @@ unsafe fn xdebug_object_element_export_html(
     mut options: *mut xdebug_var_export_options,
     mut class_name: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zv: *mut *mut zval = &raw mut zv_nptr;
     if (*(*options).runtime.offset(level as isize)).current_element_nr
         >= (*(*options).runtime.offset(level as isize)).start_element_nr
@@ -550,12 +553,14 @@ unsafe fn xdebug_object_element_export_html(
     let ref mut fresh0 = (*(*options).runtime.offset(level as isize)).current_element_nr;
     *fresh0 += 1;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn handle_closure(
+fn handle_closure(
     mut str: *mut xdebug_str,
     mut obj: *mut zval,
     mut level: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut closure_function: *const zend_function =
         ::core::ptr::null::<zend_function>();
     if (*obj).u1.v.type_0 as ::core::ffi::c_int != IS_OBJECT
@@ -597,6 +602,7 @@ unsafe fn handle_closure(
         9 as ::core::ffi::c_int,
         0 as ::core::ffi::c_int,
     );
+    }
 }
 pub fn xdebug_var_export_html(
     mut struc: *mut *mut zval,

@@ -27,10 +27,11 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const XDEBUG_HASH_KEY_IS_STRING: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_HASH_KEY_IS_NUM: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 
-unsafe fn xdebug_hash_str(
+fn xdebug_hash_str(
     mut key: *const ::core::ffi::c_char,
     mut key_length: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_ulong {
+    unsafe {
     let mut p: *mut ::core::ffi::c_char = key as *mut ::core::ffi::c_char;
     let mut end: *mut ::core::ffi::c_char = (key as *mut ::core::ffi::c_char)
         .wrapping_offset(key_length as isize);
@@ -42,6 +43,7 @@ unsafe fn xdebug_hash_str(
         h ^= *fresh1 as ::core::ffi::c_ulong;
     }
     return h;
+    }
 }
 fn xdebug_hash_num(
     mut key: ::core::ffi::c_ulong,
@@ -54,10 +56,11 @@ fn xdebug_hash_num(
     key ^= key >> 16 as ::core::ffi::c_int;
     return key;
 }
-unsafe fn hash_element_dtor(
+fn hash_element_dtor(
     mut u: *mut ::core::ffi::c_void,
     mut ele: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut e: *mut xdebug_hash_element = ele as *mut xdebug_hash_element;
     let mut h: *mut xdebug_hash = u as *mut xdebug_hash;
     if (*e).key.type_0 == XDEBUG_HASH_KEY_IS_STRING {
@@ -68,6 +71,7 @@ unsafe fn hash_element_dtor(
     }
     free(e as *mut ::core::ffi::c_void);
     e = ::core::ptr::null_mut::<xdebug_hash_element>();
+    }
 }
 pub fn xdebug_hash_alloc(
     mut slots: ::core::ffi::c_int,
@@ -116,10 +120,11 @@ pub fn xdebug_hash_alloc_with_sort(
     return h;
     }
 }
-unsafe fn xdebug_hash_key_compare(
+fn xdebug_hash_key_compare(
     mut key1: *mut xdebug_hash_key,
     mut key2: *mut xdebug_hash_key,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*key1).type_0 == XDEBUG_HASH_KEY_IS_NUM {
         if (*key2).type_0 == XDEBUG_HASH_KEY_IS_STRING {
             return 0 as ::core::ffi::c_int;
@@ -144,6 +149,7 @@ unsafe fn xdebug_hash_key_compare(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_hash_add_or_update(

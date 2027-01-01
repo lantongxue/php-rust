@@ -270,11 +270,13 @@ use php_zend_helpers::zend_parse_arg_str;
 use php_zend_helpers::zend_parse_arg_string;
 
 #[inline]
-unsafe fn php_random_bytes_silent(
+fn php_random_bytes_silent(
     mut bytes: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> zend_result {
+    unsafe {
     return php_random_bytes(bytes, size, php_zend_type_core::value_is_nonzero(false_0));
+    }
 }
 static prev_tv: php_zend_helpers::SyncCell<timeval> = php_zend_helpers::SyncCell::new(timeval {
     tv_sec: 0 as __time_t,

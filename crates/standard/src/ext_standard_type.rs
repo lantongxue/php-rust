@@ -431,7 +431,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe fn zend_array_is_list(mut array: *const zend_array) -> bool {
+fn zend_array_is_list(mut array: *const zend_array) -> bool {
+    unsafe {
     let mut expected_idx: zend_ulong = 0 as zend_ulong;
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -564,6 +565,7 @@ unsafe fn zend_array_is_list(mut array: *const zend_array) -> bool {
         }
     }
     return true;
+    }
 }
 use php_zend_helpers::is_numeric_string_ex;
 
@@ -2120,11 +2122,12 @@ pub fn zif_strval(
     }
 }
 #[inline]
-unsafe fn php_is_type(
+fn php_is_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2276,6 +2279,7 @@ unsafe fn php_is_type(
             return;
         }
     };
+    }
 }
 pub fn zif_is_null(
     mut execute_data: *mut zend_execute_data,
@@ -2597,7 +2601,8 @@ pub fn zif_is_object(
     }
 }
 #[inline]
-unsafe fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut zval) {
+fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut zval) {
+    unsafe {
     let mut current_block_26: u64;
     match zval_get_type(arg) as ::core::ffi::c_int {
         IS_LONG => {
@@ -2648,6 +2653,7 @@ unsafe fn _zend_is_numeric(mut return_value: *mut zval, mut arg: *mut zval) {
             return;
         }
     };
+    }
 }
 pub fn zif_is_numeric(
     mut execute_data: *mut zend_execute_data,

@@ -388,7 +388,8 @@ pub fn xdebug_strrstr(
     return loc;
     }
 }
-unsafe fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
+fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
+    unsafe {
     let mut value: ::core::ffi::c_int = 0;
     let mut c: ::core::ffi::c_int = 0;
     c = *s.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int;
@@ -457,6 +458,7 @@ unsafe fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
             c - 'a' as i32 + 10 as ::core::ffi::c_int
         };
     return value;
+    }
 }
 pub fn xdebug_raw_url_decode(
     mut str: *mut ::core::ffi::c_char,
@@ -604,10 +606,11 @@ pub fn xdebug_path_from_url(
     return ret;
     }
 }
-unsafe fn xdebug_path_to_url(
+fn xdebug_path_to_url(
     mut fileurl: *const ::core::ffi::c_char,
     mut fileurl_len: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut l: ::core::ffi::c_int = 0;
     let mut i: ::core::ffi::c_int = 0;
     let mut new_len: ::core::ffi::c_int = 0;
@@ -701,6 +704,7 @@ unsafe fn xdebug_path_to_url(
     }
     free(encoded_fileurl as *mut ::core::ffi::c_void);
     return tmp;
+    }
 }
 pub fn xdebug_zstr_path_to_url(
     mut string: *mut zend_string,
@@ -719,12 +723,13 @@ pub fn xdebug_xdebug_str_path_to_url(
     return xdebug_path_to_url((*string).d, (*string).l);
     }
 }
-unsafe fn xdebug_open_file(
+fn xdebug_open_file(
     mut fname: *mut ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut extension: *const ::core::ffi::c_char,
     mut new_fname: *mut *mut ::core::ffi::c_char,
 ) -> *mut FILE {
+    unsafe {
     let mut fh: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut tmp_fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -745,13 +750,15 @@ unsafe fn xdebug_open_file(
         free(tmp_fname as *mut ::core::ffi::c_void);
     }
     return fh;
+    }
 }
-unsafe fn xdebug_open_file_with_random_ext(
+fn xdebug_open_file_with_random_ext(
     mut fname: *mut ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut extension: *const ::core::ffi::c_char,
     mut new_fname: *mut *mut ::core::ffi::c_char,
 ) -> *mut FILE {
+    unsafe {
     let mut fh: *mut FILE = ::core::ptr::null_mut::<FILE>();
     let mut tmp_fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -780,6 +787,7 @@ unsafe fn xdebug_open_file_with_random_ext(
         free(tmp_fname as *mut ::core::ffi::c_void);
     }
     return fh;
+    }
 }
 pub fn xdebug_fopen(
     mut fname: *mut ::core::ffi::c_char,

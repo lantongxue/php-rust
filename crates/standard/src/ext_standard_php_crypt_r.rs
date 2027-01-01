@@ -201,11 +201,12 @@ static itoa64: [::core::ffi::c_uchar; 65] = unsafe {
         [::core::ffi::c_uchar; 65],
     >(*b"./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\0")
 };
-unsafe fn to64(
+fn to64(
     mut s: *mut ::core::ffi::c_char,
     mut v: int32_t,
     mut n: ::core::ffi::c_int,
 ) {
+    unsafe {
     loop {
         n -= 1;
         if !(n >= 0 as ::core::ffi::c_int) {
@@ -216,6 +217,7 @@ unsafe fn to64(
         *fresh0 = itoa64[(v & 0x3f as int32_t) as usize] as ::core::ffi::c_char;
         v >>= 6 as ::core::ffi::c_int;
     };
+    }
 }
 pub fn php_md5_crypt_r(
     mut pw: *const ::core::ffi::c_char,

@@ -384,11 +384,12 @@ pub fn xdebug_filter_register_constants(
     );
     }
 }
-unsafe fn xdebug_filter_match_path_include(
+fn xdebug_filter_match_path_include(
     mut fse: *mut function_stack_entry,
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*fse).filename.is_null())
         && strncasecmp(
             filter,
@@ -400,12 +401,14 @@ unsafe fn xdebug_filter_match_path_include(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_filter_match_path_exclude(
+fn xdebug_filter_match_path_exclude(
     mut fse: *mut function_stack_entry,
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*fse).filename.is_null())
         && strncasecmp(
             filter,
@@ -417,12 +420,14 @@ unsafe fn xdebug_filter_match_path_exclude(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_filter_match_namespace_include(
+fn xdebug_filter_match_namespace_include(
     mut fse: *mut function_stack_entry,
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*fse).function.object_class.is_null())
         && *filter.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\0' as i32
@@ -443,12 +448,14 @@ unsafe fn xdebug_filter_match_namespace_include(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_filter_match_namespace_exclude(
+fn xdebug_filter_match_namespace_exclude(
     mut fse: *mut function_stack_entry,
     mut filtered_flag: *mut ::core::ffi::c_uchar,
     mut filter: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*fse).function.object_class.is_null())
         && *filter.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '\0' as i32
@@ -469,6 +476,7 @@ unsafe fn xdebug_filter_match_namespace_exclude(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_filter_run_internal(

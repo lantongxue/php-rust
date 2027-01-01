@@ -506,10 +506,11 @@ use php_zend_helpers::zend_string_release;
 use php_zend_helpers::zend_string_equals_cstr;
 
 #[inline(always)]
-unsafe fn zend_inline_hash_func(
+fn zend_inline_hash_func(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_ulong {
+    unsafe {
     let mut hash: zend_ulong = 5381 as zend_ulong;
     while len >= 8 as size_t {
         hash = hash
@@ -613,6 +614,7 @@ unsafe fn zend_inline_hash_func(
         hash = hash.wrapping_mul(33 as zend_ulong).wrapping_add(*str as zend_ulong);
     }
     return hash | 0x8000000000000000 as zend_ulong;
+    }
 }
 use php_zend_helpers::zend_array_release;
 
@@ -647,9 +649,10 @@ pub const XDEBUG_SHOW_FNAME_IGNORE_SCOPE: ::core::ffi::c_int = (1 as ::core::ffi
 pub const XDEBUG_SHOW_FNAME_ADD_FILE_NAME: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 #[inline]
-unsafe fn object_or_ancestor_is_internal(
+fn object_or_ancestor_is_internal(
     mut dzval: zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tmp_ce: *mut zend_class_entry = (*dzval.value.obj).ce
         as *mut zend_class_entry;
     loop {
@@ -662,10 +665,12 @@ unsafe fn object_or_ancestor_is_internal(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn object_with_missing_closure_variables(
+fn object_with_missing_closure_variables(
     mut dzval: zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tmp_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut closure: *mut xdebug_zend_closure_copy =
         ::core::ptr::null_mut::<xdebug_zend_closure_copy>();
@@ -698,6 +703,7 @@ unsafe fn object_with_missing_closure_variables(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn xdebug_objdebug_pp(
     mut zval_pp: *mut *mut zval,
@@ -777,7 +783,8 @@ pub const XF_ST_STATIC_ROOT: ::core::ffi::c_int = 4;
 pub const XF_ST_STATIC_PROPERTY: ::core::ffi::c_int = 5;
 pub const XF_ST_ESCAPED_OBJ_PROPERTY: ::core::ffi::c_int = 6;
 #[inline]
-unsafe fn fetch_ht_from_zval(mut z: *mut zval) -> *mut HashTable {
+fn fetch_ht_from_zval(mut z: *mut zval) -> *mut HashTable {
+    unsafe {
     match zval_get_type(z) as ::core::ffi::c_int {
         IS_ARRAY => return (*z).value.arr as *mut HashTable,
         IS_OBJECT => {
@@ -788,13 +795,15 @@ unsafe fn fetch_ht_from_zval(mut z: *mut zval) -> *mut HashTable {
         _ => {}
     }
     return ::core::ptr::null_mut::<HashTable>();
+    }
 }
 #[inline]
-unsafe fn fetch_classname_from_zval(
+fn fetch_classname_from_zval(
     mut z: *mut zval,
     mut length: *mut ::core::ffi::c_int,
     mut ce: *mut *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zval_get_type(z) as ::core::ffi::c_int == IS_INDIRECT {
         z = (*z).value.zv as *mut zval;
@@ -811,13 +820,15 @@ unsafe fn fetch_classname_from_zval(
     *ce = (*(*z).value.obj).ce as *mut zend_class_entry;
     *length = (*class_name).len as ::core::ffi::c_int;
     return _estrdup(&raw mut (*class_name).val as *mut ::core::ffi::c_char);
+    }
 }
-unsafe fn prepare_search_key(
+fn prepare_search_key(
     mut name: *mut ::core::ffi::c_char,
     mut name_length: *mut ::core::ffi::c_uint,
     mut prefix: *const ::core::ffi::c_char,
     mut prefix_length: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut element: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -857,6 +868,7 @@ unsafe fn prepare_search_key(
     );
     *name_length = (*name_length).wrapping_add(extra_length as ::core::ffi::c_uint);
     return element;
+    }
 }
 pub fn replace_star_by_null(
     mut name: *const ::core::ffi::c_char,
@@ -876,17 +888,19 @@ pub fn replace_star_by_null(
     }
 }
 #[inline]
-unsafe fn get_spl_storage(
+fn get_spl_storage(
     mut parent: *mut zval,
     mut properties: *mut *mut HashTable,
     mut prop_name: *const ::core::ffi::c_char,
     mut prop_name_len: ::core::ffi::c_int,
 ) -> *mut zval {
+    unsafe {
     *properties = zend_get_properties_for(parent as *mut zval, ZEND_PROP_PURPOSE_DEBUG);
     return zend_hash_str_find(*properties, prop_name, prop_name_len as size_t)
         as *mut zval;
+    }
 }
-unsafe fn handle_spl_classes(
+fn handle_spl_classes(
     mut class_name: *const ::core::ffi::c_char,
     mut class_name_len: ::core::ffi::c_int,
     mut prop_name: *const ::core::ffi::c_char,
@@ -896,6 +910,7 @@ unsafe fn handle_spl_classes(
     mut myht: *mut *mut HashTable,
     mut tmp_retval: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     if strncmp(
         prop_name,
@@ -1014,8 +1029,9 @@ unsafe fn handle_spl_classes(
         zend_array_release(*myht);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn fetch_zval_from_symbol_table(
+fn fetch_zval_from_symbol_table(
     mut value_in: *mut zval,
     mut name: *mut ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_uint,
@@ -1024,6 +1040,7 @@ unsafe fn fetch_zval_from_symbol_table(
     mut ccnl: ::core::ffi::c_int,
     mut cce: *mut zend_class_entry,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut element: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1620,9 +1637,11 @@ unsafe fn fetch_zval_from_symbol_table(
     let mut _t_12: uint32_t = (*_z2_12).u1.type_info;
     (*_z1_12).value.counted = _gc_12;
     (*_z1_12).u1.type_info = _t_12;
+    }
 }
 #[inline]
-unsafe fn is_objectish(mut value: *mut zval) -> ::core::ffi::c_int {
+fn is_objectish(mut value: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     match zval_get_type(value) as ::core::ffi::c_int {
         IS_OBJECT => return 1 as ::core::ffi::c_int,
         IS_INDIRECT => {
@@ -1640,6 +1659,7 @@ unsafe fn is_objectish(mut value: *mut zval) -> ::core::ffi::c_int {
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn xdebug_get_php_symbol(
     mut retval: *mut zval,
@@ -2047,10 +2067,11 @@ pub fn xdebug_get_php_symbol(
     }
     }
 }
-unsafe fn xdebug_get_property_info_for_slot(
+fn xdebug_get_property_info_for_slot(
     mut obj: *mut zend_object,
     mut val: *mut zval,
 ) -> *mut zend_property_info {
+    unsafe {
     let mut table: *mut *mut zend_property_info = (*(*obj).ce).properties_info_table
         as *mut *mut zend_property_info;
     let mut prop_num: intptr_t = val
@@ -2061,11 +2082,13 @@ unsafe fn xdebug_get_property_info_for_slot(
         return ::core::ptr::null_mut::<zend_property_info>();
     }
     return *table.offset(prop_num as isize);
+    }
 }
-unsafe fn xdebug_get_typed_property_info_for_slot(
+fn xdebug_get_typed_property_info_for_slot(
     mut obj: *mut zend_object,
     mut val: *mut zval,
 ) -> *mut zend_property_info {
+    unsafe {
     let mut prop_info: *mut zend_property_info = xdebug_get_property_info_for_slot(
         obj,
         val,
@@ -2076,6 +2099,7 @@ unsafe fn xdebug_get_typed_property_info_for_slot(
         return prop_info;
     }
     return ::core::ptr::null_mut::<zend_property_info>();
+    }
 }
 pub fn xdebug_get_property_type(
     mut object: *mut zval,
@@ -2806,9 +2830,10 @@ pub fn xdebug_xmlize(
     return new_string;
     }
 }
-unsafe fn xdebug_create_doc_link(
+fn xdebug_create_doc_link(
     mut f: xdebug_func,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut tmp_target: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2868,6 +2893,7 @@ unsafe fn xdebug_create_doc_link(
     );
     free(tmp_target as *mut ::core::ffi::c_void);
     return retval;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_show_fname(

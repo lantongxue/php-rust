@@ -243,7 +243,7 @@ pub const XDEBUG_INT_FMT: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"%
 pub const XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO: ::core::ffi::c_int = 0x1
     as ::core::ffi::c_int;
 pub const XDEBUG_VAR_ATTR_TEXT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn xdebug_array_element_export(
+fn xdebug_array_element_export(
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
     mut hash_key: *mut zend_string,
@@ -252,6 +252,7 @@ unsafe fn xdebug_array_element_export(
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zv: *mut *mut zval = &raw mut zv_nptr;
     if (*(*options).runtime.offset(level as isize)).current_element_nr
         >= (*(*options).runtime.offset(level as isize)).start_element_nr
@@ -312,8 +313,9 @@ unsafe fn xdebug_array_element_export(
     let ref mut fresh1 = (*(*options).runtime.offset(level as isize)).current_element_nr;
     *fresh1 += 1;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_object_element_export(
+fn xdebug_object_element_export(
     mut object: *mut zval,
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
@@ -324,6 +326,7 @@ unsafe fn xdebug_object_element_export(
     mut options: *mut xdebug_var_export_options,
     mut class_name: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zv: *mut *mut zval = &raw mut zv_nptr;
     if (*(*options).runtime.offset(level as isize)).current_element_nr
         >= (*(*options).runtime.offset(level as isize)).start_element_nr
@@ -428,6 +431,7 @@ unsafe fn xdebug_object_element_export(
     let ref mut fresh0 = (*(*options).runtime.offset(level as isize)).current_element_nr;
     *fresh0 += 1;
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn xdebug_var_export_line(
     mut struc: *mut *mut zval,

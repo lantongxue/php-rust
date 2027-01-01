@@ -397,9 +397,10 @@ pub const XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM: ::core::ffi::c_int = 0x20
     as ::core::ffi::c_int;
 pub const XDEBUG_MODE_TRACING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 5 as ::core::ffi::c_int;
-unsafe fn xdebug_select_trace_handler(
+fn xdebug_select_trace_handler(
     mut options: ::core::ffi::c_int,
 ) -> *mut xdebug_trace_handler_t {
+    unsafe {
     let mut tmp: *mut xdebug_trace_handler_t = ::core::ptr::null_mut::<
         xdebug_trace_handler_t,
     >();
@@ -453,6 +454,7 @@ unsafe fn xdebug_select_trace_handler(
         );
     }
     return tmp;
+    }
 }
 pub fn xdebug_trace_open_file(
     mut requested_filename: *mut ::core::ffi::c_char,
@@ -523,11 +525,12 @@ pub fn xdebug_trace_open_file(
     return file;
     }
 }
-unsafe fn xdebug_start_trace(
+fn xdebug_start_trace(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if !(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -560,8 +563,10 @@ unsafe fn xdebug_start_trace(
                 "non-null function pointer",
             )((*xdebug_globals.as_ptr()).globals.tracing.trace_context),
     );
+    }
 }
-unsafe fn xdebug_stop_trace() {
+fn xdebug_stop_trace() {
+    unsafe {
     if (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         return;
     }
@@ -578,6 +583,7 @@ unsafe fn xdebug_stop_trace() {
             "non-null function pointer",
         )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
     (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
+    }
 }
 pub fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
     unsafe {
@@ -758,12 +764,13 @@ fn get_assign_operation(
         _ => return b"\0" as *const u8 as *const ::core::ffi::c_char,
     };
 }
-unsafe fn xdebug_is_static_call(
+fn xdebug_is_static_call(
     mut first_opcode: *const zend_op,
     mut cur_opcode: *const zend_op,
     mut prev_opcode: *const zend_op,
     mut found_opcode: *mut *const zend_op,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut opcode_ptr: *const zend_op = ::core::ptr::null::<zend_op>();
     opcode_ptr = cur_opcode;
     if (*opcode_ptr).opcode as ::core::ffi::c_int == ZEND_ASSIGN_STATIC_PROP
@@ -792,12 +799,14 @@ unsafe fn xdebug_is_static_call(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_find_referenced_opline(
+fn xdebug_find_referenced_opline(
     mut execute_data: *mut zend_execute_data,
     mut cur_opcode: *const zend_op,
     mut op1_or_op2: ::core::ffi::c_int,
 ) -> *const zend_op {
+    unsafe {
     let mut variable_number: size_t = 0;
     let mut scan_opcode: *const zend_op = ::core::ptr::null::<zend_op>();
     let mut found: ::core::ffi::c_int = 0;
@@ -828,6 +837,7 @@ unsafe fn xdebug_find_referenced_opline(
         }
     }
     return scan_opcode;
+    }
 }
 fn is_fetch_op(op: &zend_op) -> ::core::ffi::c_int {
     return ((*op).opcode as ::core::ffi::c_int == ZEND_FETCH_DIM_W
@@ -837,10 +847,11 @@ fn is_fetch_op(op: &zend_op) -> ::core::ffi::c_int {
         || (*op).opcode as ::core::ffi::c_int == ZEND_FETCH_W
         || (*op).opcode as ::core::ffi::c_int == ZEND_FETCH_RW) as ::core::ffi::c_int;
 }
-unsafe fn xdebug_find_var_name(
+fn xdebug_find_var_name(
     mut execute_data: *mut zend_execute_data,
     mut cur_opcode: *const zend_op,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut next_opcode: *const zend_op = ::core::ptr::null::<zend_op>();
     let mut prev_opcode: *const zend_op = ::core::ptr::null::<zend_op>();
     let mut opcode_ptr: *const zend_op = ::core::ptr::null::<zend_op>();
@@ -1249,11 +1260,13 @@ unsafe fn xdebug_find_var_name(
     free((*options).runtime as *mut ::core::ffi::c_void);
     free(options as *mut ::core::ffi::c_void);
     return name.d;
+    }
 }
-unsafe fn xdebug_common_assign_dim_handler(
+fn xdebug_common_assign_dim_handler(
     mut op: *const ::core::ffi::c_char,
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1508,6 +1521,7 @@ unsafe fn xdebug_common_assign_dim_handler(
         (*cur_opcode).opcode as ::core::ffi::c_int,
         execute_data,
     );
+    }
 }
 pub fn xdebug_assign_handler(
     mut execute_data: *mut zend_execute_data,

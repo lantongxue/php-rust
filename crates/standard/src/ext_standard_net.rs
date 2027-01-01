@@ -355,7 +355,7 @@ pub fn php_inet_ntop(mut addr: *const sockaddr) -> *mut zend_string {
     return ::core::ptr::null_mut::<zend_string>();
     }
 }
-unsafe fn iface_append_unicast(
+fn iface_append_unicast(
     mut unicast: *mut zval,
     mut flags: zend_long,
     mut addr: *mut sockaddr,
@@ -363,6 +363,7 @@ unsafe fn iface_append_unicast(
     mut broadcast: *mut sockaddr,
     mut ptp: *mut sockaddr,
 ) {
+    unsafe {
     let mut host: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut u: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -426,6 +427,7 @@ unsafe fn iface_append_unicast(
         );
     }
     add_next_index_zval(unicast, &raw mut u);
+    }
 }
 pub fn zif_net_get_interfaces(
     mut execute_data: *mut zend_execute_data,

@@ -38,10 +38,11 @@ use crate::ext_xdebug_base_base::xdebug_vector_pop as xdebug_vector_pop;
 use php_zend_helpers::xdebug_vector_element_get;
 
 #[inline]
-unsafe fn xdebug_vector_alloc(
+fn xdebug_vector_alloc(
     mut element_size: size_t,
     mut dtor: xdebug_vector_dtor,
 ) -> *mut xdebug_vector {
+    unsafe {
     let mut tmp: *mut xdebug_vector = ::core::ptr::null_mut::<xdebug_vector>();
     tmp = malloc(::core::mem::size_of::<xdebug_vector>() as size_t)
         as *mut xdebug_vector;
@@ -51,6 +52,7 @@ unsafe fn xdebug_vector_alloc(
     (*tmp).dtor = dtor;
     (*tmp).element_size = element_size;
     return tmp;
+    }
 }
 use crate::ext_xdebug_base_base::xdebug_vector_destroy as xdebug_vector_destroy;
 pub const XDEBUG_PATH_MAP_TYPE_UNKNOWN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -59,7 +61,7 @@ pub const XDEBUG_PATH_MAP_TYPE_FILE: ::core::ffi::c_int = 2;
 pub const XDEBUG_PATH_MAP_TYPE_LINES: ::core::ffi::c_int = 0x3 as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const XDEBUG_PATH_MAP_FLAGS_SKIP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
-unsafe fn do_local_binary_search(
+fn do_local_binary_search(
     mut line_ranges: *mut xdebug_vector,
     mut low: ::core::ffi::c_int,
     mut high: ::core::ffi::c_int,
@@ -67,6 +69,7 @@ unsafe fn do_local_binary_search(
     mut local_path: *mut *mut xdebug_str,
     mut local_line: *mut size_t,
 ) -> bool {
+    unsafe {
     while low <= high {
         let mut mid: ::core::ffi::c_int = low + (high - low) / 2 as ::core::ffi::c_int;
         let mut ptr: *mut xdebug_path_map_range = xdebug_vector_element_get(
@@ -105,13 +108,15 @@ unsafe fn do_local_binary_search(
         }
     }
     return false_0 != 0;
+    }
 }
-unsafe fn find_local_line_number_from_ranges(
+fn find_local_line_number_from_ranges(
     mut remote_line: size_t,
     mut line_ranges: *mut xdebug_vector,
     mut local_path: *mut *mut xdebug_str,
     mut local_line: *mut size_t,
 ) -> bool {
+    unsafe {
     return do_local_binary_search(
         line_ranges,
         0 as ::core::ffi::c_int,
@@ -120,6 +125,7 @@ unsafe fn find_local_line_number_from_ranges(
         local_path,
         local_line,
     );
+    }
 }
 pub fn remote_to_local(
     mut maps: *mut xdebug_path_maps,
@@ -247,7 +253,7 @@ pub fn remote_to_local(
     return XDEBUG_PATH_MAP_FLAGS_SKIP;
     }
 }
-unsafe fn do_remote_binary_search(
+fn do_remote_binary_search(
     mut line_ranges: *mut xdebug_vector,
     mut low: ::core::ffi::c_int,
     mut high: ::core::ffi::c_int,
@@ -255,6 +261,7 @@ unsafe fn do_remote_binary_search(
     mut remote_path: *mut *mut xdebug_str,
     mut remote_line: *mut size_t,
 ) -> bool {
+    unsafe {
     while low <= high {
         let mut mid: ::core::ffi::c_int = low + (high - low) / 2 as ::core::ffi::c_int;
         let mut ptr: *mut xdebug_path_map_range = xdebug_vector_element_get(
@@ -293,13 +300,15 @@ unsafe fn do_remote_binary_search(
         }
     }
     return false_0 != 0;
+    }
 }
-unsafe fn find_remote_line_number_from_ranges(
+fn find_remote_line_number_from_ranges(
     mut local_line: size_t,
     mut line_ranges: *mut xdebug_vector,
     mut remote_path: *mut *mut xdebug_str,
     mut remote_line: *mut size_t,
 ) -> bool {
+    unsafe {
     return do_remote_binary_search(
         line_ranges,
         0 as ::core::ffi::c_int,
@@ -308,6 +317,7 @@ unsafe fn find_remote_line_number_from_ranges(
         remote_path,
         remote_line,
     );
+    }
 }
 pub fn local_to_remote(
     mut maps: *mut xdebug_path_maps,

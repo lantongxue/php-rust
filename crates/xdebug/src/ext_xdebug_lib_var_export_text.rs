@@ -252,7 +252,7 @@ use crate::ext_xdebug_lib_var_export_html::zend_enum_fetch_case_value as zend_en
 pub const XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO: ::core::ffi::c_int = 0x1
     as ::core::ffi::c_int;
 pub const XDEBUG_VAR_ATTR_TEXT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe fn xdebug_array_element_export_text_ansi(
+fn xdebug_array_element_export_text_ansi(
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
     mut hash_key: *mut zend_string,
@@ -262,6 +262,7 @@ unsafe fn xdebug_array_element_export_text_ansi(
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zv: *mut *mut zval = &raw mut zv_nptr;
     if (*(*options).runtime.offset(level as isize)).current_element_nr
         >= (*(*options).runtime.offset(level as isize)).start_element_nr
@@ -351,8 +352,9 @@ unsafe fn xdebug_array_element_export_text_ansi(
     let ref mut fresh1 = (*(*options).runtime.offset(level as isize)).current_element_nr;
     *fresh1 += 1;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_object_element_export_text_ansi(
+fn xdebug_object_element_export_text_ansi(
     mut object: *mut zval,
     mut zv_nptr: *mut zval,
     mut index_key: zend_ulong,
@@ -363,6 +365,7 @@ unsafe fn xdebug_object_element_export_text_ansi(
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zv: *mut *mut zval = &raw mut zv_nptr;
     if (*(*options).runtime.offset(level as isize)).current_element_nr
         >= (*(*options).runtime.offset(level as isize)).start_element_nr
@@ -510,8 +513,9 @@ unsafe fn xdebug_object_element_export_text_ansi(
     let ref mut fresh0 = (*(*options).runtime.offset(level as isize)).current_element_nr;
     *fresh0 += 1;
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn xdebug_var_export_text_ansi(
+fn xdebug_var_export_text_ansi(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,
     mut mode: ::core::ffi::c_int,
@@ -519,6 +523,7 @@ unsafe fn xdebug_var_export_text_ansi(
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
 ) {
+    unsafe {
     let mut myht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut tmp_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1262,6 +1267,7 @@ unsafe fn xdebug_var_export_text_ansi(
         }
     }
     xdebug_str_addc(str, '\n' as i32 as ::core::ffi::c_char);
+    }
 }
 pub fn xdebug_get_zval_value_text_ansi(
     mut val: *mut zval,

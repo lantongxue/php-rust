@@ -572,11 +572,12 @@ pub static xdebug_channel_name: php_zend_helpers::SyncStatic<[*const ::core::ffi
     b"[Path Mapping] \0" as *const u8 as *const ::core::ffi::c_char,
 ]);
 #[inline]
-unsafe fn xdebug_internal_log(
+fn xdebug_internal_log(
     mut channel: ::core::ffi::c_int,
     mut log_level: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pid: zend_ulong = 0;
     if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.library.log_file.is_null()) {
         return 0 as ::core::ffi::c_int;
@@ -612,14 +613,16 @@ unsafe fn xdebug_internal_log(
     );
     fflush((*xdebug_globals.as_ptr()).globals.library.log_file);
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[inline]
-unsafe fn xdebug_diagnostic_log(
+fn xdebug_diagnostic_log(
     mut channel: ::core::ffi::c_int,
     mut log_level: ::core::ffi::c_int,
     mut error_code: *const ::core::ffi::c_char,
     mut message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer.is_null()) || log_level > XLOG_WARN
     {
         return;
@@ -728,14 +731,16 @@ unsafe fn xdebug_diagnostic_log(
         (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
         '\n' as i32 as ::core::ffi::c_char,
     );
+    }
 }
 #[inline]
-unsafe fn xdebug_php_log(
+fn xdebug_php_log(
     mut channel: ::core::ffi::c_int,
     mut log_level: ::core::ffi::c_int,
     mut error_code: *const ::core::ffi::c_char,
     mut message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut formatted_message: xdebug_str = xdebug_str {
         l: 0 as size_t,
         a: 0 as size_t,
@@ -795,6 +800,7 @@ unsafe fn xdebug_php_log(
     }
     php_log_err_with_severity(formatted_message.d, LOG_NOTICE);
     xdebug_str_destroy(&raw mut formatted_message);
+    }
 }
 pub unsafe extern "C" fn xdebug_log_ex(
     mut channel: ::core::ffi::c_int,
@@ -826,11 +832,12 @@ pub unsafe extern "C" fn xdebug_log_ex(
     }
     xdebug_str_destroy(&raw mut message);
 }
-unsafe fn log_filename_not_opened(
+fn log_filename_not_opened(
     mut channel: ::core::ffi::c_int,
     mut directory: *const ::core::ffi::c_char,
     mut filename: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut full_filename: xdebug_str = xdebug_str {
         l: 0 as size_t,
         a: 0 as size_t,
@@ -858,6 +865,7 @@ unsafe fn log_filename_not_opened(
         full_filename.d,
     );
     xdebug_str_destroy(&raw mut full_filename);
+    }
 }
 pub fn xdebug_log_diagnose_permissions(
     mut channel: ::core::ffi::c_int,
@@ -935,7 +943,8 @@ unsafe extern "C" fn xdebug_info_printf(
     _efree(buf as *mut ::core::ffi::c_void);
     return written as ::core::ffi::c_int;
 }
-unsafe fn print_logo() {
+fn print_logo() {
+    unsafe {
     if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         let mut __str: *const ::core::ffi::c_char = b"<tr><td colspan=\"2\" class=\"l\">\0"
             as *const u8 as *const ::core::ffi::c_char;
@@ -951,12 +960,14 @@ unsafe fn print_logo() {
             as *const u8 as *const ::core::ffi::c_char;
         php_output_write(__str_2, strlen(__str_2));
     };
+    }
 }
-unsafe fn print_feature_row(
+fn print_feature_row(
     mut name: *const ::core::ffi::c_char,
     mut flag: ::core::ffi::c_int,
     mut doc_name: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         let mut __str: *const ::core::ffi::c_char = b"<tr>\0" as *const u8
             as *const ::core::ffi::c_char;
@@ -1008,6 +1019,7 @@ unsafe fn print_feature_row(
             },
         );
     };
+    }
 }
 pub fn xdebug_print_info() {
     unsafe {
@@ -1156,7 +1168,8 @@ pub fn xdebug_print_info() {
     php_info_print_table_end();
     }
 }
-unsafe fn xdebug_print_php_section() {
+fn xdebug_print_php_section() {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_colspan_header(
         2 as ::core::ffi::c_int,
@@ -1227,11 +1240,13 @@ unsafe fn xdebug_print_php_section() {
         },
     );
     php_info_print_table_end();
+    }
 }
-unsafe fn php_ini_displayer_cb(
+fn php_ini_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     if (*ini_entry).displayer.is_some() {
         (*ini_entry).displayer.expect("non-null function pointer")(ini_entry, type_0);
     } else {
@@ -1292,10 +1307,12 @@ unsafe fn php_ini_displayer_cb(
             php_output_write(display_string, display_string_length);
         }
     };
+    }
 }
-unsafe fn if_overridden_xdebug_mode(
+fn if_overridden_xdebug_mode(
     mut name: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if strcmp(b"xdebug.mode\0" as *const u8 as *const ::core::ffi::c_char, name)
         == 0 as ::core::ffi::c_int
         && php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.library.mode_from_environment)
@@ -1303,26 +1320,32 @@ unsafe fn if_overridden_xdebug_mode(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn is_using_private_tmp_directory(
+fn is_using_private_tmp_directory(
     mut file_name: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(file_name.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     return (php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.private_tmp.is_null())
         && strstr(file_name, b"/tmp\0" as *const u8 as *const ::core::ffi::c_char)
             == file_name) as ::core::ffi::c_int;
+    }
 }
-unsafe fn private_tmp_directory(
+fn private_tmp_directory(
     mut file_name: *mut ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if is_using_private_tmp_directory(file_name) != 0 {
         return (*xdebug_globals.as_ptr()).globals.base.private_tmp;
     }
     return b"\0" as *const u8 as *const ::core::ffi::c_char;
+    }
 }
-unsafe fn xdebug_print_settings() {
+fn xdebug_print_settings() {
+    unsafe {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<
         zend_module_entry,
     >();
@@ -1505,8 +1528,10 @@ unsafe fn xdebug_print_settings() {
         _count = _count.wrapping_sub(1);
     }
     php_info_print_table_end();
+    }
 }
-unsafe fn print_html_header() {
+fn print_html_header() {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*sapi_module.as_ptr()).phpinfo_as_text) {
         return;
     }
@@ -1606,8 +1631,10 @@ unsafe fn print_html_header() {
     let mut __str_30: *const ::core::ffi::c_char = b"<body><div class=\"center\">\n\0"
         as *const u8 as *const ::core::ffi::c_char;
     php_output_write(__str_30, strlen(__str_30));
+    }
 }
-unsafe fn print_html_footer() {
+fn print_html_footer() {
+    unsafe {
     if php_zend_type_core::value_is_nonzero((*sapi_module.as_ptr()).phpinfo_as_text) {
         return;
     }
@@ -1615,8 +1642,10 @@ unsafe fn print_html_footer() {
         b"</div></body></html>\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"</div></body></html>\0" as *const u8 as *const ::core::ffi::c_char),
     );
+    }
 }
-unsafe fn print_diagnostic_log() {
+fn print_diagnostic_log() {
+    unsafe {
     php_info_print_table_start();
     if php_zend_type_core::value_is_zero((*sapi_module.as_ptr()).phpinfo_as_text) {
         php_info_print_table_colspan_header(
@@ -1653,8 +1682,10 @@ unsafe fn print_diagnostic_log() {
         php_output_write(__str_1, strlen(__str_1));
     }
     php_info_print_table_end();
+    }
 }
-unsafe fn print_profile_information() {
+fn print_profile_information() {
+    unsafe {
     let mut file_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1715,8 +1746,10 @@ unsafe fn print_profile_information() {
         }
     }
     php_info_print_table_end();
+    }
 }
-unsafe fn print_step_debug_information() {
+fn print_step_debug_information() {
+    unsafe {
     let mut is_active: ::core::ffi::c_int = 0;
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
@@ -2019,8 +2052,10 @@ unsafe fn print_step_debug_information() {
         }
     }
     php_info_print_table_end();
+    }
 }
-unsafe fn print_trace_information() {
+fn print_trace_information() {
+    unsafe {
     let mut file_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2080,8 +2115,10 @@ unsafe fn print_trace_information() {
         }
     }
     php_info_print_table_end();
+    }
 }
-unsafe fn xdebug_display_all_info() {
+fn xdebug_display_all_info() {
+    unsafe {
     print_html_header();
     xdebug_print_info();
     print_diagnostic_log();
@@ -2091,11 +2128,13 @@ unsafe fn xdebug_display_all_info() {
     xdebug_print_php_section();
     xdebug_print_settings();
     print_html_footer();
+    }
 }
-unsafe fn info_modes_set(
+fn info_modes_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut __arr: *mut zend_array = if false {
         if 6 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -2186,11 +2225,13 @@ unsafe fn info_modes_set(
             5 as size_t,
         );
     }
+    }
 }
-unsafe fn info_extension_flags_set(
+fn info_extension_flags_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut __arr: *mut zend_array = if false {
         if 1 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
             _zend_new_array_0() as *mut zend_array
@@ -2219,6 +2260,7 @@ unsafe fn info_extension_flags_set(
             b"tsc\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"tsc\0" as *const u8 as *const ::core::ffi::c_char),
         );
+    }
     }
 }
 pub fn zif_xdebug_info(

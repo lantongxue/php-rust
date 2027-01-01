@@ -196,10 +196,11 @@ pub const INET6_ADDRSTRLEN: ::core::ffi::c_int = 46 as ::core::ffi::c_int;
 
 
 
-unsafe fn get_gateway_and_iface(
+fn get_gateway_and_iface(
     mut addr: *mut in_addr_t,
     mut interface: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut destination: ::core::ffi::c_long = 0;
     let mut gateway: ::core::ffi::c_long = 0;
     let mut iface: [::core::ffi::c_char; 16] = [0; 16];
@@ -249,6 +250,7 @@ unsafe fn get_gateway_and_iface(
         fclose(file);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
     unsafe {
