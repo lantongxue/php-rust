@@ -1498,19 +1498,17 @@ fn pdo_mysql_last_insert_id(
     mut dbh: *mut pdo_dbh_t,
     mut name: *const zend_string,
 ) -> *mut zend_string {
-    unsafe {
-    let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
+    let mut H: *mut pdo_mysql_db_handle = php_zend_helpers::ptr_mut(dbh).driver_data as *mut pdo_mysql_db_handle;
     PDO_DBG_ENTER(
         b"pdo_mysql_last_insert_id\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    return zend_u64_to_str((*(*(*(*H).server).data).m)
+    return zend_u64_to_str(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(H).server).data).m)
         .get_last_insert_id
         .expect("non-null function pointer")(
-        (*(*H).server).data
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(H).server).data
     ));
     }
-}
 fn mysql_handle_quoter(
     mut dbh: *mut pdo_dbh_t,
     mut unquoted: *const zend_string,
@@ -2038,19 +2036,17 @@ fn pdo_mysql_request_shutdown(mut dbh: *mut pdo_dbh_t) {
     }
 }
 fn pdo_mysql_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
-    unsafe {
-    let mut H: *mut pdo_mysql_db_handle = (*dbh).driver_data as *mut pdo_mysql_db_handle;
+    let mut H: *mut pdo_mysql_db_handle = php_zend_helpers::ptr_mut(dbh).driver_data as *mut pdo_mysql_db_handle;
     PDO_DBG_ENTER(
         b"pdo_mysql_in_transaction\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    return (*(*(*(*H).server).data).m)
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(H).server).data).m)
         .get_server_status
-        .expect("non-null function pointer")((*(*H).server).data)
+        .expect("non-null function pointer")(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(H).server).data)
         & 1 as ::core::ffi::c_uint
         != 0 as ::core::ffi::c_uint;
     }
-}
 static mysql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(mysql_handle_closer),

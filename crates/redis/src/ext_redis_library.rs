@@ -12335,16 +12335,14 @@ fn redisTrySetAuthArg(
     mut dst: *mut *mut zend_string,
     mut zsrc: *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if zval_get_type(zsrc) as ::core::ffi::c_int == IS_NULL
         || zval_get_type(zsrc) as ::core::ffi::c_int == IS_FALSE
     {
         return FAILURE as ::core::ffi::c_int;
     }
-    *dst = zval_get_string(zsrc as *mut zval);
+    php_zend_helpers::ptr_write(dst, zval_get_string(zsrc as *mut zval));
     return SUCCESS as ::core::ffi::c_int;
     }
-}
 pub fn redis_extract_auth_info(
     mut ztest: *mut zval,
     mut user: *mut *mut zend_string,

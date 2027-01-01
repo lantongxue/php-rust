@@ -1438,13 +1438,11 @@ pub fn zoi_with_current_get_gc(
     table: *mut *mut zval,
     n: *mut i32,
 ) -> *mut zend_array {
-    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
-    *table = &raw mut (*zoi).wrapping_obj;
-    *n = 1;
+    php_zend_helpers::ptr_write(table, &raw mut php_zend_helpers::ptr_mut(zoi).wrapping_obj);
+    php_zend_helpers::ptr_write(n, 1);
     ::core::ptr::null_mut()
     }
-}
 
 pub use crate::ext_intl_stage5_calendar::cal_fetch_no_reset as iterator_fetch_no_check;
 
@@ -1550,22 +1548,20 @@ extern "C" fn intliterator_get_gc(
     table: *mut *mut zval,
     n: *mut i32,
 ) -> *mut zend_array {
-    unsafe {
-    let ii = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
-    if php_zend_type_core::ptr_is_absent((*ii).handle.is_null()) {
-        *table = ::core::ptr::null_mut();
-        *n = 0;
+    let ii = (object as *mut u8).wrapping_sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(ii).handle.is_null()) {
+        php_zend_helpers::ptr_write(table, ::core::ptr::null_mut());
+        php_zend_helpers::ptr_write(n, 0);
         return ::core::ptr::null_mut();
     }
     // Delegate to the iterator's get_gc (wrapping object zval),
     // so the object<->iterator cycle is collectable.
     zoi_with_current_get_gc(
-        (*ii).handle as *mut zend_object_iterator_layout,
+        php_zend_helpers::ptr_mut(ii).handle as *mut zend_object_iterator_layout,
         table,
         n,
     )
     }
-}
 pub fn intliterator_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {

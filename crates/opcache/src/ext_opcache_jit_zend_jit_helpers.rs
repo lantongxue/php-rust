@@ -2885,13 +2885,11 @@ fn helpc_zend_dval_to_lval_silent(d: f64) -> zend_long {
 /// zend_string_forget_hash_val(zend_string.h:
 /// 136-140), static inline.
 fn helpc_zend_string_forget_hash_val(s: *mut zend_string) {
-    unsafe {
     helpc_zstr_set_h(s, 0);
     // GC_DEL_FLAGS(s, IS_STR_VALID_UTF8)
-    let type_info = (s as *mut u8).add(4) as *mut u32;
-    *type_info &= !HELPC_IS_STR_VALID_UTF8;
+    let type_info = (s as *mut u8).wrapping_add(4) as *mut u32;
+    *php_zend_helpers::ptr_mut(type_info) &= !HELPC_IS_STR_VALID_UTF8;
     }
-}
 
 /// zend_string_alloc(len, persistent=false)
 /// (zend_string.h:183-195 via falloc): _emalloc of

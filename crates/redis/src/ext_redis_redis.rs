@@ -2472,14 +2472,12 @@ fn redis_bless_scan_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
-    *table = &raw mut (*((object as *mut ::core::ffi::c_char)
-        .offset(-(72 as ::core::ffi::c_ulong as isize)) as *mut redisBlessScan))
-        .client;
-    *n = 1 as ::core::ffi::c_int;
-    return (*object).properties;
+    php_zend_helpers::ptr_write(table, &raw mut php_zend_helpers::ptr_mut(((object as *mut ::core::ffi::c_char)
+        .wrapping_offset(-(72 as ::core::ffi::c_ulong as isize)) as *mut redisBlessScan))
+        .client);
+    php_zend_helpers::ptr_write(n, 1 as ::core::ffi::c_int);
+    return php_zend_helpers::ptr_mut(object).properties;
     }
-}
 fn redis_bless_scan_register() {
     unsafe {
     redis_bless_scan_ce.set(register_class_RedisBlessScanIterator(zend_ce_iterator.get()));

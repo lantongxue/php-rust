@@ -4084,10 +4084,8 @@ fn bcmath_check_precision(
     }
 }
 fn php_long2num(mut num: *mut bc_num, mut lval: zend_long) {
-    unsafe {
-    *num = bc_long2num(lval);
+    php_zend_helpers::ptr_write(num, bc_long2num(lval));
     }
-}
 fn php_str2num_ex(
     mut num: *mut bc_num,
     mut str: *const zend_string,

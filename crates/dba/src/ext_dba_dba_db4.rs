@@ -2170,18 +2170,16 @@ pub fn dba_optimize_db4(mut info: *mut dba_info) -> zend_result {
 }
 #[no_mangle]
 pub fn dba_sync_db4(mut info: *mut dba_info) -> zend_result {
-    unsafe {
-    let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
-    return (if (*(*dba).dbp)
+    let mut dba: *mut dba_db4_data = php_zend_helpers::ptr_mut(info).dbf as *mut dba_db4_data;
+    return (if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(dba).dbp)
         .sync
-        .expect("non-null function pointer")((*dba).dbp, 0 as u_int32_t) != 0
+        .expect("non-null function pointer")(php_zend_helpers::ptr_mut(dba).dbp, 0 as u_int32_t) != 0
     {
         FAILURE as ::core::ffi::c_int
     } else {
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
     }
-}
 #[no_mangle]
 pub fn dba_info_db4(
     mut hnd: *const dba_handler,

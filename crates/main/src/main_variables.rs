@@ -9557,13 +9557,11 @@ pub fn php_default_input_filter(
     mut val_len: size_t,
     mut new_val_len: *mut size_t,
 ) -> ::core::ffi::c_uint {
-    unsafe {
     if php_zend_type_core::ptr_is_present(new_val_len.is_null()) {
-        *new_val_len = val_len;
+        php_zend_helpers::ptr_write(new_val_len, val_len);
     }
     return 1 as ::core::ffi::c_uint;
     }
-}
 pub fn php_default_treat_data(
     mut arg: ::core::ffi::c_int,
     mut str: *mut ::core::ffi::c_char,

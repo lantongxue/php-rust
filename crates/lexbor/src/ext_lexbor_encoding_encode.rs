@@ -268,22 +268,18 @@ pub fn lxb_encoding_encode_auto(
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
-    unsafe {
-    *cps = end;
+    php_zend_helpers::ptr_write(cps, end);
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_encode_undefined(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
-    unsafe {
-    *cps = end;
+    php_zend_helpers::ptr_write(cps, end);
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_encode_big5(
     mut ctx: *mut lxb_encoding_encode_t,
@@ -2414,11 +2410,9 @@ pub fn lxb_encoding_encode_replacement(
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
 ) -> lxb_status_t {
-    unsafe {
-    *cps = end;
+    php_zend_helpers::ptr_write(cps, end);
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_encode_windows_1250(
     mut ctx: *mut lxb_encoding_encode_t,
@@ -4429,11 +4423,9 @@ pub fn lxb_encoding_encode_replacement_single(
     mut end: *const lxb_char_t,
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
-    unsafe {
-    *data = (*data).offset(1);
+    php_zend_helpers::ptr_write(data, php_zend_helpers::ptr_mut(data).wrapping_offset(1));
     return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_encode_windows_1250_single(
     mut ctx: *mut lxb_encoding_encode_t,

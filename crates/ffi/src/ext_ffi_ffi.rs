@@ -15780,12 +15780,10 @@ fn zend_fake_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
-    *table = ::core::ptr::null_mut::<zval>();
-    *n = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_write(table, ::core::ptr::null_mut::<zval>());
+    php_zend_helpers::ptr_write(n, 0 as ::core::ffi::c_int);
     return ::core::ptr::null_mut::<HashTable>();
     }
-}
 fn zend_fake_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
@@ -24623,15 +24621,13 @@ pub extern "C" fn zend_ffi_expr_alignof_type(
     mut val: *mut zend_ffi_val,
     mut dcl: *mut zend_ffi_dcl,
 ) {
-    unsafe {
     zend_ffi_finalize_type(dcl);
-    (*val).kind = ZEND_FFI_VAL_UINT32;
-    (*val).c2rust_unnamed.u64_0 = (*(((*dcl).type_0 as uintptr_t
+    php_zend_helpers::ptr_mut(val).kind = ZEND_FFI_VAL_UINT32;
+    php_zend_helpers::ptr_mut(val).c2rust_unnamed.u64_0 = php_zend_helpers::ptr_mut(((php_zend_helpers::ptr_mut(dcl).type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type))
         .align as uint64_t;
-    zend_ffi_type_dtor((*dcl).type_0);
+    zend_ffi_type_dtor(php_zend_helpers::ptr_mut(dcl).type_0);
     }
-}
 #[no_mangle]
 pub extern "C" fn zend_ffi_val_number(
     mut val: *mut zend_ffi_val,

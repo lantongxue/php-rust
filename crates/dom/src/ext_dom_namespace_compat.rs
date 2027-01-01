@@ -824,12 +824,10 @@ fn php_dom_libxml_ns_mapper_store_and_normalize_parsed_ns(
 pub extern "C" fn php_dom_get_ns_mapper(
     mut object: *mut dom_object,
 ) -> *mut php_dom_libxml_ns_mapper {
-    unsafe {
-    return &raw mut (*(php_dom_get_private_data
+    return &raw mut php_zend_helpers::ptr_mut((php_dom_get_private_data
        )(object))
         .ns_mapper;
     }
-}
 pub fn php_dom_ns_compat_mark_attribute(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,

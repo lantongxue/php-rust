@@ -2425,12 +2425,10 @@ fn get_gc(
     mut gc_data: *mut *mut zval,
     mut gc_count: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
-    *gc_data = ::core::ptr::null_mut::<zval>();
-    *gc_count = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_write(gc_data, ::core::ptr::null_mut::<zval>());
+    php_zend_helpers::ptr_write(gc_count, 0 as ::core::ffi::c_int);
     return zend_std_get_properties(object);
     }
-}
 fn php_event_base_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {

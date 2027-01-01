@@ -5134,12 +5134,10 @@ fn date_object_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
-    *table = ::core::ptr::null_mut::<zval>();
-    *n = 0 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_write(table, ::core::ptr::null_mut::<zval>());
+    php_zend_helpers::ptr_write(n, 0 as ::core::ffi::c_int);
     return zend_std_get_properties(object);
     }
-}
 use self::date_object_get_gc as date_object_get_gc_timezone;
 fn date_create_tz_offset_str(mut offset: timelib_sll) -> *mut zend_string {
     unsafe {

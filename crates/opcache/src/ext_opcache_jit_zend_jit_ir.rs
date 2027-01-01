@@ -1804,12 +1804,11 @@ fn set_zend_jit_exit_num(v: u32) {
 }
 
 pub fn zend_jit_trace_allocate_exit_group(n: u32) -> *const c_void {
-    unsafe {
     let mut size: usize = 0;
     let mut code_buffer = ir_code_buffer {
         start: dasm_buf.get(),
         end: dasm_end.get(),
-        pos: *dasm_ptr.get(),
+        pos: php_zend_helpers::ptr_read(dasm_ptr.get()),
     };
 
     let entry = ir_emit_exitgroup(
@@ -1820,13 +1819,12 @@ pub fn zend_jit_trace_allocate_exit_group(n: u32) -> *const c_void {
         &raw mut size,
     );
 
-    *dasm_ptr.get() = code_buffer.pos;
+    php_zend_helpers::ptr_write(dasm_ptr.get(), code_buffer.pos);
 
     // HAVE_CAPSTONE is not defined in this build: no
     // disasm symbol registration (zend_jit_ir.c:16986-16995).
     entry
     }
-}
 
 pub fn zend_jit_trace_allocate_exit_point(n: u32) -> *const c_void {
     unsafe {
@@ -16497,11 +16495,9 @@ fn set_ssa_var_info_ce(info: *mut zend_ssa_var_info, ce: *mut c_void) {
     }
 }
 fn clear_ssa_var_info_is_instanceof(mut info: *mut zend_ssa_var_info) {
-    unsafe {
     let flags = (info as *mut u8).wrapping_add(SSA_VAR_INFO_FLAGS_OFFSET);
-    *flags &= !SSA_VAR_INFO_IS_INSTANCEOF_BIT;
+    *php_zend_helpers::ptr_mut(flags) &= !SSA_VAR_INFO_IS_INSTANCEOF_BIT;
     }
-}
 
 /// zend_check_arg_send_type (zend_compile.h:
 /// 1143-1153), static inline upstream, translated
@@ -34387,12 +34383,11 @@ pub fn zend_jit_trace_link_to_root(
     t: *mut zend_jit_trace_info,
     timeout_exit_addr: *const c_void,
 ) -> c_int {
-    unsafe {
     let link_addr: *const c_void;
 
     /* Skip prologue. */
     debug_assert!(zend_jit_trace_prologue_size.get() != usize::MAX);
-    link_addr = ((*t).code_start as *const u8).add(zend_jit_trace_prologue_size.get()) as *const c_void;
+    link_addr = (php_zend_helpers::ptr_mut(t).code_start as *const u8).wrapping_add(zend_jit_trace_prologue_size.get()) as *const c_void;
 
     if php_zend_type_core::ptr_is_present(timeout_exit_addr.is_null()) {
         zend_jit_check_timeout(jit, core::ptr::null(), timeout_exit_addr);
@@ -34403,7 +34398,6 @@ pub fn zend_jit_trace_link_to_root(
 
     1
     }
-}
 // ---- Round 593 (JIT zend_jit_ir chunk 13 part D):
 // ---- zend_jit_ir.c:17599-18205 translated (file
 // ---- tail: zend_jit_opline_supports_reg,
@@ -34963,11 +34957,9 @@ pub fn zend_worklist_push(
 /// zend_worklist_pop (Zend/Optimizer/
 /// zend_worklist.h:113-117).
 pub fn zend_worklist_pop(worklist: *mut zend_worklist) -> c_int {
-    unsafe {
     /* Does not clear visited flag */
-    zend_worklist_stack_pop(&raw mut (*worklist).stack)
+    zend_worklist_stack_pop(&raw mut php_zend_helpers::ptr_mut(worklist).stack)
     }
-}
 
 // ZEND_WORKLIST_ALLOCA(w, _len, use_heap)
 // (Zend/Optimizer/zend_worklist.h:72-78) with
@@ -36655,11 +36647,10 @@ pub fn zend_print_ulong_to_buf(
     mut buf: *mut c_char,
     mut num: zend_ulong,
 ) -> *mut c_char {
-    unsafe {
-    *buf = 0;
+    php_zend_helpers::ptr_write(buf, 0);
     loop {
-        buf = buf.sub(1);
-        *buf = (num % 10) as c_char + b'0' as c_char;
+        buf = buf.wrapping_sub(1);
+        php_zend_helpers::ptr_write(buf, (num % 10) as c_char + b'0' as c_char);
         num /= 10;
         if php_zend_type_core::value_is_zero(num) {
             break;
@@ -36667,25 +36658,22 @@ pub fn zend_print_ulong_to_buf(
     }
     buf
     }
-}
 
 // zend_print_long_to_buf (zend_operators.h:1001-1009).
 pub fn zend_print_long_to_buf(
     buf: *mut c_char,
     num: zend_long,
 ) -> *mut c_char {
-    unsafe {
     if php_zend_type_core::value_is_negative(num) {
         let mut result =
             zend_print_ulong_to_buf(buf, (!(num as zend_ulong)).wrapping_add(1));
-        result = result.sub(1);
-        *result = b'-' as c_char;
+        result = result.wrapping_sub(1);
+        php_zend_helpers::ptr_write(result, b'-' as c_char);
         result
     } else {
         zend_print_ulong_to_buf(buf, num as zend_ulong)
     }
     }
-}
 
 // smart_str_falloc (zend_smart_str.h:42-65). The
 // ZEND_CONST_COND(fallible, true) test is the
@@ -38726,15 +38714,13 @@ fn ssa_var_info_has_range(mut info: *const zend_ssa_var_info) -> bool {
     }
 }
 fn set_ssa_var_info_has_range(mut info: *mut zend_ssa_var_info, has_range: bool) {
-    unsafe {
     let flags = (info as *mut u8).wrapping_add(SSA_VAR_INFO_FLAGS_OFFSET);
     if has_range {
-        *flags |= SSA_VAR_INFO_HAS_RANGE_BIT;
+        *php_zend_helpers::ptr_mut(flags) |= SSA_VAR_INFO_HAS_RANGE_BIT;
     } else {
-        *flags &= !SSA_VAR_INFO_HAS_RANGE_BIT;
+        *php_zend_helpers::ptr_mut(flags) &= !SSA_VAR_INFO_HAS_RANGE_BIT;
     }
     }
-}
 fn ssa_var_info_is_instanceof(mut info: *const zend_ssa_var_info) -> bool {
     unsafe {
     *((info as *const u8).wrapping_add(SSA_VAR_INFO_FLAGS_OFFSET)) & SSA_VAR_INFO_IS_INSTANCEOF_BIT != 0
@@ -38744,15 +38730,13 @@ fn set_ssa_var_info_is_instanceof(
     mut info: *mut zend_ssa_var_info,
     is_instanceof: bool,
 ) {
-    unsafe {
     let flags = (info as *mut u8).wrapping_add(SSA_VAR_INFO_FLAGS_OFFSET);
     if is_instanceof {
-        *flags |= SSA_VAR_INFO_IS_INSTANCEOF_BIT;
+        *php_zend_helpers::ptr_mut(flags) |= SSA_VAR_INFO_IS_INSTANCEOF_BIT;
     } else {
-        *flags &= !SSA_VAR_INFO_IS_INSTANCEOF_BIT;
+        *php_zend_helpers::ptr_mut(flags) &= !SSA_VAR_INFO_IS_INSTANCEOF_BIT;
     }
     }
-}
 fn ssa_var_info_range(info: *const zend_ssa_var_info) -> *mut zend_ssa_range {
     (info as *mut u8).wrapping_add(SSA_VAR_INFO_RANGE_OFFSET) as *mut zend_ssa_range
     }
@@ -44238,11 +44222,9 @@ pub const SSA_VAR_INFO_DELAYED_FETCH_THIS_BIT: u8 = 1 << 4;
 // flags-byte access; the zend_ssa_var_info view
 // has only type_).
 fn set_ssa_var_info_delayed_fetch_this(mut info: *mut zend_ssa_var_info) {
-    unsafe {
     let flags = (info as *mut u8).wrapping_add(SSA_VAR_INFO_FLAGS_OFFSET);
-    *flags |= SSA_VAR_INFO_DELAYED_FETCH_THIS_BIT;
+    *php_zend_helpers::ptr_mut(flags) |= SSA_VAR_INFO_DELAYED_FETCH_THIS_BIT;
     }
-}
 
 /// Z_STRVAL_P(zv) (zend_types.h): Z_STR_P(zv)->val.
 fn z_strval_p(zv: *const zval) -> *const c_char {
@@ -45943,15 +45925,13 @@ fn set_ssa_var_info_guarded_reference(
     mut info: *mut zend_ssa_var_info,
     guarded: bool,
 ) {
-    unsafe {
     let flags = (info as *mut u8).wrapping_add(SSA_VAR_INFO_FLAGS_OFFSET);
     if guarded {
-        *flags |= SSA_VAR_INFO_GUARDED_REFERENCE_BIT;
+        *php_zend_helpers::ptr_mut(flags) |= SSA_VAR_INFO_GUARDED_REFERENCE_BIT;
     } else {
-        *flags &= !SSA_VAR_INFO_GUARDED_REFERENCE_BIT;
+        *php_zend_helpers::ptr_mut(flags) &= !SSA_VAR_INFO_GUARDED_REFERENCE_BIT;
     }
     }
-}
 fn ssa_var_info_indirect_reference(
     mut info: *const zend_ssa_var_info,
 ) -> bool {
@@ -46603,11 +46583,9 @@ fn ssa_var_info_avoid_refcounting(
 fn set_ssa_var_info_indirect_reference(
     mut info: *mut zend_ssa_var_info,
 ) {
-    unsafe {
     let flags = (info as *mut u8).wrapping_add(SSA_VAR_INFO_FLAGS_OFFSET);
-    *flags |= SSA_VAR_INFO_INDIRECT_REFERENCE_BIT;
+    *php_zend_helpers::ptr_mut(flags) |= SSA_VAR_INFO_INDIRECT_REFERENCE_BIT;
     }
-}
 
 // _ssa_op1_has_range / _ssa_op2_has_range
 // (zend_inference.h DEFINE_SSA_OP_HAS_RANGE;

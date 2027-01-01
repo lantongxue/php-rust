@@ -1985,18 +1985,16 @@ pub const STREAM_SOCKOP_TCP_NODELAY: ::core::ffi::c_int =
 pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
 pub(crate) fn php_tvtoto(mut timeouttv: *mut timeval) -> ::core::ffi::c_int {
-    unsafe {
     if php_zend_type_core::ptr_is_present(timeouttv.is_null())
-        && php_zend_type_core::value_is_nonnegative((*timeouttv).tv_sec)
-        && (*timeouttv).tv_sec
+        && php_zend_type_core::value_is_nonnegative(php_zend_helpers::ptr_mut(timeouttv).tv_sec)
+        && php_zend_helpers::ptr_mut(timeouttv).tv_sec
             <= ((INT_MAX - 1000 as ::core::ffi::c_int) / 1000 as ::core::ffi::c_int) as __time_t
     {
-        return ((*timeouttv).tv_sec as __suseconds_t * 1000 as __suseconds_t
-            + (*timeouttv).tv_usec / 1000 as __suseconds_t) as ::core::ffi::c_int;
+        return (php_zend_helpers::ptr_mut(timeouttv).tv_sec as __suseconds_t * 1000 as __suseconds_t
+            + php_zend_helpers::ptr_mut(timeouttv).tv_usec / 1000 as __suseconds_t) as ::core::ffi::c_int;
     }
     return -(1 as ::core::ffi::c_int);
     }
-}
 #[inline]
 pub(crate) fn php_pollfd_for(
     mut fd: php_socket_t,

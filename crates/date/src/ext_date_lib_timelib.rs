@@ -270,22 +270,20 @@ pub fn timelib_hmsf_to_decimal_hour(
     mut us: ::core::ffi::c_int,
     mut h: *mut ::core::ffi::c_double,
 ) {
-    unsafe {
     if hour >= 0 as ::core::ffi::c_int {
-        *h = hour as ::core::ffi::c_double
+        php_zend_helpers::ptr_write(h, hour as ::core::ffi::c_double
             + min as ::core::ffi::c_double / MINS_PER_HOUR as ::core::ffi::c_double
             + sec as ::core::ffi::c_double / SECS_PER_HOUR as ::core::ffi::c_double
             + us as ::core::ffi::c_double
-                / 3600000000 as ::core::ffi::c_longlong as ::core::ffi::c_double;
+                / 3600000000 as ::core::ffi::c_longlong as ::core::ffi::c_double);
     } else {
-        *h = hour as ::core::ffi::c_double
+        php_zend_helpers::ptr_write(h, hour as ::core::ffi::c_double
             - min as ::core::ffi::c_double / MINS_PER_HOUR as ::core::ffi::c_double
             - sec as ::core::ffi::c_double / SECS_PER_HOUR as ::core::ffi::c_double
             - us as ::core::ffi::c_double
-                / 3600000000 as ::core::ffi::c_longlong as ::core::ffi::c_double;
+                / 3600000000 as ::core::ffi::c_longlong as ::core::ffi::c_double);
     };
     }
-}
 pub fn timelib_hms_to_seconds(
     mut h: timelib_sll,
     mut m: timelib_sll,

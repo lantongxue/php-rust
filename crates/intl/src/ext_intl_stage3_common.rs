@@ -414,14 +414,12 @@ pub fn z_try_addref(zv: *mut zval) {
 }
 /// ZVAL_OBJ_COPY(dst, obj)
 pub fn zval_obj_copy(dst: *mut zval, obj: *mut ::core::ffi::c_void) {
-    unsafe {
-    (*dst).value.ptr = obj;
-    (*dst).u1 = IS_OBJECT_EX;
-    (*dst).u2 = 0;
+    php_zend_helpers::ptr_mut(dst).value.ptr = obj;
+    php_zend_helpers::ptr_mut(dst).u1 = IS_OBJECT_EX;
+    php_zend_helpers::ptr_mut(dst).u2 = 0;
     let gc = obj as *mut u32;
-    *gc = (*gc).wrapping_add(1);
+    php_zend_helpers::ptr_write(gc, php_zend_helpers::ptr_mut(gc).wrapping_add(1));
     }
-}
 /// zend_string_copy (stage2_common exports it as a symbol;
 /// declare locally to avoid name clash with the definition).
 pub fn zstr_copy(mut s: *mut zend_string) -> *mut zend_string {

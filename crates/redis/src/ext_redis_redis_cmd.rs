@@ -611,11 +611,10 @@ fn print_u64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut n: uint64_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     loop {
         buf = buf.wrapping_offset(-1);
-        *buf = (n.wrapping_rem(10 as uint64_t) as ::core::ffi::c_char
-            as ::core::ffi::c_int + '0' as i32) as ::core::ffi::c_char;
+        php_zend_helpers::ptr_write(buf, (n.wrapping_rem(10 as uint64_t) as ::core::ffi::c_char
+            as ::core::ffi::c_int + '0' as i32) as ::core::ffi::c_char);
         n = n.wrapping_div(10 as uint64_t);
         if !(php_zend_type_core::value_is_positive(n)) {
             break;
@@ -623,7 +622,6 @@ fn print_u64_to_buf(
     }
     return buf;
     }
-}
 #[inline]
 fn print_u32_to_buf(
     mut buf: *mut ::core::ffi::c_char,

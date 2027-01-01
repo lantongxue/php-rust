@@ -1653,18 +1653,16 @@ pub fn zim_IntlPartsIterator_getBreakIterator(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
-    unsafe {
     let ii = parts_fetch_constructed(execute_data);
     if php_zend_type_core::ptr_is_absent(ii.is_null()) {
         return;
     }
-    let iter = (*ii).handle as *mut zend_object_iterator_layout;
+    let iter = php_zend_helpers::ptr_mut(ii).handle as *mut zend_object_iterator_layout;
     // RETURN_COPY_DEREF(&ii->iterator->data)
-    let data = zval_deref(&raw mut (*iter).data);
-    *return_value = *data;
+    let data = zval_deref(&raw mut php_zend_helpers::ptr_mut(iter).data);
+    php_zend_helpers::ptr_write(return_value, php_zend_helpers::ptr_read(data));
     z_try_addref(return_value);
     }
-}
 
 pub fn zim_IntlPartsIterator_getRuleStatus(
     execute_data: *mut zend_execute_data,

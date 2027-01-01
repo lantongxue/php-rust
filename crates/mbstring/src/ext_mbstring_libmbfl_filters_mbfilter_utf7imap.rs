@@ -1219,20 +1219,18 @@ fn handle_base64_end(
     mut abrupt: bool,
     mut surrogate1: *mut uint16_t,
 ) -> *mut uint32_t {
-    unsafe {
     if php_zend_type_core::value_is_nonzero(abrupt as ::core::ffi::c_int)
         || n as ::core::ffi::c_int == ILLEGAL
-        || php_zend_type_core::value_is_nonzero(*surrogate1 as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_read(surrogate1) as ::core::ffi::c_int)
     {
         let fresh34 = out;
         out = out.wrapping_offset(1);
-        *fresh34 = MBFL_BAD_INPUT as uint32_t;
-        *surrogate1 = 0 as uint16_t;
+        php_zend_helpers::ptr_write(fresh34, MBFL_BAD_INPUT as uint32_t);
+        php_zend_helpers::ptr_write(surrogate1, 0 as uint16_t);
     }
-    *base64 = php_zend_type_core::value_is_nonzero(false_0);
+    php_zend_helpers::ptr_write(base64, php_zend_type_core::value_is_nonzero(false_0));
     return out;
     }
-}
 fn mb_utf7imap_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,

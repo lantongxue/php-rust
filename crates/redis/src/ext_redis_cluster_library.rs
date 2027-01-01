@@ -1331,7 +1331,6 @@ fn cluster_send_multi(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if cluster_send_direct(
         cluster_slot_master_sock(c, slot as ::core::ffi::c_ushort),
         b"*1\r\n$5\r\nMULTI\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1340,17 +1339,16 @@ fn cluster_send_multi(
         TYPE_LINE,
     ) == 0 as ::core::ffi::c_int
     {
-        (*(*c).flags).txBytes = ((*(*c).flags).txBytes as ::core::ffi::c_ulong)
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(c).flags).txBytes = (php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(c).flags).txBytes as ::core::ffi::c_ulong)
             .wrapping_add(
                 (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                     .wrapping_sub(1 as usize) as ::core::ffi::c_ulong,
             ) as size_t as size_t;
-        (*(*c).cmd_sock).mode = MULTI as ::core::ffi::c_short;
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(c).cmd_sock).mode = MULTI as ::core::ffi::c_short;
         return 0 as ::core::ffi::c_int;
     }
     return -(1 as ::core::ffi::c_int);
     }
-}
 #[no_mangle]
 pub extern "C" fn cluster_send_exec(
     mut c: *mut redisCluster,

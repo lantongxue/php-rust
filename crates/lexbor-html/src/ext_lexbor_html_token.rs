@@ -203,23 +203,21 @@ pub fn lxb_html_token_attr_remove(
     mut token: *mut lxb_html_token_t,
     mut attr: *mut lxb_html_token_attr_t,
 ) {
-    unsafe {
-    if (*token).attr_first == attr {
-        (*token).attr_first = (*attr).next;
+    if php_zend_helpers::ptr_mut(token).attr_first == attr {
+        php_zend_helpers::ptr_mut(token).attr_first = php_zend_helpers::ptr_mut(attr).next;
     }
-    if (*token).attr_last == attr {
-        (*token).attr_last = (*attr).prev;
+    if php_zend_helpers::ptr_mut(token).attr_last == attr {
+        php_zend_helpers::ptr_mut(token).attr_last = php_zend_helpers::ptr_mut(attr).prev;
     }
-    if php_zend_type_core::ptr_is_present((*attr).next.is_null()) {
-        (*(*attr).next).prev = (*attr).prev;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(attr).next.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).next).prev = php_zend_helpers::ptr_mut(attr).prev;
     }
-    if php_zend_type_core::ptr_is_present((*attr).prev.is_null()) {
-        (*(*attr).prev).next = (*attr).next;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(attr).prev.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(attr).prev).next = php_zend_helpers::ptr_mut(attr).next;
     }
-    (*attr).next = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
-    (*attr).prev = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
+    php_zend_helpers::ptr_mut(attr).next = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
+    php_zend_helpers::ptr_mut(attr).prev = ::core::ptr::null_mut::<lxb_html_token_attr_t>();
     }
-}
 pub fn lxb_html_token_attr_delete(
     mut token: *mut lxb_html_token_t,
     mut attr: *mut lxb_html_token_attr_t,

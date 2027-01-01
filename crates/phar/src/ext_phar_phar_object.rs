@@ -7292,7 +7292,6 @@ fn pharobj_set_compression(
     mut compress: uint32_t,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> zend_result {
-    unsafe {
     let mut args: phar_compression_args = phar_compression_args {
         compress: compress,
         error: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -7306,7 +7305,7 @@ fn pharobj_set_compression(
         &raw mut args as *mut ::core::ffi::c_void,
     );
     if php_zend_type_core::ptr_is_present(args.error.is_null()) {
-        *error = args.error;
+        php_zend_helpers::ptr_write(error, args.error);
         return FAILURE;
     }
     zend_hash_apply_with_argument(
@@ -7319,7 +7318,6 @@ fn pharobj_set_compression(
     );
     return SUCCESS;
     }
-}
 fn pharobj_cancompress(
     mut manifest: *mut HashTable,
 ) -> ::core::ffi::c_int {

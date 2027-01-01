@@ -197,12 +197,10 @@ fn splitint64(
     mut vhi: *mut ::core::ffi::c_double,
     mut vlo: *mut ::core::ffi::c_double,
 ) {
-    unsafe {
     let (hi, lo) = crate::random_core::splitint64(v);
-    *vhi = hi;
-    *vlo = lo;
+    php_zend_helpers::ptr_write(vhi, hi);
+    php_zend_helpers::ptr_write(vlo, lo);
     }
-}
 fn ceilint(
     mut a: ::core::ffi::c_double,
     mut b: ::core::ffi::c_double,

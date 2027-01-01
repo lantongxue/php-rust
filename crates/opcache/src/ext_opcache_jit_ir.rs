@@ -1317,14 +1317,12 @@ pub fn ir_hashtab_init(tab: *mut ir_hashtab, size: u32) {
 }
 
 pub fn ir_hashtab_free(tab: *mut ir_hashtab) {
-    unsafe {
-    let hash_size = (-((*tab).mask as i32)) as u32;
-    let data = ((*tab).data as *mut c_char)
-        .sub(hash_size as usize * ::core::mem::size_of::<u32>());
+    let hash_size = (-(php_zend_helpers::ptr_mut(tab).mask as i32)) as u32;
+    let data = (php_zend_helpers::ptr_mut(tab).data as *mut c_char)
+        .wrapping_sub(hash_size as usize * ::core::mem::size_of::<u32>());
     ir_mem_free(data as *mut c_void);
-    (*tab).data = ::core::ptr::null_mut();
+    php_zend_helpers::ptr_mut(tab).data = ::core::ptr::null_mut();
     }
-}
 
 pub fn ir_hashtab_find(tab: *const ir_hashtab, key: u32) -> ir_ref {
     unsafe {
@@ -2639,12 +2637,10 @@ pub struct ir_list {
 }
 
 pub fn ir_array_init(a: *mut ir_array, size: u32) {
-    unsafe {
-    (*a).refs =
+    php_zend_helpers::ptr_mut(a).refs =
         ir_mem_malloc(size as usize * ::core::mem::size_of::<ir_ref>()) as *mut ir_ref;
-    (*a).size = size;
+    php_zend_helpers::ptr_mut(a).size = size;
     }
-}
 pub fn ir_array_free(a: *mut ir_array) {
     ir_mem_free(php_zend_helpers::ptr_mut(a).refs as *mut c_void);
     php_zend_helpers::ptr_mut(a).refs = ::core::ptr::null_mut();

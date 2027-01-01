@@ -1071,39 +1071,35 @@ pub fn msgpack_unserialize_uint8(
     mut data: uint8_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
+    if (php_zend_helpers::ptr_mut(unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        *obj = (*unpack).retval;
+        php_zend_helpers::ptr_write(obj, php_zend_helpers::ptr_mut(unpack).retval);
     } else {
-        *obj = msgpack_stack_push(&raw mut (*unpack).var_hash);
+        php_zend_helpers::ptr_write(obj, msgpack_stack_push(&raw mut php_zend_helpers::ptr_mut(unpack).var_hash));
     }
-    let mut __z: *mut zval = *obj;
-    (*__z).value.lval = data as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    let mut __z: *mut zval = php_zend_helpers::ptr_read(obj);
+    php_zend_helpers::ptr_mut(__z).value.lval = data as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn msgpack_unserialize_uint16(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint16_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
+    if (php_zend_helpers::ptr_mut(unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        *obj = (*unpack).retval;
+        php_zend_helpers::ptr_write(obj, php_zend_helpers::ptr_mut(unpack).retval);
     } else {
-        *obj = msgpack_stack_push(&raw mut (*unpack).var_hash);
+        php_zend_helpers::ptr_write(obj, msgpack_stack_push(&raw mut php_zend_helpers::ptr_mut(unpack).var_hash));
     }
-    let mut __z: *mut zval = *obj;
-    (*__z).value.lval = data as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    let mut __z: *mut zval = php_zend_helpers::ptr_read(obj);
+    php_zend_helpers::ptr_mut(__z).value.lval = data as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn msgpack_unserialize_uint32(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint32_t,
@@ -1134,12 +1130,11 @@ fn print_u64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: uint64_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
-    *buf = '\0' as i32 as ::core::ffi::c_char;
+    php_zend_helpers::ptr_write(buf, '\0' as i32 as ::core::ffi::c_char);
     loop {
         buf = buf.wrapping_offset(-1);
-        *buf = (num.wrapping_rem(10 as uint64_t) as ::core::ffi::c_char
-            as ::core::ffi::c_int + '0' as i32) as ::core::ffi::c_char;
+        php_zend_helpers::ptr_write(buf, (num.wrapping_rem(10 as uint64_t) as ::core::ffi::c_char
+            as ::core::ffi::c_int + '0' as i32) as ::core::ffi::c_char);
         num = num.wrapping_div(10 as uint64_t);
         if !(num > 0 as uint64_t) {
             break;
@@ -1147,7 +1142,6 @@ fn print_u64_to_buf(
     }
     return buf;
     }
-}
 pub fn msgpack_unserialize_uint64(
     mut unpack: *mut msgpack_unpack_data,
     mut data: uint64_t,
@@ -1229,115 +1223,103 @@ pub fn msgpack_unserialize_int8(
     mut data: int8_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
+    if (php_zend_helpers::ptr_mut(unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        *obj = (*unpack).retval;
+        php_zend_helpers::ptr_write(obj, php_zend_helpers::ptr_mut(unpack).retval);
     } else {
-        *obj = msgpack_stack_push(&raw mut (*unpack).var_hash);
+        php_zend_helpers::ptr_write(obj, msgpack_stack_push(&raw mut php_zend_helpers::ptr_mut(unpack).var_hash));
     }
-    let mut __z: *mut zval = *obj;
-    (*__z).value.lval = data as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    let mut __z: *mut zval = php_zend_helpers::ptr_read(obj);
+    php_zend_helpers::ptr_mut(__z).value.lval = data as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn msgpack_unserialize_int16(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int16_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
+    if (php_zend_helpers::ptr_mut(unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        *obj = (*unpack).retval;
+        php_zend_helpers::ptr_write(obj, php_zend_helpers::ptr_mut(unpack).retval);
     } else {
-        *obj = msgpack_stack_push(&raw mut (*unpack).var_hash);
+        php_zend_helpers::ptr_write(obj, msgpack_stack_push(&raw mut php_zend_helpers::ptr_mut(unpack).var_hash));
     }
-    let mut __z: *mut zval = *obj;
-    (*__z).value.lval = data as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    let mut __z: *mut zval = php_zend_helpers::ptr_read(obj);
+    php_zend_helpers::ptr_mut(__z).value.lval = data as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn msgpack_unserialize_int32(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int32_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
+    if (php_zend_helpers::ptr_mut(unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        *obj = (*unpack).retval;
+        php_zend_helpers::ptr_write(obj, php_zend_helpers::ptr_mut(unpack).retval);
     } else {
-        *obj = msgpack_stack_push(&raw mut (*unpack).var_hash);
+        php_zend_helpers::ptr_write(obj, msgpack_stack_push(&raw mut php_zend_helpers::ptr_mut(unpack).var_hash));
     }
-    let mut __z: *mut zval = *obj;
-    (*__z).value.lval = data as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    let mut __z: *mut zval = php_zend_helpers::ptr_read(obj);
+    php_zend_helpers::ptr_mut(__z).value.lval = data as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn msgpack_unserialize_int64(
     mut unpack: *mut msgpack_unpack_data,
     mut data: int64_t,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
+    if (php_zend_helpers::ptr_mut(unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        *obj = (*unpack).retval;
+        php_zend_helpers::ptr_write(obj, php_zend_helpers::ptr_mut(unpack).retval);
     } else {
-        *obj = msgpack_stack_push(&raw mut (*unpack).var_hash);
+        php_zend_helpers::ptr_write(obj, msgpack_stack_push(&raw mut php_zend_helpers::ptr_mut(unpack).var_hash));
     }
-    let mut __z: *mut zval = *obj;
-    (*__z).value.lval = data as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    let mut __z: *mut zval = php_zend_helpers::ptr_read(obj);
+    php_zend_helpers::ptr_mut(__z).value.lval = data as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn msgpack_unserialize_float(
     mut unpack: *mut msgpack_unpack_data,
     mut data: ::core::ffi::c_float,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
+    if (php_zend_helpers::ptr_mut(unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        *obj = (*unpack).retval;
+        php_zend_helpers::ptr_write(obj, php_zend_helpers::ptr_mut(unpack).retval);
     } else {
-        *obj = msgpack_stack_push(&raw mut (*unpack).var_hash);
+        php_zend_helpers::ptr_write(obj, msgpack_stack_push(&raw mut php_zend_helpers::ptr_mut(unpack).var_hash));
     }
-    let mut __z: *mut zval = *obj;
-    (*__z).value.dval = data as ::core::ffi::c_double;
-    (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    let mut __z: *mut zval = php_zend_helpers::ptr_read(obj);
+    php_zend_helpers::ptr_mut(__z).value.dval = data as ::core::ffi::c_double;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_DOUBLE as uint32_t;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn msgpack_unserialize_double(
     mut unpack: *mut msgpack_unpack_data,
     mut data: ::core::ffi::c_double,
     mut obj: *mut *mut zval,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if ((*unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
+    if (php_zend_helpers::ptr_mut(unpack).deps == 0 as ::core::ffi::c_long) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
-        *obj = (*unpack).retval;
+        php_zend_helpers::ptr_write(obj, php_zend_helpers::ptr_mut(unpack).retval);
     } else {
-        *obj = msgpack_stack_push(&raw mut (*unpack).var_hash);
+        php_zend_helpers::ptr_write(obj, msgpack_stack_push(&raw mut php_zend_helpers::ptr_mut(unpack).var_hash));
     }
-    let mut __z: *mut zval = *obj;
-    (*__z).value.dval = data;
-    (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    let mut __z: *mut zval = php_zend_helpers::ptr_read(obj);
+    php_zend_helpers::ptr_mut(__z).value.dval = data;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_DOUBLE as uint32_t;
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn msgpack_unserialize_nil(
     mut unpack: *mut msgpack_unpack_data,
     mut obj: *mut *mut zval,

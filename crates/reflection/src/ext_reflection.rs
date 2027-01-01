@@ -1513,13 +1513,11 @@ fn reflection_get_gc(
     mut gc_data: *mut *mut zval,
     mut gc_data_count: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut intern: *mut reflection_object = reflection_object_from_obj(obj);
-    *gc_data = &raw mut (*intern).obj;
-    *gc_data_count = 1 as ::core::ffi::c_int;
+    php_zend_helpers::ptr_write(gc_data, &raw mut php_zend_helpers::ptr_mut(intern).obj);
+    php_zend_helpers::ptr_write(gc_data_count, 1 as ::core::ffi::c_int);
     return zend_std_get_properties(obj);
     }
-}
 fn reflection_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {

@@ -4806,10 +4806,9 @@ pub fn php_fopen_wrapper_for_zend(
     mut filename: *mut zend_string,
     mut opened_path: *mut *mut zend_string,
 ) -> *mut FILE {
-    unsafe {
-    *opened_path = filename;
+    php_zend_helpers::ptr_write(opened_path, filename);
     return _php_stream_open_wrapper_as_file(
-        &raw mut (*filename).val as *mut ::core::ffi::c_char,
+        &raw mut php_zend_helpers::ptr_mut(filename).val as *mut ::core::ffi::c_char,
         b"rb\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         0x1 as ::core::ffi::c_int
             | 0x8 as ::core::ffi::c_int
@@ -4818,7 +4817,6 @@ pub fn php_fopen_wrapper_for_zend(
         opened_path,
     );
     }
-}
 fn php_zend_stream_closer(mut handle: *mut ::core::ffi::c_void) {
     unsafe {
     _php_stream_free(handle as *mut php_stream, PHP_STREAM_FREE_CLOSE);

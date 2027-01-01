@@ -771,12 +771,10 @@ fn lxb_css_syntax_set_return(
     mut parser: *mut lxb_css_parser_t,
     mut value: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    let ref mut fresh0 = (*(*parser).rules.wrapping_offset(-(1 as ::core::ffi::c_int) as isize))
+    let ref mut fresh0 = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules.wrapping_offset(-(1 as ::core::ffi::c_int) as isize))
         .returned;
-    *fresh0 = value;
+    php_zend_helpers::ptr_write(fresh0, value);
     }
-}
 #[inline]
 fn lxb_css_syntax_returned(
     mut parser: *mut lxb_css_parser_t,

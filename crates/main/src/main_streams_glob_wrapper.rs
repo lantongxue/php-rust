@@ -287,21 +287,19 @@ pub fn _php_glob_stream_get_path(
     mut stream: *mut php_stream,
     mut plen: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
-    let mut pglob: *mut glob_s_t = (*stream).abstract_0 as *mut glob_s_t;
-    if php_zend_type_core::ptr_is_present(pglob.is_null()) && php_zend_type_core::ptr_is_present((*pglob).path.is_null()) {
+    let mut pglob: *mut glob_s_t = php_zend_helpers::ptr_mut(stream).abstract_0 as *mut glob_s_t;
+    if php_zend_type_core::ptr_is_present(pglob.is_null()) && php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(pglob).path.is_null()) {
         if php_zend_type_core::ptr_is_present(plen.is_null()) {
-            *plen = (*pglob).path_len;
+            php_zend_helpers::ptr_write(plen, php_zend_helpers::ptr_mut(pglob).path_len);
         }
-        return (*pglob).path;
+        return php_zend_helpers::ptr_mut(pglob).path;
     } else {
         if php_zend_type_core::ptr_is_present(plen.is_null()) {
-            *plen = 0 as size_t;
+            php_zend_helpers::ptr_write(plen, 0 as size_t);
         }
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     };
     }
-}
 
 #[inline]
 fn php_glob_stream_get_result_count(

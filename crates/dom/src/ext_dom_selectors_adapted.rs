@@ -3059,18 +3059,16 @@ fn lxb_selectors_cb_nth_ok(
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     let mut selectors: *mut lxb_selectors_t = ctx as *mut lxb_selectors_t;
-    (*(*selectors).current).index = (*(*selectors).current)
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(selectors).current).index = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(selectors).current)
         .index
         .wrapping_add(1 as size_t);
-    (*selectors).state = Some(
+    php_zend_helpers::ptr_mut(selectors).state = Some(
         lxb_selectors_state_nth_child_found
            ,
     );
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

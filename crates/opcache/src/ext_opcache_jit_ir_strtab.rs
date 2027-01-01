@@ -347,17 +347,15 @@ pub fn ir_strtab_strl(
 }
 
 pub fn ir_strtab_free(strtab: *mut ir_strtab) {
-    unsafe {
-    let hash_size = (-((*strtab).mask as i32)) as u32;
-    let data = ((*strtab).data as *mut c_char)
-        .sub(hash_size as usize * ::core::mem::size_of::<u32>());
+    let hash_size = (-(php_zend_helpers::ptr_mut(strtab).mask as i32)) as u32;
+    let data = (php_zend_helpers::ptr_mut(strtab).data as *mut c_char)
+        .wrapping_sub(hash_size as usize * ::core::mem::size_of::<u32>());
     ir_mem_free(data as *mut c_void);
-    (*strtab).data = ::core::ptr::null_mut();
-    if php_zend_type_core::ptr_is_present((*strtab).buf.is_null()) {
-        ir_mem_free((*strtab).buf as *mut c_void);
-        (*strtab).buf = ::core::ptr::null_mut();
+    php_zend_helpers::ptr_mut(strtab).data = ::core::ptr::null_mut();
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(strtab).buf.is_null()) {
+        ir_mem_free(php_zend_helpers::ptr_mut(strtab).buf as *mut c_void);
+        php_zend_helpers::ptr_mut(strtab).buf = ::core::ptr::null_mut();
     }
     }
-}
 
 

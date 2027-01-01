@@ -142,22 +142,18 @@ pub fn lxb_encoding_decode_auto(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
-    unsafe {
-    *data = end;
+    php_zend_helpers::ptr_write(data, end);
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_decode_undefined(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
-    unsafe {
-    *data = end;
+    php_zend_helpers::ptr_write(data, end);
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_decode_big5(
     mut ctx: *mut lxb_encoding_decode_t,
@@ -3952,11 +3948,9 @@ pub fn lxb_encoding_decode_replacement(
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> lxb_status_t {
-    unsafe {
-    *data = end;
+    php_zend_helpers::ptr_write(data, end);
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
     }
-}
 #[no_mangle]
 pub fn lxb_encoding_decode_windows_1250(
     mut ctx: *mut lxb_encoding_decode_t,

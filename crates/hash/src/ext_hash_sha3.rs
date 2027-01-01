@@ -211,11 +211,9 @@ fn php_keccak_serialize(
     mut magic: *mut zend_long,
     mut zv: *mut zval,
 ) -> hash_spec_result {
-    unsafe {
-    *magic = PHP_HASH_SERIALIZE_MAGIC_KECCAK as zend_long;
+    php_zend_helpers::ptr_write(magic, PHP_HASH_SERIALIZE_MAGIC_KECCAK as zend_long);
     return php_hash_serialize_spec(hash, zv, PHP_KECCAK_SPEC.as_ptr());
     }
-}
 fn php_keccak_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,

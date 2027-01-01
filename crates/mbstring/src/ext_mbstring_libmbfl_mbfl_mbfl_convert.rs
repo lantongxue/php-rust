@@ -610,14 +610,12 @@ pub extern "C" fn mbfl_convert_filter_copy(
     mut src: *mut mbfl_convert_filter,
     mut dest: *mut mbfl_convert_filter,
 ) {
-    unsafe {
-    if (*src).filter_copy.is_some() {
-        (*src).filter_copy.expect("non-null function pointer")(src, dest);
+    if php_zend_helpers::ptr_mut(src).filter_copy.is_some() {
+        php_zend_helpers::ptr_mut(src).filter_copy.expect("non-null function pointer")(src, dest);
         return;
     }
-    *dest = *src;
+    php_zend_helpers::ptr_write(dest, php_zend_helpers::ptr_read(src));
     }
-}
 
 pub fn mbfl_convert_filter_strcat(
     mut filter: *mut mbfl_convert_filter,

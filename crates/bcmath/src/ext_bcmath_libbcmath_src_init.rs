@@ -232,10 +232,8 @@ pub fn bc_force_free_number(mut num: *mut bc_num) {
     }
 }
 pub fn bc_init_num(mut num: *mut bc_num) {
-    unsafe {
-    *num = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
+    php_zend_helpers::ptr_write(num, bc_copy_num(php_zend_helpers::ptr_mut(bcmath_globals.as_ptr())._zero_));
     }
-}
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

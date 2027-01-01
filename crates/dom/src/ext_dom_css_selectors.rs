@@ -585,12 +585,10 @@ pub fn dom_query_selector_find_single_callback(
     mut spec: lxb_css_selector_specificity_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
-    unsafe {
     let mut result: *mut xmlNodePtr = ctx as *mut xmlNodePtr;
-    *result = node as xmlNodePtr;
+    php_zend_helpers::ptr_write(result, node as xmlNodePtr);
     return LXB_STATUS_STOP as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn dom_query_selector_find_array_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,

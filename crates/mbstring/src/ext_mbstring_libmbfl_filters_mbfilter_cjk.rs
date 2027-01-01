@@ -13300,7 +13300,6 @@ pub fn mbfilter_sjis_emoji_docomo2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
     if s >= mb_tbl_code2uni_docomo1_min && s <= mb_tbl_code2uni_docomo1_max {
         if s >= (if false {
             0x296f as ::core::ffi::c_int
@@ -13319,13 +13318,13 @@ pub fn mbfilter_sjis_emoji_docomo2unicode(
             })
             || s == DOCOMO_KEYPAD_HASH
         {
-            *snd = convert_emoji_cp(
+            php_zend_helpers::ptr_write(snd, convert_emoji_cp(
                 mb_tbl_code2uni_docomo1[(s - mb_tbl_code2uni_docomo1_min) as usize]
                     as ::core::ffi::c_int,
-            );
+            ));
             return 0x20e3 as ::core::ffi::c_int;
         } else {
-            *snd = 0 as ::core::ffi::c_int;
+            php_zend_helpers::ptr_write(snd, 0 as ::core::ffi::c_int);
             return convert_emoji_cp(
                 mb_tbl_code2uni_docomo1[(s - mb_tbl_code2uni_docomo1_min) as usize]
                     as ::core::ffi::c_int,
@@ -13334,7 +13333,6 @@ pub fn mbfilter_sjis_emoji_docomo2unicode(
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 pub fn mbfilter_sjis_emoji_sb2unicode(
     mut s: ::core::ffi::c_int,
     mut snd: *mut ::core::ffi::c_int,

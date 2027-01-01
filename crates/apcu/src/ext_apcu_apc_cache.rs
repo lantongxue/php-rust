@@ -539,11 +539,9 @@ fn apc_cache_hash_slot(
     mut key: *mut zend_string,
     mut slot: *mut size_t,
 ) {
-    unsafe {
-    *slot = zend_string_hash_val(key as *mut zend_string)
-        .wrapping_rem((*cache).nslots as zend_ulong) as size_t;
+    php_zend_helpers::ptr_write(slot, zend_string_hash_val(key as *mut zend_string)
+        .wrapping_rem(php_zend_helpers::ptr_mut(cache).nslots as zend_ulong) as size_t);
     }
-}
 #[inline]
 fn apc_entry_key_equals(
     mut entry: *const apc_cache_entry_t,

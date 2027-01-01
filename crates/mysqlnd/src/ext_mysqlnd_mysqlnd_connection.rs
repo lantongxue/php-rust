@@ -1117,13 +1117,11 @@ pub static mysqlnd_mysqlnd_upsert_status_methods: php_zend_helpers::SyncCell<st_
     }
 });
 pub fn mysqlnd_upsert_status_init(upsert_status: *mut MYSQLND_UPSERT_STATUS) {
-    unsafe {
-    (*upsert_status).m = mysqlnd_mysqlnd_upsert_status_methods.as_ptr();
-    (*(*upsert_status).m)
+    php_zend_helpers::ptr_mut(upsert_status).m = mysqlnd_mysqlnd_upsert_status_methods.as_ptr();
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(upsert_status).m)
         .reset
         .expect("non-null function pointer")(upsert_status);
     }
-}
 fn mysqlnd_error_list_pdtor(mut pDest: *mut ::core::ffi::c_void) {
     unsafe {
     let mut element: *mut MYSQLND_ERROR_LIST_ELEMENT = pDest as *mut MYSQLND_ERROR_LIST_ELEMENT;
@@ -1477,13 +1475,11 @@ fn mysqlnd_mysqlnd_conn_data_set_server_option_pub(
     conn: *mut MYSQLND_CONN_DATA,
     mut option: enum_mysqlnd_server_option,
 ) -> enum_func_status {
-    unsafe {
     DBG_ENTER(b"mysqlnd_conn_data::set_server_option\0" as *const u8 as *const ::core::ffi::c_char);
-    return (*(*conn).command)
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).command)
         .set_option
         .expect("non-null function pointer")(conn, option);
     }
-}
 fn mysqlnd_mysqlnd_conn_data_restart_psession_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
 ) {
@@ -3672,8 +3668,7 @@ fn mysqlnd_mysqlnd_conn_data_set_autocommit_pub(
 fn mysqlnd_mysqlnd_conn_data_tx_commit_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
-    unsafe {
-    return (*(*conn).m)
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).m)
         .tx_commit_or_rollback
         .expect("non-null function pointer")(
         conn,
@@ -3682,12 +3677,10 @@ fn mysqlnd_mysqlnd_conn_data_tx_commit_pub(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
     }
-}
 fn mysqlnd_mysqlnd_conn_data_tx_rollback_pub(
     mut conn: *mut MYSQLND_CONN_DATA,
 ) -> enum_func_status {
-    unsafe {
-    return (*(*conn).m)
+    return php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).m)
         .tx_commit_or_rollback
         .expect("non-null function pointer")(
         conn,
@@ -3696,7 +3689,6 @@ fn mysqlnd_mysqlnd_conn_data_tx_rollback_pub(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
     }
-}
 fn mysqlnd_mysqlnd_conn_data_tx_cor_options_to_string_pub(
     conn: *const MYSQLND_CONN_DATA,
     mut str: *mut smart_str,
@@ -4458,16 +4450,14 @@ pub static mysqlnd_mysqlnd_conn_data_methods: php_zend_helpers::SyncCell<st_mysq
     }
 });
 fn mysqlnd_mysqlnd_conn_clone_object_pub(conn: *mut MYSQLND) -> *mut MYSQLND {
-    unsafe {
     let mut ret: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     DBG_ENTER(b"mysqlnd_conn::get_reference\0" as *const u8 as *const ::core::ffi::c_char);
-    ret = (*(*conn).data)
+    ret = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(conn).data)
         .object_factory
         .clone_connection_object
         .expect("non-null function pointer")(conn);
     return ret;
     }
-}
 fn mysqlnd_mysqlnd_conn_dtor_priv(mut conn: *mut MYSQLND) {
     unsafe {
     DBG_ENTER(b"mysqlnd_conn::dtor\0" as *const u8 as *const ::core::ffi::c_char);

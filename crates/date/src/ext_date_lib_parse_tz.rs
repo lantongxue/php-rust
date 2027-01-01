@@ -3981,14 +3981,13 @@ pub fn timelib_get_time_zone_offset_info(
 }
 #[no_mangle]
 pub extern "C" fn timelib_get_current_offset(mut t: *mut timelib_time) -> timelib_sll {
-    unsafe {
-    match (*t).zone_type {
-        2 | 1 => return ((*t).z + (*t).dst * 3600 as ::core::ffi::c_int) as timelib_sll,
+    match php_zend_helpers::ptr_mut(t).zone_type {
+        2 | 1 => return (php_zend_helpers::ptr_mut(t).z + php_zend_helpers::ptr_mut(t).dst * 3600 as ::core::ffi::c_int) as timelib_sll,
         3 => {
             let mut offset: int32_t = 0 as int32_t;
             timelib_get_time_zone_offset_info(
-                (*t).sse,
-                (*t).tz_info,
+                php_zend_helpers::ptr_mut(t).sse,
+                php_zend_helpers::ptr_mut(t).tz_info,
                 &raw mut offset,
                 ::core::ptr::null_mut::<timelib_sll>(),
                 ::core::ptr::null_mut::<::core::ffi::c_uint>(),
@@ -3998,7 +3997,6 @@ pub extern "C" fn timelib_get_current_offset(mut t: *mut timelib_time) -> timeli
         _ => return 0 as timelib_sll,
     };
     }
-}
 pub fn timelib_same_timezone(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,

@@ -1738,15 +1738,14 @@ fn dom_setup_parser_encoding_implicitly(
     mut decoding_encoding_ctx: *mut dom_decoding_encoding_ctx,
     mut application_data: *mut dom_lexbor_libxml2_bridge_application_data,
 ) {
-    unsafe {
-    let mut buf_start: *const ::core::ffi::c_char = *buf_ref
+    let mut buf_start: *const ::core::ffi::c_char = php_zend_helpers::ptr_read(buf_ref)
         as *const ::core::ffi::c_char;
     let mut dom_encoding_data: dom_character_encoding_data = dom_determine_encoding(
         buf_start,
-        *read,
+        php_zend_helpers::ptr_read(read),
     );
-    *buf_ref = (*buf_ref).offset(dom_encoding_data.bom_shift as isize);
-    *read = (*read).wrapping_sub(dom_encoding_data.bom_shift);
+    php_zend_helpers::ptr_write(buf_ref, php_zend_helpers::ptr_mut(buf_ref).wrapping_offset(dom_encoding_data.bom_shift as isize));
+    php_zend_helpers::ptr_write(read, php_zend_helpers::ptr_mut(read).wrapping_sub(dom_encoding_data.bom_shift));
     dom_setup_parser_encoding_manually(
         buf_start as *const lxb_char_t,
         dom_encoding_data.encoding_data,
@@ -1754,7 +1753,6 @@ fn dom_setup_parser_encoding_implicitly(
         application_data,
     );
     }
-}
 fn dom_process_parse_chunk(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
     mut document: *mut lxb_html_document_t,

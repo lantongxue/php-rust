@@ -1205,21 +1205,19 @@ pub fn lxb_css_selector_destroy_chain(
     }
 }
 pub fn lxb_css_selector_remove(mut selector: *mut lxb_css_selector_t) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*selector).next.is_null()) {
-        (*(*selector).next).prev = (*selector).prev;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(selector).next.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(selector).next).prev = php_zend_helpers::ptr_mut(selector).prev;
     }
-    if php_zend_type_core::ptr_is_present((*selector).prev.is_null()) {
-        (*(*selector).prev).next = (*selector).next;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(selector).prev.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(selector).prev).next = php_zend_helpers::ptr_mut(selector).next;
     }
-    if (*(*selector).list).first == selector {
-        (*(*selector).list).first = (*selector).next;
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(selector).list).first == selector {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(selector).list).first = php_zend_helpers::ptr_mut(selector).next;
     }
-    if (*(*selector).list).last == selector {
-        (*(*selector).list).last = (*selector).prev;
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(selector).list).last == selector {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(selector).list).last = php_zend_helpers::ptr_mut(selector).prev;
     }
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_selector_list_create(
     mut mem: *mut lxb_css_memory_t,

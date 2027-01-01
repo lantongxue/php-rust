@@ -1026,17 +1026,15 @@ fn pdo_mysql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     }
 }
 fn pdo_mysql_stmt_set_row_count(mut stmt: *mut pdo_stmt_t) {
-    unsafe {
-    let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
-    let mut row_count: zend_long = (*(*(*S).stmt).m)
+    let mut S: *mut pdo_mysql_stmt = php_zend_helpers::ptr_mut(stmt).driver_data as *mut pdo_mysql_stmt;
+    let mut row_count: zend_long = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(S).stmt).m)
         .get_affected_rows
-        .expect("non-null function pointer")((*S).stmt)
+        .expect("non-null function pointer")(php_zend_helpers::ptr_mut(S).stmt)
         as zend_long;
     if row_count != -(1 as ::core::ffi::c_int) as zend_long {
-        (*stmt).row_count = row_count;
+        php_zend_helpers::ptr_mut(stmt).row_count = row_count;
     }
     }
-}
 fn pdo_mysql_fill_stmt_from_result(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
@@ -1153,19 +1151,18 @@ fn pdo_mysql_stmt_after_execute_prepared(mut stmt: *mut pdo_stmt_t) -> bool {
 fn pdo_mysql_stmt_execute_prepared_mysqlnd(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;
+    let mut S: *mut pdo_mysql_stmt = php_zend_helpers::ptr_mut(stmt).driver_data as *mut pdo_mysql_stmt;
     PDO_DBG_ENTER(
         b"pdo_mysql_stmt_execute_prepared_mysqlnd\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
     );
-    if (*(*(*S).stmt).m)
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(S).stmt).m)
         .execute
-        .expect("non-null function pointer")((*S).stmt) as u64
+        .expect("non-null function pointer")(php_zend_helpers::ptr_mut(S).stmt) as u64
         != 0
     {
         _pdo_mysql_error(
-            (*stmt).dbh,
+            php_zend_helpers::ptr_mut(stmt).dbh,
             stmt,
             b"/home/hatch/workspace/php-src/ext/pdo_mysql/mysql_statement.c\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -1175,7 +1172,6 @@ fn pdo_mysql_stmt_execute_prepared_mysqlnd(
     }
     return pdo_mysql_stmt_after_execute_prepared(stmt) as ::core::ffi::c_int;
     }
-}
 fn pdo_mysql_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     unsafe {
     let mut S: *mut pdo_mysql_stmt = (*stmt).driver_data as *mut pdo_mysql_stmt;

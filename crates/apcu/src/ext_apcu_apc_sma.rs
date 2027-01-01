@@ -155,15 +155,13 @@ fn unlink_free_block(
     mut smaheader: *mut sma_header_t,
     mut cur: *mut block_t,
 ) {
-    unsafe {
-    (*((smaheader as *mut ::core::ffi::c_char).wrapping_offset((*cur).fprev as isize)
+    php_zend_helpers::ptr_mut(((smaheader as *mut ::core::ffi::c_char).wrapping_offset(php_zend_helpers::ptr_mut(cur).fprev as isize)
         as *mut block_t))
-        .fnext = (*cur).fnext;
-    (*((smaheader as *mut ::core::ffi::c_char).wrapping_offset((*cur).fnext as isize)
+        .fnext = php_zend_helpers::ptr_mut(cur).fnext;
+    php_zend_helpers::ptr_mut(((smaheader as *mut ::core::ffi::c_char).wrapping_offset(php_zend_helpers::ptr_mut(cur).fnext as isize)
         as *mut block_t))
-        .fprev = (*cur).fprev;
+        .fprev = php_zend_helpers::ptr_mut(cur).fprev;
     }
-}
 #[inline]
 fn find_block(
     mut smaheader: *mut sma_header_t,

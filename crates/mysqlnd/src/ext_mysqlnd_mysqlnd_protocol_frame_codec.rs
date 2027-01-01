@@ -1759,11 +1759,10 @@ fn mysqlnd_mysqlnd_pfc_init_pub(
     stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
 ) {
-    unsafe {
     let mut buf_size: ::core::ffi::c_uint = 0;
     DBG_ENTER(b"mysqlnd_pfc::init\0" as *const u8 as *const ::core::ffi::c_char);
-    buf_size = (*mysqlnd_globals.as_ptr()).net_cmd_buffer_size as ::core::ffi::c_uint;
-    (*(*pfc).data)
+    buf_size = php_zend_helpers::ptr_mut(mysqlnd_globals.as_ptr()).net_cmd_buffer_size as ::core::ffi::c_uint;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(pfc).data)
         .m
         .set_client_option
         .expect("non-null function pointer")(
@@ -1772,7 +1771,6 @@ fn mysqlnd_mysqlnd_pfc_init_pub(
         &raw mut buf_size as *mut ::core::ffi::c_char,
     );
     }
-}
 fn mysqlnd_mysqlnd_pfc_dtor_pub(
     pfc: *mut MYSQLND_PFC,
     stats: *mut MYSQLND_STATS,

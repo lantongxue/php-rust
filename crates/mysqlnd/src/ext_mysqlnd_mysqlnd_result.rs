@@ -1989,21 +1989,19 @@ fn mysqlnd_mysqlnd_res_fetch_row_pub(
     flags: ::core::ffi::c_uint,
     mut fetched_anything: *mut bool,
 ) -> enum_func_status {
-    unsafe {
-    let f: mysqlnd_fetch_row_func = if php_zend_type_core::ptr_is_present((*result).stored_data.is_null()) {
-        (*(*result).stored_data).m.fetch_row
-    } else if php_zend_type_core::ptr_is_present((*result).unbuf.is_null()) {
-        (*(*result).unbuf).m.fetch_row
+    let f: mysqlnd_fetch_row_func = if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(result).stored_data.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(result).stored_data).m.fetch_row
+    } else if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(result).unbuf.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(result).unbuf).m.fetch_row
     } else {
         None
     };
     if f.is_some() {
         return f.expect("non-null function pointer")(result, row_ptr, flags, fetched_anything);
     }
-    *fetched_anything = php_zend_type_core::value_is_nonzero(FALSE);
+    php_zend_helpers::ptr_write(fetched_anything, php_zend_type_core::value_is_nonzero(FALSE));
     return PASS;
     }
-}
 pub fn mysqlnd_mysqlnd_res_store_result_fetch_data_pub(
     conn: *mut MYSQLND_CONN_DATA,
     mut result: *mut MYSQLND_RES,

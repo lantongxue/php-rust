@@ -63,14 +63,12 @@ fn swap_times(
     mut two: *mut *mut timelib_time,
     mut rt: *mut timelib_rel_time,
 ) {
-    unsafe {
     let mut swp: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
-    swp = *two;
-    *two = *one;
-    *one = swp;
-    (*rt).invert = 1 as ::core::ffi::c_int;
+    swp = php_zend_helpers::ptr_read(two);
+    php_zend_helpers::ptr_write(two, php_zend_helpers::ptr_read(one));
+    php_zend_helpers::ptr_write(one, swp);
+    php_zend_helpers::ptr_mut(rt).invert = 1 as ::core::ffi::c_int;
     }
-}
 fn sort_old_to_new(
     mut one: *mut *mut timelib_time,
     mut two: *mut *mut timelib_time,

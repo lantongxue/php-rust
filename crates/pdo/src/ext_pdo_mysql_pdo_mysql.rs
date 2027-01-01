@@ -1132,12 +1132,10 @@ fn pdo_declare_deprecated_class_constant_long(
 }
 #[inline]
 pub(crate) fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
-    unsafe {
-    return (*((obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
+    return php_zend_helpers::ptr_mut(((obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_dbh_object_t))
         .inner;
     }
-}
 
 static pdo_mysql_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static pdo_mysql_globals: php_zend_helpers::SyncCell<zend_pdo_mysql_globals> = php_zend_helpers::SyncCell::new(_zend_pdo_mysql_globals {

@@ -294,23 +294,21 @@ fn dom_convert_number_unsigned(
     mut input: zend_long,
     mut output: *mut ::core::ffi::c_uint,
 ) -> bool {
-    unsafe {
     if php_zend_type_core::value_is_negative(input) {
         if php_dom_follow_spec_intern(intern) {
-            *output = input as ::core::ffi::c_uint;
+            php_zend_helpers::ptr_write(output, input as ::core::ffi::c_uint);
         } else {
             php_dom_throw_error(
                 INDEX_SIZE_ERR,
-                dom_get_strict_error((*intern).document),
+                dom_get_strict_error(php_zend_helpers::ptr_mut(intern).document),
             );
             return false_0 != 0;
         }
     } else {
-        *output = input as ::core::ffi::c_uint;
+        php_zend_helpers::ptr_write(output, input as ::core::ffi::c_uint);
     }
     return true_0 != 0;
     }
-}
 pub fn dom_characterdata_data_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
