@@ -441,10 +441,11 @@ pub unsafe fn zm_info_sysvshm(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_shm_attach(
+pub fn zif_shm_attach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shm_list_ptr: *mut sysvshm_shm = ::core::ptr::null_mut::<sysvshm_shm>();
     let mut shm_ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -623,11 +624,13 @@ pub unsafe fn zif_shm_attach(
     (*shm_list_ptr).key = shm_key as key_t;
     (*shm_list_ptr).id = shm_id;
     (*shm_list_ptr).ptr = chunk_ptr;
+    }
 }
-pub unsafe fn zif_shm_detach(
+pub fn zif_shm_detach(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shm_id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shm_list_ptr: *mut sysvshm_shm = ::core::ptr::null_mut::<sysvshm_shm>();
     if SUCCESS as ::core::ffi::c_int
@@ -652,11 +655,13 @@ pub unsafe fn zif_shm_detach(
     shmdt((*shm_list_ptr).ptr as *mut ::core::ffi::c_void);
     (*shm_list_ptr).ptr = ::core::ptr::null_mut::<sysvshm_chunk_head>();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_shm_remove(
+pub fn zif_shm_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shm_id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shm_list_ptr: *mut sysvshm_shm = ::core::ptr::null_mut::<sysvshm_shm>();
     if SUCCESS as ::core::ffi::c_int
@@ -697,11 +702,13 @@ pub unsafe fn zif_shm_remove(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_shm_put_var(
+pub fn zif_shm_put_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shm_id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg_var: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shm_key: zend_long = 0;
@@ -761,11 +768,13 @@ pub unsafe fn zif_shm_put_var(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_shm_get_var(
+pub fn zif_shm_get_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shm_id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shm_key: zend_long = 0;
     let mut shm_list_ptr: *mut sysvshm_shm = ::core::ptr::null_mut::<sysvshm_shm>();
@@ -833,11 +842,13 @@ pub unsafe fn zif_shm_get_var(
     if zval_get_type(return_value) as ::core::ffi::c_int == IS_REFERENCE {
         zend_unwrap_reference(return_value as *mut zval);
     }
+    }
 }
-pub unsafe fn zif_shm_has_var(
+pub fn zif_shm_has_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shm_id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shm_key: zend_long = 0;
     let mut shm_list_ptr: *mut sysvshm_shm = ::core::ptr::null_mut::<sysvshm_shm>();
@@ -868,11 +879,13 @@ pub unsafe fn zif_shm_has_var(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_shm_remove_var(
+pub fn zif_shm_remove_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shm_id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shm_key: zend_long = 0;
     let mut shm_list_ptr: *mut sysvshm_shm = ::core::ptr::null_mut::<sysvshm_shm>();
@@ -910,6 +923,7 @@ pub unsafe fn zif_shm_remove_var(
     }
     php_remove_shm_data((*shm_list_ptr).ptr, shm_varpos as size_t);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn php_put_shm_data(
     mut ptr: *mut sysvshm_chunk_head,

@@ -392,10 +392,11 @@ pub unsafe fn zm_deactivate_readline(
 pub unsafe fn zm_info_readline(mut zend_module: *mut zend_module_entry) {
     zm_info_cli_readline(zend_module);
 }
-pub unsafe fn zif_readline(
+pub fn zif_readline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prompt: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -429,11 +430,13 @@ pub unsafe fn zif_readline(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         free(result as *mut ::core::ffi::c_void);
     };
+    }
 }
-pub unsafe fn zif_readline_info(
+pub fn zif_readline_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut what: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut oldval: size_t = 0;
@@ -875,11 +878,13 @@ pub unsafe fn zif_readline_info(
         (*__z_12).value.lval = oldval as zend_long;
         (*__z_12).u1.type_info = IS_LONG as uint32_t;
     }
+    }
 }
-pub unsafe fn zif_readline_add_history(
+pub fn zif_readline_add_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -895,11 +900,13 @@ pub unsafe fn zif_readline_add_history(
     }
     add_history(arg);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_readline_clear_history(
+pub fn zif_readline_clear_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -913,11 +920,13 @@ pub unsafe fn zif_readline_clear_history(
     }
     clear_history();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_readline_list_history(
+pub fn zif_readline_list_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut history: *mut *mut HIST_ENTRY = ::core::ptr::null_mut::<*mut HIST_ENTRY>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -951,11 +960,13 @@ pub unsafe fn zif_readline_list_history(
             i += 1;
         }
     }
+    }
 }
-pub unsafe fn zif_readline_read_history(
+pub fn zif_readline_read_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -980,11 +991,13 @@ pub unsafe fn zif_readline_read_history(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_readline_write_history(
+pub fn zif_readline_write_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1009,6 +1022,7 @@ pub unsafe fn zif_readline_write_history(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
+    }
 }
 unsafe extern "C" fn _readline_command_generator(
     mut text: *const ::core::ffi::c_char,
@@ -1133,10 +1147,11 @@ pub unsafe extern "C" fn php_readline_completion_cb(
     zval_ptr_dtor(_readline_array.as_ptr());
     return matches;
 }
-pub unsafe fn zif_readline_completion_function(
+pub fn zif_readline_completion_function(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
         function_name: _zval_struct {
@@ -1186,6 +1201,7 @@ pub unsafe fn zif_readline_completion_function(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_char) {
     let mut params: [zval; 1] = [_zval_struct {
@@ -1218,10 +1234,11 @@ unsafe extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_c
     );
     zval_ptr_dtor(&raw mut dummy);
 }
-pub unsafe fn zif_readline_callback_handler_install(
+pub fn zif_readline_callback_handler_install(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prompt: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1279,11 +1296,13 @@ pub unsafe fn zif_readline_callback_handler_install(
         ),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_readline_callback_read_char(
+pub fn zif_readline_callback_read_char(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1298,11 +1317,13 @@ pub unsafe fn zif_readline_callback_read_char(
     if zval_get_type(_prepped_callback.as_ptr()) as ::core::ffi::c_int != IS_UNDEF {
         rl_callback_read_char();
     }
+    }
 }
-pub unsafe fn zif_readline_callback_handler_remove(
+pub fn zif_readline_callback_handler_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1322,11 +1343,13 @@ pub unsafe fn zif_readline_callback_handler_remove(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_readline_redisplay(
+pub fn zif_readline_redisplay(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1339,11 +1362,13 @@ pub unsafe fn zif_readline_redisplay(
         return;
     }
     rl_redisplay();
+    }
 }
-pub unsafe fn zif_readline_on_new_line(
+pub fn zif_readline_on_new_line(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1356,6 +1381,7 @@ pub unsafe fn zif_readline_on_new_line(
         return;
     }
     rl_on_new_line();
+    }
 }
 static arginfo_readline: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

@@ -1123,10 +1123,11 @@ unsafe fn user_wrapper_opendir(
     }
     return stream;
 }
-pub unsafe fn zif_stream_wrapper_register(
+pub fn zif_stream_wrapper_register(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut protocol: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut uwrap: *mut php_user_stream_wrapper =
         ::core::ptr::null_mut::<php_user_stream_wrapper>();
@@ -1188,11 +1189,13 @@ pub unsafe fn zif_stream_wrapper_register(
     }
     zend_list_delete(rsrc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_wrapper_unregister(
+pub fn zif_stream_wrapper_unregister(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut protocol: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -1224,11 +1227,13 @@ pub unsafe fn zif_stream_wrapper_unregister(
         zend_list_delete((*uwrap).resource);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_stream_wrapper_restore(
+pub fn zif_stream_wrapper_restore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut protocol: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut wrapper: *mut php_stream_wrapper = ::core::ptr::null_mut::<php_stream_wrapper>();
     let mut global_wrapper_hash: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -1285,6 +1290,7 @@ pub unsafe fn zif_stream_wrapper_restore(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn php_userstreamop_write(
     mut stream: *mut php_stream,

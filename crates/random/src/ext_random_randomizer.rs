@@ -440,10 +440,11 @@ unsafe fn randomizer_common_init(
         (*randomizer).is_userland_algo = true_0 != 0;
     };
 }
-pub unsafe fn zim_Random_Randomizer___construct(
+pub fn zim_Random_Randomizer___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut engine: zval = _zval_struct {
@@ -550,11 +551,13 @@ pub unsafe fn zim_Random_Randomizer___construct(
         return;
     }
     randomizer_common_init(randomizer, engine.value.obj as *mut zend_object);
+    }
 }
-pub unsafe fn zim_Random_Randomizer_nextFloat(
+pub fn zim_Random_Randomizer_nextFloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut engine: php_random_algo_with_state = (*randomizer).engine;
@@ -587,11 +590,13 @@ pub unsafe fn zim_Random_Randomizer_nextFloat(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = step_size * result as ::core::ffi::c_double;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zim_Random_Randomizer_getFloat(
+pub fn zim_Random_Randomizer_getFloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut min: ::core::ffi::c_double = 0.;
@@ -846,11 +851,13 @@ pub unsafe fn zim_Random_Randomizer_getFloat(
             unreachable!();
         }
     };
+    }
 }
-pub unsafe fn zim_Random_Randomizer_nextInt(
+pub fn zim_Random_Randomizer_nextInt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut engine: php_random_algo_with_state = (*randomizer).engine;
@@ -877,11 +884,13 @@ pub unsafe fn zim_Random_Randomizer_nextInt(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (result.result >> 1 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Random_Randomizer_getInt(
+pub fn zim_Random_Randomizer_getInt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut engine: php_random_algo_with_state = (*randomizer).engine;
@@ -1019,11 +1028,13 @@ pub unsafe fn zim_Random_Randomizer_getInt(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = result as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_Random_Randomizer_getBytes(
+pub fn zim_Random_Randomizer_getBytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
@@ -1162,11 +1173,13 @@ pub unsafe fn zim_Random_Randomizer_getBytes(
     let mut __s: *mut zend_string = retval;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_Random_Randomizer_shuffleArray(
+pub fn zim_Random_Randomizer_shuffleArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut array: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1239,11 +1252,13 @@ pub unsafe fn zim_Random_Randomizer_shuffleArray(
     if !php_array_data_shuffle((*randomizer).engine, return_value) {
         return;
     }
+    }
 }
-pub unsafe fn zim_Random_Randomizer_shuffleBytes(
+pub fn zim_Random_Randomizer_shuffleBytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut bytes: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -1331,11 +1346,13 @@ pub unsafe fn zim_Random_Randomizer_shuffleBytes(
     ) {
         return;
     }
+    }
 }
-pub unsafe fn zim_Random_Randomizer_pickArrayKeys(
+pub fn zim_Random_Randomizer_pickArrayKeys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut input: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1473,11 +1490,13 @@ pub unsafe fn zim_Random_Randomizer_pickArrayKeys(
         (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
         zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut t);
     }
+    }
 }
-pub unsafe fn zim_Random_Randomizer_getBytesFromString(
+pub fn zim_Random_Randomizer_getBytesFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut engine: php_random_algo_with_state = (*randomizer).engine;
@@ -1662,11 +1681,13 @@ pub unsafe fn zim_Random_Randomizer_getBytesFromString(
     let mut __s: *mut zend_string = retval;
     (*__z_1).value.str_0 = __s as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_Random_Randomizer___serialize(
+pub fn zim_Random_Randomizer___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut t: zval = _zval_struct {
@@ -1699,11 +1720,13 @@ pub unsafe fn zim_Random_Randomizer___serialize(
     (*__z_0).value.arr = __arr_0 as *mut zend_array;
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut t);
+    }
 }
-pub unsafe fn zim_Random_Randomizer___unserialize(
+pub fn zim_Random_Randomizer___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer =
         php_random_randomizer_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut d: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -1824,6 +1847,7 @@ pub unsafe fn zim_Random_Randomizer___unserialize(
         return;
     }
     randomizer_common_init(randomizer, (*zengine).value.obj as *mut zend_object);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

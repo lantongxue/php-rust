@@ -264,10 +264,11 @@ use php_zend_helpers::zend_string_falloc;
 
 use php_zend_helpers::zend_string_alloc;
 
-pub unsafe fn zif_odbc_connection_string_is_quoted(
+pub fn zif_odbc_connection_string_is_quoted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -345,11 +346,13 @@ pub unsafe fn zif_odbc_connection_string_is_quoted(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_odbc_connection_string_should_quote(
+pub fn zif_odbc_connection_string_should_quote(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -427,11 +430,13 @@ pub unsafe fn zif_odbc_connection_string_should_quote(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_odbc_connection_string_quote(
+pub fn zif_odbc_connection_string_quote(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -523,6 +528,7 @@ pub unsafe fn zif_odbc_connection_string_quote(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

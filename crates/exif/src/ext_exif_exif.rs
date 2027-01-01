@@ -6610,10 +6610,11 @@ unsafe fn exif_process_SOFn(
     (*result).num_components = *Data.offset(7 as ::core::ffi::c_int as isize)
         as ::core::ffi::c_int;
 }
-pub unsafe fn zif_exif_tagname(
+pub fn zif_exif_tagname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut tag: zend_long = 0;
     let mut szTemp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -6643,6 +6644,7 @@ pub unsafe fn zif_exif_tagname(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 unsafe fn exif_ifd_make_value(
     mut info_data: *mut image_info_data,
@@ -10067,10 +10069,11 @@ unsafe fn exif_read_from_file(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return ret;
 }
-pub unsafe fn zif_exif_read_data(
+pub fn zif_exif_read_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_sections_needed: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut sub_arrays: bool = false;
     let mut read_thumbnail: bool = false;
@@ -10764,11 +10767,13 @@ pub unsafe fn zif_exif_read_data(
         exif_discard_imageinfo(&raw mut ImageInfo);
         return;
     };
+    }
 }
-pub unsafe fn zif_exif_thumbnail(
+pub fn zif_exif_thumbnail(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ret: bool = false;
     let mut ImageInfo: image_info_type = image_info_type {
         infile: ::core::ptr::null_mut::<php_stream>(),
@@ -11127,11 +11132,13 @@ pub unsafe fn zif_exif_thumbnail(
         }
     }
     exif_discard_imageinfo(&raw mut ImageInfo);
+    }
 }
-pub unsafe fn zif_exif_imagetype(
+pub fn zif_exif_imagetype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut imagefile: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -11172,6 +11179,7 @@ pub unsafe fn zif_exif_imagetype(
         (*__z).value.lval = itype as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
     };
+    }
 }
 static arginfo_exif_tagname: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

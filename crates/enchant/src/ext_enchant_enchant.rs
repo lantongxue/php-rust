@@ -860,10 +860,11 @@ pub unsafe fn zm_info_enchant(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     enchant_broker_free(pbroker);
 }
-pub unsafe fn zif_enchant_broker_init(
+pub fn zif_enchant_broker_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut enchant_broker = ::core::ptr::null_mut::<enchant_broker>();
     let mut pbroker: *mut EnchantBroker = ::core::ptr::null_mut::<EnchantBroker>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -887,11 +888,13 @@ pub unsafe fn zif_enchant_broker_init(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_enchant_broker_free(
+pub fn zif_enchant_broker_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pbroker: *mut enchant_broker = ::core::ptr::null_mut::<enchant_broker>();
     if zend_parse_parameters(
@@ -924,11 +927,13 @@ pub unsafe fn zif_enchant_broker_free(
         (*pbroker).pbroker = ::core::ptr::null_mut::<EnchantBroker>();
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_broker_get_error(
+pub fn zif_enchant_broker_get_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pbroker: *mut enchant_broker = ::core::ptr::null_mut::<enchant_broker>();
     let mut msg: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -963,11 +968,13 @@ pub unsafe fn zif_enchant_broker_get_error(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_broker_set_dict_path(
+pub fn zif_enchant_broker_set_dict_path(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dict_type: zend_long = 0;
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -987,11 +994,13 @@ pub unsafe fn zif_enchant_broker_set_dict_path(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_broker_get_dict_path(
+pub fn zif_enchant_broker_get_dict_path(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut dict_type: zend_long = 0;
     if zend_parse_parameters(
@@ -1005,11 +1014,13 @@ pub unsafe fn zif_enchant_broker_get_dict_path(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_broker_list_dicts(
+pub fn zif_enchant_broker_list_dicts(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pbroker: *mut enchant_broker = ::core::ptr::null_mut::<enchant_broker>();
     if zend_parse_parameters(
@@ -1049,11 +1060,13 @@ pub unsafe fn zif_enchant_broker_list_dicts(
         ),
         return_value as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zif_enchant_broker_request_dict(
+pub fn zif_enchant_broker_request_dict(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pbroker: *mut enchant_broker = ::core::ptr::null_mut::<enchant_broker>();
     let mut dict: *mut enchant_dict = ::core::ptr::null_mut::<enchant_dict>();
@@ -1104,11 +1117,13 @@ pub unsafe fn zif_enchant_broker_request_dict(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_enchant_broker_request_pwl_dict(
+pub fn zif_enchant_broker_request_pwl_dict(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pbroker: *mut enchant_broker = ::core::ptr::null_mut::<enchant_broker>();
     let mut dict: *mut enchant_dict = ::core::ptr::null_mut::<enchant_dict>();
@@ -1157,11 +1172,13 @@ pub unsafe fn zif_enchant_broker_request_pwl_dict(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_enchant_broker_free_dict(
+pub fn zif_enchant_broker_free_dict(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pdict: *mut enchant_dict = ::core::ptr::null_mut::<enchant_dict>();
     if zend_parse_parameters(
@@ -1193,11 +1210,13 @@ pub unsafe fn zif_enchant_broker_free_dict(
         (*pdict).pdict = ::core::ptr::null_mut::<EnchantDict>();
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_broker_dict_exists(
+pub fn zif_enchant_broker_dict_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tag: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1236,11 +1255,13 @@ pub unsafe fn zif_enchant_broker_dict_exists(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_broker_set_ordering(
+pub fn zif_enchant_broker_set_ordering(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut broker: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pordering: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1282,11 +1303,13 @@ pub unsafe fn zif_enchant_broker_set_ordering(
     }
     enchant_broker_set_ordering((*pbroker).pbroker, ptag, pordering);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_broker_describe(
+pub fn zif_enchant_broker_describe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut describetozval: EnchantBrokerDescribeFn = Some(
         enumerate_providers_fn
            ,
@@ -1327,11 +1350,13 @@ pub unsafe fn zif_enchant_broker_describe(
         describetozval,
         return_value as *mut ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zif_enchant_dict_quick_check(
+pub fn zif_enchant_dict_quick_check(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut sugg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1395,11 +1420,13 @@ pub unsafe fn zif_enchant_dict_quick_check(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_dict_check(
+pub fn zif_enchant_dict_check(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1435,11 +1462,13 @@ pub unsafe fn zif_enchant_dict_check(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_dict_suggest(
+pub fn zif_enchant_dict_suggest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1496,11 +1525,13 @@ pub unsafe fn zif_enchant_dict_suggest(
         }
         enchant_dict_free_string_list((*pdict).pdict, suggs);
     }
+    }
 }
-pub unsafe fn zif_enchant_dict_add(
+pub fn zif_enchant_dict_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1527,11 +1558,13 @@ pub unsafe fn zif_enchant_dict_add(
         return;
     }
     enchant_dict_add((*pdict).pdict, word, wordlen as ssize_t);
+    }
 }
-pub unsafe fn zif_enchant_dict_remove(
+pub fn zif_enchant_dict_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1558,11 +1591,13 @@ pub unsafe fn zif_enchant_dict_remove(
         return;
     }
     enchant_dict_remove((*pdict).pdict, word, wordlen as ssize_t);
+    }
 }
-pub unsafe fn zif_enchant_dict_add_to_session(
+pub fn zif_enchant_dict_add_to_session(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1589,11 +1624,13 @@ pub unsafe fn zif_enchant_dict_add_to_session(
         return;
     }
     enchant_dict_add_to_session((*pdict).pdict, word, wordlen as ssize_t);
+    }
 }
-pub unsafe fn zif_enchant_dict_remove_from_session(
+pub fn zif_enchant_dict_remove_from_session(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut word: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -1620,11 +1657,13 @@ pub unsafe fn zif_enchant_dict_remove_from_session(
         return;
     }
     enchant_dict_remove_from_session((*pdict).pdict, word, wordlen as ssize_t);
+    }
 }
-pub unsafe fn zif_enchant_dict_is_added(
+pub fn zif_enchant_dict_is_added(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut word: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1660,11 +1699,13 @@ pub unsafe fn zif_enchant_dict_is_added(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_dict_store_replacement(
+pub fn zif_enchant_dict_store_replacement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut mis: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1703,11 +1744,13 @@ pub unsafe fn zif_enchant_dict_store_replacement(
         cor,
         corlen as ssize_t,
     );
+    }
 }
-pub unsafe fn zif_enchant_dict_get_error(
+pub fn zif_enchant_dict_get_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pdict: *mut enchant_dict = ::core::ptr::null_mut::<enchant_dict>();
     let mut msg: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -1742,11 +1785,13 @@ pub unsafe fn zif_enchant_dict_get_error(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_enchant_dict_describe(
+pub fn zif_enchant_dict_describe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut dict: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut pdict: *mut enchant_dict = ::core::ptr::null_mut::<enchant_dict>();
     if zend_parse_parameters(
@@ -1774,6 +1819,7 @@ pub unsafe fn zif_enchant_dict_describe(
         ),
         return_value as *mut ::core::ffi::c_void,
     );
+    }
 }
 pub const PHP_ENCHANT_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 static arginfo_enchant_broker_init: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([

@@ -1314,10 +1314,11 @@ unsafe fn is_cacheable_stream_path(mut filename: *const zend_string) -> bool {
         ) as ::core::ffi::c_int
             != 0;
 }
-unsafe fn zif_accel_chdir(
+fn zif_accel_chdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut cwd: [::core::ffi::c_char; 4096] = [0; 4096];
     (*orig_chdir.as_ptr()).expect("non-null function pointer")(
         execute_data as *mut zend_execute_data,
@@ -1344,6 +1345,7 @@ unsafe fn zif_accel_chdir(
     }
     (*accel_globals.as_ptr()).cwd_key_len = 0 as ::core::ffi::c_int;
     (*accel_globals.as_ptr()).cwd_check = true_0 != 0;
+    }
 }
 #[inline]
 unsafe fn accel_getcwd() -> *mut zend_string {

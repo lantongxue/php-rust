@@ -1205,10 +1205,11 @@ pub unsafe fn php_mt_rand_common(mut min: zend_long, mut max: zend_long) -> zend
         as zend_ulong;
     return offset.wrapping_add(min as zend_ulong) as zend_long;
 }
-pub unsafe fn zif_lcg_value(
+pub fn zif_lcg_value(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1219,11 +1220,13 @@ pub unsafe fn zif_lcg_value(
     let mut __z: *mut zval = return_value;
     (*__z).value.dval = php_combined_lcg();
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
+    }
 }
-pub unsafe fn zif_mt_srand(
+pub fn zif_mt_srand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut seed: zend_long = 0 as zend_long;
     let mut seed_is_null: bool = true_0 != 0;
     let mut mode: zend_long = MT_RAND_MT19937 as ::core::ffi::c_int as zend_long;
@@ -1347,11 +1350,13 @@ pub unsafe fn zif_mt_srand(
         php_random_mt19937_seed32(state, seed as uint64_t as uint32_t);
     }
     (*random_globals.as_ptr()).mt19937_seeded = true_0 != 0;
+    }
 }
-pub unsafe fn zif_mt_rand(
+pub fn zif_mt_rand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut min: zend_long = 0;
     let mut max: zend_long = 0;
     let mut argc: ::core::ffi::c_int = (*execute_data).This.u2.num_args as ::core::ffi::c_int;
@@ -1471,11 +1476,13 @@ pub unsafe fn zif_mt_rand(
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.lval = php_mt_rand_common(min, max);
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_mt_getrandmax(
+pub fn zif_mt_getrandmax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1486,11 +1493,13 @@ pub unsafe fn zif_mt_getrandmax(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = 0x7fffffff as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_rand(
+pub fn zif_rand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut min: zend_long = 0;
     let mut max: zend_long = 0;
     let mut argc: ::core::ffi::c_int = (*execute_data).This.u2.num_args as ::core::ffi::c_int;
@@ -1608,11 +1617,13 @@ pub unsafe fn zif_rand(
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.lval = php_mt_rand_common(min, max);
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_random_bytes(
+pub fn zif_random_bytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut size: zend_long = 0;
     let mut bytes: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1706,11 +1717,13 @@ pub unsafe fn zif_random_bytes(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_random_int(
+pub fn zif_random_int(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut min: zend_long = 0;
     let mut max: zend_long = 0;
     let mut result: zend_long = 0;
@@ -1829,6 +1842,7 @@ pub unsafe fn zif_random_int(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = result;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 #[inline]
 unsafe fn fallback_seed_add(

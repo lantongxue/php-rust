@@ -21456,7 +21456,7 @@ pub type NominalOp = ZendOp<*const core::ffi::c_void, ZnodeOp>;
 pub type NominalExecuteData =
     ZendExecuteData<NominalOp, NominalZval, NominalFunction, NominalArray>;
 pub type NominalZifHandler =
-    Option<unsafe fn(*mut NominalExecuteData, *mut NominalZval)>;
+    Option<fn(*mut NominalExecuteData, *mut NominalZval)>;
 pub type NominalDtorFunc = OptRustFn1<*mut NominalZval, ()>;
 pub type NominalFunctionCommon = ZendFunctionCommon<
     ZendString, NominalClassEntry, NominalFunction, NominalArgInfo,

@@ -1322,10 +1322,11 @@ pub unsafe fn zm_activate_apcu(
     }
     return SUCCESS;
 }
-pub unsafe fn zif_apcu_clear_cache(
+pub fn zif_apcu_clear_cache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1339,11 +1340,13 @@ pub unsafe fn zif_apcu_clear_cache(
     }
     apc_cache_clear(apc_user_cache.get());
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_apcu_cache_info(
+pub fn zif_apcu_cache_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut limited: zend_bool = false;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -1425,11 +1428,13 @@ pub unsafe fn zif_apcu_cache_info(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_apcu_key_info(
+pub fn zif_apcu_key_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1500,11 +1505,13 @@ pub unsafe fn zif_apcu_key_info(
         return;
     }
     apc_cache_stat(apc_user_cache.get(), key, return_value);
+    }
 }
-pub unsafe fn zif_apcu_sma_info(
+pub fn zif_apcu_sma_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut limited: zend_bool = false;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -1692,6 +1699,7 @@ pub unsafe fn zif_apcu_sma_info(
         &raw mut block_lists,
     );
     apc_sma_free_info(apc_sma.as_ptr(), info);
+    }
 }
 pub unsafe fn php_apc_update(
     mut key: *mut zend_string,
@@ -1957,10 +1965,11 @@ unsafe fn apc_store_helper(
         return;
     };
 }
-pub unsafe fn zif_apcu_enabled(
+pub fn zif_apcu_enabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1977,18 +1986,23 @@ pub unsafe fn zif_apcu_enabled(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_apcu_store(
+pub fn zif_apcu_store(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     apc_store_helper(execute_data, return_value, false);
+    }
 }
-pub unsafe fn zif_apcu_add(
+pub fn zif_apcu_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     apc_store_helper(execute_data, return_value, true);
+    }
 }
 unsafe fn php_inc_updater(
     mut cache: *mut apc_cache_t,
@@ -2001,10 +2015,11 @@ unsafe fn php_inc_updater(
     (*args).rval = ::core::sync::atomic::AtomicI64::from_ptr(fresh0).fetch_add(fresh1, ::core::sync::atomic::Ordering::SeqCst) + fresh1;
     return true;
 }
-pub unsafe fn zif_apcu_inc(
+pub fn zif_apcu_inc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut args: php_inc_updater_args = php_inc_updater_args {
         step: 0,
@@ -2248,11 +2263,13 @@ pub unsafe fn zif_apcu_inc(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_apcu_dec(
+pub fn zif_apcu_dec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut args: php_inc_updater_args = php_inc_updater_args {
         step: 0,
@@ -2496,6 +2513,7 @@ pub unsafe fn zif_apcu_dec(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 unsafe fn php_cas_updater(
     mut cache: *mut apc_cache_t,
@@ -2507,10 +2525,11 @@ unsafe fn php_cas_updater(
     let mut new: zend_long = *vals.offset(1 as ::core::ffi::c_int as isize);
     return ::core::sync::atomic::AtomicI64::from_ptr(entry).compare_exchange(old, new, ::core::sync::atomic::Ordering::SeqCst, ::core::sync::atomic::Ordering::SeqCst).is_ok();
 }
-pub unsafe fn zif_apcu_cas(
+pub fn zif_apcu_cas(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut vals: [zend_long; 2] = [0; 2];
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2671,11 +2690,13 @@ pub unsafe fn zif_apcu_cas(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_apcu_fetch(
+pub fn zif_apcu_fetch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut success: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut t: time_t = 0;
@@ -2887,11 +2908,13 @@ pub unsafe fn zif_apcu_fetch(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_apcu_exists(
+pub fn zif_apcu_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut t: time_t = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3049,11 +3072,13 @@ pub unsafe fn zif_apcu_exists(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_apcu_delete(
+pub fn zif_apcu_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut keys: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3211,11 +3236,13 @@ pub unsafe fn zif_apcu_delete(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_apcu_entry(
+pub fn zif_apcu_entry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut fci: zend_fcall_info = empty_fcall_info;
     let mut fcc: zend_fcall_info_cache = empty_fcall_info_cache;
@@ -3377,6 +3404,7 @@ pub unsafe fn zif_apcu_entry(
         now,
         return_value,
     );
+    }
 }
 pub static apcu_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {

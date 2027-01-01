@@ -2390,10 +2390,11 @@ unsafe fn igbinary_parse_unserialize_options(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-pub unsafe fn zif_igbinary_unserialize(
+pub fn zif_igbinary_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2513,11 +2514,13 @@ pub unsafe fn zif_igbinary_unserialize(
             _efree(allowed_classes as *mut ::core::ffi::c_void);
         }
     }
+    }
 }
-pub unsafe fn zif_igbinary_serialize(
+pub fn zif_igbinary_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut string: *mut uint8_t = ::core::ptr::null_mut::<uint8_t>();
     let mut string_len: size_t = 0;
@@ -2545,6 +2548,7 @@ pub unsafe fn zif_igbinary_serialize(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     _efree(string as *mut ::core::ffi::c_void);
+    }
 }
 pub unsafe fn ps_srlzr_encode_igbinary() -> *mut zend_string {
     let mut session_vars: *mut zval = ::core::ptr::null_mut::<zval>();

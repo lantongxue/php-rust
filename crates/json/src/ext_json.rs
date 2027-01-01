@@ -693,10 +693,11 @@ pub unsafe fn php_json_validate_ex(
     }
     return true_0 != 0;
 }
-pub unsafe fn zif_json_encode(
+pub fn zif_json_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut parameter: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut encoder: php_json_encoder = _php_json_encoder {
         depth: 0,
@@ -881,11 +882,13 @@ pub unsafe fn zif_json_encode(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_json_decode(
+pub fn zif_json_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut str_len: size_t = 0;
     let mut assoc: bool = false;
@@ -1112,11 +1115,13 @@ pub unsafe fn zif_json_decode(
         }
     }
     php_json_decode_ex(return_value, str, str_len, options, depth);
+    }
 }
-pub unsafe fn zif_json_validate(
+pub fn zif_json_validate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut str_len: size_t = 0;
     let mut depth: zend_long = PHP_JSON_PARSER_DEFAULT_DEPTH as zend_long;
@@ -1294,11 +1299,13 @@ pub unsafe fn zif_json_validate(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_json_last_error(
+pub fn zif_json_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1309,11 +1316,13 @@ pub unsafe fn zif_json_last_error(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*json_globals.as_ptr()).error_code as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_json_last_error_msg(
+pub fn zif_json_last_error_msg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1327,6 +1336,7 @@ pub unsafe fn zif_json_last_error_msg(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub const PHP_JSON_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_JSON_OBJECT_AS_ARRAY: ::core::ffi::c_int =

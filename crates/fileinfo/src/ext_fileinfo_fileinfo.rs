@@ -657,10 +657,11 @@ pub unsafe fn zm_info_fileinfo(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_finfo_open(
+pub fn zif_finfo_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut magic: *mut magic_set = ::core::ptr::null_mut::<magic_set>();
     let mut current_block: u64;
     let mut options: zend_long = MAGIC_NONE as zend_long;
@@ -774,11 +775,13 @@ pub unsafe fn zif_finfo_open(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_finfo_close(
+pub fn zif_finfo_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut self_0: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -790,11 +793,13 @@ pub unsafe fn zif_finfo_close(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_finfo_set_flags(
+pub fn zif_finfo_set_flags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut options: zend_long = 0;
     let mut self_0: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_method_parameters(
@@ -828,6 +833,7 @@ pub unsafe fn zif_finfo_set_flags(
         options as ::core::ffi::c_int,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn php_fileinfo_from_path(
     mut magic: *mut magic_set,
@@ -897,10 +903,11 @@ unsafe fn php_fileinfo_from_path(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return ret_val;
 }
-pub unsafe fn zif_finfo_file(
+pub fn zif_finfo_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut self_0: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut options: zend_long = 0 as zend_long;
@@ -992,11 +999,13 @@ pub unsafe fn zif_finfo_file(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_finfo_buffer(
+pub fn zif_finfo_buffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut self_0: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut buffer: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut options: zend_long = 0 as zend_long;
@@ -1080,11 +1089,13 @@ pub unsafe fn zif_finfo_buffer(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_mime_content_type(
+pub fn zif_mime_content_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut path_or_stream: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut path: *const zend_string = ::core::ptr::null::<zend_string>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -1203,6 +1214,7 @@ pub unsafe fn zif_mime_content_type(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
     magic_close(magic as magic_t);
+    }
 }
 static arginfo_finfo_open: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

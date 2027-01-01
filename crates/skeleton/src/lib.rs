@@ -262,10 +262,11 @@ use php_zend_helpers::zend_parse_arg_str;
 
 use php_zend_helpers::zend_parse_arg_string;
 
-pub unsafe fn zif_test1(
+pub fn zif_test1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -277,11 +278,13 @@ pub unsafe fn zif_test1(
             as *const ::core::ffi::c_char,
         b"skeleton\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zif_test2(
+pub fn zif_test2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut var: *mut ::core::ffi::c_char = b"World\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     let mut var_len: size_t = (::core::mem::size_of::<[::core::ffi::c_char; 6]>()
@@ -372,6 +375,7 @@ pub unsafe fn zif_test2(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
 pub fn zm_activate_skeleton(
     mut type_0: ::core::ffi::c_int,

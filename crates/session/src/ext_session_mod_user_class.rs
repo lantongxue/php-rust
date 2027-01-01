@@ -248,10 +248,11 @@ pub const IS_INTERNED_STRING_EX: ::core::ffi::c_int = IS_STRING;
 pub const IS_STRING_EX: ::core::ffi::c_int = IS_STRING
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-pub unsafe fn zim_SessionHandler_open(
+pub fn zim_SessionHandler_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut save_path: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -324,11 +325,13 @@ pub unsafe fn zim_SessionHandler_open(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SessionHandler_close(
+pub fn zim_SessionHandler_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ret: zend_result = SUCCESS;
     if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -393,11 +396,13 @@ pub unsafe fn zim_SessionHandler_close(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SessionHandler_read(
+pub fn zim_SessionHandler_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -454,11 +459,13 @@ pub unsafe fn zim_SessionHandler_read(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SessionHandler_write(
+pub fn zim_SessionHandler_write(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -509,11 +516,13 @@ pub unsafe fn zim_SessionHandler_write(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SessionHandler_destroy(
+pub fn zim_SessionHandler_destroy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -560,11 +569,13 @@ pub unsafe fn zim_SessionHandler_destroy(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SessionHandler_gc(
+pub fn zim_SessionHandler_gc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut maxlifetime: zend_long = 0;
     let mut nrdels: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
     if zend_parse_parameters(
@@ -615,11 +626,13 @@ pub unsafe fn zim_SessionHandler_gc(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = nrdels;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SessionHandler_create_sid(
+pub fn zim_SessionHandler_create_sid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -672,6 +685,7 @@ pub unsafe fn zim_SessionHandler_create_sid(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

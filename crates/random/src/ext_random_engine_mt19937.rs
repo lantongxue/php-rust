@@ -627,10 +627,11 @@ pub unsafe fn php_random_mt19937_seed_default(
     }
     php_random_mt19937_seed32(state, seed);
 }
-pub unsafe fn zim_Random_Engine_Mt19937___construct(
+pub fn zim_Random_Engine_Mt19937___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut engine: php_random_algo_with_state =
         (*php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object)).engine;
     let mut state: *mut php_random_status_state_mt19937 =
@@ -775,11 +776,13 @@ pub unsafe fn zim_Random_Engine_Mt19937___construct(
         }
     }
     php_random_mt19937_seed32(state, seed as uint32_t);
+    }
 }
-pub unsafe fn zim_Random_Engine_Mt19937_generate(
+pub fn zim_Random_Engine_Mt19937_generate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut engine: php_random_algo_with_state =
         (*php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object)).engine;
     let mut bytes: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -814,11 +817,13 @@ pub unsafe fn zim_Random_Engine_Mt19937_generate(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zim_Random_Engine_Mt19937___serialize(
+pub fn zim_Random_Engine_Mt19937___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut engine: *mut php_random_engine =
         php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut t: zval = _zval_struct {
@@ -880,11 +885,13 @@ pub unsafe fn zim_Random_Engine_Mt19937___serialize(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_Random_Engine_Mt19937___unserialize(
+pub fn zim_Random_Engine_Mt19937___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut engine: *mut php_random_engine =
         php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut d: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -1010,11 +1017,13 @@ pub unsafe fn zim_Random_Engine_Mt19937___unserialize(
         );
         return;
     }
+    }
 }
-pub unsafe fn zim_Random_Engine_Mt19937___debugInfo(
+pub fn zim_Random_Engine_Mt19937___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut engine: *mut php_random_engine =
         php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object);
     let mut t: zval = _zval_struct {
@@ -1066,6 +1075,7 @@ pub unsafe fn zim_Random_Engine_Mt19937___debugInfo(
             );
             return;
         }
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

@@ -3502,10 +3502,11 @@ unsafe fn zm_info_libxml(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_libxml_set_streams_context(
+pub fn zif_libxml_set_streams_context(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -3607,6 +3608,7 @@ pub unsafe fn zif_libxml_set_streams_context(
             zend_gc_addref(&mut (*_gc).gc);
         }
     }
+    }
 }
 pub unsafe fn php_libxml_uses_internal_errors() -> bool {
     return *__xmlStructuredError()
@@ -3615,10 +3617,11 @@ pub unsafe fn php_libxml_uses_internal_errors() -> bool {
                ,
         );
 }
-pub unsafe fn zif_libxml_use_internal_errors(
+pub fn zif_libxml_use_internal_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut use_errors: bool = false;
     let mut use_errors_is_null: bool = true_0 != 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3810,6 +3813,7 @@ pub unsafe fn zif_libxml_use_internal_errors(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 unsafe fn php_libxml_create_error_object(
     mut return_value: *mut zval,
@@ -3863,10 +3867,11 @@ unsafe fn php_libxml_create_error_object(
         (*error).line as zend_long,
     );
 }
-pub unsafe fn zif_libxml_get_last_error(
+pub fn zif_libxml_get_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -3885,11 +3890,13 @@ pub unsafe fn zif_libxml_get_last_error(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_libxml_get_errors(
+pub fn zif_libxml_get_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -3933,11 +3940,13 @@ pub unsafe fn zif_libxml_get_errors(
         (*__z_0).u1.type_info = IS_ARRAY as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_libxml_clear_errors(
+pub fn zif_libxml_clear_errors(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -3948,16 +3957,18 @@ pub unsafe fn zif_libxml_clear_errors(
     if php_zend_type_core::ptr_is_present((*libxml_globals.as_ptr()).error_list.is_null()) {
         zend_llist_clean((*libxml_globals.as_ptr()).error_list);
     }
+    }
 }
 pub unsafe fn php_libxml_disable_entity_loader(mut disable: bool) -> bool {
     let mut old: bool = (*libxml_globals.as_ptr()).entity_loader_disabled;
     (*libxml_globals.as_ptr()).entity_loader_disabled = disable;
     return old;
 }
-pub unsafe fn zif_libxml_disable_entity_loader(
+pub fn zif_libxml_disable_entity_loader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut disable: bool = true_0 != 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
@@ -4036,11 +4047,13 @@ pub unsafe fn zif_libxml_disable_entity_loader(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_libxml_set_external_entity_loader(
+pub fn zif_libxml_set_external_entity_loader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fci: zend_fcall_info = _zend_fcall_info {
         size: 0,
         function_name: _zval_struct {
@@ -4146,11 +4159,13 @@ pub unsafe fn zif_libxml_set_external_entity_loader(
         zend_fcc_dup(&raw mut (*libxml_globals.as_ptr()).entity_loader_callback, &raw mut fcc);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_libxml_get_external_entity_loader(
+pub fn zif_libxml_get_external_entity_loader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4165,6 +4180,7 @@ pub unsafe fn zif_libxml_get_external_entity_loader(
         return;
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
+    }
 }
 pub unsafe fn php_libxml_register_export(
     mut ce: *const zend_class_entry,

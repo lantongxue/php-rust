@@ -1597,10 +1597,11 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
     }
     return array_ptr;
 }
-pub unsafe fn zif_filter_has_var(
+pub fn zif_filter_has_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg: zend_long = 0;
     let mut var: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut array_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1625,6 +1626,7 @@ pub unsafe fn zif_filter_has_var(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 unsafe fn php_filter_call(
     mut filtered: *mut zval,
@@ -1974,10 +1976,11 @@ unsafe fn php_filter_array_handler(
         }
     };
 }
-pub unsafe fn zif_filter_input(
+pub fn zif_filter_input(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fetch_from: zend_long = 0;
     let mut filter: zend_long = FILTER_DEFAULT as zend_long;
     let mut input: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2285,11 +2288,13 @@ pub unsafe fn zif_filter_input(
         FILTER_REQUIRE_SCALAR as zend_long,
         4 as uint32_t,
     );
+    }
 }
-pub unsafe fn zif_filter_var(
+pub fn zif_filter_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filter: zend_long = FILTER_DEFAULT as zend_long;
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut filter_args_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -2463,11 +2468,13 @@ pub unsafe fn zif_filter_var(
         FILTER_REQUIRE_SCALAR as zend_long,
         3 as uint32_t,
     );
+    }
 }
-pub unsafe fn zif_filter_input_array(
+pub fn zif_filter_input_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fetch_from: zend_long = 0;
     let mut array_input: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut add_empty: bool = true;
@@ -2638,11 +2645,13 @@ pub unsafe fn zif_filter_input_array(
         return;
     }
     php_filter_array_handler(array_input, op_ht, op_long, return_value, add_empty);
+    }
 }
-pub unsafe fn zif_filter_var_array(
+pub fn zif_filter_var_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut array_input: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut add_empty: bool = true;
     let mut op_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -2803,11 +2812,13 @@ pub unsafe fn zif_filter_var_array(
         return;
     }
     php_filter_array_handler(array_input, op_ht, op_long, return_value, add_empty);
+    }
 }
-pub unsafe fn zif_filter_list(
+pub fn zif_filter_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut size: ::core::ffi::c_int = (::core::mem::size_of::<[filter_list_entry; 21]>()
         as usize)
         .wrapping_div(::core::mem::size_of::<filter_list_entry>() as usize)
@@ -2843,11 +2854,13 @@ pub unsafe fn zif_filter_list(
         );
         i += 1;
     }
+    }
 }
-pub unsafe fn zif_filter_id(
+pub fn zif_filter_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filter_len: size_t = 0;
     let mut size: ::core::ffi::c_int = (::core::mem::size_of::<[filter_list_entry; 21]>()
         as usize)
@@ -2874,6 +2887,7 @@ pub unsafe fn zif_filter_id(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 pub const PHP_FILTER_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PARSE_POST: zend_long = 0 as zend_long;

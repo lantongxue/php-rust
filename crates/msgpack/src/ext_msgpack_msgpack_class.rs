@@ -2043,10 +2043,11 @@ unsafe fn php_msgpack_unpacker_free(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*intern).object);
 }
-unsafe fn zim_msgpack___construct(
+fn zim_msgpack___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut php_only: zend_bool = (*msgpack_globals.as_ptr()).php_only;
     let mut assoc: zend_bool = (*msgpack_globals.as_ptr()).assoc;
     let mut force_f32: zend_bool = (*msgpack_globals.as_ptr()).force_f32;
@@ -2072,11 +2073,13 @@ unsafe fn zim_msgpack___construct(
     (*base).php_only = php_only as ::core::ffi::c_long;
     (*base).assoc = assoc;
     (*base).force_f32 = force_f32;
+    }
 }
-unsafe fn zim_msgpack_setOption(
+fn zim_msgpack_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut option: zend_long = 0;
     let mut base: *mut php_msgpack_base_t = msgpack_base_fetch_object(
@@ -2122,11 +2125,13 @@ unsafe fn zim_msgpack_setOption(
         }
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-unsafe fn zim_msgpack_pack(
+fn zim_msgpack_pack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut parameter: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -2181,11 +2186,13 @@ unsafe fn zim_msgpack_pack(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-unsafe fn zim_msgpack_unpack(
+fn zim_msgpack_unpack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_only: zend_bool = (*msgpack_globals.as_ptr()).php_only;
@@ -2242,11 +2249,13 @@ unsafe fn zim_msgpack_unpack(
     }
     (*msgpack_globals.as_ptr()).php_only = php_only;
     (*msgpack_globals.as_ptr()).assoc = assoc;
+    }
 }
-unsafe fn zim_msgpack_unpacker(
+fn zim_msgpack_unpacker(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut args: [zval; 1] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2298,11 +2307,13 @@ unsafe fn zim_msgpack_unpacker(
         ::core::ptr::null_mut::<HashTable>(),
     );
     zval_ptr_dtor(&raw mut func_name);
+    }
 }
-unsafe fn zim_msgpack_unpacker___construct(
+fn zim_msgpack_unpacker___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut php_only: zend_bool = (*msgpack_globals.as_ptr()).php_only;
     let mut assoc: zend_bool = (*msgpack_globals.as_ptr()).assoc;
     let mut unpacker: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(
@@ -2332,11 +2343,13 @@ unsafe fn zim_msgpack_unpacker___construct(
     (*unpacker).finished = 0 as ::core::ffi::c_int != 0;
     (*unpacker).error = 0 as ::core::ffi::c_int;
     msgpack_unserialize_init(&raw mut (*unpacker).mp);
+    }
 }
-unsafe fn zim_msgpack_unpacker___destruct(
+fn zim_msgpack_unpacker___destruct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut unpacker: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(
         (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
@@ -2354,11 +2367,13 @@ unsafe fn zim_msgpack_unpacker___destruct(
         &raw mut (*unpacker).mp.user.var_hash,
         (*unpacker).error != 0,
     );
+    }
 }
-unsafe fn zim_msgpack_unpacker_setOption(
+fn zim_msgpack_unpacker_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut option: zend_long = 0;
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut unpacker: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(
@@ -2401,11 +2416,13 @@ unsafe fn zim_msgpack_unpacker_setOption(
         }
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-unsafe fn zim_msgpack_unpacker_feed(
+fn zim_msgpack_unpacker_feed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut unpacker: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(
         (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2436,11 +2453,13 @@ unsafe fn zim_msgpack_unpacker_feed(
         (*str).len,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-unsafe fn zim_msgpack_unpacker_execute(
+fn zim_msgpack_unpacker_execute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2533,11 +2552,13 @@ unsafe fn zim_msgpack_unpacker_execute(
             return;
         }
     };
+    }
 }
-unsafe fn zim_msgpack_unpacker_data(
+fn zim_msgpack_unpacker_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut unpacker: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(
         (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2593,11 +2614,13 @@ unsafe fn zim_msgpack_unpacker_data(
         return;
     }
     zim_msgpack_unpacker_reset(execute_data, return_value);
+    }
 }
-unsafe fn zim_msgpack_unpacker_reset(
+fn zim_msgpack_unpacker_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut buffer: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -2642,6 +2665,7 @@ unsafe fn zim_msgpack_unpacker_reset(
     );
     (*unpacker).error = 0 as ::core::ffi::c_int;
     msgpack_unserialize_init(&raw mut (*unpacker).mp);
+    }
 }
 pub unsafe fn msgpack_init_class() {
     let mut ce: zend_class_entry = _zend_class_entry {

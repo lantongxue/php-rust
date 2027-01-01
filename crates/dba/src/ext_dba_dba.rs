@@ -2632,22 +2632,27 @@ unsafe fn php_dba_open(
     zval_ptr_dtor(return_value as *mut zval);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe fn zif_dba_popen(
+pub fn zif_dba_popen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_dba_open(execute_data, return_value, true);
+    }
 }
-pub unsafe fn zif_dba_open(
+pub fn zif_dba_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_dba_open(execute_data, return_value, false);
+    }
 }
-pub unsafe fn zif_dba_close(
+pub fn zif_dba_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut connection: *mut dba_connection = ::core::ptr::null_mut::<dba_connection>();
     if zend_parse_parameters(
@@ -2689,11 +2694,13 @@ pub unsafe fn zif_dba_close(
             info as *mut ::core::ffi::c_void,
         );
     }
+    }
 }
-pub unsafe fn zif_dba_exists(
+pub fn zif_dba_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut info: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
     let mut key_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -2837,11 +2844,13 @@ pub unsafe fn zif_dba_exists(
     if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
     }
+    }
 }
-pub unsafe fn zif_dba_fetch(
+pub fn zif_dba_fetch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut info: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
     let mut key_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -3272,11 +3281,13 @@ pub unsafe fn zif_dba_fetch(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_dba_key_split(
+pub fn zif_dba_key_split(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zkey: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -3355,11 +3366,13 @@ pub unsafe fn zif_dba_key_split(
         );
         add_next_index_stringl(return_value, key, key_len);
     };
+    }
 }
-pub unsafe fn zif_dba_firstkey(
+pub fn zif_dba_firstkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut info: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
     if zend_parse_parameters(
@@ -3396,11 +3409,13 @@ pub unsafe fn zif_dba_firstkey(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_dba_nextkey(
+pub fn zif_dba_nextkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut info: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
     if zend_parse_parameters(
@@ -3437,11 +3452,13 @@ pub unsafe fn zif_dba_nextkey(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_dba_delete(
+pub fn zif_dba_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut info: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
     let mut key_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -3601,23 +3618,29 @@ pub unsafe fn zif_dba_delete(
     if php_zend_type_core::ptr_is_present(key_ht.is_null()) {
         zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
     }
+    }
 }
-pub unsafe fn zif_dba_insert(
+pub fn zif_dba_insert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_dba_update(execute_data, return_value, 1 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_dba_replace(
+pub fn zif_dba_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_dba_update(execute_data, return_value, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn zif_dba_optimize(
+pub fn zif_dba_optimize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut info: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
     if zend_parse_parameters(
@@ -3661,11 +3684,13 @@ pub unsafe fn zif_dba_optimize(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_dba_sync(
+pub fn zif_dba_sync(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut info: *mut dba_info = ::core::ptr::null_mut::<dba_info>();
     if zend_parse_parameters(
@@ -3693,11 +3718,13 @@ pub unsafe fn zif_dba_sync(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_dba_handlers(
+pub fn zif_dba_handlers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut full_info: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -3734,11 +3761,13 @@ pub unsafe fn zif_dba_handlers(
         }
         hptr = hptr.offset(1);
     }
+    }
 }
-pub unsafe fn zif_dba_list(
+pub fn zif_dba_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -3795,6 +3824,7 @@ pub unsafe fn zif_dba_list(
             }
         }
         _p = _p.offset(1);
+    }
     }
 }
 static arginfo_dba_popen: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 7]> = php_zend_helpers::SyncStatic([

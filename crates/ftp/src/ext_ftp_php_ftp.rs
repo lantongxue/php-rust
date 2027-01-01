@@ -948,10 +948,11 @@ pub unsafe fn zm_info_ftp(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_ftp_connect(
+pub fn zif_ftp_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut host: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -999,11 +1000,13 @@ pub unsafe fn zif_ftp_connect(
     ))
         .ftp;
     *fresh1 = ftp;
+    }
 }
-pub unsafe fn zif_ftp_ssl_connect(
+pub fn zif_ftp_ssl_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut host: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1051,11 +1054,13 @@ pub unsafe fn zif_ftp_ssl_connect(
     ))
         .ftp;
     *fresh0 = ftp;
+    }
 }
-pub unsafe fn zif_ftp_login(
+pub fn zif_ftp_login(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut user: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1102,11 +1107,13 @@ pub unsafe fn zif_ftp_login(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_pwd(
+pub fn zif_ftp_pwd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut pwd: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -1151,11 +1158,13 @@ pub unsafe fn zif_ftp_pwd(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_cdup(
+pub fn zif_ftp_cdup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     if zend_parse_parameters(
@@ -1190,11 +1199,13 @@ pub unsafe fn zif_ftp_cdup(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_chdir(
+pub fn zif_ftp_chdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut dir: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1235,11 +1246,13 @@ pub unsafe fn zif_ftp_chdir(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_exec(
+pub fn zif_ftp_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut cmd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1280,11 +1293,13 @@ pub unsafe fn zif_ftp_exec(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_raw(
+pub fn zif_ftp_raw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut cmd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1313,11 +1328,13 @@ pub unsafe fn zif_ftp_raw(
         return;
     }
     ftp_raw(ftp, cmd, cmd_len, return_value);
+    }
 }
-pub unsafe fn zif_ftp_mkdir(
+pub fn zif_ftp_mkdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut dir: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1368,11 +1385,13 @@ pub unsafe fn zif_ftp_mkdir(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_rmdir(
+pub fn zif_ftp_rmdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut dir: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1413,11 +1432,13 @@ pub unsafe fn zif_ftp_rmdir(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_chmod(
+pub fn zif_ftp_chmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1462,11 +1483,13 @@ pub unsafe fn zif_ftp_chmod(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = mode;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_alloc(
+pub fn zif_ftp_alloc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zresponse: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
@@ -1542,11 +1565,13 @@ pub unsafe fn zif_ftp_alloc(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_nlist(
+pub fn zif_ftp_nlist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut nlist: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1603,11 +1628,13 @@ pub unsafe fn zif_ftp_nlist(
         ptr = ptr.offset(1);
     }
     _efree(nlist as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zif_ftp_rawlist(
+pub fn zif_ftp_rawlist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut llist: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1666,11 +1693,13 @@ pub unsafe fn zif_ftp_rawlist(
         ptr = ptr.offset(1);
     }
     _efree(llist as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zif_ftp_mlsd(
+pub fn zif_ftp_mlsd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut llist: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1753,11 +1782,13 @@ pub unsafe fn zif_ftp_mlsd(
         ptr = ptr.offset(1);
     }
     _efree(llist as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zif_ftp_systype(
+pub fn zif_ftp_systype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut syst: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -1804,11 +1835,13 @@ pub unsafe fn zif_ftp_systype(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_fget(
+pub fn zif_ftp_fget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut xtype: ftptype_t = 0 as ftptype_t;
@@ -2082,11 +2115,13 @@ pub unsafe fn zif_ftp_fget(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_nb_fget(
+pub fn zif_ftp_nb_fget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut xtype: ftptype_t = 0 as ftptype_t;
@@ -2378,11 +2413,13 @@ pub unsafe fn zif_ftp_nb_fget(
     let mut __z_5: *mut zval = return_value;
     (*__z_5).value.lval = ret;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_pasv(
+pub fn zif_ftp_pasv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut pasv: bool = false;
@@ -2418,11 +2455,13 @@ pub unsafe fn zif_ftp_pasv(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_get(
+pub fn zif_ftp_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut xtype: ftptype_t = 0 as ftptype_t;
@@ -2550,11 +2589,13 @@ pub unsafe fn zif_ftp_get(
     }
     _php_stream_free(outstream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_nb_get(
+pub fn zif_ftp_nb_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut xtype: ftptype_t = 0 as ftptype_t;
@@ -2704,11 +2745,13 @@ pub unsafe fn zif_ftp_nb_get(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = ret as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_nb_continue(
+pub fn zif_ftp_nb_continue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut ret: zend_long = 0;
@@ -2765,11 +2808,13 @@ pub unsafe fn zif_ftp_nb_continue(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = ret;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_fput(
+pub fn zif_ftp_fput(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut xtype: ftptype_t = 0 as ftptype_t;
@@ -3046,11 +3091,13 @@ pub unsafe fn zif_ftp_fput(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_nb_fput(
+pub fn zif_ftp_nb_fput(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut xtype: ftptype_t = 0 as ftptype_t;
@@ -3345,11 +3392,13 @@ pub unsafe fn zif_ftp_nb_fput(
     let mut __z_5: *mut zval = return_value;
     (*__z_5).value.lval = ret as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_put(
+pub fn zif_ftp_put(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut xtype: ftptype_t = 0 as ftptype_t;
@@ -3442,11 +3491,13 @@ pub unsafe fn zif_ftp_put(
     }
     _php_stream_free(instream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_append(
+pub fn zif_ftp_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut xtype: ftptype_t = 0 as ftptype_t;
@@ -3523,11 +3574,13 @@ pub unsafe fn zif_ftp_append(
     }
     _php_stream_free(instream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_nb_put(
+pub fn zif_ftp_nb_put(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut xtype: ftptype_t = 0 as ftptype_t;
@@ -3635,11 +3688,13 @@ pub unsafe fn zif_ftp_nb_put(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = ret;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_size(
+pub fn zif_ftp_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3670,11 +3725,13 @@ pub unsafe fn zif_ftp_size(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = ftp_size(ftp, file, file_len);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_mdtm(
+pub fn zif_ftp_mdtm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3705,11 +3762,13 @@ pub unsafe fn zif_ftp_mdtm(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = ftp_mdtm(ftp, file, file_len) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_rename(
+pub fn zif_ftp_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut src: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3756,11 +3815,13 @@ pub unsafe fn zif_ftp_rename(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_delete(
+pub fn zif_ftp_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3801,11 +3862,13 @@ pub unsafe fn zif_ftp_delete(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_site(
+pub fn zif_ftp_site(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut cmd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3846,11 +3909,13 @@ pub unsafe fn zif_ftp_site(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_close(
+pub fn zif_ftp_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut obj: *mut php_ftp_object = ::core::ptr::null_mut::<php_ftp_object>();
     let mut success: bool = true_0 != 0;
@@ -3882,11 +3947,13 @@ pub unsafe fn zif_ftp_close(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_ftp_set_option(
+pub fn zif_ftp_set_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut option: zend_long = 0;
@@ -3996,11 +4063,13 @@ pub unsafe fn zif_ftp_set_option(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_ftp_get_option(
+pub fn zif_ftp_get_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_ftp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut option: zend_long = 0;
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
@@ -4056,6 +4125,7 @@ pub unsafe fn zif_ftp_get_option(
             return;
         }
     };
+    }
 }
 pub const PHP_FTP_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 

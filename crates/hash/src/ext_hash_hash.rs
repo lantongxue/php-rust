@@ -1350,10 +1350,11 @@ unsafe fn php_hash_do_hash(
         return;
     };
 }
-pub unsafe fn zif_hash(
+pub fn zif_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut algo: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut data_len: size_t = 0;
@@ -1543,11 +1544,13 @@ pub unsafe fn zif_hash(
         false,
         args,
     );
+    }
 }
-pub unsafe fn zif_hash_file(
+pub fn zif_hash_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut algo: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut data_len: size_t = 0;
@@ -1737,6 +1740,7 @@ pub unsafe fn zif_hash_file(
         true,
         args,
     );
+    }
 }
 #[inline]
 unsafe fn php_hash_string_xor_char(
@@ -2017,10 +2021,11 @@ unsafe fn php_hash_do_hash_hmac(
         return;
     };
 }
-pub unsafe fn zif_hash_hmac(
+pub fn zif_hash_hmac(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut algo: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2051,11 +2056,13 @@ pub unsafe fn zif_hash_hmac(
         raw_output,
         false,
     );
+    }
 }
-pub unsafe fn zif_hash_hmac_file(
+pub fn zif_hash_hmac_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut algo: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut key: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2086,11 +2093,13 @@ pub unsafe fn zif_hash_hmac_file(
         raw_output,
         true,
     );
+    }
 }
-pub unsafe fn zif_hash_init(
+pub fn zif_hash_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut algo: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut options: zend_long = 0 as zend_long;
@@ -2254,11 +2263,13 @@ pub unsafe fn zif_hash_init(
         );
         (*hash).key = K as *mut ::core::ffi::c_uchar;
     }
+    }
 }
-pub unsafe fn zif_hash_update(
+pub fn zif_hash_update(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhash: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut hash: *mut php_hashcontext_object = ::core::ptr::null_mut::<php_hashcontext_object>();
     let mut data: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2290,11 +2301,13 @@ pub unsafe fn zif_hash_update(
         (*data).len,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_hash_update_stream(
+pub fn zif_hash_update_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut hash_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut hash: *mut php_hashcontext_object = ::core::ptr::null_mut::<php_hashcontext_object>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -2489,11 +2502,13 @@ pub unsafe fn zif_hash_update_stream(
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.lval = didread;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_hash_update_file(
+pub fn zif_hash_update_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhash: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zcontext: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut hash: *mut php_hashcontext_object = ::core::ptr::null_mut::<php_hashcontext_object>();
@@ -2569,11 +2584,13 @@ pub unsafe fn zif_hash_update_file(
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonnegative(n) { IS_TRUE } else { IS_FALSE }) as uint32_t;
+    }
 }
-pub unsafe fn zif_hash_final(
+pub fn zif_hash_final(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhash: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut hash: *mut php_hashcontext_object = ::core::ptr::null_mut::<php_hashcontext_object>();
     let mut raw_output: bool = false;
@@ -2676,11 +2693,13 @@ pub unsafe fn zif_hash_final(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_hash_copy(
+pub fn zif_hash_copy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zhash: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut context: *mut php_hashcontext_object =
         ::core::ptr::null_mut::<php_hashcontext_object>();
@@ -2720,11 +2739,13 @@ pub unsafe fn zif_hash_copy(
         );
         return;
     }
+    }
 }
-pub unsafe fn zif_hash_algos(
+pub fn zif_hash_algos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2774,11 +2795,13 @@ pub unsafe fn zif_hash_algos(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zif_hash_hmac_algos(
+pub fn zif_hash_hmac_algos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ops: *const php_hash_ops = ::core::ptr::null::<php_hash_ops>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -2832,11 +2855,13 @@ pub unsafe fn zif_hash_hmac_algos(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zif_hash_hkdf(
+pub fn zif_hash_hkdf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut returnval: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ikm: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut algo: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3206,11 +3231,13 @@ pub unsafe fn zif_hash_hkdf(
         } else {
             IS_STRING_EX
         }) as uint32_t;
+    }
 }
-pub unsafe fn zif_hash_pbkdf2(
+pub fn zif_hash_pbkdf2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut returnval: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut algo: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut salt: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -3680,11 +3707,13 @@ pub unsafe fn zif_hash_pbkdf2(
     let mut __s: *mut zend_string = returnval;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_hash_equals(
+pub fn zif_hash_equals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut known_zval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut user_zval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3720,16 +3749,19 @@ pub unsafe fn zif_hash_equals(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_HashContext___construct(
+pub fn zim_HashContext___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception(
         zend_ce_error.get(),
         b"Illegal call to private/final constructor\0" as *const u8 as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
 unsafe fn php_hashcontext_create(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut objval: *mut php_hashcontext_object = zend_object_alloc(
@@ -3806,10 +3838,11 @@ unsafe fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut zend_object 
     }
     return znew;
 }
-pub unsafe fn zim_HashContext___serialize(
+pub fn zim_HashContext___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut hash: *mut php_hashcontext_object =
         php_hashcontext_from_object((*object).value.obj as *mut zend_object);
@@ -3895,11 +3928,13 @@ pub unsafe fn zim_HashContext___serialize(
             as *const ::core::ffi::c_char,
         (*(*hash).ops).algo,
     );
+    }
 }
-pub unsafe fn zim_HashContext___unserialize(
+pub fn zim_HashContext___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut hash: *mut php_hashcontext_object =
         php_hashcontext_from_object((*object).value.obj as *mut zend_object);
@@ -4008,11 +4043,13 @@ pub unsafe fn zim_HashContext___unserialize(
         &raw mut (*hash).std,
         (*members_zv).value.arr as *mut HashTable,
     );
+    }
 }
-pub unsafe fn zim_HashContext___debugInfo(
+pub fn zim_HashContext___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut hash: *mut php_hashcontext_object =
         php_hashcontext_from_object((*object).value.obj as *mut zend_object);
@@ -4052,6 +4089,7 @@ pub unsafe fn zim_HashContext___debugInfo(
         strlen(b"algo\0" as *const u8 as *const ::core::ffi::c_char),
         &raw mut tmp,
     );
+    }
 }
 pub unsafe fn zm_startup_hash(
     mut type_0: ::core::ffi::c_int,

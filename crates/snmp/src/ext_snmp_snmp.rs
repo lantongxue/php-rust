@@ -5561,45 +5561,56 @@ unsafe fn php_snmp(
         );
     };
 }
-pub unsafe fn zif_snmpget(
+pub fn zif_snmpget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, SNMP_VERSION_1);
+    }
 }
-pub unsafe fn zif_snmpgetnext(
+pub fn zif_snmpgetnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, SNMP_VERSION_1);
+    }
 }
-pub unsafe fn zif_snmpwalk(
+pub fn zif_snmpwalk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(
         execute_data,
         return_value,
         SNMP_CMD_WALK | SNMP_NUMERIC_KEYS,
         SNMP_VERSION_1,
     );
+    }
 }
-pub unsafe fn zif_snmprealwalk(
+pub fn zif_snmprealwalk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, SNMP_VERSION_1);
+    }
 }
-pub unsafe fn zif_snmpset(
+pub fn zif_snmpset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, SNMP_VERSION_1);
+    }
 }
-pub unsafe fn zif_snmp_get_quick_print(
+pub fn zif_snmp_get_quick_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -5620,11 +5631,13 @@ pub unsafe fn zif_snmp_get_quick_print(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_snmp_set_quick_print(
+pub fn zif_snmp_set_quick_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut a1: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -5640,11 +5653,13 @@ pub unsafe fn zif_snmp_set_quick_print(
         a1 as ::core::ffi::c_int,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_snmp_set_enum_print(
+pub fn zif_snmp_set_enum_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut a1: bool = false;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -5660,11 +5675,13 @@ pub unsafe fn zif_snmp_set_enum_print(
         a1 as ::core::ffi::c_int,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_snmp_set_oid_output_format(
+pub fn zif_snmp_set_oid_output_format(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut a1: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -5693,81 +5710,103 @@ pub unsafe fn zif_snmp_set_oid_output_format(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_snmp2_get(
+pub fn zif_snmp2_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, SNMP_VERSION_2c);
+    }
 }
-pub unsafe fn zif_snmp2_getnext(
+pub fn zif_snmp2_getnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, SNMP_VERSION_2c);
+    }
 }
-pub unsafe fn zif_snmp2_walk(
+pub fn zif_snmp2_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(
         execute_data,
         return_value,
         SNMP_CMD_WALK | SNMP_NUMERIC_KEYS,
         SNMP_VERSION_2c,
     );
+    }
 }
-pub unsafe fn zif_snmp2_real_walk(
+pub fn zif_snmp2_real_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, SNMP_VERSION_2c);
+    }
 }
-pub unsafe fn zif_snmp2_set(
+pub fn zif_snmp2_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, SNMP_VERSION_2c);
+    }
 }
-pub unsafe fn zif_snmp3_get(
+pub fn zif_snmp3_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, SNMP_VERSION_3);
+    }
 }
-pub unsafe fn zif_snmp3_getnext(
+pub fn zif_snmp3_getnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, SNMP_VERSION_3);
+    }
 }
-pub unsafe fn zif_snmp3_walk(
+pub fn zif_snmp3_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(
         execute_data,
         return_value,
         SNMP_CMD_WALK | SNMP_NUMERIC_KEYS,
         SNMP_VERSION_3,
     );
+    }
 }
-pub unsafe fn zif_snmp3_real_walk(
+pub fn zif_snmp3_real_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, SNMP_VERSION_3);
+    }
 }
-pub unsafe fn zif_snmp3_set(
+pub fn zif_snmp3_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, SNMP_VERSION_3);
+    }
 }
-pub unsafe fn zif_snmp_set_valueretrieval(
+pub fn zif_snmp_set_valueretrieval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut method: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -5792,11 +5831,13 @@ pub unsafe fn zif_snmp_set_valueretrieval(
         );
         return;
     };
+    }
 }
-pub unsafe fn zif_snmp_get_valueretrieval(
+pub fn zif_snmp_get_valueretrieval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -5811,11 +5852,13 @@ pub unsafe fn zif_snmp_get_valueretrieval(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*snmp_globals.as_ptr()).valueretrieval as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_snmp_read_mib(
+pub fn zif_snmp_read_mib(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -5843,11 +5886,13 @@ pub unsafe fn zif_snmp_read_mib(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SNMP___construct(
+pub fn zim_SNMP___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut snmp_object: *mut php_snmp_object = ::core::ptr::null_mut::<
         php_snmp_object,
     >();
@@ -5912,11 +5957,13 @@ pub unsafe fn zim_SNMP___construct(
     );
     (*snmp_object).oid_increasing_check = true_0;
     (*snmp_object).exceptions_enabled = 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn zim_SNMP_close(
+pub fn zim_SNMP_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut snmp_object: *mut php_snmp_object = ::core::ptr::null_mut::<
         php_snmp_object,
     >();
@@ -5935,35 +5982,45 @@ pub unsafe fn zim_SNMP_close(
     }
     snmp_session_free(&raw mut (*snmp_object).session);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SNMP_get(
+pub fn zim_SNMP_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, -(1 as ::core::ffi::c_int));
+    }
 }
-pub unsafe fn zim_SNMP_getnext(
+pub fn zim_SNMP_getnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, -(1 as ::core::ffi::c_int));
+    }
 }
-pub unsafe fn zim_SNMP_walk(
+pub fn zim_SNMP_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, -(1 as ::core::ffi::c_int));
+    }
 }
-pub unsafe fn zim_SNMP_set(
+pub fn zim_SNMP_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, -(1 as ::core::ffi::c_int));
+    }
 }
-pub unsafe fn zim_SNMP_setSecurity(
+pub fn zim_SNMP_setSecurity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut snmp_object: *mut php_snmp_object = ::core::ptr::null_mut::<
         php_snmp_object,
     >();
@@ -6013,11 +6070,13 @@ pub unsafe fn zim_SNMP_setSecurity(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SNMP_getErrno(
+pub fn zim_SNMP_getErrno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut snmp_object: *mut php_snmp_object = ::core::ptr::null_mut::<
         php_snmp_object,
     >();
@@ -6037,11 +6096,13 @@ pub unsafe fn zim_SNMP_getErrno(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*snmp_object).snmp_errno as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SNMP_getError(
+pub fn zim_SNMP_getError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut snmp_object: *mut php_snmp_object = ::core::ptr::null_mut::<
         php_snmp_object,
     >();
@@ -6068,6 +6129,7 @@ pub unsafe fn zim_SNMP_getError(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub unsafe fn php_snmp_add_property(
     mut h: *mut HashTable,

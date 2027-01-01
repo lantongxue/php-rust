@@ -533,10 +533,11 @@ pub unsafe fn zm_info_shmop(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_shmop_open(
+pub fn zif_shmop_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut key: zend_long = 0;
     let mut mode: zend_long = 0;
@@ -681,11 +682,13 @@ pub unsafe fn zif_shmop_open(
     }
     zend_object_release((*return_value).value.obj as *mut zend_object);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_shmop_read(
+pub fn zif_shmop_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shmid: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut start: zend_long = 0;
     let mut count: zend_long = 0;
@@ -738,11 +741,13 @@ pub unsafe fn zif_shmop_read(
     let mut __s: *mut zend_string = return_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_shmop_close(
+pub fn zif_shmop_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shmid: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -753,11 +758,13 @@ pub unsafe fn zif_shmop_close(
     {
         return;
     }
+    }
 }
-pub unsafe fn zif_shmop_size(
+pub fn zif_shmop_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shmid: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shmop: *mut php_shmop = ::core::ptr::null_mut::<php_shmop>();
     if zend_parse_parameters(
@@ -773,11 +780,13 @@ pub unsafe fn zif_shmop_size(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*shmop).size;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_shmop_write(
+pub fn zif_shmop_write(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shmop: *mut php_shmop = ::core::ptr::null_mut::<php_shmop>();
     let mut writesize: zend_long = 0;
     let mut offset: zend_long = 0;
@@ -823,11 +832,13 @@ pub unsafe fn zif_shmop_write(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = writesize;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_shmop_delete(
+pub fn zif_shmop_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shmid: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut shmop: *mut php_shmop = ::core::ptr::null_mut::<php_shmop>();
     if zend_parse_parameters(
@@ -851,6 +862,7 @@ pub unsafe fn zif_shmop_delete(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const PHP_SHMOP_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

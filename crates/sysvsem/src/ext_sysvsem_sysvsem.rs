@@ -1088,10 +1088,11 @@ pub unsafe fn zm_info_sysvsem(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_sem_get(
+pub fn zif_sem_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: zend_long = 0;
     let mut max_acquire: zend_long = 1 as zend_long;
     let mut perm: zend_long = 0o666 as zend_long;
@@ -1210,6 +1211,7 @@ pub unsafe fn zif_sem_get(
     (*sem_ptr).semid = semid;
     (*sem_ptr).count = 0 as ::core::ffi::c_int;
     (*sem_ptr).auto_release = auto_release as ::core::ffi::c_int;
+    }
 }
 unsafe fn php_sysvsem_semop(
     mut execute_data: *mut zend_execute_data,
@@ -1299,22 +1301,27 @@ unsafe fn php_sysvsem_semop(
         };
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe fn zif_sem_acquire(
+pub fn zif_sem_acquire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_sysvsem_semop(execute_data, return_value, true_0 != 0);
+    }
 }
-pub unsafe fn zif_sem_release(
+pub fn zif_sem_release(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     php_sysvsem_semop(execute_data, return_value, false_0 != 0);
+    }
 }
-pub unsafe fn zif_sem_remove(
+pub fn zif_sem_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg_id: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut sem_ptr: *mut sysvsem_sem = ::core::ptr::null_mut::<sysvsem_sem>();
     let mut un: semun = semun { val: 0 };
@@ -1379,6 +1386,7 @@ pub unsafe fn zif_sem_remove(
     }
     (*sem_ptr).count = -(1 as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 pub const PHP_SYSVSEM_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

@@ -1174,10 +1174,11 @@ pub unsafe fn zm_info_pcntl(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_pcntl_fork(
+pub fn zif_pcntl_fork(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: pid_t = 0;
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -1240,11 +1241,13 @@ pub unsafe fn zif_pcntl_fork(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = id as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_alarm(
+pub fn zif_pcntl_alarm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut seconds: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1318,11 +1321,13 @@ pub unsafe fn zif_pcntl_alarm(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = alarm(seconds as ::core::ffi::c_uint) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_waitpid(
+pub fn zif_pcntl_waitpid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pid: zend_long = 0;
     let mut options: zend_long = 0 as zend_long;
     let mut z_status: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1645,11 +1650,13 @@ pub unsafe fn zif_pcntl_waitpid(
     let mut __z_4: *mut zval = return_value;
     (*__z_4).value.lval = child_id as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_waitid(
+pub fn zif_pcntl_waitid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut idtype: zend_long = P_ALL as ::core::ffi::c_int as zend_long;
     let mut id: zend_long = 0 as zend_long;
     let mut id_is_null: bool = true;
@@ -1998,11 +2005,13 @@ pub unsafe fn zif_pcntl_waitid(
     }
     pcntl_siginfo_to_zval(SIGCHLD, &raw mut siginfo, user_siginfo);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_wait(
+pub fn zif_pcntl_wait(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut options: zend_long = 0 as zend_long;
     let mut z_status: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut z_rusage: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -2287,11 +2296,13 @@ pub unsafe fn zif_pcntl_wait(
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.lval = child_id as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_wifexited(
+pub fn zif_pcntl_wifexited(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status_word: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2368,11 +2379,13 @@ pub unsafe fn zif_pcntl_wifexited(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_wifstopped(
+pub fn zif_pcntl_wifstopped(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status_word: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2449,11 +2462,13 @@ pub unsafe fn zif_pcntl_wifstopped(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_wifsignaled(
+pub fn zif_pcntl_wifsignaled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status_word: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2533,11 +2548,13 @@ pub unsafe fn zif_pcntl_wifsignaled(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_wifcontinued(
+pub fn zif_pcntl_wifcontinued(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status_word: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2614,11 +2631,13 @@ pub unsafe fn zif_pcntl_wifcontinued(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_wexitstatus(
+pub fn zif_pcntl_wexitstatus(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status_word: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2694,11 +2713,13 @@ pub unsafe fn zif_pcntl_wexitstatus(
     (*__z_0).value.lval = ((int_status_word & 0xff00 as ::core::ffi::c_int)
         >> 8 as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_wtermsig(
+pub fn zif_pcntl_wtermsig(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status_word: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2773,11 +2794,13 @@ pub unsafe fn zif_pcntl_wtermsig(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (int_status_word & 0x7f as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_wstopsig(
+pub fn zif_pcntl_wstopsig(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut status_word: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2853,11 +2876,13 @@ pub unsafe fn zif_pcntl_wstopsig(
     (*__z_0).value.lval = ((int_status_word & 0xff00 as ::core::ffi::c_int)
         >> 8 as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_exec(
+pub fn zif_pcntl_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut env_vars_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -3459,11 +3484,13 @@ pub unsafe fn zif_pcntl_exec(
     }
     _efree(argv as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_signal(
+pub fn zif_pcntl_signal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut handle: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut signo: zend_long = 0;
     let mut restart_syscalls: bool = true;
@@ -3895,11 +3922,13 @@ pub unsafe fn zif_pcntl_signal(
         zval_addref_p(_pz as *mut zval);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_signal_get_handler(
+pub fn zif_pcntl_signal_get_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prev_handle: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut signo: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4004,11 +4033,13 @@ pub unsafe fn zif_pcntl_signal_get_handler(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_pcntl_signal_dispatch(
+pub fn zif_pcntl_signal_dispatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4017,6 +4048,7 @@ pub unsafe fn zif_pcntl_signal_dispatch(
     }
     pcntl_signal_dispatch();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn php_pcntl_set_user_signal_infos(
     user_signals: *mut HashTable,
@@ -4096,10 +4128,11 @@ unsafe fn php_pcntl_set_user_signal_infos(
     }
     return true_0 != 0;
 }
-pub unsafe fn zif_pcntl_sigprocmask(
+pub fn zif_pcntl_sigprocmask(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut how: zend_long = 0;
     let mut user_set: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut user_old_set: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -4294,11 +4327,13 @@ pub unsafe fn zif_pcntl_sigprocmask(
         }
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_sigwaitinfo(
+pub fn zif_pcntl_sigwaitinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut user_set: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut user_siginfo: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4433,11 +4468,13 @@ pub unsafe fn zif_pcntl_sigwaitinfo(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = signal_no as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_sigtimedwait(
+pub fn zif_pcntl_sigtimedwait(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut user_set: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut user_siginfo: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut tv_sec: zend_long = 0 as zend_long;
@@ -4676,6 +4713,7 @@ pub unsafe fn zif_pcntl_sigtimedwait(
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.lval = signal_no as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn pcntl_siginfo_to_zval(
     mut signo: ::core::ffi::c_int,
@@ -4808,10 +4846,11 @@ unsafe fn pcntl_siginfo_to_zval(
         }
     }
 }
-pub unsafe fn zif_pcntl_getpriority(
+pub fn zif_pcntl_getpriority(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut who: zend_long = PRIO_PROCESS as ::core::ffi::c_int as zend_long;
     let mut pid: zend_long = 0;
     let mut pid_is_null: bool = true;
@@ -4959,11 +4998,13 @@ pub unsafe fn zif_pcntl_getpriority(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.lval = pri as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_setpriority(
+pub fn zif_pcntl_setpriority(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut who: zend_long = PRIO_PROCESS as ::core::ffi::c_int as zend_long;
     let mut pid: zend_long = 0;
     let mut pid_is_null: bool = true;
@@ -5162,11 +5203,13 @@ pub unsafe fn zif_pcntl_setpriority(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_get_last_error(
+pub fn zif_pcntl_get_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -5176,11 +5219,13 @@ pub unsafe fn zif_pcntl_get_last_error(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*pcntl_globals.as_ptr()).last_error as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_pcntl_strerror(
+pub fn zif_pcntl_strerror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut error: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5260,6 +5305,7 @@ pub unsafe fn zif_pcntl_strerror(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 unsafe extern "C" fn pcntl_signal_handler(
     mut signo: ::core::ffi::c_int,
@@ -5430,10 +5476,11 @@ unsafe fn pcntl_signal_dispatch_tick_function(
 ) {
     return pcntl_signal_dispatch();
 }
-pub unsafe fn zif_pcntl_async_signals(
+pub fn zif_pcntl_async_signals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut on: bool = false;
     let mut on_is_null: bool = true;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -5524,11 +5571,13 @@ pub unsafe fn zif_pcntl_async_signals(
         IS_FALSE
     }) as uint32_t;
     (*pcntl_globals.as_ptr()).async_signals = on;
+    }
 }
-pub unsafe fn zif_pcntl_unshare(
+pub fn zif_pcntl_unshare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut flags: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -5660,12 +5709,14 @@ pub unsafe fn zif_pcntl_unshare(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 
-pub unsafe fn zif_pcntl_getcpuaffinity(
+pub fn zif_pcntl_getcpuaffinity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pid: zend_long = 0;
     let mut pid_is_null: bool = true;
     let mut mask: cpu_set_t = cpu_set_t { __bits: [0; 16] };
@@ -5825,11 +5876,13 @@ pub unsafe fn zif_pcntl_getcpuaffinity(
         }
         i = i.wrapping_add(1);
     }
+    }
 }
-pub unsafe fn zif_pcntl_setcpuaffinity(
+pub fn zif_pcntl_setcpuaffinity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut pid: zend_long = 0;
     let mut pid_is_null: bool = true;
     let mut mask: cpu_set_t = cpu_set_t { __bits: [0; 16] };
@@ -6088,11 +6141,13 @@ pub unsafe fn zif_pcntl_setcpuaffinity(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_pcntl_getcpu(
+pub fn zif_pcntl_getcpu(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -6102,6 +6157,7 @@ pub unsafe fn zif_pcntl_getcpu(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = sched_getcpu() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn pcntl_interrupt_function(mut execute_data: *mut zend_execute_data) {
     pcntl_signal_dispatch();

@@ -331,10 +331,11 @@ pub static dl_test_globals: php_zend_helpers::SyncCell<zend_dl_test_globals> = p
     long_value: 0,
     string_value: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 });
-pub unsafe fn zif_dl_test_test1(
+pub fn zif_dl_test_test1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -346,11 +347,13 @@ pub unsafe fn zif_dl_test_test1(
             as *const ::core::ffi::c_char,
         b"dl_test\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
-pub unsafe fn zif_dl_test_test2(
+pub fn zif_dl_test_test2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut var: *mut ::core::ffi::c_char = b"World\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     let mut var_len: size_t = (::core::mem::size_of::<[::core::ffi::c_char; 6]>()
@@ -441,11 +444,13 @@ pub unsafe fn zif_dl_test_test2(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_dl_test_frameless(
+pub fn zif_dl_test_frameless(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut value: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -519,6 +524,7 @@ pub unsafe fn zif_dl_test_frameless(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = value;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub unsafe fn zflf_dl_test_frameless_1(
     mut return_value: *mut zval,
@@ -590,10 +596,11 @@ static arginfo_dl_test_use_register_functions_directly: php_zend_helpers::SyncSt
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub unsafe fn zif_dl_test_use_register_functions_directly(
+pub fn zif_dl_test_use_register_functions_directly(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -610,6 +617,7 @@ pub unsafe fn zif_dl_test_use_register_functions_directly(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 static php_dl_test_use_register_functions_directly_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 2]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
@@ -694,10 +702,11 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = php_
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zim_DlTest_test(
+pub fn zim_DlTest_test(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut var: *mut ::core::ffi::c_char = b"World\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     let mut var_len: size_t = (::core::mem::size_of::<[::core::ffi::c_char; 6]>()
@@ -788,11 +797,13 @@ pub unsafe fn zim_DlTest_test(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_DlTestSuperClass_test(
+pub fn zim_DlTestSuperClass_test(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -800,6 +811,7 @@ pub unsafe fn zim_DlTestSuperClass_test(
         return;
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
+    }
 }
 pub unsafe fn zm_startup_dl_test(
     mut type_0: ::core::ffi::c_int,

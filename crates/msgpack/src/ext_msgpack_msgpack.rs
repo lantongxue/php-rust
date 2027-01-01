@@ -1372,10 +1372,11 @@ pub unsafe fn php_msgpack_unserialize(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe fn zif_msgpack_serialize(
+fn zif_msgpack_serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut parameter: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -1409,11 +1410,13 @@ unsafe fn zif_msgpack_serialize(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-unsafe fn zif_msgpack_unserialize(
+fn zif_msgpack_unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
@@ -1453,6 +1456,7 @@ unsafe fn zif_msgpack_unserialize(
         }
         zval_ptr_dtor(&raw mut zv);
     };
+    }
 }
 unsafe fn msgpack_apc_serializer(
     mut buf: *mut *mut ::core::ffi::c_uchar,

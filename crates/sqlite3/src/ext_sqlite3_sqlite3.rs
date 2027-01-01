@@ -1063,10 +1063,11 @@ unsafe extern "C" fn php_sqlite3_error(
         _efree(message as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn zim_SQLite3_open(
+pub fn zim_SQLite3_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1177,11 +1178,13 @@ pub unsafe fn zim_SQLite3_open(
     if fullpath != filename {
         _efree(fullpath as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn zim_SQLite3_close(
+pub fn zim_SQLite3_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut errcode: ::core::ffi::c_int = 0;
@@ -1224,11 +1227,13 @@ pub unsafe fn zim_SQLite3_close(
         (*db_obj).initialised = false_0 != 0;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_exec(
+pub fn zim_SQLite3_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut errcode: ::core::ffi::c_int = 0;
@@ -1271,11 +1276,13 @@ pub unsafe fn zim_SQLite3_exec(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_version(
+pub fn zim_SQLite3_version(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -1310,11 +1317,13 @@ pub unsafe fn zim_SQLite3_version(
         b"versionNumber\0" as *const u8 as *const ::core::ffi::c_char,
         sqlite3_libversion_number() as zend_long,
     );
+    }
 }
-pub unsafe fn zim_SQLite3_lastInsertRowID(
+pub fn zim_SQLite3_lastInsertRowID(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     db_obj = php_sqlite3_db_from_obj((*object).value.obj as *mut zend_object);
@@ -1341,11 +1350,13 @@ pub unsafe fn zim_SQLite3_lastInsertRowID(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = sqlite3_last_insert_rowid((*db_obj).db) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_lastErrorCode(
+pub fn zim_SQLite3_lastErrorCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     db_obj = php_sqlite3_db_from_obj((*object).value.obj as *mut zend_object);
@@ -1380,11 +1391,13 @@ pub unsafe fn zim_SQLite3_lastErrorCode(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SQLite3_lastExtendedErrorCode(
+pub fn zim_SQLite3_lastExtendedErrorCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     db_obj = php_sqlite3_db_from_obj((*object).value.obj as *mut zend_object);
@@ -1419,11 +1432,13 @@ pub unsafe fn zim_SQLite3_lastExtendedErrorCode(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SQLite3_enableExtendedResultCodes(
+pub fn zim_SQLite3_enableExtendedResultCodes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut enable: bool = true;
@@ -1461,11 +1476,13 @@ pub unsafe fn zim_SQLite3_enableExtendedResultCodes(
         }
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_lastErrorMsg(
+pub fn zim_SQLite3_lastErrorMsg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     db_obj = php_sqlite3_db_from_obj((*object).value.obj as *mut zend_object);
@@ -1505,11 +1522,13 @@ pub unsafe fn zim_SQLite3_lastErrorMsg(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SQLite3_busyTimeout(
+pub fn zim_SQLite3_busyTimeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut ms: zend_long = 0;
@@ -1536,11 +1555,13 @@ pub unsafe fn zim_SQLite3_busyTimeout(
             sqlite3_busy_timeout((*db_obj).db, ms as ::core::ffi::c_int) as ::core::ffi::c_int;
     });
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_loadExtension(
+pub fn zim_SQLite3_loadExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut extension: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1654,11 +1675,13 @@ pub unsafe fn zim_SQLite3_loadExtension(
     }
     sqlite3_enable_load_extension((*db_obj).db, 0 as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_changes(
+pub fn zim_SQLite3_changes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     db_obj = php_sqlite3_db_from_obj((*object).value.obj as *mut zend_object);
@@ -1685,11 +1708,13 @@ pub unsafe fn zim_SQLite3_changes(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = sqlite3_changes((*db_obj).db) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_escapeString(
+pub fn zim_SQLite3_escapeString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sql: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if FAILURE as ::core::ffi::c_int
@@ -1722,11 +1747,13 @@ pub unsafe fn zim_SQLite3_escapeString(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SQLite3_prepare(
+pub fn zim_SQLite3_prepare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
@@ -1781,11 +1808,13 @@ pub unsafe fn zim_SQLite3_prepare(
         &raw mut (*db_obj).free_list,
         &raw mut stmt_obj as *const ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zim_SQLite3_query(
+pub fn zim_SQLite3_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut result: *mut php_sqlite3_result = ::core::ptr::null_mut::<php_sqlite3_result>();
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
@@ -1900,6 +1929,7 @@ pub unsafe fn zim_SQLite3_query(
             return;
         }
     };
+    }
 }
 unsafe fn sqlite_value_to_zval(
     mut db_obj: *mut php_sqlite3_db_object,
@@ -1975,10 +2005,11 @@ unsafe fn sqlite_value_to_zval(
         }
     };
 }
-pub unsafe fn zim_SQLite3_querySingle(
+pub fn zim_SQLite3_querySingle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut sql: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2112,6 +2143,7 @@ pub unsafe fn zim_SQLite3_querySingle(
         }
     }
     sqlite3_finalize(stmt);
+    }
 }
 unsafe fn sqlite3_do_callback(
     mut fcc: *mut zend_fcall_info_cache,
@@ -2468,10 +2500,11 @@ unsafe fn php_sqlite3_callback_compare(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-pub unsafe fn zim_SQLite3_createFunction(
+pub fn zim_SQLite3_createFunction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut func: *mut php_sqlite3_func = ::core::ptr::null_mut::<php_sqlite3_func>();
@@ -2539,11 +2572,13 @@ pub unsafe fn zim_SQLite3_createFunction(
     _efree(func as *mut ::core::ffi::c_void);
     zend_release_fcall_info_cache(&raw mut fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_createAggregate(
+pub fn zim_SQLite3_createAggregate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut func: *mut php_sqlite3_func = ::core::ptr::null_mut::<php_sqlite3_func>();
@@ -2610,11 +2645,13 @@ pub unsafe fn zim_SQLite3_createAggregate(
     zend_release_fcall_info_cache(&raw mut step_fcc);
     zend_release_fcall_info_cache(&raw mut fini_fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_createCollation(
+pub fn zim_SQLite3_createCollation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut collation: *mut php_sqlite3_collation =
@@ -2675,6 +2712,7 @@ pub unsafe fn zim_SQLite3_createCollation(
     _efree(collation as *mut ::core::ffi::c_void);
     zend_release_fcall_info_cache(&raw mut fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
 unsafe fn php_sqlite3_stream_write(
     mut stream: *mut php_stream,
@@ -2881,10 +2919,11 @@ static php_stream_sqlite3_ops: php_zend_helpers::SyncStatic<php_stream_ops> = ph
         set_option: None,
     }
 });
-pub unsafe fn zim_SQLite3_openBlob(
+pub fn zim_SQLite3_openBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut table: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -3044,11 +3083,13 @@ pub unsafe fn zim_SQLite3_openBlob(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SQLite3_enableExceptions(
+pub fn zim_SQLite3_enableExceptions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut enableExceptions: bool = false;
@@ -3076,11 +3117,13 @@ pub unsafe fn zim_SQLite3_enableExceptions(
         );
     }
     (*db_obj).exception = enableExceptions;
+    }
 }
-pub unsafe fn zim_SQLite3_setAuthorizer(
+pub fn zim_SQLite3_setAuthorizer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fci: zend_fcall_info = empty_fcall_info;
     let mut fcc: zend_fcall_info_cache = empty_fcall_info_cache;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3173,11 +3216,13 @@ pub unsafe fn zim_SQLite3_setAuthorizer(
         zend_fcc_dup(&raw mut (*db_obj).authorizer_fcc, &raw mut fcc);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3_backup(
+pub fn zim_SQLite3_backup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut source_obj: *mut php_sqlite3_db_object =
         ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut destination_obj: *mut php_sqlite3_db_object =
@@ -3268,11 +3313,13 @@ pub unsafe fn zim_SQLite3_backup(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_paramCount(
+pub fn zim_SQLite3Stmt_paramCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     stmt_obj = php_sqlite3_stmt_from_obj((*object).value.obj as *mut zend_object);
@@ -3302,11 +3349,13 @@ pub unsafe fn zim_SQLite3Stmt_paramCount(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = sqlite3_bind_parameter_count((*stmt_obj).stmt) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_close(
+pub fn zim_SQLite3Stmt_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     stmt_obj = php_sqlite3_stmt_from_obj((*object).value.obj as *mut zend_object);
@@ -3337,11 +3386,13 @@ pub unsafe fn zim_SQLite3Stmt_close(
         )),
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_reset(
+pub fn zim_SQLite3Stmt_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     stmt_obj = php_sqlite3_stmt_from_obj((*object).value.obj as *mut zend_object);
@@ -3379,11 +3430,13 @@ pub unsafe fn zim_SQLite3Stmt_reset(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_clear(
+pub fn zim_SQLite3Stmt_clear(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     stmt_obj = php_sqlite3_stmt_from_obj((*object).value.obj as *mut zend_object);
@@ -3500,11 +3553,13 @@ pub unsafe fn zim_SQLite3Stmt_clear(
         (*stmt_obj).bound_params = ::core::ptr::null_mut::<HashTable>();
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_readOnly(
+pub fn zim_SQLite3Stmt_readOnly(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     stmt_obj = php_sqlite3_stmt_from_obj((*object).value.obj as *mut zend_object);
@@ -3536,11 +3591,13 @@ pub unsafe fn zim_SQLite3Stmt_readOnly(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_busy(
+pub fn zim_SQLite3Stmt_busy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     stmt_obj = php_sqlite3_stmt_from_obj((*object).value.obj as *mut zend_object);
@@ -3572,11 +3629,13 @@ pub unsafe fn zim_SQLite3Stmt_busy(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_explain(
+pub fn zim_SQLite3Stmt_explain(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     stmt_obj = php_sqlite3_stmt_from_obj((*object).value.obj as *mut zend_object);
@@ -3606,11 +3665,13 @@ pub unsafe fn zim_SQLite3Stmt_explain(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = sqlite3_stmt_isexplain((*stmt_obj).stmt) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_setExplain(
+pub fn zim_SQLite3Stmt_setExplain(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut mode: zend_long = 0;
     let mut object: *mut zval = &raw mut (*execute_data).This;
@@ -3710,6 +3771,7 @@ pub unsafe fn zim_SQLite3Stmt_setExplain(
         } else {
             IS_FALSE
         }) as uint32_t;
+    }
 }
 unsafe fn php_sqlite3_bind_params(
     mut stmt_obj: *mut php_sqlite3_stmt,
@@ -3926,10 +3988,11 @@ unsafe fn php_sqlite3_bind_params(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe fn zim_SQLite3Stmt_getSQL(
+pub fn zim_SQLite3Stmt_getSQL(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut expanded: bool = false;
     let mut object: *mut zval = &raw mut (*execute_data).This;
@@ -4038,6 +4101,7 @@ pub unsafe fn zim_SQLite3Stmt_getSQL(
         (*__z_1).value.str_0 = __s_0 as *mut zend_string;
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
 unsafe fn register_bound_parameter_to_sqlite(
     mut param: *mut php_sqlite3_bound_param,
@@ -4376,22 +4440,27 @@ unsafe fn sqlite3stmt_bind(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe fn zim_SQLite3Stmt_bindParam(
+pub fn zim_SQLite3Stmt_bindParam(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     sqlite3stmt_bind(execute_data, return_value);
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_bindValue(
+pub fn zim_SQLite3Stmt_bindValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     sqlite3stmt_bind(execute_data, return_value);
+    }
 }
-pub unsafe fn zim_SQLite3Stmt_execute(
+pub fn zim_SQLite3Stmt_execute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut result: *mut php_sqlite3_result = ::core::ptr::null_mut::<php_sqlite3_result>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
@@ -4451,11 +4520,13 @@ pub unsafe fn zim_SQLite3Stmt_execute(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SQLite3Stmt___construct(
+pub fn zim_SQLite3Stmt___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stmt_obj: *mut php_sqlite3_stmt = ::core::ptr::null_mut::<php_sqlite3_stmt>();
     let mut db_obj: *mut php_sqlite3_db_object = ::core::ptr::null_mut::<php_sqlite3_db_object>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
@@ -4512,11 +4583,13 @@ pub unsafe fn zim_SQLite3Stmt___construct(
         &raw mut (*db_obj).free_list,
         &raw mut stmt_obj as *const ::core::ffi::c_void,
     );
+    }
 }
-pub unsafe fn zim_SQLite3Result_numColumns(
+pub fn zim_SQLite3Result_numColumns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result_obj: *mut php_sqlite3_result = ::core::ptr::null_mut::<php_sqlite3_result>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     result_obj = php_sqlite3_result_from_obj((*object).value.obj as *mut zend_object);
@@ -4538,11 +4611,13 @@ pub unsafe fn zim_SQLite3Result_numColumns(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = sqlite3_column_count((*(*result_obj).stmt_obj).stmt) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Result_columnName(
+pub fn zim_SQLite3Result_columnName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result_obj: *mut php_sqlite3_result = ::core::ptr::null_mut::<php_sqlite3_result>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut column: zend_long = 0 as zend_long;
@@ -4631,11 +4706,13 @@ pub unsafe fn zim_SQLite3Result_columnName(
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Result_columnType(
+pub fn zim_SQLite3Result_columnType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result_obj: *mut php_sqlite3_result = ::core::ptr::null_mut::<php_sqlite3_result>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut column: zend_long = 0 as zend_long;
@@ -4720,6 +4797,7 @@ pub unsafe fn zim_SQLite3Result_columnType(
         sqlite3_column_type((*(*result_obj).stmt_obj).stmt, column as ::core::ffi::c_int)
             as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 unsafe fn sqlite3result_fill_column_names_cache(
     mut result_obj: *mut php_sqlite3_result,
@@ -4740,10 +4818,11 @@ unsafe fn sqlite3result_fill_column_names_cache(
         i += 1;
     }
 }
-pub unsafe fn zim_SQLite3Result_fetchArray(
+pub fn zim_SQLite3Result_fetchArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result_obj: *mut php_sqlite3_result = ::core::ptr::null_mut::<php_sqlite3_result>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     let mut ret: ::core::ffi::c_int = 0;
@@ -4871,6 +4950,7 @@ pub unsafe fn zim_SQLite3Result_fetchArray(
             return;
         }
     };
+    }
 }
 unsafe fn sqlite3result_clear_column_names_cache(mut result: *mut php_sqlite3_result) {
     if php_zend_type_core::ptr_is_present((*result).column_names.is_null()) {
@@ -4887,10 +4967,11 @@ unsafe fn sqlite3result_clear_column_names_cache(mut result: *mut php_sqlite3_re
     (*result).column_names = ::core::ptr::null_mut::<*mut zend_string>();
     (*result).column_count = -(1 as ::core::ffi::c_int);
 }
-pub unsafe fn zim_SQLite3Result_fetchAll(
+pub fn zim_SQLite3Result_fetchAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut nb_cols: ::core::ffi::c_int = 0;
     let mut done: bool = false_0 != 0;
     let mut result_obj: *mut php_sqlite3_result = ::core::ptr::null_mut::<php_sqlite3_result>();
@@ -5034,11 +5115,13 @@ pub unsafe fn zim_SQLite3Result_fetchAll(
             }
         }
     }
+    }
 }
-pub unsafe fn zim_SQLite3Result_reset(
+pub fn zim_SQLite3Result_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result_obj: *mut php_sqlite3_result = ::core::ptr::null_mut::<php_sqlite3_result>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     result_obj = php_sqlite3_result_from_obj((*object).value.obj as *mut zend_object);
@@ -5063,11 +5146,13 @@ pub unsafe fn zim_SQLite3Result_reset(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Result_finalize(
+pub fn zim_SQLite3Result_finalize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut result_obj: *mut php_sqlite3_result = ::core::ptr::null_mut::<php_sqlite3_result>();
     let mut object: *mut zval = &raw mut (*execute_data).This;
     result_obj = php_sqlite3_result_from_obj((*object).value.obj as *mut zend_object);
@@ -5103,17 +5188,20 @@ pub unsafe fn zim_SQLite3Result_finalize(
         sqlite3_reset((*(*result_obj).stmt_obj).stmt);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SQLite3Result___construct(
+pub fn zim_SQLite3Result___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     zend_throw_exception(
         zend_ce_exception.get(),
         b"SQLite3Result cannot be directly instantiated\0" as *const u8
             as *const ::core::ffi::c_char,
         0 as zend_long,
     );
+    }
 }
 unsafe fn php_sqlite3_authorizer(
     mut autharg: *mut ::core::ffi::c_void,

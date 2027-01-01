@@ -5351,10 +5351,11 @@ unsafe fn php_session_reset() -> zend_result {
     return FAILURE;
 }
 
-pub unsafe fn zif_session_set_cookie_params(
+pub fn zif_session_set_cookie_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut options_ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut lifetime_long: zend_long = 0;
@@ -6040,11 +6041,13 @@ pub unsafe fn zif_session_set_cookie_params(
             zend_string_release(samesite as *mut zend_string);
         }
     }
+    }
 }
-pub unsafe fn zif_session_get_cookie_params(
+pub fn zif_session_get_cookie_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -6106,11 +6109,13 @@ pub unsafe fn zif_session_get_cookie_params(
         zend_string_dup((*ps_globals.as_ptr()).cookie_samesite as *mut zend_string, false_0 != 0)
             as *mut zend_string,
     );
+    }
 }
-pub unsafe fn zif_session_name(
+pub fn zif_session_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -6149,11 +6154,13 @@ pub unsafe fn zif_session_name(
             false,
         );
     }
+    }
 }
-pub unsafe fn zif_session_module_name(
+pub fn zif_session_module_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ini_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -6244,6 +6251,7 @@ pub unsafe fn zif_session_module_name(
             false,
         );
     }
+    }
 }
 unsafe fn can_session_handler_be_changed() -> bool {
     if (*ps_globals.as_ptr()).session_status as ::core::ffi::c_uint
@@ -6283,10 +6291,11 @@ unsafe fn set_user_save_handler_ini() {
     zend_string_release_ex(ini_val as *mut zend_string, false);
     zend_string_release_ex(ini_name as *mut zend_string, false);
 }
-pub unsafe fn zif_session_set_save_handler(
+pub fn zif_session_set_save_handler(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (*execute_data).This.u2.num_args <= 2 as uint32_t {
         let mut obj: *mut zval = ::core::ptr::null_mut::<zval>();
         let mut register_shutdown: bool = true;
@@ -7075,11 +7084,13 @@ pub unsafe fn zif_session_set_save_handler(
         }
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_session_save_path(
+pub fn zif_session_save_path(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -7115,11 +7126,13 @@ pub unsafe fn zif_session_save_path(
         zend_alter_ini_entry(ini_name, name, PHP_INI_USER, PHP_INI_STAGE_RUNTIME);
         zend_string_release_ex(ini_name as *mut zend_string, false_0 != 0);
     }
+    }
 }
-pub unsafe fn zif_session_id(
+pub fn zif_session_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -7179,11 +7192,13 @@ pub unsafe fn zif_session_id(
         }
         (*ps_globals.as_ptr()).id = zend_string_copy(name as *mut zend_string) as *mut zend_string;
     }
+    }
 }
-pub unsafe fn zif_session_regenerate_id(
+pub fn zif_session_regenerate_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut del_ses: bool = false;
     let mut data: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -7438,11 +7453,13 @@ pub unsafe fn zif_session_regenerate_id(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_session_create_id(
+pub fn zif_session_create_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut prefix: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut new_id: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut id: smart_str = smart_str {
@@ -7551,11 +7568,13 @@ pub unsafe fn zif_session_create_id(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_session_cache_limiter(
+pub fn zif_session_cache_limiter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut limiter: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ini_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -7609,11 +7628,13 @@ pub unsafe fn zif_session_cache_limiter(
             false,
         );
     }
+    }
 }
-pub unsafe fn zif_session_cache_expire(
+pub fn zif_session_cache_expire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut expires: zend_long = 0;
     let mut expires_is_null: bool = true;
     if zend_parse_parameters(
@@ -7668,11 +7689,13 @@ pub unsafe fn zif_session_cache_expire(
             false,
         );
     }
+    }
 }
-pub unsafe fn zif_session_encode(
+pub fn zif_session_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut enc: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -7699,11 +7722,13 @@ pub unsafe fn zif_session_encode(
     } else {
         IS_STRING_EX
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_session_decode(
+pub fn zif_session_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -7730,6 +7755,7 @@ pub unsafe fn zif_session_decode(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
 unsafe fn php_session_start_set_ini(
     mut varname: *mut zend_string,
@@ -7757,10 +7783,11 @@ unsafe fn php_session_start_set_ini(
     smart_str_free(&raw mut buf);
     return ret;
 }
-pub unsafe fn zif_session_start(
+pub fn zif_session_start(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut options: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -7943,11 +7970,13 @@ pub unsafe fn zif_session_start(
         php_session_flush(0 as ::core::ffi::c_int);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_session_destroy(
+pub fn zif_session_destroy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -7966,11 +7995,13 @@ pub unsafe fn zif_session_destroy(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_session_unset(
+pub fn zif_session_unset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8012,11 +8043,13 @@ pub unsafe fn zif_session_unset(
         zend_hash_clean((*sess_var).value.arr as *mut HashTable);
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_session_gc(
+pub fn zif_session_gc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut num: zend_long = 0;
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -8049,11 +8082,13 @@ pub unsafe fn zif_session_gc(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = num;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_session_write_close(
+pub fn zif_session_write_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8073,11 +8108,13 @@ pub unsafe fn zif_session_write_close(
     }
     php_session_flush(1 as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_session_abort(
+pub fn zif_session_abort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8097,11 +8134,13 @@ pub unsafe fn zif_session_abort(
     }
     php_session_abort();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_session_reset(
+pub fn zif_session_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8121,11 +8160,13 @@ pub unsafe fn zif_session_reset(
     }
     php_session_reset();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_session_status(
+pub fn zif_session_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -8140,11 +8181,13 @@ pub unsafe fn zif_session_status(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*ps_globals.as_ptr()).session_status as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_session_register_shutdown(
+pub fn zif_session_register_shutdown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut shutdown_function_entry: php_shutdown_function_entry = _php_shutdown_function_entry {
         fci_cache: empty_fcall_info_cache,
         params: ::core::ptr::null_mut::<zval>(),
@@ -8171,6 +8214,7 @@ pub unsafe fn zif_session_register_shutdown(
             b"Session shutdown function cannot be registered\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
+    }
     }
 }
 unsafe fn php_rinit_session(mut auto_start: bool) -> zend_result {

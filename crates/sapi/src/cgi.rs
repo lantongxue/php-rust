@@ -1478,10 +1478,11 @@ pub unsafe fn init_request_info(
 /// PHP_FUNCTION(apache_child_terminate) (cgi_main.c:1564-1573):
 /// under FastCGI, fcgi_terminate() makes the accept loop exit
 /// after this request; plain CGI returns void.
-pub unsafe fn zif_apache_child_terminate(
+pub fn zif_apache_child_terminate(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
+    unsafe {
     if crate::zend_API::zend_parse_parameters(
         (*execute_data).This.u2.num_args as u32,
         b"\0".as_ptr() as *const c_char,
@@ -1493,6 +1494,7 @@ pub unsafe fn zif_apache_child_terminate(
     if is_fastcgi() {
         crate::main_fastcgi::fcgi_terminate();
     }
+    }
 }
 
 /// PHP_FUNCTION(apache_request_headers) (cgi_main.c:1576-1657):
@@ -1500,10 +1502,11 @@ pub unsafe fn zif_apache_child_terminate(
 /// (main/SAPI.c); plain CGI scans environ for HTTP_* (name
 /// munged: '_' -> '-', first char and char after '-' kept,
 /// rest lowercased) plus CONTENT_TYPE/CONTENT_LENGTH.
-pub unsafe fn zif_apache_request_headers_cgi(
+pub fn zif_apache_request_headers_cgi(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
+    unsafe {
     if crate::zend_API::zend_parse_parameters(
         (*execute_data).This.u2.num_args as u32,
         b"\0".as_ptr() as *const c_char,
@@ -1591,5 +1594,6 @@ pub unsafe fn zif_apache_request_headers_cgi(
             val.as_ptr() as *const c_char,
             val.len(),
         );
+    }
     }
 }

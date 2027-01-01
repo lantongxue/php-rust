@@ -2828,38 +2828,44 @@ unsafe fn accel_file_in_cache(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn accel_file_exists(
+fn accel_file_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if accel_file_in_cache(execute_data, return_value) != 0 {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
         (*orig_file_exists.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     };
+    }
 }
-unsafe fn accel_is_file(
+fn accel_is_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if accel_file_in_cache(execute_data, return_value) != 0 {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
         (*orig_is_file.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     };
+    }
 }
-unsafe fn accel_is_readable(
+fn accel_is_readable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if accel_file_in_cache(execute_data, return_value) != 0 {
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     } else {
         (*orig_is_readable.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     };
+    }
 }
 unsafe fn zm_startup_zend_accelerator(
     mut type_0: ::core::ffi::c_int,
@@ -3457,10 +3463,11 @@ unsafe fn accelerator_get_scripts(mut return_value: *mut zval) -> ::core::ffi::c
     accelerator_shm_read_unlock();
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn zif_opcache_get_status(
+pub fn zif_opcache_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut reqs: zend_long = 0;
     let mut memory_usage: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -3898,6 +3905,7 @@ pub unsafe fn zif_opcache_get_status(
         }
     }
     zend_jit_status(return_value);
+    }
 }
 unsafe fn add_blacklist_path(
     mut p: *mut zend_blacklist_entry,
@@ -3906,10 +3914,11 @@ unsafe fn add_blacklist_path(
     add_next_index_stringl(return_value, (*p).path, (*p).path_length as size_t);
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn zif_opcache_get_configuration(
+pub fn zif_opcache_get_configuration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut directives: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4328,11 +4337,13 @@ pub unsafe fn zif_opcache_get_configuration(
         b"blacklist\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut blacklist,
     );
+    }
 }
-pub unsafe fn zif_opcache_reset(
+pub fn zif_opcache_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -4357,11 +4368,13 @@ pub unsafe fn zif_opcache_reset(
     zend_accel_schedule_restart(ACCEL_RESTART_USER);
     zend_shared_alloc_unlock();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_opcache_invalidate(
+pub fn zif_opcache_invalidate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut script_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut force: bool = false;
     if zend_parse_parameters(
@@ -4387,11 +4400,13 @@ pub unsafe fn zif_opcache_invalidate(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_opcache_compile_file(
+pub fn zif_opcache_compile_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut script_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut handle: zend_file_handle = _zend_file_handle {
         handle: C2RustUnnamed_15 {
@@ -4468,11 +4483,13 @@ pub unsafe fn zif_opcache_compile_file(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     zend_destroy_file_handle((&raw mut handle) as *mut _);
+    }
 }
-pub unsafe fn zif_opcache_is_script_cached(
+pub fn zif_opcache_is_script_cached(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut script_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -4549,11 +4566,13 @@ pub unsafe fn zif_opcache_is_script_cached(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_opcache_is_script_cached_in_file_cache(
+pub fn zif_opcache_is_script_cached_in_file_cache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut script_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -4636,6 +4655,7 @@ pub unsafe fn zif_opcache_is_script_cached_in_file_cache(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
 pub const ZEND_JIT_TRACE_MAX_LENGTH: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 pub const ZEND_JIT_TRACE_MAX_CALL_DEPTH: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
@@ -4752,10 +4772,11 @@ struct ZendFuncInfoHead {
     flags: uint32_t,
 }
 
-pub unsafe fn zif_opcache_jit_blacklist(
+pub fn zif_opcache_jit_blacklist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut closure: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -4789,5 +4810,6 @@ pub unsafe fn zif_opcache_jit_blacklist(
         {
             zend_jit_blacklist_function(&raw const (*func).op_array as *mut zend_op_array);
         }
+    }
     }
 }

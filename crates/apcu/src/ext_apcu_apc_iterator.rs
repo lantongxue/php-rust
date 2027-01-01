@@ -1276,10 +1276,11 @@ pub unsafe fn apc_iterator_obj_init(
     }
     (*iterator).initialized = 1 as ::core::ffi::c_short;
 }
-pub unsafe fn zim_APCUIterator___construct(
+pub fn zim_APCUIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
@@ -1466,11 +1467,13 @@ pub unsafe fn zim_APCUIterator___construct(
         return;
     }
     apc_iterator_obj_init(iterator, search, format, chunk_size as size_t, list);
+    }
 }
-pub unsafe fn zim_APCUIterator_rewind(
+pub fn zim_APCUIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
@@ -1505,11 +1508,13 @@ pub unsafe fn zim_APCUIterator_rewind(
     (*iterator)
         .fetch
         .expect("non-null function pointer")(iterator as *mut _apc_iterator_t);
+    }
 }
-pub unsafe fn zim_APCUIterator_valid(
+pub fn zim_APCUIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
@@ -1555,11 +1560,13 @@ pub unsafe fn zim_APCUIterator_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_APCUIterator_current(
+pub fn zim_APCUIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut item: *mut apc_iterator_item_t = ::core::ptr::null_mut::<
         apc_iterator_item_t,
     >();
@@ -1616,11 +1623,13 @@ pub unsafe fn zim_APCUIterator_current(
     if php_zend_type_core::flags_any_set(_t, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc).gc);
     }
+    }
 }
-pub unsafe fn zim_APCUIterator_key(
+pub fn zim_APCUIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut item: *mut apc_iterator_item_t = ::core::ptr::null_mut::<
         apc_iterator_item_t,
     >();
@@ -1685,11 +1694,13 @@ pub unsafe fn zim_APCUIterator_key(
         (*__z_0).u1.type_info = IS_LONG as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_APCUIterator_next(
+pub fn zim_APCUIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
@@ -1723,11 +1734,13 @@ pub unsafe fn zim_APCUIterator_next(
     }
     (*iterator).stack_idx += 1;
     (*iterator).key_idx += 1;
+    }
 }
-pub unsafe fn zim_APCUIterator_getTotalHits(
+pub fn zim_APCUIterator_getTotalHits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
@@ -1762,11 +1775,13 @@ pub unsafe fn zim_APCUIterator_getTotalHits(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*iterator).hits;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_APCUIterator_getTotalSize(
+pub fn zim_APCUIterator_getTotalSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
@@ -1801,11 +1816,13 @@ pub unsafe fn zim_APCUIterator_getTotalSize(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*iterator).size as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_APCUIterator_getTotalCount(
+pub fn zim_APCUIterator_getTotalCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut iterator: *mut apc_iterator_t = ((*(if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int == 8 as ::core::ffi::c_int
     {
         &raw mut (*execute_data).This
@@ -1840,6 +1857,7 @@ pub unsafe fn zim_APCUIterator_getTotalCount(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*iterator).count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub unsafe fn apc_iterator_init(
     mut module_number: ::core::ffi::c_int,

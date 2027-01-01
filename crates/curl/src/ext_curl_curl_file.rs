@@ -558,19 +558,23 @@ unsafe fn curlfile_ctor(
         );
     }
 }
-pub unsafe fn zim_CURLFile___construct(
+pub fn zim_CURLFile___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     return_value = &raw mut (*execute_data).This;
     curlfile_ctor(execute_data, return_value);
+    }
 }
-pub unsafe fn zif_curl_file_create(
+pub fn zif_curl_file_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     object_init_ex(return_value, curl_CURLFile_class.get());
     curlfile_ctor(execute_data, return_value);
+    }
 }
 unsafe fn curlfile_get_property(
     mut name: *const ::core::ffi::c_char,
@@ -700,10 +704,11 @@ unsafe fn curlfile_set_property(
         arg,
     );
 }
-pub unsafe fn zim_CURLFile_getFilename(
+pub fn zim_CURLFile_getFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     curlfile_get_property(
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -711,11 +716,13 @@ pub unsafe fn zim_CURLFile_getFilename(
         execute_data,
         return_value,
     );
+    }
 }
-pub unsafe fn zim_CURLFile_getMimeType(
+pub fn zim_CURLFile_getMimeType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     curlfile_get_property(
         b"mime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -723,11 +730,13 @@ pub unsafe fn zim_CURLFile_getMimeType(
         execute_data,
         return_value,
     );
+    }
 }
-pub unsafe fn zim_CURLFile_getPostFilename(
+pub fn zim_CURLFile_getPostFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     curlfile_get_property(
         b"postname\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
@@ -735,11 +744,13 @@ pub unsafe fn zim_CURLFile_getPostFilename(
         execute_data,
         return_value,
     );
+    }
 }
-pub unsafe fn zim_CURLFile_setMimeType(
+pub fn zim_CURLFile_setMimeType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     curlfile_set_property(
         b"mime\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -747,11 +758,13 @@ pub unsafe fn zim_CURLFile_setMimeType(
         execute_data,
         return_value,
     );
+    }
 }
-pub unsafe fn zim_CURLFile_setPostFilename(
+pub fn zim_CURLFile_setPostFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     curlfile_set_property(
         b"postname\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
@@ -759,11 +772,13 @@ pub unsafe fn zim_CURLFile_setPostFilename(
         execute_data,
         return_value,
     );
+    }
 }
-pub unsafe fn zim_CURLStringFile___construct(
+pub fn zim_CURLStringFile___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut data: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut postname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut mime: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -940,6 +955,7 @@ pub unsafe fn zim_CURLStringFile___construct(
             b"application/octet-stream\0" as *const u8 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 pub unsafe fn curlfile_register_class() {
     curl_CURLFile_class.set(register_class_CURLFile());

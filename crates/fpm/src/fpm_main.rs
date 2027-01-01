@@ -5289,10 +5289,11 @@ unsafe fn zm_info_cgi(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe fn zif_fastcgi_finish_request(
+pub fn zif_fastcgi_finish_request(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut request: *mut fcgi_request = (*sapi_globals.as_ptr()).server_context
         as *mut fcgi_request;
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -5315,11 +5316,13 @@ pub unsafe fn zif_fastcgi_finish_request(
         return;
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_apache_request_headers(
+pub fn zif_apache_request_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut request: *mut fcgi_request = ::core::ptr::null_mut::<fcgi_request>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -5355,11 +5358,13 @@ pub unsafe fn zif_apache_request_headers(
             return_value,
         );
     }
+    }
 }
-pub unsafe fn zif_fpm_get_status(
+pub fn zif_fpm_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -5374,6 +5379,7 @@ pub unsafe fn zif_fpm_get_status(
     if fpm_status_export_to_zval(return_value) != 0 {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
+    }
     }
 }
 static cgi_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({

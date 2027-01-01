@@ -866,10 +866,11 @@ unsafe fn php_token_get_text(mut obj: *mut zval) -> *mut zend_string {
     }
     return (*text_zval).value.str_0 as *mut zend_string;
 }
-pub unsafe fn zim_PhpToken_tokenize(
+pub fn zim_PhpToken_tokenize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut source: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut flags: zend_long = 0 as zend_long;
     let mut token_class: *mut zend_class_entry = ::core::ptr::null_mut::<
@@ -996,11 +997,13 @@ pub unsafe fn zim_PhpToken_tokenize(
     if !tokenize_common(return_value, source, flags, token_class) {
         return;
     }
+    }
 }
-pub unsafe fn zim_PhpToken___construct(
+pub fn zim_PhpToken___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut id: zend_long = 0;
     let mut text: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut line: zend_long = -(1 as ::core::ffi::c_int) as zend_long;
@@ -1205,11 +1208,13 @@ pub unsafe fn zim_PhpToken___construct(
         .offset(3 as ::core::ffi::c_int as isize) as *mut zval;
     (*__z_6).value.lval = pos;
     (*__z_6).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_PhpToken_is(
+pub fn zim_PhpToken_is(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut kind: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -1368,11 +1373,13 @@ pub unsafe fn zim_PhpToken_is(
         );
         return;
     };
+    }
 }
-pub unsafe fn zim_PhpToken_isIgnorable(
+pub fn zim_PhpToken_isIgnorable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1394,11 +1401,13 @@ pub unsafe fn zim_PhpToken_isIgnorable(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_PhpToken_getTokenName(
+pub fn zim_PhpToken_getTokenName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1435,11 +1444,13 @@ pub unsafe fn zim_PhpToken_getTokenName(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_PhpToken___toString(
+pub fn zim_PhpToken___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -1459,6 +1470,7 @@ pub unsafe fn zim_PhpToken___toString(
         zend_gc_addref(&mut (*__s).gc);
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
+    }
 }
 pub unsafe fn zm_startup_tokenizer(
     mut type_0: ::core::ffi::c_int,
@@ -2133,10 +2145,11 @@ unsafe fn tokenize_common(
         return php_zend_type_core::value_is_nonzero(success);
     };
 }
-pub unsafe fn zif_token_get_all(
+pub fn zif_token_get_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut source: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut flags: zend_long = 0 as zend_long;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2250,11 +2263,13 @@ pub unsafe fn zif_token_get_all(
     ) {
         return;
     }
+    }
 }
-pub unsafe fn zif_token_name(
+pub fn zif_token_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut type_0: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -2340,6 +2355,7 @@ pub unsafe fn zif_token_name(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub const PHP_TOKENIZER_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const TOKEN_PARSE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

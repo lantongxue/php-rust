@@ -501,10 +501,11 @@ pub unsafe fn php_random_pcgoneseq128xslrr64_advance(
         acc_plus,
     );
 }
-pub unsafe fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
+pub fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut engine: php_random_algo_with_state =
         (*php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object)).engine;
     let mut state: *mut php_random_status_state_pcgoneseq128xslrr64 =
@@ -631,11 +632,13 @@ pub unsafe fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
             php_random_uint128_constant(0 as uint64_t, int_seed as uint64_t),
         );
     };
+    }
 }
-pub unsafe fn zim_Random_Engine_PcgOneseq128XslRr64_jump(
+pub fn zim_Random_Engine_PcgOneseq128XslRr64_jump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut engine: php_random_algo_with_state =
         (*php_random_engine_from_obj((*execute_data).This.value.obj as *mut zend_object)).engine;
     let mut state: *mut php_random_status_state_pcgoneseq128xslrr64 =
@@ -712,6 +715,7 @@ pub unsafe fn zim_Random_Engine_PcgOneseq128XslRr64_jump(
         return;
     }
     php_random_pcgoneseq128xslrr64_advance(state, advance as uint64_t);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

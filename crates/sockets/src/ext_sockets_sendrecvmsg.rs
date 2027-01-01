@@ -590,10 +590,11 @@ pub unsafe extern "C" fn get_ancillary_reg_entry(
         return ::core::ptr::null_mut::<ancillary_reg_entry>()
     };
 }
-pub unsafe fn zif_socket_sendmsg(
+pub fn zif_socket_sendmsg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zsocket: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zmsg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut flags: zend_long = 0 as zend_long;
@@ -679,11 +680,13 @@ pub unsafe fn zif_socket_sendmsg(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     allocations_dispose(&raw mut allocations);
+    }
 }
-pub unsafe fn zif_socket_recvmsg(
+pub fn zif_socket_recvmsg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zsocket: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zmsg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut flags: zend_long = 0 as zend_long;
@@ -807,11 +810,13 @@ pub unsafe fn zif_socket_recvmsg(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     allocations_dispose(&raw mut allocations);
+    }
 }
-pub unsafe fn zif_socket_cmsg_space(
+pub fn zif_socket_cmsg_space(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut level: zend_long = 0;
     let mut type_0: zend_long = 0;
     let mut n: zend_long = 0 as zend_long;
@@ -916,6 +921,7 @@ pub unsafe fn zif_socket_cmsg_space(
                 & !(::core::mem::size_of::<size_t>() as usize).wrapping_sub(1 as usize),
         ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub unsafe fn php_do_setsockopt_ipv6_rfc3542(
     mut php_sock: *mut php_socket,

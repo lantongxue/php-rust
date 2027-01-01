@@ -816,7 +816,9 @@ extern "C" {
     fn getprotobynumber(__proto: ::core::ffi::c_int) -> *mut protoent;
 }
 
-unsafe fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval) { zif_header_register_callback_extern(execute_data, return_value) }
+fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval) {
+    unsafe { zif_header_register_callback_extern(execute_data, return_value)     }
+}
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

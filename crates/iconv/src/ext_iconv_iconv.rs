@@ -3392,10 +3392,11 @@ unsafe fn _php_iconv_show_error(
         }
     };
 }
-pub unsafe fn zif_iconv_strlen(
+pub fn zif_iconv_strlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut charset: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -3446,11 +3447,13 @@ pub unsafe fn zif_iconv_strlen(
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_iconv_substr(
+pub fn zif_iconv_substr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut charset: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -3523,11 +3526,13 @@ pub unsafe fn zif_iconv_substr(
     }
     smart_str_free(&raw mut retval);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-pub unsafe fn zif_iconv_strpos(
+pub fn zif_iconv_strpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut charset: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -3620,11 +3625,13 @@ pub unsafe fn zif_iconv_strpos(
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_iconv_strrpos(
+pub fn zif_iconv_strrpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut charset: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -3686,11 +3693,13 @@ pub unsafe fn zif_iconv_strrpos(
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_iconv_mime_encode(
+pub fn zif_iconv_mime_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut field_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut field_value: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3851,11 +3860,13 @@ pub unsafe fn zif_iconv_mime_encode(
             false,
         );
     }
+    }
 }
-pub unsafe fn zif_iconv_mime_decode(
+pub fn zif_iconv_mime_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut encoded_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut charset: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -3920,11 +3931,13 @@ pub unsafe fn zif_iconv_mime_decode(
         smart_str_free(&raw mut retval);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_iconv_mime_decode_headers(
+pub fn zif_iconv_mime_decode_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut encoded_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut charset: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -4112,11 +4125,13 @@ pub unsafe fn zif_iconv_mime_decode_headers(
         zend_array_destroy((*return_value).value.arr as *mut HashTable);
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
+    }
 }
-pub unsafe fn zif_iconv(
+pub fn zif_iconv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut in_charset: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -4176,11 +4191,13 @@ pub unsafe fn zif_iconv(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_iconv_set_encoding(
+pub fn zif_iconv_set_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut type_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut charset: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut retval: zend_result = SUCCESS;
@@ -4243,11 +4260,13 @@ pub unsafe fn zif_iconv_set_encoding(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_iconv_get_encoding(
+pub fn zif_iconv_get_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut type_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -4324,6 +4343,7 @@ pub unsafe fn zif_iconv_get_encoding(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
 unsafe fn php_iconv_stream_filter_dtor(
     mut self_0: *mut php_iconv_stream_filter,

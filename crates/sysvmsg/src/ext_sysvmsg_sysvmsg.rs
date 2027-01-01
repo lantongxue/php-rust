@@ -537,10 +537,11 @@ pub unsafe fn zm_info_sysvmsg(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe fn zif_msg_set_queue(
+pub fn zif_msg_set_queue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut queue: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut data: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut mq: *mut sysvmsg_queue_t = ::core::ptr::null_mut::<sysvmsg_queue_t>();
@@ -626,11 +627,13 @@ pub unsafe fn zif_msg_set_queue(
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
         }
     }
+    }
 }
-pub unsafe fn zif_msg_stat_queue(
+pub fn zif_msg_stat_queue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut queue: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut mq: *mut sysvmsg_queue_t = ::core::ptr::null_mut::<sysvmsg_queue_t>();
     let mut stat: msqid_ds = msqid_ds {
@@ -735,11 +738,13 @@ pub unsafe fn zif_msg_stat_queue(
         b"msg_lrpid\0" as *const u8 as *const ::core::ffi::c_char,
         stat.msg_lrpid as zend_long,
     );
+    }
 }
-pub unsafe fn zif_msg_queue_exists(
+pub fn zif_msg_queue_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -756,11 +761,13 @@ pub unsafe fn zif_msg_queue_exists(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_msg_get_queue(
+pub fn zif_msg_get_queue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut key: zend_long = 0;
     let mut perms: zend_long = 0o666 as zend_long;
     let mut mq: *mut sysvmsg_queue_t = ::core::ptr::null_mut::<sysvmsg_queue_t>();
@@ -795,11 +802,13 @@ pub unsafe fn zif_msg_get_queue(
             return;
         }
     }
+    }
 }
-pub unsafe fn zif_msg_remove_queue(
+pub fn zif_msg_remove_queue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut queue: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut mq: *mut sysvmsg_queue_t = ::core::ptr::null_mut::<sysvmsg_queue_t>();
     if zend_parse_parameters(
@@ -822,11 +831,13 @@ pub unsafe fn zif_msg_remove_queue(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_msg_receive(
+pub fn zif_msg_receive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut out_message: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut queue: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut out_msgtype: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1173,11 +1184,13 @@ pub unsafe fn zif_msg_receive(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
     _efree(messagebuffer as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn zif_msg_send(
+pub fn zif_msg_send(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut message: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut queue: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zerror: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1355,6 +1368,7 @@ pub unsafe fn zif_msg_send(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
+    }
 }
 static arginfo_msg_get_queue: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

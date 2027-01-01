@@ -2959,10 +2959,11 @@ unsafe fn sxe_get_gc(
 unsafe fn sxe_get_properties(mut object: *mut zend_object) -> *mut HashTable {
     return sxe_get_prop_hash(object, 0 as ::core::ffi::c_int);
 }
-pub unsafe fn zim_SimpleXMLElement___debugInfo(
+pub fn zim_SimpleXMLElement___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -2976,6 +2977,7 @@ pub unsafe fn zim_SimpleXMLElement___debugInfo(
     let mut __z: *mut zval = return_value;
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
+    }
 }
 unsafe fn sxe_objects_compare(
     mut object1: *mut zval,
@@ -3018,10 +3020,11 @@ fn sxe_get_object_type_name(
         _ => return b"undefined\0" as *const u8 as *const ::core::ffi::c_char,
     };
 }
-pub unsafe fn zim_SimpleXMLElement_xpath(
+pub fn zim_SimpleXMLElement_xpath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut value: zval = _zval_struct {
@@ -3216,11 +3219,13 @@ pub unsafe fn zim_SimpleXMLElement_xpath(
         (*__z_0).u1.type_info = IS_ARRAY as uint32_t;
     }
     xmlXPathFreeObject(retval);
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_registerXPathNamespace(
+pub fn zim_SimpleXMLElement_registerXPathNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut prefix_len: size_t = 0;
     let mut ns_uri_len: size_t = 0;
@@ -3260,11 +3265,13 @@ pub unsafe fn zim_SimpleXMLElement_registerXPathNamespace(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_asXML(
+pub fn zim_SimpleXMLElement_asXML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3370,6 +3377,7 @@ pub unsafe fn zim_SimpleXMLElement_asXML(
         }) as uint32_t;
         return;
     };
+    }
 }
 #[inline]
 unsafe fn sxe_add_namespace_name_raw(
@@ -3474,10 +3482,11 @@ unsafe fn sxe_object_free_iterxpath(mut sxe: *mut php_sxe_object) {
         (*sxe).xpath = ::core::ptr::null_mut::<xmlXPathContext>();
     }
 }
-pub unsafe fn zim_SimpleXMLElement_getNamespaces(
+pub fn zim_SimpleXMLElement_getNamespaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut recursive: bool = false;
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -3524,6 +3533,7 @@ pub unsafe fn zim_SimpleXMLElement_getNamespaces(
         {
             sxe_add_namespace_name(return_value, (*node).ns as xmlNsPtr);
         }
+    }
     }
 }
 unsafe fn sxe_add_registered_namespaces(
@@ -3595,10 +3605,11 @@ unsafe fn sxe_add_registered_namespaces(
         }
     }
 }
-pub unsafe fn zim_SimpleXMLElement_getDocNamespaces(
+pub fn zim_SimpleXMLElement_getDocNamespaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut recursive: bool = false;
     let mut from_root: bool = true;
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
@@ -3660,11 +3671,13 @@ pub unsafe fn zim_SimpleXMLElement_getDocNamespaces(
         include_xmlns_attributes,
         return_value,
     );
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_children(
+pub fn zim_SimpleXMLElement_children(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut nsprefix: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -3707,11 +3720,13 @@ pub unsafe fn zim_SimpleXMLElement_children(
         nsprefix,
         isprefix as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_getName(
+pub fn zim_SimpleXMLElement_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut namelen: ::core::ffi::c_int = 0;
@@ -3765,11 +3780,13 @@ pub unsafe fn zim_SimpleXMLElement_getName(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_attributes(
+pub fn zim_SimpleXMLElement_attributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut nsprefix: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -3812,11 +3829,13 @@ pub unsafe fn zim_SimpleXMLElement_attributes(
         nsprefix,
         isprefix as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_addChild(
+pub fn zim_SimpleXMLElement_addChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut qname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -3934,11 +3953,13 @@ pub unsafe fn zim_SimpleXMLElement_addChild(
     if php_zend_type_core::ptr_is_present(prefix.is_null()) {
         xmlFree.expect("non-null function pointer")(prefix as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_addAttribute(
+pub fn zim_SimpleXMLElement_addAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut qname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -4050,6 +4071,7 @@ pub unsafe fn zim_SimpleXMLElement_addAttribute(
     }
     if php_zend_type_core::ptr_is_present(prefix.is_null()) {
         xmlFree.expect("non-null function pointer")(prefix as *mut ::core::ffi::c_void);
+    }
     }
 }
 unsafe fn cast_object(
@@ -4175,10 +4197,11 @@ unsafe fn sxe_object_cast(
     }
     return sxe_object_cast_ex(readobj, writeobj, type_0);
 }
-pub unsafe fn zim_SimpleXMLElement___toString(
+pub fn zim_SimpleXMLElement___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4202,6 +4225,7 @@ pub unsafe fn zim_SimpleXMLElement___toString(
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
+    }
     }
 }
 unsafe fn php_sxe_count_elements_helper(
@@ -4251,10 +4275,11 @@ unsafe fn sxe_count_elements(
     *count = php_sxe_count_elements_helper(intern);
     return SUCCESS;
 }
-pub unsafe fn zim_SimpleXMLElement_count(
+pub fn zim_SimpleXMLElement_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -4272,11 +4297,13 @@ pub unsafe fn zim_SimpleXMLElement_count(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = php_sxe_count_elements_helper(sxe);
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_rewind(
+pub fn zim_SimpleXMLElement_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4291,11 +4318,13 @@ pub unsafe fn zim_SimpleXMLElement_rewind(
     php_sxe_rewind_iterator(
         php_sxe_fetch_object((*execute_data).This.value.obj as *mut zend_object),
     );
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_valid(
+pub fn zim_SimpleXMLElement_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -4317,11 +4346,13 @@ pub unsafe fn zim_SimpleXMLElement_valid(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_current(
+pub fn zim_SimpleXMLElement_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -4362,11 +4393,13 @@ pub unsafe fn zim_SimpleXMLElement_current(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_key(
+pub fn zim_SimpleXMLElement_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut curnode: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut intern: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
@@ -4406,11 +4439,13 @@ pub unsafe fn zim_SimpleXMLElement_key(
         (*curnode).name as *const ::core::ffi::c_char,
         xmlStrlen((*curnode).name) as size_t,
     );
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_next(
+pub fn zim_SimpleXMLElement_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
     {
@@ -4425,11 +4460,13 @@ pub unsafe fn zim_SimpleXMLElement_next(
     php_sxe_move_forward_iterator(
         php_sxe_fetch_object((*execute_data).This.value.obj as *mut zend_object),
     );
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_hasChildren(
+pub fn zim_SimpleXMLElement_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -4483,11 +4520,13 @@ pub unsafe fn zim_SimpleXMLElement_hasChildren(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_SimpleXMLElement_getChildren(
+pub fn zim_SimpleXMLElement_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -4526,6 +4565,7 @@ pub unsafe fn zim_SimpleXMLElement_getChildren(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
 static sxe_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -4645,10 +4685,11 @@ pub unsafe fn sxe_object_new(
     intern = php_sxe_object_new(ce, php_sxe_find_fptr_count(ce));
     return &raw mut (*intern).zo;
 }
-pub unsafe fn zif_simplexml_load_file(
+pub fn zif_simplexml_load_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -4745,11 +4786,13 @@ pub unsafe fn zif_simplexml_load_file(
     let mut __z: *mut zval = return_value;
     (*__z).value.obj = &raw mut (*sxe).zo as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_simplexml_load_string(
+pub fn zif_simplexml_load_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut data: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -4866,11 +4909,13 @@ pub unsafe fn zif_simplexml_load_string(
     let mut __z: *mut zval = return_value;
     (*__z).value.obj = &raw mut (*sxe).zo as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_SimpleXMLElement___construct(
+pub fn zim_SimpleXMLElement___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(
         (*execute_data).This.value.obj as *mut zend_object,
     );
@@ -4988,6 +5033,7 @@ pub unsafe fn zim_SimpleXMLElement___construct(
         xmlDocGetRootElement(docp as *const xmlDoc),
         NULL_0,
     );
+    }
 }
 static php_sxe_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
@@ -5348,10 +5394,11 @@ pub unsafe fn simplexml_export_node(
     }
     return php_sxe_get_first_node_non_destructive(sxe, node) as *mut ::core::ffi::c_void;
 }
-pub unsafe fn zif_simplexml_import_dom(
+pub fn zif_simplexml_import_dom(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut node: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut object: *mut php_libxml_node_object = ::core::ptr::null_mut::<
@@ -5431,6 +5478,7 @@ pub unsafe fn zif_simplexml_import_dom(
         );
         (*return_value).u1.type_info = IS_NULL as uint32_t;
     };
+    }
 }
 static simplexml_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {

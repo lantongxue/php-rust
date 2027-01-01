@@ -4710,10 +4710,11 @@ pub unsafe fn php_get_current_user() -> *mut ::core::ffi::c_char {
         return (*sapi_globals.as_ptr()).request_info.current_user;
     };
 }
-pub unsafe fn zif_set_time_limit(
+pub fn zif_set_time_limit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut new_timeout: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -4745,6 +4746,7 @@ pub unsafe fn zif_set_time_limit(
     }) as uint32_t;
     zend_string_release_ex(key as *mut zend_string, false_0 != 0);
     zend_string_release_ex(time_0 as *mut zend_string, false_0 != 0);
+    }
 }
 pub unsafe fn php_fopen_wrapper_for_zend(
     mut filename: *mut zend_string,

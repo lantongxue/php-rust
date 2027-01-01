@@ -1458,10 +1458,11 @@ unsafe fn php_sock_array_from_fd_set(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe fn zif_socket_select(
+pub fn zif_socket_select(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut r_array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut w_array: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut e_array: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1824,11 +1825,13 @@ pub unsafe fn zif_socket_select(
     let mut __z_4: *mut zval = return_value;
     (*__z_4).value.lval = retval as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_create_listen(
+pub fn zif_socket_create_listen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut port: zend_long = 0;
     let mut backlog: zend_long = SOMAXCONN as zend_long;
@@ -1957,11 +1960,13 @@ pub unsafe fn zif_socket_create_listen(
     }
     (*php_sock).error = 0 as ::core::ffi::c_int;
     (*php_sock).blocking = 1 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn zif_socket_accept(
+pub fn zif_socket_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut new_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
@@ -2071,11 +2076,13 @@ pub unsafe fn zif_socket_accept(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_socket_set_nonblock(
+pub fn zif_socket_set_nonblock(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2213,11 +2220,13 @@ pub unsafe fn zif_socket_set_nonblock(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_socket_set_block(
+pub fn zif_socket_set_block(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2355,11 +2364,13 @@ pub unsafe fn zif_socket_set_block(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_socket_listen(
+pub fn zif_socket_listen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut backlog: zend_long = 0 as zend_long;
@@ -2508,11 +2519,13 @@ pub unsafe fn zif_socket_listen(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_close(
+pub fn zif_socket_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_socket: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2630,11 +2643,13 @@ pub unsafe fn zif_socket_close(
     zval_ptr_dtor(&raw mut (*php_socket).zstream);
     (*php_socket).zstream.u1.type_info = IS_UNDEF as uint32_t;
     (*php_socket).bsd_socket = -(1 as ::core::ffi::c_int) as PHP_SOCKET;
+    }
 }
-pub unsafe fn zif_socket_write(
+pub fn zif_socket_write(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut retval: ::core::ffi::c_int = 0;
@@ -2838,11 +2853,13 @@ pub unsafe fn zif_socket_write(
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.lval = retval as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_read(
+pub fn zif_socket_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut tmpbuf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -3072,11 +3089,13 @@ pub unsafe fn zif_socket_read(
     let mut __s_0: *mut zend_string = tmpbuf;
     (*__z_3).value.str_0 = __s_0 as *mut zend_string;
     (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_getsockname(
+pub fn zif_socket_getsockname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut addr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut objint: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3570,11 +3589,13 @@ pub unsafe fn zif_socket_getsockname(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_socket_getpeername(
+pub fn zif_socket_getpeername(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg3: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -3974,11 +3995,13 @@ pub unsafe fn zif_socket_getpeername(
             return;
         }
     };
+    }
 }
-pub unsafe fn zif_socket_create(
+pub fn zif_socket_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut domain: zend_long = 0;
     let mut type_0: zend_long = 0;
     let mut checktype: zend_long = 0;
@@ -4170,11 +4193,13 @@ pub unsafe fn zif_socket_create(
     }
     (*php_sock).error = 0 as ::core::ffi::c_int;
     (*php_sock).blocking = 1 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn zif_socket_connect(
+pub fn zif_socket_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut resource_socket: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut addr: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -4479,11 +4504,13 @@ pub unsafe fn zif_socket_connect(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_strerror(
+pub fn zif_socket_strerror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: zend_long = 0;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -4579,11 +4606,13 @@ pub unsafe fn zif_socket_strerror(
     ) as *mut zend_string;
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_bind(
+pub fn zif_socket_bind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut sa_storage: php_sockaddr_storage = sockaddr_storage {
         ss_family: 0 as sa_family_t,
@@ -4891,11 +4920,13 @@ pub unsafe fn zif_socket_bind(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_recv(
+pub fn zif_socket_recv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut php_sock_res: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut buf: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut recv_buf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -5176,11 +5207,13 @@ pub unsafe fn zif_socket_recv(
     let mut __z_4: *mut zval = return_value;
     (*__z_4).value.lval = retval as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_send(
+pub fn zif_socket_send(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut buf_len: size_t = 0;
@@ -5416,11 +5449,13 @@ pub unsafe fn zif_socket_send(
     let mut __z_3: *mut zval = return_value;
     (*__z_3).value.lval = retval as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_recvfrom(
+pub fn zif_socket_recvfrom(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg5: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -6153,11 +6188,13 @@ pub unsafe fn zif_socket_recvfrom(
     let mut __z_13: *mut zval = return_value;
     (*__z_13).value.lval = retval as zend_long;
     (*__z_13).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_sendto(
+pub fn zif_socket_sendto(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut s_un: sockaddr_un = sockaddr_un {
@@ -6614,11 +6651,13 @@ pub unsafe fn zif_socket_sendto(
     let mut __z_5: *mut zval = return_value;
     (*__z_5).value.lval = retval as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_get_option(
+pub fn zif_socket_get_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut linger_val: linger = linger { l_onoff: 0, l_linger: 0 };
     let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
@@ -7151,11 +7190,13 @@ pub unsafe fn zif_socket_get_option(
     let mut __z_7: *mut zval = return_value;
     (*__z_7).value.lval = other_val as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_set_option(
+pub fn zif_socket_set_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg4: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -8845,11 +8886,13 @@ pub unsafe fn zif_socket_set_option(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_create_pair(
+pub fn zif_socket_create_pair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut retval: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -9108,11 +9151,13 @@ pub unsafe fn zif_socket_create_pair(
             as *mut zval,
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_shutdown(
+pub fn zif_socket_shutdown(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut how_shutdown: zend_long = 2 as zend_long;
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
@@ -9271,11 +9316,13 @@ pub unsafe fn zif_socket_shutdown(
         return;
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    }
 }
-pub unsafe fn zif_socket_atmark(
+pub fn zif_socket_atmark(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut r: ::core::ffi::c_int = 0;
@@ -9390,11 +9437,13 @@ pub unsafe fn zif_socket_atmark(
         (*return_value).u1.type_info = IS_TRUE as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_socket_last_error(
+pub fn zif_socket_last_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -9494,11 +9543,13 @@ pub unsafe fn zif_socket_last_error(
         (*__z_1).value.lval = (*sockets_globals.as_ptr()).last_error as zend_long;
         (*__z_1).u1.type_info = IS_LONG as uint32_t;
     };
+    }
 }
-pub unsafe fn zif_socket_clear_error(
+pub fn zif_socket_clear_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -9594,6 +9645,7 @@ pub unsafe fn zif_socket_clear_error(
     } else {
         (*sockets_globals.as_ptr()).last_error = 0 as ::core::ffi::c_int;
     };
+    }
 }
 pub unsafe fn socket_import_file_descriptor(
     mut socket_0: PHP_SOCKET,
@@ -9668,10 +9720,11 @@ pub unsafe fn socket_import_file_descriptor(
     }
     return true;
 }
-pub unsafe fn zif_socket_import_stream(
+pub fn zif_socket_import_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zstream: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut retsock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
@@ -9785,11 +9838,13 @@ pub unsafe fn zif_socket_import_stream(
         0 as ::core::ffi::c_int,
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     );
+    }
 }
-pub unsafe fn zif_socket_export_stream(
+pub fn zif_socket_export_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zsocket: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut socket_0: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
@@ -9997,11 +10052,13 @@ pub unsafe fn zif_socket_export_stream(
     if php_zend_type_core::flags_any_set(_t_0, Z_TYPE_FLAGS_MASK as uint32_t) {
         zend_gc_addref(&mut (*_gc_0).gc);
     }
+    }
 }
-pub unsafe fn zif_socket_addrinfo_lookup(
+pub fn zif_socket_addrinfo_lookup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut service: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -10456,11 +10513,13 @@ pub unsafe fn zif_socket_addrinfo_lookup(
         rp = (*rp).ai_next;
     }
     freeaddrinfo(result);
+    }
 }
-pub unsafe fn zif_socket_addrinfo_bind(
+pub fn zif_socket_addrinfo_bind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ai: *mut php_addrinfo = ::core::ptr::null_mut::<php_addrinfo>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
@@ -10597,11 +10656,13 @@ pub unsafe fn zif_socket_addrinfo_bind(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_socket_addrinfo_connect(
+pub fn zif_socket_addrinfo_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ai: *mut php_addrinfo = ::core::ptr::null_mut::<php_addrinfo>();
     let mut php_sock: *mut php_socket = ::core::ptr::null_mut::<php_socket>();
@@ -10739,11 +10800,13 @@ pub unsafe fn zif_socket_addrinfo_connect(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zif_socket_addrinfo_explain(
+pub fn zif_socket_addrinfo_explain(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut arg1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut sockaddr: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -10930,6 +10993,7 @@ pub unsafe fn zif_socket_addrinfo_explain(
         b"ai_addr\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut sockaddr,
     );
+    }
 }
 pub const PHP_SOCKETS_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 use php_zend_helpers::socket_from_obj;

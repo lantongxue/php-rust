@@ -1660,10 +1660,11 @@ pub unsafe extern "C" fn zif_header_register_callback(
 
 // `zif_cli_set_process_title` (sapi/cli/php_cli_process_title.c:26).
 // Parses one string ("s"), calls the ps_title port, warns on error.
-pub unsafe fn zif_cli_set_process_title(
+pub fn zif_cli_set_process_title(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
+    unsafe {
     let mut title: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
     let mut title_len: usize = 0;
     if crate::zend_API::zend_parse_parameters(
@@ -1695,14 +1696,16 @@ pub unsafe fn zif_cli_set_process_title(
             (*return_value).value.lval = 0;
         }
     }
+    }
 }
 
 // `zif_cli_get_process_title` (sapi/cli/php_cli_process_title.c:46).
 // No args; returns the current title string, or NULL with a warning.
-pub unsafe fn zif_cli_get_process_title(
+pub fn zif_cli_get_process_title(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
+    unsafe {
     if crate::zend_API::zend_parse_parameters(
         (*execute_data).This.u2.num_args as u32,
         b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1735,6 +1738,7 @@ pub unsafe fn zif_cli_get_process_title(
             (*return_value).u1.type_info = crate::zend::IS_NULL as u32;
         }
     }
+    }
 }
 
 // `zif_apache_request_headers` (sapi/cli/php_cli_server.c:408).
@@ -1746,10 +1750,11 @@ pub unsafe fn zif_cli_get_process_title(
 // own zif_apache_request_headers (fpm_main.c) is the strong
 // definition in the php-fpm bin, like the C SAPI binaries
 // each carrying their own.
-pub unsafe fn zif_apache_request_headers_cli(
+pub fn zif_apache_request_headers_cli(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
+    unsafe {
     if crate::zend_API::zend_parse_parameters(
         (*execute_data).This.u2.num_args as u32,
         b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1772,6 +1777,7 @@ pub unsafe fn zif_apache_request_headers_cli(
             value.len(),
         );
     }
+    }
 }
 
 // `zif_apache_response_headers` (sapi/cli/php_cli_server.c:451).
@@ -1780,10 +1786,11 @@ pub unsafe fn zif_apache_request_headers_cli(
 // ':' with trailing spaces/tabs trimmed, the value skips leading
 // spaces/tabs after the ':' (trailing kept); lines without ':' (or
 // with an empty name) are skipped.
-pub unsafe fn zif_apache_response_headers(
+pub fn zif_apache_response_headers(
     execute_data: *mut crate::zend_execute::zend_execute_data,
     return_value: *mut crate::zend::zval,
 ) {
+    unsafe {
     if crate::zend_API::zend_parse_parameters(
         (*execute_data).This.u2.num_args as u32,
         b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1819,6 +1826,7 @@ pub unsafe fn zif_apache_response_headers(
             value.as_ptr() as *const ::core::ffi::c_char,
             value.len(),
         );
+    }
     }
 }
 

@@ -358,10 +358,11 @@ fn curl_share_from_obj(mut obj: *mut zend_object) -> *mut php_curlsh {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_curlsh;
 }
-pub unsafe fn zif_curl_share_init(
+pub fn zif_curl_share_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut sh: *mut php_curlsh = ::core::ptr::null_mut::<php_curlsh>();
     if (php_zend_type_core::value_is_nonzero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long != 0
@@ -372,11 +373,13 @@ pub unsafe fn zif_curl_share_init(
     object_init_ex(return_value, curl_share_ce.get());
     sh = curl_share_from_obj((*return_value).value.obj as *mut zend_object);
     (*sh).share = curl_share_init();
+    }
 }
-pub unsafe fn zif_curl_share_close(
+pub fn zif_curl_share_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_sh: *mut zval = ::core::ptr::null_mut::<zval>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
@@ -456,6 +459,7 @@ pub unsafe fn zif_curl_share_close(
         }
         return;
     }
+    }
 }
 unsafe fn _php_curl_share_setopt(
     mut sh: *mut php_curlsh,
@@ -484,10 +488,11 @@ unsafe fn _php_curl_share_setopt(
     return error as ::core::ffi::c_uint
         == CURLSHE_OK as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
-pub unsafe fn zif_curl_share_setopt(
+pub fn zif_curl_share_setopt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_sh: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zvalue: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut options: zend_long = 0;
@@ -637,11 +642,13 @@ pub unsafe fn zif_curl_share_setopt(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zif_curl_share_errno(
+pub fn zif_curl_share_errno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut z_sh: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut sh: *mut php_curlsh = ::core::ptr::null_mut::<php_curlsh>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -726,11 +733,13 @@ pub unsafe fn zif_curl_share_errno(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (*sh).err.no as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zif_curl_share_strerror(
+pub fn zif_curl_share_strerror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut code: zend_long = 0;
     let mut str: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -818,11 +827,13 @@ pub unsafe fn zif_curl_share_strerror(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zif_curl_share_init_persistent(
+pub fn zif_curl_share_init_persistent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut persisted: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut current_block: u64;
     let mut share_opts: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
@@ -1122,6 +1133,7 @@ pub unsafe fn zif_curl_share_init_persistent(
         curl_share_cleanup((*sh).share);
     }
     zval_ptr_dtor(&raw mut share_opts_prop);
+    }
 }
 pub unsafe fn curl_share_free_persistent_curlsh(mut data: *mut zval) {
     let mut handle: *mut ::core::ffi::c_void = (*data).value.ptr

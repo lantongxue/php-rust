@@ -6884,10 +6884,11 @@ unsafe fn zend_ffi_pass_var_arg(
     }
     return SUCCESS;
 }
-unsafe fn zif_ffi_trampoline(
+fn zif_ffi_trampoline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     let mut current_block: u64;
     let mut type_0: *mut zend_ffi_type = (*(*execute_data).func)
@@ -9187,6 +9188,7 @@ unsafe fn zif_ffi_trampoline(
         }
         (*execute_data).func = ::core::ptr::null_mut::<zend_function>();
     }
+    }
 }
 unsafe fn zend_ffi_get_func(
     mut obj: *mut *mut zend_object,
@@ -9368,10 +9370,11 @@ unsafe fn zend_ffi_validate_api_restriction(
     }
     return zend_ffi_disabled() != 0;
 }
-pub unsafe fn zim_FFI_cdef(
+pub fn zim_FFI_cdef(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut current_block: u64;
     let mut code: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut lib: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -9625,6 +9628,7 @@ pub unsafe fn zim_FFI_cdef(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.obj = &raw mut (*ffi).std as *mut zend_object;
     (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn zend_ffi_same_types(
     mut old: *const zend_ffi_type,
@@ -10766,10 +10770,11 @@ unsafe fn zend_ffi_load(
     (*ffi_globals.as_ptr()).persistent = false;
     return ::core::ptr::null_mut::<zend_ffi>();
 }
-pub unsafe fn zim_FFI_load(
+pub fn zim_FFI_load(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut fn_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ffi: *mut zend_ffi = ::core::ptr::null_mut::<zend_ffi>();
     if !zend_ffi_validate_api_restriction(execute_data) as ::core::ffi::c_int
@@ -10864,11 +10869,13 @@ pub unsafe fn zim_FFI_load(
         (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
         return;
     }
+    }
 }
-pub unsafe fn zim_FFI_scope(
+pub fn zim_FFI_scope(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut scope_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut scope: *mut zend_ffi_scope = ::core::ptr::null_mut::<zend_ffi_scope>();
     let mut ffi: *mut zend_ffi = ::core::ptr::null_mut::<zend_ffi>();
@@ -10964,6 +10971,7 @@ pub unsafe fn zim_FFI_scope(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = &raw mut (*ffi).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_ffi_cleanup_dcl(mut dcl: *mut zend_ffi_dcl) {
@@ -11330,10 +11338,11 @@ unsafe fn zend_ffi_tags_cleanup(mut dcl: *mut zend_ffi_dcl) {
     zend_hash_destroy((*ffi_globals.as_ptr()).tags);
     _efree((*ffi_globals.as_ptr()).tags as *mut ::core::ffi::c_void);
 }
-pub unsafe fn zim_FFI_new(
+pub fn zim_FFI_new(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut type_def: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut type_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -11708,11 +11717,13 @@ pub unsafe fn zim_FFI_new(
     let mut __z_2: *mut zval = return_value;
     (*__z_2).value.obj = &raw mut (*cdata).std as *mut zend_object;
     (*__z_2).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_free(
+pub fn zim_FFI_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cdata: *mut zend_ffi_cdata = ::core::ptr::null_mut::<zend_ffi_cdata>();
     if !zend_ffi_validate_api_restriction(execute_data) as ::core::ffi::c_int
@@ -11865,11 +11876,13 @@ pub unsafe fn zim_FFI_free(
             b"free() non a C pointer\0" as *const u8 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
-pub unsafe fn zim_FFI_cast(
+pub fn zim_FFI_cast(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut type_def: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ztype: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut old_type: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -12325,11 +12338,13 @@ pub unsafe fn zim_FFI_cast(
     let mut __z_4: *mut zval = return_value;
     (*__z_4).value.obj = &raw mut (*cdata).std as *mut zend_object;
     (*__z_4).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_type(
+pub fn zim_FFI_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *mut zend_ffi_ctype = ::core::ptr::null_mut::<zend_ffi_ctype>();
     let mut dcl: zend_ffi_dcl = _zend_ffi_dcl {
         flags: 0 as uint32_t,
@@ -12469,11 +12484,13 @@ pub unsafe fn zim_FFI_type(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = &raw mut (*ctype).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_typeof(
+pub fn zim_FFI_typeof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ctype: *mut zend_ffi_ctype = ::core::ptr::null_mut::<zend_ffi_ctype>();
@@ -12581,11 +12598,13 @@ pub unsafe fn zim_FFI_typeof(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = &raw mut (*ctype).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_arrayType(
+pub fn zim_FFI_arrayType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ztype: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ctype: *mut zend_ffi_ctype = ::core::ptr::null_mut::<zend_ffi_ctype>();
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -12949,11 +12968,13 @@ pub unsafe fn zim_FFI_arrayType(
     let mut __z_1: *mut zval = return_value;
     (*__z_1).value.obj = &raw mut (*ctype).std as *mut zend_object;
     (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_addr(
+pub fn zim_FFI_addr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     let mut new_type: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     let mut cdata: *mut zend_ffi_cdata = ::core::ptr::null_mut::<zend_ffi_cdata>();
@@ -13167,11 +13188,13 @@ pub unsafe fn zim_FFI_addr(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = &raw mut (*new_cdata).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_sizeof(
+pub fn zim_FFI_sizeof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     if !zend_ffi_validate_api_restriction(execute_data) as ::core::ffi::c_int
@@ -13265,11 +13288,13 @@ pub unsafe fn zim_FFI_sizeof(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (*type_0).size as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_alignof(
+pub fn zim_FFI_alignof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     if !zend_ffi_validate_api_restriction(execute_data) as ::core::ffi::c_int
@@ -13363,11 +13388,13 @@ pub unsafe fn zim_FFI_alignof(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (*type_0).align as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_memcpy(
+pub fn zim_FFI_memcpy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zv2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cdata1: *mut zend_ffi_cdata = ::core::ptr::null_mut::<zend_ffi_cdata>();
@@ -13605,11 +13632,13 @@ pub unsafe fn zim_FFI_memcpy(
         return;
     }
     memcpy(ptr1, ptr2, size as size_t);
+    }
 }
-pub unsafe fn zim_FFI_memcmp(
+pub fn zim_FFI_memcmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut zv2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cdata1: *mut zend_ffi_cdata = ::core::ptr::null_mut::<zend_ffi_cdata>();
@@ -13861,11 +13890,13 @@ pub unsafe fn zim_FFI_memcmp(
         (*__z_4).value.lval = 1 as zend_long;
         (*__z_4).u1.type_info = IS_LONG as uint32_t;
     };
+    }
 }
-pub unsafe fn zim_FFI_memset(
+pub fn zim_FFI_memset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cdata: *mut zend_ffi_cdata = ::core::ptr::null_mut::<zend_ffi_cdata>();
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -14062,11 +14093,13 @@ pub unsafe fn zim_FFI_memset(
         }
     }
     memset(ptr, ch as ::core::ffi::c_int, size as size_t);
+    }
 }
-pub unsafe fn zim_FFI_string(
+pub fn zim_FFI_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cdata: *mut zend_ffi_cdata = ::core::ptr::null_mut::<zend_ffi_cdata>();
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -14274,11 +14307,13 @@ pub unsafe fn zim_FFI_string(
         (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_FFI_isNull(
+pub fn zim_FFI_isNull(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut cdata: *mut zend_ffi_cdata = ::core::ptr::null_mut::<zend_ffi_cdata>();
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -14379,11 +14414,13 @@ pub unsafe fn zim_FFI_isNull(
     } else {
         IS_FALSE
     }) as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getName(
+pub fn zim_FFI_CType_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *mut zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -14442,11 +14479,13 @@ pub unsafe fn zim_FFI_CType_getName(
         }) as uint32_t;
         return;
     };
+    }
 }
-pub unsafe fn zim_FFI_CType_getKind(
+pub fn zim_FFI_CType_getKind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -14466,11 +14505,13 @@ pub unsafe fn zim_FFI_CType_getKind(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*type_0).kind as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getSize(
+pub fn zim_FFI_CType_getSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -14490,11 +14531,13 @@ pub unsafe fn zim_FFI_CType_getSize(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*type_0).size as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getAlignment(
+pub fn zim_FFI_CType_getAlignment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -14514,11 +14557,13 @@ pub unsafe fn zim_FFI_CType_getAlignment(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*type_0).align as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getAttributes(
+pub fn zim_FFI_CType_getAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -14538,11 +14583,13 @@ pub unsafe fn zim_FFI_CType_getAttributes(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*type_0).attr as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getEnumKind(
+pub fn zim_FFI_CType_getEnumKind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -14572,11 +14619,13 @@ pub unsafe fn zim_FFI_CType_getEnumKind(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*type_0).c2rust_unnamed.enumeration.kind as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getArrayElementType(
+pub fn zim_FFI_CType_getArrayElementType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *mut zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -14609,11 +14658,13 @@ pub unsafe fn zim_FFI_CType_getArrayElementType(
     let mut __z: *mut zval = return_value;
     (*__z).value.obj = &raw mut (*ret).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getArrayLength(
+pub fn zim_FFI_CType_getArrayLength(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -14642,11 +14693,13 @@ pub unsafe fn zim_FFI_CType_getArrayLength(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*type_0).c2rust_unnamed.array.length;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getPointerType(
+pub fn zim_FFI_CType_getPointerType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *mut zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut ret: *mut zend_ffi_ctype = ::core::ptr::null_mut::<zend_ffi_ctype>();
@@ -14679,11 +14732,13 @@ pub unsafe fn zim_FFI_CType_getPointerType(
     let mut __z: *mut zval = return_value;
     (*__z).value.obj = &raw mut (*ret).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getStructFieldNames(
+pub fn zim_FFI_CType_getStructFieldNames(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -14767,11 +14822,13 @@ pub unsafe fn zim_FFI_CType_getStructFieldNames(
         }
         _p = _p.offset(1);
     }
+    }
 }
-pub unsafe fn zim_FFI_CType_getStructFieldOffset(
+pub fn zim_FFI_CType_getStructFieldOffset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -14870,11 +14927,13 @@ pub unsafe fn zim_FFI_CType_getStructFieldOffset(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.lval = (*ptr).offset as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getStructFieldType(
+pub fn zim_FFI_CType_getStructFieldType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *mut zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -14977,11 +15036,13 @@ pub unsafe fn zim_FFI_CType_getStructFieldType(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = &raw mut (*ret).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getFuncABI(
+pub fn zim_FFI_CType_getFuncABI(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -15010,11 +15071,13 @@ pub unsafe fn zim_FFI_CType_getFuncABI(
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = (*type_0).c2rust_unnamed.func.abi as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getFuncReturnType(
+pub fn zim_FFI_CType_getFuncReturnType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *mut zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut ret: *mut zend_ffi_ctype = ::core::ptr::null_mut::<zend_ffi_ctype>();
@@ -15047,11 +15110,13 @@ pub unsafe fn zim_FFI_CType_getFuncReturnType(
     let mut __z: *mut zval = return_value;
     (*__z).value.obj = &raw mut (*ret).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getFuncParameterCount(
+pub fn zim_FFI_CType_getFuncParameterCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *const zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
@@ -15084,11 +15149,13 @@ pub unsafe fn zim_FFI_CType_getFuncParameterCount(
         0 as uint32_t
     }) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-pub unsafe fn zim_FFI_CType_getFuncParameterType(
+pub fn zim_FFI_CType_getFuncParameterType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut ctype: *mut zend_ffi_ctype = (*execute_data).This.value.obj
         as *mut zend_ffi_ctype;
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -15197,6 +15264,7 @@ pub unsafe fn zim_FFI_CType_getFuncParameterType(
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = &raw mut (*ret).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
+    }
 }
 unsafe fn zend_ffi_skip_ws_and_comments(
     mut p: *mut ::core::ffi::c_char,
