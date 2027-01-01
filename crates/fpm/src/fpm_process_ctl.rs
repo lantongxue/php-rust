@@ -1,3 +1,4 @@
+use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -15,7 +16,6 @@ use crate::fpm_signals::fpm_signal_names;
 use crate::fpm_signals::fpm_signals_block;
 use crate::fpm_stdio::fpm_stdio_restore_original_stderr;
 extern "C" {
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn fpm_socket_get_listening_queue(
         sock: ::core::ffi::c_int,
         cur_lq: *mut ::core::ffi::c_uint,
@@ -469,7 +469,7 @@ pub unsafe extern "C" fn fpm_pctl_kill(
 pub unsafe fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut alive_children: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
         child = (*wp).children;
@@ -671,7 +671,7 @@ pub unsafe fn fpm_pctl_init_main() -> ::core::ffi::c_int {
 }
 unsafe fn fpm_pctl_check_request_timeout(mut now: *mut timeval) {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         let mut track_finished: ::core::ffi::c_int = (*(*wp).config)
             .request_terminate_timeout_track_finished;
@@ -706,7 +706,7 @@ unsafe fn fpm_pctl_kill_idle_child(mut child: *mut fpm_child_s) {
 }
 unsafe fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut timeval) {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
         let mut last_idle_child: *mut fpm_child_s = ::core::ptr::null_mut::<

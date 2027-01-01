@@ -1,3 +1,4 @@
+use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -9,7 +10,6 @@ use php_zend_helpers::sys::{strlcpy, sysconf, time};
 use php_zend_helpers::sys::{free, getpid, malloc, memset};
 use crate::fpm_shm::fpm_shm_free;
 extern "C" {
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;
@@ -359,7 +359,7 @@ pub unsafe extern "C" fn fpm_scoreboard_init_main() -> ::core::ffi::c_int {
         b"got clock tick '%.0f'\0" as *const u8 as *const ::core::ffi::c_char,
         fpm_scoreboard_tick.get() as ::core::ffi::c_double,
     );
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         let mut scoreboard_procs_size: size_t = 0;
         let mut shm_mem: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

@@ -1,3 +1,4 @@
+use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -32,7 +33,6 @@ pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
     fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn fpm_scoreboard_proc_release(proc_0: *mut fpm_scoreboard_proc_s);
     fn fpm_scoreboard_proc_acquire(
         scoreboard: *mut fpm_scoreboard_s,
@@ -352,7 +352,7 @@ pub unsafe extern "C" fn fpm_log_open(
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut ret: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut fd: ::core::ffi::c_int = 0;
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if !(*(*wp).config).access_log.is_null() {
             ret = 0 as ::core::ffi::c_int;
@@ -444,7 +444,7 @@ pub unsafe extern "C" fn fpm_log_init_child(
     }
     zlog_stream_init_ex(fpm_log_stream.as_ptr(), ZLOG_ACCESS_LOG, fpm_log_fd.get());
     zlog_stream_set_wrapping(fpm_log_stream.as_ptr(), 0 as zlog_bool);
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if (*wp).log_fd > -(1 as ::core::ffi::c_int) && (*wp).log_fd != fpm_log_fd.get() {
             close((*wp).log_fd);

@@ -1,3 +1,4 @@
+use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -18,7 +19,6 @@ pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_scoreboard_s, php_zend_layout::ZlogStreamBuffer>;
 extern "C" {
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn clearenv() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
@@ -161,7 +161,7 @@ pub unsafe extern "C" fn fpm_env_init_main() -> ::core::ffi::c_int {
     let mut title: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if 0 as ::core::ffi::c_int > fpm_env_conf_wp(wp) {
             return -(1 as ::core::ffi::c_int);

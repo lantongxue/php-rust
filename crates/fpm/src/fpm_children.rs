@@ -1,3 +1,4 @@
+use crate::fpm_worker_pool::fpm_worker_all_pools;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -22,7 +23,6 @@ use crate::fpm_signals::fpm_signals_child_block;
 use crate::fpm_signals::fpm_signals_unblock;
 use crate::zlog::zlog_stream_close;
 extern "C" {
-    static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn fpm_unix_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
     fn fpm_stdio_prepare_pipes(child: *mut fpm_child_s) -> ::core::ffi::c_int;
     fn fpm_stdio_parent_use_pipes(child: *mut fpm_child_s) -> ::core::ffi::c_int;
@@ -232,7 +232,7 @@ unsafe fn fpm_child_unlink(mut child: *mut fpm_child_s) {
 pub unsafe fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         child = (*wp).children;
         while php_zend_type_core::ptr_is_present(child.is_null()) {
@@ -543,7 +543,7 @@ unsafe fn fpm_resources_discard(mut child: *mut fpm_child_s) {
 }
 unsafe fn fpm_child_resources_use(mut child: *mut fpm_child_s) {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
-    wp = fpm_worker_all_pools;
+    wp = fpm_worker_all_pools.get() as *mut _;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {
         if !(wp == (*child).wp || wp == (*(*child).wp).shared) {
             fpm_scoreboard_free(wp);
