@@ -646,7 +646,7 @@ pub fn phar_parse_url(
     return resource;
     }
 }
-unsafe fn phar_wrapper_open_url(
+fn phar_wrapper_open_url(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -654,6 +654,7 @@ unsafe fn phar_wrapper_open_url(
     mut opened_path: *mut *mut zend_string,
     mut context: *mut php_stream_context,
 ) -> *mut php_stream {
+    unsafe {
     let mut current_block: u64;
     let mut phar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     let mut idata: *mut phar_entry_data = ::core::ptr::null_mut::<phar_entry_data>();
@@ -1095,20 +1096,24 @@ unsafe fn phar_wrapper_open_url(
             }
         }
     };
+    }
 }
-unsafe fn phar_stream_close(
+fn phar_stream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = phar_stream_flush(stream);
     phar_entry_delref((*stream).abstract_0 as *mut phar_entry_data);
     return ret;
+    }
 }
-unsafe fn phar_stream_read(
+fn phar_stream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut data: *mut phar_entry_data = (*stream).abstract_0 as *mut phar_entry_data;
     let mut got: ssize_t = 0;
     let mut entry: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
@@ -1144,13 +1149,15 @@ unsafe fn phar_stream_read(
                 as ::core::ffi::c_int as uint16_t as uint16_t,
         );
     return got;
+    }
 }
-unsafe fn phar_stream_seek(
+fn phar_stream_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffset: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut data: *mut phar_entry_data = (*stream).abstract_0 as *mut phar_entry_data;
     let mut entry: *mut phar_entry_info = ::core::ptr::null_mut::<phar_entry_info>();
     let mut res: ::core::ffi::c_int = 0;
@@ -1189,12 +1196,14 @@ unsafe fn phar_stream_seek(
     *newoffset = _php_stream_tell((*data).fp) - (*data).zero;
     (*data).position = *newoffset;
     return res;
+    }
 }
-unsafe fn phar_stream_write(
+fn phar_stream_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut data: *mut phar_entry_data = (*stream).abstract_0 as *mut phar_entry_data;
     _php_stream_seek(
         (*data).fp,
@@ -1223,10 +1232,12 @@ unsafe fn phar_stream_write(
     (*(*data).internal_file).old_flags = (*(*data).internal_file).flags;
     (*(*data).internal_file).set_is_modified(1 as uint32_t as uint32_t);
     return count as ssize_t;
+    }
 }
-unsafe fn phar_stream_flush(
+fn phar_stream_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1249,6 +1260,7 @@ unsafe fn phar_stream_flush(
     } else {
         return EOF
     };
+    }
 }
 pub fn phar_dostat(
     mut phar: *mut phar_archive_data,
@@ -1298,24 +1310,27 @@ pub fn phar_dostat(
     (*ssb).sb.st_blocks = -(1 as ::core::ffi::c_int) as __blkcnt_t;
     }
 }
-unsafe fn phar_stream_stat(
+fn phar_stream_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut data: *mut phar_entry_data = (*stream).abstract_0 as *mut phar_entry_data;
     if php_zend_type_core::ptr_is_absent(ssb.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     phar_dostat((*data).phar, (*data).internal_file, ssb, false);
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn phar_wrapper_stat(
+fn phar_wrapper_stat(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
     mut ssb: *mut php_stream_statbuf,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut resource: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut internal_file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1527,13 +1542,15 @@ unsafe fn phar_wrapper_stat(
     }
     php_url_free(resource);
     return FAILURE as ::core::ffi::c_int;
+    }
 }
-unsafe fn phar_wrapper_unlink(
+fn phar_wrapper_unlink(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut resource: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut internal_file: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1681,14 +1698,16 @@ unsafe fn phar_wrapper_unlink(
         _efree(error as *mut ::core::ffi::c_void);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn phar_wrapper_rename(
+fn phar_wrapper_rename(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
     mut url_to: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut resource_from: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut resource_to: *mut php_url = ::core::ptr::null_mut::<php_url>();
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -2285,6 +2304,7 @@ unsafe fn phar_wrapper_rename(
     php_url_free(resource_from);
     php_url_free(resource_to);
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

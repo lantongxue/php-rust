@@ -2108,23 +2108,26 @@ pub fn php_openssl_pkey_object_curve_25519_448(
     OSSL_PARAM_BLD_free(bld);
     }
 }
-unsafe fn php_openssl_copy_bn_param(
+fn php_openssl_copy_bn_param(
     mut ary: *mut zval,
     mut pkey: *mut EVP_PKEY,
     mut param: *const ::core::ffi::c_char,
     mut name: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut bn: *mut BIGNUM = ::core::ptr::null_mut::<BIGNUM>();
     if EVP_PKEY_get_bn_param(pkey, param, &raw mut bn) > 0 as ::core::ffi::c_int {
         php_openssl_add_bn_to_array(ary, bn, name);
         BN_free(bn);
     }
+    }
 }
-unsafe fn php_openssl_get_utf8_param(
+fn php_openssl_get_utf8_param(
     mut pkey: *mut EVP_PKEY,
     mut param: *const ::core::ffi::c_char,
     mut name: *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 64] = [0; 64];
     let mut len: size_t = 0;
     if EVP_PKEY_get_utf8_string_param(
@@ -2149,13 +2152,15 @@ unsafe fn php_openssl_get_utf8_param(
         return str;
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
-unsafe fn php_openssl_copy_octet_string_param(
+fn php_openssl_copy_octet_string_param(
     mut ary: *mut zval,
     mut pkey: *mut EVP_PKEY,
     mut param: *const ::core::ffi::c_char,
     mut name: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut buf: [::core::ffi::c_uchar; 64] = [0; 64];
     let mut len: size_t = 0;
     if EVP_PKEY_get_octet_string_param(
@@ -2179,12 +2184,14 @@ unsafe fn php_openssl_copy_octet_string_param(
             as i32 as ::core::ffi::c_char;
         add_assoc_str(ary, name, str);
     }
+    }
 }
-unsafe fn php_openssl_copy_curve_25519_448_params(
+fn php_openssl_copy_curve_25519_448_params(
     mut return_value: *mut zval,
     mut assoc_name: *const ::core::ffi::c_char,
     mut pkey: *mut EVP_PKEY,
 ) {
+    unsafe {
     let mut ary: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2215,6 +2222,7 @@ unsafe fn php_openssl_copy_curve_25519_448_params(
         OSSL_PKEY_PARAM_PUB_KEY.as_ptr(),
         b"pub_key\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
 pub fn php_openssl_pkey_get_details(
     mut return_value: *mut zval,
@@ -2643,20 +2651,23 @@ pub fn php_openssl_release_evp_cipher(mut cipher: *const EVP_CIPHER) {
     }
     }
 }
-unsafe fn php_openssl_add_cipher_name(
+fn php_openssl_add_cipher_name(
     mut name: *const ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut len: size_t = strlen(name);
     let mut str: *mut zend_string = zend_string_alloc(len, false)
         as *mut zend_string;
     zend_str_tolower_copy(&raw mut (*str).val as *mut ::core::ffi::c_char, name, len);
     add_next_index_str(arg as *mut zval, str);
+    }
 }
-unsafe fn php_openssl_add_cipher_or_alias(
+fn php_openssl_add_cipher_or_alias(
     mut cipher: *mut EVP_CIPHER,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     EVP_CIPHER_names_do_all(
         cipher,
         Some(
@@ -2665,18 +2676,23 @@ unsafe fn php_openssl_add_cipher_or_alias(
         ),
         arg,
     );
+    }
 }
-unsafe fn php_openssl_add_cipher(
+fn php_openssl_add_cipher(
     mut cipher: *mut EVP_CIPHER,
     mut arg: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     php_openssl_add_cipher_name(EVP_CIPHER_get0_name(cipher), arg);
+    }
 }
-unsafe fn php_openssl_compare_func(
+fn php_openssl_compare_func(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return string_compare_function(&raw mut (*a).val, &raw mut (*b).val);
+    }
 }
 pub fn php_openssl_get_cipher_methods(
     mut return_value: *mut zval,

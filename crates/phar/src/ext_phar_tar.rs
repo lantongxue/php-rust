@@ -395,11 +395,13 @@ use php_zend_helpers::zend_gc_delref;
 use php_zend_helpers::add_assoc_long;
 
 #[inline(always)]
-unsafe fn zend_strnlen(
+fn zend_strnlen(
     mut s: *const ::core::ffi::c_char,
     mut maxlen: size_t,
 ) -> size_t {
+    unsafe {
     return strnlen(s, maxlen);
+    }
 }
 pub const PHP_DIR_SEPARATOR: ::core::ffi::c_int = '/' as i32;
 use php_zend_helpers::zend_string_falloc;
@@ -464,10 +466,11 @@ use php_zend_helpers::phar_set_inode;
 
 use php_zend_helpers::phar_entry_can_remove;
 
-unsafe fn phar_tar_number(
+fn phar_tar_number(
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> uint32_t {
+    unsafe {
     let mut num: uint32_t = 0 as uint32_t;
     let mut i: size_t = 0 as size_t;
     while i < len && *buf.wrapping_offset(i as isize) as ::core::ffi::c_int == ' ' as i32 {
@@ -484,6 +487,7 @@ unsafe fn phar_tar_number(
         i = i.wrapping_add(1);
     }
     return num;
+    }
 }
 fn phar_tar_type_has_data(mut typeflag: ::core::ffi::c_char) -> bool {
     match typeflag as ::core::ffi::c_int {
@@ -493,11 +497,12 @@ fn phar_tar_type_has_data(mut typeflag: ::core::ffi::c_char) -> bool {
         _ => return true_0 != 0,
     };
 }
-unsafe fn phar_tar_size(
+fn phar_tar_size(
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
     mut result: *mut uint32_t,
 ) -> bool {
+    unsafe {
     let mut num: uint64_t = 0 as uint64_t;
     let mut i: size_t = 0 as size_t;
     while i < len && *buf.wrapping_offset(i as isize) as ::core::ffi::c_int == ' ' as i32 {
@@ -531,12 +536,14 @@ unsafe fn phar_tar_size(
     }
     *result = num as uint32_t;
     return true_0 != 0;
+    }
 }
-unsafe fn phar_tar_octal(
+fn phar_tar_octal(
     mut buf: *mut ::core::ffi::c_char,
     mut val: uint32_t,
     mut len: size_t,
 ) -> zend_result {
+    unsafe {
     let mut p: *mut ::core::ffi::c_char = buf;
     let mut s: size_t = len;
     p = p.wrapping_offset(len as isize);
@@ -565,11 +572,13 @@ unsafe fn phar_tar_octal(
         *fresh3 = '7' as i32 as ::core::ffi::c_char;
     }
     return FAILURE;
+    }
 }
-unsafe fn phar_tar_checksum(
+fn phar_tar_checksum(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> uint32_t {
+    unsafe {
     let mut sum: uint32_t = 0 as uint32_t;
     let mut end: *mut ::core::ffi::c_char = buf.wrapping_offset(len as isize);
     while buf != end {
@@ -577,6 +586,7 @@ unsafe fn phar_tar_checksum(
         buf = buf.wrapping_offset(1);
     }
     return sum;
+    }
 }
 pub fn phar_is_tar(
     mut buf: *mut ::core::ffi::c_char,
@@ -686,10 +696,11 @@ pub fn phar_open_or_create_tar(
     return FAILURE;
     }
 }
-unsafe fn phar_tar_process_metadata(
+fn phar_tar_process_metadata(
     mut entry: *mut phar_entry_info,
     mut fp: *mut php_stream,
 ) -> zend_result {
+    unsafe {
     let mut metadata: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -772,6 +783,7 @@ unsafe fn phar_tar_process_metadata(
     _efree(metadata as *mut ::core::ffi::c_void);
     _php_stream_seek(fp, save as zend_off_t, 0 as ::core::ffi::c_int);
     return SUCCESS;
+    }
 }
 pub fn phar_parse_tarfile(
     mut fp: *mut php_stream,
@@ -1743,10 +1755,11 @@ pub fn phar_parse_tarfile(
     return SUCCESS;
     }
 }
-unsafe fn phar_tar_writeheaders_int(
+fn phar_tar_writeheaders_int(
     mut entry: *mut phar_entry_info,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut header: tar_header = _tar_header {
         name: [0; 100],
         mode: [0; 8],
@@ -2052,18 +2065,22 @@ unsafe fn phar_tar_writeheaders_int(
     (*entry).offset_abs = pos as zend_long;
     (*entry).offset = (*entry).offset_abs;
     return ZEND_HASH_APPLY_KEEP;
+    }
 }
-unsafe fn phar_tar_writeheaders(
+fn phar_tar_writeheaders(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return phar_tar_writeheaders_int((*zv).value.ptr as *mut phar_entry_info, argument);
+    }
 }
-unsafe fn phar_tar_setmetadata(
+fn phar_tar_setmetadata(
     mut tracker: *const phar_metadata_tracker,
     mut entry: *mut phar_entry_info,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut serialized_str: *const zend_string = ::core::ptr::null::<zend_string>();
     phar_metadata_tracker_copy(
         &raw mut (*entry).metadata_tracker,
@@ -2123,11 +2140,13 @@ unsafe fn phar_tar_setmetadata(
         return ZEND_HASH_APPLY_STOP;
     }
     return ZEND_HASH_APPLY_KEEP;
+    }
 }
-unsafe fn phar_tar_setupmetadata(
+fn phar_tar_setupmetadata(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: *mut _phar_pass_tar_info = argument as *mut _phar_pass_tar_info;
     let mut error: *mut *mut ::core::ffi::c_char = (*i).error;
     let mut entry: *mut phar_entry_info = (*zv).value.ptr as *mut phar_entry_info;
@@ -2273,6 +2292,7 @@ unsafe fn phar_tar_setupmetadata(
         return ZEND_HASH_APPLY_STOP;
     }
     return phar_tar_setmetadata(&raw mut (*entry).metadata_tracker, metadata, error);
+    }
 }
 pub fn phar_tar_flush(
     mut phar: *mut phar_archive_data,

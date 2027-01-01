@@ -1116,7 +1116,8 @@ pub fn phpdbg_do_info_constants(
     return SUCCESS as ::core::ffi::c_int;
     }
 }
-unsafe fn phpdbg_arm_auto_global(mut ptrzv: *mut zval) -> ::core::ffi::c_int {
+fn phpdbg_arm_auto_global(mut ptrzv: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     let mut auto_global: *mut zend_auto_global = (*ptrzv).value.ptr
         as *mut zend_auto_global;
     if (*auto_global).armed {
@@ -1137,8 +1138,10 @@ unsafe fn phpdbg_arm_auto_global(mut ptrzv: *mut zval) -> ::core::ffi::c_int {
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
+fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
+    unsafe {
     let mut vars: HashTable = _zend_array {
         gc: _zend_refcounted_h {
             refcount: 0,
@@ -1695,6 +1698,7 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
     }
     zend_hash_destroy(&raw mut vars);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_do_info_vars(
     mut param: *const phpdbg_param_t,
@@ -1876,7 +1880,8 @@ pub fn phpdbg_do_info_memory(
     }
 }
 #[inline]
-unsafe fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
+fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
+    unsafe {
     let mut visibility: *const ::core::ffi::c_char = if (*ce).type_0
         as ::core::ffi::c_int == ZEND_USER_CLASS
     {
@@ -1906,6 +1911,7 @@ unsafe fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
         &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
         zend_hash_num_elements(&(*ce).function_table),
     );
+    }
 }
 pub fn phpdbg_do_info_classes(
     mut param: *const phpdbg_param_t,

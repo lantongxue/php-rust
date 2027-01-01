@@ -274,11 +274,12 @@ fn is_http_quoted_string_token(mut c: ::core::ffi::c_uchar) -> bool {
     return crate::libxml_core::is_http_quoted_string_token(c);
 }
 #[inline(always)]
-unsafe fn collect_a_sequence_of_code_points(
+fn collect_a_sequence_of_code_points(
     mut position: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
     mut condition: php_zend_layout::OptRustFn1<::core::ffi::c_char, bool>,
 ) -> size_t {
+    unsafe {
     let mut start: *const ::core::ffi::c_char = position;
     while position < end
         && condition.expect("non-null function pointer")(*position) as ::core::ffi::c_int
@@ -287,12 +288,14 @@ unsafe fn collect_a_sequence_of_code_points(
         position = position.offset(1);
     }
     return position.offset_from(start) as ::core::ffi::c_long as size_t;
+    }
 }
-unsafe fn collect_an_http_quoted_string_with_extract_value(
+fn collect_an_http_quoted_string_with_extract_value(
     mut position: *const ::core::ffi::c_char,
     mut end: *const ::core::ffi::c_char,
     mut position_out: *mut *const ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     let mut value: *mut zend_string = zend_string_alloc(
         end.offset_from(position) as ::core::ffi::c_long as size_t,
         false_0 != 0,
@@ -340,6 +343,7 @@ unsafe fn collect_an_http_quoted_string_with_extract_value(
         as i32 as ::core::ffi::c_char;
     *position_out = position;
     return value;
+    }
 }
 fn is_ascii_alpha_numeric(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_ascii_alpha_numeric(c);
@@ -347,21 +351,25 @@ fn is_ascii_alpha_numeric(mut c: ::core::ffi::c_char) -> bool {
 fn is_http_token(mut c: ::core::ffi::c_char) -> bool {
     return crate::libxml_core::is_http_token(c);
 }
-unsafe fn is_empty_string_or_does_not_solely_contain_http_token_code_points(
+fn is_empty_string_or_does_not_solely_contain_http_token_code_points(
     mut start: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
+    unsafe {
     return crate::libxml_core::is_empty_or_not_solely_http_token(
         ::core::slice::from_raw_parts(start, len),
     );
+    }
 }
-unsafe fn solely_contains_http_quoted_string_tokens(
+fn solely_contains_http_quoted_string_tokens(
     mut start: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
+    unsafe {
     return crate::libxml_core::solely_http_quoted_string_tokens(
         ::core::slice::from_raw_parts(start as *const ::core::ffi::c_uchar, len),
     );
+    }
 }
 pub fn php_libxml_sniff_charset_from_string(
     mut start: *const ::core::ffi::c_char,

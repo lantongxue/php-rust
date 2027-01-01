@@ -865,9 +865,10 @@ use php_zend_helpers::zend_call_stack_overflowed;
 
 static ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 #[inline(always)]
-unsafe fn zend_generator_get_current(
+fn zend_generator_get_current(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*generator).node.parent.is_null())
     {
         return generator;
@@ -881,6 +882,7 @@ unsafe fn zend_generator_get_current(
         return root;
     }
     return zend_generator_update_current(generator);
+    }
 }
 use php_zend_helpers::smart_str_falloc;
 
@@ -903,15 +905,17 @@ pub const S_IFREG: ::core::ffi::c_int = __S_IFREG;
 pub const S_IFLNK: ::core::ffi::c_int = __S_IFLNK;
 pub const PHPDBG_MAX_CMD: ::core::ffi::c_int = 500 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn phpdbg_user_execute_data(
+fn phpdbg_user_execute_data(
     mut ex: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
+    unsafe {
     while php_zend_type_core::ptr_is_absent((*ex).func.is_null())
         || !((*(*ex).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
     {
         ex = (*ex).prev_execute_data as *mut zend_execute_data;
     }
     return ex;
+    }
 }
 pub const PHPDBG_BREAK_FILE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHPDBG_BREAK_SYM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
@@ -1491,9 +1495,10 @@ pub static phpdbg_prompt_commands: php_zend_helpers::SyncStatic<[phpdbg_command_
         },
     ]);
 #[inline]
-unsafe fn phpdbg_call_register(
+fn phpdbg_call_register(
     mut stack: *mut phpdbg_param_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut name: *mut phpdbg_param_t = ::core::ptr::null_mut::<phpdbg_param_t>();
     if (*stack).type_0 as ::core::ffi::c_uint
         == STACK_PARAM as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1620,11 +1625,13 @@ unsafe fn phpdbg_call_register(
         }
     }
     return FAILURE as ::core::ffi::c_int;
+    }
 }
-unsafe fn phpdbg_line_init(
+fn phpdbg_line_init(
     mut cmd: *mut ::core::ffi::c_char,
     mut state: *mut phpdbg_init_state,
 ) {
+    unsafe {
     let mut cmd_len: size_t = strlen(cmd);
     (*state).line += 1;
     while php_zend_type_core::value_is_positive(cmd_len)
@@ -1788,6 +1795,7 @@ unsafe fn phpdbg_line_init(
             }
         }
         (*executor_globals.as_ptr()).bailout = __orig_bailout;
+    }
     }
 }
 pub fn phpdbg_string_init(mut buffer: *mut ::core::ffi::c_char) {
@@ -2451,7 +2459,8 @@ pub fn phpdbg_do_next(
     return phpdbg_skip_line_helper();
     }
 }
-unsafe fn phpdbg_seek_to_end() {
+fn phpdbg_seek_to_end() {
+    unsafe {
     let mut ex: *mut zend_execute_data = phpdbg_user_execute_data(
         (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
     );
@@ -2480,6 +2489,7 @@ unsafe fn phpdbg_seek_to_end() {
             break;
         }
     };
+    }
 }
 pub fn phpdbg_do_finish(
     mut param: *const phpdbg_param_t,
@@ -2562,7 +2572,8 @@ pub fn phpdbg_do_frame(
     }
 }
 #[inline]
-unsafe fn phpdbg_handle_exception() {
+fn phpdbg_handle_exception() {
+    unsafe {
     let mut ex: *mut zend_object = (*executor_globals.as_ptr()).exception;
     let mut msg: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut file: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2656,6 +2667,7 @@ unsafe fn phpdbg_handle_exception() {
     zend_object_release(ex);
     (*executor_globals.as_ptr()).opline_before_exception = ::core::ptr::null::<zend_op>();
     (*executor_globals.as_ptr()).exit_status = 255 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe fn phpdbg_do_run(
@@ -3924,13 +3936,15 @@ pub unsafe fn phpdbg_do_sh(
     return SUCCESS as ::core::ffi::c_int;
 }
 
-unsafe fn add_zendext_info(mut ext: *mut zend_extension) {
+fn add_zendext_info(mut ext: *mut zend_extension) {
+    unsafe {
     phpdbg_print(
         P_WRITE as ::core::ffi::c_int,
         (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b"%s\n\0" as *const u8 as *const ::core::ffi::c_char,
         (*ext).name,
     );
+    }
 }
 
 
@@ -4355,7 +4369,8 @@ pub unsafe extern "C" fn phpdbg_interactive(
     return ret;
 }
 #[inline]
-unsafe fn list_code() {
+fn list_code() {
+    unsafe {
     if php_zend_type_core::flags_are_clear((*phpdbg_globals.as_ptr()).flags as ::core::ffi::c_ulonglong, PHPDBG_IN_EVAL) {
         let mut file_char: *const ::core::ffi::c_char = zend_get_executed_filename();
         let mut file: *mut zend_string = zend_string_init(
@@ -4370,6 +4385,7 @@ unsafe fn list_code() {
             zend_get_executed_lineno(),
         );
         _efree(file as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_data) {

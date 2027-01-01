@@ -375,25 +375,29 @@ pub const HASH_FLAG_UNINITIALIZED: ::core::ffi::c_int = (1 as ::core::ffi::c_int
 use php_zend_helpers::zend_hash_has_more_elements_ex;
 
 #[inline(always)]
-unsafe fn zend_hash_has_more_elements(
+fn zend_hash_has_more_elements(
     mut ht: *const HashTable,
 ) -> zend_result {
+    unsafe {
     return zend_hash_has_more_elements_ex(ht, &raw const (*ht).nInternalPointer);
+    }
 }
 use php_zend_helpers::zend_hash_move_forward;
 
 #[inline(always)]
-unsafe fn zend_hash_get_current_key(
+fn zend_hash_get_current_key(
     mut ht: *const HashTable,
     mut str_index: *mut *mut zend_string,
     mut num_index: *mut zend_ulong,
 ) -> zend_hash_key_type {
+    unsafe {
     return zend_hash_get_current_key_ex(
         ht,
         str_index,
         num_index,
         &raw const (*ht).nInternalPointer,
     );
+    }
 }
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
@@ -410,11 +414,13 @@ pub const TAR_DIR: ::core::ffi::c_int = '5' as i32;
 use php_zend_helpers::phar_path_is_magic_phar_ex;
 
 #[inline]
-pub(crate) unsafe fn phar_is_magic_phar(mut path: *const zend_string) -> bool {
+pub(crate) fn phar_is_magic_phar(mut path: *const zend_string) -> bool {
+    unsafe {
     return phar_path_is_magic_phar_ex(
         &raw const (*path).val as *const ::core::ffi::c_char,
         (*path).len,
     );
+    }
 }
 static phar_dir_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -443,10 +449,11 @@ static phar_dir_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_hel
         set_option: None,
     }
 });
-unsafe fn phar_dir_close(
+fn phar_dir_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut data: *mut HashTable = (*stream).abstract_0 as *mut HashTable;
     if php_zend_type_core::ptr_is_present(data.is_null()) {
         zend_hash_destroy(data);
@@ -530,13 +537,15 @@ unsafe fn phar_dir_close(
         (*stream).abstract_0 = NULL_0;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn phar_dir_seek(
+fn phar_dir_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffset: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut data: *mut HashTable = (*stream).abstract_0 as *mut HashTable;
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         return -(1 as ::core::ffi::c_int);
@@ -560,12 +569,14 @@ unsafe fn phar_dir_seek(
         }
         return 0 as ::core::ffi::c_int;
     };
+    }
 }
-unsafe fn phar_dir_read(
+fn phar_dir_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut data: *mut HashTable = (*stream).abstract_0 as *mut HashTable;
     let mut str_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut unused: zend_ulong = 0;
@@ -604,6 +615,7 @@ unsafe fn phar_dir_read(
     );
     (*dirent).d_name[php_str_len as usize] = '\0' as i32 as ::core::ffi::c_char;
     return ::core::mem::size_of::<php_stream_dirent>() as ssize_t;
+    }
 }
 fn phar_dir_write(
     mut stream: *mut php_stream,
@@ -615,10 +627,11 @@ fn phar_dir_write(
 fn phar_dir_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return EOF;
 }
-unsafe fn phar_compare_dir_name(
+fn phar_compare_dir_name(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut result: ::core::ffi::c_int = zend_binary_strcmp(
         &raw mut (*(*f).key).val as *mut ::core::ffi::c_char,
         (*(*f).key).len,
@@ -634,12 +647,14 @@ unsafe fn phar_compare_dir_name(
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
-unsafe fn phar_make_dirstream(
+fn phar_make_dirstream(
     mut dir: *const ::core::ffi::c_char,
     mut dirlen: size_t,
     mut manifest: *const HashTable,
 ) -> *mut php_stream {
+    unsafe {
     let mut data: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut entry: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -920,6 +935,7 @@ unsafe fn phar_make_dirstream(
             b"r\0" as *const u8 as *const ::core::ffi::c_char,
         )
     };
+    }
 }
 pub fn phar_wrapper_open_dir(
     mut wrapper: *mut php_stream_wrapper,

@@ -1532,12 +1532,14 @@ pub static mysqli_driver_class_entry: php_zend_helpers::SyncCell<*mut zend_class
 pub static mysqli_warning_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mysqli_exception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static le_pmysqli: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-unsafe fn free_prop_handler(mut el: *mut zval) {
+fn free_prop_handler(mut el: *mut zval) {
+    unsafe {
     if true {
         free((*el).value.ptr);
     } else {
         _efree((*el).value.ptr);
     };
+    }
 }
 pub fn php_mysqli_dtor_p_elements(mut data: *mut ::core::ffi::c_void) {
     unsafe {
@@ -1603,15 +1605,18 @@ pub fn php_clear_mysql(mut mysql: *mut MY_MYSQL) {
     }
     }
 }
-unsafe fn mysqli_objects_free_storage(mut object: *mut zend_object) {
+fn mysqli_objects_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) {
         _efree(my_res as *mut ::core::ffi::c_void);
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
+    }
 }
-unsafe fn mysqli_link_free_storage(mut object: *mut zend_object) {
+fn mysqli_link_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
@@ -1628,11 +1633,15 @@ unsafe fn mysqli_link_free_storage(mut object: *mut zend_object) {
         (*my_res).status = MYSQLI_STATUS_UNKNOWN;
     }
     mysqli_objects_free_storage(object);
+    }
 }
-unsafe fn mysqli_driver_free_storage(mut object: *mut zend_object) {
+fn mysqli_driver_free_storage(mut object: *mut zend_object) {
+    unsafe {
     mysqli_objects_free_storage(object);
+    }
 }
-unsafe fn mysqli_stmt_free_storage(mut object: *mut zend_object) {
+fn mysqli_stmt_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
@@ -1640,8 +1649,10 @@ unsafe fn mysqli_stmt_free_storage(mut object: *mut zend_object) {
         php_clear_stmt_bind(stmt);
     }
     mysqli_objects_free_storage(object);
+    }
 }
-unsafe fn mysqli_result_free_storage(mut object: *mut zend_object) {
+fn mysqli_result_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
@@ -1654,8 +1665,10 @@ unsafe fn mysqli_result_free_storage(mut object: *mut zend_object) {
         );
     }
     mysqli_objects_free_storage(object);
+    }
 }
-unsafe fn mysqli_warning_free_storage(mut object: *mut zend_object) {
+fn mysqli_warning_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
@@ -1663,12 +1676,14 @@ unsafe fn mysqli_warning_free_storage(mut object: *mut zend_object) {
         (*my_res).ptr = NULL_0;
     }
     mysqli_objects_free_storage(object);
+    }
 }
-unsafe fn mysqli_read_na(
+fn mysqli_read_na(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     if !quiet {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1676,6 +1691,7 @@ unsafe fn mysqli_read_na(
         );
     }
     return FAILURE;
+    }
 }
 pub fn mysqli_read_property(
     mut object: *mut zend_object,
@@ -1800,12 +1816,13 @@ pub fn mysqli_add_property(
     zend_string_release_ex(name as *mut zend_string, true);
     }
 }
-unsafe fn mysqli_object_has_property(
+fn mysqli_object_has_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut obj: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut p: *mut mysqli_prop_handler = ::core::ptr::null_mut::<mysqli_prop_handler>();
     let mut has_property: bool = false_0 != 0;
@@ -1850,6 +1867,7 @@ unsafe fn mysqli_object_has_property(
         has_property = zend_std_has_property(object, name, has_set_exists, cache_slot) != 0;
     }
     return has_property as ::core::ffi::c_int;
+    }
 }
 pub fn mysqli_object_get_debug_info(
     mut object: *mut zend_object,
@@ -1949,7 +1967,8 @@ pub fn mysqli_objects_new(
     return &raw mut (*intern).zo;
     }
 }
-unsafe fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
+fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
+    unsafe {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
         && instanceof_function((*(*zv).value.obj).ce, mysqli_link_class_entry.get()) as ::core::ffi::c_int
             != 0
@@ -1975,6 +1994,7 @@ unsafe fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYSQLND {
         };
     }
     return ::core::ptr::null_mut::<MYSQLND>();
+    }
 }
 static mysqli_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> = php_zend_helpers::SyncStatic({
     st_mysqlnd_reverse_api {
@@ -18844,7 +18864,8 @@ static class_mysqli_sql_exception_methods: php_zend_helpers::SyncStatic<[zend_fu
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"MYSQLI_READ_DEFAULT_GROUP\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t).wrapping_sub(1 as size_t),
@@ -20808,8 +20829,10 @@ unsafe fn register_mysqli_symbols(mut module_number: ::core::ffi::c_int) {
     .name;
     *fresh43 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
+    }
 }
-unsafe fn register_class_mysqli_driver() -> *mut zend_class_entry {
+fn register_class_mysqli_driver() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -21056,8 +21079,10 @@ unsafe fn register_class_mysqli_driver() -> *mut zend_class_entry {
     );
     zend_string_release(property_report_mode_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_mysqli() -> *mut zend_class_entry {
+fn register_class_mysqli() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -21971,10 +21996,12 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
     *fresh55 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
+    }
 }
-unsafe fn register_class_mysqli_result(
+fn register_class_mysqli_result(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -22248,8 +22275,10 @@ unsafe fn register_class_mysqli_result(
         },
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_mysqli_stmt() -> *mut zend_class_entry {
+fn register_class_mysqli_stmt() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -22640,8 +22669,10 @@ unsafe fn register_class_mysqli_stmt() -> *mut zend_class_entry {
     );
     zend_string_release(property_id_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_mysqli_warning() -> *mut zend_class_entry {
+fn register_class_mysqli_warning() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -22860,10 +22891,12 @@ unsafe fn register_class_mysqli_warning() -> *mut zend_class_entry {
     );
     zend_string_release(property_errno_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_mysqli_sql_exception(
+fn register_class_mysqli_sql_exception(
     mut class_entry_RuntimeException: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -23054,6 +23087,7 @@ unsafe fn register_class_mysqli_sql_exception(
     );
     zend_string_release(property_sqlstate_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

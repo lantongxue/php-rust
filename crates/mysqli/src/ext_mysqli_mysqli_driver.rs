@@ -188,38 +188,45 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-unsafe fn driver_report_read(
+fn driver_report_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut __z: *mut zval = retval;
     (*__z).value.lval = (*mysqli_globals.as_ptr()).report_mode;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn driver_report_write(
+fn driver_report_write(
     mut obj: *mut mysqli_object,
     mut value: *mut zval,
 ) -> zend_result {
+    unsafe {
     (*mysqli_globals.as_ptr()).report_mode = (*value).value.lval;
     return SUCCESS;
+    }
 }
-unsafe fn driver_client_version_read(
+fn driver_client_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut __z: *mut zval = retval;
     (*__z).value.lval = mysqlnd_get_client_version() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn driver_client_info_read(
+fn driver_client_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut _s: *const ::core::ffi::c_char = mysqlnd_get_client_info() as *mut ::core::ffi::c_char;
     let mut __z: *mut zval = retval;
     let mut __s: *mut zend_string =
@@ -227,12 +234,14 @@ unsafe fn driver_client_info_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn driver_driver_version_read(
+fn driver_driver_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     if quiet {
         return FAILURE;
     }
@@ -244,6 +253,7 @@ unsafe fn driver_driver_version_read(
     (*__z).value.lval = 101009 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
 pub static mysqli_driver_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 5]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {

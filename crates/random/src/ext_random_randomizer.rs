@@ -416,10 +416,11 @@ pub(crate) fn php_random_randomizer_from_obj(
 use php_zend_helpers::zend_enum_fetch_case_name;
 
 #[inline]
-unsafe fn randomizer_common_init(
+fn randomizer_common_init(
     mut randomizer: *mut php_random_randomizer,
     mut engine_object: *mut zend_object,
 ) {
+    unsafe {
     if (*(*engine_object).ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
         let mut engine: *mut php_random_engine = php_random_engine_from_obj(engine_object);
         (*randomizer).engine = (*engine).engine;
@@ -439,6 +440,7 @@ unsafe fn randomizer_common_init(
         ) as *mut zend_function;
         (*randomizer).is_userland_algo = true_0 != 0;
     };
+    }
 }
 pub fn zim_Random_Randomizer___construct(
     mut execute_data: *mut zend_execute_data,

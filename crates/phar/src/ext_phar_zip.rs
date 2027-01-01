@@ -434,12 +434,13 @@ use php_zend_helpers::zend_gc_delref;
 use php_zend_helpers::zend_memrchr;
 
 #[inline(always)]
-unsafe fn zend_memnrstr(
+fn zend_memnrstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
     mut needle_len: size_t,
     mut end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = end;
     let mut off_p: ptrdiff_t = 0;
     let mut off_s: size_t = 0;
@@ -497,6 +498,7 @@ unsafe fn zend_memnrstr(
     } else {
         return zend_memnrstr_ex(haystack, needle, needle_len, end)
     };
+    }
 }
 use php_zend_helpers::zend_string_falloc;
 
@@ -555,10 +557,11 @@ use php_zend_helpers::phar_set_inode;
 use php_zend_helpers::phar_entry_can_remove;
 
 #[inline]
-unsafe fn phar_write_32(
+fn phar_write_32(
     mut buffer: *mut ::core::ffi::c_char,
     mut value: uint32_t,
 ) {
+    unsafe {
     *buffer.offset(3 as ::core::ffi::c_int as isize) = ((value & 0xff000000 as uint32_t)
         >> 24 as ::core::ffi::c_int) as ::core::ffi::c_uchar as ::core::ffi::c_char;
     *buffer.offset(2 as ::core::ffi::c_int as isize) = ((value & 0xff0000 as uint32_t)
@@ -567,22 +570,26 @@ unsafe fn phar_write_32(
         >> 8 as ::core::ffi::c_int) as ::core::ffi::c_uchar as ::core::ffi::c_char;
     *buffer.offset(0 as ::core::ffi::c_int as isize) = (value & 0xff as uint32_t)
         as ::core::ffi::c_uchar as ::core::ffi::c_char;
+    }
 }
 #[inline]
-unsafe fn phar_write_16(
+fn phar_write_16(
     mut buffer: *mut ::core::ffi::c_char,
     mut value: uint32_t,
 ) {
+    unsafe {
     *buffer.offset(1 as ::core::ffi::c_int as isize) = ((value & 0xff00 as uint32_t)
         >> 8 as ::core::ffi::c_int) as ::core::ffi::c_uchar as ::core::ffi::c_char;
     *buffer.offset(0 as ::core::ffi::c_int as isize) = (value & 0xff as uint32_t)
         as ::core::ffi::c_uchar as ::core::ffi::c_char;
+    }
 }
-unsafe fn phar_zip_process_extra(
+fn phar_zip_process_extra(
     mut fp: *mut php_stream,
     mut entry: *mut phar_entry_info,
     mut extra_len: uint16_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut h: C2RustUnnamed_15 = C2RustUnnamed_15 {
         header: _phar_zip_extra_field_header {
             tag: [0; 2],
@@ -730,11 +737,13 @@ unsafe fn phar_zip_process_extra(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
-unsafe fn phar_zip_d2u_time(
+fn phar_zip_d2u_time(
     mut cdtime: *const ::core::ffi::c_char,
     mut cddate: *const ::core::ffi::c_char,
 ) -> time_t {
+    unsafe {
     let mut dtime: ::core::ffi::c_int = (*cdtime.offset(0 as ::core::ffi::c_int as isize)
         as uint16_t as ::core::ffi::c_int & 0xff as ::core::ffi::c_int
         | (*cdtime.offset(1 as ::core::ffi::c_int as isize) as uint16_t
@@ -771,12 +780,14 @@ unsafe fn phar_zip_d2u_time(
     (*tm).tm_min = dtime >> 5 as ::core::ffi::c_int & 63 as ::core::ffi::c_int;
     (*tm).tm_sec = dtime << 1 as ::core::ffi::c_int & 62 as ::core::ffi::c_int;
     return mktime(tm);
+    }
 }
-unsafe fn phar_zip_u2d_time(
+fn phar_zip_u2d_time(
     mut time_0: time_t,
     mut dtime: *mut ::core::ffi::c_char,
     mut ddate: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut ctime: uint16_t = 0;
     let mut cdate: uint16_t = 0;
     let mut tm: *mut tm = ::core::ptr::null_mut::<tm>();
@@ -809,11 +820,13 @@ unsafe fn phar_zip_u2d_time(
     }
     phar_write_16(dtime as *mut ::core::ffi::c_char, ctime as uint32_t);
     phar_write_16(ddate as *mut ::core::ffi::c_char, cdate as uint32_t);
+    }
 }
-unsafe fn phar_find_eocd(
+fn phar_find_eocd(
     mut s: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut end: *const ::core::ffi::c_char = s
         .offset(n as isize)
         .offset(::core::mem::size_of::<[::core::ffi::c_char; 5]>() as usize as isize)
@@ -850,6 +863,7 @@ unsafe fn phar_find_eocd(
         }
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
 pub fn phar_parse_zipfile(
     mut fp: *mut php_stream,
@@ -3799,10 +3813,11 @@ pub fn phar_open_or_create_zip(
     return FAILURE as ::core::ffi::c_int;
     }
 }
-unsafe fn phar_zip_changed_apply_int(
+fn phar_zip_changed_apply_int(
     mut entry: *mut phar_entry_info,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut local: phar_zip_file_header = _phar_zip_file_header {
         signature: [0; 4],
@@ -4584,17 +4599,21 @@ unsafe fn phar_zip_changed_apply_int(
     }
     (*p).count = (*p).count.wrapping_add(1);
     return ZEND_HASH_APPLY_KEEP;
+    }
 }
-unsafe fn phar_zip_changed_apply(
+fn phar_zip_changed_apply(
     mut zv: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return phar_zip_changed_apply_int((*zv).value.ptr as *mut phar_entry_info, arg);
+    }
 }
-unsafe fn phar_zip_applysignature(
+fn phar_zip_applysignature(
     mut phar: *mut phar_archive_data,
     mut pass: *mut _phar_zip_pass,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut alloca_allocations: Vec<Vec<u8>> = Vec::new();
     if (*phar).is_data() == 0 || php_zend_type_core::value_is_nonzero((*phar).sig_flags) {
         let mut signature_length: size_t = 0;
@@ -5229,6 +5248,7 @@ unsafe fn phar_zip_applysignature(
         }
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub fn phar_zip_flush(
     mut phar: *mut phar_archive_data,

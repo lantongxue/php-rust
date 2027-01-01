@@ -414,7 +414,8 @@ pub type C2RustUnnamed_38 = ::core::ffi::c_int;
 pub const YY_NULLPTR: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-unsafe fn yyerror(mut msg: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
+fn yyerror(mut msg: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
+    unsafe {
     phpdbg_print(
         P_ERROR as ::core::ffi::c_int,
         phpdbg_globals.io[PHPDBG_STDOUT as usize].fd,
@@ -427,6 +428,7 @@ unsafe fn yyerror(mut msg: *const ::core::ffi::c_char) -> ::core::ffi::c_int {
         top = (*top).next;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_parse(
@@ -1105,11 +1107,12 @@ static yyr2: php_zend_helpers::SyncStatic<[yytype_int8; 31]> = php_zend_helpers:
 ]);
 pub const YYINITDEPTH: ::core::ffi::c_int = 200 as ::core::ffi::c_int;
 pub const YYMAXDEPTH: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
-unsafe fn yypcontext_expected_tokens(
+fn yypcontext_expected_tokens(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yycount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut yyn: ::core::ffi::c_int = yypact[*(*yyctx).yyssp as ::core::ffi::c_int
         as usize] as ::core::ffi::c_int;
@@ -1151,11 +1154,13 @@ unsafe fn yypcontext_expected_tokens(
         *yyarg.offset(0 as ::core::ffi::c_int as isize) = YYSYMBOL_YYEMPTY;
     }
     return yycount;
+    }
 }
-unsafe fn yytnamerr(
+fn yytnamerr(
     mut yyres: *mut ::core::ffi::c_char,
     mut yystr: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_long {
+    unsafe {
     if *yystr as ::core::ffi::c_int == '"' as i32 {
         let mut yyn: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
         let mut yyp: *const ::core::ffi::c_char = yystr;
@@ -1190,12 +1195,14 @@ unsafe fn yytnamerr(
     } else {
         return strlen(yystr) as ::core::ffi::c_long
     };
+    }
 }
-unsafe fn yy_syntax_error_arguments(
+fn yy_syntax_error_arguments(
     mut yyctx: *const yypcontext_t,
     mut yyarg: *mut yysymbol_kind_t,
     mut yyargn: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yycount: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if (*yyctx).yytoken as ::core::ffi::c_int != YYSYMBOL_YYEMPTY as ::core::ffi::c_int {
         let mut yyn: ::core::ffi::c_int = 0;
@@ -1219,12 +1226,14 @@ unsafe fn yy_syntax_error_arguments(
         }
     }
     return yycount;
+    }
 }
-unsafe fn yysyntax_error(
+fn yysyntax_error(
     mut yymsg_alloc: *mut ::core::ffi::c_long,
     mut yymsg: *mut *mut ::core::ffi::c_char,
     mut yyctx: *const yypcontext_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut yyformat: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1339,6 +1348,7 @@ unsafe fn yysyntax_error(
         }
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn yydestruct(
     mut yymsg: *const ::core::ffi::c_char,

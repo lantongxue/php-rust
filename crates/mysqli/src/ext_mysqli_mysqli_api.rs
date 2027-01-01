@@ -898,32 +898,37 @@ use php_zend_helpers::add_index_zval;
 use php_zend_helpers::add_property_long;
 
 #[inline(always)]
-unsafe fn add_property_str(
+fn add_property_str(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut str: *mut zend_string,
 ) {
+    unsafe {
     add_property_str_ex(arg, key, strlen(key), str);
+    }
 }
 use php_zend_helpers::add_property_string;
 
 #[inline(always)]
-unsafe fn add_property_stringl(
+fn add_property_stringl(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,
 ) {
+    unsafe {
     add_property_stringl_ex(arg, key, strlen(key), str, length);
+    }
 }
 use php_zend_helpers::try_convert_to_string;
 
 pub const PTR_STACK_BLOCK_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn zend_ptr_stack_push(
+fn zend_ptr_stack_push(
     mut stack: *mut zend_ptr_stack,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     if (*stack).top + 1 as ::core::ffi::c_int > (*stack).max {
         loop {
             (*stack).max += PTR_STACK_BLOCK_SIZE;
@@ -952,6 +957,7 @@ unsafe fn zend_ptr_stack_push(
     let fresh2 = (*stack).top_element;
     (*stack).top_element = (*stack).top_element.offset(1);
     *fresh2 = ptr;
+    }
 }
 use php_zend_helpers::zend_string_forget_hash_val;
 
@@ -1148,13 +1154,14 @@ pub fn zif_mysqli_autocommit(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn mysqli_stmt_bind_param_do_bind(
+fn mysqli_stmt_bind_param_do_bind(
     mut stmt: *mut MY_STMT,
     mut num_vars: uint32_t,
     mut args: *mut zval,
     types: *const ::core::ffi::c_char,
     mut arg_num: ::core::ffi::c_uint,
 ) -> enum_func_status {
+    unsafe {
     let mut current_block: u64;
     let mut params: *mut MYSQLND_PARAM_BIND = ::core::ptr::null_mut::<MYSQLND_PARAM_BIND>();
     let mut ret: enum_func_status = FAIL;
@@ -1220,6 +1227,7 @@ unsafe fn mysqli_stmt_bind_param_do_bind(
         }
     }
     return ret;
+    }
 }
 pub fn zif_mysqli_stmt_bind_param(
     mut execute_data: *mut zend_execute_data,
@@ -1342,11 +1350,12 @@ pub fn zif_mysqli_stmt_bind_param(
     }
     }
 }
-unsafe fn mysqli_stmt_bind_result_do_bind(
+fn mysqli_stmt_bind_result_do_bind(
     mut stmt: *mut MY_STMT,
     mut args: *mut zval,
     mut argc: uint32_t,
 ) -> enum_func_status {
+    unsafe {
     let mut params: *mut MYSQLND_RESULT_BIND =
         (*(*(*stmt).stmt).m)
             .alloc_result_bind
@@ -1367,6 +1376,7 @@ unsafe fn mysqli_stmt_bind_result_do_bind(
             .expect("non-null function pointer")((*stmt).stmt, params);
     }
     return FAIL;
+    }
 }
 pub fn zif_mysqli_stmt_bind_result(
     mut execute_data: *mut zend_execute_data,
@@ -2729,10 +2739,11 @@ pub fn zif_mysqli_stmt_fetch(
 ) {
     mysqli_stmt_fetch_mysqlnd(execute_data, return_value);
     }
-unsafe fn php_add_field_properties(
+fn php_add_field_properties(
     mut value: *mut zval,
     mut field: *const MYSQLND_FIELD,
 ) {
+    unsafe {
     add_property_str(
         value,
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2823,6 +2834,7 @@ unsafe fn php_add_field_properties(
         b"decimals\0" as *const u8 as *const ::core::ffi::c_char,
         (*field).decimals as zend_long,
     );
+    }
 }
 pub fn zif_mysqli_fetch_field(
     mut execute_data: *mut zend_execute_data,

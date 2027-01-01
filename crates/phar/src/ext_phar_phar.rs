@@ -837,16 +837,18 @@ pub static phar_globals: php_zend_helpers::SyncCell<zend_phar_globals> = php_zen
     },
 });
 static phar_save_resolve_path: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
-unsafe fn phar_set_writeable_bit(
+fn phar_set_writeable_bit(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut keep: bool = *(argument as *mut bool);
     let mut phar: *mut phar_archive_data = (*zv).value.ptr as *mut phar_archive_data;
     if (*phar).is_data() == 0 {
         (*phar).set_is_writeable(!keep as ::core::ffi::c_int as uint32_t as uint32_t);
     }
     return ZEND_HASH_APPLY_KEEP;
+    }
 }
 pub fn phar_ini_modify_handler(
     mut entry: *mut zend_ini_entry,
@@ -951,7 +953,8 @@ pub static cached_alias: php_zend_helpers::SyncCell<HashTable> = php_zend_helper
     nNextFreeElement: 0,
     pDestructor: None,
 });
-unsafe fn phar_split_cache_list() {
+fn phar_split_cache_list() {
+    unsafe {
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1081,6 +1084,7 @@ unsafe fn phar_split_cache_list() {
         ::core::mem::size_of::<HashTable>() as size_t,
     );
     _efree(tmp as *mut ::core::ffi::c_void);
+    }
 }
 pub fn phar_ini_cache_list(
     mut entry: *mut zend_ini_entry,
@@ -1405,7 +1409,8 @@ pub fn phar_archive_delref(mut phar: *mut phar_archive_data) -> bool {
     return false;
     }
 }
-unsafe fn destroy_phar_data_only(mut zv: *mut zval) {
+fn destroy_phar_data_only(mut zv: *mut zval) {
+    unsafe {
     let mut phar_data: *mut phar_archive_data = (*zv).value.ptr
         as *mut phar_archive_data;
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
@@ -1416,18 +1421,22 @@ unsafe fn destroy_phar_data_only(mut zv: *mut zval) {
     {
         phar_destroy_phar_data(phar_data);
     }
+    }
 }
-unsafe fn phar_unalias_apply(
+fn phar_unalias_apply(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return if (*zv).value.ptr == argument {
         ZEND_HASH_APPLY_REMOVE
     } else {
         ZEND_HASH_APPLY_KEEP
     };
+    }
 }
-unsafe fn phar_tmpclose_apply(mut zv: *mut zval) -> ::core::ffi::c_int {
+fn phar_tmpclose_apply(mut zv: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     let mut entry: *mut phar_entry_info = (*zv).value.ptr as *mut phar_entry_info;
     if (*entry).fp_type as ::core::ffi::c_uint
         != PHAR_TMP as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1439,8 +1448,10 @@ unsafe fn phar_tmpclose_apply(mut zv: *mut zval) -> ::core::ffi::c_int {
         (*entry).fp = ::core::ptr::null_mut::<php_stream>();
     }
     return ZEND_HASH_APPLY_KEEP;
+    }
 }
-unsafe fn destroy_phar_data(mut zv: *mut zval) {
+fn destroy_phar_data(mut zv: *mut zval) {
+    unsafe {
     let mut phar_data: *mut phar_archive_data = (*zv).value.ptr
         as *mut phar_archive_data;
     if (*phar_globals.as_ptr()).request_ends {
@@ -1465,6 +1476,7 @@ unsafe fn destroy_phar_data(mut zv: *mut zval) {
     (*phar_data).refcount -= 1;
     if (*phar_data).refcount < 0 as ::core::ffi::c_int {
         phar_destroy_phar_data(phar_data);
+    }
     }
 }
 pub fn destroy_phar_manifest_entry_int(
@@ -1632,7 +1644,8 @@ pub fn phar_fp_in_use(
             as ::core::ffi::c_int != 0;
     }
 }
-unsafe fn phar_entry_data_release_fp(mut idata: *mut phar_entry_data) {
+fn phar_entry_data_release_fp(mut idata: *mut phar_entry_data) {
+    unsafe {
     let mut phar: *mut phar_archive_data = (*idata).phar;
     let mut fp: *mut php_stream = (*idata).fp;
     let mut count: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -1657,6 +1670,7 @@ unsafe fn phar_entry_data_release_fp(mut idata: *mut phar_entry_data) {
     }
     if fp != (*phar).fp && fp != (*phar).ufp && fp != (*(*idata).internal_file).fp {
         _php_stream_free(fp, PHP_STREAM_FREE_CLOSE);
+    }
     }
 }
 pub fn phar_entry_delref(mut idata: *mut phar_entry_data) {
@@ -1704,7 +1718,7 @@ pub fn phar_entry_remove(
     }
     }
 }
-unsafe fn phar_open_parsed_phar(
+fn phar_open_parsed_phar(
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
     mut alias: *mut ::core::ffi::c_char,
@@ -1714,6 +1728,7 @@ unsafe fn phar_open_parsed_phar(
     mut pphar: *mut *mut phar_archive_data,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut phar: *mut phar_archive_data = ::core::ptr::null_mut::<phar_archive_data>();
     if php_zend_type_core::ptr_is_present(error.is_null()) {
         *error = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1772,6 +1787,7 @@ unsafe fn phar_open_parsed_phar(
         }
         return FAILURE;
     };
+    }
 }
 pub fn phar_metadata_tracker_try_ensure_has_serialized_data(
     mut tracker: *mut phar_metadata_tracker,
@@ -1944,7 +1960,7 @@ pub fn phar_parse_metadata_lazy(
     }
 }
 pub const MANIFEST_FIXED_LEN: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
-unsafe fn phar_parse_pharfile(
+fn phar_parse_pharfile(
     mut fp: *mut php_stream,
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -1955,6 +1971,7 @@ unsafe fn phar_parse_pharfile(
     mut compression: uint32_t,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut b32: [::core::ffi::c_char; 4] = [0; 4];
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -3672,6 +3689,7 @@ unsafe fn phar_parse_pharfile(
         *pphar = mydata;
     }
     return SUCCESS;
+    }
 }
 pub fn phar_open_or_create_filename(
     mut fname: *mut ::core::ffi::c_char,
@@ -4206,7 +4224,7 @@ pub fn phar_open_from_filename(
     return ret;
     }
 }
-unsafe fn phar_open_from_fp(
+fn phar_open_from_fp(
     mut fp: *mut php_stream,
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -4216,6 +4234,7 @@ unsafe fn phar_open_from_fp(
     mut pphar: *mut *mut phar_archive_data,
     mut error: *mut *mut ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     static token: [::core::ffi::c_char; 19] = { const __S: &[u8; 19] = b"__HALT_COMPILER();\0"; let mut __a = [0 as ::core::ffi::c_char; 19]; let mut __i = 0usize; while __i < 19 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static zip_magic: [::core::ffi::c_char; 5] = { const __S: &[u8; 5] = b"PK\x03\x04\0"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static gz_magic: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"\x1F\x8B\x08\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -4660,14 +4679,16 @@ unsafe fn phar_open_from_fp(
         );
     }
     return FAILURE;
+    }
 }
 pub const MAX_WBITS: ::core::ffi::c_int = 15 as ::core::ffi::c_int;
-unsafe fn phar_analyze_path(
+fn phar_analyze_path(
     mut fname: *const ::core::ffi::c_char,
     mut ext: *const ::core::ffi::c_char,
     mut ext_len: size_t,
     mut for_create: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut ssb: php_stream_statbuf = _php_stream_statbuf {
         sb: stat {
             st_dev: 0,
@@ -4804,14 +4825,16 @@ unsafe fn phar_analyze_path(
         }
         return FAILURE;
     };
+    }
 }
-unsafe fn phar_check_str(
+fn phar_check_str(
     mut fname: *const ::core::ffi::c_char,
     mut ext_str: *const ::core::ffi::c_char,
     mut ext_len: size_t,
     mut executable: ::core::ffi::c_int,
     mut for_create: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut pos: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     if ext_len >= 50 as size_t {
         return FAILURE;
@@ -4868,6 +4891,7 @@ unsafe fn phar_check_str(
         return phar_analyze_path(fname, ext_str, ext_len, for_create)
     }
     return FAILURE;
+    }
 }
 pub fn phar_detect_phar_fname_ext(
     mut filename: *const ::core::ffi::c_char,
@@ -5147,10 +5171,11 @@ pub fn phar_detect_phar_fname_ext(
     return FAILURE;
     }
 }
-unsafe fn php_check_dots(
+fn php_check_dots(
     mut element: *const ::core::ffi::c_char,
     mut n: size_t,
 ) -> bool {
+    unsafe {
     n = n.wrapping_sub(1);
     while n != SIZE_MAX as size_t {
         if *element.wrapping_offset(n as isize) as ::core::ffi::c_int != '.' as i32 {
@@ -5159,6 +5184,7 @@ unsafe fn php_check_dots(
         n = n.wrapping_sub(1);
     }
     return false;
+    }
 }
 pub fn phar_fix_filepath(
     mut path: *mut ::core::ffi::c_char,
@@ -5950,19 +5976,22 @@ pub fn phar_postprocess_file(
     }
 }
 #[inline]
-unsafe fn phar_set_32(
+fn phar_set_32(
     mut buffer: *mut ::core::ffi::c_char,
     mut var: uint32_t,
 ) {
+    unsafe {
     memcpy(
         buffer as *mut ::core::ffi::c_void,
         &raw mut var as *const ::core::ffi::c_void,
         ::core::mem::size_of::<uint32_t>() as size_t,
     );
+    }
 }
-unsafe fn phar_flush_clean_deleted_apply(
+fn phar_flush_clean_deleted_apply(
     mut zv: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut entry: *mut phar_entry_info = (*zv).value.ptr as *mut phar_entry_info;
     if (*entry).is_deleted() as ::core::ffi::c_int != 0
         && phar_entry_can_remove(&mut *(entry)) as ::core::ffi::c_int != 0
@@ -5971,6 +6000,7 @@ unsafe fn phar_flush_clean_deleted_apply(
     } else {
         return ZEND_HASH_APPLY_KEEP
     };
+    }
 }
 pub fn phar_create_default_stub(
     mut index_php: *const ::core::ffi::c_char,
@@ -7352,17 +7382,21 @@ pub fn phar_flush_ex(
     return EOF;
     }
 }
-unsafe fn phar_zend_stream_reader(
+fn phar_zend_stream_reader(
     mut handle: *mut ::core::ffi::c_void,
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> ssize_t {
+    unsafe {
     return _php_stream_read(phar_get_pharfp(handle as *mut phar_archive_data), buf, len);
+    }
 }
-unsafe fn phar_zend_stream_fsizer(
+fn phar_zend_stream_fsizer(
     mut handle: *mut ::core::ffi::c_void,
 ) -> size_t {
+    unsafe {
     return (*(handle as *mut phar_archive_data)).halt_offset.wrapping_add(32 as size_t);
+    }
 }
 pub static phar_orig_compile_file: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>> = php_zend_helpers::SyncCell::new(None);
 pub fn phar_resolve_path(
@@ -7525,8 +7559,10 @@ pub fn phar_compile_file(
     return res;
     }
 }
-unsafe fn mime_type_dtor(mut zv: *mut zval) {
+fn mime_type_dtor(mut zv: *mut zval) {
+    unsafe {
     free((*zv).value.ptr);
+    }
 }
 pub fn zm_globals_ctor_phar(
     mut phar_globals_0: *mut zend_phar_globals,
@@ -8506,12 +8542,13 @@ use php_zend_helpers::smart_str_appendl_ex;
 use php_zend_helpers::smart_str_appendl;
 
 #[inline]
-unsafe fn phar_get_stub(
+fn phar_get_stub(
     mut index_php: *const ::core::ffi::c_char,
     mut web: *const ::core::ffi::c_char,
     name_len: ::core::ffi::c_int,
     web_len: ::core::ffi::c_int,
 ) -> *mut zend_string {
+    unsafe {
     static newstub0: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"<?php\n\n$web = '\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static newstub1_0: [::core::ffi::c_char; 1971] = { const __S: &[u8; 1971] = b"';\n\nif (in_array('phar', stream_get_wrappers()) && class_exists('Phar', 0)) {\nPhar::interceptFileFuncs();\nset_include_path('phar://' . __FILE__ . PATH_SEPARATOR . get_include_path());\nPhar::webPhar(null, $web);\ninclude 'phar://' . __FILE__ . '/' . Extract_Phar::START;\nreturn;\n}\n\nif (@(isset($_SERVER['REQUEST_URI']) && isset($_SERVER['REQUEST_METHOD']) && ($_SERVER['REQUEST_METHOD'] == 'GET' || $_SERVER['REQUEST_METHOD'] == 'POST'))) {\nExtract_Phar::go(true);\n$mimes = array(\n'phps' => 2,\n'c' => 'text/plain',\n'cc' => 'text/plain',\n'cpp' => 'text/plain',\n'c++' => 'text/plain',\n'dtd' => 'text/plain',\n'h' => 'text/plain',\n'log' => 'text/plain',\n'rng' => 'text/plain',\n'txt' => 'text/plain',\n'xsd' => 'text/plain',\n'php' => 1,\n'inc' => 1,\n'avi' => 'video/avi',\n'bmp' => 'image/bmp',\n'css' => 'text/css',\n'gif' => 'image/gif',\n'htm' => 'text/html',\n'html' => 'text/html',\n'htmls' => 'text/html',\n'ico' => 'image/x-ico',\n'jpe' => 'image/jpeg',\n'jpg' => 'image/jpeg',\n'jpeg' => 'image/jpeg',\n'js' => 'application/x-javascript',\n'midi' => 'audio/midi',\n'mid' => 'audio/midi',\n'mod' => 'audio/mod',\n'mov' => 'movie/quicktime',\n'mp3' => 'audio/mp3',\n'mpg' => 'video/mpeg',\n'mpeg' => 'video/mpeg',\n'pdf' => 'application/pdf',\n'png' => 'image/png',\n'swf' => 'application/shockwave-flash',\n'tif' => 'image/tiff',\n'tiff' => 'image/tiff',\n'wav' => 'audio/wav',\n'xbm' => 'image/xbm',\n'xml' => 'text/xml',\n);\n\nheader(\"Cache-Control: no-cache, must-revalidate\");\nheader(\"Pragma: no-cache\");\n\n$basename = basename(__FILE__);\nif (!strpos($_SERVER['REQUEST_URI'], $basename)) {\nchdir(Extract_Phar::$temp);\ninclude $web;\nreturn;\n}\n$pt = substr($_SERVER['REQUEST_URI'], strpos($_SERVER['REQUEST_URI'], $basename) + strlen($basename));\nif (!$pt || $pt == '/') {\n$pt = $web;\nheader('HTTP/1.1 301 Moved Permanently');\nheader('Location: ' . $_SERVER['REQUEST_URI'] . '/' . $pt);\nexit;\n}\n$a = realpath(Extract_Phar::$temp . DIRECTORY_SEPARATOR . $pt);\nif (!$a || strlen(dirname($a)) < strlen(\0"; let mut __a = [0 as ::core::ffi::c_char; 1971]; let mut __i = 0usize; while __i < 1971 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     static newstub1_1: [::core::ffi::c_char; 751] = { const __S: &[u8; 751] = b"Extract_Phar::$temp)) {\nheader('HTTP/1.0 404 Not Found');\necho \"<html>\\n <head>\\n  <title>File Not Found<title>\\n </head>\\n <body>\\n  <h1>404 - File Not Found</h1>\\n </body>\\n</html>\";\nexit;\n}\n$b = pathinfo($a);\nif (!isset($b['extension'])) {\nheader('Content-Type: text/plain');\nheader('Content-Length: ' . filesize($a));\nreadfile($a);\nexit;\n}\nif (isset($mimes[$b['extension']])) {\nif ($mimes[$b['extension']] === 1) {\ninclude $a;\nexit;\n}\nif ($mimes[$b['extension']] === 2) {\nhighlight_file($a);\nexit;\n}\nheader('Content-Type: ' .$mimes[$b['extension']]);\nheader('Content-Length: ' . filesize($a));\nreadfile($a);\nexit;\n}\n}\n\nclass Extract_Phar\n{\nstatic $temp;\nstatic $origdir;\nconst GZ = 0x1000;\nconst BZ2 = 0x2000;\nconst MASK = 0x3000;\nconst START = '\0"; let mut __a = [0 as ::core::ffi::c_char; 751]; let mut __i = 0usize; while __i < 751 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -8532,6 +8569,7 @@ unsafe fn phar_get_stub(
         &raw const newstub3_0 as *const ::core::ffi::c_char,
         &raw const newstub3_1 as *const ::core::ffi::c_char,
     );
+    }
 }
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

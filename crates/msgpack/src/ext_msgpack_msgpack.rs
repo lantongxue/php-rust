@@ -424,12 +424,13 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 use php_zend_helpers::zval_ptr_dtor_nogc;
 
 pub const APC_SERIALIZER_ABI: [::core::ffi::c_char; 2] = { const __S: &[u8; 2] = b"0\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn apc_register_serializer(
+fn apc_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut serialize: apc_serialize_t,
     mut unserialize: apc_unserialize_t,
     mut config: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut retval: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut php_lookup: *mut zend_string = zend_string_init(
         b"\0apc_register_serializer-0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -450,6 +451,7 @@ unsafe fn apc_register_serializer(
     }
     zend_string_release(php_lookup as *mut zend_string);
     return retval;
+    }
 }
 use php_zend_helpers::smart_str_0;
 
@@ -876,14 +878,17 @@ pub fn zm_startup_msgpack(
     return SUCCESS;
     }
 }
-unsafe fn zm_shutdown_msgpack(
+fn zm_shutdown_msgpack(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-unsafe fn zm_info_msgpack(mut zend_module: *mut zend_module_entry) {
+fn zm_info_msgpack(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -912,6 +917,7 @@ unsafe fn zm_info_msgpack(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub static msgpack_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
@@ -1470,12 +1476,13 @@ fn zif_msgpack_unserialize(
     };
     }
 }
-unsafe fn msgpack_apc_serializer(
+fn msgpack_apc_serializer(
     mut buf: *mut *mut ::core::ffi::c_uchar,
     mut buf_len: *mut size_t,
     mut value: *const zval,
     mut config: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut res: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -1489,13 +1496,15 @@ unsafe fn msgpack_apc_serializer(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn msgpack_apc_unserializer(
+fn msgpack_apc_unserializer(
     mut value: *mut zval,
     mut buf: *mut ::core::ffi::c_uchar,
     mut buf_len: size_t,
     mut config: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if buf_len > 0 as size_t
         && php_msgpack_unserialize(value, buf as *mut ::core::ffi::c_char, buf_len)
             == SUCCESS as ::core::ffi::c_int
@@ -1503,32 +1512,38 @@ unsafe fn msgpack_apc_unserializer(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const PHP_MSGPACK_VERSION: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"3.0.1\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const MSGPACK_EMBED_STACK_SIZE: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe fn msgpack_unserialize_root(
+pub(crate) fn msgpack_unserialize_root(
     mut unpack: *mut msgpack_unpack_data,
 ) -> *mut zval {
+    unsafe {
     (*unpack).deps = 0 as ::core::ffi::c_long;
     (*unpack).type_0 = MSGPACK_SERIALIZE_TYPE_NONE as ::core::ffi::c_int;
     msgpack_unserialize_var_init(&raw mut (*unpack).var_hash);
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-pub(crate) unsafe fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_context) {
+pub(crate) fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_context) {
+    unsafe {
     (*ctx).cs = MSGPACK_CS_HEADER as ::core::ffi::c_int as ::core::ffi::c_uint;
     (*ctx).trail = 0 as ::core::ffi::c_uint;
     (*ctx).top = 0 as ::core::ffi::c_uint;
     (*ctx).stack[0 as ::core::ffi::c_int as usize].obj = msgpack_unserialize_root(
         &raw mut (*ctx).user,
     );
+    }
 }
-unsafe fn msgpack_unserialize_execute(
+fn msgpack_unserialize_execute(
     mut ctx: *mut msgpack_unpack_context,
     mut data: *const ::core::ffi::c_char,
     mut len: size_t,
     mut off: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     '_c2rust_label: {
         if len >= *off {} else {
@@ -2426,6 +2441,7 @@ unsafe fn msgpack_unserialize_execute(
     *off = p.offset_from(data as *const ::core::ffi::c_uchar) as ::core::ffi::c_long
         as size_t;
     return ret;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

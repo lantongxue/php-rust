@@ -589,12 +589,14 @@ use php_zend_helpers::php_random_bytes_throw;
 use php_zend_helpers::php_random_bytes_silent;
 
 #[inline]
-unsafe fn php_random_int_throw(
+fn php_random_int_throw(
     mut min: zend_long,
     mut max: zend_long,
     mut result: *mut zend_long,
 ) -> zend_result {
+    unsafe {
     return php_random_int(min, max, result, true_0 != 0);
+    }
 }
 pub static random_globals: php_zend_helpers::SyncCell<zend_random_globals> = php_zend_helpers::SyncCell::new(_zend_random_globals {
     combined_lcg_seeded: false,
@@ -887,39 +889,48 @@ pub fn php_random_range64(
     return result.wrapping_rem(umax);
     }
 }
-unsafe fn php_random_engine_mt19937_new(
+fn php_random_engine_mt19937_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return &raw mut (*(php_random_engine_common_init
        )(ce, &raw const php_random_algo_mt19937))
     .std;
+    }
 }
-unsafe fn php_random_engine_pcgoneseq128xslrr64_new(
+fn php_random_engine_pcgoneseq128xslrr64_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return &raw mut (*(php_random_engine_common_init
        )(
         ce, &raw const php_random_algo_pcgoneseq128xslrr64
     ))
     .std;
+    }
 }
-unsafe fn php_random_engine_xoshiro256starstar_new(
+fn php_random_engine_xoshiro256starstar_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return &raw mut (*(php_random_engine_common_init
        )(
         ce, &raw const php_random_algo_xoshiro256starstar
     ))
     .std;
+    }
 }
-unsafe fn php_random_engine_secure_new(
+fn php_random_engine_secure_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return &raw mut (*(php_random_engine_common_init
        )(ce, &raw const php_random_algo_secure))
     .std;
+    }
 }
-unsafe fn php_random_randomizer_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+fn php_random_randomizer_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer = zend_object_alloc(
         ::core::mem::size_of::<php_random_randomizer>() as size_t,
         ce,
@@ -927,13 +938,16 @@ unsafe fn php_random_randomizer_new(mut ce: *mut zend_class_entry) -> *mut zend_
     zend_object_std_init(&raw mut (*randomizer).std, ce);
     object_properties_init(&raw mut (*randomizer).std, ce);
     return &raw mut (*randomizer).std;
+    }
 }
-unsafe fn randomizer_free_obj(mut object: *mut zend_object) {
+fn randomizer_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut randomizer: *mut php_random_randomizer = php_random_randomizer_from_obj(object);
     if (*randomizer).is_userland_algo {
         php_random_status_free((*randomizer).engine.state, false_0 != 0);
     }
     zend_object_std_dtor(&raw mut (*randomizer).std);
+    }
 }
 pub fn php_random_status_alloc(
     mut algo: *const php_random_algo,
@@ -1875,12 +1889,14 @@ pub fn zif_random_int(
     }
 }
 #[inline]
-unsafe fn fallback_seed_add(
+fn fallback_seed_add(
     mut c: *mut PHP_SHA1_CTX,
     mut p: *mut ::core::ffi::c_void,
     mut l: size_t,
 ) {
+    unsafe {
     PHP_SHA1Update(c, p as *const ::core::ffi::c_uchar, l);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_random_generate_fallback_seed_ex(
@@ -4552,9 +4568,10 @@ pub fn register_random_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_string;
     }
 }
-unsafe fn register_class_Random_Engine_Mt19937(
+fn register_class_Random_Engine_Mt19937(
     mut class_entry_Random_Engine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4714,10 +4731,12 @@ unsafe fn register_class_Random_Engine_Mt19937(
         class_entry_Random_Engine,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_Engine_PcgOneseq128XslRr64(
+fn register_class_Random_Engine_PcgOneseq128XslRr64(
     mut class_entry_Random_Engine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -4877,10 +4896,12 @@ unsafe fn register_class_Random_Engine_PcgOneseq128XslRr64(
         class_entry_Random_Engine,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_Engine_Xoshiro256StarStar(
+fn register_class_Random_Engine_Xoshiro256StarStar(
     mut class_entry_Random_Engine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -5040,10 +5061,12 @@ unsafe fn register_class_Random_Engine_Xoshiro256StarStar(
         class_entry_Random_Engine,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_Engine_Secure(
+fn register_class_Random_Engine_Secure(
     mut class_entry_Random_CryptoSafeEngine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -5203,8 +5226,10 @@ unsafe fn register_class_Random_Engine_Secure(
         class_entry_Random_CryptoSafeEngine,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_Engine() -> *mut zend_class_entry {
+fn register_class_Random_Engine() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -5355,10 +5380,12 @@ unsafe fn register_class_Random_Engine() -> *mut zend_class_entry {
         as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_CryptoSafeEngine(
+fn register_class_Random_CryptoSafeEngine(
     mut class_entry_Random_Engine: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -5512,8 +5539,10 @@ unsafe fn register_class_Random_CryptoSafeEngine(
         class_entry_Random_Engine,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_Randomizer() -> *mut zend_class_entry {
+fn register_class_Random_Randomizer() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -5702,8 +5731,10 @@ unsafe fn register_class_Random_Randomizer() -> *mut zend_class_entry {
     );
     zend_string_release(property_engine_name as *mut zend_string);
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_IntervalBoundary() -> *mut zend_class_entry {
+fn register_class_Random_IntervalBoundary() -> *mut zend_class_entry {
+    unsafe {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Random\\IntervalBoundary\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,
@@ -5730,10 +5761,12 @@ unsafe fn register_class_Random_IntervalBoundary() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zval>(),
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_RandomError(
+fn register_class_Random_RandomError(
     mut class_entry_Error: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -5886,10 +5919,12 @@ unsafe fn register_class_Random_RandomError(
         ZEND_ACC_NO_DYNAMIC_PROPERTIES as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_BrokenRandomEngineError(
+fn register_class_Random_BrokenRandomEngineError(
     mut class_entry_Random_RandomError: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -6042,10 +6077,12 @@ unsafe fn register_class_Random_BrokenRandomEngineError(
         ZEND_ACC_NO_DYNAMIC_PROPERTIES as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Random_RandomException(
+fn register_class_Random_RandomException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -6198,6 +6235,7 @@ unsafe fn register_class_Random_RandomException(
         ZEND_ACC_NO_DYNAMIC_PROPERTIES as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -6214,7 +6252,8 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int =
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
+    unsafe {
     class_Random_Engine_Xoshiro256StarStar_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6477,6 +6516,7 @@ unsafe fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
+    }
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

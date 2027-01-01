@@ -567,10 +567,11 @@ pub fn zif_phar_opendir(
         .expect("non-null function pointer")(execute_data, return_value);
     }
 }
-unsafe fn phar_get_name_for_relative_paths(
+fn phar_get_name_for_relative_paths(
     mut filename: *mut zend_string,
     mut using_include_path: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut arch: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -689,6 +690,7 @@ unsafe fn phar_get_name_for_relative_paths(
     }
     _efree(arch as *mut ::core::ffi::c_void);
     return name;
+    }
 }
 pub fn zif_phar_file_get_contents(
     mut execute_data: *mut zend_execute_data,
@@ -1023,11 +1025,12 @@ pub fn zif_phar_fopen(
         .expect("non-null function pointer")(execute_data, return_value);
     }
 }
-unsafe fn phar_fancy_stat(
+fn phar_fancy_stat(
     mut stat_sb: *mut zend_stat_t,
     mut type_0: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut stat_dev: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1524,8 +1527,9 @@ unsafe fn phar_fancy_stat(
         b"Didn't understand stat call\0" as *const u8 as *const ::core::ffi::c_char,
     );
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
+    }
 }
-unsafe fn phar_file_stat(
+fn phar_file_stat(
     mut filename: *const ::core::ffi::c_char,
     mut filename_length: size_t,
     mut type_0: ::core::ffi::c_int,
@@ -1533,6 +1537,7 @@ unsafe fn phar_file_stat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut save: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1838,6 +1843,7 @@ unsafe fn phar_file_stat(
         }
     }
     orig_stat_func.expect("non-null function pointer")(execute_data, return_value);
+    }
 }
 pub fn zif_phar_fileperms(
     mut execute_data: *mut zend_execute_data,

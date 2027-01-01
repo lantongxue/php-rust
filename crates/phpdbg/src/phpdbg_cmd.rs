@@ -409,10 +409,11 @@ pub type _phpdbg_btree_branch = php_zend_layout::PhpdbgBtreeBranch<phpdbg_btree_
 pub type phpdbg_btree_result = php_zend_layout::PhpdbgBtreeResult;
 pub type phpdbg_lexer_data = php_zend_layout::PhpdbgLexerData;
 #[inline]
-unsafe fn phpdbg_command_name(
+fn phpdbg_command_name(
     mut command: *const phpdbg_command_t,
     mut buffer: *mut ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut pos: size_t = 0 as size_t;
     if php_zend_type_core::ptr_is_present((*command).parent.is_null()) {
         memcpy(
@@ -445,6 +446,7 @@ unsafe fn phpdbg_command_name(
     pos = pos.wrapping_add((*command).name_len);
     *buffer.offset(pos as isize) = 0 as ::core::ffi::c_char;
     return buffer;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_get_param_type(
@@ -2007,10 +2009,11 @@ pub fn phpdbg_stack_resolve(
     };
     }
 }
-unsafe fn phpdbg_internal_stack_execute(
+fn phpdbg_internal_stack_execute(
     mut stack: *mut phpdbg_param_t,
     mut allow_async_unsafe: bool,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut handler: *const phpdbg_command_t = ::core::ptr::null::<phpdbg_command_t>();
     let mut top: *mut phpdbg_param_t = (*stack).next;
     match (*top).type_0 as ::core::ffi::c_uint {
@@ -2085,6 +2088,7 @@ unsafe fn phpdbg_internal_stack_execute(
             return FAILURE as ::core::ffi::c_int;
         }
     };
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_stack_execute(

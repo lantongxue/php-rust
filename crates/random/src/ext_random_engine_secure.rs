@@ -180,14 +180,17 @@ pub type php_random_algo = _php_random_algo;
 use php_zend_helpers::php_random_bytes_throw;
 
 #[inline]
-pub(crate) unsafe fn php_random_int_throw(
+pub(crate) fn php_random_int_throw(
     mut min: zend_long,
     mut max: zend_long,
     mut result: *mut zend_long,
 ) -> zend_result {
+    unsafe {
     return php_random_int(min, max, result, true_0 != 0);
+    }
 }
-unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+    unsafe {
     let mut r: zend_ulong = 0 as zend_ulong;
     php_random_bytes_throw(
         &raw mut r as *mut ::core::ffi::c_void,
@@ -197,15 +200,18 @@ unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
         result: r as uint64_t,
         size: ::core::mem::size_of::<zend_ulong>() as size_t,
     };
+    }
 }
-unsafe fn range(
+fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,
     mut max: zend_long,
 ) -> zend_long {
+    unsafe {
     let mut result: zend_long = 0 as zend_long;
     php_random_int_throw(min, max, &raw mut result);
     return result;
+    }
 }
 pub static php_random_algo_secure: php_random_algo = {
     _php_random_algo {

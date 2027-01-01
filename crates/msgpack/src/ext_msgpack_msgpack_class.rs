@@ -373,7 +373,8 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
+fn i_zend_is_true(mut op: *const zval) -> bool {
+    unsafe {
     let mut result: bool = 0 as ::core::ffi::c_int != 0;
     loop {
         match zval_get_type(op) as ::core::ffi::c_int {
@@ -446,6 +447,7 @@ unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
         }
     }
     return result;
+    }
 }
 use php_zend_helpers::zend_object_properties_size;
 
@@ -465,28 +467,33 @@ use php_zend_helpers::smart_str_appendl;
 
 pub const MSGPACK_EMBED_STACK_SIZE: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 #[inline]
-unsafe fn msgpack_unserialize_root(
+fn msgpack_unserialize_root(
     mut unpack: *mut msgpack_unpack_data,
 ) -> *mut zval {
+    unsafe {
     (*unpack).deps = 0 as ::core::ffi::c_long;
     (*unpack).type_0 = MSGPACK_SERIALIZE_TYPE_NONE as ::core::ffi::c_int;
     msgpack_unserialize_var_init(&raw mut (*unpack).var_hash);
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-unsafe fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_context) {
+fn msgpack_unserialize_init(mut ctx: *mut msgpack_unpack_context) {
+    unsafe {
     (*ctx).cs = MSGPACK_CS_HEADER as ::core::ffi::c_int as ::core::ffi::c_uint;
     (*ctx).trail = 0 as ::core::ffi::c_uint;
     (*ctx).top = 0 as ::core::ffi::c_uint;
     (*ctx).stack[0 as ::core::ffi::c_int as usize].obj = msgpack_unserialize_root(
         &raw mut (*ctx).user,
     );
+    }
 }
-unsafe fn msgpack_unserialize_execute(
+fn msgpack_unserialize_execute(
     mut ctx: *mut msgpack_unpack_context,
     mut data: *const ::core::ffi::c_char,
     mut len: size_t,
     mut off: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     '_c2rust_label: {
         if len >= *off {} else {
@@ -1384,6 +1391,7 @@ unsafe fn msgpack_unserialize_execute(
     *off = p.offset_from(data as *const ::core::ffi::c_uchar) as ::core::ffi::c_long
         as size_t;
     return ret;
+    }
 }
 #[inline]
 fn msgpack_base_fetch_object(
@@ -2018,12 +2026,14 @@ pub fn php_msgpack_base_new(
     return &raw mut (*intern).object;
     }
 }
-unsafe fn php_msgpack_base_free(mut object: *mut zend_object) {
+fn php_msgpack_base_free(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_msgpack_base_t = msgpack_base_fetch_object(object);
     if intern.is_null() {
         return;
     }
     zend_object_std_dtor(&raw mut (*intern).object);
+    }
 }
 pub fn php_msgpack_unpacker_new(
     mut ce: *mut zend_class_entry,
@@ -2040,12 +2050,14 @@ pub fn php_msgpack_unpacker_new(
     return &raw mut (*intern).object;
     }
 }
-unsafe fn php_msgpack_unpacker_free(mut object: *mut zend_object) {
+fn php_msgpack_unpacker_free(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(object);
     if intern.is_null() {
         return;
     }
     zend_object_std_dtor(&raw mut (*intern).object);
+    }
 }
 fn zim_msgpack___construct(
     mut execute_data: *mut zend_execute_data,
@@ -2912,7 +2924,8 @@ pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
 pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
+    unsafe {
     msgpack_unpacker_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3143,6 +3156,7 @@ unsafe fn run_static_initializers() {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
+    }
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

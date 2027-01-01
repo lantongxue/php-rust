@@ -1716,9 +1716,10 @@ pub fn php_openssl_is_certificate_ce(mut val: *mut zval) -> bool {
         && (*(*val).value.obj).ce == php_openssl_certificate_ce.get();
     }
 }
-unsafe fn php_openssl_certificate_create_object(
+fn php_openssl_certificate_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_openssl_certificate_object = zend_object_alloc(
         ::core::mem::size_of::<php_openssl_certificate_object>() as size_t,
         class_type,
@@ -1726,23 +1727,28 @@ unsafe fn php_openssl_certificate_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn php_openssl_certificate_get_constructor(
+fn php_openssl_certificate_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct OpenSSLCertificate, use openssl_x509_read() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn php_openssl_certificate_free_obj(mut object: *mut zend_object) {
+fn php_openssl_certificate_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut x509_object: *mut php_openssl_certificate_object = php_openssl_certificate_from_obj(
         object,
     );
     X509_free((*x509_object).x509);
     zend_object_std_dtor(&raw mut (*x509_object).std);
+    }
 }
 static php_openssl_request_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -1776,9 +1782,10 @@ static php_openssl_request_object_handlers: php_zend_helpers::SyncCell<zend_obje
     get_properties_for: None,
 });
 
-unsafe fn php_openssl_request_create_object(
+fn php_openssl_request_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_openssl_request_object = zend_object_alloc(
         ::core::mem::size_of::<php_openssl_request_object>() as size_t,
         class_type,
@@ -1786,23 +1793,28 @@ unsafe fn php_openssl_request_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn php_openssl_request_get_constructor(
+fn php_openssl_request_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct OpenSSLCertificateSigningRequest, use openssl_csr_new() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn php_openssl_request_free_obj(mut object: *mut zend_object) {
+fn php_openssl_request_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut x509_request: *mut php_openssl_request_object = php_openssl_request_from_obj(
         object,
     );
     X509_REQ_free((*x509_request).csr);
     zend_object_std_dtor(&raw mut (*x509_request).std);
+    }
 }
 static php_openssl_pkey_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
@@ -1855,9 +1867,10 @@ pub fn php_openssl_pkey_object_init(
     (*obj).is_private = is_private;
     }
 }
-unsafe fn php_openssl_pkey_create_object(
+fn php_openssl_pkey_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut php_openssl_pkey_object = zend_object_alloc(
         ::core::mem::size_of::<php_openssl_pkey_object>() as size_t,
         class_type,
@@ -1865,21 +1878,26 @@ unsafe fn php_openssl_pkey_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn php_openssl_pkey_get_constructor(
+fn php_openssl_pkey_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct OpenSSLAsymmetricKey, use openssl_pkey_new() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn php_openssl_pkey_free_obj(mut object: *mut zend_object) {
+fn php_openssl_pkey_free_obj(mut object: *mut zend_object) {
+    unsafe {
     let mut key_object: *mut php_openssl_pkey_object = php_openssl_pkey_from_obj(object);
     EVP_PKEY_free((*key_object).pkey);
     zend_object_std_dtor(&raw mut (*key_object).std);
+    }
 }
 pub static openssl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {
@@ -2154,7 +2172,7 @@ pub fn php_openssl_get_stream_from_ssl_handle(
 pub fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int {
     return ssl_stream_data_index.get();
     }
-unsafe fn OnUpdateLibCtx(
+fn OnUpdateLibCtx(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -2162,6 +2180,7 @@ unsafe fn OnUpdateLibCtx(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if zend_string_equals_cstr(
         new_value,
         b"default\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2194,6 +2213,7 @@ unsafe fn OnUpdateLibCtx(
         return FAILURE as ::core::ffi::c_int;
     }
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -12114,12 +12134,13 @@ pub fn zif_openssl_cms_decrypt(
     EVP_PKEY_free(key);
     }
 }
-unsafe fn php_openssl_set_rsa_padding_and_digest(
+fn php_openssl_set_rsa_padding_and_digest(
     mut ctx: *mut EVP_PKEY_CTX,
     mut padding: zend_long,
     mut digest_algo: *const ::core::ffi::c_char,
     mut pmd: *mut *const EVP_MD,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if EVP_PKEY_CTX_set_rsa_padding(ctx, padding as ::core::ffi::c_int)
         <= 0 as ::core::ffi::c_int
     {
@@ -12145,6 +12166,7 @@ unsafe fn php_openssl_set_rsa_padding_and_digest(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub fn zif_openssl_private_encrypt(
     mut execute_data: *mut zend_execute_data,
@@ -12676,11 +12698,12 @@ pub fn zif_openssl_error_string(
     };
     }
 }
-unsafe fn php_openssl_setup_rsa_padding(
+fn php_openssl_setup_rsa_padding(
     mut pctx: *mut EVP_PKEY_CTX,
     mut pkey: *mut EVP_PKEY,
     mut padding: zend_long,
 ) -> zend_result {
+    unsafe {
     let mut key_type: ::core::ffi::c_int = EVP_PKEY_type(EVP_PKEY_get_id(pkey));
     if php_zend_type_core::value_is_nonzero(padding) {
         if key_type != EVP_PKEY_RSA {
@@ -12709,6 +12732,7 @@ unsafe fn php_openssl_setup_rsa_padding(
         }
     }
     return SUCCESS;
+    }
 }
 pub fn zif_openssl_sign(
     mut execute_data: *mut zend_execute_data,
@@ -14929,10 +14953,12 @@ pub const RSA_PKCS1_PADDING: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const RSA_PKCS1_OAEP_PADDING: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const RSA_PKCS1_PSS_PADDING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe fn ossl_check_X509_freefunc_type(
+pub(crate) fn ossl_check_X509_freefunc_type(
     mut fr: sk_X509_freefunc,
 ) -> OPENSSL_sk_freefunc {
+    unsafe {
     return ::core::mem::transmute::<sk_X509_freefunc, OPENSSL_sk_freefunc>(fr);
+    }
 }
 #[inline]
 fn ossl_check_const_X509_sk_type(
@@ -14957,10 +14983,12 @@ fn ossl_check_X509_CRL_sk_type(
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe fn ossl_check_X509_CRL_freefunc_type(
+fn ossl_check_X509_CRL_freefunc_type(
     mut fr: sk_X509_CRL_freefunc,
 ) -> OPENSSL_sk_freefunc {
+    unsafe {
     return ::core::mem::transmute::<sk_X509_CRL_freefunc, OPENSSL_sk_freefunc>(fr);
+    }
 }
 #[inline]
 fn ossl_check_const_X509_CRL_sk_type(
@@ -14990,12 +15018,13 @@ use php_zend_helpers::zend_add_parameter_attribute;
 pub const PHP_OPENSSL_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_OPENSSL_ERR_BUFFER_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 #[inline]
-pub(crate) unsafe fn php_openssl_check_path(
+pub(crate) fn php_openssl_check_path(
     mut file_path: *const ::core::ffi::c_char,
     mut file_path_len: size_t,
     mut real_path: *mut ::core::ffi::c_char,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     return php_openssl_check_path_ex(
         file_path,
         file_path_len,
@@ -15005,6 +15034,7 @@ pub(crate) unsafe fn php_openssl_check_path(
         false_0 != 0,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
+    }
 }
 #[inline]
 pub(crate) fn php_openssl_certificate_from_obj(
@@ -26258,7 +26288,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 65]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_string_constant(
         b"OPENSSL_VERSION_TEXT\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
@@ -27498,8 +27529,10 @@ unsafe fn register_openssl_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_string,
         0 as uint32_t,
     );
+    }
 }
-unsafe fn register_class_OpenSSLCertificate() -> *mut zend_class_entry {
+fn register_class_OpenSSLCertificate() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -27658,8 +27691,10 @@ unsafe fn register_class_OpenSSLCertificate() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_OpenSSLCertificateSigningRequest() -> *mut zend_class_entry {
+fn register_class_OpenSSLCertificateSigningRequest() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -27821,8 +27856,10 @@ unsafe fn register_class_OpenSSLCertificateSigningRequest() -> *mut zend_class_e
             as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_OpenSSLAsymmetricKey() -> *mut zend_class_entry {
+fn register_class_OpenSSLAsymmetricKey() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -27981,6 +28018,7 @@ unsafe fn register_class_OpenSSLAsymmetricKey() -> *mut zend_class_entry {
             as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

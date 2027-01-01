@@ -317,7 +317,7 @@ use php_zend_helpers::zend_symtable_update;
 use php_zend_helpers::zval_get_string;
 
 #[inline]
-unsafe fn msgpack_convert_long_to_properties(
+fn msgpack_convert_long_to_properties(
     mut ht: *mut HashTable,
     mut object: *mut zval,
     mut properties: *mut *mut HashTable,
@@ -326,6 +326,7 @@ unsafe fn msgpack_convert_long_to_properties(
     mut val: *mut zval,
     mut var: *mut HashTable,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut key_zv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -470,14 +471,16 @@ unsafe fn msgpack_convert_long_to_properties(
     );
     zend_string_release(key as *mut zend_string);
     return SUCCESS as ::core::ffi::c_int;
+    }
 }
 #[inline]
-unsafe fn msgpack_convert_string_to_properties(
+fn msgpack_convert_string_to_properties(
     mut object: *mut zval,
     mut key: *mut zend_string,
     mut val: *mut zval,
     mut var: *mut HashTable,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ce: *mut zend_class_entry = (*(*object).value.obj).ce
         as *mut zend_class_entry;
     let mut propers: *mut HashTable = (*(*(*object).value.obj).handlers)
@@ -534,6 +537,7 @@ unsafe fn msgpack_convert_string_to_properties(
     zend_string_release(priv_name as *mut zend_string);
     zend_string_release(prot_name as *mut zend_string);
     return return_code;
+    }
 }
 pub fn msgpack_convert_array(
     mut return_value: *mut zval,

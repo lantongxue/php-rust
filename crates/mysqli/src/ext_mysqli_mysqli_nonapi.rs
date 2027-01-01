@@ -927,12 +927,14 @@ use php_zend_helpers::add_property_string;
 use php_zend_helpers::instanceof_function;
 
 #[inline(always)]
-unsafe fn zend_ptr_stack_pop(
+fn zend_ptr_stack_pop(
     mut stack: *mut zend_ptr_stack,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     (*stack).top -= 1;
     (*stack).top_element = (*stack).top_element.wrapping_offset(-1);
     return *(*stack).top_element;
+    }
 }
 use php_zend_helpers::zend_string_falloc;
 
@@ -956,10 +958,11 @@ pub const MYSQLI_NUM: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const MYSQLI_BOTH: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const MYSQLI_REPORT_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MYSQLI_REPORT_INDEX: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-unsafe fn php_mysqli_set_error(
+fn php_mysqli_set_error(
     mut mysql_errno: zend_long,
     mut mysql_err: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     (*mysqli_globals.as_ptr()).error_no = mysql_errno;
     if php_zend_type_core::ptr_is_present((*mysqli_globals.as_ptr()).error_msg.is_null()) {
         _efree((*mysqli_globals.as_ptr()).error_msg as *mut ::core::ffi::c_void);
@@ -969,6 +972,7 @@ unsafe fn php_mysqli_set_error(
     } else {
         (*mysqli_globals.as_ptr()).error_msg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     };
+    }
 }
 pub fn mysqli_common_connect(
     mut execute_data: *mut zend_execute_data,
@@ -2581,10 +2585,11 @@ pub fn zif_mysqli_query(
     *fresh3 = mysqli_resource as *mut ::core::ffi::c_void;
     }
 }
-unsafe fn mysqlnd_zval_array_to_mysqlnd_array(
+fn mysqlnd_zval_array_to_mysqlnd_array(
     mut in_array: *mut zval,
     mut out_array: *mut *mut *mut MYSQLND,
 ) -> zend_result {
+    unsafe {
     let mut elem: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut current: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2653,11 +2658,13 @@ unsafe fn mysqlnd_zval_array_to_mysqlnd_array(
         _count = _count.wrapping_sub(1);
     }
     return SUCCESS;
+    }
 }
-unsafe fn mysqlnd_zval_array_from_mysqlnd_array(
+fn mysqlnd_zval_array_from_mysqlnd_array(
     mut in_array: *mut *mut MYSQLND,
     mut out_array: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut p: *mut *mut MYSQLND = in_array;
     let mut dest_array: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2732,12 +2739,14 @@ unsafe fn mysqlnd_zval_array_from_mysqlnd_array(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
     return SUCCESS;
+    }
 }
-unsafe fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
+fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
     mut in_array: *mut *mut MYSQLND,
     mut in_zval_array: *mut zval,
     mut out_array: *mut zval,
 ) {
+    unsafe {
     let mut p: *mut *mut MYSQLND = in_array;
     let mut proxy: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -2799,6 +2808,7 @@ unsafe fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
+    }
 }
 pub fn zif_mysqli_poll(
     mut execute_data: *mut zend_execute_data,

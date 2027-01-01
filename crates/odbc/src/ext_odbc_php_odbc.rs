@@ -1074,10 +1074,11 @@ static odbc_result_object_handlers: php_zend_helpers::SyncCell<zend_object_handl
     compare: None,
     get_properties_for: None,
 });
-unsafe fn odbc_insert_new_result(
+fn odbc_insert_new_result(
     mut connection: *mut odbc_connection,
     mut result: *mut zval,
 ) {
+    unsafe {
     let mut res: *mut odbc_result = odbc_result_from_obj(
         (*result).value.obj as *mut zend_object,
     );
@@ -1087,42 +1088,50 @@ unsafe fn odbc_insert_new_result(
         (*res).index as zend_ulong,
         result as *mut zval,
     );
+    }
 }
 #[inline]
 fn odbc_link_from_obj(mut obj: *mut zend_object) -> *mut odbc_link {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut odbc_link;
 }
-unsafe fn _close_pconn_with_res(
+fn _close_pconn_with_res(
     mut zv: *mut zval,
     mut p: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut le: *mut zend_resource = (*zv).value.res;
     if (*le).ptr == p {
         return ZEND_HASH_APPLY_REMOVE;
     }
     return ZEND_HASH_APPLY_KEEP;
+    }
 }
-unsafe fn _close_pconn(mut zv: *mut zval) -> ::core::ffi::c_int {
+fn _close_pconn(mut zv: *mut zval) -> ::core::ffi::c_int {
+    unsafe {
     let mut le: *mut zend_resource = (*zv).value.res;
     if (*le).type_0 == le_pconn.get() {
         return ZEND_HASH_APPLY_REMOVE
     } else {
         return ZEND_HASH_APPLY_KEEP
     };
+    }
 }
-unsafe fn safe_odbc_disconnect(mut handle: *mut ::core::ffi::c_void) {
+fn safe_odbc_disconnect(mut handle: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut ret: ::core::ffi::c_int = SQLDisconnect(handle as SQLHDBC)
         as ::core::ffi::c_int;
     if ret == SQL_ERROR {
         SQLTransact(NULL_1, handle as SQLHDBC, SQL_ROLLBACK as SQLUSMALLINT);
         SQLDisconnect(handle as SQLHDBC);
     }
+    }
 }
-unsafe fn free_connection(
+fn free_connection(
     mut conn: *mut odbc_connection,
     mut persistent: bool,
 ) {
+    unsafe {
     if php_zend_type_core::flags_are_clear((*core_globals.as_ptr()).connection_status as ::core::ffi::c_int, PHP_CONNECTION_TIMEOUT)
     {
         safe_odbc_disconnect((*conn).hdbc as *mut ::core::ffi::c_void);
@@ -1141,8 +1150,10 @@ unsafe fn free_connection(
     if persistent {
         (*odbc_globals.as_ptr()).num_persistent -= 1;
     }
+    }
 }
-unsafe fn odbc_link_free(mut link: *mut odbc_link) {
+fn odbc_link_free(mut link: *mut odbc_link) {
+    unsafe {
     close_results_with_connection((*link).connection);
     if !(*link).persistent {
         free_connection((*link).connection, (*link).persistent);
@@ -1156,10 +1167,12 @@ unsafe fn odbc_link_free(mut link: *mut odbc_link) {
         zend_string_release_ex((*link).hash as *mut zend_string, (*link).persistent);
         (*link).hash = ::core::ptr::null_mut::<zend_string>();
     }
+    }
 }
-unsafe fn odbc_connection_create_object(
+fn odbc_connection_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut odbc_link = zend_object_alloc(
         ::core::mem::size_of::<odbc_link>() as size_t,
         class_type,
@@ -1167,22 +1180,26 @@ unsafe fn odbc_connection_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn odbc_connection_get_constructor(
+fn odbc_connection_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Odbc\\Connection, use odbc_connect() or odbc_pconnect() instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
-unsafe fn odbc_connection_cast_object(
+fn odbc_connection_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     if type_0 == IS_LONG {
         let mut __z: *mut zval = result;
         (*__z).value.lval = (*obj).handle as zend_long;
@@ -1190,13 +1207,16 @@ unsafe fn odbc_connection_cast_object(
         return SUCCESS;
     }
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
+    }
 }
-unsafe fn odbc_connection_free_obj(mut obj: *mut zend_object) {
+fn odbc_connection_free_obj(mut obj: *mut zend_object) {
+    unsafe {
     let mut link: *mut odbc_link = odbc_link_from_obj(obj);
     if php_zend_type_core::ptr_is_present((*link).connection.is_null()) {
         odbc_link_free(link);
     }
     zend_object_std_dtor(&raw mut (*link).std);
+    }
 }
 #[inline]
 fn odbc_result_from_obj(
@@ -1205,9 +1225,10 @@ fn odbc_result_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(64 as ::core::ffi::c_ulong as isize)) as *mut odbc_result;
 }
-unsafe fn odbc_result_create_object(
+fn odbc_result_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut odbc_result = zend_object_alloc(
         ::core::mem::size_of::<odbc_result>() as size_t,
         class_type,
@@ -1215,19 +1236,23 @@ unsafe fn odbc_result_create_object(
     zend_object_std_init(&raw mut (*intern).std, class_type);
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn odbc_result_get_constructor(
+fn odbc_result_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
+    unsafe {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot directly construct Odbc\\Result, use an appropriate odbc_* function instead\0"
             as *const u8 as *const ::core::ffi::c_char,
     );
     return ::core::ptr::null_mut::<zend_function>();
+    }
 }
 use self::odbc_connection_cast_object as odbc_result_cast_object;
-unsafe fn odbc_result_free(mut res: *mut odbc_result) {
+fn odbc_result_free(mut res: *mut odbc_result) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*res).values.is_null()) {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         while i < (*res).numcols as ::core::ffi::c_int {
@@ -1258,13 +1283,16 @@ unsafe fn odbc_result_free(mut res: *mut odbc_result) {
         results,
         (*res).index as zend_ulong,
     );
+    }
 }
-unsafe fn odbc_result_free_obj(mut obj: *mut zend_object) {
+fn odbc_result_free_obj(mut obj: *mut zend_object) {
+    unsafe {
     let mut result: *mut odbc_result = odbc_result_from_obj(obj);
     if php_zend_type_core::ptr_is_present((*result).conn_ptr.is_null()) {
         odbc_result_free(result);
     }
     zend_object_std_dtor(&raw mut (*result).std);
+    }
 }
 pub static odbc_globals: php_zend_helpers::SyncCell<zend_odbc_globals> = php_zend_helpers::SyncCell::new(_zend_odbc_globals {
     allow_persistent: false,
@@ -1362,7 +1390,8 @@ pub static odbc_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe fn close_results_with_connection(mut conn: *mut odbc_connection) {
+fn close_results_with_connection(mut conn: *mut odbc_connection) {
+    unsafe {
     let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = &raw mut (*conn).results;
     let mut _count: uint32_t = (*__ht).nNumUsed;
@@ -1391,17 +1420,21 @@ unsafe fn close_results_with_connection(mut conn: *mut odbc_connection) {
         _count = _count.wrapping_sub(1);
     }
     zend_hash_clean(&raw mut (*conn).results);
+    }
 }
-unsafe fn _close_odbc_pconn(mut rsrc: *mut zend_resource) {
+fn _close_odbc_pconn(mut rsrc: *mut zend_resource) {
+    unsafe {
     let mut conn: *mut odbc_connection = (*rsrc).ptr as *mut odbc_connection;
     close_results_with_connection(conn);
     free_connection(conn, true_0 != 0);
     (*rsrc).ptr = NULL_1;
+    }
 }
-unsafe fn display_link_nums(
+fn display_link_nums(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut value: *const zend_string = ::core::ptr::null::<zend_string>();
     if type_0 == PHP_INI_DISPLAY_ORIG && php_zend_type_core::value_is_nonzero((*ini_entry).modified as ::core::ffi::c_int)
     {
@@ -1425,11 +1458,13 @@ unsafe fn display_link_nums(
             );
         }
     }
+    }
 }
-unsafe fn display_binmode(
+fn display_binmode(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1461,11 +1496,13 @@ unsafe fn display_binmode(
             _ => {}
         }
     }
+    }
 }
-unsafe fn display_lrl(
+fn display_lrl(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1489,11 +1526,13 @@ unsafe fn display_lrl(
             );
         }
     }
+    }
 }
-unsafe fn display_cursortype(
+fn display_cursortype(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1535,6 +1574,7 @@ unsafe fn display_cursortype(
                 );
             }
         }
+    }
     }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 8]> = php_zend_helpers::SyncStatic([
@@ -1709,8 +1749,10 @@ pub fn zm_globals_ctor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
     );
     }
 }
-unsafe fn zm_globals_dtor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
+fn zm_globals_dtor_odbc(mut odbc_globals_0: *mut zend_odbc_globals) {
+    unsafe {
     zend_hash_destroy(&raw mut (*odbc_globals_0).connections);
+    }
 }
 pub fn zm_startup_odbc(
     mut type_0: ::core::ffi::c_int,
@@ -2295,10 +2337,11 @@ pub fn odbc_transact(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn odbc_colattribute_failed(
+fn odbc_colattribute_failed(
     mut result: *mut odbc_result,
     mut pv_num: zend_long,
 ) {
+    unsafe {
     let mut diag_error: SQLINTEGER = 0;
     let mut diag_state: [SQLCHAR; 6] = [0; 6];
     let mut diag_text: [SQLCHAR; 128] = [0; 128];
@@ -2346,6 +2389,7 @@ unsafe fn odbc_colattribute_failed(
             as *const ::core::ffi::c_char,
         pv_num as ::core::ffi::c_int,
     );
+    }
 }
 pub fn odbc_column_lengths(
     mut execute_data: *mut zend_execute_data,
@@ -2641,10 +2685,11 @@ pub fn zif_odbc_prepare(
     }
     }
 }
-unsafe fn odbc_release_params(
+fn odbc_release_params(
     mut result: *mut odbc_result,
     mut params: *mut odbc_params_t,
 ) {
+    unsafe {
     SQLFreeStmt((*result).stmt as SQLHSTMT, SQL_RESET_PARAMS as SQLUSMALLINT);
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while i < (*result).numparams as ::core::ffi::c_int {
@@ -2657,6 +2702,7 @@ unsafe fn odbc_release_params(
         i += 1;
     }
     _efree(params as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zif_odbc_execute(
     mut execute_data: *mut zend_execute_data,
@@ -3446,11 +3492,12 @@ pub fn zif_odbc_exec(
 }
 pub const ODBC_NUM: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ODBC_OBJECT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe fn php_odbc_fetch_hash(
+fn php_odbc_fetch_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut result_type: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     let mut result: *mut odbc_result = ::core::ptr::null_mut::<odbc_result>();
     let mut rc: RETCODE = 0;
@@ -3857,6 +3904,7 @@ unsafe fn php_odbc_fetch_hash(
     }
     if php_zend_type_core::ptr_is_present(buf.is_null()) {
         _efree(buf as *mut ::core::ffi::c_void);
+    }
     }
 }
 pub fn zif_odbc_fetch_object(
@@ -6698,11 +6746,12 @@ pub fn zif_odbc_rollback(
 ) {
     odbc_transact(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-unsafe fn php_odbc_lasterror(
+fn php_odbc_lasterror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut conn: *mut odbc_connection = ::core::ptr::null_mut::<odbc_connection>();
     let mut pv_handle: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -6747,6 +6796,7 @@ unsafe fn php_odbc_lasterror(
     ) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
+    }
 }
 pub fn zif_odbc_error(
     mut execute_data: *mut zend_execute_data,
@@ -14386,7 +14436,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 49]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_string_constant(
         b"ODBC_TYPE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
@@ -14900,8 +14951,10 @@ unsafe fn register_odbc_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_string,
         0 as uint32_t,
     );
+    }
 }
-unsafe fn register_class_Odbc_Connection() -> *mut zend_class_entry {
+fn register_class_Odbc_Connection() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -15059,8 +15112,10 @@ unsafe fn register_class_Odbc_Connection() -> *mut zend_class_entry {
         (ZEND_ACC_NO_DYNAMIC_PROPERTIES | ZEND_ACC_NOT_SERIALIZABLE) as uint32_t,
     );
     return class_entry;
+    }
 }
-unsafe fn register_class_Odbc_Result() -> *mut zend_class_entry {
+fn register_class_Odbc_Result() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -15218,6 +15273,7 @@ unsafe fn register_class_Odbc_Result() -> *mut zend_class_entry {
         (ZEND_ACC_NO_DYNAMIC_PROPERTIES | ZEND_ACC_NOT_SERIALIZABLE) as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const PHP_ODBC_CFLAGS: [::core::ffi::c_char; 59] = { const __S: &[u8; 59] = b"-I/home/hatch/workspace/php-rust/tmp/r536/root/usr/include\0"; let mut __a = [0 as ::core::ffi::c_char; 59]; let mut __i = 0usize; while __i < 59 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_ODBC_LFLAGS: [::core::ffi::c_char; 55] = { const __S: &[u8; 55] = b"-L/home/hatch/workspace/php-rust/tmp/r536/root/usr/lib\0"; let mut __a = [0 as ::core::ffi::c_char; 55]; let mut __i = 0usize; while __i < 55 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

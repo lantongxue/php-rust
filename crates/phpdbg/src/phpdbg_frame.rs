@@ -556,12 +556,13 @@ use php_zend_helpers::zend_print_ulong_to_buf;
 
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe fn phpdbg_append_individual_arg(
+fn phpdbg_append_individual_arg(
     mut s: *mut smart_str,
     mut i: uint32_t,
     mut func: *mut zend_function,
     mut arg: *mut zval,
 ) {
+    unsafe {
     let mut arginfo: *const zend_arg_info = (*func).common.arg_info;
     let mut arg_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -596,6 +597,7 @@ unsafe fn phpdbg_append_individual_arg(
     );
     smart_str_appends(s, arg_print);
     _efree(arg_print as *mut ::core::ffi::c_void);
+    }
 }
 pub fn phpdbg_compile_stackframe(
     mut ex: *mut zend_execute_data,
@@ -800,7 +802,8 @@ pub fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
     phpdbg_print_cur_frame_info();
     }
 }
-unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
+fn phpdbg_dump_prototype(mut tmp: *mut zval) {
+    unsafe {
     let mut funcname: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut class: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut class_zv: zval = _zval_struct {
@@ -970,6 +973,7 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         (*phpdbg_globals.as_ptr()).io[PHPDBG_STDOUT as usize].fd,
         b")\0" as *const u8 as *const ::core::ffi::c_char,
     );
+    }
 }
 pub fn phpdbg_dump_backtrace(mut num: size_t) {
     unsafe {

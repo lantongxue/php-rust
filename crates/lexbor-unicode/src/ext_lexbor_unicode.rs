@@ -532,12 +532,13 @@ pub fn lxb_unicode_flush_cp(
     }
 }
 #[inline]
-unsafe fn lxb_unicode_check_buf(
+fn lxb_unicode_check_buf(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut p: *mut *mut lxb_unicode_buffer_t,
     mut end: *mut *const lxb_unicode_buffer_t,
     mut length: size_t,
 ) {
+    unsafe {
     let mut len: size_t = 0;
     let mut new_len: size_t = 0;
     let mut starter_len: size_t = 0;
@@ -572,12 +573,14 @@ unsafe fn lxb_unicode_check_buf(
         *p = buf.offset(len as isize);
         *end = (*uc).end;
     }
+    }
 }
 #[inline]
-unsafe fn lxb_unicode_reorder(
+fn lxb_unicode_reorder(
     mut p: *mut lxb_unicode_buffer_t,
     mut starter: *mut lxb_unicode_buffer_t,
 ) {
+    unsafe {
     let mut swap: lxb_unicode_buffer_t = lxb_unicode_buffer_t {
         cp: 0,
         ccc: 0,
@@ -597,15 +600,17 @@ unsafe fn lxb_unicode_reorder(
         }
         p = p.wrapping_offset(-(1 as ::core::ffi::c_int as isize));
     }
+    }
 }
 #[inline]
-unsafe fn lxb_unicode_restore(
+fn lxb_unicode_restore(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
     mut cp: *mut lxb_codepoint_t,
     mut is_last: bool,
 ) -> *const lxb_char_t {
+    unsafe {
     let mut i: size_t = 0;
     let mut len: size_t = 0;
     let mut tmp: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
@@ -633,6 +638,7 @@ unsafe fn lxb_unicode_restore(
     }
     (*uc).tmp_lenght = 0 as uint8_t;
     return data;
+    }
 }
 
 #[no_mangle]
@@ -657,7 +663,7 @@ pub unsafe extern "C" fn lxb_unicode_normalize_cp(
         true_0 != 0,
     );
 }
-unsafe fn lxb_unicode_normalize_body(
+fn lxb_unicode_normalize_body(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut data: *const ::core::ffi::c_void,
     mut length: size_t,
@@ -666,6 +672,7 @@ unsafe fn lxb_unicode_normalize_body(
     mut is_last: bool,
     mut is_cp: bool,
 ) -> lxb_status_t {
+    unsafe {
     let mut current_block: u64;
     let mut status: lxb_status_t = 0;
     let mut cp: lxb_codepoint_t = 0;
@@ -834,6 +841,7 @@ unsafe fn lxb_unicode_normalize_body(
         (*uc).p = p;
     }
     return status;
+    }
 }
 
 
@@ -899,25 +907,30 @@ pub unsafe extern "C" fn lxb_unicode_quick_check_cp(
     };
 }
 
-unsafe fn lxb_unicode_canonical(
+fn lxb_unicode_canonical(
     mut starter: *mut lxb_unicode_buffer_t,
     mut op: *mut lxb_unicode_buffer_t,
     mut p: *mut lxb_unicode_buffer_t,
 ) {
+    unsafe {
     lxb_unicode_reorder(op, starter);
     lxb_unicode_canonical_composition(starter, p);
+    }
 }
-unsafe fn lxb_unicode_compatibility(
+fn lxb_unicode_compatibility(
     mut starter: *mut lxb_unicode_buffer_t,
     mut op: *mut lxb_unicode_buffer_t,
     mut p: *mut lxb_unicode_buffer_t,
 ) {
+    unsafe {
     lxb_unicode_reorder(op, starter);
+    }
 }
-unsafe fn lxb_unicode_canonical_composition(
+fn lxb_unicode_canonical_composition(
     mut p: *mut lxb_unicode_buffer_t,
     mut end: *const lxb_unicode_buffer_t,
 ) {
+    unsafe {
     let mut cp: lxb_codepoint_t = 0;
     let mut starter: *mut lxb_unicode_buffer_t = ::core::ptr::null_mut::<
         lxb_unicode_buffer_t,
@@ -969,13 +982,15 @@ unsafe fn lxb_unicode_canonical_composition(
             p = p.offset(1 as ::core::ffi::c_int as isize);
         }
     }
+    }
 }
-unsafe fn lxb_unicode_canonical_decomposition(
+fn lxb_unicode_canonical_decomposition(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cp: lxb_codepoint_t,
     mut buf: *mut *mut lxb_unicode_buffer_t,
     mut end: *mut *const lxb_unicode_buffer_t,
 ) -> *mut lxb_unicode_buffer_t {
+    unsafe {
     return lxb_unicode_decomposition(
         uc,
         cp,
@@ -984,13 +999,15 @@ unsafe fn lxb_unicode_canonical_decomposition(
         LXB_UNICODE_DECOMPOSITION_TYPE__UNDEF as ::core::ffi::c_int
             as lxb_unicode_decomposition_type_t,
     );
+    }
 }
-unsafe fn lxb_unicode_compatibility_decomposition(
+fn lxb_unicode_compatibility_decomposition(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cp: lxb_codepoint_t,
     mut buf: *mut *mut lxb_unicode_buffer_t,
     mut end: *mut *const lxb_unicode_buffer_t,
 ) -> *mut lxb_unicode_buffer_t {
+    unsafe {
     return lxb_unicode_decomposition(
         uc,
         cp,
@@ -999,14 +1016,16 @@ unsafe fn lxb_unicode_compatibility_decomposition(
         LXB_UNICODE_DECOMPOSITION_TYPE__LAST_ENTRY as ::core::ffi::c_int
             as lxb_unicode_decomposition_type_t,
     );
+    }
 }
-unsafe fn lxb_unicode_decomposition(
+fn lxb_unicode_decomposition(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cp: lxb_codepoint_t,
     mut buf: *mut *mut lxb_unicode_buffer_t,
     mut end: *mut *const lxb_unicode_buffer_t,
     mut type_0: lxb_unicode_decomposition_type_t,
 ) -> *mut lxb_unicode_buffer_t {
+    unsafe {
     let mut i: size_t = 0;
     let mut length: size_t = 0;
     let mut p: *mut lxb_unicode_buffer_t = ::core::ptr::null_mut::<
@@ -1056,13 +1075,15 @@ unsafe fn lxb_unicode_decomposition(
         p = p.offset(1 as ::core::ffi::c_int as isize);
     }
     return p;
+    }
 }
-unsafe fn lxb_unicode_entry_decomposition_hangul(
+fn lxb_unicode_entry_decomposition_hangul(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut buf: *mut *mut lxb_unicode_buffer_t,
     mut end: *mut *const lxb_unicode_buffer_t,
     mut cp: lxb_codepoint_t,
 ) -> *mut lxb_unicode_buffer_t {
+    unsafe {
     let mut p: *mut lxb_unicode_buffer_t = ::core::ptr::null_mut::<
         lxb_unicode_buffer_t,
     >();
@@ -1096,6 +1117,7 @@ unsafe fn lxb_unicode_entry_decomposition_hangul(
         p = p.offset(1 as ::core::ffi::c_int as isize);
     }
     return p;
+    }
 }
 fn lxb_unicode_entry_compose_hangul(
     mut first: lxb_codepoint_t,

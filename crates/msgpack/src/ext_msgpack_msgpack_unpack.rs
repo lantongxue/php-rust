@@ -404,9 +404,10 @@ pub const ZEND_ACC_HAS_AST_CONSTANTS: ::core::ffi::c_int = (1 as ::core::ffi::c_
 pub const ZEND_ACC_PPP_MASK: ::core::ffi::c_int = ZEND_ACC_PUBLIC | ZEND_ACC_PROTECTED
     | ZEND_ACC_PRIVATE;
 #[inline(always)]
-unsafe fn zend_class_constants_table(
+fn zend_class_constants_table(
     mut ce: *mut zend_class_entry,
 ) -> *mut HashTable {
+    unsafe {
     if (*ce).ce_flags & ZEND_ACC_HAS_AST_CONSTANTS as uint32_t != 0
         && !(*ce).mutable_data__ptr.is_null()
     {
@@ -422,6 +423,7 @@ unsafe fn zend_class_constants_table(
     } else {
         return &raw mut (*ce).constants_table
     };
+    }
 }
 use php_zend_helpers::zend_call_known_instance_method;
 
@@ -454,9 +456,10 @@ use php_zend_helpers::zval_try_get_string;
 use php_zend_helpers::zend_object_release;
 
 pub const VAR_ENTRIES_MAX: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
-unsafe fn msgpack_var_push(
+fn msgpack_var_push(
     mut var_hashx: *mut msgpack_var_hash,
 ) -> *mut zval {
+    unsafe {
     let mut var_hash: *mut var_entries = ::core::ptr::null_mut::<var_entries>();
     let mut prev: *mut var_entries = ::core::ptr::null_mut::<var_entries>();
     if var_hashx.is_null() {
@@ -551,20 +554,24 @@ unsafe fn msgpack_var_push(
     let fresh2 = (*var_hash).used_slots;
     (*var_hash).used_slots = (*var_hash).used_slots + 1;
     return (&raw mut (*var_hash).data as *mut zval).offset(fresh2 as isize) as *mut zval;
+    }
 }
 #[inline]
-unsafe fn msgpack_var_replace(mut old: *mut zval, mut new: *mut zval) {
+fn msgpack_var_replace(mut old: *mut zval, mut new: *mut zval) {
+    unsafe {
     if !((zval_get_type(old) as ::core::ffi::c_int) < IS_ARRAY)
         && zval_get_type(old) as ::core::ffi::c_int != IS_REFERENCE
     {
         (*old).value.zv = new as *mut zval;
         (*old).u1.type_info = IS_INDIRECT as uint32_t;
     }
+    }
 }
-unsafe fn msgpack_var_access(
+fn msgpack_var_access(
     mut var_hashx: *mut msgpack_var_hash,
     mut id: zend_long,
 ) -> *mut zval {
+    unsafe {
     let mut var_hash: *mut var_entries = (*var_hashx).first as *mut var_entries;
     while id > VAR_ENTRIES_MAX as zend_long && !var_hash.is_null()
         && (*var_hash).used_slots == VAR_ENTRIES_MAX as zend_long
@@ -586,10 +593,12 @@ unsafe fn msgpack_var_access(
         return zv;
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-unsafe fn msgpack_stack_push(
+fn msgpack_stack_push(
     mut var_hashx: *mut msgpack_var_hash,
 ) -> *mut zval {
+    unsafe {
     let mut var_hash: *mut var_entries = ::core::ptr::null_mut::<var_entries>();
     let mut prev: *mut var_entries = ::core::ptr::null_mut::<var_entries>();
     if var_hashx.is_null() {
@@ -684,11 +693,13 @@ unsafe fn msgpack_stack_push(
     let fresh0 = (*var_hash).used_slots;
     (*var_hash).used_slots = (*var_hash).used_slots + 1;
     return (&raw mut (*var_hash).data as *mut zval).offset(fresh0 as isize) as *mut zval;
+    }
 }
-unsafe fn msgpack_stack_pop(
+fn msgpack_stack_pop(
     mut var_hashx: *mut msgpack_var_hash,
     mut v: *mut zval,
 ) {
+    unsafe {
     let mut var_hash: *mut var_entries = (*var_hashx).last_dtor as *mut var_entries;
     while !var_hash.is_null() && (*var_hash).used_slots == VAR_ENTRIES_MAX as zend_long {
         if !(*var_hash).next.is_null() && (*(*var_hash).next).used_slots == 0 {
@@ -705,14 +716,16 @@ unsafe fn msgpack_stack_pop(
         (*var_hash).used_slots -= 1;
         (*v).u1.type_info = IS_UNDEF as uint32_t;
     }
+    }
 }
 #[inline]
-unsafe fn update_property(
+fn update_property(
     mut ce: *const zend_class_entry,
     mut props: *mut HashTable,
     mut mangled: *mut zend_string,
     mut val: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut class_name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -797,12 +810,14 @@ unsafe fn update_property(
         zend_string_release(new_key as *mut zend_string);
     }
     return new_val;
+    }
 }
-unsafe fn msgpack_unserialize_class(
+fn msgpack_unserialize_class(
     mut container: *mut *mut zval,
     mut class_name: *mut zend_string,
     mut init_class: zend_bool,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut func_call_status: ::core::ffi::c_int = 0;
     let mut incomplete_class: zend_bool = 0 as ::core::ffi::c_int != 0;
@@ -1004,6 +1019,7 @@ unsafe fn msgpack_unserialize_class(
         php_store_class_name(container_val, class_name);
     }
     return ce;
+    }
 }
 pub fn msgpack_unserialize_var_init(
     mut var_hashx: *mut msgpack_var_hash,
@@ -1120,10 +1136,11 @@ pub fn msgpack_unserialize_uint32(
     }
 }
 #[inline]
-unsafe fn print_u64_to_buf(
+fn print_u64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num: uint64_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     *buf = '\0' as i32 as ::core::ffi::c_char;
     loop {
         buf = buf.wrapping_offset(-1);
@@ -1135,6 +1152,7 @@ unsafe fn print_u64_to_buf(
         }
     }
     return buf;
+    }
 }
 pub fn msgpack_unserialize_uint64(
     mut unpack: *mut msgpack_unpack_data,

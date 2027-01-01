@@ -768,7 +768,8 @@ pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub static posix_globals: php_zend_helpers::SyncCell<zend_posix_globals> = php_zend_helpers::SyncCell::new(_zend_posix_globals {
     last_error: 0,
 });
-unsafe fn zm_info_posix(mut zend_module: *mut zend_module_entry) {
+fn zm_info_posix(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -776,6 +777,7 @@ unsafe fn zm_info_posix(mut zend_module: *mut zend_module_entry) {
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub fn zm_globals_ctor_posix(
     mut posix_globals_0: *mut zend_posix_globals,
@@ -2132,10 +2134,11 @@ pub fn zif_posix_ctermid(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-unsafe fn php_posix_stream_get_fd(
+fn php_posix_stream_get_fd(
     mut zfp: *mut zval,
     mut ret: *mut zend_long,
 ) -> zend_result {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     stream = zend_fetch_resource2_ex(
         zfp,
@@ -2185,6 +2188,7 @@ unsafe fn php_posix_stream_get_fd(
     }
     *ret = fd as zend_long;
     return SUCCESS;
+    }
 }
 pub fn zif_posix_ttyname(
     mut execute_data: *mut zend_execute_data,
@@ -2796,10 +2800,11 @@ pub fn zif_posix_mknod(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn php_posix_group_to_array(
+fn php_posix_group_to_array(
     mut g: *mut group,
     mut array_group: *mut zval,
 ) {
+    unsafe {
     let mut array_members: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2879,6 +2884,7 @@ unsafe fn php_posix_group_to_array(
         b"gid\0" as *const u8 as *const ::core::ffi::c_char,
         (*g).gr_gid as zend_long,
     );
+    }
 }
 pub fn zif_posix_access(
     mut execute_data: *mut zend_execute_data,
@@ -3360,10 +3366,11 @@ pub fn zif_posix_getgrgid(
     php_posix_group_to_array(g, return_value);
     }
 }
-unsafe fn php_posix_passwd_to_array(
+fn php_posix_passwd_to_array(
     mut pw: *mut passwd,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*pw).pw_name.is_null()) {
         add_assoc_string(
             return_value,
@@ -3434,6 +3441,7 @@ unsafe fn php_posix_passwd_to_array(
             b"shell\0" as *const u8 as *const ::core::ffi::c_char,
         );
     };
+    }
 }
 pub fn zif_posix_getpwnam(
     mut execute_data: *mut zend_execute_data,
@@ -3633,11 +3641,12 @@ pub fn zif_posix_getpwuid(
     }
 }
 pub const UNLIMITED_STRING: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"unlimited\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn posix_addlimit(
+fn posix_addlimit(
     mut limit: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
     mut return_value: *mut zval,
 ) -> zend_result {
+    unsafe {
     let mut result: ::core::ffi::c_int = 0;
     let mut rl: rlimit = rlimit { rlim_cur: 0, rlim_max: 0 };
     let mut hard: [::core::ffi::c_char; 80] = [0; 80];
@@ -3690,6 +3699,7 @@ unsafe fn posix_addlimit(
         );
     }
     return SUCCESS;
+    }
 }
 static limits: php_zend_helpers::SyncStatic<[limitlist; 12]> = php_zend_helpers::SyncStatic([
     limitlist {
@@ -8320,7 +8330,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 42]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_posix_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_posix_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"POSIX_F_OK\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
@@ -8665,6 +8676,7 @@ unsafe fn register_posix_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

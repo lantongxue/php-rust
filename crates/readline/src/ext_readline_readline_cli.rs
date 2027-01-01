@@ -412,25 +412,29 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_hash_has_more_elements_ex;
 
 #[inline(always)]
-unsafe fn zend_hash_has_more_elements(
+fn zend_hash_has_more_elements(
     mut ht: *const HashTable,
 ) -> zend_result {
+    unsafe {
     return zend_hash_has_more_elements_ex(ht, &raw const (*ht).nInternalPointer);
+    }
 }
 use php_zend_helpers::zend_hash_move_forward;
 
 #[inline(always)]
-unsafe fn zend_hash_get_current_key(
+fn zend_hash_get_current_key(
     mut ht: *const HashTable,
     mut str_index: *mut *mut zend_string,
     mut num_index: *mut zend_ulong,
 ) -> zend_hash_key_type {
+    unsafe {
     return zend_hash_get_current_key_ex(
         ht,
         str_index,
         num_index,
         &raw const (*ht).nInternalPointer,
     );
+    }
 }
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
@@ -471,10 +475,11 @@ pub static cli_readline_globals: php_zend_helpers::SyncCell<zend_cli_readline_gl
 });
 static php_last_char: php_zend_helpers::SyncCell<::core::ffi::c_char> = php_zend_helpers::SyncCell::new('\0' as i32 as ::core::ffi::c_char);
 static pager_pipe: php_zend_helpers::SyncCell<*mut FILE> = php_zend_helpers::SyncCell::new(::core::ptr::null::<FILE>() as *mut FILE);
-unsafe fn readline_shell_write(
+fn readline_shell_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: size_t,
 ) -> size_t {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*cli_readline_globals.as_ptr()).prompt_str.is_null()) {
         smart_str_appendl((*cli_readline_globals.as_ptr()).prompt_str, str, str_length);
         return str_length;
@@ -496,18 +501,23 @@ unsafe fn readline_shell_write(
         ) as size_t;
     }
     return -(1 as ::core::ffi::c_int) as size_t;
+    }
 }
-unsafe fn readline_shell_ub_write(
+fn readline_shell_ub_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: size_t,
 ) -> size_t {
+    unsafe {
     php_last_char.set(*str.offset(str_length.wrapping_sub(1 as size_t) as isize));
     return -(1 as ::core::ffi::c_int) as size_t;
+    }
 }
-pub unsafe extern "C" fn cli_readline_init_globals(mut rg: *mut zend_cli_readline_globals) {
+pub extern "C" fn cli_readline_init_globals(mut rg: *mut zend_cli_readline_globals) {
+    unsafe {
     (*rg).pager = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*rg).prompt = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*rg).prompt_str = ::core::ptr::null_mut::<smart_str>();
+    }
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -561,10 +571,11 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-unsafe fn cli_get_prompt(
+fn cli_get_prompt(
     mut block: *mut ::core::ffi::c_char,
     mut prompt: ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     let mut retval: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -693,12 +704,14 @@ unsafe fn cli_get_prompt(
         prompt_spec = prompt_spec.offset(1);
     }
     return smart_str_extract(&raw mut retval);
+    }
 }
-unsafe fn cli_is_valid_code(
+fn cli_is_valid_code(
     mut code: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut prompt: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let bytes = ::core::slice::from_raw_parts(code as *const u8, len);
     let (valid, shape) = crate::readline_core::valid_code(
         bytes,
@@ -723,14 +736,16 @@ unsafe fn cli_is_valid_code(
     } else {
         return 0 as ::core::ffi::c_int;
     };
+    }
 }
-unsafe fn cli_completion_generator_ht(
+fn cli_completion_generator_ht(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
     mut ht: *mut HashTable,
     mut pData: *mut *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut number: zend_ulong = 0;
     if *state % 2 as ::core::ffi::c_int == 0 {
@@ -762,12 +777,14 @@ unsafe fn cli_completion_generator_ht(
     }
     *state += 1;
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn cli_completion_generator_var(
+fn cli_completion_generator_var(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut retval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -795,12 +812,14 @@ unsafe fn cli_completion_generator_var(
         rl_completion_append_character = '\0' as i32;
     }
     return retval;
+    }
 }
-unsafe fn cli_completion_generator_ini(
+fn cli_completion_generator_ini(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut retval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -827,13 +846,15 @@ unsafe fn cli_completion_generator_ini(
         rl_completion_append_character = '=' as i32;
     }
     return retval;
+    }
 }
-unsafe fn cli_completion_generator_func(
+fn cli_completion_generator_func(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
     mut ht: *mut HashTable,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut retval: *mut ::core::ffi::c_char = cli_completion_generator_ht(
         text,
@@ -849,12 +870,14 @@ unsafe fn cli_completion_generator_func(
         );
     }
     return retval;
+    }
 }
-unsafe fn cli_completion_generator_class(
+fn cli_completion_generator_class(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut retval: *mut ::core::ffi::c_char = cli_completion_generator_ht(
         text,
@@ -868,13 +891,15 @@ unsafe fn cli_completion_generator_class(
         retval = strdup(&raw mut (*(*ce).name).val as *mut ::core::ffi::c_char);
     }
     return retval;
+    }
 }
-unsafe fn cli_completion_generator_define(
+fn cli_completion_generator_define(
     mut text: *const ::core::ffi::c_char,
     mut textlen: size_t,
     mut state: *mut ::core::ffi::c_int,
     mut ht: *mut HashTable,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut pce: *mut *mut zend_class_entry = ::core::ptr::null_mut::<
         *mut zend_class_entry,
     >();
@@ -890,12 +915,14 @@ unsafe fn cli_completion_generator_define(
         retval = strdup(retval);
     }
     return retval;
+    }
 }
 static cli_completion_state: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-unsafe extern "C" fn cli_completion_generator(
+extern "C" fn cli_completion_generator(
     mut text: *const ::core::ffi::c_char,
     mut index: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut retval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1047,12 +1074,14 @@ unsafe extern "C" fn cli_completion_generator(
         }
     }
     return retval;
+    }
 }
-unsafe extern "C" fn cli_code_completion(
+extern "C" fn cli_code_completion(
     mut text: *const ::core::ffi::c_char,
     mut start: ::core::ffi::c_int,
     mut end: ::core::ffi::c_int,
 ) -> *mut *mut ::core::ffi::c_char {
+    unsafe {
     return rl_completion_matches(
         text,
         Some(
@@ -1060,8 +1089,10 @@ unsafe extern "C" fn cli_code_completion(
                ,
         ),
     );
+    }
 }
-unsafe fn readline_shell_run() -> ::core::ffi::c_int {
+fn readline_shell_run() -> ::core::ffi::c_int {
+    unsafe {
     let mut line: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1344,6 +1375,7 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
     _efree(code as *mut ::core::ffi::c_void);
     zend_string_release_ex(prompt as *mut zend_string, false);
     return (*executor_globals.as_ptr()).exit_status;
+    }
 }
 pub fn zm_startup_cli_readline(
     mut type_0: ::core::ffi::c_int,

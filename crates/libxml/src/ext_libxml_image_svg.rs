@@ -332,18 +332,21 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 static svg_image_type_id: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
-pub(crate) unsafe fn php_libxml_svg_stream_read(
+pub(crate) fn php_libxml_svg_stream_read(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return _php_stream_read(context as *mut php_stream, buffer, len as size_t)
         as ::core::ffi::c_int;
+    }
 }
-unsafe fn php_libxml_parse_dimension(
+fn php_libxml_parse_dimension(
     mut input: *const xmlChar,
     mut unit_position: *mut *const xmlChar,
 ) -> bool {
+    unsafe {
     if !(*input as ::core::ffi::c_int >= '0' as i32
         && *input as ::core::ffi::c_int <= '9' as i32)
     {
@@ -378,6 +381,7 @@ unsafe fn php_libxml_parse_dimension(
         input = input.wrapping_offset(1);
     }
     return true_0 != 0;
+    }
 }
 pub fn php_libxml_svg_image_handle(
     mut stream: *mut php_stream,

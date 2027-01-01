@@ -238,7 +238,8 @@ use php_zend_helpers::zend_call_known_instance_method;
 
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
-unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+    unsafe {
     let mut s: *mut php_random_status_state_user = state as *mut php_random_status_state_user;
     let mut result: uint64_t = 0 as uint64_t;
     let mut size: size_t = 0;
@@ -296,12 +297,14 @@ unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
         result: result,
         size: size,
     };
+    }
 }
-unsafe fn range(
+fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,
     mut max: zend_long,
 ) -> zend_long {
+    unsafe {
     return php_random_range(
         _php_random_algo_with_state {
             algo: &raw const php_random_algo_user,
@@ -310,6 +313,7 @@ unsafe fn range(
         min,
         max,
     );
+    }
 }
 pub static php_random_algo_user: php_random_algo = {
     _php_random_algo {

@@ -180,33 +180,43 @@ pub type _php_random_algo = php_zend_layout::PhpRandomAlgo<HashTable, php_random
 pub type php_random_algo = _php_random_algo;
 pub type _php_random_algo_with_state = php_zend_layout::PhpRandomAlgoWithState<php_random_algo>;
 pub type php_random_algo_with_state = _php_random_algo_with_state;
-unsafe fn gamma_low(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+fn gamma_low(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+    unsafe {
     return crate::random_core::gamma_low(x);
+    }
 }
-unsafe fn gamma_high(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+fn gamma_high(mut x: ::core::ffi::c_double) -> ::core::ffi::c_double {
+    unsafe {
     return crate::random_core::gamma_high(x);
+    }
 }
-unsafe fn gamma_max(
+fn gamma_max(
     mut x: ::core::ffi::c_double,
     mut y: ::core::ffi::c_double,
 ) -> ::core::ffi::c_double {
+    unsafe {
     return crate::random_core::gamma_max(x, y);
+    }
 }
-unsafe fn splitint64(
+fn splitint64(
     mut v: uint64_t,
     mut vhi: *mut ::core::ffi::c_double,
     mut vlo: *mut ::core::ffi::c_double,
 ) {
+    unsafe {
     let (hi, lo) = crate::random_core::splitint64(v);
     *vhi = hi;
     *vlo = lo;
+    }
 }
-unsafe fn ceilint(
+fn ceilint(
     mut a: ::core::ffi::c_double,
     mut b: ::core::ffi::c_double,
     mut g: ::core::ffi::c_double,
 ) -> uint64_t {
+    unsafe {
     return crate::random_core::ceilint(a, b, g);
+    }
 }
 pub fn php_random_gammasection_closed_open(
     mut engine: php_random_algo_with_state,

@@ -201,11 +201,12 @@ pub const UINT64_MAX: ::core::ffi::c_ulong = 18446744073709551615
     as ::core::ffi::c_ulong;
 pub const ZEND_ULONG_MAX: ::core::ffi::c_ulong = UINT64_MAX;
 #[inline(always)]
-unsafe fn zend_atomic_int_compare_exchange_ex(
+fn zend_atomic_int_compare_exchange_ex(
     mut obj: *mut zend_atomic_int,
     mut expected: *mut ::core::ffi::c_int,
     mut desired: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     // Stable replacement for ::core::intrinsics::atomic_cxchg_seqcst_seqcst
     // (see fixup-ext_random_csprng.py).
     let result = ::core::sync::atomic::AtomicI32::from_ptr(
@@ -227,27 +228,32 @@ unsafe fn zend_atomic_int_compare_exchange_ex(
             return false;
         }
     }
+    }
 }
 #[inline(always)]
-unsafe fn zend_atomic_int_exchange(
+fn zend_atomic_int_exchange(
     mut obj: *mut zend_atomic_int,
     mut desired: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     // Hand-written (round 11): stable replacement for the dropped
     // __atomic_exchange_n(..., __ATOMIC_SEQ_CST).
     ::core::sync::atomic::AtomicI32::from_ptr(&raw mut (*obj).value)
         .swap(desired, ::core::sync::atomic::Ordering::SeqCst)
+    }
 }
 #[inline(always)]
-unsafe fn zend_atomic_int_load_ex(
+fn zend_atomic_int_load_ex(
     mut obj: *const zend_atomic_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     // Stable replacement for ::core::intrinsics::atomic_load_seqcst
     // (see fixup-ext_random_csprng.py).
     return ::core::sync::atomic::AtomicI32::from_ptr(
         &raw const (*obj).value as *mut ::core::ffi::c_int,
     )
     .load(::core::sync::atomic::Ordering::SeqCst);
+    }
 }
 static random_fd: php_zend_helpers::SyncCell<zend_atomic_int> = php_zend_helpers::SyncCell::new(zend_atomic_int_s {
     value: -(1 as ::core::ffi::c_int),

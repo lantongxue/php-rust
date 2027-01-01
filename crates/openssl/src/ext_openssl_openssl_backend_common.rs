@@ -936,12 +936,13 @@ pub const OPENSSL_RAW_DATA: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const OPENSSL_ZERO_PADDING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const OPENSSL_DONT_ZERO_PAD_KEY: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_openssl_check_path(
+fn php_openssl_check_path(
     mut file_path: *const ::core::ffi::c_char,
     mut file_path_len: size_t,
     mut real_path: *mut ::core::ffi::c_char,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     return php_openssl_check_path_ex(
         file_path,
         file_path_len,
@@ -951,9 +952,10 @@ unsafe fn php_openssl_check_path(
         false_0 != 0,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
+    }
 }
 #[inline]
-unsafe fn php_openssl_check_path_str_ex(
+fn php_openssl_check_path_str_ex(
     mut file_path: *mut zend_string,
     mut real_path: *mut ::core::ffi::c_char,
     mut arg_num: uint32_t,
@@ -961,6 +963,7 @@ unsafe fn php_openssl_check_path_str_ex(
     mut is_from_array: bool,
     mut option_name: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     return php_openssl_check_path_ex(
         &raw mut (*file_path).val as *mut ::core::ffi::c_char,
         (*file_path).len,
@@ -970,13 +973,15 @@ unsafe fn php_openssl_check_path_str_ex(
         is_from_array,
         option_name,
     );
+    }
 }
 #[inline]
-unsafe fn php_openssl_check_path_str(
+fn php_openssl_check_path_str(
     mut file_path: *mut zend_string,
     mut real_path: *mut ::core::ffi::c_char,
     mut arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     return php_openssl_check_path_str_ex(
         file_path,
         real_path,
@@ -985,6 +990,7 @@ unsafe fn php_openssl_check_path_str(
         false_0 != 0,
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
+    }
 }
 #[inline]
 fn php_openssl_certificate_from_obj(
@@ -1031,10 +1037,12 @@ fn ossl_check_X509_sk_type(
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe fn ossl_check_X509_freefunc_type(
+fn ossl_check_X509_freefunc_type(
     mut fr: sk_X509_freefunc,
 ) -> OPENSSL_sk_freefunc {
+    unsafe {
     return ::core::mem::transmute::<sk_X509_freefunc, OPENSSL_sk_freefunc>(fr);
+    }
 }
 #[inline]
 fn ossl_check_X509_INFO_sk_type(
@@ -1043,10 +1051,12 @@ fn ossl_check_X509_INFO_sk_type(
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe fn ossl_check_X509_INFO_freefunc_type(
+fn ossl_check_X509_INFO_freefunc_type(
     mut fr: sk_X509_INFO_freefunc,
 ) -> OPENSSL_sk_freefunc {
+    unsafe {
     return ::core::mem::transmute::<sk_X509_INFO_freefunc, OPENSSL_sk_freefunc>(fr);
+    }
 }
 #[inline]
 fn ossl_check_const_X509_INFO_sk_type(
@@ -1071,10 +1081,12 @@ fn ossl_check_GENERAL_NAME_sk_type(
     return sk as *mut OPENSSL_STACK;
 }
 #[inline]
-unsafe fn ossl_check_GENERAL_NAME_freefunc_type(
+fn ossl_check_GENERAL_NAME_freefunc_type(
     mut fr: sk_GENERAL_NAME_freefunc,
 ) -> OPENSSL_sk_freefunc {
+    unsafe {
     return ::core::mem::transmute::<sk_GENERAL_NAME_freefunc, OPENSSL_sk_freefunc>(fr);
+    }
 }
 #[inline]
 fn ossl_check_const_CONF_VALUE_sk_type(
@@ -3282,12 +3294,13 @@ pub fn php_openssl_extract_public_key(
     return pub_key;
     }
 }
-unsafe extern "C" fn php_openssl_pem_password_cb(
+extern "C" fn php_openssl_pem_password_cb(
     mut buf: *mut ::core::ffi::c_char,
     mut size: ::core::ffi::c_int,
     mut rwflag: ::core::ffi::c_int,
     mut userdata: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut password: *mut php_openssl_pem_password = userdata
         as *mut php_openssl_pem_password;
     if php_zend_type_core::ptr_is_absent(password.is_null()) || php_zend_type_core::ptr_is_absent((*password).key.is_null()) {
@@ -3300,6 +3313,7 @@ unsafe extern "C" fn php_openssl_pem_password_cb(
         size as size_t,
     );
     return size;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_pkey_from_zval(

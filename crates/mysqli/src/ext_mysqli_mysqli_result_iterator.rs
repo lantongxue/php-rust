@@ -815,28 +815,35 @@ pub fn php_mysqli_result_get_iterator(
     return &raw mut (*iterator).intern;
     }
 }
-unsafe fn php_mysqli_result_iterator_dtor(mut iter: *mut zend_object_iterator) {
+fn php_mysqli_result_iterator_dtor(mut iter: *mut zend_object_iterator) {
+    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;
     zval_ptr_dtor(&raw mut (*iterator).intern.data);
     zval_ptr_dtor(&raw mut (*iterator).current_row);
+    }
 }
-unsafe fn php_mysqli_result_iterator_valid(
+fn php_mysqli_result_iterator_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
+    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;
     return (if zval_get_type(&raw mut (*iterator).current_row) as ::core::ffi::c_int == IS_ARRAY {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
-unsafe fn php_mysqli_result_iterator_current_data(
+fn php_mysqli_result_iterator_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
+    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;
     return &raw mut (*iterator).current_row;
+    }
 }
-unsafe fn php_mysqli_result_iterator_move_forward(mut iter: *mut zend_object_iterator) {
+fn php_mysqli_result_iterator_move_forward(mut iter: *mut zend_object_iterator) {
+    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;
     let mut intern: *mut mysqli_object = (*iterator).result;
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
@@ -870,8 +877,10 @@ unsafe fn php_mysqli_result_iterator_move_forward(mut iter: *mut zend_object_ite
     if zval_get_type(&raw mut (*iterator).current_row) as ::core::ffi::c_int == IS_ARRAY {
         (*iterator).row_num += 1;
     }
+    }
 }
-unsafe fn php_mysqli_result_iterator_rewind(mut iter: *mut zend_object_iterator) {
+fn php_mysqli_result_iterator_rewind(mut iter: *mut zend_object_iterator) {
+    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;
     let mut intern: *mut mysqli_object = (*iterator).result;
     let mut result: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
@@ -910,15 +919,18 @@ unsafe fn php_mysqli_result_iterator_rewind(mut iter: *mut zend_object_iterator)
     }
     (*iterator).row_num = -(1 as ::core::ffi::c_int) as my_longlong;
     php_mysqli_result_iterator_move_forward(iter);
+    }
 }
-unsafe fn php_mysqli_result_iterator_current_key(
+fn php_mysqli_result_iterator_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
+    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;
     let mut __z: *mut zval = key;
     (*__z).value.lval = (*iterator).row_num as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
 pub static php_mysqli_result_iterator_funcs: zend_object_iterator_funcs = {
     _zend_object_iterator_funcs {

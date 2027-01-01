@@ -365,9 +365,10 @@ pub fn phpdbg_init_lexer(
     phpdbg_globals.lexer.len = strlen(input) as ::core::ffi::c_uint;
     }
 }
-unsafe fn unescape_string(
+fn unescape_string(
     mut s: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     match *s as ::core::ffi::c_int {
         39 | 34 => {
             let mut start: ::core::ffi::c_char = *s;
@@ -389,6 +390,7 @@ unsafe fn unescape_string(
         _ => {}
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn phpdbg_lex(

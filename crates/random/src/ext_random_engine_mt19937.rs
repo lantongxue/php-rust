@@ -367,7 +367,8 @@ use php_zend_helpers::php_random_engine_from_obj;
 pub const N: ::core::ffi::c_int = 624 as ::core::ffi::c_int;
 pub const M: ::core::ffi::c_int = 397 as ::core::ffi::c_int;
 #[inline]
-unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
+fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
+    unsafe {
     let mut p: *mut uint32_t = &raw mut (*state).state as *mut uint32_t;
     if (*state).mode as ::core::ffi::c_uint
         == MT_RAND_MT19937 as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -451,6 +452,7 @@ unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
                 & 0x9908b0df as uint32_t;
     }
     (*state).count = 0 as uint32_t;
+    }
 }
 #[inline]
 pub fn php_random_mt19937_seed32(
@@ -474,7 +476,8 @@ pub fn php_random_mt19937_seed32(
     mt19937_reload(state);
     }
 }
-unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+    unsafe {
     let mut s: *mut php_random_status_state_mt19937 = state as *mut php_random_status_state_mt19937;
     let mut s1: uint32_t = 0;
     if (*s).count >= N as uint32_t {
@@ -494,12 +497,14 @@ unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
         result: (s1 ^ s1 >> 18 as ::core::ffi::c_int) as uint64_t,
         size: ::core::mem::size_of::<uint32_t>() as size_t,
     };
+    }
 }
-unsafe fn range(
+fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,
     mut max: zend_long,
 ) -> zend_long {
+    unsafe {
     return php_random_range(
         _php_random_algo_with_state {
             algo: &raw const php_random_algo_mt19937,
@@ -508,11 +513,13 @@ unsafe fn range(
         min,
         max,
     );
+    }
 }
-unsafe fn serialize(
+fn serialize(
     mut state: *mut ::core::ffi::c_void,
     mut data: *mut HashTable,
 ) -> bool {
+    unsafe {
     let mut s: *mut php_random_status_state_mt19937 = state as *mut php_random_status_state_mt19937;
     let mut t: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -546,11 +553,13 @@ unsafe fn serialize(
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
     zend_hash_next_index_insert(data, &raw mut t);
     return true_0 != 0;
+    }
 }
-unsafe fn unserialize(
+fn unserialize(
     mut state: *mut ::core::ffi::c_void,
     mut data: *mut HashTable,
 ) -> bool {
+    unsafe {
     let mut s: *mut php_random_status_state_mt19937 = state as *mut php_random_status_state_mt19937;
     let mut t: *mut zval = ::core::ptr::null_mut::<zval>();
     if zend_hash_num_elements(&*(data)) != (N + 2 as ::core::ffi::c_int) as uint32_t {
@@ -596,6 +605,7 @@ unsafe fn unserialize(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 pub static php_random_algo_mt19937: php_random_algo = {
     _php_random_algo {

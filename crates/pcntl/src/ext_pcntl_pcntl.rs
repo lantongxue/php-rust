@@ -809,14 +809,16 @@ pub const __NR_waitid: ::core::ffi::c_int = 247 as ::core::ffi::c_int;
 pub const SYS_waitid: ::core::ffi::c_int = __NR_waitid;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-unsafe fn zend_atomic_bool_store_ex(
+fn zend_atomic_bool_store_ex(
     mut obj: *mut zend_atomic_bool,
     mut desired: bool,
 ) {
+    unsafe {
     // Stable equivalent of core::intrinsics::atomic_store_seqcst
     // (nightly-only), after zend_execute_API.rs.
     ::core::sync::atomic::AtomicBool::from_ptr(&raw mut (*obj).value)
         .store(desired, ::core::sync::atomic::Ordering::SeqCst);
+    }
 }
 pub const HT_MIN_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4060,12 +4062,13 @@ pub fn zif_pcntl_signal_dispatch(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe fn php_pcntl_set_user_signal_infos(
+fn php_pcntl_set_user_signal_infos(
     user_signals: *mut HashTable,
     set: *mut sigset_t,
     mut arg_num: size_t,
     mut allow_empty_signal_array: bool,
 ) -> bool {
+    unsafe {
     if !allow_empty_signal_array && zend_hash_num_elements(&*(user_signals)) == 0 as uint32_t
     {
         zend_argument_must_not_be_empty_error(arg_num as uint32_t);
@@ -4137,6 +4140,7 @@ unsafe fn php_pcntl_set_user_signal_infos(
         _count = _count.wrapping_sub(1);
     }
     return true_0 != 0;
+    }
 }
 pub fn zif_pcntl_sigprocmask(
     mut execute_data: *mut zend_execute_data,
@@ -4725,11 +4729,12 @@ pub fn zif_pcntl_sigtimedwait(
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
     }
 }
-unsafe fn pcntl_siginfo_to_zval(
+fn pcntl_siginfo_to_zval(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut user_siginfo: *mut zval,
 ) {
+    unsafe {
     if signo > 0 as ::core::ffi::c_int && php_zend_type_core::ptr_is_present(user_siginfo.is_null()) {
         user_siginfo = zend_try_array_init(user_siginfo);
         if php_zend_type_core::ptr_is_absent(user_siginfo.is_null()) {
@@ -4854,6 +4859,7 @@ unsafe fn pcntl_siginfo_to_zval(
                 (*siginfo)._sifields._kill.si_uid as zend_long,
             );
         }
+    }
     }
 }
 pub fn zif_pcntl_getpriority(
@@ -5317,11 +5323,12 @@ pub fn zif_pcntl_strerror(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
 }
-unsafe extern "C" fn pcntl_signal_handler(
+extern "C" fn pcntl_signal_handler(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut psig: *mut php_pcntl_pending_signal = (*pcntl_globals.as_ptr()).spares;
     if php_zend_type_core::ptr_is_absent(psig.is_null()) {
         return;
@@ -5343,8 +5350,10 @@ unsafe extern "C" fn pcntl_signal_handler(
     if (*pcntl_globals.as_ptr()).async_signals {
         zend_atomic_bool_store_ex(&raw mut (*executor_globals.as_ptr()).vm_interrupt, true_0 != 0);
     }
+    }
 }
-unsafe fn pcntl_signal_dispatch() {
+fn pcntl_signal_dispatch() {
+    unsafe {
     let mut params: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -5479,12 +5488,15 @@ unsafe fn pcntl_signal_dispatch() {
     (*pcntl_globals.as_ptr()).processing_signal_queue = false_0 != 0;
     zend_fiber_switch_unblock();
     sigprocmask(SIG_SETMASK, &raw mut old_mask, ::core::ptr::null_mut::<sigset_t>());
+    }
 }
-unsafe fn pcntl_signal_dispatch_tick_function(
+fn pcntl_signal_dispatch_tick_function(
     mut dummy_int: ::core::ffi::c_int,
     mut dummy_pointer: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     return pcntl_signal_dispatch();
+    }
 }
 pub fn zif_pcntl_async_signals(
     mut execute_data: *mut zend_execute_data,
@@ -6169,10 +6181,12 @@ pub fn zif_pcntl_getcpu(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     }
 }
-unsafe fn pcntl_interrupt_function(mut execute_data: *mut zend_execute_data) {
+fn pcntl_interrupt_function(mut execute_data: *mut zend_execute_data) {
+    unsafe {
     pcntl_signal_dispatch();
     if orig_interrupt_function.get().is_some() {
         orig_interrupt_function.get().expect("non-null function pointer")(execute_data);
+    }
     }
 }
 pub const PHP_PCNTL_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
@@ -9451,7 +9465,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 30]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_pcntl_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_pcntl_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"WNOHANG\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -10500,8 +10515,10 @@ unsafe fn register_pcntl_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_Pcntl_QosClass() -> *mut zend_class_entry {
+fn register_class_Pcntl_QosClass() -> *mut zend_class_entry {
+    unsafe {
     let mut class_entry: *mut zend_class_entry = zend_register_internal_enum(
         b"Pcntl\\QosClass\0" as *const u8 as *const ::core::ffi::c_char,
         IS_UNDEF as uint8_t,
@@ -10533,6 +10550,7 @@ unsafe fn register_class_Pcntl_QosClass() -> *mut zend_class_entry {
         ::core::ptr::null_mut::<zval>(),
     );
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

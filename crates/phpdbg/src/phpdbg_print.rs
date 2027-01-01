@@ -431,15 +431,17 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 use php_zend_helpers::zend_arena_alloc;
 
 #[inline(always)]
-unsafe fn phpdbg_user_execute_data(
+fn phpdbg_user_execute_data(
     mut ex: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
+    unsafe {
     while php_zend_type_core::ptr_is_absent((*ex).func.is_null())
         || !((*(*ex).func).common.type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION)
     {
         ex = (*ex).prev_execute_data;
     }
     return ex;
+    }
 }
 pub const PHPDBG_IS_STEPPING: ::core::ffi::c_ulonglong = (1 as ::core::ffi::c_ulonglong)
     << 13 as ::core::ffi::c_int;
@@ -603,7 +605,8 @@ pub fn phpdbg_do_print_opline(
     }
 }
 #[inline]
-unsafe fn phpdbg_print_function_helper(mut method: *mut zend_function) {
+fn phpdbg_print_function_helper(mut method: *mut zend_function) {
+    unsafe {
     match (*method).type_0 as ::core::ffi::c_int {
         ZEND_USER_FUNCTION => {
             let mut op_array: *mut zend_op_array = &raw mut (*method).op_array;
@@ -657,6 +660,7 @@ unsafe fn phpdbg_print_function_helper(mut method: *mut zend_function) {
             }
         }
     };
+    }
 }
 pub fn phpdbg_do_print_exec(
     mut param: *const phpdbg_param_t,
@@ -1013,10 +1017,11 @@ pub fn phpdbg_print_opcodes_function(
     phpdbg_print_function_helper(func);
     }
 }
-unsafe fn phpdbg_print_opcodes_method_ce(
+fn phpdbg_print_opcodes_method_ce(
     mut ce: *mut zend_class_entry,
     mut function: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if (*ce).type_0 as ::core::ffi::c_int != ZEND_USER_CLASS {
         phpdbg_out_internal(
@@ -1045,6 +1050,7 @@ unsafe fn phpdbg_print_opcodes_method_ce(
         return;
     }
     phpdbg_print_function_helper(func);
+    }
 }
 pub fn phpdbg_print_opcodes_method(
     mut class: *const ::core::ffi::c_char,
@@ -1067,7 +1073,8 @@ pub fn phpdbg_print_opcodes_method(
     phpdbg_print_opcodes_method_ce(ce, function);
     }
 }
-unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
+fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
+    unsafe {
     let mut method: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut first: bool = true;
     phpdbg_out_internal(
@@ -1163,6 +1170,7 @@ unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
             phpdbg_print_function_helper(method);
         }
         _p_0 = _p_0.wrapping_offset(1);
+    }
     }
 }
 pub fn phpdbg_print_opcodes_class(

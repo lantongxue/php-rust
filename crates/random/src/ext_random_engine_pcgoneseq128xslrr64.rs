@@ -347,7 +347,8 @@ pub fn php_random_pcgoneseq128xslrr64_seed128(
     step(&mut *(s));
     }
 }
-unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+    unsafe {
     let mut s: *mut php_random_status_state_pcgoneseq128xslrr64 =
         state as *mut php_random_status_state_pcgoneseq128xslrr64;
     step(&mut *(s));
@@ -355,12 +356,14 @@ unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
         result: php_random_pcgoneseq128xslrr64_rotr64((*s).state),
         size: ::core::mem::size_of::<uint64_t>() as size_t,
     };
+    }
 }
-unsafe fn range(
+fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,
     mut max: zend_long,
 ) -> zend_long {
+    unsafe {
     return php_random_range(
         _php_random_algo_with_state {
             algo: &raw const php_random_algo_pcgoneseq128xslrr64,
@@ -369,11 +372,13 @@ unsafe fn range(
         min,
         max,
     );
+    }
 }
-unsafe fn serialize(
+fn serialize(
     mut state: *mut ::core::ffi::c_void,
     mut data: *mut HashTable,
 ) -> bool {
+    unsafe {
     let mut s: *mut php_random_status_state_pcgoneseq128xslrr64 =
         state as *mut php_random_status_state_pcgoneseq128xslrr64;
     let mut u: uint64_t = 0;
@@ -411,11 +416,13 @@ unsafe fn serialize(
         }) as uint32_t;
     zend_hash_next_index_insert(data, &raw mut z);
     return true_0 != 0;
+    }
 }
-unsafe fn unserialize(
+fn unserialize(
     mut state: *mut ::core::ffi::c_void,
     mut data: *mut HashTable,
 ) -> bool {
+    unsafe {
     let mut s: *mut php_random_status_state_pcgoneseq128xslrr64 =
         state as *mut php_random_status_state_pcgoneseq128xslrr64;
     let mut u: [uint64_t; 2] = [0; 2];
@@ -447,6 +454,7 @@ unsafe fn unserialize(
         u[1 as ::core::ffi::c_int as usize],
     );
     return true_0 != 0;
+    }
 }
 pub static php_random_algo_pcgoneseq128xslrr64: php_random_algo = {
     _php_random_algo {

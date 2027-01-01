@@ -427,11 +427,12 @@ pub fn phpdbg_mixed_read(
     return ret;
     }
 }
-unsafe fn phpdbg_output_pager(
+fn phpdbg_output_pager(
     mut fd: ::core::ffi::c_int,
     mut ptr: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut count: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut bytes: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut p: *const ::core::ffi::c_char = ptr;
@@ -507,6 +508,7 @@ unsafe fn phpdbg_output_pager(
             as ::core::ffi::c_int;
     }
     return bytes;
+    }
 }
 pub fn phpdbg_mixed_write(
     mut fd: ::core::ffi::c_int,

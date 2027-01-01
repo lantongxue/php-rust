@@ -2,9 +2,10 @@ use php_zend_helpers::sys::{strlen};
 use php_zend_helpers::sys::{strpbrk};
 
 pub type size_t = usize;
-pub unsafe fn php_odbc_connstr_is_quoted(
+pub fn php_odbc_connstr_is_quoted(
     mut str: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     if *str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != '{' as i32
     {
         return false_0 != 0;
@@ -24,23 +25,29 @@ pub unsafe fn php_odbc_connstr_is_quoted(
         i = i.wrapping_add(1);
     }
     return false_0 != 0;
+    }
 }
-pub unsafe fn php_odbc_connstr_should_quote(
+pub fn php_odbc_connstr_should_quote(
     mut str: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     return !strpbrk(str, b"[]{}(),;?*=!@ \0" as *const u8 as *const ::core::ffi::c_char)
         .is_null();
+    }
 }
-pub unsafe fn php_odbc_connstr_estimate_quote_length(
+pub fn php_odbc_connstr_estimate_quote_length(
     mut in_str: *const ::core::ffi::c_char,
 ) -> size_t {
+    unsafe {
     return strlen(in_str).wrapping_mul(2 as size_t).wrapping_add(3 as size_t);
+    }
 }
-pub unsafe fn php_odbc_connstr_quote(
+pub fn php_odbc_connstr_quote(
     mut out_str: *mut ::core::ffi::c_char,
     mut in_str: *const ::core::ffi::c_char,
     mut out_str_size: size_t,
 ) -> size_t {
+    unsafe {
     let fresh0 = out_str;
     out_str = out_str.offset(1);
     *fresh0 = '{' as i32 as ::core::ffi::c_char;
@@ -81,6 +88,7 @@ pub unsafe fn php_odbc_connstr_quote(
     *fresh7 = '\0' as i32 as ::core::ffi::c_char;
     out_str_size = out_str_size.wrapping_sub(2 as size_t);
     return strlen(in_str);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

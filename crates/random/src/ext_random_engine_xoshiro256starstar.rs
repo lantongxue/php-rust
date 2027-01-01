@@ -294,17 +294,20 @@ unsafe fn php_random_xoshiro256starstar_seed64(
 ) {
     (*state).state = xoshiro256starstar::seed64(seed);
 }
-unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+    unsafe {
     return _php_random_result {
         result: xoshiro256starstar::next(&mut (*state.cast::<php_random_status_state_xoshiro256starstar>()).state),
         size: ::core::mem::size_of::<uint64_t>() as size_t,
     };
+    }
 }
-unsafe fn range(
+fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,
     mut max: zend_long,
 ) -> zend_long {
+    unsafe {
     return php_random_range(
         _php_random_algo_with_state {
             algo: &raw const php_random_algo_xoshiro256starstar,
@@ -313,11 +316,13 @@ unsafe fn range(
         min,
         max,
     );
+    }
 }
-unsafe fn serialize(
+fn serialize(
     mut state: *mut ::core::ffi::c_void,
     mut data: *mut HashTable,
 ) -> bool {
+    unsafe {
     let mut s: *mut php_random_status_state_xoshiro256starstar =
         state as *mut php_random_status_state_xoshiro256starstar;
     let mut t: zval = _zval_struct {
@@ -344,11 +349,13 @@ unsafe fn serialize(
         i = i.wrapping_add(1);
     }
     return true_0 != 0;
+    }
 }
-unsafe fn unserialize(
+fn unserialize(
     mut state: *mut ::core::ffi::c_void,
     mut data: *mut HashTable,
 ) -> bool {
+    unsafe {
     let mut s: *mut php_random_status_state_xoshiro256starstar =
         state as *mut php_random_status_state_xoshiro256starstar;
     let mut t: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -382,6 +389,7 @@ unsafe fn unserialize(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 pub static php_random_algo_xoshiro256starstar: php_random_algo = {
     _php_random_algo {

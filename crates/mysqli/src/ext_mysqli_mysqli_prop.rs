@@ -802,21 +802,24 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-unsafe fn link_client_version_read(
+fn link_client_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut __z: *mut zval = retval;
     (*__z).value.lval = 80514 as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_client_info_read(
+fn link_client_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut _s: *const ::core::ffi::c_char =
         b"mysqlnd 8.5.14-dev\0" as *const u8 as *const ::core::ffi::c_char;
     let mut __z: *mut zval = retval;
@@ -825,22 +828,26 @@ unsafe fn link_client_info_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_connect_errno_read(
+fn link_connect_errno_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut __z: *mut zval = retval;
     (*__z).value.lval = (*mysqli_globals.as_ptr()).error_no;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_connect_error_read(
+fn link_connect_error_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*mysqli_globals.as_ptr()).error_msg.is_null()) {
         let mut _s: *const ::core::ffi::c_char = (*mysqli_globals.as_ptr()).error_msg;
         let mut __z: *mut zval = retval;
@@ -852,12 +859,14 @@ unsafe fn link_connect_error_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn link_affected_rows_read(
+fn link_affected_rows_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     let mut rc: uint64_t = 0;
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -897,12 +906,14 @@ unsafe fn link_affected_rows_read(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn link_error_list_read(
+fn link_error_list_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut mysql: *mut MY_MYSQL = ::core::ptr::null_mut::<MY_MYSQL>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
@@ -988,12 +999,14 @@ unsafe fn link_error_list_read(
         (*__z_1).u1.type_info = IS_ARRAY as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn link_errno_read(
+fn link_errno_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1041,12 +1054,14 @@ unsafe fn link_errno_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_error_read(
+fn link_error_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1097,12 +1112,14 @@ unsafe fn link_error_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_field_count_read(
+fn link_field_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1150,12 +1167,14 @@ unsafe fn link_field_count_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_host_info_read(
+fn link_host_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1206,12 +1225,14 @@ unsafe fn link_host_info_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_info_read(
+fn link_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1266,12 +1287,14 @@ unsafe fn link_info_read(
         (*retval).u1.type_info = IS_NULL as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn link_insert_id_read(
+fn link_insert_id_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: uint64_t = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1330,12 +1353,14 @@ unsafe fn link_insert_id_read(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn link_protocol_version_read(
+fn link_protocol_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1383,12 +1408,14 @@ unsafe fn link_protocol_version_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_server_info_read(
+fn link_server_info_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1439,12 +1466,14 @@ unsafe fn link_server_info_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_server_version_read(
+fn link_server_version_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1492,12 +1521,14 @@ unsafe fn link_server_version_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_sqlstate_read(
+fn link_sqlstate_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1548,12 +1579,14 @@ unsafe fn link_sqlstate_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_thread_id_read(
+fn link_thread_id_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1601,12 +1634,14 @@ unsafe fn link_thread_id_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn link_warning_count_read(
+fn link_warning_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND = ::core::ptr::null_mut::<MYSQLND>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1654,12 +1689,14 @@ unsafe fn link_warning_count_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn result_type_read(
+fn result_type_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
@@ -1682,12 +1719,14 @@ unsafe fn result_type_read(
     }) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn result_lengths_read(
+fn result_lengths_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     let mut ret: *const size_t = ::core::ptr::null::<size_t>();
     let mut field_count: uint32_t = 0;
@@ -1731,12 +1770,14 @@ unsafe fn result_lengths_read(
         }
     }
     return SUCCESS;
+    }
 }
-unsafe fn result_current_field_read(
+fn result_current_field_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -1769,12 +1810,14 @@ unsafe fn result_current_field_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn result_field_count_read(
+fn result_field_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -1807,12 +1850,14 @@ unsafe fn result_field_count_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn result_num_rows_read(
+fn result_num_rows_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: uint64_t = 0;
     let mut p: *mut MYSQLND_RES = ::core::ptr::null_mut::<MYSQLND_RES>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -1856,12 +1901,14 @@ unsafe fn result_num_rows_read(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn stmt_id_read(
+fn stmt_id_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut p: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
@@ -1880,12 +1927,14 @@ unsafe fn stmt_id_read(
     (*__z).value.lval = (*(*(*p).stmt).data).stmt_id as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn stmt_affected_rows_read(
+fn stmt_affected_rows_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut p: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     let mut rc: uint64_t = 0;
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
@@ -1925,12 +1974,14 @@ unsafe fn stmt_affected_rows_read(
         (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn stmt_error_list_read(
+fn stmt_error_list_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut stmt: *mut MY_STMT = ::core::ptr::null_mut::<MY_STMT>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null())
         || ((*((*obj).ptr as *mut MYSQLI_RESOURCE)).status as ::core::ffi::c_uint)
@@ -2018,12 +2069,14 @@ unsafe fn stmt_error_list_read(
         (*__z_1).u1.type_info = IS_ARRAY as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn stmt_insert_id_read(
+fn stmt_insert_id_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: uint64_t = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -2069,12 +2122,14 @@ unsafe fn stmt_insert_id_read(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn stmt_num_rows_read(
+fn stmt_num_rows_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: uint64_t = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -2118,12 +2173,14 @@ unsafe fn stmt_num_rows_read(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     }
     return SUCCESS;
+    }
 }
-unsafe fn stmt_param_count_read(
+fn stmt_param_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -2158,12 +2215,14 @@ unsafe fn stmt_param_count_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn stmt_field_count_read(
+fn stmt_field_count_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -2198,12 +2257,14 @@ unsafe fn stmt_field_count_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn stmt_errno_read(
+fn stmt_errno_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut l: zend_ulong = 0;
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -2236,12 +2297,14 @@ unsafe fn stmt_errno_read(
     (*__z).value.lval = l as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn stmt_error_read(
+fn stmt_error_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -2277,12 +2340,14 @@ unsafe fn stmt_error_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
-unsafe fn stmt_sqlstate_read(
+fn stmt_sqlstate_read(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut c: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *mut MYSQLND_STMT = ::core::ptr::null_mut::<MYSQLND_STMT>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) {
@@ -2318,6 +2383,7 @@ unsafe fn stmt_sqlstate_read(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
+    }
 }
 pub static mysqli_link_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 19]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {

@@ -478,7 +478,8 @@ pub static phpdbg_help_commands: php_zend_helpers::SyncStatic<[phpdbg_command_t;
             flags: false,
         },
     ]);
-unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
+fn pretty_print(mut text: *const ::core::ffi::c_char) {
+    unsafe {
     let mut new: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -703,6 +704,7 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
         new,
     );
     _efree(new as *mut ::core::ffi::c_void);
+    }
 }
 pub fn summary_print(cmd: *const phpdbg_command_t) {
     unsafe {
@@ -722,9 +724,10 @@ pub fn summary_print(cmd: *const phpdbg_command_t) {
     _efree(summary as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn get_help(
+fn get_help(
     key: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut p: *const phpdbg_help_text_t = ::core::ptr::null::<phpdbg_help_text_t>();
     p = &raw const phpdbg_help_text as *const phpdbg_help_text_t;
     while php_zend_type_core::ptr_is_present((*p).key.is_null()) {
@@ -734,13 +737,15 @@ unsafe fn get_help(
         p = p.wrapping_offset(1);
     }
     return b"\0" as *const u8 as *const ::core::ffi::c_char;
+    }
 }
-unsafe fn get_command(
+fn get_command(
     mut key: *const ::core::ffi::c_char,
     mut len: size_t,
     mut command: *mut *const phpdbg_command_t,
     mut commands: *const phpdbg_command_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut c: *const phpdbg_command_t = ::core::ptr::null::<phpdbg_command_t>();
     let mut num_matches: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     if php_zend_type_core::value_is_one(len) {
@@ -769,6 +774,7 @@ unsafe fn get_command(
         }
     }
     return num_matches as ::core::ffi::c_int;
+    }
 }
 pub fn phpdbg_do_help_cmd(mut type_0: *const ::core::ffi::c_char) {
     unsafe {

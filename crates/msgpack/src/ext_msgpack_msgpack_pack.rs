@@ -381,7 +381,8 @@ use php_zend_helpers::zend_hash_exists;
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe fn zend_array_is_list(mut array: *const zend_array) -> bool {
+fn zend_array_is_list(mut array: *const zend_array) -> bool {
+    unsafe {
     let mut expected_idx: zend_ulong = 0 as zend_ulong;
     let mut num_idx: zend_ulong = 0;
     let mut str_idx: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -452,6 +453,7 @@ unsafe fn zend_array_is_list(mut array: *const zend_array) -> bool {
         }
     }
     return 1 as ::core::ffi::c_int != 0;
+    }
 }
 use php_zend_helpers::zval_get_long;
 
@@ -472,11 +474,12 @@ pub const MAGIC_MEMBER: [::core::ffi::c_char; 28] = { const __S: &[u8; 28] = b"_
 use php_zend_helpers::zend_enum_fetch_case_name;
 
 #[inline]
-unsafe fn msgpack_var_add(
+fn msgpack_var_add(
     mut var_hash: *mut HashTable,
     mut var: *mut zval,
     mut var_old: *mut zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut len: uint32_t = 0;
     let mut id: [::core::ffi::c_char; 32] = [0; 32];
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -557,6 +560,7 @@ unsafe fn msgpack_var_add(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
     zend_hash_str_add(var_hash, p, len as size_t, &raw mut zv);
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub fn msgpack_serialize_var_init(
     mut var_hash: *mut msgpack_serialize_data_t,
@@ -737,11 +741,12 @@ pub fn msgpack_serialize_var_destroy(
     }
 }
 #[inline]
-unsafe fn msgpack_serialize_string(
+fn msgpack_serialize_string(
     mut buf: *mut smart_str,
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) {
+    unsafe {
     if (*msgpack_globals.as_ptr()).use_str8_serialization {
         msgpack_pack_str(buf, len);
         msgpack_pack_str_body(buf, str as *const ::core::ffi::c_void, len);
@@ -749,9 +754,10 @@ unsafe fn msgpack_serialize_string(
         msgpack_pack_v4raw(buf, len);
         msgpack_pack_v4raw_body(buf, str as *const ::core::ffi::c_void, len);
     };
+    }
 }
 #[inline]
-unsafe fn msgpack_serialize_class(
+fn msgpack_serialize_class(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut retval_ptr: *mut zval,
@@ -760,6 +766,7 @@ unsafe fn msgpack_serialize_class(
     mut name_len: uint32_t,
     mut incomplete_class: zend_bool,
 ) {
+    unsafe {
     let mut count: uint32_t = 0;
     let mut ht: *mut HashTable = if zval_get_type(retval_ptr) as ::core::ffi::c_int
         == IS_ARRAY
@@ -1009,9 +1016,10 @@ unsafe fn msgpack_serialize_class(
             _count = _count.wrapping_sub(1);
         }
     }
+    }
 }
 #[inline]
-unsafe fn msgpack_serialize_array(
+fn msgpack_serialize_array(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut var_hash: *mut HashTable,
@@ -1020,6 +1028,7 @@ unsafe fn msgpack_serialize_array(
     mut name_len: uint32_t,
     mut incomplete_class: zend_bool,
 ) {
+    unsafe {
     let mut n: uint32_t = 0;
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut hash: zend_bool = 1 as ::core::ffi::c_int != 0;
@@ -1274,13 +1283,15 @@ unsafe fn msgpack_serialize_array(
     if free_ht as ::core::ffi::c_int != 0 && !ht.is_null() {
         zend_array_destroy(ht);
     }
+    }
 }
 #[inline]
-unsafe fn msgpack_serialize_object(
+fn msgpack_serialize_object(
     mut buf: *mut smart_str,
     mut val: *mut zval,
     mut var_hash: *mut HashTable,
 ) {
+    unsafe {
     let mut res: ::core::ffi::c_int = 0;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1545,6 +1556,7 @@ unsafe fn msgpack_serialize_object(
         incomplete_class as zend_bool,
     );
     zend_string_release_ex(class_name as *mut zend_string, 0 as ::core::ffi::c_int != 0);
+    }
 }
 pub fn msgpack_serialize_zval(
     mut buf: *mut smart_str,
@@ -1665,22 +1677,25 @@ pub fn msgpack_serialize_zval(
     }
 }
 #[inline]
-unsafe fn msgpack_pack_long(
+fn msgpack_pack_long(
     mut x: *mut smart_str,
     mut d: ::core::ffi::c_long,
 ) {
+    unsafe {
     let (buf, len) = crate::msgpack_core::pack_long(d as i64);
     smart_str_appendl(
         x,
         buf.as_ptr() as *const ::core::ffi::c_void as *const ::core::ffi::c_char,
         len as size_t,
     );
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_float(
+fn msgpack_pack_float(
     mut x: *mut smart_str,
     mut d: ::core::ffi::c_float,
 ) {
+    unsafe {
     let mut buf: [::core::ffi::c_uchar; 5] = [0; 5];
     let mut mem: C2RustUnnamed_17 = C2RustUnnamed_17 { f: 0. };
     mem.f = d;
@@ -1699,12 +1714,14 @@ unsafe fn msgpack_pack_float(
             as *const ::core::ffi::c_char,
         5 as size_t,
     );
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_double(
+fn msgpack_pack_double(
     mut x: *mut smart_str,
     mut d: ::core::ffi::c_double,
 ) {
+    unsafe {
     let mut buf: [::core::ffi::c_uchar; 9] = [0; 9];
     let mut mem: C2RustUnnamed_16 = C2RustUnnamed_16 { f: 0. };
     mem.f = d;
@@ -1723,36 +1740,44 @@ unsafe fn msgpack_pack_double(
             as *const ::core::ffi::c_char,
         9 as size_t,
     );
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_nil(mut x: *mut smart_str) {
+fn msgpack_pack_nil(mut x: *mut smart_str) {
+    unsafe {
     static mut d: ::core::ffi::c_uchar = 0xc0 as ::core::ffi::c_uchar;
     smart_str_appendl(
         x,
         &raw const d as *const ::core::ffi::c_void as *const ::core::ffi::c_char,
         1 as size_t,
     );
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_true(mut x: *mut smart_str) {
+fn msgpack_pack_true(mut x: *mut smart_str) {
+    unsafe {
     static mut d: ::core::ffi::c_uchar = 0xc3 as ::core::ffi::c_uchar;
     smart_str_appendl(
         x,
         &raw const d as *const ::core::ffi::c_void as *const ::core::ffi::c_char,
         1 as size_t,
     );
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_false(mut x: *mut smart_str) {
+fn msgpack_pack_false(mut x: *mut smart_str) {
+    unsafe {
     static mut d: ::core::ffi::c_uchar = 0xc2 as ::core::ffi::c_uchar;
     smart_str_appendl(
         x,
         &raw const d as *const ::core::ffi::c_void as *const ::core::ffi::c_char,
         1 as size_t,
     );
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_array(mut x: *mut smart_str, mut n: size_t) {
+fn msgpack_pack_array(mut x: *mut smart_str, mut n: size_t) {
+    unsafe {
     if n < 16 as size_t {
         let mut d: ::core::ffi::c_uchar = (0x90 as ::core::ffi::c_int
             | n as uint8_t as ::core::ffi::c_int) as ::core::ffi::c_uchar;
@@ -1796,9 +1821,11 @@ unsafe fn msgpack_pack_array(mut x: *mut smart_str, mut n: size_t) {
             5 as size_t,
         );
     };
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_map(mut x: *mut smart_str, mut n: size_t) {
+fn msgpack_pack_map(mut x: *mut smart_str, mut n: size_t) {
+    unsafe {
     if n < 16 as size_t {
         let mut d: ::core::ffi::c_uchar = (0x80 as ::core::ffi::c_int
             | n as uint8_t as ::core::ffi::c_int) as ::core::ffi::c_uchar;
@@ -1844,9 +1871,11 @@ unsafe fn msgpack_pack_map(mut x: *mut smart_str, mut n: size_t) {
             5 as size_t,
         );
     };
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_str(mut x: *mut smart_str, mut l: size_t) {
+fn msgpack_pack_str(mut x: *mut smart_str, mut l: size_t) {
+    unsafe {
     if l < 32 as size_t {
         let mut d: ::core::ffi::c_uchar = (0xa0 as ::core::ffi::c_int
             | l as uint8_t as ::core::ffi::c_int) as ::core::ffi::c_uchar;
@@ -1902,22 +1931,26 @@ unsafe fn msgpack_pack_str(mut x: *mut smart_str, mut l: size_t) {
             5 as size_t,
         );
     };
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_str_body(
+fn msgpack_pack_str_body(
     mut x: *mut smart_str,
     mut b: *const ::core::ffi::c_void,
     mut l: size_t,
 ) {
+    unsafe {
     smart_str_appendl(
         x,
         b as *const ::core::ffi::c_uchar as *const ::core::ffi::c_void
             as *const ::core::ffi::c_char,
         l,
     );
+    }
 }
 #[inline]
-unsafe fn msgpack_pack_v4raw(mut x: *mut smart_str, mut l: size_t) {
+fn msgpack_pack_v4raw(mut x: *mut smart_str, mut l: size_t) {
+    unsafe {
     if l < 32 as size_t {
         let mut d: ::core::ffi::c_uchar = (0xa0 as ::core::ffi::c_int
             | l as uint8_t as ::core::ffi::c_int) as ::core::ffi::c_uchar;
@@ -1963,6 +1996,7 @@ unsafe fn msgpack_pack_v4raw(mut x: *mut smart_str, mut l: size_t) {
             5 as size_t,
         );
     };
+    }
 }
 use self::msgpack_pack_str_body as msgpack_pack_v4raw_body;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

@@ -1028,10 +1028,11 @@ pub fn zif_readline_write_history(
     };
     }
 }
-unsafe extern "C" fn _readline_command_generator(
+extern "C" fn _readline_command_generator(
     mut text: *const ::core::ffi::c_char,
     mut state: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut myht: *mut HashTable = (*_readline_array.as_ptr()).value.arr as *mut HashTable;
     let mut entry: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::value_is_zero(state) {
@@ -1058,11 +1059,13 @@ unsafe extern "C" fn _readline_command_generator(
         }
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn _readline_string_zval(
+fn _readline_string_zval(
     mut ret: *mut zval,
     mut str: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(str.is_null()) {
         let mut _s: *const ::core::ffi::c_char = str as *mut ::core::ffi::c_char;
         let mut __z: *mut zval = ret;
@@ -1076,12 +1079,14 @@ unsafe fn _readline_string_zval(
     } else {
         (*ret).u1.type_info = IS_NULL as uint32_t;
     };
+    }
 }
-pub unsafe extern "C" fn php_readline_completion_cb(
+pub extern "C" fn php_readline_completion_cb(
     mut text: *const ::core::ffi::c_char,
     mut start: ::core::ffi::c_int,
     mut end: ::core::ffi::c_int,
 ) -> *mut *mut ::core::ffi::c_char {
+    unsafe {
     let mut params: [zval; 3] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1150,6 +1155,7 @@ pub unsafe extern "C" fn php_readline_completion_cb(
     );
     zval_ptr_dtor(_readline_array.as_ptr());
     return matches;
+    }
 }
 pub fn zif_readline_completion_function(
     mut execute_data: *mut zend_execute_data,
@@ -1207,7 +1213,8 @@ pub fn zif_readline_completion_function(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
     }
 }
-unsafe extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_char) {
+extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_char) {
+    unsafe {
     let mut params: [zval; 1] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1237,6 +1244,7 @@ unsafe extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_c
             as *mut zval,
     );
     zval_ptr_dtor(&raw mut dummy);
+    }
 }
 pub fn zif_readline_callback_handler_install(
     mut execute_data: *mut zend_execute_data,
@@ -2505,7 +2513,8 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 14]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_readline_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_readline_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_string_constant(
         b"READLINE_LIB\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
@@ -2514,6 +2523,7 @@ unsafe fn register_readline_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

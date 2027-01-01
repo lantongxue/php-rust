@@ -385,11 +385,12 @@ pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed
 pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V2;
 pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35V3;
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;
-unsafe fn zend_mm_mem_alloc(
+fn zend_mm_mem_alloc(
     mut storage: *mut zend_mm_storage,
     mut size: size_t,
     mut alignment: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if (size
         <= ((2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int
             * 1024 as ::core::ffi::c_int) as size_t)
@@ -425,6 +426,7 @@ unsafe fn zend_mm_mem_alloc(
         ) as ssize_t;
     });
     return NULL;
+    }
 }
 fn zend_mm_mem_free(
     mut storage: *mut zend_mm_storage,

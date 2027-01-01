@@ -1226,7 +1226,7 @@ pub fn phpdbg_get_property_key(
         .offset(1 as ::core::ffi::c_int as isize);
     }
 }
-unsafe fn phpdbg_parse_variable_arg_wrapper(
+fn phpdbg_parse_variable_arg_wrapper(
     mut name: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut keyname: *mut ::core::ffi::c_char,
@@ -1235,8 +1235,10 @@ unsafe fn phpdbg_parse_variable_arg_wrapper(
     mut zv: *mut zval,
     mut callback: phpdbg_parse_var_func,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return callback
         .expect("non-null function pointer")(name, len, keyname, keylen, parent, zv);
+    }
 }
 pub fn phpdbg_parse_variable(
     mut input: *mut ::core::ffi::c_char,

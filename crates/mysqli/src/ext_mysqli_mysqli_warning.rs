@@ -814,10 +814,11 @@ pub fn php_clear_warnings(mut w: *mut MYSQLI_WARNING) {
     }
     }
 }
-unsafe fn php_new_warning(
+fn php_new_warning(
     mut reason: *mut zval,
     mut errorno: ::core::ffi::c_int,
 ) -> *mut MYSQLI_WARNING {
+    unsafe {
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     w = _ecalloc(
         1 as size_t,
@@ -845,6 +846,7 @@ unsafe fn php_new_warning(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     (*w).errorno = errorno;
     return w;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_get_warnings(
@@ -959,11 +961,12 @@ pub fn zim_mysqli_warning_next(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
 }
-unsafe fn mysqli_warning_message(
+fn mysqli_warning_message(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) || (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr.is_null() {
         if !quiet {
@@ -986,12 +989,14 @@ unsafe fn mysqli_warning_message(
         zend_gc_addref(&mut (*_gc).gc);
     }
     return SUCCESS;
+    }
 }
-unsafe fn mysqli_warning_sqlstate(
+fn mysqli_warning_sqlstate(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) || (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr.is_null() {
         if !quiet {
@@ -1014,12 +1019,14 @@ unsafe fn mysqli_warning_sqlstate(
         zend_gc_addref(&mut (*_gc).gc);
     }
     return SUCCESS;
+    }
 }
-unsafe fn mysqli_warning_errno(
+fn mysqli_warning_errno(
     mut obj: *mut mysqli_object,
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
+    unsafe {
     let mut w: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     if php_zend_type_core::ptr_is_absent((*obj).ptr.is_null()) || (*((*obj).ptr as *mut MYSQLI_RESOURCE)).ptr.is_null() {
         if !quiet {
@@ -1036,6 +1043,7 @@ unsafe fn mysqli_warning_errno(
     (*__z).value.lval = (*w).errorno as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
+    }
 }
 pub fn zim_mysqli_warning___construct(
     mut execute_data: *mut zend_execute_data,
