@@ -7633,3 +7633,45 @@ zend_known_strings/fpm_worker_all_pools 等，锚点文件
 回调型 Rust 化、globals SyncCell 续；standard offset
 520 起。可并行分片：dl 登记表、handler 按扩展、
 globals 按名；应用验证推送单线。php-test 不刷新。
+
+## 第 201 轮（2027-01-01，globals SyncCell 续）
+b1 zend_empty/one_char/known_strings + ce_closure/ce_error
+SyncCell（176 文件，锚点 zend-helpers/jit_ir/jit_helpers/
+intl ZendStringV2 保留 extern 声明+no_mangle，SyncCell
+透明布局同符号；首验多行 decl 残行、reflection 内层属性
+插入位置、accelerator set 内裸读恢复留存）b8a8e8946
+offset560 双边同 39 过/1 跳。
+b2 zend_compile_file/string、zend_execute_ex/internal、
+module_registry SyncCell（锚点 zend_execute VM 变体/
+scanner/spl/xdebug/phar/phpdbg 文件型恢复留存）
+28fc381cf offset600 双边同 40 过。
+b3 basic_globals/output_globals/fpm_worker_all_pools
+SyncCell（pcre→standard 成环恢复、var/unserializer
+serialize 型、fpm/phpdbg 锚点恢复留存）5aa0c1863
+offset640 双边同 38 过/2 跳。
+b4 phpdbg/xdebug/phar/mysqlnd globals、zend_extensions、
+ce_traversable、zend_write/interrupt/resolve/stream_open
+SyncCell（服务重启丢锁一次重获 HELD 只续 b4；mod 同名
+zend_extensions.get()、zend_execute/xdebug/phpdbg 锚点
+恢复留存）dec22f322 offset680 双边同 40 过。
+b5 zend_string_init_interned/throw_exception_hook/
+observer fcall extensions/jit_startup_ok SyncCell
+（intl/accelerator 锚点恢复留存）f8a4681f6 offset720
+双边同 40 过。
+各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,165 持平（SyncCell 化不消
+unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
+static mut 568→505（-63）；extern "C" 2,961、
+no_mangle 2,606、transmute 1,908、transmute_const 975、
+export_name 83、*mut 241,538 持平；forbid 15+64、
+crate 98；VPS 剩 11G/target 2.0G。尚未真正纯 Rust。
+登记：dl 217 不变（静态 199/不做 6/评估 12），get_module
+仅 dl_test/skeleton；handler OptRustFn 2,475/
+NominalZifHandler 525；extern static 声明余约 280 处，
+globals SyncCell 法可续（dom ns magic token/mysqlnd
+methods 等，锚点文件保留声明+no_mangle）。
+下一轮 dl 集成、handler 引用化、剩余 extern 值使用
+回调型 Rust 化、globals SyncCell 续；standard offset
+760 起。可并行分片：dl 登记表、handler 按扩展、
+globals 按名；应用验证推送单线。php-test 不刷新。
