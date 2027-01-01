@@ -3100,7 +3100,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
                 &raw mut buf as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
                 b"%lu\0" as *const u8 as *const ::core::ffi::c_char,
-                if php_zend_type_core::value_is_nonzero((*smm_shared_globals).memory_exhausted as ::core::ffi::c_int) {
+                if php_zend_type_core::value_is_nonzero((*smm_shared_globals.get()).memory_exhausted as ::core::ffi::c_int) {
                     (*accel_shared_globals).misses
                 } else {
                     (*accel_shared_globals)
@@ -3119,7 +3119,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
                 b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
                 (accel_globals.accel_directives.memory_consumption as size_t)
                     .wrapping_sub(zend_shared_alloc_get_free_memory())
-                    .wrapping_sub((*smm_shared_globals).wasted_shared_memory),
+                    .wrapping_sub((*smm_shared_globals.get()).wasted_shared_memory),
             );
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
@@ -3141,7 +3141,7 @@ pub unsafe fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
                 &raw mut buf as *mut ::core::ffi::c_char,
                 ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
                 b"%zu\0" as *const u8 as *const ::core::ffi::c_char,
-                (*smm_shared_globals).wasted_shared_memory,
+                (*smm_shared_globals.get()).wasted_shared_memory,
             );
             php_info_print_table_row(
                 2 as ::core::ffi::c_int,
@@ -3530,7 +3530,7 @@ pub unsafe fn zif_opcache_get_status(
     add_assoc_bool(
         return_value,
         b"cache_full\0" as *const u8 as *const ::core::ffi::c_char,
-        (*smm_shared_globals).memory_exhausted,
+        (*smm_shared_globals.get()).memory_exhausted,
     );
     add_assoc_bool(
         return_value,
@@ -3559,7 +3559,7 @@ pub unsafe fn zif_opcache_get_status(
         b"used_memory\0" as *const u8 as *const ::core::ffi::c_char,
         (accel_globals.accel_directives.memory_consumption as size_t)
             .wrapping_sub(zend_shared_alloc_get_free_memory())
-            .wrapping_sub((*smm_shared_globals).wasted_shared_memory) as zend_long,
+            .wrapping_sub((*smm_shared_globals.get()).wasted_shared_memory) as zend_long,
     );
     add_assoc_long(
         &raw mut memory_usage,
@@ -3569,12 +3569,12 @@ pub unsafe fn zif_opcache_get_status(
     add_assoc_long(
         &raw mut memory_usage,
         b"wasted_memory\0" as *const u8 as *const ::core::ffi::c_char,
-        (*smm_shared_globals).wasted_shared_memory as zend_long,
+        (*smm_shared_globals.get()).wasted_shared_memory as zend_long,
     );
     add_assoc_double(
         &raw mut memory_usage,
         b"current_wasted_percentage\0" as *const u8 as *const ::core::ffi::c_char,
-        (*smm_shared_globals).wasted_shared_memory as ::core::ffi::c_double
+        (*smm_shared_globals.get()).wasted_shared_memory as ::core::ffi::c_double
             / accel_globals.accel_directives.memory_consumption as ::core::ffi::c_double
             * 100.0f64,
     );
@@ -3697,7 +3697,7 @@ pub unsafe fn zif_opcache_get_status(
     add_assoc_long(
         &raw mut statistics,
         b"misses\0" as *const u8 as *const ::core::ffi::c_char,
-        (if php_zend_type_core::value_is_nonzero((*smm_shared_globals).memory_exhausted as ::core::ffi::c_int) {
+        (if php_zend_type_core::value_is_nonzero((*smm_shared_globals.get()).memory_exhausted as ::core::ffi::c_int) {
             (*accel_shared_globals).misses
         } else {
             (*accel_shared_globals)
@@ -4316,7 +4316,7 @@ pub unsafe fn zif_opcache_get_configuration(
     (*__z_2).value.arr = __arr_2 as *mut zend_array;
     (*__z_2).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_accel_blacklist_apply(
-        &raw mut accel_blacklist,
+        accel_blacklist.as_ptr(),
         Some(
             add_blacklist_path
                ,

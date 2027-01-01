@@ -4927,7 +4927,7 @@ unsafe fn php_openssl_sockop_set_option(
             if value == -(1 as ::core::ffi::c_int) {
                 if (*sslsock).s.timeout.tv_sec == -(1 as ::core::ffi::c_int) as __time_t
                 {
-                    tv.tv_sec = file_globals.default_socket_timeout as time_t
+                    tv.tv_sec = (*file_globals.as_ptr()).default_socket_timeout as time_t
                         as __time_t;
                     tv.tv_usec = 0 as __suseconds_t;
                 } else {
@@ -5491,7 +5491,7 @@ pub unsafe extern "C" fn php_openssl_ssl_socket_factory(
         ::core::mem::size_of::<php_openssl_netstream_data_t>() as size_t,
     );
     (*sslsock).s.is_blocked = true_0 != 0;
-    (*sslsock).s.timeout.tv_sec = file_globals.default_socket_timeout as time_t
+    (*sslsock).s.timeout.tv_sec = (*file_globals.as_ptr()).default_socket_timeout as time_t
         as __time_t;
     (*sslsock).s.timeout.tv_usec = 0 as __suseconds_t;
     (*sslsock).connect_timeout.tv_sec = (*timeout).tv_sec;

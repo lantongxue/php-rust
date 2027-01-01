@@ -993,7 +993,7 @@ use php_zend_helpers::DBG_INF_FMT;
 use php_zend_helpers::DBG_ENTER;
 
 static mut mysqlnd_library_initted: bool = FALSE != 0;
-static mut mysqlnd_plugin_core: st_mysqlnd_plugin_core = {
+static mysqlnd_plugin_core: php_zend_helpers::SyncCell<st_mysqlnd_plugin_core> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_plugin_core {
         plugin_header: st_mysqlnd_plugin_header {
             plugin_api_version: MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint,
@@ -1014,12 +1014,12 @@ static mut mysqlnd_plugin_core: st_mysqlnd_plugin_core = {
             },
         },
     }
-};
+});
 pub unsafe fn mysqlnd_library_end() {
     if mysqlnd_library_initted as ::core::ffi::c_int == TRUE {
         mysqlnd_plugin_subsystem_end();
-        mysqlnd_stats_end(mysqlnd_global_stats, true);
-        mysqlnd_global_stats = ::core::ptr::null_mut::<MYSQLND_STATS>();
+        mysqlnd_stats_end(mysqlnd_global_stats.get(), true);
+        mysqlnd_global_stats.set(::core::ptr::null_mut::<MYSQLND_STATS>());
         mysqlnd_library_initted = php_zend_type_core::value_is_nonzero(FALSE);
         mysqlnd_reverse_api_end();
     }
@@ -1037,13 +1037,13 @@ pub unsafe fn mysqlnd_library_init() {
             .expect("non-null function pointer")(&raw mut mysqlnd_mysqlnd_conn_data_methods);
         _mysqlnd_init_ps_subsystem();
         mysqlnd_stats_init(
-            &raw mut mysqlnd_global_stats,
+            mysqlnd_global_stats.as_ptr(),
             STAT_LAST as ::core::ffi::c_int as size_t,
             true,
         );
         mysqlnd_plugin_subsystem_init();
-        mysqlnd_plugin_core.plugin_header.plugin_stats.values = mysqlnd_global_stats;
-        mysqlnd_plugin_register_ex(&raw mut mysqlnd_plugin_core as *mut st_mysqlnd_plugin_header);
+        (*mysqlnd_plugin_core.as_ptr()).plugin_header.plugin_stats.values = mysqlnd_global_stats.get();
+        mysqlnd_plugin_register_ex(mysqlnd_plugin_core.as_ptr() as *mut st_mysqlnd_plugin_header);
         mysqlnd_debug_trace_plugin_register();
         mysqlnd_register_builtin_authentication_plugins();
         mysqlnd_reverse_api_init();

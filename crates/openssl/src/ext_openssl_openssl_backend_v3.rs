@@ -801,18 +801,18 @@ pub unsafe fn php_openssl_pkey_new_from_name(
     mut id: ::core::ffi::c_int,
 ) -> *mut EVP_PKEY_CTX {
     return EVP_PKEY_CTX_new_from_name(
-        openssl_globals.ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.libctx,
         name,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
 }
 pub unsafe fn php_openssl_pkey_new_from_pkey(
     mut pkey: *mut EVP_PKEY,
 ) -> *mut EVP_PKEY_CTX {
     return EVP_PKEY_CTX_new_from_pkey(
-        openssl_globals.ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.libctx,
         pkey,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
 }
 pub unsafe fn php_openssl_pkey_init_rsa(
@@ -1421,8 +1421,8 @@ pub unsafe fn php_openssl_pkey_init_ec(
                 current_block = 14720080586974304022;
             } else {
                 group = EC_GROUP_new_by_curve_name_ex(
-                    openssl_globals.ctx.libctx,
-                    openssl_globals.ctx.propq,
+                    (*openssl_globals.as_ptr()).ctx.libctx,
+                    (*openssl_globals.as_ptr()).ctx.propq,
                     nid,
                 );
                 if php_zend_type_core::ptr_is_absent(group.is_null()) {
@@ -2530,7 +2530,7 @@ pub unsafe fn php_openssl_get_evp_md_by_name(
     if php_zend_type_core::ptr_is_present(dp.is_null()) {
         return dp;
     }
-    return EVP_MD_fetch(openssl_globals.ctx.libctx, name, openssl_globals.ctx.propq);
+    return EVP_MD_fetch((*openssl_globals.as_ptr()).ctx.libctx, name, (*openssl_globals.as_ptr()).ctx.propq);
 }
 static php_openssl_digest_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 11]> = php_zend_helpers::SyncStatic([
     ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2586,7 +2586,7 @@ pub unsafe fn php_openssl_get_evp_cipher_by_name(
     if php_zend_type_core::ptr_is_present(cp.is_null()) {
         return cp;
     }
-    return EVP_CIPHER_fetch(openssl_globals.ctx.libctx, name, openssl_globals.ctx.propq);
+    return EVP_CIPHER_fetch((*openssl_globals.as_ptr()).ctx.libctx, name, (*openssl_globals.as_ptr()).ctx.propq);
 }
 pub unsafe fn php_openssl_get_evp_cipher_from_algo(
     mut algo: zend_long,
@@ -2663,7 +2663,7 @@ pub unsafe fn php_openssl_get_cipher_methods(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     EVP_CIPHER_do_all_provided(
-        openssl_globals.ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.libctx,
         if php_zend_type_core::value_is_nonzero(aliases as ::core::ffi::c_int) {
             Some(
                 php_openssl_add_cipher_or_alias
@@ -2689,7 +2689,7 @@ pub unsafe fn php_openssl_get_cipher_methods(
 #[no_mangle]
 pub unsafe extern "C" fn php_openssl_nconf_new() -> *mut CONF {
     return NCONF_new_ex(
-        openssl_globals.ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.libctx,
         ::core::ptr::null_mut::<CONF_METHOD>(),
     );
 }
@@ -2697,8 +2697,8 @@ pub unsafe fn php_openssl_pem_read_asn1_bio_x509(
     mut in_0: *mut BIO,
 ) -> *mut X509 {
     let mut x: *mut X509 = X509_new_ex(
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
     if php_zend_type_core::ptr_is_absent(x.is_null()) {
         return ::core::ptr::null_mut::<X509>();
@@ -2728,8 +2728,8 @@ pub unsafe fn php_openssl_pem_read_asn1_bio_x509(
 }
 pub unsafe fn php_openssl_pem_read_bio_x509(mut in_0: *mut BIO) -> *mut X509 {
     let mut x: *mut X509 = X509_new_ex(
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
     if php_zend_type_core::ptr_is_absent(x.is_null()) {
         return ::core::ptr::null_mut::<X509>();
@@ -2744,8 +2744,8 @@ pub unsafe fn php_openssl_pem_read_bio_x509_req(
     mut in_0: *mut BIO,
 ) -> *mut X509_REQ {
     let mut xr: *mut X509_REQ = X509_REQ_new_ex(
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
     if php_zend_type_core::ptr_is_absent(xr.is_null()) {
         return ::core::ptr::null_mut::<X509_REQ>();
@@ -2765,8 +2765,8 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_x509_info(
         ::core::ptr::null_mut::<stack_st_X509_INFO>(),
         None,
         NULL,
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
 }
 pub unsafe fn php_openssl_pem_read_bio_public_key(
@@ -2777,8 +2777,8 @@ pub unsafe fn php_openssl_pem_read_bio_public_key(
         ::core::ptr::null_mut::<*mut EVP_PKEY>(),
         None,
         NULL,
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
 }
 pub unsafe fn php_openssl_pem_read_bio_private_key(
@@ -2791,8 +2791,8 @@ pub unsafe fn php_openssl_pem_read_bio_private_key(
         ::core::ptr::null_mut::<*mut EVP_PKEY>(),
         cb,
         u,
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
 }
 #[no_mangle]
@@ -2800,8 +2800,8 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_pkcs7(
     mut in_0: *mut BIO,
 ) -> *mut PKCS7 {
     let mut p: *mut PKCS7 = PKCS7_new_ex(
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
     if php_zend_type_core::ptr_is_absent(p.is_null()) {
         return ::core::ptr::null_mut::<PKCS7>();
@@ -2817,8 +2817,8 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_cms(
     mut in_0: *mut BIO,
 ) -> *mut CMS_ContentInfo {
     let mut ci: *mut CMS_ContentInfo = CMS_ContentInfo_new_ex(
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
     if php_zend_type_core::ptr_is_absent(ci.is_null()) {
         return ::core::ptr::null_mut::<CMS_ContentInfo>();
@@ -2834,8 +2834,8 @@ pub unsafe extern "C" fn php_openssl_d2i_bio_cms(
     mut in_0: *mut BIO,
 ) -> *mut CMS_ContentInfo {
     let mut ci: *mut CMS_ContentInfo = CMS_ContentInfo_new_ex(
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
     if php_zend_type_core::ptr_is_absent(ci.is_null()) {
         return ::core::ptr::null_mut::<CMS_ContentInfo>();
@@ -2852,8 +2852,8 @@ pub unsafe extern "C" fn php_openssl_smime_read_cms(
     mut bcont: *mut *mut BIO,
 ) -> *mut CMS_ContentInfo {
     let mut ci: *mut CMS_ContentInfo = CMS_ContentInfo_new_ex(
-        openssl_globals.ctx.libctx,
-        openssl_globals.ctx.propq,
+        (*openssl_globals.as_ptr()).ctx.libctx,
+        (*openssl_globals.as_ptr()).ctx.propq,
     );
     if php_zend_type_core::ptr_is_absent(ci.is_null()) {
         return ::core::ptr::null_mut::<CMS_ContentInfo>();

@@ -6036,7 +6036,7 @@ unsafe fn lxb_css_value_color_hex_sr(
     let mut rgba: *const lxb_css_value_color_hex_rgba_t = &raw const (*hex).rgba;
     let mut hmo: *const lxb_char_t = &raw const lexbor_str_res_map_hex_to_char_lowercase
         as *const lxb_char_t;
-    let mut hmt: *mut *const ::core::ffi::c_char = &raw mut lexbor_str_res_char_to_two_hex_value_lowercase
+    let mut hmt: *mut *const ::core::ffi::c_char = lexbor_str_res_char_to_two_hex_value_lowercase.as_ptr()
         as *mut *const ::core::ffi::c_char;
     status = cb.expect("non-null function pointer")(str_hash.data, str_hash.length, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {

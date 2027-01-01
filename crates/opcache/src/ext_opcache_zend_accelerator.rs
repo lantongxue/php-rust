@@ -1370,7 +1370,7 @@ unsafe fn accel_getcwd() -> *mut zend_string {
 pub unsafe fn zend_accel_schedule_restart_if_necessary(
     mut reason: zend_accel_restart_reason,
 ) {
-    if (*smm_shared_globals).wasted_shared_memory as ::core::ffi::c_double
+    if (*smm_shared_globals.get()).wasted_shared_memory as ::core::ffi::c_double
         / accel_globals.accel_directives.memory_consumption as ::core::ffi::c_double
         >= accel_globals.accel_directives.max_wasted_percentage
     {
@@ -2183,7 +2183,7 @@ unsafe fn accel_replace_string_by_shm_permanent(
     return str;
 }
 unsafe fn accel_use_shm_interned_strings() {
-    zend_signal_globals.depth += 1;
+    (*zend_signal_globals.as_ptr()).depth += 1;
     if accel_globals.accel_directives.protect_memory {
         zend_accel_shared_protect(false_0 != 0);
     }
@@ -2205,9 +2205,9 @@ unsafe fn accel_use_shm_interned_strings() {
     if accel_globals.accel_directives.protect_memory {
         zend_accel_shared_protect(true_0 != 0);
     }
-    let fresh11 = zend_signal_globals.depth;
-    zend_signal_globals.depth = zend_signal_globals.depth - 1;
-    if fresh11 == zend_signal_globals.blocked {
+    let fresh11 = (*zend_signal_globals.as_ptr()).depth;
+    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+    if fresh11 == (*zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
 }
@@ -2780,7 +2780,7 @@ pub unsafe fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_
                     if accel_globals.accelerator_enabled {
                         let mut str_0: *mut zend_string = accel_find_interned_string(cwd_str);
                         if php_zend_type_core::ptr_is_absent(str_0.is_null()) {
-                            zend_signal_globals.depth += 1;
+                            (*zend_signal_globals.as_ptr()).depth += 1;
                             if accel_globals.accel_directives.protect_memory {
                                 zend_accel_shared_protect(false_0 != 0);
                             }
@@ -2800,9 +2800,9 @@ pub unsafe fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_
                             if accel_globals.accel_directives.protect_memory {
                                 zend_accel_shared_protect(true_0 != 0);
                             }
-                            let fresh15 = zend_signal_globals.depth;
-                            zend_signal_globals.depth = zend_signal_globals.depth - 1;
-                            if fresh15 == zend_signal_globals.blocked {
+                            let fresh15 = (*zend_signal_globals.as_ptr()).depth;
+                            (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+                            if fresh15 == (*zend_signal_globals.as_ptr()).blocked {
                                 zend_signal_handler_unblock();
                             }
                         }
@@ -2868,7 +2868,7 @@ pub unsafe fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_
                         let mut str_1: *mut zend_string =
                             accel_find_interned_string(accel_globals.include_path);
                         if php_zend_type_core::ptr_is_absent(str_1.is_null()) {
-                            zend_signal_globals.depth += 1;
+                            (*zend_signal_globals.as_ptr()).depth += 1;
                             if accel_globals.accel_directives.protect_memory {
                                 zend_accel_shared_protect(false_0 != 0);
                             }
@@ -2885,9 +2885,9 @@ pub unsafe fn accel_make_persistent_key(mut str: *mut zend_string) -> *mut zend_
                             if accel_globals.accel_directives.protect_memory {
                                 zend_accel_shared_protect(true_0 != 0);
                             }
-                            let fresh16 = zend_signal_globals.depth;
-                            zend_signal_globals.depth = zend_signal_globals.depth - 1;
-                            if fresh16 == zend_signal_globals.blocked {
+                            let fresh16 = (*zend_signal_globals.as_ptr()).depth;
+                            (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+                            if fresh16 == (*zend_signal_globals.as_ptr()).blocked {
                                 zend_signal_handler_unblock();
                             }
                         }
@@ -3016,10 +3016,10 @@ unsafe fn zend_accel_discard_script(mut persistent_script: *mut zend_persistent_
     }
     (*persistent_script).corrupted = true_0 != 0;
     (*persistent_script).timestamp = 0 as accel_time_t;
-    (*smm_shared_globals).wasted_shared_memory = (*smm_shared_globals)
+    (*smm_shared_globals.get()).wasted_shared_memory = (*smm_shared_globals.get())
         .wasted_shared_memory
         .wrapping_add((*persistent_script).dynamic_members.memory_consumption as size_t);
-    if (*smm_shared_globals).memory_exhausted {
+    if (*smm_shared_globals.get()).memory_exhausted {
         let mut reason: zend_accel_restart_reason = (if zend_accel_hash_is_full(&mut (*accel_shared_globals).hash) as ::core::ffi::c_int
             != 0
         {
@@ -3080,7 +3080,7 @@ pub unsafe fn zend_accel_invalidate(
             || do_validate_timestamps(persistent_script, &raw mut file_handle)
                 == FAILURE as ::core::ffi::c_int
         {
-            zend_signal_globals.depth += 1;
+            (*zend_signal_globals.as_ptr()).depth += 1;
             if accel_globals.accel_directives.protect_memory {
                 zend_accel_shared_protect(false_0 != 0);
             }
@@ -3088,9 +3088,9 @@ pub unsafe fn zend_accel_invalidate(
             if accel_globals.accel_directives.protect_memory {
                 zend_accel_shared_protect(true_0 != 0);
             }
-            let fresh26 = zend_signal_globals.depth;
-            zend_signal_globals.depth = zend_signal_globals.depth - 1;
-            if fresh26 == zend_signal_globals.blocked {
+            let fresh26 = (*zend_signal_globals.as_ptr()).depth;
+            (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+            if fresh26 == (*zend_signal_globals.as_ptr()).blocked {
                 zend_signal_handler_unblock();
             }
         }
@@ -3146,7 +3146,7 @@ unsafe fn zend_accel_add_key(
                 ACCEL_LOG_DEBUG,
                 b"No more entries in hash table!\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            (*smm_shared_globals).memory_exhausted = true_0 != 0;
+            (*smm_shared_globals.get()).memory_exhausted = true_0 != 0;
             zend_accel_schedule_restart_if_necessary(ACCEL_RESTART_HASH);
         } else {
             let mut new_key: *mut zend_string = accel_new_interned_key(key);
@@ -3292,7 +3292,7 @@ unsafe fn cache_script_in_shared_memory(
             ACCEL_LOG_DEBUG,
             b"No more entries in hash table!\0" as *const u8 as *const ::core::ffi::c_char,
         );
-        (*smm_shared_globals).memory_exhausted = true_0 != 0;
+        (*smm_shared_globals.get()).memory_exhausted = true_0 != 0;
         zend_accel_schedule_restart_if_necessary(ACCEL_RESTART_HASH);
         zend_shared_alloc_unlock();
         if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.file_cache.is_null()) {
@@ -3384,7 +3384,7 @@ unsafe fn cache_script_in_shared_memory(
                         b"No more entries in hash table!\0" as *const u8
                             as *const ::core::ffi::c_char,
                     );
-                    (*smm_shared_globals).memory_exhausted = true_0 != 0;
+                    (*smm_shared_globals.get()).memory_exhausted = true_0 != 0;
                     zend_accel_schedule_restart_if_necessary(ACCEL_RESTART_HASH);
                 }
             } else {
@@ -3509,7 +3509,7 @@ unsafe fn opcache_compile_file(
     }
     if php_zend_type_core::ptr_is_present((*file_handle).opened_path.is_null())
         && zend_accel_blacklist_is_blacklisted(
-            &raw mut accel_blacklist,
+            accel_blacklist.as_ptr(),
             &raw mut (*(*file_handle).opened_path).val as *mut ::core::ffi::c_char,
             (*(*file_handle).opened_path).len,
         ) as ::core::ffi::c_int
@@ -3706,7 +3706,7 @@ unsafe fn file_cache_compile_file(
             return ::core::ptr::null_mut::<zend_op_array>();
         }
     }
-    zend_signal_globals.depth += 1;
+    (*zend_signal_globals.as_ptr()).depth += 1;
     if accel_globals.accel_directives.protect_memory {
         zend_accel_shared_protect(false_0 != 0);
     }
@@ -3714,9 +3714,9 @@ unsafe fn file_cache_compile_file(
     if accel_globals.accel_directives.protect_memory {
         zend_accel_shared_protect(true_0 != 0);
     }
-    let fresh23 = zend_signal_globals.depth;
-    zend_signal_globals.depth = zend_signal_globals.depth - 1;
-    if fresh23 == zend_signal_globals.blocked {
+    let fresh23 = (*zend_signal_globals.as_ptr()).depth;
+    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+    if fresh23 == (*zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
     if php_zend_type_core::ptr_is_present(persistent_script.is_null()) {
@@ -4156,7 +4156,7 @@ pub unsafe extern "C" fn persistent_compile_file(
                 if php_zend_type_core::ptr_is_present(bucket.is_null()) {
                     persistent_script = zend_accel_hash_entry_data(bucket) as *mut zend_persistent_script;
                     if php_zend_type_core::ptr_is_present(key.is_null()) && !(*persistent_script).corrupted {
-                        zend_signal_globals.depth += 1;
+                        (*zend_signal_globals.as_ptr()).depth += 1;
                         if accel_globals.accel_directives.protect_memory {
                             zend_accel_shared_protect(false_0 != 0);
                         }
@@ -4166,9 +4166,9 @@ pub unsafe extern "C" fn persistent_compile_file(
                         if accel_globals.accel_directives.protect_memory {
                             zend_accel_shared_protect(true_0 != 0);
                         }
-                        let fresh17 = zend_signal_globals.depth;
-                        zend_signal_globals.depth = zend_signal_globals.depth - 1;
-                        if fresh17 == zend_signal_globals.blocked {
+                        let fresh17 = (*zend_signal_globals.as_ptr()).depth;
+                        (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+                        if fresh17 == (*zend_signal_globals.as_ptr()).blocked {
                             zend_signal_handler_unblock();
                         }
                     }
@@ -4219,7 +4219,7 @@ pub unsafe extern "C" fn persistent_compile_file(
         }
         return ::core::ptr::null_mut::<zend_op_array>();
     }
-    zend_signal_globals.depth += 1;
+    (*zend_signal_globals.as_ptr()).depth += 1;
     if accel_globals.accel_directives.protect_memory {
         zend_accel_shared_protect(false_0 != 0);
     }
@@ -4241,15 +4241,15 @@ pub unsafe extern "C" fn persistent_compile_file(
             zend_hash_next_free_element(&*(executor_globals.zend_constants)) as uint32_t;
         let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
         (*accel_shared_globals).misses = (*accel_shared_globals).misses.wrapping_add(1);
-        if php_zend_type_core::value_is_nonzero((*smm_shared_globals).memory_exhausted as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*smm_shared_globals.get()).memory_exhausted as ::core::ffi::c_int)
             || php_zend_type_core::value_is_nonzero((*accel_shared_globals).restart_pending as ::core::ffi::c_int)
         {
             if accel_globals.accel_directives.protect_memory {
                 zend_accel_shared_protect(true_0 != 0);
             }
-            let fresh18 = zend_signal_globals.depth;
-            zend_signal_globals.depth = zend_signal_globals.depth - 1;
-            if fresh18 == zend_signal_globals.blocked {
+            let fresh18 = (*zend_signal_globals.as_ptr()).depth;
+            (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+            if fresh18 == (*zend_signal_globals.as_ptr()).blocked {
                 zend_signal_handler_unblock();
             }
             if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.file_cache.is_null()) {
@@ -4264,13 +4264,13 @@ pub unsafe extern "C" fn persistent_compile_file(
         if accel_globals.accel_directives.protect_memory {
             zend_accel_shared_protect(true_0 != 0);
         }
-        let fresh19 = zend_signal_globals.depth;
-        zend_signal_globals.depth = zend_signal_globals.depth - 1;
-        if fresh19 == zend_signal_globals.blocked {
+        let fresh19 = (*zend_signal_globals.as_ptr()).depth;
+        (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+        if fresh19 == (*zend_signal_globals.as_ptr()).blocked {
             zend_signal_handler_unblock();
         }
         persistent_script = opcache_compile_file(file_handle, type_0, &raw mut op_array);
-        zend_signal_globals.depth += 1;
+        (*zend_signal_globals.as_ptr()).depth += 1;
         if accel_globals.accel_directives.protect_memory {
             zend_accel_shared_protect(false_0 != 0);
         }
@@ -4289,9 +4289,9 @@ pub unsafe extern "C" fn persistent_compile_file(
             if accel_globals.accel_directives.protect_memory {
                 zend_accel_shared_protect(true_0 != 0);
             }
-            let fresh20 = zend_signal_globals.depth;
-            zend_signal_globals.depth = zend_signal_globals.depth - 1;
-            if fresh20 == zend_signal_globals.blocked {
+            let fresh20 = (*zend_signal_globals.as_ptr()).depth;
+            (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+            if fresh20 == (*zend_signal_globals.as_ptr()).blocked {
                 zend_signal_handler_unblock();
             }
             zend_emit_recorded_errors();
@@ -4310,9 +4310,9 @@ pub unsafe extern "C" fn persistent_compile_file(
         if accel_globals.accel_directives.protect_memory {
             zend_accel_shared_protect(true_0 != 0);
         }
-        let fresh21 = zend_signal_globals.depth;
-        zend_signal_globals.depth = zend_signal_globals.depth - 1;
-        if fresh21 == zend_signal_globals.blocked {
+        let fresh21 = (*zend_signal_globals.as_ptr()).depth;
+        (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+        if fresh21 == (*zend_signal_globals.as_ptr()).blocked {
             zend_signal_handler_unblock();
         }
         if accel_globals.accel_directives.record_warnings {
@@ -4586,9 +4586,9 @@ pub unsafe extern "C" fn persistent_compile_file(
         if accel_globals.accel_directives.protect_memory {
             zend_accel_shared_protect(true_0 != 0);
         }
-        let fresh22 = zend_signal_globals.depth;
-        zend_signal_globals.depth = zend_signal_globals.depth - 1;
-        if fresh22 == zend_signal_globals.blocked {
+        let fresh22 = (*zend_signal_globals.as_ptr()).depth;
+        (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+        if fresh22 == (*zend_signal_globals.as_ptr()).blocked {
             zend_signal_handler_unblock();
         }
         zend_emit_recorded_errors_ex(
@@ -4746,7 +4746,7 @@ pub unsafe fn persistent_zend_resolve_path(
                         zend_accel_hash_entry_data(bucket_0) as *mut zend_persistent_script;
                     if !(*persistent_script_0).corrupted {
                         if php_zend_type_core::ptr_is_present(key.is_null()) {
-                            zend_signal_globals.depth += 1;
+                            (*zend_signal_globals.as_ptr()).depth += 1;
                             if accel_globals.accel_directives.protect_memory {
                                 zend_accel_shared_protect(false_0 != 0);
                             }
@@ -4756,9 +4756,9 @@ pub unsafe fn persistent_zend_resolve_path(
                             if accel_globals.accel_directives.protect_memory {
                                 zend_accel_shared_protect(true_0 != 0);
                             }
-                            let fresh13 = zend_signal_globals.depth;
-                            zend_signal_globals.depth = zend_signal_globals.depth - 1;
-                            if fresh13 == zend_signal_globals.blocked {
+                            let fresh13 = (*zend_signal_globals.as_ptr()).depth;
+                            (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+                            if fresh13 == (*zend_signal_globals.as_ptr()).blocked {
                                 zend_signal_handler_unblock();
                             }
                         } else {
@@ -4786,11 +4786,11 @@ pub unsafe fn persistent_zend_resolve_path(
     return accelerator_orig_zend_resolve_path.get().expect("non-null function pointer")(filename);
 }
 unsafe fn zend_reset_cache_vars() {
-    (*smm_shared_globals).memory_exhausted = false_0 != 0;
+    (*smm_shared_globals.get()).memory_exhausted = false_0 != 0;
     (*accel_shared_globals).hits = 0 as zend_ulong;
     (*accel_shared_globals).misses = 0 as zend_ulong;
     (*accel_shared_globals).blacklist_misses = 0 as zend_ulong;
-    (*smm_shared_globals).wasted_shared_memory = 0 as size_t;
+    (*smm_shared_globals.get()).wasted_shared_memory = 0 as size_t;
     (*accel_shared_globals).restart_pending = false_0 != 0;
     (*accel_shared_globals).force_restart_time = 0 as time_t;
     (*accel_shared_globals).map_ptr_last = compiler_globals.map_ptr_last;
@@ -4798,7 +4798,7 @@ unsafe fn zend_reset_cache_vars() {
 }
 unsafe fn accel_reset_pcre_cache() {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
-    let mut __ht: *const HashTable = &raw mut pcre_globals.pcre_cache;
+    let mut __ht: *const HashTable = &raw mut (*pcre_globals.as_ptr()).pcre_cache;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -4817,7 +4817,7 @@ unsafe fn accel_reset_pcre_cache() {
             p = _p;
             if zend_accel_in_shm((*p).key as *mut ::core::ffi::c_void) {
                 (*p).key = ::core::ptr::null_mut::<zend_string>();
-                zend_hash_del_bucket(&raw mut pcre_globals.pcre_cache, p);
+                zend_hash_del_bucket(&raw mut (*pcre_globals.as_ptr()).pcre_cache, p);
             }
         }
         _p = _p.offset(1);
@@ -4908,7 +4908,7 @@ pub unsafe fn zm_activate_zend_accelerator(
     } else {
         accel_globals.root_hash = 0 as zend_ulong;
     }
-    zend_signal_globals.depth += 1;
+    (*zend_signal_globals.as_ptr()).depth += 1;
     if accel_globals.accel_directives.protect_memory {
         zend_accel_shared_protect(false_0 != 0);
     }
@@ -4982,9 +4982,9 @@ pub unsafe fn zm_activate_zend_accelerator(
     if accel_globals.accel_directives.protect_memory {
         zend_accel_shared_protect(true_0 != 0);
     }
-    let fresh24 = zend_signal_globals.depth;
-    zend_signal_globals.depth = zend_signal_globals.depth - 1;
-    if fresh24 == zend_signal_globals.blocked {
+    let fresh24 = (*zend_signal_globals.as_ptr()).depth;
+    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+    if fresh24 == (*zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
     if php_zend_type_core::value_is_nonzero(accel_globals.accelerator_enabled as ::core::ffi::c_int)
@@ -5101,7 +5101,7 @@ unsafe fn zend_accel_init_shm() -> zend_result {
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_accel_shared_globals>() as size_t,
     );
-    (*smm_shared_globals).app_shared_globals = accel_shared_globals as *mut ::core::ffi::c_void;
+    (*smm_shared_globals.get()).app_shared_globals = accel_shared_globals as *mut ::core::ffi::c_void;
     zend_accel_hash_init(
         &raw mut (*accel_shared_globals).hash,
         accel_globals.accel_directives.max_accelerated_files as uint32_t,
@@ -5493,7 +5493,7 @@ unsafe fn accel_move_code_to_huge_pages() {
     }
 }
 pub unsafe fn start_accel_extension() {
-    zend_register_extension(&raw mut opcache_extension_entry as *mut _, NULL_0);
+    zend_register_extension(opcache_extension_entry.as_ptr() as *mut _, NULL_0);
 }
 unsafe fn accel_startup(mut extension: *mut zend_extension) -> ::core::ffi::c_int {
     accel_globals_ctor(&raw mut accel_globals);
@@ -5611,7 +5611,7 @@ unsafe fn accel_post_startup() -> zend_result {
                 reattached = true_0 != 0;
                 zend_shared_alloc_lock();
                 accel_shared_globals =
-                    (*smm_shared_globals).app_shared_globals as *mut zend_accel_shared_globals;
+                    (*smm_shared_globals.get()).app_shared_globals as *mut zend_accel_shared_globals;
                 zend_interned_strings_set_request_storage_handlers(
                     Some(
                         accel_new_interned_string_for_php
@@ -5644,14 +5644,14 @@ unsafe fn accel_post_startup() -> zend_result {
             if php_zend_type_core::value_is_zero(jit_globals.buffer_size) {
                 jit_globals.enabled = false_0 != 0;
                 jit_globals.on = false_0 != 0;
-            } else if php_zend_type_core::ptr_is_absent((*smm_shared_globals).reserved.is_null()) {
+            } else if php_zend_type_core::ptr_is_absent((*smm_shared_globals.get()).reserved.is_null()) {
                 zend_accel_error_noreturn(
                     ACCEL_LOG_FATAL,
                     b"Could not enable JIT: could not use reserved buffer!\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
             } else {
-                zend_jit_startup((*smm_shared_globals).reserved, jit_size, reattached);
+                zend_jit_startup((*smm_shared_globals.get()).reserved, jit_size, reattached);
                 zend_jit_startup_ok = true_0 != 0;
             }
         }
@@ -5791,7 +5791,7 @@ unsafe fn accel_post_startup() -> zend_result {
     }
     accel_startup_ok.set(true_0 != 0);
     zend_accel_override_file_functions();
-    accel_blacklist.entries = ::core::ptr::null_mut::<zend_blacklist_entry>();
+    (*accel_blacklist.as_ptr()).entries = ::core::ptr::null_mut::<zend_blacklist_entry>();
     if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(accel_startup_ok.get() as ::core::ffi::c_int)
         && !accel_globals
@@ -5800,9 +5800,9 @@ unsafe fn accel_post_startup() -> zend_result {
             .is_null()
         && php_zend_type_core::value_is_nonzero(*accel_globals.accel_directives.user_blacklist_filename as ::core::ffi::c_int)
     {
-        zend_accel_blacklist_init(&raw mut accel_blacklist);
+        zend_accel_blacklist_init(accel_blacklist.as_ptr());
         zend_accel_blacklist_load(
-            &raw mut accel_blacklist,
+            accel_blacklist.as_ptr(),
             accel_globals.accel_directives.user_blacklist_filename,
         );
     }
@@ -5841,7 +5841,7 @@ pub unsafe fn accel_shutdown() {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     let mut _file_cache_only: bool = false_0 != 0;
     zend_jit_shutdown();
-    zend_accel_blacklist_shutdown(&raw mut accel_blacklist);
+    zend_accel_blacklist_shutdown(accel_blacklist.as_ptr());
     if !accel_globals.enabled || !accel_startup_ok.get() {
         accel_globals_dtor(&raw mut accel_globals);
         return;
@@ -5892,7 +5892,7 @@ pub unsafe fn zend_accel_schedule_restart(mut reason: zend_accel_restart_reason)
         b"Restart Scheduled! Reason: %s\0" as *const u8 as *const ::core::ffi::c_char,
         zend_accel_restart_reason_text[reason as usize],
     );
-    zend_signal_globals.depth += 1;
+    (*zend_signal_globals.as_ptr()).depth += 1;
     if accel_globals.accel_directives.protect_memory {
         zend_accel_shared_protect(false_0 != 0);
     }
@@ -5911,9 +5911,9 @@ pub unsafe fn zend_accel_schedule_restart(mut reason: zend_accel_restart_reason)
     if accel_globals.accel_directives.protect_memory {
         zend_accel_shared_protect(true_0 != 0);
     }
-    let fresh14 = zend_signal_globals.depth;
-    zend_signal_globals.depth = zend_signal_globals.depth - 1;
-    if fresh14 == zend_signal_globals.blocked {
+    let fresh14 = (*zend_signal_globals.as_ptr()).depth;
+    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+    if fresh14 == (*zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
 }
@@ -8796,7 +8796,7 @@ unsafe fn accel_preload(
                 );
                 preload_optimize(script);
                 zend_shared_alloc_init_xlat_table();
-                zend_signal_globals.depth += 1;
+                (*zend_signal_globals.as_ptr()).depth += 1;
                 if accel_globals.accel_directives.protect_memory {
                     zend_accel_shared_protect(false_0 != 0);
                 }
@@ -8804,9 +8804,9 @@ unsafe fn accel_preload(
                 if accel_globals.accel_directives.protect_memory {
                     zend_accel_shared_protect(true_0 != 0);
                 }
-                let fresh6 = zend_signal_globals.depth;
-                zend_signal_globals.depth = zend_signal_globals.depth - 1;
-                if fresh6 == zend_signal_globals.blocked {
+                let fresh6 = (*zend_signal_globals.as_ptr()).depth;
+                (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+                if fresh6 == (*zend_signal_globals.as_ptr()).blocked {
                     zend_signal_handler_unblock();
                 }
                 preload_load(orig_map_ptr_static_last);
@@ -8816,7 +8816,7 @@ unsafe fn accel_preload(
                     (*executor_globals.class_table).nNumUsed;
                 executor_globals.persistent_constants_count =
                     (*executor_globals.zend_constants).nNumUsed;
-                zend_signal_globals.depth += 1;
+                (*zend_signal_globals.as_ptr()).depth += 1;
                 if accel_globals.accel_directives.protect_memory {
                     zend_accel_shared_protect(false_0 != 0);
                 }
@@ -8882,9 +8882,9 @@ unsafe fn accel_preload(
                 if accel_globals.accel_directives.protect_memory {
                     zend_accel_shared_protect(true_0 != 0);
                 }
-                let fresh10 = zend_signal_globals.depth;
-                zend_signal_globals.depth = zend_signal_globals.depth - 1;
-                if fresh10 == zend_signal_globals.blocked {
+                let fresh10 = (*zend_signal_globals.as_ptr()).depth;
+                (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+                if fresh10 == (*zend_signal_globals.as_ptr()).blocked {
                     zend_signal_handler_unblock();
                 }
                 zend_shared_alloc_destroy_xlat_table();
@@ -8950,7 +8950,7 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
     let mut orig_ub_write: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t> = sapi_module.ub_write;
     let mut orig_flush: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()> =
         sapi_module.flush;
-    let mut old_reset_signals: bool = zend_signal_globals.reset;
+    let mut old_reset_signals: bool = (*zend_signal_globals.as_ptr()).reset;
     accel_globals.preloading = true_0 != 0;
     sapi_module.activate = None;
     sapi_module.deactivate = None;
@@ -8978,7 +8978,7 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
     sapi_module.flush = Some(preload_flush)
        ;
     zend_interned_strings_switch_storage(true);
-    zend_signal_globals.reset = false_0 != 0;
+    (*zend_signal_globals.as_ptr()).reset = false_0 != 0;
     orig_error_reporting = executor_globals.error_reporting;
     executor_globals.error_reporting = 0 as ::core::ffi::c_int;
     let rc: zend_result = php_request_startup() as zend_result;
@@ -9006,7 +9006,7 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
         preload_flush(NULL_0);
         orig_report_memleaks = core_globals.report_memleaks;
         core_globals.report_memleaks = false_0 != 0;
-        zend_signal_globals.check = false_0 != 0;
+        (*zend_signal_globals.as_ptr()).check = false_0 != 0;
         php_request_shutdown(NULL_0);
         executor_globals.class_table = ::core::ptr::null_mut::<HashTable>();
         executor_globals.function_table = ::core::ptr::null_mut::<HashTable>();
@@ -9015,7 +9015,7 @@ unsafe fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
         zend_shared_alloc_unlock();
         ret = FAILURE;
     }
-    zend_signal_globals.reset = old_reset_signals;
+    (*zend_signal_globals.as_ptr()).reset = old_reset_signals;
     sapi_module.activate = orig_activate;
     sapi_module.deactivate = orig_deactivate;
     sapi_module.register_server_variables = orig_register_server_variables;
@@ -9293,7 +9293,7 @@ pub unsafe fn accel_preload_reload_tables() {
 pub unsafe fn accel_extension_activate() {
     accel_activate();
 }
-static mut opcache_extension_entry: zend_extension = {
+static opcache_extension_entry: php_zend_helpers::SyncCell<zend_extension> = php_zend_helpers::SyncCell::new({
     _zend_extension {
         name: ACCELERATOR_PRODUCT_NAME.as_ptr(),
         version: PHP_VERSION.as_ptr(),
@@ -9324,7 +9324,7 @@ static mut opcache_extension_entry: zend_extension = {
         handle: NULL_0,
         resource_number: -(1 as ::core::ffi::c_int),
     }
-};
+});
 pub const ALLOC_FAILURE: ::core::ffi::c_int = 0;
 pub const ALLOC_SUCCESS: ::core::ffi::c_int = 1;
 pub const FAILED_REATTACHED: ::core::ffi::c_int = 2;

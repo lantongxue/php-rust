@@ -1793,7 +1793,7 @@ pub unsafe extern "C" fn _php_stream_sock_open_from_socket(
         ::core::mem::size_of::<php_netstream_data_t>() as size_t,
     );
     (*sock).is_blocked = true_0 != 0;
-    (*sock).timeout.tv_sec = file_globals.default_socket_timeout as __time_t;
+    (*sock).timeout.tv_sec = (*file_globals.as_ptr()).default_socket_timeout as __time_t;
     (*sock).timeout.tv_usec = 0 as __suseconds_t;
     (*sock).socket = socket_0;
     stream = _php_stream_alloc(
@@ -1915,21 +1915,21 @@ unsafe fn gethostname_re(
 pub unsafe fn php_network_gethostbyname(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut hostent {
-    if php_zend_type_core::ptr_is_present(file_globals.tmp_host_buf.is_null()) {
-        free(file_globals.tmp_host_buf as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).tmp_host_buf.is_null()) {
+        free((*file_globals.as_ptr()).tmp_host_buf as *mut ::core::ffi::c_void);
     }
-    file_globals.tmp_host_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    file_globals.tmp_host_buf_len = 0 as size_t;
+    (*file_globals.as_ptr()).tmp_host_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*file_globals.as_ptr()).tmp_host_buf_len = 0 as size_t;
     memset(
-        &raw mut file_globals.tmp_host_info as *mut ::core::ffi::c_void,
+        &raw mut (*file_globals.as_ptr()).tmp_host_info as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<hostent>() as size_t,
     );
     return gethostname_re(
         name,
-        &raw mut file_globals.tmp_host_info,
-        &raw mut file_globals.tmp_host_buf,
-        &raw mut file_globals.tmp_host_buf_len,
+        &raw mut (*file_globals.as_ptr()).tmp_host_info,
+        &raw mut (*file_globals.as_ptr()).tmp_host_buf,
+        &raw mut (*file_globals.as_ptr()).tmp_host_buf_len,
     );
 }
 pub const STREAM_SOCKOP_SO_REUSEPORT: ::core::ffi::c_int =

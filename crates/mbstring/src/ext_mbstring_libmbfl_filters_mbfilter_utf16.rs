@@ -200,10 +200,10 @@ unsafe fn mb_convert_buf_add4(
     *fresh5 = c4 as ::core::ffi::c_uchar;
     return out;
 }
-static mut utf16be_to_wchar_ptr: mb_to_wchar_fn = None;
-static mut wchar_to_utf16be_ptr: mb_from_wchar_fn = None;
-static mut utf16le_to_wchar_ptr: mb_to_wchar_fn = None;
-static mut wchar_to_utf16le_ptr: mb_from_wchar_fn = None;
+static utf16be_to_wchar_ptr: php_zend_helpers::SyncCell<mb_to_wchar_fn> = php_zend_helpers::SyncCell::new(None);
+static wchar_to_utf16be_ptr: php_zend_helpers::SyncCell<mb_from_wchar_fn> = php_zend_helpers::SyncCell::new(None);
+static utf16le_to_wchar_ptr: php_zend_helpers::SyncCell<mb_to_wchar_fn> = php_zend_helpers::SyncCell::new(None);
+static wchar_to_utf16le_ptr: php_zend_helpers::SyncCell<mb_from_wchar_fn> = php_zend_helpers::SyncCell::new(None);
 // `mb_utf16be_to_wchar_avx2` / `mb_utf16le_to_wchar_avx2` failed to
 // translate (Unimplemented builtin `__builtin_ia32_extract128i256`).
 // Hand-written scalar fallbacks (round 36): they delegate to the
@@ -239,7 +239,7 @@ unsafe fn mb_utf16be_to_wchar(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    return utf16be_to_wchar_ptr.expect("non-null function pointer")(
+    return (*utf16be_to_wchar_ptr.as_ptr()).expect("non-null function pointer")(
         in_0,
         in_len,
         buf,
@@ -253,7 +253,7 @@ unsafe fn mb_wchar_to_utf16be(
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
-    wchar_to_utf16be_ptr.expect("non-null function pointer")(in_0, len, buf, end);
+    (*wchar_to_utf16be_ptr.as_ptr()).expect("non-null function pointer")(in_0, len, buf, end);
 }
 unsafe fn mb_utf16le_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
@@ -262,7 +262,7 @@ unsafe fn mb_utf16le_to_wchar(
     mut bufsize: size_t,
     mut state: *mut ::core::ffi::c_uint,
 ) -> size_t {
-    return utf16le_to_wchar_ptr.expect("non-null function pointer")(
+    return (*utf16le_to_wchar_ptr.as_ptr()).expect("non-null function pointer")(
         in_0,
         in_len,
         buf,
@@ -276,46 +276,46 @@ unsafe fn mb_wchar_to_utf16le(
     mut buf: *mut mb_convert_buf,
     mut end: bool,
 ) {
-    wchar_to_utf16le_ptr.expect("non-null function pointer")(in_0, len, buf, end);
+    (*wchar_to_utf16le_ptr.as_ptr()).expect("non-null function pointer")(in_0, len, buf, end);
 }
 pub unsafe fn init_convert_utf16() {
     #[cfg(target_arch = "x86_64")]
     if std::arch::is_x86_feature_detected!("avx2") {
-        utf16be_to_wchar_ptr = Some(
+        utf16be_to_wchar_ptr.set(Some(
             mb_utf16be_to_wchar_avx2
                ,
-        );
-        wchar_to_utf16be_ptr = Some(
+        ));
+        wchar_to_utf16be_ptr.set(Some(
             mb_wchar_to_utf16be_avx2
                ,
-        );
-        utf16le_to_wchar_ptr = Some(
+        ));
+        utf16le_to_wchar_ptr.set(Some(
             mb_utf16le_to_wchar_avx2
                ,
-        );
-        wchar_to_utf16le_ptr = Some(
+        ));
+        wchar_to_utf16le_ptr.set(Some(
             mb_wchar_to_utf16le_avx2
                ,
-        );
+        ));
         return;
     }
     {
-        utf16be_to_wchar_ptr = Some(
+        utf16be_to_wchar_ptr.set(Some(
             mb_utf16be_to_wchar_default
                ,
-        );
-        wchar_to_utf16be_ptr = Some(
+        ));
+        wchar_to_utf16be_ptr.set(Some(
             mb_wchar_to_utf16be_default
                ,
-        );
-        utf16le_to_wchar_ptr = Some(
+        ));
+        utf16le_to_wchar_ptr.set(Some(
             mb_utf16le_to_wchar_default
                ,
-        );
-        wchar_to_utf16le_ptr = Some(
+        ));
+        wchar_to_utf16le_ptr.set(Some(
             mb_wchar_to_utf16le_default
                ,
-        );
+        ));
     };
 }
 static mbfl_encoding_utf16_aliases: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([

@@ -1137,9 +1137,9 @@ unsafe fn free_connection(
     } else {
         _efree(conn as *mut ::core::ffi::c_void);
     };
-    odbc_globals.num_links -= 1;
+    (*odbc_globals.as_ptr()).num_links -= 1;
     if persistent {
-        odbc_globals.num_persistent -= 1;
+        (*odbc_globals.as_ptr()).num_persistent -= 1;
     }
 }
 unsafe fn odbc_link_free(mut link: *mut odbc_link) {
@@ -1150,7 +1150,7 @@ unsafe fn odbc_link_free(mut link: *mut odbc_link) {
     (*link).connection = ::core::ptr::null_mut::<odbc_connection>();
     if php_zend_type_core::ptr_is_present((*link).hash.is_null()) {
         zend_hash_del(
-            &raw mut odbc_globals.connections,
+            &raw mut (*odbc_globals.as_ptr()).connections,
             (*link).hash as *mut zend_string,
         );
         zend_string_release_ex((*link).hash as *mut zend_string, (*link).persistent);
@@ -1266,7 +1266,7 @@ unsafe fn odbc_result_free_obj(mut obj: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*result).std);
 }
-pub static mut odbc_globals: zend_odbc_globals = _zend_odbc_globals {
+pub static odbc_globals: php_zend_helpers::SyncCell<zend_odbc_globals> = php_zend_helpers::SyncCell::new(_zend_odbc_globals {
     allow_persistent: false,
     check_persistent: false,
     max_persistent: 0,
@@ -1302,7 +1302,7 @@ pub static mut odbc_globals: zend_odbc_globals = _zend_odbc_globals {
         nNextFreeElement: 0,
         pDestructor: None,
     },
-};
+});
 #[no_mangle]
 pub static mut odbc_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
@@ -1335,7 +1335,7 @@ pub static mut odbc_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_ODBC_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_odbc_globals>() as size_t,
-        globals_ptr: &raw const odbc_globals as *mut zend_odbc_globals
+        globals_ptr: (odbc_globals.as_ptr() as *const _) as *mut zend_odbc_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_odbc_globals, ()>,
@@ -1546,7 +1546,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 8]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
+            mh_arg2: odbc_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1566,7 +1566,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 8]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
+            mh_arg2: odbc_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1586,7 +1586,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 8]> = 
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
+            mh_arg2: odbc_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1606,7 +1606,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 8]> = 
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
+            mh_arg2: odbc_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"4096\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1628,7 +1628,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 8]> = 
                    ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
+            mh_arg2: odbc_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1650,7 +1650,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 8]> = 
                    ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
+            mh_arg2: odbc_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1671,7 +1671,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 8]> = 
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut odbc_globals as *mut ::core::ffi::c_void,
+            mh_arg2: odbc_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"3\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1721,7 +1721,7 @@ pub unsafe fn zm_startup_odbc(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_odbc(&raw mut odbc_globals);
+        zm_globals_ctor_odbc(odbc_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -1804,15 +1804,15 @@ pub unsafe fn zm_activate_odbc(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    odbc_globals.num_links = odbc_globals.num_persistent;
+    (*odbc_globals.as_ptr()).num_links = (*odbc_globals.as_ptr()).num_persistent;
     memset(
-        &raw mut odbc_globals.laststate as *mut ::core::ffi::c_char
+        &raw mut (*odbc_globals.as_ptr()).laststate as *mut ::core::ffi::c_char
             as *mut ::core::ffi::c_void,
         '\0' as i32,
         6 as size_t,
     );
     memset(
-        &raw mut odbc_globals.lasterrormsg as *mut ::core::ffi::c_char
+        &raw mut (*odbc_globals.as_ptr()).lasterrormsg as *mut ::core::ffi::c_char
             as *mut ::core::ffi::c_void,
         '\0' as i32,
         SQL_MAX_MESSAGE_LENGTH as size_t,
@@ -1844,7 +1844,7 @@ pub unsafe fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        odbc_globals.num_persistent,
+        (*odbc_globals.as_ptr()).num_persistent,
     );
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1855,7 +1855,7 @@ pub unsafe fn zm_info_odbc(mut zend_module: *mut zend_module_entry) {
         &raw mut buf as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 32]>() as size_t,
         b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
-        odbc_globals.num_links,
+        (*odbc_globals.as_ptr()).num_links,
     );
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1906,9 +1906,9 @@ pub unsafe fn odbc_sql_error(
         henv as SQLHENV,
         conn as SQLHDBC,
         stmt as SQLHSTMT,
-        &raw mut odbc_globals.laststate as *mut ::core::ffi::c_char as *mut SQLCHAR,
+        &raw mut (*odbc_globals.as_ptr()).laststate as *mut ::core::ffi::c_char as *mut SQLCHAR,
         &raw mut error,
-        &raw mut odbc_globals.lasterrormsg as *mut ::core::ffi::c_char as *mut SQLCHAR,
+        &raw mut (*odbc_globals.as_ptr()).lasterrormsg as *mut ::core::ffi::c_char as *mut SQLCHAR,
         (::core::mem::size_of::<[::core::ffi::c_char; 512]>() as usize)
             .wrapping_sub(1 as usize) as SQLSMALLINT,
         &raw mut errormsgsize,
@@ -1917,12 +1917,12 @@ pub unsafe fn odbc_sql_error(
         && rc as ::core::ffi::c_int != SQL_SUCCESS_WITH_INFO
     {
         ap_php_snprintf(
-            &raw mut odbc_globals.laststate as *mut ::core::ffi::c_char,
+            &raw mut (*odbc_globals.as_ptr()).laststate as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
             b"HY000\0" as *const u8 as *const ::core::ffi::c_char,
         );
         ap_php_snprintf(
-            &raw mut odbc_globals.lasterrormsg as *mut ::core::ffi::c_char,
+            &raw mut (*odbc_globals.as_ptr()).lasterrormsg as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
             b"Failed to fetch error message\0" as *const u8 as *const ::core::ffi::c_char,
         );
@@ -1931,14 +1931,14 @@ pub unsafe fn odbc_sql_error(
         memcpy(
             &raw mut (*conn_resource).laststate as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_void,
-            &raw mut odbc_globals.laststate as *mut ::core::ffi::c_char
+            &raw mut (*odbc_globals.as_ptr()).laststate as *mut ::core::ffi::c_char
                 as *const ::core::ffi::c_void,
             ::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t,
         );
         memcpy(
             &raw mut (*conn_resource).lasterrormsg as *mut ::core::ffi::c_char
                 as *mut ::core::ffi::c_void,
-            &raw mut odbc_globals.lasterrormsg as *mut ::core::ffi::c_char
+            &raw mut (*odbc_globals.as_ptr()).lasterrormsg as *mut ::core::ffi::c_char
                 as *const ::core::ffi::c_void,
             ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
         );
@@ -1949,8 +1949,8 @@ pub unsafe fn odbc_sql_error(
             E_WARNING,
             b"SQL error: %s, SQL state %s in %s\0" as *const u8
                 as *const ::core::ffi::c_char,
-            &raw mut odbc_globals.lasterrormsg as *mut ::core::ffi::c_char,
-            &raw mut odbc_globals.laststate as *mut ::core::ffi::c_char,
+            &raw mut (*odbc_globals.as_ptr()).lasterrormsg as *mut ::core::ffi::c_char,
+            &raw mut (*odbc_globals.as_ptr()).laststate as *mut ::core::ffi::c_char,
             func,
         );
     } else {
@@ -1958,8 +1958,8 @@ pub unsafe fn odbc_sql_error(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"SQL error: %s, SQL state %s\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw mut odbc_globals.lasterrormsg as *mut ::core::ffi::c_char,
-            &raw mut odbc_globals.laststate as *mut ::core::ffi::c_char,
+            &raw mut (*odbc_globals.as_ptr()).lasterrormsg as *mut ::core::ffi::c_char,
+            &raw mut (*odbc_globals.as_ptr()).laststate as *mut ::core::ffi::c_char,
         );
     };
 }
@@ -2008,8 +2008,8 @@ pub unsafe fn odbc_bindcols(mut result: *mut odbc_result) {
         (*result).numcols as size_t,
         0 as size_t,
     ) as *mut odbc_result_value;
-    (*result).longreadlen = odbc_globals.defaultlrl;
-    (*result).binmode = odbc_globals.defaultbinmode as ::core::ffi::c_int;
+    (*result).longreadlen = (*odbc_globals.as_ptr()).defaultlrl;
+    (*result).binmode = (*odbc_globals.as_ptr()).defaultbinmode as ::core::ffi::c_int;
     i = 0 as ::core::ffi::c_int;
     while i < (*result).numcols as ::core::ffi::c_int {
         let mut char_extra_alloc: bool = false_0 != 0;
@@ -2424,7 +2424,7 @@ pub unsafe fn zif_odbc_close_all(
     {
         return;
     }
-    let mut __ht: *const HashTable = &raw mut odbc_globals.connections;
+    let mut __ht: *const HashTable = &raw mut (*odbc_globals.as_ptr()).connections;
     let mut _count: uint32_t = (*__ht).nNumUsed;
     let mut _size: size_t = (::core::mem::size_of::<zval>() as size_t)
         .wrapping_add(
@@ -2450,7 +2450,7 @@ pub unsafe fn zif_odbc_close_all(
         _z = (_z as *mut ::core::ffi::c_char).offset(_size as isize) as *mut zval;
         _count = _count.wrapping_sub(1);
     }
-    zend_hash_clean(&raw mut odbc_globals.connections);
+    zend_hash_clean(&raw mut (*odbc_globals.as_ptr()).connections);
     zend_hash_apply(
         &raw mut executor_globals.persistent_list,
         Some(_close_pconn),
@@ -2549,7 +2549,7 @@ pub unsafe fn zif_odbc_prepare(
             SQLSetStmtAttr(
                 (*result).stmt as SQLHSTMT,
                 SQL_ATTR_CURSOR_TYPE,
-                odbc_globals.default_cursortype as SQLPOINTER,
+                (*odbc_globals.as_ptr()).default_cursortype as SQLPOINTER,
                 0 as SQLINTEGER,
             );
         }
@@ -3381,7 +3381,7 @@ pub unsafe fn zif_odbc_exec(
             SQLSetStmtAttr(
                 (*result).stmt as SQLHSTMT,
                 SQL_ATTR_CURSOR_TYPE,
-                odbc_globals.default_cursortype as SQLPOINTER,
+                (*odbc_globals.as_ptr()).default_cursortype as SQLPOINTER,
                 0 as SQLINTEGER,
             );
         }
@@ -5911,7 +5911,7 @@ pub unsafe fn odbc_do_connect(
         return;
     }
     let mut cur_opt: ::core::ffi::c_int = pv_opt as ::core::ffi::c_int;
-    if !odbc_globals.allow_persistent {
+    if !(*odbc_globals.as_ptr()).allow_persistent {
         persistent = 0 as ::core::ffi::c_int;
     }
     let mut hashed_details: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -5937,29 +5937,29 @@ pub unsafe fn odbc_do_connect(
                 hashed_details_len,
             ) as *mut zend_resource;
             if php_zend_type_core::ptr_is_absent(le.is_null()) {
-                if odbc_globals.max_links != -(1 as ::core::ffi::c_int) as zend_long
-                    && odbc_globals.num_links >= odbc_globals.max_links
+                if (*odbc_globals.as_ptr()).max_links != -(1 as ::core::ffi::c_int) as zend_long
+                    && (*odbc_globals.as_ptr()).num_links >= (*odbc_globals.as_ptr()).max_links
                 {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
                         b"Too many open links (%ld)\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        odbc_globals.num_links,
+                        (*odbc_globals.as_ptr()).num_links,
                     );
                     _efree(hashed_details as *mut ::core::ffi::c_void);
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                     return;
                 }
-                if odbc_globals.max_persistent != -(1 as ::core::ffi::c_int) as zend_long
-                    && odbc_globals.num_persistent >= odbc_globals.max_persistent
+                if (*odbc_globals.as_ptr()).max_persistent != -(1 as ::core::ffi::c_int) as zend_long
+                    && (*odbc_globals.as_ptr()).num_persistent >= (*odbc_globals.as_ptr()).max_persistent
                 {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
                         b"Too many open persistent links (%ld)\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        odbc_globals.num_persistent,
+                        (*odbc_globals.as_ptr()).num_persistent,
                     );
                     _efree(hashed_details as *mut ::core::ffi::c_void);
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -5998,18 +5998,18 @@ pub unsafe fn odbc_do_connect(
                     return;
                 }
                 zend_hash_str_add_new(
-                    &raw mut odbc_globals.connections,
+                    &raw mut (*odbc_globals.as_ptr()).connections,
                     hashed_details,
                     hashed_details_len,
                     return_value as *mut zval,
                 );
-                odbc_globals.num_persistent += 1;
-                odbc_globals.num_links += 1;
+                (*odbc_globals.as_ptr()).num_persistent += 1;
+                (*odbc_globals.as_ptr()).num_links += 1;
                 current_block = 15115612870595956036;
                 break;
             } else {
                 db_conn = (*le).ptr as *mut odbc_connection;
-                if !odbc_globals.check_persistent {
+                if !(*odbc_globals.as_ptr()).check_persistent {
                     current_block = 12717620301112128284;
                     break;
                 }
@@ -6056,20 +6056,20 @@ pub unsafe fn odbc_do_connect(
         } else {
             let mut link_zval_0: *mut zval = ::core::ptr::null_mut::<zval>();
             link_zval_0 = zend_hash_str_find(
-                &raw mut odbc_globals.connections,
+                &raw mut (*odbc_globals.as_ptr()).connections,
                 hashed_details,
                 hashed_details_len,
             ) as *mut zval;
             if php_zend_type_core::ptr_is_absent(link_zval_0.is_null()) {
-                if odbc_globals.max_links != -(1 as ::core::ffi::c_int) as zend_long
-                    && odbc_globals.num_links >= odbc_globals.max_links
+                if (*odbc_globals.as_ptr()).max_links != -(1 as ::core::ffi::c_int) as zend_long
+                    && (*odbc_globals.as_ptr()).num_links >= (*odbc_globals.as_ptr()).max_links
                 {
                     php_error_docref(
                         ::core::ptr::null::<::core::ffi::c_char>(),
                         E_WARNING,
                         b"Too many open connections (%ld)\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        odbc_globals.num_links,
+                        (*odbc_globals.as_ptr()).num_links,
                     );
                     _efree(hashed_details as *mut ::core::ffi::c_void);
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -6090,9 +6090,9 @@ pub unsafe fn odbc_do_connect(
                     (*return_value).u1.type_info = IS_FALSE as uint32_t;
                     return;
                 }
-                odbc_globals.num_links += 1;
+                (*odbc_globals.as_ptr()).num_links += 1;
                 zend_hash_str_add_new(
-                    &raw mut odbc_globals.connections,
+                    &raw mut (*odbc_globals.as_ptr()).connections,
                     hashed_details,
                     hashed_details_len,
                     return_value as *mut zval,
@@ -6116,7 +6116,7 @@ pub unsafe fn odbc_do_connect(
         12717620301112128284 => {
             let mut link_zval: *mut zval = ::core::ptr::null_mut::<zval>();
             link_zval = zend_hash_str_find(
-                &raw mut odbc_globals.connections,
+                &raw mut (*odbc_globals.as_ptr()).connections,
                 hashed_details,
                 hashed_details_len,
             ) as *mut zval;
@@ -6671,9 +6671,9 @@ unsafe fn php_odbc_lasterror(
             ret = &raw mut (*conn).lasterrormsg as *mut ::core::ffi::c_char;
         }
     } else if mode == 0 as ::core::ffi::c_int {
-        ret = &raw mut odbc_globals.laststate as *mut ::core::ffi::c_char;
+        ret = &raw mut (*odbc_globals.as_ptr()).laststate as *mut ::core::ffi::c_char;
     } else {
-        ret = &raw mut odbc_globals.lasterrormsg as *mut ::core::ffi::c_char;
+        ret = &raw mut (*odbc_globals.as_ptr()).lasterrormsg as *mut ::core::ffi::c_char;
     }
     let mut _s: *const ::core::ffi::c_char = ret;
     let mut __z: *mut zval = return_value;

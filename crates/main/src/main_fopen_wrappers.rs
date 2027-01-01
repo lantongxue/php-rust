@@ -955,7 +955,7 @@ pub unsafe fn php_resolve_path(
     {
         wrapper =
             php_stream_locate_url_wrapper(filename, &raw mut actual_path, STREAM_OPEN_FOR_INCLUDE);
-        if wrapper == &raw mut php_plain_files_wrapper {
+        if wrapper == php_plain_files_wrapper.as_ptr() {
             resolved_path = tsrm_realpath_str(actual_path);
             if php_zend_type_core::ptr_is_present(resolved_path.is_null()) {
                 return resolved_path;
@@ -1071,7 +1071,7 @@ pub unsafe fn php_resolve_path(
             if php_zend_type_core::ptr_is_absent(wrapper.is_null()) {
                 continue;
             }
-            if wrapper != &raw mut php_plain_files_wrapper {
+            if wrapper != php_plain_files_wrapper.as_ptr() {
                 if (*(*wrapper).wops).url_stat.is_some() {
                     let mut ssb: php_stream_statbuf = _php_stream_statbuf {
                         sb: stat {
@@ -1191,7 +1191,7 @@ pub unsafe fn php_resolve_path(
                 );
                 if php_zend_type_core::ptr_is_absent(wrapper.is_null()) {
                     return ::core::ptr::null_mut::<zend_string>();
-                } else if wrapper != &raw mut php_plain_files_wrapper {
+                } else if wrapper != php_plain_files_wrapper.as_ptr() {
                     if (*(*wrapper).wops).url_stat.is_some() {
                         let mut ssb_0: php_stream_statbuf = _php_stream_statbuf {
                             sb: stat {

@@ -1218,7 +1218,7 @@ unsafe fn mysqlnd_mysqlnd_res_meta_field_seek_pub(
     (*meta).current_field = field_offset as ::core::ffi::c_uint;
     return return_value;
 }
-static mut mysqlnd_mysqlnd_res_meta_methods: st_mysqlnd_res_meta_methods = {
+static mysqlnd_mysqlnd_res_meta_methods: php_zend_helpers::SyncCell<st_mysqlnd_res_meta_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_res_meta_methods {
         fetch_field: Some(
             mysqlnd_mysqlnd_res_meta_fetch_field_pub
@@ -1253,7 +1253,7 @@ static mut mysqlnd_mysqlnd_res_meta_methods: st_mysqlnd_res_meta_methods = {
                ,
         ),
     }
-};
+});
 pub unsafe fn mysqlnd_result_meta_init(
     mut result: *mut MYSQLND_RES,
     mut field_count: ::core::ffi::c_uint,
@@ -1274,7 +1274,7 @@ pub unsafe fn mysqlnd_result_meta_init(
         0 as ::core::ffi::c_int,
         alloc_size,
     );
-    (*ret).m = &raw mut mysqlnd_mysqlnd_res_meta_methods;
+    (*ret).m = mysqlnd_mysqlnd_res_meta_methods.as_ptr();
     (*ret).field_count = field_count;
     alloc_size = (field_count.wrapping_add(1 as ::core::ffi::c_uint) as usize)
         .wrapping_mul(::core::mem::size_of::<MYSQLND_FIELD>() as usize) as size_t;

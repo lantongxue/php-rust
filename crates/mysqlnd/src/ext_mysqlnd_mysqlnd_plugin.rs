@@ -211,7 +211,7 @@ static mysqlnd_registered_plugins: php_zend_helpers::SyncCell<HashTable> = php_z
     nNextFreeElement: 0,
     pDestructor: None,
 });
-static mut mysqlnd_plugins_counter: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
+static mysqlnd_plugins_counter: php_zend_helpers::SyncCell<::core::ffi::c_uint> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_uint);
 pub unsafe fn mysqlnd_plugin_subsystem_init() {
     _zend_hash_init(
         mysqlnd_registered_plugins.as_ptr(),
@@ -266,8 +266,8 @@ pub unsafe extern "C" fn mysqlnd_plugin_register_ex(
             return 0xcafe as ::core::ffi::c_uint;
         }
     }
-    let fresh0 = mysqlnd_plugins_counter;
-    mysqlnd_plugins_counter = mysqlnd_plugins_counter.wrapping_add(1);
+    let fresh0 = mysqlnd_plugins_counter.get();
+    mysqlnd_plugins_counter.set((*mysqlnd_plugins_counter.as_ptr()).wrapping_add(1));
     return fresh0;
 }
 pub unsafe fn mysqlnd_plugin_find(
@@ -321,7 +321,7 @@ pub unsafe fn mysqlnd_plugin_apply_with_argument(
 }
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_plugin_count() -> ::core::ffi::c_uint {
-    return mysqlnd_plugins_counter;
+    return mysqlnd_plugins_counter.get();
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

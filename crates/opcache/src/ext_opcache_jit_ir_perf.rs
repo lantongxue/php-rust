@@ -77,8 +77,8 @@ struct ir_perf_jitdump_load_record {
     code_id: u64,
 }
 
-static mut jitdump_fd: c_int = -1;
-static mut jitdump_mem: *mut c_void = libc::MAP_FAILED;
+static jitdump_fd: php_zend_helpers::SyncCell<c_int> = php_zend_helpers::SyncCell::new(-1);
+static jitdump_mem: php_zend_helpers::SyncCell<*mut c_void> = php_zend_helpers::SyncCell::new(libc::MAP_FAILED);
 
 unsafe fn ir_perf_timestamp() -> u64 {
     let mut ts: libc::timespec = ::core::mem::zeroed();
@@ -125,27 +125,27 @@ pub unsafe fn ir_perf_jitdump_open() -> c_int {
         return 0;
     }
 
-    jitdump_fd = libc::open(
+    jitdump_fd.set(libc::open(
         filename.as_ptr(),
         libc::O_CREAT | libc::O_TRUNC | libc::O_RDWR,
         0o666 as c_uint,
-    );
-    if php_zend_type_core::value_is_negative(jitdump_fd) {
+    ));
+    if php_zend_type_core::value_is_negative(jitdump_fd.get()) {
         return 0;
     }
 
-    jitdump_mem = libc::mmap(
+    jitdump_mem.set(libc::mmap(
         ::core::ptr::null_mut(),
         libc::sysconf(libc::_SC_PAGESIZE) as usize,
         libc::PROT_READ | libc::PROT_EXEC,
         libc::MAP_PRIVATE,
-        jitdump_fd,
+        jitdump_fd.get(),
         0,
-    );
+    ));
 
-    if jitdump_mem == libc::MAP_FAILED {
-        libc::close(jitdump_fd);
-        jitdump_fd = -1;
+    if jitdump_mem.get() == libc::MAP_FAILED {
+        libc::close(jitdump_fd.get());
+        jitdump_fd.set(-1);
         return 0;
     }
 
@@ -162,7 +162,7 @@ pub unsafe fn ir_perf_jitdump_open() -> c_int {
     jit_hdr.time_stamp = ir_perf_timestamp();
     jit_hdr.flags = 0;
     if libc::write(
-        jitdump_fd,
+        jitdump_fd.get(),
         &jit_hdr as *const ir_perf_jitdump_header as *const c_void,
         ::core::mem::size_of::<ir_perf_jitdump_header>(),
     ) != ::core::mem::size_of::<ir_perf_jitdump_header>() as isize
@@ -175,24 +175,24 @@ pub unsafe fn ir_perf_jitdump_open() -> c_int {
 pub unsafe fn ir_perf_jitdump_close() -> c_int {
     let mut ret: c_int = 1;
 
-    if php_zend_type_core::value_is_nonnegative(jitdump_fd) {
+    if php_zend_type_core::value_is_nonnegative(jitdump_fd.get()) {
         let mut rec: ir_perf_jitdump_record = ::core::mem::zeroed();
         rec.event = IR_PERF_JITDUMP_RECORD_CLOSE;
         rec.size = ::core::mem::size_of::<ir_perf_jitdump_record>() as u32;
         rec.time_stamp = ir_perf_timestamp();
         if libc::write(
-            jitdump_fd,
+            jitdump_fd.get(),
             &rec as *const ir_perf_jitdump_record as *const c_void,
             ::core::mem::size_of::<ir_perf_jitdump_record>(),
         ) != ::core::mem::size_of::<ir_perf_jitdump_record>() as isize
         {
             ret = 0;
         }
-        libc::close(jitdump_fd);
+        libc::close(jitdump_fd.get());
 
-        if jitdump_mem != libc::MAP_FAILED {
+        if jitdump_mem.get() != libc::MAP_FAILED {
             libc::munmap(
-                jitdump_mem,
+                jitdump_mem.get(),
                 libc::sysconf(libc::_SC_PAGESIZE) as usize,
             );
         }
@@ -205,7 +205,7 @@ pub unsafe fn ir_perf_jitdump_register(
     start: *const c_void,
     size: usize,
 ) -> c_int {
-    if php_zend_type_core::value_is_nonnegative(jitdump_fd) {
+    if php_zend_type_core::value_is_nonnegative(jitdump_fd.get()) {
         static mut id: u64 = 1;
         let mut rec: ir_perf_jitdump_load_record = ::core::mem::zeroed();
         let len = libc::strlen(name);
@@ -230,12 +230,12 @@ pub unsafe fn ir_perf_jitdump_register(
         id += 1;
 
         if libc::write(
-            jitdump_fd,
+            jitdump_fd.get(),
             &rec as *const ir_perf_jitdump_load_record as *const c_void,
             ::core::mem::size_of::<ir_perf_jitdump_load_record>(),
         ) != ::core::mem::size_of::<ir_perf_jitdump_load_record>() as isize
-            || libc::write(jitdump_fd, name as *const c_void, len + 1) < 0
-            || libc::write(jitdump_fd, start, size) < 0
+            || libc::write(jitdump_fd.get(), name as *const c_void, len + 1) < 0
+            || libc::write(jitdump_fd.get(), start, size) < 0
         {
             return 0;
         }

@@ -545,12 +545,12 @@ static mut is_initialized: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut is_fastcgi: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static in_shutdown: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 static mut allowed_clients: *mut sa_t = ::core::ptr::null::<sa_t>() as *mut sa_t;
-static mut client_sa: sa_t = _sa_t {
+static client_sa: php_zend_helpers::SyncCell<sa_t> = php_zend_helpers::SyncCell::new(_sa_t {
     sa: sockaddr {
         sa_family: 0,
         sa_data: [0; 14],
     },
-};
+});
 unsafe fn fcgi_hash_init(mut h: *mut fcgi_hash) {
     memset(
         &raw mut (*h).hash_table as *mut *mut fcgi_hash_bucket
@@ -1979,19 +1979,19 @@ pub unsafe extern "C" fn fcgi_is_closed(
 }
 unsafe fn fcgi_is_allowed() -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;
-    if client_sa.sa.sa_family as ::core::ffi::c_int == AF_UNIX {
+    if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_UNIX {
         return 1 as ::core::ffi::c_int;
     }
     if php_zend_type_core::ptr_is_absent(allowed_clients.is_null()) {
         return 1 as ::core::ffi::c_int;
     }
-    if client_sa.sa.sa_family as ::core::ffi::c_int == AF_INET {
+    if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_INET {
         i = 0 as ::core::ffi::c_int;
         while (*allowed_clients.offset(i as isize)).sa.sa_family != 0 {
             if (*allowed_clients.offset(i as isize)).sa.sa_family as ::core::ffi::c_int
                 == AF_INET
                 && memcmp(
-                    &raw mut client_sa.sa_inet.sin_addr as *const ::core::ffi::c_void,
+                    &raw mut (*client_sa.as_ptr()).sa_inet.sin_addr as *const ::core::ffi::c_void,
                     &raw mut (*allowed_clients.offset(i as isize)).sa_inet.sin_addr
                         as *const ::core::ffi::c_void,
                     4 as size_t,
@@ -2002,13 +2002,13 @@ unsafe fn fcgi_is_allowed() -> ::core::ffi::c_int {
             i += 1;
         }
     }
-    if client_sa.sa.sa_family as ::core::ffi::c_int == AF_INET6 {
+    if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_INET6 {
         i = 0 as ::core::ffi::c_int;
         while (*allowed_clients.offset(i as isize)).sa.sa_family != 0 {
             if (*allowed_clients.offset(i as isize)).sa.sa_family as ::core::ffi::c_int
                 == AF_INET6
                 && memcmp(
-                    &raw mut client_sa.sa_inet6.sin6_addr as *const ::core::ffi::c_void,
+                    &raw mut (*client_sa.as_ptr()).sa_inet6.sin6_addr as *const ::core::ffi::c_void,
                     &raw mut (*allowed_clients.offset(i as isize)).sa_inet6.sin6_addr
                         as *const ::core::ffi::c_void,
                     ::core::mem::size_of::<in6_addr>() as size_t,
@@ -2019,7 +2019,7 @@ unsafe fn fcgi_is_allowed() -> ::core::ffi::c_int {
             if (*allowed_clients.offset(i as isize)).sa.sa_family as ::core::ffi::c_int
                 == AF_INET
                 && ({
-                    let mut __a: *const in6_addr = &raw mut client_sa.sa_inet6.sin6_addr
+                    let mut __a: *const in6_addr = &raw mut (*client_sa.as_ptr()).sa_inet6.sin6_addr
                         as *const in6_addr;
                     ((*__a).__in6_u.__u6_addr32[0 as ::core::ffi::c_int as usize]
                         == 0 as uint32_t
@@ -2029,7 +2029,7 @@ unsafe fn fcgi_is_allowed() -> ::core::ffi::c_int {
                             == __bswap_32(0xffff as __uint32_t)) as ::core::ffi::c_int
                 }) != 0
                 && memcmp(
-                    (&raw mut client_sa.sa_inet6.sin6_addr as *mut ::core::ffi::c_char)
+                    (&raw mut (*client_sa.as_ptr()).sa_inet6.sin6_addr as *mut ::core::ffi::c_char)
                         .offset(12 as ::core::ffi::c_int as isize)
                         as *const ::core::ffi::c_void,
                     &raw mut (*allowed_clients.offset(i as isize)).sa_inet.sin_addr
@@ -2070,7 +2070,7 @@ pub unsafe extern "C" fn fcgi_accept_request(
                     },
                     &raw mut len,
                 );
-                client_sa = sa;
+                client_sa.set(sa);
                 if (*req).fd >= 0 as ::core::ffi::c_int && fcgi_is_allowed() == 0 {
                     fcgi_log_extern::fcgi_log(
                         FCGI_ERROR as ::core::ffi::c_int,
@@ -2565,17 +2565,17 @@ pub unsafe fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
 }
 pub unsafe fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char {
     static mut str: [::core::ffi::c_char; 46] = [0; 46];
-    if client_sa.sa.sa_family as ::core::ffi::c_int == AF_INET {
+    if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_INET {
         return inet_ntop(
-            client_sa.sa.sa_family as ::core::ffi::c_int,
-            &raw mut client_sa.sa_inet.sin_addr as *const ::core::ffi::c_void,
+            (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int,
+            &raw mut (*client_sa.as_ptr()).sa_inet.sin_addr as *const ::core::ffi::c_void,
             &raw mut str as *mut ::core::ffi::c_char,
             INET6_ADDRSTRLEN as socklen_t,
         );
     }
-    if client_sa.sa.sa_family as ::core::ffi::c_int == AF_INET6
+    if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_INET6
         && ({
-            let mut __a: *const in6_addr = &raw mut client_sa.sa_inet6.sin6_addr
+            let mut __a: *const in6_addr = &raw mut (*client_sa.as_ptr()).sa_inet6.sin6_addr
                 as *const in6_addr;
             ((*__a).__in6_u.__u6_addr32[0 as ::core::ffi::c_int as usize]
                 == 0 as uint32_t
@@ -2587,16 +2587,16 @@ pub unsafe fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char {
     {
         return inet_ntop(
             AF_INET,
-            (&raw mut client_sa.sa_inet6.sin6_addr as *mut ::core::ffi::c_char)
+            (&raw mut (*client_sa.as_ptr()).sa_inet6.sin6_addr as *mut ::core::ffi::c_char)
                 .offset(12 as ::core::ffi::c_int as isize) as *const ::core::ffi::c_void,
             &raw mut str as *mut ::core::ffi::c_char,
             INET6_ADDRSTRLEN as socklen_t,
         );
     }
-    if client_sa.sa.sa_family as ::core::ffi::c_int == AF_INET6 {
+    if (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int == AF_INET6 {
         return inet_ntop(
-            client_sa.sa.sa_family as ::core::ffi::c_int,
-            &raw mut client_sa.sa_inet6.sin6_addr as *const ::core::ffi::c_void,
+            (*client_sa.as_ptr()).sa.sa_family as ::core::ffi::c_int,
+            &raw mut (*client_sa.as_ptr()).sa_inet6.sin6_addr as *const ::core::ffi::c_void,
             &raw mut str as *mut ::core::ffi::c_char,
             INET6_ADDRSTRLEN as socklen_t,
         );

@@ -576,23 +576,22 @@ pub const PHP_UPLOAD_ERROR_X: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 fn dummy_encoding_translation() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-static mut php_rfc1867_encoding_translation: php_rfc1867_encoding_translation_t =
-    { Some(dummy_encoding_translation) };
-static mut php_rfc1867_get_detect_order: php_rfc1867_get_detect_order_t = None;
-static mut php_rfc1867_set_input_encoding: php_rfc1867_set_input_encoding_t = None;
-static mut php_rfc1867_getword: php_rfc1867_getword_t = {
+static php_rfc1867_encoding_translation: php_zend_helpers::SyncCell<php_rfc1867_encoding_translation_t> = php_zend_helpers::SyncCell::new({ Some(dummy_encoding_translation) });
+static php_rfc1867_get_detect_order: php_zend_helpers::SyncCell<php_rfc1867_get_detect_order_t> = php_zend_helpers::SyncCell::new(None);
+static php_rfc1867_set_input_encoding: php_zend_helpers::SyncCell<php_rfc1867_set_input_encoding_t> = php_zend_helpers::SyncCell::new(None);
+static php_rfc1867_getword: php_zend_helpers::SyncCell<php_rfc1867_getword_t> = php_zend_helpers::SyncCell::new({
     Some(
         php_ap_getword
            ,
     )
-};
-static mut php_rfc1867_getword_conf: php_rfc1867_getword_conf_t = {
+});
+static php_rfc1867_getword_conf: php_zend_helpers::SyncCell<php_rfc1867_getword_conf_t> = php_zend_helpers::SyncCell::new({
     Some(
         php_ap_getword_conf
            ,
     )
-};
-static mut php_rfc1867_basename: php_rfc1867_basename_t = None;
+});
+static php_rfc1867_basename: php_zend_helpers::SyncCell<php_rfc1867_basename_t> = php_zend_helpers::SyncCell::new(None);
 pub static php_rfc1867_callback: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub const MAX_SIZE_OF_INDEX: usize = ::core::mem::size_of::<[::core::ffi::c_char; 12]>();
 pub const MAX_SIZE_ANONNAME: ::core::ffi::c_int = 33 as ::core::ffi::c_int;
@@ -911,8 +910,8 @@ unsafe fn multipart_buffer_new(
     ) as ::core::ffi::c_int;
     (*self_0).buf_begin = (*self_0).buffer;
     (*self_0).bytes_in_buffer = 0 as ::core::ffi::c_int;
-    if php_rfc1867_encoding_translation.expect("non-null function pointer")() != 0 {
-        php_rfc1867_get_detect_order.expect("non-null function pointer")(
+    if (*php_rfc1867_encoding_translation.as_ptr()).expect("non-null function pointer")() != 0 {
+        (*php_rfc1867_get_detect_order.as_ptr()).expect("non-null function pointer")(
             &raw mut (*self_0).detect_order,
             &raw mut (*self_0).detect_order_size,
         );
@@ -1021,7 +1020,7 @@ unsafe fn multipart_buffer_headers(
             break;
         }
         let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        if php_rfc1867_encoding_translation.expect("non-null function pointer")() != 0 {
+        if (*php_rfc1867_encoding_translation.as_ptr()).expect("non-null function pointer")() != 0 {
             (*self_0).input_encoding = zend_multibyte_encoding_detector(
                 line as *const ::core::ffi::c_uchar,
                 strlen(line),
@@ -1583,12 +1582,12 @@ pub unsafe fn rfc1867_post_handler(
     let mut getword_conf: php_rfc1867_getword_conf_t = None;
     let mut _basename: php_rfc1867_basename_t = None;
     let mut count: zend_long = 0 as zend_long;
-    if php_rfc1867_encoding_translation.expect("non-null function pointer")() != 0
+    if (*php_rfc1867_encoding_translation.as_ptr()).expect("non-null function pointer")() != 0
         && php_zend_type_core::ptr_is_present(internal_encoding.is_null())
     {
-        getword = php_rfc1867_getword;
-        getword_conf = php_rfc1867_getword_conf;
-        _basename = php_rfc1867_basename;
+        getword = php_rfc1867_getword.get();
+        getword_conf = php_rfc1867_getword_conf.get();
+        _basename = php_rfc1867_basename.get();
     } else {
         getword = Some(
             php_ap_getword
@@ -3163,12 +3162,12 @@ pub unsafe fn php_rfc1867_set_multibyte_callbacks(
     mut getword_conf: php_rfc1867_getword_conf_t,
     mut basename: php_rfc1867_basename_t,
 ) {
-    php_rfc1867_encoding_translation = encoding_translation;
-    php_rfc1867_get_detect_order = get_detect_order;
-    php_rfc1867_set_input_encoding = set_input_encoding;
-    php_rfc1867_getword = getword;
-    php_rfc1867_getword_conf = getword_conf;
-    php_rfc1867_basename = basename;
+    php_rfc1867_encoding_translation.set(encoding_translation);
+    php_rfc1867_get_detect_order.set(get_detect_order);
+    php_rfc1867_set_input_encoding.set(set_input_encoding);
+    php_rfc1867_getword.set(getword);
+    php_rfc1867_getword_conf.set(getword_conf);
+    php_rfc1867_basename.set(basename);
 }
 use php_zend_helpers::smart_string_alloc;
 

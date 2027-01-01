@@ -43,13 +43,13 @@
 //!
 //! Link dependencies of the snapshot handler live in
 //! zend_jit_trace.c's head, so this chunk also translates
-//! zend_jit_traces / zend_jit_exit_groups statics and
+//! zend_jit_traces / zend_jit_exit_groups.get() statics and
 //! zend_jit_trace_allocate_exit_point /
 //! zend_jit_trace_get_exit_addr /
 //! zend_jit_exit_point_by_addr (zend_jit_trace.c:25-26,
 //! 90-134) plus zend_jit_trace_allocate_exit_group
 //! (zend_jit_ir.c:16972-16998, HAVE_CAPSTONE not defined
-//! in this build) and the dasm_buf/dasm_end/dasm_ptr
+//! in this build) and the dasm_buf.get()/dasm_end.get()/dasm_ptr
 //! globals (zend_jit.c:86-88).
 //!
 //! Types from zend_jit.h / zend_jit_internal.h that this
@@ -1736,10 +1736,10 @@ pub unsafe fn jit_side_exit(jit: *mut zend_jit_ctx, addr: ir_ref) {
 // ---- + zend_jit_ir.c:16972-16998 (link dependencies) ----
 
 pub static mut zend_jit_traces: *mut zend_jit_trace_info = ::core::ptr::null_mut();
-pub static mut zend_jit_exit_groups: *mut *const c_void = ::core::ptr::null_mut();
+pub static zend_jit_exit_groups: php_zend_helpers::SyncCell<*mut *const c_void> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
-pub static mut dasm_buf: *mut c_void = ::core::ptr::null_mut();
-pub static mut dasm_end: *mut c_void = ::core::ptr::null_mut();
+pub static dasm_buf: php_zend_helpers::SyncCell<*mut c_void> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
+pub static dasm_end: php_zend_helpers::SyncCell<*mut c_void> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 pub static mut dasm_ptr: *mut *mut c_void = ::core::ptr::null_mut();
 
 // ZEND_JIT_EXIT_NUM is zend_jit_traces[0].exit_count
@@ -1754,8 +1754,8 @@ unsafe fn set_zend_jit_exit_num(v: u32) {
 pub unsafe fn zend_jit_trace_allocate_exit_group(n: u32) -> *const c_void {
     let mut size: usize = 0;
     let mut code_buffer = ir_code_buffer {
-        start: dasm_buf,
-        end: dasm_end,
+        start: dasm_buf.get(),
+        end: dasm_end.get(),
         pos: *dasm_ptr,
     };
 
@@ -1784,7 +1784,7 @@ pub unsafe fn zend_jit_trace_allocate_exit_point(n: u32) -> *const c_void {
         if php_zend_type_core::ptr_is_absent(group.is_null()) {
             return ::core::ptr::null();
         }
-        *zend_jit_exit_groups
+        *zend_jit_exit_groups.get()
             .add((zend_jit_exit_num() / ZEND_JIT_EXIT_POINTS_PER_GROUP) as usize) = group;
         set_zend_jit_exit_num(zend_jit_exit_num() + ZEND_JIT_EXIT_POINTS_PER_GROUP);
         if n < zend_jit_exit_num() {
@@ -1800,7 +1800,7 @@ pub unsafe fn zend_jit_trace_get_exit_addr(n: u32) -> *const c_void {
     if n >= zend_jit_exit_num() {
         return zend_jit_trace_allocate_exit_point(n);
     }
-    (*zend_jit_exit_groups.add((n / ZEND_JIT_EXIT_POINTS_PER_GROUP) as usize) as *const u8)
+    (*(*zend_jit_exit_groups.as_ptr()).add((n / ZEND_JIT_EXIT_POINTS_PER_GROUP) as usize) as *const u8)
         .add(((n % ZEND_JIT_EXIT_POINTS_PER_GROUP) * ZEND_JIT_EXIT_POINTS_SPACING) as usize)
         as *const c_void
 }
@@ -1810,7 +1810,7 @@ pub unsafe fn zend_jit_exit_point_by_addr(addr: *const c_void) -> u32 {
         / ZEND_JIT_EXIT_POINTS_PER_GROUP;
     let mut i = 0;
     while i < n {
-        let group = *zend_jit_exit_groups.add(i as usize) as *const u8;
+        let group = *(*zend_jit_exit_groups.as_ptr()).add(i as usize) as *const u8;
         if (addr as *const u8) >= group
             && (addr as *const u8)
                 <= group.add(
@@ -3296,8 +3296,8 @@ extern "C" {
 // zend_jit.c / zend_jit_trace.c; initial values as
 // upstream (profile counter rid starts at -1).
 pub static zend_jit_profile_counter: php_zend_helpers::SyncCell<zend_ulong> = php_zend_helpers::SyncCell::new(0);
-pub static mut zend_jit_profile_counter_rid: c_int = -1;
-pub static mut zend_jit_halt_op: *const zend_op = core::ptr::null();
+pub static zend_jit_profile_counter_rid: php_zend_helpers::SyncCell<c_int> = php_zend_helpers::SyncCell::new(-1);
+pub static zend_jit_halt_op: php_zend_helpers::SyncCell<*const zend_op> = php_zend_helpers::SyncCell::new(core::ptr::null());
 
 // zend_string_release (zend_string.h:415-422), a
 // static inline upstream: GC header is refcount@0,
@@ -3936,11 +3936,11 @@ pub unsafe fn zend_jit_hybrid_profile_jit_stub(jit: *mut zend_jit_ctx) -> c_int 
     );
     let jit_extension = _ir_load(jctx(jit), IR_ADDR as ir_type, reserved);
 
-    if php_zend_type_core::value_is_nonzero(zend_jit_profile_counter_rid) {
+    if php_zend_type_core::value_is_nonzero(zend_jit_profile_counter_rid.get()) {
         addr = jit_add_offset(
             jit,
             run_time_cache,
-            (zend_jit_profile_counter_rid as usize) * size_of::<*const c_void>(),
+            (zend_jit_profile_counter_rid.get() as usize) * size_of::<*const c_void>(),
         );
     } else {
         addr = run_time_cache;
@@ -4111,7 +4111,7 @@ pub unsafe fn _zend_jit_hybrid_trace_counter_stub(
     _ir_ijmp(jctx(jit), target);
 
     _ir_if_true(jctx(jit), if_halt);
-    let handler = (*zend_jit_halt_op).handler;
+    let handler = (*zend_jit_halt_op.get()).handler;
     let func_ref = jit_const_opcode_handler_func(
         jit,
         core::mem::transmute::<*const c_void, zend_vm_opcode_handler_t>(handler),
@@ -4155,7 +4155,7 @@ pub unsafe fn zend_jit_hybrid_loop_trace_counter_stub(jit: *mut zend_jit_ctx) ->
 
 pub unsafe fn zend_jit_trace_halt_stub(jit: *mut zend_jit_ctx) -> c_int {
     if ZEND_VM_KIND == ZEND_VM_KIND_HYBRID {
-        let handler = (*zend_jit_halt_op).handler;
+        let handler = (*zend_jit_halt_op.get()).handler;
         let func = jit_const_opcode_handler_func(
             jit,
             core::mem::transmute::<*const c_void, zend_vm_opcode_handler_t>(handler),
@@ -4654,8 +4654,8 @@ pub unsafe fn zend_jit_ir_compile(
     }
 
     let mut code_buffer = ir_code_buffer {
-        start: dasm_buf,
-        end: dasm_end,
+        start: dasm_buf.get(),
+        end: dasm_end.get(),
         pos: *dasm_ptr,
     };
     (*ctx).code_buffer = &raw mut code_buffer;
@@ -17186,7 +17186,7 @@ pub unsafe fn zend_jit_check_undef_args(
 // and the zval/zend_op/zend_op_array/zend_function/
 // zend_string views, z_type_p, func_type,
 // func_fn_flags, IS_ARRAY_EX, jit_globals,
-// dasm_buf/dasm_end/dasm_ptr, _zend_new_array_0
+// dasm_buf.get()/dasm_end.get()/dasm_ptr, _zend_new_array_0
 // extern are already in the module).
 // New extern "C" (real Zend symbols, called at
 // JIT-compile time exactly as in C; NO loud abort
@@ -17530,18 +17530,18 @@ pub unsafe fn zend_jit_status(ret: *mut zval) {
         9,
         jit_globals.opt_flags as zend_long,
     );
-    if php_zend_type_core::ptr_is_present(dasm_buf.is_null()) {
+    if php_zend_type_core::ptr_is_present((*dasm_buf.as_ptr()).is_null()) {
         add_assoc_long_ex(
             stats.as_mut_ptr(),
             c"buffer_size".as_ptr(),
             11,
-            (dasm_end as *const u8).offset_from(dasm_buf as *const u8) as zend_long,
+            (dasm_end.get() as *const u8).offset_from(dasm_buf.get() as *const u8) as zend_long,
         );
         add_assoc_long_ex(
             stats.as_mut_ptr(),
             c"buffer_free".as_ptr(),
             11,
-            (dasm_end as *const u8).offset_from(*dasm_ptr as *const u8) as zend_long,
+            (dasm_end.get() as *const u8).offset_from(*dasm_ptr as *const u8) as zend_long,
         );
     } else {
         add_assoc_long_ex(stats.as_mut_ptr(), c"buffer_size".as_ptr(), 11, 0);
@@ -20473,7 +20473,7 @@ pub unsafe fn zend_jit_leave_func(
                 if ZEND_VM_KIND == ZEND_VM_KIND_HYBRID {
                     // #if 0
                     /* this check should be handled by the following OPLINE guard */
-                    // |        cmp IP, zend_jit_halt_op
+                    // |        cmp IP, zend_jit_halt_op.get()
                     // |        je ->trace_halt
                     // #endif
                 } else if php_zend_type_core::value_is_nonzero(GCC_GLOBAL_REGS) {
@@ -32233,7 +32233,7 @@ pub unsafe fn zend_jit_switch(
 // zend_jit_trace_allocate_exit_group
 // (zend_jit_ir.c:16972-16998) is NOT redefined here:
 // chunk 1 already landed it in this module (with the
-// dasm_buf/dasm_end/dasm_ptr globals and the
+// dasm_buf.get()/dasm_end.get()/dasm_ptr globals and the
 // HAVE_CAPSTONE-not-defined shape) because
 // zend_jit_trace_get_exit_addr depends on it. This
 // part's range contains its C definition site only;
@@ -32369,7 +32369,7 @@ pub unsafe fn zend_jit_switch(
 // trace_stop, zend_jit_trace_stop enum
 // (STOP_RETURN / STOP_INTERPRETER), jit_globals
 // (JIT_G(debug) / JIT_G(current_frame)),
-// zend_jit_hybrid_vm_sp_adj.get(), zend_jit_halt_op,
+// zend_jit_hybrid_vm_sp_adj.get(), zend_jit_halt_op.get(),
 // zend_jit_trace_prologue_size.get(), zend_func_info_rid
 // (existing extern), compiler_globals /
 // executor_globals (existing externs, via
@@ -33236,12 +33236,12 @@ pub unsafe fn zend_jit_trace_handler(
                 {
                     /* this check may be handled by the following OPLINE guard or jmp [IP] */
                     // ir_GUARD(ir_NE(jit_IP(jit),
-                    //   ir_CONST_ADDR(zend_jit_halt_op)),
+                    //   ir_CONST_ADDR(zend_jit_halt_op.get())),
                     //   jit_STUB_ADDR(jit,
                     //     jit_stub_trace_halt))
                     // right-to-left.
                     let stub = jit_stub_addr(jit, jit_stub_id::jit_stub_trace_halt);
-                    let c = jit_const_addr(jit, zend_jit_halt_op as usize);
+                    let c = jit_const_addr(jit, zend_jit_halt_op.get() as usize);
                     let ip = jit_ip(jit);
                     let ne = cmpop(jit, IR_NE, ip, c);
                     _ir_guard(jctx(jit), ne, stub);
@@ -35406,7 +35406,7 @@ pub unsafe fn jit_frameless_icall3(
 // ---- part A), minus :89-134 already translated ----
 //
 // Scope: the file-head statics/macros that are not yet
-// in the module (zend_jit_traces / zend_jit_exit_groups
+// in the module (zend_jit_traces / zend_jit_exit_groups.get()
 // and zend_jit_trace_allocate_exit_point /
 // zend_jit_trace_get_exit_addr /
 // zend_jit_exit_point_by_addr at :25-26,89-134 landed
@@ -35486,7 +35486,7 @@ pub unsafe fn jit_frameless_icall3(
 //     zend_smart_str.c, libc).
 //
 // Existing module items relied on (private ones marked
-// *): zend_jit_traces, zend_jit_exit_groups,
+// *): zend_jit_traces, zend_jit_exit_groups.get(),
 // delayed_call_chain.get(), jit_globals* (extern),
 // zend_accel_error_noreturn* (extern), _erealloc*
 // (extern), ACCEL_LOG_FATAL, zend_jit_exit_num* /
@@ -35668,11 +35668,11 @@ pub unsafe fn zend_jit_trace_startup(reattached: bool) {
                 c"Could not allocate JIT root traces buffer!".as_ptr(),
             );
         }
-        zend_jit_exit_groups = zend_shared_alloc(
+        zend_jit_exit_groups.set(zend_shared_alloc(
             size_of::<*const c_void>()
                 * (ZEND_JIT_TRACE_MAX_EXITS / ZEND_JIT_EXIT_POINTS_PER_GROUP) as usize,
-        ) as *mut *const c_void;
-        if php_zend_type_core::ptr_is_absent(zend_jit_exit_groups.is_null()) {
+        ) as *mut *const c_void);
+        if php_zend_type_core::ptr_is_absent((*zend_jit_exit_groups.as_ptr()).is_null()) {
             zend_accel_error_noreturn(
                 ACCEL_LOG_FATAL,
                 c"Could not allocate JIT exit groups buffer!".as_ptr(),
@@ -35683,7 +35683,7 @@ pub unsafe fn zend_jit_trace_startup(reattached: bool) {
         set_zend_jit_exit_num(0); // ZEND_JIT_EXIT_NUM
         (*zend_jit_traces).exit_counters = 0; // ZEND_JIT_EXIT_COUNTERS
         (*accel_shared_globals).jit_traces = zend_jit_traces as *mut c_void;
-        (*accel_shared_globals).jit_exit_groups = zend_jit_exit_groups;
+        (*accel_shared_globals).jit_exit_groups = zend_jit_exit_groups.get();
         (*accel_shared_globals).jit_counters_stopped = false;
     } else {
         zend_jit_traces =
@@ -35694,8 +35694,8 @@ pub unsafe fn zend_jit_trace_startup(reattached: bool) {
                 c"Could not obtain JIT traces buffer!".as_ptr(),
             );
         }
-        zend_jit_exit_groups = (*accel_shared_globals).jit_exit_groups;
-        if php_zend_type_core::ptr_is_absent(zend_jit_exit_groups.is_null()) {
+        zend_jit_exit_groups.set((*accel_shared_globals).jit_exit_groups);
+        if php_zend_type_core::ptr_is_absent((*zend_jit_exit_groups.as_ptr()).is_null()) {
             zend_accel_error_noreturn(
                 ACCEL_LOG_FATAL,
                 c"Could not obtain JIT exit groups buffer!".as_ptr(),
@@ -36289,7 +36289,7 @@ pub unsafe fn zend_jit_trace_may_exit(
 // zend_jit_reset_func_info (zend_jit.c:3012-3021),
 // zend_jit_record_dirty_func_info
 // (zend_jit.c:3023-3035) plus the
-// zend_jit_dirty_func_infos global and its
+// zend_jit_dirty_func_infos.get() global and its
 // zend_jit_func_info_list type (zend_jit.c:
 // 3005-3010). ZEND_ATOMIC_FENCE_RELEASE is
 // core::sync::atomic::fence(Ordering::Release).
@@ -36394,11 +36394,10 @@ pub struct zend_jit_func_info_list {
     pub func_info: [*mut zend_func_info; ZEND_JIT_TRACE_MAX_FUNCS],
 }
 
-// zend_jit_dirty_func_infos (zend_jit.c:3010);
+// zend_jit_dirty_func_infos.get() (zend_jit.c:3010);
 // allocated by JIT startup in the real build, NULL
 // until then, exactly as upstream.
-pub static mut zend_jit_dirty_func_infos: *mut zend_jit_func_info_list =
-    ::core::ptr::null_mut();
+pub static zend_jit_dirty_func_infos: php_zend_helpers::SyncCell<*mut zend_jit_func_info_list> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
 extern "C" {
     // zend_call_graph.h (ZEND_API).
@@ -36699,16 +36698,16 @@ pub unsafe fn zend_jit_reset_func_info(func_info: *mut zend_func_info) {
 pub unsafe fn zend_jit_record_dirty_func_info(
     func_info: *mut zend_func_info,
 ) {
-    let count = (*zend_jit_dirty_func_infos).count;
+    let count = (*zend_jit_dirty_func_infos.get()).count;
     // UNEXPECTED(count >= ZEND_JIT_TRACE_MAX_FUNCS)
     if count as usize >= ZEND_JIT_TRACE_MAX_FUNCS {
         
         abort()
     }
-    (*zend_jit_dirty_func_infos).func_info[count as usize] = func_info;
+    (*zend_jit_dirty_func_infos.get()).func_info[count as usize] = func_info;
     // ZEND_ATOMIC_FENCE_RELEASE()
     ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
-    (*zend_jit_dirty_func_infos).count = count + 1;
+    (*zend_jit_dirty_func_infos.get()).count = count + 1;
     /* Record before writing, so the next compilation can reset what a killed process left */
     ::core::sync::atomic::fence(::core::sync::atomic::Ordering::Release);
 }
@@ -43194,7 +43193,7 @@ pub unsafe fn zend_jit_trace_allocate_registers(
 //     zend_jit.c:78 -- pulled forward with its
 //     definition, integrator keeps one copy when
 //     the zend_jit.c chunk lands) and
-//     zend_jit_ret_trace_counter_handler
+//     zend_jit_ret_trace_counter_handler.get()
 //     (zend_vm_opcode_handler_t, None; static in
 //     zend_jit.c:99, visible here only because
 //     zend_jit_trace.c is #included into
@@ -43347,7 +43346,7 @@ pub static mut zend_jit_hot_counters: [i16; ZEND_HOT_COUNTERS_COUNT as usize] =
 
 // zend_jit.c:99, static there; same-TU visibility
 // via the #include at zend_jit.c:3395.
-pub static mut zend_jit_ret_trace_counter_handler: zend_vm_opcode_handler_t = None;
+pub static zend_jit_ret_trace_counter_handler: php_zend_helpers::SyncCell<zend_vm_opcode_handler_t> = php_zend_helpers::SyncCell::new(None);
 
 pub const SSA_VAR_INFO_DELAYED_FETCH_THIS_BIT: u8 = 1 << 4;
 
@@ -43548,7 +43547,7 @@ pub unsafe fn zend_jit_trace_setup_ret_counter(
     if php_zend_type_core::value_is_nonzero(jit_globals.hot_return)
         && (*zend_op_trace_info_of(&mut *(next_opline), offset)).trace_flags == 0
     {
-        debug_assert!(zend_jit_ret_trace_counter_handler.is_some());
+        debug_assert!((*zend_jit_ret_trace_counter_handler.as_ptr()).is_some());
         if (*zend_op_trace_info_of(&mut *(next_opline), offset))
             .counter
             .is_null()
@@ -43563,7 +43562,7 @@ pub unsafe fn zend_jit_trace_setup_ret_counter(
         }
         (*zend_op_trace_info_of(&mut *(next_opline), offset)).trace_flags =
             ZEND_JIT_TRACE_START_RETURN;
-        (*next_opline).handler = match zend_jit_ret_trace_counter_handler {
+        (*next_opline).handler = match zend_jit_ret_trace_counter_handler.get() {
             Some(handler) => handler as *const c_void,
             None => ::core::ptr::null(),
         };
@@ -45308,7 +45307,7 @@ pub const ZEND_LIVE_MASK: u32 = 7;
 // and zend_jit_reset_dirty_func_infos is
 // zend_jit.c:3037-3046; both are translated
 // in the header block below (the latter over
-// the existing zend_jit_dirty_func_infos list
+// the existing zend_jit_dirty_func_infos.get() list
 // and zend_jit_reset_func_info). Every other
 // callee already exists in the module (full
 // list in partC-notes.txt).
@@ -45496,15 +45495,15 @@ pub unsafe fn zend_jit_may_be_polymorphic_call(
 
 // zend_jit_reset_dirty_func_infos
 // (zend_jit.c:3037-3046) over the existing
-// zend_jit_dirty_func_infos list and
+// zend_jit_dirty_func_infos.get() list and
 // zend_jit_reset_func_info. The upstream
-// dereference of zend_jit_dirty_func_infos is
+// dereference of zend_jit_dirty_func_infos.get() is
 // unguarded; kept verbatim.
 pub unsafe fn zend_jit_reset_dirty_func_infos() {
     let mut i: u32 = 0;
-    while i < (*zend_jit_dirty_func_infos).count {
+    while i < (*zend_jit_dirty_func_infos.get()).count {
         zend_jit_reset_func_info(
-            (*zend_jit_dirty_func_infos).func_info
+            (*zend_jit_dirty_func_infos.get()).func_info
                 [i as usize],
         );
         i += 1;
@@ -45513,7 +45512,7 @@ pub unsafe fn zend_jit_reset_dirty_func_infos() {
     ::core::sync::atomic::fence(
         ::core::sync::atomic::Ordering::Release,
     );
-    (*zend_jit_dirty_func_infos).count = 0;
+    (*zend_jit_dirty_func_infos.get()).count = 0;
 }
 
 // CHECK_OP_TRACE_TYPE(_var, _ssa_var, op_info,
@@ -59595,9 +59594,9 @@ pub unsafe fn zend_jit_trace_hot_side(
 //   the ZEND_JIT_EXIT_INVALIDATE path of trace_exit.
 // Pulled-forward globals (real definitions with the
 // upstream NULL initial value, same pattern as the
-// module's zend_jit_ret_trace_counter_handler):
-//   zend_jit_loop_trace_counter_handler (zend_jit.c:100)
-//   and zend_jit_func_trace_counter_handler
+// module's zend_jit_ret_trace_counter_handler.get()):
+//   zend_jit_loop_trace_counter_handler.get() (zend_jit.c:100)
+//   and zend_jit_func_trace_counter_handler.get()
 //   (zend_jit.c:98), both static there and visible here
 //   only because zend_jit_trace.c is #included into
 //   zend_jit.c at zend_jit.c:3395; assigned by
@@ -59667,7 +59666,7 @@ pub unsafe fn zend_jit_trace_hot_side(
 // Existing module items relied on (grep-verified,
 // private ones marked *): zend_jit_traces,
 // zend_jit_hot_counters, ZEND_HOT_COUNTERS_COUNT,
-// zend_jit_ret_trace_counter_handler, jit_globals*
+// zend_jit_ret_trace_counter_handler.get(), jit_globals*
 // (extern; debug/tracing/hot_loop/hot_func/
 // hot_side_exit/max_root_traces/max_exit_counters/
 // bad_root_cache_*/bad_root_slot/exit_counters),
@@ -59787,8 +59786,8 @@ pub const FUNC_ATTRIBUTES_OFFSET: usize = 48;
 // via the #include at zend_jit.c:3395 (pull-forward,
 // ret-handler pattern; assigned by
 // zend_jit_init_handlers in the zend_jit.c chunk).
-pub static mut zend_jit_func_trace_counter_handler: zend_vm_opcode_handler_t = None;
-pub static mut zend_jit_loop_trace_counter_handler: zend_vm_opcode_handler_t = None;
+pub static zend_jit_func_trace_counter_handler: php_zend_helpers::SyncCell<zend_vm_opcode_handler_t> = php_zend_helpers::SyncCell::new(None);
+pub static zend_jit_loop_trace_counter_handler: php_zend_helpers::SyncCell<zend_vm_opcode_handler_t> = php_zend_helpers::SyncCell::new(None);
 
 
 
@@ -60302,19 +60301,19 @@ pub unsafe fn zend_jit_trace_exit(
             {
                 (*((*t).opline as *mut zend_op)).handler =
                     trace_counter_handler_ptr(
-                        zend_jit_loop_trace_counter_handler,
+                        zend_jit_loop_trace_counter_handler.get(),
                     );
             } else if php_zend_type_core::flags_any_set((*info).trace_flags, ZEND_JIT_TRACE_START_ENTER)
             {
                 (*((*t).opline as *mut zend_op)).handler =
                     trace_counter_handler_ptr(
-                        zend_jit_func_trace_counter_handler,
+                        zend_jit_func_trace_counter_handler.get(),
                     );
             } else if php_zend_type_core::flags_any_set((*info).trace_flags, ZEND_JIT_TRACE_START_RETURN)
             {
                 (*((*t).opline as *mut zend_op)).handler =
                     trace_counter_handler_ptr(
-                        zend_jit_ret_trace_counter_handler,
+                        zend_jit_ret_trace_counter_handler.get(),
                     );
             }
             (*info).trace_flags &= ZEND_JIT_TRACE_START_LOOP
@@ -60395,13 +60394,13 @@ pub unsafe fn zend_jit_restart_hot_trace_counters(
         if (*info).trace_flags == ZEND_JIT_TRACE_START_LOOP {
             (*((*op_array).opcodes as *mut zend_op).add(i as usize))
                 .handler = trace_counter_handler_ptr(
-                zend_jit_loop_trace_counter_handler,
+                zend_jit_loop_trace_counter_handler.get(),
             );
         } else if (*info).trace_flags == ZEND_JIT_TRACE_START_ENTER
         {
             (*((*op_array).opcodes as *mut zend_op).add(i as usize))
                 .handler = trace_counter_handler_ptr(
-                zend_jit_func_trace_counter_handler,
+                zend_jit_func_trace_counter_handler.get(),
             );
         } else {
             (*((*op_array).opcodes as *mut zend_op).add(i as usize))
@@ -60481,7 +60480,7 @@ pub unsafe fn zend_jit_setup_hot_trace_counters(
         let mut cfg: zend_cfg = ::core::mem::zeroed();
 
         debug_assert!(
-            zend_jit_loop_trace_counter_handler.is_some()
+            (*zend_jit_loop_trace_counter_handler.as_ptr()).is_some()
         );
 
         if zend_jit_build_cfg(op_array, &raw mut cfg) != SUCCESS {
@@ -60507,7 +60506,7 @@ pub unsafe fn zend_jit_setup_hot_trace_counters(
                     {
                         (*opline).handler =
                             trace_counter_handler_ptr(
-                                zend_jit_loop_trace_counter_handler,
+                                zend_jit_loop_trace_counter_handler.get(),
                             );
                         if php_zend_type_core::ptr_is_absent((*info).counter.is_null()) {
                             (*info).counter = &raw mut zend_jit_hot_counters
@@ -60530,7 +60529,7 @@ pub unsafe fn zend_jit_setup_hot_trace_counters(
 
     if php_zend_type_core::value_is_nonzero(jit_globals.hot_func) {
         debug_assert!(
-            zend_jit_func_trace_counter_handler.is_some()
+            (*zend_jit_func_trace_counter_handler.as_ptr()).is_some()
         );
         opline = (*op_array).opcodes as *mut zend_op;
         if php_zend_type_core::flags_are_clear(op_array_fn_flags(op_array), ZEND_ACC_HAS_TYPE_HINTS)
@@ -60548,7 +60547,7 @@ pub unsafe fn zend_jit_setup_hot_trace_counters(
         if php_zend_type_core::value_is_zero((*info).trace_flags) {
             /* function entry */
             (*opline).handler = trace_counter_handler_ptr(
-                zend_jit_func_trace_counter_handler,
+                zend_jit_func_trace_counter_handler.get(),
             );
             (*info).counter = &raw mut zend_jit_hot_counters
                 [(*zend_jit_traces).root as usize];
@@ -60693,7 +60692,7 @@ pub unsafe fn zend_jit_trace_restart() {
 // same definition):
 //   globals: zend_jit_interrupt_op (zend_jit.c:85,
 //     const zend_op*, NULL), dasm_size.get() (:90,
-//     size_t, 0; dasm_buf/dasm_end/dasm_ptr already
+//     size_t, 0; dasm_buf.get()/dasm_end.get()/dasm_ptr already
 //     in the module), jit_bisect_pos (:92,
 //     zend_long, 0) and four of the seven handler
 //     statics (:94-100): zend_jit_runtime_jit_
@@ -60701,9 +60700,9 @@ pub unsafe fn zend_jit_trace_restart() {
 //     zend_jit_func_hot_counter_handler,
 //     zend_jit_loop_hot_counter_handler (all
 //     zend_vm_opcode_handler_t, NULL). The other
-//     three (zend_jit_ret_trace_counter_handler,
-//     zend_jit_func_trace_counter_handler,
-//     zend_jit_loop_trace_counter_handler) already
+//     three (zend_jit_ret_trace_counter_handler.get(),
+//     zend_jit_func_trace_counter_handler.get(),
+//     zend_jit_loop_trace_counter_handler.get()) already
 //     live in the module from the trace chunks and
 //     are NOT redefined. zend_jit_startup_ok
 //     (:79) already has its static in
@@ -60835,9 +60834,9 @@ pub unsafe fn zend_jit_trace_restart() {
 //     jit_sigset_t (private/pub zend_try skeleton).
 //   globals jit_globals (extern; trigger/
 //     opt_level/opt_flags/debug/prof_threshold/
-//     hot_loop/hot_func), dasm_end / dasm_ptr,
+//     hot_loop/hot_func), dasm_end.get() / dasm_ptr,
 //     zend_jit_profile_counter.get() /
-//     zend_jit_profile_counter_rid,
+//     zend_jit_profile_counter_rid.get(),
 //     zend_jit_hot_counters, and the three trace
 //     handler statics named above.
 //   externs zend_analyze_calls, zend_build_call_
@@ -60947,7 +60946,7 @@ pub unsafe fn zend_jit_trace_restart() {
 //     `func_info` local is only assigned on some
 //     paths upstream; it is initialised to NULL
 //     here and never read unassigned, as in C.
-//     *dasm_ptr == dasm_end is tested before the
+//     *dasm_ptr == dasm_end.get() is tested before the
 //     trigger is swapped, so a full code buffer
 //     leaves JIT_G(trigger) untouched.
 //   - zend_runtime_jit / zend_jit_hot_func ignore
@@ -61012,7 +61011,7 @@ pub unsafe fn zend_jit_trace_restart() {
 // 179). No #[no_mangle] in this part (see header).
 pub static mut zend_jit_interrupt_op: *const zend_op =
     ::core::ptr::null();
-// zend_jit.c:90. dasm_buf/dasm_end/dasm_ptr (:86-88)
+// zend_jit.c:90. dasm_buf.get()/dasm_end.get()/dasm_ptr (:86-88)
 // already live in the module.
 pub static dasm_size: php_zend_helpers::SyncCell<usize> = php_zend_helpers::SyncCell::new(0);
 // zend_jit.c:92.
@@ -61132,12 +61131,12 @@ unsafe fn run_time_cache(
 // &ZEND_COUNTER_INFO(op_array)
 // (jit/zend_jit_internal.h:141-142):
 // &((void**)RUN_TIME_CACHE(op_array))
-//   [zend_jit_profile_counter_rid].
+//   [zend_jit_profile_counter_rid.get()].
 unsafe fn zend_counter_info_ptr(
     op_array: *const zend_op_array,
 ) -> *mut *mut c_void {
     run_time_cache(op_array)
-        .offset(zend_jit_profile_counter_rid as isize)
+        .offset(zend_jit_profile_counter_rid.get() as isize)
 }
 
 // zend_jit.c:1161-1352.
@@ -66709,7 +66708,7 @@ pub unsafe fn zend_real_jit_func(
         ::core::ptr::null_mut();
     let orig_trigger: u8;
 
-    if *dasm_ptr == dasm_end {
+    if *dasm_ptr == dasm_end.get() {
         return FAILURE;
     }
 
@@ -67523,15 +67522,15 @@ pub unsafe fn zend_jit_setup_hot_counters(
 //   zend_jit_setup_hot_counters(*mut zend_op_array)
 //     -> c_int (zend_jit.c:3362, static),
 //   dasm_size: usize (zend_jit.c:90, static size_t;
-//     dasm_buf / dasm_end / dasm_ptr are already in
+//     dasm_buf.get() / dasm_end.get() / dasm_ptr are already in
 //     the module),
 //   the 7 handler statics zend_jit_runtime_jit_
 //     handler / zend_jit_profile_jit_handler /
 //     zend_jit_func_hot_counter_handler /
 //     zend_jit_loop_hot_counter_handler /
-//     zend_jit_func_trace_counter_handler /
-//     zend_jit_ret_trace_counter_handler /
-//     zend_jit_loop_trace_counter_handler
+//     zend_jit_func_trace_counter_handler.get() /
+//     zend_jit_ret_trace_counter_handler.get() /
+//     zend_jit_loop_trace_counter_handler.get()
 //     (zend_jit.c:92-98, static, all
 //     zend_vm_opcode_handler_t; the last three are
 //     already defined in the module at lines ~43726
@@ -67539,7 +67538,7 @@ pub unsafe fn zend_jit_setup_hot_counters(
 //     must survive the splice).
 //
 // Existing module items relied on (private ones
-// marked *): dasm_buf / dasm_end / dasm_ptr,
+// marked *): dasm_buf.get() / dasm_end.get() / dasm_ptr,
 // jit_globals* (extern; enabled/on/trigger/
 // opt_level/opt_flags/debug fields),
 // compiler_globals* (extern) + cg_arena_ptr* /
@@ -67964,7 +67963,7 @@ pub unsafe fn zend_jit_script(script: *mut zend_script) -> c_int {
     let mut info: *mut zend_func_info;
     let mut i: c_int;
 
-    if php_zend_type_core::ptr_is_absent(dasm_ptr.is_null()) || *dasm_ptr == dasm_end {
+    if php_zend_type_core::ptr_is_absent(dasm_ptr.is_null()) || *dasm_ptr == dasm_end.get() {
         return FAILURE;
     }
 
@@ -68274,7 +68273,7 @@ pub unsafe fn zend_jit_unprotect() {
         == 0
     {
         let opts = PROT_READ | PROT_WRITE;
-        if mprotect(dasm_buf, dasm_size.get(), opts) != 0 {
+        if mprotect(dasm_buf.get(), dasm_size.get(), opts) != 0 {
             // fprintf(stderr, "mprotect() failed
             //   [%d] %s\n", errno, strerror(errno)).
             // C leaves the evaluation order of the
@@ -68303,7 +68302,7 @@ pub unsafe fn zend_jit_protect() {
         & (ZEND_JIT_DEBUG_GDB | ZEND_JIT_DEBUG_PERF_DUMP)
         == 0
     {
-        if mprotect(dasm_buf, dasm_size.get(), PROT_READ | PROT_EXEC)
+        if mprotect(dasm_buf.get(), dasm_size.get(), PROT_READ | PROT_EXEC)
             != 0
         {
             let err = *__errno_location();
@@ -68362,33 +68361,30 @@ pub unsafe fn zend_jit_init_handlers() {
                     [jit_stub_id::jit_stub_hybrid_loop_hot_counter
                         as usize],
             );
-        zend_jit_func_trace_counter_handler =
-            ::core::mem::transmute::<
+        zend_jit_func_trace_counter_handler.set(::core::mem::transmute::<
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
                 zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_func_trace_counter
                         as usize],
-            );
-        zend_jit_ret_trace_counter_handler =
-            ::core::mem::transmute::<
+            ));
+        zend_jit_ret_trace_counter_handler.set(::core::mem::transmute::<
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
                 zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_ret_trace_counter
                         as usize],
-            );
-        zend_jit_loop_trace_counter_handler =
-            ::core::mem::transmute::<
+            ));
+        zend_jit_loop_trace_counter_handler.set(::core::mem::transmute::<
                 *mut c_void,
                 zend_vm_opcode_handler_t,
             >(
                 zend_jit_stub_handlers.get()
                     [jit_stub_id::jit_stub_hybrid_loop_trace_counter
                         as usize],
-            );
+            ));
     } else {
         // Not compiled in this build (HYBRID above);
         // kept in C shape. zend_runtime_jit is the
@@ -68408,12 +68404,9 @@ pub unsafe fn zend_jit_init_handlers() {
             Some(php_zend_helpers::transmute_const(zend_jit_func_counter_helper as *const ()));
         zend_jit_loop_hot_counter_handler =
             Some(php_zend_helpers::transmute_const(zend_jit_loop_counter_helper as *const ()));
-        zend_jit_func_trace_counter_handler =
-            Some(php_zend_helpers::transmute_const(zend_jit_func_trace_helper as *const ()));
-        zend_jit_ret_trace_counter_handler =
-            Some(php_zend_helpers::transmute_const(zend_jit_ret_trace_helper as *const ()));
-        zend_jit_loop_trace_counter_handler =
-            Some(php_zend_helpers::transmute_const(zend_jit_loop_trace_helper as *const ()));
+        zend_jit_func_trace_counter_handler.set(Some(php_zend_helpers::transmute_const(zend_jit_func_trace_helper as *const ())));
+        zend_jit_ret_trace_counter_handler.set(Some(php_zend_helpers::transmute_const(zend_jit_ret_trace_helper as *const ())));
+        zend_jit_loop_trace_counter_handler.set(Some(php_zend_helpers::transmute_const(zend_jit_loop_trace_helper as *const ())));
     }
 }
 
@@ -68797,7 +68790,7 @@ pub unsafe fn zend_jit_debug_config(
 //     size_t there; read/written here as
 //     `dasm_size: usize`), zend_jit_interrupt_op
 //     (zend_jit.c:81, `*const zend_op`, assigned
-//     in zend_jit_startup; zend_jit_halt_op is
+//     in zend_jit_startup; zend_jit_halt_op.get() is
 //     already in the module), and the handler
 //     statics (zend_jit.c:93-100) indirectly via
 //     part B's zend_jit_init_handlers.
@@ -68815,14 +68808,14 @@ pub unsafe fn zend_jit_debug_config(
 //     (zend_jit.c:3340, fn(*mut zend_op_array) ->
 //     c_int; result ignored here as in C).
 // Existing module items relied on (private ones
-// marked *): dasm_buf / dasm_end / dasm_ptr
+// marked *): dasm_buf.get() / dasm_end.get() / dasm_ptr
 // (zend_jit.c:86-88), jit_globals* (extern;
 // enabled/on/trigger/buffer_size/debug),
-// zend_jit_halt_op, zend_jit_profile_counter.get(),
-// zend_jit_profile_counter_rid,
+// zend_jit_halt_op.get(), zend_jit_profile_counter.get(),
+// zend_jit_profile_counter_rid.get(),
 // zend_jit_hot_counters + ZEND_HOT_COUNTERS_COUNT
 // + ZEND_JIT_COUNTER_INIT,
-// zend_jit_dirty_func_infos +
+// zend_jit_dirty_func_infos.get() +
 // zend_jit_func_info_list (count field),
 // zend_jit_setup (which calls zend_jit_setup_stubs
 // internally on the !reattached path -- there is
@@ -68860,7 +68853,7 @@ pub unsafe fn zend_jit_debug_config(
 // errno, strerror(errno)) reads errno twice in C
 // with unspecified argument order; captured once
 // here (strerror does not change errno on glibc,
-// so unobservable). The dasm_ptr/dasm_end chained
+// so unobservable). The dasm_ptr/dasm_end.get() chained
 // assignment keeps C's single computed address for
 // both. check_support's strcmp argument
 // sapi_module.name is a plain field read.
@@ -68882,7 +68875,7 @@ pub unsafe fn zend_jit_debug_config(
 // restart/save_restart_point keep the restart
 // position in dasm_ptr[1], the second of the two
 // pointer slots startup reserves at the buffer
-// tail (dasm_ptr == dasm_end == buf + size - 16).
+// tail (dasm_ptr == dasm_end.get() == buf + size - 16).
 //
 // Unrun-path prediction (while JIT stays degraded
 // behind the shim gate, none of this runs in the
@@ -69066,27 +69059,26 @@ pub unsafe fn zend_jit_startup(
     debug_assert!(
         (buf as usize & (zend_get_page_size() - 1)) == 0
     );
-    zend_jit_halt_op = zend_get_halt_op();
+    zend_jit_halt_op.set(zend_get_halt_op());
     zend_jit_interrupt_op = zend_get_interrupt_op();
-    zend_jit_profile_counter_rid =
-        zend_get_op_array_extension_handle(
+    zend_jit_profile_counter_rid.set(zend_get_op_array_extension_handle(
             ACCELERATOR_PRODUCT_NAME.as_ptr(),
-        );
+        ));
 
     // HAVE_PTHREAD_JIT_WRITE_PROTECT_NP block not
     // compiled, as in C.
 
-    dasm_buf = buf;
+    dasm_buf.set(buf);
     dasm_size.set(size);
     // dasm_ptr = dasm_end = (void*)(((char*)dasm_buf)
     //   + size - sizeof(*dasm_ptr) * 2): the last two
     // pointer slots of the buffer hold the current
     // position (dasm_ptr[0]) and the restart
     // position (dasm_ptr[1]).
-    dasm_end = (dasm_buf as *mut u8)
-        .add(size - size_of::<*mut c_void>() * 2)
-        as *mut c_void;
-    dasm_ptr = dasm_end as *mut *mut c_void;
+    dasm_end.set(
+        (dasm_buf.get() as *mut u8).add(size - size_of::<*mut c_void>() * 2) as *mut c_void,
+    );
+    dasm_ptr = dasm_end.get() as *mut *mut c_void;
 
     // HAVE_MPROTECT branch (the _WIN32
     // VirtualProtect branch is not compiled, as
@@ -69096,7 +69088,7 @@ pub unsafe fn zend_jit_startup(
         != 0
     {
         if mprotect(
-            dasm_buf,
+            dasm_buf.get(),
             dasm_size.get(),
             PROT_READ | PROT_WRITE | PROT_EXEC,
         ) != 0
@@ -69112,7 +69104,7 @@ pub unsafe fn zend_jit_startup(
         }
     } else {
         if mprotect(
-            dasm_buf,
+            dasm_buf.get(),
             dasm_size.get(),
             PROT_READ | PROT_EXEC,
         ) != 0
@@ -69129,7 +69121,7 @@ pub unsafe fn zend_jit_startup(
 
     if !reattached {
         zend_jit_unprotect();
-        *dasm_ptr = dasm_buf;
+        *dasm_ptr = dasm_buf.get();
         // _WIN32 / IR_TARGET_AARCH64 stub-handler
         // reservation not compiled on x86_64, as
         // in C (zend_jit_stub_handlers.get() stays the
@@ -69142,7 +69134,7 @@ pub unsafe fn zend_jit_startup(
         zend_jit_protect();
     } else {
         // _WIN32 / IR_TARGET_AARCH64 arm
-        // (zend_jit_stub_handlers.set(dasm_buf);
+        // (zend_jit_stub_handlers.set(dasm_buf.get());
         // zend_jit_init_handlers()) not compiled on
         // x86_64, as in C: the reattached path
         // neither resets *dasm_ptr nor re-runs
@@ -69159,33 +69151,31 @@ pub unsafe fn zend_jit_startup(
     }
 
     if !reattached {
-        zend_jit_dirty_func_infos = zend_shared_alloc(
+        zend_jit_dirty_func_infos.set(zend_shared_alloc(
             size_of::<zend_jit_func_info_list>(),
-        ) as *mut zend_jit_func_info_list;
-        if php_zend_type_core::ptr_is_absent(zend_jit_dirty_func_infos.is_null()) {
+        ) as *mut zend_jit_func_info_list);
+        if php_zend_type_core::ptr_is_absent((*zend_jit_dirty_func_infos.as_ptr()).is_null()) {
             zend_accel_error_noreturn(
                 ACCEL_LOG_FATAL,
                 c"Could not allocate JIT func info buffer!"
                     .as_ptr(),
             );
         }
-        (*zend_jit_dirty_func_infos).count = 0;
+        (*zend_jit_dirty_func_infos.get()).count = 0;
         // ZCSG(jit_dirty_func_infos) =
-        //   zend_jit_dirty_func_infos (raw write at
+        //   zend_jit_dirty_func_infos.get() (raw write at
         //   the probed offset; the module view does
         //   not name the field)
         *((accel_shared_globals as *mut u8).add(
             ACCEL_SHARED_JIT_DIRTY_FUNC_INFOS_OFFSET,
         ) as *mut *mut zend_jit_func_info_list) =
-            zend_jit_dirty_func_infos;
+            zend_jit_dirty_func_infos.get();
     } else {
-        // zend_jit_dirty_func_infos =
-        //   ZCSG(jit_dirty_func_infos)
-        zend_jit_dirty_func_infos =
-            *((accel_shared_globals as *const u8).add(
-                ACCEL_SHARED_JIT_DIRTY_FUNC_INFOS_OFFSET,
-            ) as *const *mut zend_jit_func_info_list);
-        if php_zend_type_core::ptr_is_absent(zend_jit_dirty_func_infos.is_null()) {
+        // zend_jit_dirty_func_infos = ZCSG(jit_dirty_func_infos)
+        zend_jit_dirty_func_infos.set(*((accel_shared_globals as *const u8).add(
+            ACCEL_SHARED_JIT_DIRTY_FUNC_INFOS_OFFSET,
+        ) as *const *mut zend_jit_func_info_list));
+        if php_zend_type_core::ptr_is_absent((*zend_jit_dirty_func_infos.as_ptr()).is_null()) {
             zend_accel_error_noreturn(
                 ACCEL_LOG_FATAL,
                 c"Could not obtain JIT func info buffer!"
@@ -69210,8 +69200,8 @@ pub unsafe fn zend_jit_shutdown() {
             stderr,
             c"\nJIT memory usage: %td\n".as_ptr(),
             // (ptrdiff_t)((char*)*dasm_ptr -
-            //   (char*)dasm_buf)
-            (*dasm_ptr as isize) - (dasm_buf as isize),
+            //   (char*)dasm_buf.get())
+            (*dasm_ptr as isize) - (dasm_buf.get() as isize),
         );
     }
 
@@ -69225,8 +69215,8 @@ pub unsafe fn zend_jit_shutdown() {
      * after gracefully restarting Apache with mod_php, see:
      * https://github.com/php/php-src/pull/19212 */
     dasm_ptr = ::core::ptr::null_mut();
-    dasm_buf = ::core::ptr::null_mut();
-    dasm_end = ::core::ptr::null_mut();
+    dasm_buf.set(::core::ptr::null_mut());
+    dasm_end.set(::core::ptr::null_mut());
     dasm_size.set(0);
 }
 
@@ -69394,7 +69384,7 @@ pub unsafe fn zend_jit_restart_preloaded_script(
 // exported zend_jit_restart is still the shim
 // no-op (see header).
 pub unsafe fn zend_jit_restart() {
-    if php_zend_type_core::ptr_is_present(dasm_buf.is_null()) {
+    if php_zend_type_core::ptr_is_present((*dasm_buf.as_ptr()).is_null()) {
         zend_jit_unprotect();
 
         /* restore JIT buffer pos */

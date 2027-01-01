@@ -497,7 +497,7 @@ pub unsafe fn _php_stream_xport_create(
         tv_sec: 0 as __time_t,
         tv_usec: 0 as __suseconds_t,
     };
-    default_timeout.tv_sec = file_globals.default_socket_timeout as __time_t;
+    default_timeout.tv_sec = (*file_globals.as_ptr()).default_socket_timeout as __time_t;
     if php_zend_type_core::ptr_is_absent(timeout.is_null()) {
         timeout = &raw mut default_timeout;
     }

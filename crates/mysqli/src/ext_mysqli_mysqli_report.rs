@@ -179,7 +179,7 @@ pub unsafe fn zif_mysqli_report(
     {
         return;
     }
-    mysqli_globals.report_mode = flags;
+    (*mysqli_globals.as_ptr()).report_mode = flags;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 pub unsafe fn php_mysqli_report_error(

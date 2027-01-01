@@ -255,12 +255,12 @@ pub const ACCEL_LOG_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ACCEL_LOG_WARNING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const ACCEL_LOG_DEBUG: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const ZEND_BLACKLIST_BLOCK_SIZE: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-pub static mut accel_blacklist: zend_blacklist = _zend_blacklist {
+pub static accel_blacklist: php_zend_helpers::SyncCell<zend_blacklist> = php_zend_helpers::SyncCell::new(_zend_blacklist {
     entries: ::core::ptr::null::<zend_blacklist_entry>() as *mut zend_blacklist_entry,
     size: 0,
     pos: 0,
     regexp_list: ::core::ptr::null::<zend_regexp_list>() as *mut zend_regexp_list,
-};
+});
 pub unsafe fn zend_accel_blacklist_init(mut blacklist: *mut zend_blacklist) {
     (*blacklist).pos = 0 as ::core::ffi::c_int;
     (*blacklist).size = ZEND_BLACKLIST_BLOCK_SIZE;
@@ -427,7 +427,7 @@ unsafe fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend_blacklist)
                 );
                 return;
             }
-            if pcre_globals.jit {
+            if (*pcre_globals.as_ptr()).jit {
                 if 0 as ::core::ffi::c_int
                     > php_pcre2_jit_compile((*it).re, PCRE2_JIT_COMPLETE as uint32_t)
                 {

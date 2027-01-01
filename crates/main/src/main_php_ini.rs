@@ -477,7 +477,7 @@ pub static mut configuration_hash: HashTable = _zend_array {
 static has_per_dir_config: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 static has_per_host_config: php_zend_helpers::SyncCell<bool> = php_zend_helpers::SyncCell::new(false_0 != 0);
 pub static php_ini_opened_path: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
-static mut extension_lists: php_extension_lists = php_extension_lists {
+static extension_lists: php_zend_helpers::SyncCell<php_extension_lists> = php_zend_helpers::SyncCell::new(php_extension_lists {
     engine: _zend_llist {
         head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
         tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
@@ -496,7 +496,7 @@ static mut extension_lists: php_extension_lists = php_extension_lists {
         persistent: 0,
         traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     },
-};
+});
 pub static php_ini_scanned_path: php_zend_helpers::SyncCell<*mut ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char);
 pub static mut php_ini_scanned_files: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
@@ -693,7 +693,7 @@ unsafe fn php_ini_parser_cb(
                         (*(*arg2).value.str_0).len,
                     );
                     zend_llist_add_element(
-                        &raw mut extension_lists.functions,
+                        &raw mut (*extension_lists.as_ptr()).functions,
                         &raw mut extension_name as *const ::core::ffi::c_void,
                     );
                 } else if !is_special_section.get()
@@ -713,7 +713,7 @@ unsafe fn php_ini_parser_cb(
                         (*(*arg2).value.str_0).len,
                     );
                     zend_llist_add_element(
-                        &raw mut extension_lists.engine,
+                        &raw mut (*extension_lists.as_ptr()).engine,
                         &raw mut extension_name as *const ::core::ffi::c_void,
                     );
                 } else {
@@ -1015,7 +1015,7 @@ pub unsafe fn php_init_config() {
         sapi_module.ini_defaults.expect("non-null function pointer")(&raw mut configuration_hash);
     }
     zend_llist_init(
-        &raw mut extension_lists.engine,
+        &raw mut (*extension_lists.as_ptr()).engine,
         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_char, ()>,
@@ -1026,7 +1026,7 @@ pub unsafe fn php_init_config() {
         true_0 as ::core::ffi::c_uchar,
     );
     zend_llist_init(
-        &raw mut extension_lists.functions,
+        &raw mut (*extension_lists.as_ptr()).functions,
         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_char, ()>,
@@ -1570,15 +1570,15 @@ pub unsafe fn php_shutdown_config() {
 }
 pub unsafe fn php_ini_register_extensions() {
     zend_llist_apply(
-        &raw mut extension_lists.engine,
+        &raw mut (*extension_lists.as_ptr()).engine,
         Some(php_load_zend_extension_cb),
     );
     zend_llist_apply(
-        &raw mut extension_lists.functions,
+        &raw mut (*extension_lists.as_ptr()).functions,
         Some(php_load_php_extension_cb),
     );
-    zend_llist_destroy(&raw mut extension_lists.engine);
-    zend_llist_destroy(&raw mut extension_lists.functions);
+    zend_llist_destroy(&raw mut (*extension_lists.as_ptr()).engine);
+    zend_llist_destroy(&raw mut (*extension_lists.as_ptr()).functions);
 }
 pub unsafe fn php_parse_user_ini_file(
     mut dirname: *const ::core::ffi::c_char,

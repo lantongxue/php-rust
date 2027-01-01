@@ -1252,7 +1252,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_send_pub(
         left,
         (*(*pfc).data).packet_no as ::core::ffi::c_int,
     );
-    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
+    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
     if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
         let mut v1: uint64_t =
             count.wrapping_add(packets_sent.wrapping_mul(4 as size_t)) as uint64_t;

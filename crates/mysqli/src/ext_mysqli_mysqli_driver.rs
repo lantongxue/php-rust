@@ -194,7 +194,7 @@ unsafe fn driver_report_read(
     mut quiet: bool,
 ) -> zend_result {
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = mysqli_globals.report_mode;
+    (*__z).value.lval = (*mysqli_globals.as_ptr()).report_mode;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
@@ -202,7 +202,7 @@ unsafe fn driver_report_write(
     mut obj: *mut mysqli_object,
     mut value: *mut zval,
 ) -> zend_result {
-    mysqli_globals.report_mode = (*value).value.lval;
+    (*mysqli_globals.as_ptr()).report_mode = (*value).value.lval;
     return SUCCESS;
 }
 unsafe fn driver_client_version_read(

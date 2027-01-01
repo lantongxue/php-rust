@@ -190,7 +190,7 @@ pub type flush_function_t = php_zend_layout::FlushFunctionT;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
-static mut mbfl_encoding_ptr_list: [*const mbfl_encoding; 80] = {
+static mbfl_encoding_ptr_list: php_zend_helpers::SyncCell<[*const mbfl_encoding; 80]> = php_zend_helpers::SyncCell::new({
     [
         &raw const mbfl_encoding_base64,
         &raw const mbfl_encoding_uuencode,
@@ -273,7 +273,7 @@ static mut mbfl_encoding_ptr_list: [*const mbfl_encoding; 80] = {
         &raw const mbfl_encoding_cp50222,
         ::core::ptr::null::<mbfl_encoding>(),
     ]
-};
+});
 static mbfl_encoding_ptr_list_after_hashing: php_zend_helpers::SyncStatic<[int8_t; 109]> = php_zend_helpers::SyncStatic([
     -(1 as ::core::ffi::c_int) as int8_t,
     -(1 as ::core::ffi::c_int) as int8_t,
@@ -737,7 +737,7 @@ pub unsafe extern "C" fn mbfl_name2encoding_ex(
         {
             let mut offset: int8_t = mbfl_encoding_ptr_list_after_hashing[key as usize];
             if php_zend_type_core::value_is_nonnegative(offset as ::core::ffi::c_int) {
-                encoding = (&raw mut mbfl_encoding_ptr_list as *mut *const mbfl_encoding)
+                encoding = (mbfl_encoding_ptr_list.as_ptr() as *mut *const mbfl_encoding)
                     .offset(offset as ::core::ffi::c_int as isize);
                 if strlen((**encoding).name) == name_len
                     && strncasecmp((**encoding).name, name, name_len) == 0 as ::core::ffi::c_int
@@ -747,7 +747,7 @@ pub unsafe extern "C" fn mbfl_name2encoding_ex(
             }
         }
     }
-    encoding = &raw mut mbfl_encoding_ptr_list as *mut *const mbfl_encoding;
+    encoding = mbfl_encoding_ptr_list.as_ptr() as *mut *const mbfl_encoding;
     while php_zend_type_core::ptr_is_present((*encoding).is_null()) {
         if !(**encoding).mime_name.is_null() {
             let mut mime_len: size_t = strlen((**encoding).mime_name);
@@ -759,7 +759,7 @@ pub unsafe extern "C" fn mbfl_name2encoding_ex(
         }
         encoding = encoding.offset(1);
     }
-    encoding = &raw mut mbfl_encoding_ptr_list as *mut *const mbfl_encoding;
+    encoding = mbfl_encoding_ptr_list.as_ptr() as *mut *const mbfl_encoding;
     while php_zend_type_core::ptr_is_present((*encoding).is_null()) {
         if !(**encoding).aliases.is_null() {
             let mut alias: *mut *const ::core::ffi::c_char = (**encoding).aliases;
@@ -782,7 +782,7 @@ pub unsafe extern "C" fn mbfl_no2encoding(
     mut no_encoding: mbfl_no_encoding,
 ) -> *const mbfl_encoding {
     let mut encoding: *mut *const mbfl_encoding = ::core::ptr::null_mut::<*const mbfl_encoding>();
-    encoding = &raw mut mbfl_encoding_ptr_list as *mut *const mbfl_encoding;
+    encoding = mbfl_encoding_ptr_list.as_ptr() as *mut *const mbfl_encoding;
     while php_zend_type_core::ptr_is_present((*encoding).is_null()) {
         if (**encoding).no_encoding as ::core::ffi::c_int == no_encoding as ::core::ffi::c_int {
             return *encoding;
@@ -803,7 +803,7 @@ pub unsafe fn mbfl_no_encoding2name(
 }
 #[no_mangle]
 pub extern "C" fn mbfl_get_supported_encodings() -> *mut *const mbfl_encoding {
-    return &raw mut mbfl_encoding_ptr_list as *mut *const mbfl_encoding;
+    return mbfl_encoding_ptr_list.as_ptr() as *mut *const mbfl_encoding;
 }
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_encoding_preferred_mime_name(

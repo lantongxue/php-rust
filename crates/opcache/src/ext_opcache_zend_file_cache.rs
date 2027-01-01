@@ -5768,7 +5768,7 @@ unsafe fn zend_file_cache_unserialize(
     zend_file_cache_unserialize_warnings(script, buf);
     zend_file_cache_unserialize_early_bindings(script, buf);
 }
-static mut file_cache_validate_success_script: zend_persistent_script = _zend_persistent_script {
+static file_cache_validate_success_script: php_zend_helpers::SyncCell<zend_persistent_script> = php_zend_helpers::SyncCell::new(_zend_persistent_script {
     script: _zend_script {
         filename: ::core::ptr::null::<zend_string>() as *mut zend_string,
         main_op_array: _zend_op_array {
@@ -5876,7 +5876,7 @@ static mut file_cache_validate_success_script: zend_persistent_script = _zend_pe
         memory_consumption: 0,
         revalidate: 0,
     },
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn zend_file_cache_script_load(
     mut file_handle: *mut zend_file_handle,
@@ -6012,7 +6012,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
         }
         close(fd);
         _efree(filename as *mut ::core::ffi::c_void);
-        return &raw mut file_cache_validate_success_script;
+        return file_cache_validate_success_script.as_ptr();
     }
     checkpoint = zend_arena_checkpoint(&mut *(compiler_globals.arena));
     mem = zend_arena_alloc(
@@ -6075,7 +6075,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
     if !file_cache_only
         && !(*accel_shared_globals).restart_in_progress
         && !(*accel_shared_globals).restart_pending
-        && !(*smm_shared_globals).memory_exhausted
+        && !(*smm_shared_globals.get()).memory_exhausted
         && accelerator_shm_read_lock() as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
         zend_shared_alloc_lock();
@@ -6094,7 +6094,7 @@ pub unsafe fn zend_file_cache_script_load_ex(
                 ACCEL_LOG_DEBUG,
                 b"No more entries in hash table!\0" as *const u8 as *const ::core::ffi::c_char,
             );
-            (*smm_shared_globals).memory_exhausted = true;
+            (*smm_shared_globals.get()).memory_exhausted = true;
             zend_accel_schedule_restart_if_necessary(ACCEL_RESTART_HASH);
             zend_shared_alloc_unlock();
             current_block = 8622135560606794815;

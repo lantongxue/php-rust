@@ -770,12 +770,9 @@ use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-static mut mysqlnd_conn_methods: *mut st_mysqlnd_conn_methods =
-    ::core::ptr::null::<st_mysqlnd_conn_methods>() as *mut st_mysqlnd_conn_methods;
-static mut mysqlnd_conn_data_methods: *mut st_mysqlnd_conn_data_methods =
-    ::core::ptr::null::<st_mysqlnd_conn_data_methods>() as *mut st_mysqlnd_conn_data_methods;
-static mut mysqlnd_stmt_methods: *mut st_mysqlnd_stmt_methods =
-    ::core::ptr::null::<st_mysqlnd_stmt_methods>() as *mut st_mysqlnd_stmt_methods;
+static mysqlnd_conn_methods: php_zend_helpers::SyncCell<*mut st_mysqlnd_conn_methods> = php_zend_helpers::SyncCell::new(::core::ptr::null::<st_mysqlnd_conn_methods>() as *mut st_mysqlnd_conn_methods);
+static mysqlnd_conn_data_methods: php_zend_helpers::SyncCell<*mut st_mysqlnd_conn_data_methods> = php_zend_helpers::SyncCell::new(::core::ptr::null::<st_mysqlnd_conn_data_methods>() as *mut st_mysqlnd_conn_data_methods);
+static mysqlnd_stmt_methods: php_zend_helpers::SyncCell<*mut st_mysqlnd_stmt_methods> = php_zend_helpers::SyncCell::new(::core::ptr::null::<st_mysqlnd_stmt_methods>() as *mut st_mysqlnd_stmt_methods);
 unsafe fn mysqlnd_plugin__get_plugin_connection_data(
     mut conn: *const MYSQLND,
     plugin_id: ::core::ffi::c_uint,
@@ -965,18 +962,18 @@ unsafe fn _mysqlnd_object_factory_set_methods(
     mysqlnd_mysqlnd_object_factory_methods = *methods;
 }
 unsafe fn _mysqlnd_conn_get_methods() -> *mut st_mysqlnd_conn_methods {
-    return mysqlnd_conn_methods;
+    return mysqlnd_conn_methods.get();
 }
 unsafe fn _mysqlnd_conn_set_methods(mut methods: *mut st_mysqlnd_conn_methods) {
-    mysqlnd_conn_methods = methods;
+    mysqlnd_conn_methods.set(methods);
 }
 unsafe fn _mysqlnd_conn_data_get_methods() -> *mut st_mysqlnd_conn_data_methods {
-    return mysqlnd_conn_data_methods;
+    return mysqlnd_conn_data_methods.get();
 }
 unsafe fn _mysqlnd_conn_data_set_methods(
     mut methods: *mut st_mysqlnd_conn_data_methods,
 ) {
-    mysqlnd_conn_data_methods = methods;
+    mysqlnd_conn_data_methods.set(methods);
 }
 fn _mysqlnd_result_get_methods() -> *mut st_mysqlnd_res_methods {
     return &raw mut mysqlnd_mysqlnd_res_methods;
@@ -1003,10 +1000,10 @@ unsafe fn _mysqlnd_result_buffered_set_methods(
     mysqlnd_mysqlnd_result_buffered_methods = *methods;
 }
 unsafe fn _mysqlnd_stmt_get_methods() -> *mut st_mysqlnd_stmt_methods {
-    return mysqlnd_stmt_methods;
+    return mysqlnd_stmt_methods.get();
 }
 unsafe fn _mysqlnd_stmt_set_methods(mut methods: *mut st_mysqlnd_stmt_methods) {
-    mysqlnd_stmt_methods = methods;
+    mysqlnd_stmt_methods.set(methods);
 }
 fn _mysqlnd_protocol_payload_decoder_factory_get_methods(
 ) -> *mut st_mysqlnd_protocol_payload_decoder_factory_methods {

@@ -453,7 +453,7 @@ unsafe fn apc_register_serializer(
 }
 use php_zend_helpers::smart_str_0;
 
-pub static mut msgpack_globals: zend_msgpack_globals = _zend_msgpack_globals {
+pub static msgpack_globals: php_zend_helpers::SyncCell<zend_msgpack_globals> = php_zend_helpers::SyncCell::new(_zend_msgpack_globals {
     error_display: false,
     php_only: false,
     assoc: false,
@@ -464,7 +464,7 @@ pub static mut msgpack_globals: zend_msgpack_globals = _zend_msgpack_globals {
         var_hash: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
         level: 0,
     },
-};
+});
 static arginfo_msgpack_serialize: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {
             name: 1 as ::core::ffi::c_int as uintptr_t as *const ::core::ffi::c_char,
@@ -577,7 +577,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut msgpack_globals as *mut ::core::ffi::c_void,
+            mh_arg2: msgpack_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -599,7 +599,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut msgpack_globals as *mut ::core::ffi::c_void,
+            mh_arg2: msgpack_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -621,7 +621,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 2 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut msgpack_globals as *mut ::core::ffi::c_void,
+            mh_arg2: msgpack_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -644,7 +644,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 3 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut msgpack_globals as *mut ::core::ffi::c_void,
+            mh_arg2: msgpack_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -667,7 +667,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 4 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut msgpack_globals as *mut ::core::ffi::c_void,
+            mh_arg2: msgpack_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -689,7 +689,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 5 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut msgpack_globals as *mut ::core::ffi::c_void,
+            mh_arg2: msgpack_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1154,7 +1154,7 @@ pub unsafe fn php_msgpack_unserialize(
     ret = msgpack_unserialize_execute(&raw mut mp, str, str_len, &raw mut off);
     match ret {
         -2 => {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) Memory error\0" as *const u8
@@ -1165,7 +1165,7 @@ pub unsafe fn php_msgpack_unserialize(
             }
         }
         -1 => {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) Parse error\0" as *const u8
@@ -1176,7 +1176,7 @@ pub unsafe fn php_msgpack_unserialize(
             }
         }
         0 => {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) Insufficient data for unserializing\0" as *const u8
@@ -1192,7 +1192,7 @@ pub unsafe fn php_msgpack_unserialize(
                 0 as ::core::ffi::c_int != 0,
             );
             if off < str_len {
-                if msgpack_globals.error_display {
+                if (*msgpack_globals.as_ptr()).error_display {
                     zend_error(
                         E_WARNING,
                         b"[msgpack] (%s) Extra bytes\0" as *const u8
@@ -1353,7 +1353,7 @@ pub unsafe fn php_msgpack_unserialize(
             return SUCCESS as ::core::ffi::c_int;
         }
         _ => {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) Unknown result\0" as *const u8

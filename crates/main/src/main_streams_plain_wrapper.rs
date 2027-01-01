@@ -656,7 +656,7 @@ unsafe fn _php_stream_fopen_from_fd_int(
     (*self_0).temp_name = ::core::ptr::null_mut::<zend_string>();
     (*self_0).fd = fd;
     return _php_stream_alloc(
-        &raw mut php_stream_stdio_ops,
+        php_stream_stdio_ops.as_ptr(),
         self_0 as *mut ::core::ffi::c_void,
         persistent_id,
         mode,
@@ -750,7 +750,7 @@ unsafe fn _php_stream_fopen_from_file_int(
     (*self_0).temp_name = ::core::ptr::null_mut::<zend_string>();
     (*self_0).fd = fileno(file);
     return _php_stream_alloc(
-        &raw mut php_stream_stdio_ops,
+        php_stream_stdio_ops.as_ptr(),
         self_0 as *mut ::core::ffi::c_void,
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
@@ -777,7 +777,7 @@ pub unsafe fn _php_stream_fopen_temporary_file(
         if php_zend_type_core::ptr_is_present(stream.is_null()) {
             let mut self_0: *mut php_stdio_stream_data =
                 (*stream).abstract_0 as *mut php_stdio_stream_data;
-            (*stream).wrapper = &raw mut php_plain_files_wrapper;
+            (*stream).wrapper = php_plain_files_wrapper.as_ptr();
             (*stream).orig_path = _estrndup(
                 &raw mut (*opened_path).val as *mut ::core::ffi::c_char,
                 (*opened_path).len,
@@ -975,7 +975,7 @@ pub unsafe extern "C" fn _php_stream_fopen_from_pipe(
     (*self_0).fd = fileno(file);
     (*self_0).temp_name = ::core::ptr::null_mut::<zend_string>();
     stream = _php_stream_alloc(
-        &raw mut php_stream_stdio_ops,
+        php_stream_stdio_ops.as_ptr(),
         self_0 as *mut ::core::ffi::c_void,
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
@@ -1542,7 +1542,7 @@ unsafe fn php_stdiop_set_option(
         _ => return PHP_STREAM_OPTION_RETURN_NOTIMPL,
     };
 }
-pub static mut php_stream_stdio_ops: php_stream_ops = {
+pub static php_stream_stdio_ops: php_zend_helpers::SyncCell<php_stream_ops> = php_zend_helpers::SyncCell::new({
     _php_stream_ops {
         write: Some(
             php_stdiop_write
@@ -1577,7 +1577,7 @@ pub static mut php_stream_stdio_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 unsafe fn php_plain_files_dirstream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
@@ -1699,7 +1699,7 @@ pub unsafe fn _php_stream_fopen(
         ::core::ptr::null_mut::<::core::ffi::c_char>();
     if FAILURE as ::core::ffi::c_int == php_stream_parse_fopen_modes(mode, &raw mut open_flags) {
         php_stream_wrapper_log_error(
-            &raw mut php_plain_files_wrapper,
+            php_plain_files_wrapper.as_ptr(),
             options,
             b"`%s' is not a valid mode for fopen\0" as *const u8 as *const ::core::ffi::c_char,
             mode,
@@ -2468,13 +2468,13 @@ static php_plain_files_wrapper_ops: php_zend_helpers::SyncStatic<php_stream_wrap
         ),
     }
 });
-pub static mut php_plain_files_wrapper: php_stream_wrapper = {
+pub static php_plain_files_wrapper: php_zend_helpers::SyncCell<php_stream_wrapper> = php_zend_helpers::SyncCell::new({
     _php_stream_wrapper {
         wops: &raw const php_plain_files_wrapper_ops as *const _,
         abstract_0: NULL,
         is_url: 0 as ::core::ffi::c_int,
     }
-};
+});
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const DEFAULT_DIR_SEPARATOR: ::core::ffi::c_int = ':' as i32;

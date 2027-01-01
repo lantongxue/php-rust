@@ -466,10 +466,10 @@ pub unsafe fn zend_jit_leave_top_func_helper_impl(
     // nested variant (upstream asymmetry, kept).
     // HAVE_GCC_GLOBAL_REGS arm:
     // execute_data = EG(current_execute_data);
-    // opline = zend_jit_halt_op;
+    // opline = zend_jit_halt_op.get();
     VmRegs {
         execute_data: eg_read_ptr(EG_CURRENT_EXECUTE_DATA_OFFSET) as *mut zend_execute_data,
-        opline: zend_jit_halt_op,
+        opline: zend_jit_halt_op.get(),
     }
 }
 
@@ -2456,11 +2456,11 @@ pub unsafe fn zend_jit_trace_execute(
             opline = new_opline;
         }
         // HAVE_GCC_GLOBAL_REGS arm upstream:
-        // if (UNEXPECTED(opline == zend_jit_halt_op))
+        // if (UNEXPECTED(opline == zend_jit_halt_op.get()))
         // (HYBRID ZEND_VM_RETURN sets opline to the halt
         // op, not NULL; NULL kept for the halt handler
         // itself entered through call_handler).
-        if opline == zend_jit_halt_op || opline.is_null() {
+        if opline == zend_jit_halt_op.get() || opline.is_null() {
             if (*prev_opline).opcode == ZEND_YIELD
                 || (*prev_opline).opcode
                     == ZEND_YIELD_FROM

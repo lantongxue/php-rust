@@ -1085,7 +1085,7 @@ fn ossl_check_const_CONF_VALUE_sk_type(
 pub const X509_L_FILE_LOAD: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const X509_L_ADD_DIR: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const OPENSSL_EC_NAMED_CURVE: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
-static mut default_ssl_conf_filename: [::core::ffi::c_char; 4096] = [0; 4096];
+static default_ssl_conf_filename: php_zend_helpers::SyncCell<[::core::ffi::c_char; 4096]> = php_zend_helpers::SyncCell::new([0; 4096]);
 pub unsafe fn php_openssl_add_assoc_name_entry(
     mut val: *mut zval,
     mut key: *mut ::core::ffi::c_char,
@@ -1521,7 +1521,7 @@ pub unsafe extern "C" fn php_openssl_parse_config(
         (*req).config_filename = &raw mut (*(*item).value.str_0).val
             as *mut ::core::ffi::c_char;
     } else {
-        (*req).config_filename = &raw mut default_ssl_conf_filename
+        (*req).config_filename = default_ssl_conf_filename.as_ptr()
             as *mut ::core::ffi::c_char;
         if php_zend_type_core::ptr_is_absent((*req).config_filename.is_null()) {
             php_openssl_store_errors();
@@ -1550,7 +1550,7 @@ pub unsafe extern "C" fn php_openssl_parse_config(
     (*req).global_config = php_openssl_nconf_new();
     if NCONF_load(
         (*req).global_config,
-        &raw mut default_ssl_conf_filename as *mut ::core::ffi::c_char,
+        default_ssl_conf_filename.as_ptr() as *mut ::core::ffi::c_char,
         ::core::ptr::null_mut::<::core::ffi::c_long>(),
     ) == 0
     {
@@ -1944,7 +1944,7 @@ pub unsafe fn php_openssl_backend_init_common() {
     }
     if php_zend_type_core::ptr_is_absent(config_filename.is_null()) {
         ap_php_snprintf(
-            &raw mut default_ssl_conf_filename as *mut ::core::ffi::c_char,
+            default_ssl_conf_filename.as_ptr() as *mut ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
             b"%s/%s\0" as *const u8 as *const ::core::ffi::c_char,
             X509_get_default_cert_area(),
@@ -1952,14 +1952,14 @@ pub unsafe fn php_openssl_backend_init_common() {
         );
     } else {
         strlcpy(
-            &raw mut default_ssl_conf_filename as *mut ::core::ffi::c_char,
+            default_ssl_conf_filename.as_ptr() as *mut ::core::ffi::c_char,
             config_filename,
             ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
         );
     };
 }
 pub fn php_openssl_get_conf_filename() -> *const ::core::ffi::c_char {
-    return &raw mut default_ssl_conf_filename as *mut ::core::ffi::c_char;
+    return default_ssl_conf_filename.as_ptr() as *mut ::core::ffi::c_char;
 }
 pub unsafe fn php_openssl_set_cert_locations(mut return_value: *mut zval) {
     add_assoc_string(

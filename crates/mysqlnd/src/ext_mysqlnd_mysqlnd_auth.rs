@@ -2062,7 +2062,7 @@ unsafe fn mysqlnd_native_auth_get_auth_data(
     }
     return ret;
 }
-static mut mysqlnd_native_auth_plugin: st_mysqlnd_authentication_plugin = {
+static mysqlnd_native_auth_plugin: php_zend_helpers::SyncCell<st_mysqlnd_authentication_plugin> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_authentication_plugin {
         plugin_header: st_mysqlnd_plugin_header {
             plugin_api_version: MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint,
@@ -2091,7 +2091,7 @@ static mut mysqlnd_native_auth_plugin: st_mysqlnd_authentication_plugin = {
             handle_server_response: None,
         },
     }
-};
+});
 unsafe fn mysqlnd_pam_auth_get_auth_data(
     mut self_0: *mut st_mysqlnd_authentication_plugin,
     mut auth_data_len: *mut size_t,
@@ -2110,7 +2110,7 @@ unsafe fn mysqlnd_pam_auth_get_auth_data(
     *auth_data_len = passwd_len.wrapping_add(1 as size_t);
     return ret;
 }
-static mut mysqlnd_pam_authentication_plugin: st_mysqlnd_authentication_plugin = {
+static mysqlnd_pam_authentication_plugin: php_zend_helpers::SyncCell<st_mysqlnd_authentication_plugin> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_authentication_plugin {
         plugin_header: st_mysqlnd_plugin_header {
             plugin_api_version: MYSQLND_PLUGIN_API_VERSION as ::core::ffi::c_uint,
@@ -2139,13 +2139,13 @@ static mut mysqlnd_pam_authentication_plugin: st_mysqlnd_authentication_plugin =
             handle_server_response: None,
         },
     }
-};
+});
 pub unsafe fn mysqlnd_register_builtin_authentication_plugins() {
     mysqlnd_plugin_register_ex(
-        &raw mut mysqlnd_native_auth_plugin as *mut st_mysqlnd_plugin_header,
+        mysqlnd_native_auth_plugin.as_ptr() as *mut st_mysqlnd_plugin_header,
     );
     mysqlnd_plugin_register_ex(
-        &raw mut mysqlnd_pam_authentication_plugin as *mut st_mysqlnd_plugin_header,
+        mysqlnd_pam_authentication_plugin.as_ptr() as *mut st_mysqlnd_plugin_header,
     );
 }
 use php_zend_helpers::mysqlnd_set_string;

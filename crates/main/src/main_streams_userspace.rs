@@ -645,8 +645,8 @@ unsafe fn user_wrapper_opener(
     }; 4];
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut old_in_user_include: bool = false;
-    if php_zend_type_core::ptr_is_present(file_globals.user_stream_current_filename.is_null())
-        && strcmp(filename, file_globals.user_stream_current_filename) == 0 as ::core::ffi::c_int
+    if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).user_stream_current_filename.is_null())
+        && strcmp(filename, (*file_globals.as_ptr()).user_stream_current_filename) == 0 as ::core::ffi::c_int
     {
         php_stream_wrapper_log_error(
             wrapper,
@@ -655,7 +655,7 @@ unsafe fn user_wrapper_opener(
         );
         return ::core::ptr::null_mut::<php_stream>();
     }
-    file_globals.user_stream_current_filename = filename;
+    (*file_globals.as_ptr()).user_stream_current_filename = filename;
     old_in_user_include = core_globals.in_user_include;
     if (*uwrap).wrapper.is_url == 0 as ::core::ffi::c_int
         && php_zend_type_core::flags_any_set(options, STREAM_OPEN_FOR_INCLUDE)
@@ -920,7 +920,7 @@ unsafe fn user_wrapper_opener(
             );
         }
     }
-    file_globals.user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();
+    (*file_globals.as_ptr()).user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();
     core_globals.in_user_include = old_in_user_include;
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         zval_ptr_dtor(&raw mut (*us).object);
@@ -962,8 +962,8 @@ unsafe fn user_wrapper_opendir(
         u2: C2RustUnnamed { next: 0 },
     }; 2];
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
-    if php_zend_type_core::ptr_is_present(file_globals.user_stream_current_filename.is_null())
-        && strcmp(filename, file_globals.user_stream_current_filename) == 0 as ::core::ffi::c_int
+    if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).user_stream_current_filename.is_null())
+        && strcmp(filename, (*file_globals.as_ptr()).user_stream_current_filename) == 0 as ::core::ffi::c_int
     {
         php_stream_wrapper_log_error(
             wrapper,
@@ -972,7 +972,7 @@ unsafe fn user_wrapper_opendir(
         );
         return ::core::ptr::null_mut::<php_stream>();
     }
-    file_globals.user_stream_current_filename = filename;
+    (*file_globals.as_ptr()).user_stream_current_filename = filename;
     us = (if false {
         if ::core::mem::size_of::<php_userstream_data_t>() as usize <= 8 as usize {
             _emalloc_8()
@@ -1115,7 +1115,7 @@ unsafe fn user_wrapper_opendir(
             zval_ptr_dtor(&raw mut zretval);
         }
     }
-    file_globals.user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();
+    (*file_globals.as_ptr()).user_stream_current_filename = ::core::ptr::null::<::core::ffi::c_char>();
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         zval_ptr_dtor(&raw mut (*us).object);
         zend_list_delete((*(*us).wrapper).resource);

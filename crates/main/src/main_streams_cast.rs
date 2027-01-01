@@ -445,7 +445,7 @@ pub unsafe fn _php_stream_cast(
                 let ref mut fresh0 = *(ret as *mut *mut FILE);
                 *fresh0 = (*stream).stdiocast;
             }
-        } else if !((*stream).ops == &raw mut php_stream_stdio_ops as *const php_stream_ops
+        } else if !((*stream).ops == php_stream_stdio_ops.as_ptr() as *const php_stream_ops
             && (*(*stream).ops).cast.is_some()
             && !(php_zend_type_core::ptr_is_present((*stream).readfilters.head.is_null()) || php_zend_type_core::ptr_is_present((*stream).writefilters.head.is_null()))
             && (*(*stream).ops).cast.expect("non-null function pointer")(stream, castas, ret)

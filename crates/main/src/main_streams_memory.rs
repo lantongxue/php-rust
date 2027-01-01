@@ -943,7 +943,7 @@ unsafe fn php_stream_temp_cast(
     if php_zend_type_core::ptr_is_absent((*ts).innerstream.is_null()) {
         return FAILURE as ::core::ffi::c_int;
     }
-    if (*(*ts).innerstream).ops == &raw mut php_stream_stdio_ops as *const php_stream_ops {
+    if (*(*ts).innerstream).ops == php_stream_stdio_ops.as_ptr() as *const php_stream_ops {
         return _php_stream_cast((*ts).innerstream, castas, ret, 0 as ::core::ffi::c_int)
             as ::core::ffi::c_int;
     }

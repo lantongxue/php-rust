@@ -1044,7 +1044,7 @@ unsafe fn php_sockop_set_option(
             let mut alive: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
             if value == -(1 as ::core::ffi::c_int) {
                 if (*sock).timeout.tv_sec == -(1 as ::core::ffi::c_int) as __time_t {
-                    tv.tv_sec = file_globals.default_socket_timeout as __time_t;
+                    tv.tv_sec = (*file_globals.as_ptr()).default_socket_timeout as __time_t;
                     tv.tv_usec = 0 as __suseconds_t;
                 } else {
                     tv = (*sock).timeout;
@@ -2214,7 +2214,7 @@ pub unsafe extern "C" fn php_stream_generic_socket_factory(
         ::core::mem::size_of::<php_netstream_data_t>() as size_t,
     );
     (*sock).is_blocked = true_0 != 0;
-    (*sock).timeout.tv_sec = file_globals.default_socket_timeout as __time_t;
+    (*sock).timeout.tv_sec = (*file_globals.as_ptr()).default_socket_timeout as __time_t;
     (*sock).timeout.tv_usec = 0 as __suseconds_t;
     (*sock).socket = -(1 as ::core::ffi::c_int) as php_socket_t;
     stream = _php_stream_alloc(

@@ -562,8 +562,8 @@ pub unsafe fn msgpack_serialize_var_init(
     mut var_hash: *mut msgpack_serialize_data_t,
 ) {
     let mut var_hash_ptr: *mut *mut HashTable = var_hash as *mut *mut HashTable;
-    if msgpack_globals.serialize.level != 0 {
-        *var_hash_ptr = msgpack_globals.serialize.var_hash as *mut HashTable;
+    if (*msgpack_globals.as_ptr()).serialize.level != 0 {
+        *var_hash_ptr = (*msgpack_globals.as_ptr()).serialize.var_hash as *mut HashTable;
     } else {
         *var_hash_ptr = (if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -642,16 +642,16 @@ pub unsafe fn msgpack_serialize_var_init(
             None,
             0 as ::core::ffi::c_int != 0,
         );
-        msgpack_globals.serialize.var_hash = *var_hash_ptr as *mut ::core::ffi::c_void;
+        (*msgpack_globals.as_ptr()).serialize.var_hash = *var_hash_ptr as *mut ::core::ffi::c_void;
     }
-    msgpack_globals.serialize.level = msgpack_globals.serialize.level.wrapping_add(1);
+    (*msgpack_globals.as_ptr()).serialize.level = (*msgpack_globals.as_ptr()).serialize.level.wrapping_add(1);
 }
 pub unsafe fn msgpack_serialize_var_destroy(
     mut var_hash: *mut msgpack_serialize_data_t,
 ) {
     let mut var_hash_ptr: *mut *mut HashTable = var_hash as *mut *mut HashTable;
-    msgpack_globals.serialize.level = msgpack_globals.serialize.level.wrapping_sub(1);
-    if msgpack_globals.serialize.level == 0 {
+    (*msgpack_globals.as_ptr()).serialize.level = (*msgpack_globals.as_ptr()).serialize.level.wrapping_sub(1);
+    if (*msgpack_globals.as_ptr()).serialize.level == 0 {
         zend_hash_destroy(*var_hash_ptr);
         if 0 != 0 {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -738,7 +738,7 @@ unsafe fn msgpack_serialize_string(
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) {
-    if msgpack_globals.use_str8_serialization {
+    if (*msgpack_globals.as_ptr()).use_str8_serialization {
         msgpack_pack_str(buf, len);
         msgpack_pack_str_body(buf, str as *const ::core::ffi::c_void, len);
     } else {
@@ -839,7 +839,7 @@ unsafe fn msgpack_serialize_class(
                             value = &raw mut (*(*value).value.ref_0).val as *mut zval;
                         }
                         if zval_get_type(value) as ::core::ffi::c_int != IS_STRING {
-                            if msgpack_globals.error_display {
+                            if (*msgpack_globals.as_ptr()).error_display {
                                 zend_error(
                                     E_NOTICE,
                                     b"[msgpack] (%s) __sleep should return an array only containing the names of instance-variables to serialize\0"
@@ -968,7 +968,7 @@ unsafe fn msgpack_serialize_class(
                                             } else {
                                                 _efree(prot_name as *mut ::core::ffi::c_void);
                                             };
-                                            if msgpack_globals.error_display {
+                                            if (*msgpack_globals.as_ptr()).error_display {
                                                 zend_error(
                                                     E_NOTICE,
                                                     b"[msgpack] (%s) \"%s\" returned as member variable from __sleep() but does not exist\0"
@@ -1055,15 +1055,15 @@ unsafe fn msgpack_serialize_array(
         n = n.wrapping_sub(1);
     }
     if object {
-        if !msgpack_globals.assoc
-            && (!msgpack_globals.php_only
+        if !(*msgpack_globals.as_ptr()).assoc
+            && (!(*msgpack_globals.as_ptr()).php_only
                 || strcmp(
                     class_name,
                     b"stdClass\0" as *const u8 as *const ::core::ffi::c_char,
                 ) == 0)
         {
             msgpack_pack_map(buf, n as size_t);
-        } else if msgpack_globals.php_only {
+        } else if (*msgpack_globals.as_ptr()).php_only {
             if is_ref {
                 msgpack_pack_map(buf, n.wrapping_add(2 as uint32_t) as size_t);
                 msgpack_pack_nil(buf);
@@ -1085,7 +1085,7 @@ unsafe fn msgpack_serialize_array(
         hash = 0 as ::core::ffi::c_int != 0;
         msgpack_pack_array(buf, n as size_t);
     } else if is_ref as ::core::ffi::c_int != 0
-        && msgpack_globals.php_only as ::core::ffi::c_int != 0
+        && (*msgpack_globals.as_ptr()).php_only as ::core::ffi::c_int != 0
     {
         msgpack_pack_map(buf, n.wrapping_add(1 as uint32_t) as size_t);
         msgpack_pack_nil(buf);
@@ -1176,7 +1176,7 @@ unsafe fn msgpack_serialize_array(
                                 (*(*value_noref).value.counted).gc.u.type_info,
                             ) & GC_PROTECTED as uint32_t != 0
                         {
-                            if msgpack_globals.php_only {
+                            if (*msgpack_globals.as_ptr()).php_only {
                                 msgpack_serialize_zval(buf, value, var_hash);
                             } else {
                                 msgpack_pack_nil(buf);
@@ -1214,7 +1214,7 @@ unsafe fn msgpack_serialize_array(
                 let mut data: *mut zval = zend_hash_index_find(ht, i as zend_ulong)
                     as *mut zval;
                 if data.is_null() {
-                    if msgpack_globals.error_display {
+                    if (*msgpack_globals.as_ptr()).error_display {
                         zend_error(
                             E_WARNING,
                             b"[msgpack] (%s) array index %u is not set\0" as *const u8
@@ -1238,7 +1238,7 @@ unsafe fn msgpack_serialize_array(
                         && zval_gc_flags((*(*data_noref).value.counted).gc.u.type_info)
                             & GC_PROTECTED as uint32_t != 0
                     {
-                        if msgpack_globals.php_only {
+                        if (*msgpack_globals.as_ptr()).php_only {
                             msgpack_serialize_zval(buf, data, var_hash);
                         } else {
                             msgpack_pack_nil(buf);
@@ -1510,7 +1510,7 @@ unsafe fn msgpack_serialize_object(
                     incomplete_class as zend_bool,
                 );
             } else {
-                if msgpack_globals.error_display {
+                if (*msgpack_globals.as_ptr()).error_display {
                     zend_error(
                         E_NOTICE,
                         b"[msgpack] (%s) __sleep should return an array only containing the names of instance-variables to serialize\0"
@@ -1552,7 +1552,7 @@ pub unsafe fn msgpack_serialize_zval(
     if zval_get_type(val) as ::core::ffi::c_int == IS_INDIRECT {
         val = (*val).value.zv as *mut zval;
     }
-    if msgpack_globals.php_only as ::core::ffi::c_int != 0 && !var_hash.is_null()
+    if (*msgpack_globals.as_ptr()).php_only as ::core::ffi::c_int != 0 && !var_hash.is_null()
         && msgpack_var_add(var_hash, val, &raw mut var_already) == 0
     {
         if zval_get_type(val) as ::core::ffi::c_int == IS_REFERENCE {
@@ -1617,7 +1617,7 @@ pub unsafe fn msgpack_serialize_zval(
             msgpack_pack_long(buf, zval_get_long(val_noref) as ::core::ffi::c_long);
         }
         IS_DOUBLE => {
-            if msgpack_globals.force_f32 {
+            if (*msgpack_globals.as_ptr()).force_f32 {
                 msgpack_pack_float(buf, (*val_noref).value.dval as ::core::ffi::c_float);
             } else {
                 msgpack_pack_double(buf, (*val_noref).value.dval);
@@ -1645,7 +1645,7 @@ pub unsafe fn msgpack_serialize_zval(
             msgpack_serialize_object(buf, val, var_hash);
         }
         _ => {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) type is unsupported, encoded as null\0" as *const u8

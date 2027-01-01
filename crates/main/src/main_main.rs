@@ -3705,7 +3705,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut cwd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: cwd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"4096K\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -3722,7 +3722,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 86]> =
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut cwd_globals as *mut ::core::ffi::c_void,
+            mh_arg2: cwd_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"120\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -5044,7 +5044,7 @@ pub unsafe fn php_request_startup() -> zend_result {
         if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null())
             && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
         {
-            cwd_globals.realpath_cache_size_limit = 0 as zend_long;
+            (*cwd_globals.as_ptr()).realpath_cache_size_limit = 0 as zend_long;
         }
         if php_zend_type_core::value_is_nonzero(core_globals.expose_php as ::core::ffi::c_int) && php_zend_type_core::value_is_zero(sapi_globals.headers_sent) {
             sapi_add_header_ex(
@@ -5446,7 +5446,7 @@ pub unsafe fn php_module_startup(
     zend_register_standard_ini_entries();
     if php_zend_type_core::ptr_is_present(core_globals.open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*core_globals.open_basedir as ::core::ffi::c_int)
     {
-        cwd_globals.realpath_cache_size_limit = 0 as zend_long;
+        (*cwd_globals.as_ptr()).realpath_cache_size_limit = 0 as zend_long;
     }
     core_globals.have_called_openlog = false;
     if php_init_stream_wrappers(module_number) as ::core::ffi::c_int

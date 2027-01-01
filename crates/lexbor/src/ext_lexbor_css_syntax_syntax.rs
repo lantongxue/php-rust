@@ -549,7 +549,7 @@ pub unsafe fn lxb_css_syntax_string_serialize(
     let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
     p = data;
     end = data.offset(length as isize);
-    hex_map = &raw mut lexbor_str_res_char_to_two_hex_value_lowercase
+    hex_map = lexbor_str_res_char_to_two_hex_value_lowercase.as_ptr()
         as *mut *const ::core::ffi::c_char;
     status = cb.expect("non-null function pointer")(str_dk.data, str_dk.length, ctx);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {

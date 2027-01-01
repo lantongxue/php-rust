@@ -1510,8 +1510,7 @@ static php_mb_default_identify_list_ua: [mbfl_no_encoding; 3] = [
     mbfl_no_encoding_utf8,
     mbfl_no_encoding_koi8u,
 ];
-static mut php_mb_default_identify_list_neut: [mbfl_no_encoding; 2] =
-    [mbfl_no_encoding_ascii, mbfl_no_encoding_utf8];
+static php_mb_default_identify_list_neut: php_zend_helpers::SyncCell<[mbfl_no_encoding; 2]> = php_zend_helpers::SyncCell::new([mbfl_no_encoding_ascii, mbfl_no_encoding_utf8]);
 static php_mb_default_identify_list: php_zend_helpers::SyncStatic<[php_mb_nls_ident_list; 9]> = php_zend_helpers::SyncStatic([
         _php_mb_nls_ident_list {
             lang: mbfl_no_language_japanese,
@@ -1563,7 +1562,7 @@ static php_mb_default_identify_list: php_zend_helpers::SyncStatic<[php_mb_nls_id
         },
         _php_mb_nls_ident_list {
             lang: mbfl_no_language_neutral,
-            list: &raw const php_mb_default_identify_list_neut as *const mbfl_no_encoding,
+            list: (php_mb_default_identify_list_neut.as_ptr() as *const _) as *const mbfl_no_encoding,
             list_size: (::core::mem::size_of::<[mbfl_no_encoding; 2]>() as size_t)
                 .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
         },
@@ -2281,7 +2280,7 @@ unsafe fn php_mb_nls_get_default_detect_order_list(
     mut plist_size: *mut size_t,
 ) -> ::core::ffi::c_int {
     let mut i: size_t = 0;
-    *plist = &raw const php_mb_default_identify_list_neut as *const mbfl_no_encoding
+    *plist = (php_mb_default_identify_list_neut.as_ptr() as *const _) as *const mbfl_no_encoding
         as *mut mbfl_no_encoding;
     *plist_size = (::core::mem::size_of::<[mbfl_no_encoding; 2]>() as usize)
         .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as usize)
@@ -3204,7 +3203,7 @@ pub unsafe fn zm_globals_ctor_mbstring(mut mbstring_globals_0: *mut zend_mbstrin
     (*mbstring_globals_0).current_detect_order_list =
         ::core::ptr::null_mut::<*const mbfl_encoding>();
     (*mbstring_globals_0).current_detect_order_list_size = 0 as size_t;
-    (*mbstring_globals_0).default_detect_order_list = &raw const php_mb_default_identify_list_neut
+    (*mbstring_globals_0).default_detect_order_list = (php_mb_default_identify_list_neut.as_ptr() as *const _)
         as *const mbfl_no_encoding
         as *mut mbfl_no_encoding;
     (*mbstring_globals_0).default_detect_order_list_size =
@@ -25342,7 +25341,7 @@ pub unsafe fn register_mbstring_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"MB_ONIGURUMA_VERSION\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t).wrapping_sub(1 as size_t),
-        &raw mut php_mb_oniguruma_version as *mut ::core::ffi::c_char,
+        php_mb_oniguruma_version.as_ptr() as *mut ::core::ffi::c_char,
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );

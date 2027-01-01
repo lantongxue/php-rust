@@ -217,13 +217,11 @@ pub const ACCEL_LOG_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ACCEL_LOG_WARNING: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const SEM_FILENAME_PREFIX: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b".ZendSem.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-static mut g_shared_alloc_handler: *const zend_shared_memory_handlers =
-    ::core::ptr::null::<zend_shared_memory_handlers>();
+static g_shared_alloc_handler: php_zend_helpers::SyncCell<*const zend_shared_memory_handlers> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_shared_memory_handlers>());
 static g_shared_model: php_zend_helpers::SyncCell<*const ::core::ffi::c_char> = php_zend_helpers::SyncCell::new(::core::ptr::null::<::core::ffi::c_char>());
-pub static mut smm_shared_globals: *mut zend_smm_shared_globals =
-    ::core::ptr::null::<zend_smm_shared_globals>() as *mut zend_smm_shared_globals;
+pub static smm_shared_globals: php_zend_helpers::SyncCell<*mut zend_smm_shared_globals> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_smm_shared_globals>() as *mut zend_smm_shared_globals);
 pub static lock_file: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
-static mut lockfile_name: [::core::ffi::c_char; 4096] = [0; 4096];
+static lockfile_name: php_zend_helpers::SyncCell<[::core::ffi::c_char; 4096]> = php_zend_helpers::SyncCell::new([0; 4096]);
 static handler_table: php_zend_helpers::SyncStatic<[zend_shared_memory_handler_entry; 4]> = php_zend_helpers::SyncStatic({
     [
         _handler_entry {
@@ -264,13 +262,13 @@ pub unsafe fn zend_shared_alloc_create_lock(
         return;
     }
     snprintf(
-        &raw mut lockfile_name as *mut ::core::ffi::c_char,
+        lockfile_name.as_ptr() as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
         b"%s/%sXXXXXX\0" as *const u8 as *const ::core::ffi::c_char,
         lockfile_path,
         SEM_FILENAME_PREFIX.as_ptr(),
     );
-    lock_file.set(mkstemp(&raw mut lockfile_name as *mut ::core::ffi::c_char));
+    lock_file.set(mkstemp(lockfile_name.as_ptr() as *mut ::core::ffi::c_char));
     if lock_file.get() == -(1 as ::core::ffi::c_int) {
         zend_accel_error_noreturn(
             ACCEL_LOG_FATAL,
@@ -294,7 +292,7 @@ pub unsafe fn zend_shared_alloc_create_lock(
     val = fcntl(lock_file.get(), F_GETFD, 0 as ::core::ffi::c_int);
     val |= FD_CLOEXEC;
     fcntl(lock_file.get(), F_SETFD, val);
-    unlink(&raw mut lockfile_name as *mut ::core::ffi::c_char);
+    unlink(lockfile_name.as_ptr() as *mut ::core::ffi::c_char);
 }
 unsafe fn no_memory_bailout(
     mut allocate_size: size_t,
@@ -349,11 +347,11 @@ unsafe fn zend_shared_alloc_try(
     mut error_in: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut res: ::core::ffi::c_int = 0;
-    g_shared_alloc_handler = (*he).handler;
+    g_shared_alloc_handler.set((*he).handler);
     g_shared_model.set((*he).name);
-    (*smm_shared_globals).shared_segments = ::core::ptr::null_mut::<*mut zend_shared_segment>();
-    (*smm_shared_globals).shared_segments_count = 0 as ::core::ffi::c_int;
-    res = (*g_shared_alloc_handler)
+    (*smm_shared_globals.get()).shared_segments = ::core::ptr::null_mut::<*mut zend_shared_segment>();
+    (*smm_shared_globals.get()).shared_segments_count = 0 as ::core::ffi::c_int;
+    res = (*g_shared_alloc_handler.get())
         .create_segments
         .expect("non-null function pointer")(
         requested_size,
@@ -372,7 +370,7 @@ unsafe fn zend_shared_alloc_try(
                 && (**(*shared_segments_p).offset(i as isize)).p
                     != -(1 as ::core::ffi::c_int) as *mut ::core::ffi::c_void
             {
-                (*g_shared_alloc_handler)
+                (*g_shared_alloc_handler.get())
                     .detach_segment
                     .expect("non-null function pointer")(
                     *(*shared_segments_p).offset(i as isize)
@@ -383,7 +381,7 @@ unsafe fn zend_shared_alloc_try(
         free(*shared_segments_p as *mut ::core::ffi::c_void);
         *shared_segments_p = ::core::ptr::null_mut::<*mut zend_shared_segment>();
     }
-    g_shared_alloc_handler = ::core::ptr::null::<zend_shared_memory_handlers>();
+    g_shared_alloc_handler.set(::core::ptr::null::<zend_shared_memory_handlers>());
     return ALLOC_FAILURE;
 }
 pub unsafe fn zend_shared_alloc_startup(
@@ -414,8 +412,8 @@ pub unsafe fn zend_shared_alloc_startup(
         ::core::ptr::null::<zend_shared_memory_handler_entry>();
     let mut res: ::core::ffi::c_int = ALLOC_FAILURE;
     let mut i: ::core::ffi::c_int = 0;
-    smm_shared_globals = &raw mut tmp_shared_globals;
-    (*smm_shared_globals).shared_free = requested_size.wrapping_sub(reserved_size);
+    smm_shared_globals.set(&raw mut tmp_shared_globals);
+    (*smm_shared_globals.get()).shared_free = requested_size.wrapping_sub(reserved_size);
     zend_shared_alloc_create_lock(accel_globals.accel_directives.lockfile_path);
     if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.memory_model.is_null())
         && *accel_globals
@@ -439,8 +437,8 @@ pub unsafe fn zend_shared_alloc_startup(
                 res = zend_shared_alloc_try(
                     he,
                     requested_size,
-                    &raw mut (*smm_shared_globals).shared_segments,
-                    &raw mut (*smm_shared_globals).shared_segments_count,
+                    &raw mut (*smm_shared_globals.get()).shared_segments,
+                    &raw mut (*smm_shared_globals.get()).shared_segments_count,
                     &raw mut error_in,
                 );
                 if php_zend_type_core::value_is_nonzero(res) {
@@ -451,15 +449,15 @@ pub unsafe fn zend_shared_alloc_startup(
         }
     }
     if res == FAILED_REATTACHED {
-        smm_shared_globals = ::core::ptr::null_mut::<zend_smm_shared_globals>();
+        smm_shared_globals.set(::core::ptr::null_mut::<zend_smm_shared_globals>());
         return res;
     }
-    if php_zend_type_core::ptr_is_absent(g_shared_alloc_handler.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*g_shared_alloc_handler.as_ptr()).is_null()) {
         if (*(&raw const handler_table as *const zend_shared_memory_handler_entry))
             .name
             .is_null()
         {
-            smm_shared_globals = ::core::ptr::null_mut::<zend_smm_shared_globals>();
+            smm_shared_globals.set(::core::ptr::null_mut::<zend_smm_shared_globals>());
             return NO_SHM_BACKEND;
         }
         he = &raw const handler_table as *const zend_shared_memory_handler_entry;
@@ -467,8 +465,8 @@ pub unsafe fn zend_shared_alloc_startup(
             res = zend_shared_alloc_try(
                 he,
                 requested_size,
-                &raw mut (*smm_shared_globals).shared_segments,
-                &raw mut (*smm_shared_globals).shared_segments_count,
+                &raw mut (*smm_shared_globals.get()).shared_segments,
+                &raw mut (*smm_shared_globals.get()).shared_segments_count,
                 &raw mut error_in,
             );
             if php_zend_type_core::value_is_nonzero(res) {
@@ -477,7 +475,7 @@ pub unsafe fn zend_shared_alloc_startup(
             he = he.offset(1);
         }
     }
-    if php_zend_type_core::ptr_is_absent(g_shared_alloc_handler.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*g_shared_alloc_handler.as_ptr()).is_null()) {
         no_memory_bailout(requested_size, error_in);
         return ALLOC_FAILURE;
     }
@@ -485,13 +483,13 @@ pub unsafe fn zend_shared_alloc_startup(
         return res;
     }
     i = 0 as ::core::ffi::c_int;
-    while i < (*smm_shared_globals).shared_segments_count {
-        (**(*smm_shared_globals).shared_segments.offset(i as isize)).end =
-            (**(*smm_shared_globals).shared_segments.offset(i as isize)).size;
+    while i < (*smm_shared_globals.get()).shared_segments_count {
+        (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).end =
+            (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).size;
         i += 1;
     }
-    shared_segments_array_size = ((*smm_shared_globals).shared_segments_count as size_t)
-        .wrapping_mul((*g_shared_alloc_handler)
+    shared_segments_array_size = ((*smm_shared_globals.get()).shared_segments_count as size_t)
+        .wrapping_mul((*g_shared_alloc_handler.get())
             .segment_type_size
             .expect("non-null function pointer")());
     accel_globals.locked = true;
@@ -511,7 +509,7 @@ pub unsafe fn zend_shared_alloc_startup(
     );
     tmp_shared_segments = zend_shared_alloc(
         shared_segments_array_size.wrapping_add(
-            ((*smm_shared_globals).shared_segments_count as size_t)
+            ((*smm_shared_globals.get()).shared_segments_count as size_t)
                 .wrapping_mul(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
         ),
     ) as *mut *mut zend_shared_segment;
@@ -523,23 +521,23 @@ pub unsafe fn zend_shared_alloc_startup(
     }
     copy_shared_segments(
         tmp_shared_segments as *mut ::core::ffi::c_void,
-        *(*smm_shared_globals)
+        *(*smm_shared_globals.get())
             .shared_segments
             .offset(0 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-        (*smm_shared_globals).shared_segments_count,
-        (*g_shared_alloc_handler)
+        (*smm_shared_globals.get()).shared_segments_count,
+        (*g_shared_alloc_handler.get())
             .segment_type_size
             .expect("non-null function pointer")() as ::core::ffi::c_int,
     );
     *p_tmp_shared_globals = tmp_shared_globals;
-    smm_shared_globals = p_tmp_shared_globals;
-    free((*smm_shared_globals).shared_segments as *mut ::core::ffi::c_void);
-    (*smm_shared_globals).shared_segments = tmp_shared_segments;
-    (*smm_shared_globals).shared_memory_state.positions = zend_shared_alloc(
+    smm_shared_globals.set(p_tmp_shared_globals);
+    free((*smm_shared_globals.get()).shared_segments as *mut ::core::ffi::c_void);
+    (*smm_shared_globals.get()).shared_segments = tmp_shared_segments;
+    (*smm_shared_globals.get()).shared_memory_state.positions = zend_shared_alloc(
         (::core::mem::size_of::<size_t>() as size_t)
-            .wrapping_mul((*smm_shared_globals).shared_segments_count as size_t),
+            .wrapping_mul((*smm_shared_globals.get()).shared_segments_count as size_t),
     ) as *mut size_t;
-    if (*smm_shared_globals)
+    if (*smm_shared_globals.get())
         .shared_memory_state
         .positions
         .is_null()
@@ -550,23 +548,23 @@ pub unsafe fn zend_shared_alloc_startup(
         );
     }
     if php_zend_type_core::value_is_nonzero(reserved_size) {
-        i = (*smm_shared_globals).shared_segments_count - 1 as ::core::ffi::c_int;
-        if (**(*smm_shared_globals).shared_segments.offset(i as isize))
+        i = (*smm_shared_globals.get()).shared_segments_count - 1 as ::core::ffi::c_int;
+        if (**(*smm_shared_globals.get()).shared_segments.offset(i as isize))
             .size
-            .wrapping_sub((**(*smm_shared_globals).shared_segments.offset(i as isize)).pos)
+            .wrapping_sub((**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).pos)
             >= reserved_size
         {
-            (**(*smm_shared_globals).shared_segments.offset(i as isize)).end =
-                (**(*smm_shared_globals).shared_segments.offset(i as isize))
+            (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).end =
+                (**(*smm_shared_globals.get()).shared_segments.offset(i as isize))
                     .size
                     .wrapping_sub(reserved_size);
-            (*smm_shared_globals).reserved = ((**(*smm_shared_globals)
+            (*smm_shared_globals.get()).reserved = ((**(*smm_shared_globals.get())
                 .shared_segments
                 .offset(i as isize))
             .p as *mut ::core::ffi::c_char)
-                .offset((**(*smm_shared_globals).shared_segments.offset(i as isize)).end as isize)
+                .offset((**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).end as isize)
                 as *mut ::core::ffi::c_void;
-            (*smm_shared_globals).reserved_size = reserved_size;
+            (*smm_shared_globals.get()).reserved_size = reserved_size;
         } else {
             zend_accel_error_noreturn(
                 ACCEL_LOG_FATAL,
@@ -598,11 +596,11 @@ pub unsafe fn zend_shared_alloc_shutdown() {
         reserved_size: 0,
     };
     let mut i: ::core::ffi::c_int = 0;
-    tmp_shared_globals = *smm_shared_globals;
-    smm_shared_globals = &raw mut tmp_shared_globals;
-    shared_segments_array_size = ((*smm_shared_globals).shared_segments_count as size_t)
+    tmp_shared_globals = *smm_shared_globals.get();
+    smm_shared_globals.set(&raw mut tmp_shared_globals);
+    shared_segments_array_size = ((*smm_shared_globals.get()).shared_segments_count as size_t)
         .wrapping_mul(
-            (*g_shared_alloc_handler)
+            (*g_shared_alloc_handler.get())
                 .segment_type_size
                 .expect("non-null function pointer")()
             .wrapping_add(::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t),
@@ -614,39 +612,39 @@ pub unsafe fn zend_shared_alloc_shutdown() {
     }
     copy_shared_segments(
         tmp_shared_segments as *mut ::core::ffi::c_void,
-        *(*smm_shared_globals)
+        *(*smm_shared_globals.get())
             .shared_segments
             .offset(0 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-        (*smm_shared_globals).shared_segments_count,
-        (*g_shared_alloc_handler)
+        (*smm_shared_globals.get()).shared_segments_count,
+        (*g_shared_alloc_handler.get())
             .segment_type_size
             .expect("non-null function pointer")() as ::core::ffi::c_int,
     );
-    (*smm_shared_globals).shared_segments = tmp_shared_segments;
+    (*smm_shared_globals.get()).shared_segments = tmp_shared_segments;
     i = 0 as ::core::ffi::c_int;
-    while i < (*smm_shared_globals).shared_segments_count {
-        (*g_shared_alloc_handler)
+    while i < (*smm_shared_globals.get()).shared_segments_count {
+        (*g_shared_alloc_handler.get())
             .detach_segment
             .expect("non-null function pointer")(
-            *(*smm_shared_globals).shared_segments.offset(i as isize),
+            *(*smm_shared_globals.get()).shared_segments.offset(i as isize),
         );
         i += 1;
     }
     if shared_segments_array_size > 16 as size_t {
-        free((*smm_shared_globals).shared_segments as *mut ::core::ffi::c_void);
+        free((*smm_shared_globals.get()).shared_segments as *mut ::core::ffi::c_void);
     }
-    (*smm_shared_globals).shared_segments = ::core::ptr::null_mut::<*mut zend_shared_segment>();
-    g_shared_alloc_handler = ::core::ptr::null::<zend_shared_memory_handlers>();
+    (*smm_shared_globals.get()).shared_segments = ::core::ptr::null_mut::<*mut zend_shared_segment>();
+    g_shared_alloc_handler.set(::core::ptr::null::<zend_shared_memory_handlers>());
     close(lock_file.get());
 }
 unsafe fn zend_shared_alloc_get_largest_free_block() -> size_t {
     let mut i: ::core::ffi::c_int = 0;
     let mut largest_block_size: size_t = 0 as size_t;
     i = 0 as ::core::ffi::c_int;
-    while i < (*smm_shared_globals).shared_segments_count {
-        let mut block_size: size_t = (**(*smm_shared_globals).shared_segments.offset(i as isize))
+    while i < (*smm_shared_globals.get()).shared_segments_count {
+        let mut block_size: size_t = (**(*smm_shared_globals.get()).shared_segments.offset(i as isize))
             .end
-            .wrapping_sub((**(*smm_shared_globals).shared_segments.offset(i as isize)).pos);
+            .wrapping_sub((**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).pos);
         if block_size > largest_block_size {
             largest_block_size = block_size;
         }
@@ -677,36 +675,36 @@ pub unsafe fn zend_shared_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
             b"Shared memory lock not obtained\0" as *const u8 as *const ::core::ffi::c_char,
         );
     }
-    if block_size > (*smm_shared_globals).shared_free {
+    if block_size > (*smm_shared_globals.get()).shared_free {
         zend_accel_error(
             ACCEL_LOG_WARNING,
             b"Not enough free shared space to allocate %zu bytes (%zu bytes free)\0" as *const u8
                 as *const ::core::ffi::c_char,
             size,
-            (*smm_shared_globals).shared_free,
+            (*smm_shared_globals.get()).shared_free,
         );
         if zend_shared_alloc_get_largest_free_block() < MIN_FREE_MEMORY as size_t {
-            (*smm_shared_globals).memory_exhausted = true;
+            (*smm_shared_globals.get()).memory_exhausted = true;
         }
         return NULL_0;
     }
     i = 0 as ::core::ffi::c_int;
-    while i < (*smm_shared_globals).shared_segments_count {
-        if (**(*smm_shared_globals).shared_segments.offset(i as isize))
+    while i < (*smm_shared_globals.get()).shared_segments_count {
+        if (**(*smm_shared_globals.get()).shared_segments.offset(i as isize))
             .end
-            .wrapping_sub((**(*smm_shared_globals).shared_segments.offset(i as isize)).pos)
+            .wrapping_sub((**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).pos)
             >= block_size
         {
-            let mut retval: *mut ::core::ffi::c_void = ((**(*smm_shared_globals)
+            let mut retval: *mut ::core::ffi::c_void = ((**(*smm_shared_globals.get())
                 .shared_segments
                 .offset(i as isize))
             .p as *mut ::core::ffi::c_char)
-                .offset((**(*smm_shared_globals).shared_segments.offset(i as isize)).pos as isize)
+                .offset((**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).pos as isize)
                 as *mut ::core::ffi::c_void;
-            let ref mut fresh0 = (**(*smm_shared_globals).shared_segments.offset(i as isize)).pos;
+            let ref mut fresh0 = (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).pos;
             *fresh0 = (*fresh0).wrapping_add(block_size);
-            (*smm_shared_globals).shared_free =
-                (*smm_shared_globals).shared_free.wrapping_sub(block_size);
+            (*smm_shared_globals.get()).shared_free =
+                (*smm_shared_globals.get()).shared_free.wrapping_sub(block_size);
             return retval;
         }
         i += 1;
@@ -716,10 +714,10 @@ pub unsafe fn zend_shared_alloc(mut size: size_t) -> *mut ::core::ffi::c_void {
         b"Not enough free shared space to allocate %zu bytes (%zu bytes free)\0" as *const u8
             as *const ::core::ffi::c_char,
         size,
-        (*smm_shared_globals).shared_free,
+        (*smm_shared_globals.get()).shared_free,
     );
     if zend_shared_alloc_get_largest_free_block() < MIN_FREE_MEMORY as size_t {
-        (*smm_shared_globals).memory_exhausted = true;
+        (*smm_shared_globals.get()).memory_exhausted = true;
     }
     return NULL_0;
 }
@@ -928,33 +926,33 @@ pub unsafe fn zend_shared_alloc_get_xlat_entry(
     return retval;
 }
 pub unsafe fn zend_shared_alloc_get_free_memory() -> size_t {
-    return (*smm_shared_globals).shared_free;
+    return (*smm_shared_globals.get()).shared_free;
 }
 pub unsafe fn zend_shared_alloc_save_state() {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
-    while i < (*smm_shared_globals).shared_segments_count {
-        *(*smm_shared_globals)
+    while i < (*smm_shared_globals.get()).shared_segments_count {
+        *(*smm_shared_globals.get())
             .shared_memory_state
             .positions
-            .offset(i as isize) = (**(*smm_shared_globals).shared_segments.offset(i as isize)).pos;
+            .offset(i as isize) = (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).pos;
         i += 1;
     }
-    (*smm_shared_globals).shared_memory_state.shared_free = (*smm_shared_globals).shared_free;
+    (*smm_shared_globals.get()).shared_memory_state.shared_free = (*smm_shared_globals.get()).shared_free;
 }
 pub unsafe fn zend_shared_alloc_restore_state() {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
-    while i < (*smm_shared_globals).shared_segments_count {
-        (**(*smm_shared_globals).shared_segments.offset(i as isize)).pos = *(*smm_shared_globals)
+    while i < (*smm_shared_globals.get()).shared_segments_count {
+        (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).pos = *(*smm_shared_globals.get())
             .shared_memory_state
             .positions
             .offset(i as isize);
         i += 1;
     }
-    (*smm_shared_globals).shared_free = (*smm_shared_globals).shared_memory_state.shared_free;
-    (*smm_shared_globals).memory_exhausted = false;
-    (*smm_shared_globals).wasted_shared_memory = 0 as size_t;
+    (*smm_shared_globals.get()).shared_free = (*smm_shared_globals.get()).shared_memory_state.shared_free;
+    (*smm_shared_globals.get()).memory_exhausted = false;
+    (*smm_shared_globals.get()).wasted_shared_memory = 0 as size_t;
 }
 pub unsafe fn zend_accel_get_shared_model() -> *const ::core::ffi::c_char {
     return g_shared_model.get();
@@ -962,7 +960,7 @@ pub unsafe fn zend_accel_get_shared_model() -> *const ::core::ffi::c_char {
 #[no_mangle]
 pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
     let mut i: ::core::ffi::c_int = 0;
-    if php_zend_type_core::ptr_is_absent(smm_shared_globals.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*smm_shared_globals.as_ptr()).is_null()) {
         return;
     }
     let mode: ::core::ffi::c_int = if php_zend_type_core::value_is_nonzero(protected as ::core::ffi::c_int) {
@@ -971,10 +969,10 @@ pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
         PROT_READ | PROT_WRITE
     };
     i = 0 as ::core::ffi::c_int;
-    while i < (*smm_shared_globals).shared_segments_count {
+    while i < (*smm_shared_globals.get()).shared_segments_count {
         mprotect(
-            (**(*smm_shared_globals).shared_segments.offset(i as isize)).p,
-            (**(*smm_shared_globals).shared_segments.offset(i as isize)).end,
+            (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).p,
+            (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).end,
             mode,
         );
         i += 1;
@@ -982,19 +980,19 @@ pub unsafe extern "C" fn zend_accel_shared_protect(mut protected: bool) {
 }
 pub unsafe fn zend_accel_in_shm(mut ptr: *mut ::core::ffi::c_void) -> bool {
     let mut i: ::core::ffi::c_int = 0;
-    if php_zend_type_core::ptr_is_absent(smm_shared_globals.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*smm_shared_globals.as_ptr()).is_null()) {
         return false_0 != 0;
     }
     i = 0 as ::core::ffi::c_int;
-    while i < (*smm_shared_globals).shared_segments_count {
+    while i < (*smm_shared_globals.get()).shared_segments_count {
         if ptr as *mut ::core::ffi::c_char
-            >= (**(*smm_shared_globals).shared_segments.offset(i as isize)).p
+            >= (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).p
                 as *mut ::core::ffi::c_char
             && (ptr as *mut ::core::ffi::c_char)
-                < ((**(*smm_shared_globals).shared_segments.offset(i as isize)).p
+                < ((**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).p
                     as *mut ::core::ffi::c_char)
                     .offset(
-                        (**(*smm_shared_globals).shared_segments.offset(i as isize)).end as isize,
+                        (**(*smm_shared_globals.get()).shared_segments.offset(i as isize)).end as isize,
                     )
         {
             return true_0 != 0;

@@ -722,7 +722,7 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-pub static mut php_mb_oniguruma_version: [::core::ffi::c_char; 256] = [0; 256];
+pub static php_mb_oniguruma_version: php_zend_helpers::SyncCell<[::core::ffi::c_char; 256]> = php_zend_helpers::SyncCell::new([0; 256]);
 unsafe fn php_mb_regex_free_cache(mut el: *mut zval) {
     onig_free((*el).value.ptr as OnigRegex);
 }
@@ -841,7 +841,7 @@ pub unsafe fn zm_startup_mb_regex(
 ) -> zend_result {
     onig_init();
     ap_php_snprintf(
-        &raw mut php_mb_oniguruma_version as *mut ::core::ffi::c_char,
+        php_mb_oniguruma_version.as_ptr() as *mut ::core::ffi::c_char,
         ::core::mem::size_of::<[::core::ffi::c_char; 256]>() as size_t,
         b"%d.%d.%d\0" as *const u8 as *const ::core::ffi::c_char,
         ONIGURUMA_VERSION_MAJOR,

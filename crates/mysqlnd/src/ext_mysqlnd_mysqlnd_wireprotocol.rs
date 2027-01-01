@@ -1564,7 +1564,7 @@ unsafe fn mysqlnd_read_header(
         (*header).packet_no as ::core::ffi::c_int,
         (*header).size,
     );
-    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
+    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
     if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
         let mut v1: uint64_t = 4 as ::core::ffi::c_int as uint64_t;
         let mut v2: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
@@ -1753,7 +1753,7 @@ unsafe fn mysqlnd_read_packet_header_and_body(
         );
         return FAIL;
     }
-    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
+    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
     if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
         let mut v1: uint64_t = (4 as size_t).wrapping_add((*packet_header).size) as uint64_t;
         let mut v2: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
@@ -3465,7 +3465,7 @@ pub unsafe fn php_mysqlnd_cmd_write(
     DBG_ENTER(b"php_mysqlnd_cmd_write\0" as *const u8 as *const ::core::ffi::c_char);
     (*(*pfc).data).m.reset.expect("non-null function pointer")(pfc, stats, error_info);
     let mut _s: enum_mysqlnd_collected_stats = STAT_PACKETS_SENT_CMD;
-    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
+    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
     if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count
@@ -3528,7 +3528,7 @@ pub unsafe fn php_mysqlnd_cmd_write(
             );
             if tmp != (*pfc).cmd_buffer.buffer {
                 let mut _s_1: enum_mysqlnd_collected_stats = STAT_CMD_BUFFER_TOO_SMALL;
-                let mut _p_s_1: *mut MYSQLND_STATS = mysqlnd_global_stats;
+                let mut _p_s_1: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
                 if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                     && php_zend_type_core::ptr_is_present(_p_s_1.is_null())
                     && _s_1 as size_t != (*_p_s_1).count
@@ -4638,7 +4638,7 @@ pub unsafe fn php_mysqlnd_rowp_read_binary_protocol(
                 }
             }
         }
-        let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
+        let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
         if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
             let mut v2: uint64_t =
@@ -4835,7 +4835,7 @@ pub unsafe fn php_mysqlnd_rowp_read_text_protocol(
                         statistic = STAT_TEXT_TYPE_FETCHED_OTHER;
                     }
                 }
-                let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
+                let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
                 if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null())
                 {
                     let mut v1: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
@@ -5001,7 +5001,7 @@ unsafe fn php_mysqlnd_rowp_read(
         &raw mut data_size,
     );
     if !(FAIL as ::core::ffi::c_int as ::core::ffi::c_uint == ret as ::core::ffi::c_uint) {
-        let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
+        let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
         if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(_p_s.is_null()) {
             let mut v1: uint64_t = (4 as size_t).wrapping_add((*packet).header.size) as uint64_t;
             let mut v2: uint64_t = 1 as ::core::ffi::c_int as uint64_t;
@@ -5082,7 +5082,7 @@ unsafe fn php_mysqlnd_rowp_read(
                 } else {
                     STAT_ROWS_FETCHED_FROM_SERVER_NORMAL as ::core::ffi::c_int
                 }) as enum_mysqlnd_collected_stats;
-            let mut _p_s_1: *mut MYSQLND_STATS = mysqlnd_global_stats;
+            let mut _p_s_1: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
             if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
                 && php_zend_type_core::ptr_is_present(_p_s_1.is_null())
                 && _s as size_t != (*_p_s_1).count
@@ -6099,7 +6099,7 @@ unsafe fn php_mysqlnd_cached_sha2_result_read(
     );
     return FAIL;
 }
-static mut packet_methods: [mysqlnd_packet_methods; 16] = {
+static packet_methods: php_zend_helpers::SyncCell<[mysqlnd_packet_methods; 16]> = php_zend_helpers::SyncCell::new({
     [
         st_mysqlnd_packet_methods {
             read_from_net: Some(
@@ -6251,7 +6251,7 @@ static mut packet_methods: [mysqlnd_packet_methods; 16] = {
             free_mem: None,
         },
     ]
-};
+});
 unsafe fn mysqlnd_mysqlnd_protocol_init_greet_packet_pub(
     mut packet: *mut st_mysqlnd_packet_greet,
 ) {
@@ -6261,7 +6261,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_greet_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_greet>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_GREET_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6274,7 +6274,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_auth_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_auth>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_AUTH_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6289,7 +6289,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_auth_response_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_auth_response>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_AUTH_RESP_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6305,7 +6305,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_change_auth_response_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_change_auth_response>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_CHANGE_AUTH_RESP_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6318,7 +6318,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_ok_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_ok>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_OK_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6331,7 +6331,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_eof_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_eof>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_EOF_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6346,7 +6346,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_command_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_command>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_CMD_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6361,7 +6361,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_rset_header_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_rset_header>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_RSET_HEADER_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6376,7 +6376,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_result_field_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_res_field>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_RSET_FLD_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6389,7 +6389,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_row_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_row>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_ROW_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6402,7 +6402,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_stats_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_stats>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_STATS_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6418,7 +6418,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_prepare_response_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_prepare_response>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_PREPARE_RESP_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6434,7 +6434,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_change_user_response_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_chg_user_resp>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_CHG_USER_RESP_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6450,7 +6450,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_sha256_pk_request_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_sha256_pk_request>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_SHA256_PK_REQUEST_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6466,7 +6466,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_sha256_pk_request_response_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_sha256_pk_request_response>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_SHA256_PK_REQUEST_RESPONSE_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6482,7 +6482,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_init_cached_sha2_result_packet_pub(
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<st_mysqlnd_packet_cached_sha2_result>() as size_t,
     );
-    (*packet).header.m = (&raw mut packet_methods as *mut mysqlnd_packet_methods)
+    (*packet).header.m = (packet_methods.as_ptr() as *mut mysqlnd_packet_methods)
         .offset(PROT_CACHED_SHA2_RESULT_PACKET as ::core::ffi::c_int as isize)
         as *mut mysqlnd_packet_methods;
 }
@@ -6585,7 +6585,7 @@ unsafe fn mysqlnd_mysqlnd_protocol_send_command_pub(
         (STAT_COM_QUIT as ::core::ffi::c_int as ::core::ffi::c_uint)
             .wrapping_add(command as ::core::ffi::c_uint)
             .wrapping_sub(1 as ::core::ffi::c_uint) as enum_mysqlnd_collected_stats;
-    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
+    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
     if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count

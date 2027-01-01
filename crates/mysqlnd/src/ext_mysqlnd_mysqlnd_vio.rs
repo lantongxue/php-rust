@@ -1158,7 +1158,7 @@ unsafe fn mysqlnd_mysqlnd_vio_network_read_pub(
         }
     }
     let mut _s: enum_mysqlnd_collected_stats = STAT_BYTES_RECEIVED;
-    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats;
+    let mut _p_s: *mut MYSQLND_STATS = mysqlnd_global_stats.get();
     if php_zend_type_core::value_is_nonzero(mysqlnd_globals.collect_statistics as ::core::ffi::c_int)
         && php_zend_type_core::ptr_is_present(_p_s.is_null())
         && _s as size_t != (*_p_s).count

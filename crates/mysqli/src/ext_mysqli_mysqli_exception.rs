@@ -211,7 +211,7 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
     let mut message: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     arg = args.clone();
     zend_vspprintf(&raw mut message, 0 as size_t, format, arg.clone());
-    if php_zend_type_core::flags_are_clear(mysqli_globals.report_mode, MYSQLI_REPORT_STRICT as zend_long) {
+    if php_zend_type_core::flags_are_clear((*mysqli_globals.as_ptr()).report_mode, MYSQLI_REPORT_STRICT as zend_long) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,

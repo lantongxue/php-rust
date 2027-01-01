@@ -398,7 +398,7 @@ unsafe fn msgpack_convert_long_to_properties(
                             dataval = zend_hash_index_find(dataht, prop_key_index)
                                 as *mut zval;
                             if dataval.is_null() {
-                                if msgpack_globals.error_display {
+                                if (*msgpack_globals.as_ptr()).error_display {
                                     zend_error(
                                         E_WARNING,
                                         b"[msgpack] (%s) can't get data value by index\0"
@@ -547,7 +547,7 @@ pub unsafe fn msgpack_convert_array(
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut htval: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     if zval_get_type(tpl) as ::core::ffi::c_int != IS_ARRAY {
-        if msgpack_globals.error_display {
+        if (*msgpack_globals.as_ptr()).error_display {
             zend_error(
                 E_WARNING,
                 b"[msgpack] (%s) template is not array\0" as *const u8
@@ -583,7 +583,7 @@ pub unsafe fn msgpack_convert_array(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     if zend_hash_num_elements(&*(ht)) == 0 as uint32_t {
-        if msgpack_globals.error_display {
+        if (*msgpack_globals.as_ptr()).error_display {
             zend_error(
                 E_WARNING,
                 b"[msgpack] (%s) template array length is 0\0" as *const u8
@@ -607,7 +607,7 @@ pub unsafe fn msgpack_convert_array(
             ::core::ptr::null_mut::<_zend_array>()
         }) as *mut HashTable;
         if htval.is_null() {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) input data is not array\0" as *const u8
@@ -682,7 +682,7 @@ pub unsafe fn msgpack_convert_array(
                     dataval = zend_hash_get_current_data_ex(htval, &raw mut valpos)
                         as *mut zval;
                     if dataval.is_null() {
-                        if msgpack_globals.error_display {
+                        if (*msgpack_globals.as_ptr()).error_display {
                             zend_error(
                                 E_WARNING,
                                 b"[msgpack] (%s) can't get data\0" as *const u8
@@ -739,7 +739,7 @@ pub unsafe fn msgpack_convert_array(
         let mut pos: HashPosition = 0;
         let mut convert_function_0: php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int> = None;
         if zval_get_type(value) as ::core::ffi::c_int != IS_ARRAY {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) unserialized data must be array.\0" as *const u8
@@ -757,7 +757,7 @@ pub unsafe fn msgpack_convert_array(
             &raw mut pos,
         ) as ::core::ffi::c_int;
         if key_type == HASH_KEY_NON_EXISTENT as ::core::ffi::c_int {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) first element in template array is empty\0"
@@ -769,7 +769,7 @@ pub unsafe fn msgpack_convert_array(
         }
         data = zend_hash_get_current_data_ex(ht, &raw mut pos) as *mut zval;
         if data.is_null() {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) invalid template: empty array?\0" as *const u8
@@ -808,7 +808,7 @@ pub unsafe fn msgpack_convert_array(
             ::core::ptr::null_mut::<_zend_array>()
         }) as *mut HashTable;
         if zend_hash_num_elements(&*(htval)) == 0 as uint32_t {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) array length is 0 in unserialized data\0"
@@ -860,7 +860,7 @@ pub unsafe fn msgpack_convert_array(
                 key = __key_0;
                 arydata = _z_0;
                 if !key.is_null() {
-                    if msgpack_globals.error_display {
+                    if (*msgpack_globals.as_ptr()).error_display {
                         zend_error(
                             E_WARNING,
                             b"[msgpack] (%s) key is string\0" as *const u8
@@ -883,7 +883,7 @@ pub unsafe fn msgpack_convert_array(
                             )(&raw mut rv_0, data, arydata)
                             != SUCCESS as ::core::ffi::c_int
                         {
-                            if msgpack_globals.error_display {
+                            if (*msgpack_globals.as_ptr()).error_display {
                                 zend_error(
                                     E_WARNING,
                                     b"[msgpack] (%s) convert failure in HASH_KEY_IS_LONG in indexed array\0"
@@ -1013,7 +1013,7 @@ pub unsafe fn msgpack_convert_object(
         if zend_call_function(&raw mut fci, &raw mut fcc) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
         {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (%s) Invocation of %s's constructor failed\0"
@@ -1255,7 +1255,7 @@ pub unsafe fn msgpack_convert_object(
                                     var,
                                 ) != SUCCESS as ::core::ffi::c_int
                                 {
-                                    if msgpack_globals.error_display {
+                                    if (*msgpack_globals.as_ptr()).error_display {
                                         zend_error(
                                             E_WARNING,
                                             b"[msgpack] (%s) illegal offset type, skip this decoding\0"
@@ -1362,7 +1362,7 @@ pub unsafe fn msgpack_convert_object(
                                     var,
                                 ) != SUCCESS as ::core::ffi::c_int
                                 {
-                                    if msgpack_globals.error_display {
+                                    if (*msgpack_globals.as_ptr()).error_display {
                                         zend_error(
                                             E_WARNING,
                                             b"[msgpack] (%s) illegal offset type, skip this decoding\0"
@@ -1573,7 +1573,7 @@ pub unsafe fn msgpack_convert_object(
                             data = _z_1;
                             aryval = zend_hash_index_find(ht, num_key) as *mut zval;
                             if data.is_null() {
-                                if msgpack_globals.error_display {
+                                if (*msgpack_globals.as_ptr()).error_display {
                                     zend_error(
                                         E_WARNING,
                                         b"[msgpack] (%s) can't get data value by index\0"
@@ -1622,7 +1622,7 @@ pub unsafe fn msgpack_convert_object(
                                     )(&raw mut nv, data, aryval)
                                     != SUCCESS as ::core::ffi::c_int
                                 {
-                                    if msgpack_globals.error_display {
+                                    if (*msgpack_globals.as_ptr()).error_display {
                                         zend_error(
                                             E_WARNING,
                                             b"[msgpack] (%s) convert failure in convert_object\0"
@@ -1687,7 +1687,7 @@ pub unsafe fn msgpack_convert_object(
                 ::core::ptr::null_mut::<HashTable>(),
             ) != SUCCESS as ::core::ffi::c_int
             {
-                if msgpack_globals.error_display {
+                if (*msgpack_globals.as_ptr()).error_display {
                     zend_error(
                         E_WARNING,
                         b"[msgpack] (%s) illegal offset type, skip this decoding\0"

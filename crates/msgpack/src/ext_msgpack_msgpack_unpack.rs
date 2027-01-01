@@ -877,7 +877,7 @@ unsafe fn msgpack_unserialize_class(
             ) as ::core::ffi::c_int;
             zval_ptr_dtor(&raw mut user_func);
             if func_call_status != SUCCESS as ::core::ffi::c_int {
-                if msgpack_globals.error_display {
+                if (*msgpack_globals.as_ptr()).error_display {
                     zend_error(
                         E_WARNING,
                         b"[msgpack] (%s) defined (%s) but not found\0" as *const u8
@@ -892,7 +892,7 @@ unsafe fn msgpack_unserialize_class(
             } else {
                 ce = zend_lookup_class(class_name);
                 if ce.is_null() {
-                    if msgpack_globals.error_display {
+                    if (*msgpack_globals.as_ptr()).error_display {
                         zend_error(
                             E_WARNING,
                             b"[msgpack] (%s) Function %s() hasn't defined the class it was called for\0"
@@ -909,7 +909,7 @@ unsafe fn msgpack_unserialize_class(
         }
     }
     if !executor_globals.exception.is_null() {
-        if msgpack_globals.error_display {
+        if (*msgpack_globals.as_ptr()).error_display {
             zend_error(
                 E_WARNING,
                 b"[msgpack] (%s) Exception error\0" as *const u8
@@ -1528,7 +1528,7 @@ pub unsafe fn msgpack_unserialize_map(
     (*unpack).type_0 = MSGPACK_SERIALIZE_TYPE_NONE as ::core::ffi::c_int;
     (*unpack).count = count;
     if count == 0 as ::core::ffi::c_uint {
-        if msgpack_globals.php_only as ::core::ffi::c_int != 0 || !msgpack_globals.assoc
+        if (*msgpack_globals.as_ptr()).php_only as ::core::ffi::c_int != 0 || !(*msgpack_globals.as_ptr()).assoc
         {
             object_init(*obj);
         } else {
@@ -1559,7 +1559,7 @@ pub unsafe fn msgpack_unserialize_map_item(
     let mut deps: ::core::ffi::c_long = 0;
     let mut nval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut container_val: *mut zval = ::core::ptr::null_mut::<zval>();
-    if msgpack_globals.php_only {
+    if (*msgpack_globals.as_ptr()).php_only {
         let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
         if zval_get_type(key) as ::core::ffi::c_int == IS_NULL {
             (*unpack).type_0 = MSGPACK_SERIALIZE_TYPE_NONE as ::core::ffi::c_int;
@@ -1842,7 +1842,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                         return 0 as ::core::ffi::c_int;
                     }
                     if (*ce).unserialize.is_none() {
-                        if msgpack_globals.error_display {
+                        if (*msgpack_globals.as_ptr()).error_display {
                             zend_error(
                                 E_WARNING,
                                 b"[msgpack] (%s) Class %s has no unserializer\0"
@@ -1940,7 +1940,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                         0 as ::core::ffi::c_int != 0,
                     );
                     if ce.is_null() || ce == php_ce_incomplete_class.get() {
-                        if msgpack_globals.error_display {
+                        if (*msgpack_globals.as_ptr()).error_display {
                             zend_error(
                                 E_WARNING,
                                 b"[msgpack] (%s) Enum definition %s could not be loaded\0"
@@ -1975,7 +1975,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                         return 0 as ::core::ffi::c_int;
                     }
                     if (*ce).ce_flags & ZEND_ACC_ENUM as uint32_t == 0 {
-                        if msgpack_globals.error_display {
+                        if (*msgpack_globals.as_ptr()).error_display {
                             zend_error(
                                 E_WARNING,
                                 b"[msgpack] (%s) Class %s is expected to be an Enum\0"
@@ -2016,7 +2016,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                         || (*constant).value.u2.constant_flags
                             & ZEND_CLASS_CONST_IS_CASE as uint32_t == 0
                     {
-                        if msgpack_globals.error_display {
+                        if (*msgpack_globals.as_ptr()).error_display {
                             zend_error(
                                 E_WARNING,
                                 b"[msgpack] (%s) Enum case %s does not exist in Enum %s\0"
@@ -2094,7 +2094,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                         {
                             rval = (*unpack).retval;
                         } else {
-                            if msgpack_globals.error_display {
+                            if (*msgpack_globals.as_ptr()).error_display {
                                 zend_error(
                                     E_WARNING,
                                     b"[msgpack] (%s) Invalid references value: %ld\0"
@@ -2328,7 +2328,7 @@ pub unsafe fn msgpack_unserialize_map_item(
     } else {
         *container
     };
-    if !msgpack_globals.assoc
+    if !(*msgpack_globals.as_ptr()).assoc
         && zval_get_type(container_val) as ::core::ffi::c_int != IS_ARRAY
         && zval_get_type(container_val) as ::core::ffi::c_int != IS_OBJECT
     {
@@ -2348,7 +2348,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                 ) as *mut zval;
                 if nval.is_null() {
                     zval_ptr_dtor(val as *mut zval);
-                    if msgpack_globals.error_display {
+                    if (*msgpack_globals.as_ptr()).error_display {
                         zend_error(
                             E_WARNING,
                             b"[msgpack] (%s) illegal offset type, skip this decoding\0"
@@ -2385,7 +2385,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                     ) as *mut zval;
                     if nval.is_null() {
                         zval_ptr_dtor(val as *mut zval);
-                        if msgpack_globals.error_display {
+                        if (*msgpack_globals.as_ptr()).error_display {
                             zend_error(
                                 E_WARNING,
                                 b"[msgpack] (%s) illegal offset type, skip this decoding\0"
@@ -2399,7 +2399,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                 }
             }
             _ => {
-                if msgpack_globals.error_display {
+                if (*msgpack_globals.as_ptr()).error_display {
                     zend_error(
                         E_WARNING,
                         b"[msgpack] (%s) illegal key type\0" as *const u8
@@ -2408,7 +2408,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                             as *const ::core::ffi::c_char,
                     );
                 }
-                if msgpack_globals.illegal_key_insert {
+                if (*msgpack_globals.as_ptr()).illegal_key_insert {
                     nval = zend_hash_next_index_insert(
                         (*(*(*container_val).value.obj).handlers)
                             .get_properties
@@ -2517,7 +2517,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                 ) as *mut zval;
                 if nval.is_null() {
                     zval_ptr_dtor(val as *mut zval);
-                    if msgpack_globals.error_display {
+                    if (*msgpack_globals.as_ptr()).error_display {
                         zend_error(
                             E_WARNING,
                             b"[msgpack] (%s) illegal offset type, skip this decoding\0"
@@ -2536,7 +2536,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                 ) as *mut zval;
                 if nval.is_null() {
                     zval_ptr_dtor(val as *mut zval);
-                    if msgpack_globals.error_display {
+                    if (*msgpack_globals.as_ptr()).error_display {
                         zend_error(
                             E_WARNING,
                             b"[msgpack] (%s) illegal offset type, skip this decoding\0"
@@ -2549,7 +2549,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                 zval_ptr_dtor(key as *mut zval);
             }
             _ => {
-                if msgpack_globals.error_display {
+                if (*msgpack_globals.as_ptr()).error_display {
                     zend_error(
                         E_WARNING,
                         b"[msgpack] (%s) illegal key type\0" as *const u8
@@ -2558,7 +2558,7 @@ pub unsafe fn msgpack_unserialize_map_item(
                             as *const ::core::ffi::c_char,
                     );
                 }
-                if msgpack_globals.illegal_key_insert {
+                if (*msgpack_globals.as_ptr()).illegal_key_insert {
                     nval = zend_hash_next_index_insert(
                         (*container_val).value.arr as *mut HashTable,
                         key as *mut zval,
@@ -2614,7 +2614,7 @@ pub unsafe fn msgpack_unserialize_map_item(
     (*unpack).stack[deps as usize] -= 1;
     if (*unpack).stack[deps as usize] == 0 as ::core::ffi::c_long {
         (*unpack).deps -= 1;
-        if msgpack_globals.php_only as ::core::ffi::c_int != 0
+        if (*msgpack_globals.as_ptr()).php_only as ::core::ffi::c_int != 0
             && zval_get_type(container_val) as ::core::ffi::c_int == IS_OBJECT
             && (*(*container_val).value.obj).ce != php_ce_incomplete_class.get()
             && zend_hash_str_exists(

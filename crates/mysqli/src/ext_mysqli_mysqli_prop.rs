@@ -832,7 +832,7 @@ unsafe fn link_connect_errno_read(
     mut quiet: bool,
 ) -> zend_result {
     let mut __z: *mut zval = retval;
-    (*__z).value.lval = mysqli_globals.error_no;
+    (*__z).value.lval = (*mysqli_globals.as_ptr()).error_no;
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
@@ -841,8 +841,8 @@ unsafe fn link_connect_error_read(
     mut retval: *mut zval,
     mut quiet: bool,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(mysqli_globals.error_msg.is_null()) {
-        let mut _s: *const ::core::ffi::c_char = mysqli_globals.error_msg;
+    if php_zend_type_core::ptr_is_present((*mysqli_globals.as_ptr()).error_msg.is_null()) {
+        let mut _s: *const ::core::ffi::c_char = (*mysqli_globals.as_ptr()).error_msg;
         let mut __z: *mut zval = retval;
         let mut __s: *mut zend_string =
             zend_string_init(_s, strlen(_s), false) as *mut zend_string;

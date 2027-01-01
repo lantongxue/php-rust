@@ -1660,7 +1660,7 @@ static arginfo_msgpack_base_unpacker: php_zend_helpers::SyncStatic<[zend_interna
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut msgpack_base_methods: [zend_function_entry; 6] = [_zend_function_entry {
+static msgpack_base_methods: php_zend_helpers::SyncCell<[zend_function_entry; 6]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
     arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -1668,7 +1668,7 @@ static mut msgpack_base_methods: [zend_function_entry; 6] = [_zend_function_entr
     flags: 0,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 6];
+}; 6]);
 static msgpack_unpacker_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -1994,7 +1994,7 @@ static arginfo_msgpack_unpacker_reset: php_zend_helpers::SyncStatic<[zend_intern
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut msgpack_unpacker_methods: [zend_function_entry; 8] = [_zend_function_entry {
+static msgpack_unpacker_methods: php_zend_helpers::SyncCell<[zend_function_entry; 8]> = php_zend_helpers::SyncCell::new([_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
     arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
@@ -2002,7 +2002,7 @@ static mut msgpack_unpacker_methods: [zend_function_entry; 8] = [_zend_function_
     flags: 0,
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 8];
+}; 8]);
 pub unsafe fn php_msgpack_base_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -2047,9 +2047,9 @@ unsafe fn zim_msgpack___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut php_only: zend_bool = msgpack_globals.php_only;
-    let mut assoc: zend_bool = msgpack_globals.assoc;
-    let mut force_f32: zend_bool = msgpack_globals.force_f32;
+    let mut php_only: zend_bool = (*msgpack_globals.as_ptr()).php_only;
+    let mut assoc: zend_bool = (*msgpack_globals.as_ptr()).assoc;
+    let mut force_f32: zend_bool = (*msgpack_globals.as_ptr()).force_f32;
     let mut base: *mut php_msgpack_base_t = msgpack_base_fetch_object(
         (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
@@ -2110,7 +2110,7 @@ unsafe fn zim_msgpack_setOption(
             (*base).force_f32 = i_zend_is_true(value) as zend_bool;
         }
         _ => {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (MessagePack::setOption) error setting msgpack option\0"
@@ -2132,10 +2132,10 @@ unsafe fn zim_msgpack_pack(
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
     };
-    let mut php_only: ::core::ffi::c_int = msgpack_globals.php_only
+    let mut php_only: ::core::ffi::c_int = (*msgpack_globals.as_ptr()).php_only
         as ::core::ffi::c_int;
-    let mut assoc: zend_bool = msgpack_globals.assoc;
-    let mut force_f32: zend_bool = msgpack_globals.force_f32;
+    let mut assoc: zend_bool = (*msgpack_globals.as_ptr()).assoc;
+    let mut force_f32: zend_bool = (*msgpack_globals.as_ptr()).force_f32;
     let mut base: *mut php_msgpack_base_t = msgpack_base_fetch_object(
         (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
@@ -2155,13 +2155,13 @@ unsafe fn zim_msgpack_pack(
     {
         return;
     }
-    msgpack_globals.php_only = (*base).php_only != 0;
-    msgpack_globals.assoc = (*base).assoc;
-    msgpack_globals.force_f32 = (*base).force_f32;
+    (*msgpack_globals.as_ptr()).php_only = (*base).php_only != 0;
+    (*msgpack_globals.as_ptr()).assoc = (*base).assoc;
+    (*msgpack_globals.as_ptr()).force_f32 = (*base).force_f32;
     php_msgpack_serialize(&raw mut buf, parameter);
-    msgpack_globals.php_only = php_only != 0;
-    msgpack_globals.assoc = assoc;
-    msgpack_globals.force_f32 = force_f32;
+    (*msgpack_globals.as_ptr()).php_only = php_only != 0;
+    (*msgpack_globals.as_ptr()).assoc = assoc;
+    (*msgpack_globals.as_ptr()).force_f32 = force_f32;
     if !buf.s.is_null() {
         smart_str_0(&raw mut buf);
         let mut __z: *mut zval = return_value;
@@ -2188,8 +2188,8 @@ unsafe fn zim_msgpack_unpack(
 ) {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut object: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut php_only: zend_bool = msgpack_globals.php_only;
-    let mut assoc: zend_bool = msgpack_globals.assoc;
+    let mut php_only: zend_bool = (*msgpack_globals.as_ptr()).php_only;
+    let mut assoc: zend_bool = (*msgpack_globals.as_ptr()).assoc;
     let mut base: *mut php_msgpack_base_t = msgpack_base_fetch_object(
         (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
@@ -2214,8 +2214,8 @@ unsafe fn zim_msgpack_unpack(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
     }
-    msgpack_globals.php_only = (*base).php_only != 0;
-    msgpack_globals.assoc = (*base).assoc;
+    (*msgpack_globals.as_ptr()).php_only = (*base).php_only != 0;
+    (*msgpack_globals.as_ptr()).assoc = (*base).assoc;
     if object.is_null() {
         php_msgpack_unserialize(
             return_value,
@@ -2240,8 +2240,8 @@ unsafe fn zim_msgpack_unpack(
         }
         zval_ptr_dtor(&raw mut zv);
     }
-    msgpack_globals.php_only = php_only;
-    msgpack_globals.assoc = assoc;
+    (*msgpack_globals.as_ptr()).php_only = php_only;
+    (*msgpack_globals.as_ptr()).assoc = assoc;
 }
 unsafe fn zim_msgpack_unpacker(
     mut execute_data: *mut zend_execute_data,
@@ -2303,8 +2303,8 @@ unsafe fn zim_msgpack_unpacker___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    let mut php_only: zend_bool = msgpack_globals.php_only;
-    let mut assoc: zend_bool = msgpack_globals.assoc;
+    let mut php_only: zend_bool = (*msgpack_globals.as_ptr()).php_only;
+    let mut assoc: zend_bool = (*msgpack_globals.as_ptr()).assoc;
     let mut unpacker: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(
         (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int
@@ -2389,7 +2389,7 @@ unsafe fn zim_msgpack_unpacker_setOption(
             (*unpacker).assoc = i_zend_is_true(value) as zend_bool;
         }
         _ => {
-            if msgpack_globals.error_display {
+            if (*msgpack_globals.as_ptr()).error_display {
                 zend_error(
                     E_WARNING,
                     b"[msgpack] (MessagePackUnpacker::setOption) error setting msgpack option\0"
@@ -2448,11 +2448,11 @@ unsafe fn zim_msgpack_unpacker_execute(
     let mut off: size_t = 0;
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ret: ::core::ffi::c_int = 0;
-    let mut error_display: ::core::ffi::c_int = msgpack_globals.error_display
+    let mut error_display: ::core::ffi::c_int = (*msgpack_globals.as_ptr()).error_display
         as ::core::ffi::c_int;
-    let mut php_only: ::core::ffi::c_int = msgpack_globals.php_only
+    let mut php_only: ::core::ffi::c_int = (*msgpack_globals.as_ptr()).php_only
         as ::core::ffi::c_int;
-    let mut assoc: zend_bool = msgpack_globals.assoc;
+    let mut assoc: zend_bool = (*msgpack_globals.as_ptr()).assoc;
     let mut offset: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut unpacker: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(
         (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
@@ -2504,13 +2504,13 @@ unsafe fn zim_msgpack_unpacker_execute(
     }
     (*unpacker).mp.user.retval = &raw mut (*unpacker).retval;
     (*unpacker).mp.user.eof = data.offset(len as isize);
-    msgpack_globals.error_display = 0 as ::core::ffi::c_int != 0;
-    msgpack_globals.php_only = (*unpacker).php_only != 0;
-    msgpack_globals.assoc = (*unpacker).assoc;
+    (*msgpack_globals.as_ptr()).error_display = 0 as ::core::ffi::c_int != 0;
+    (*msgpack_globals.as_ptr()).php_only = (*unpacker).php_only != 0;
+    (*msgpack_globals.as_ptr()).assoc = (*unpacker).assoc;
     ret = msgpack_unserialize_execute(&raw mut (*unpacker).mp, data, len, &raw mut off);
-    msgpack_globals.error_display = error_display != 0;
-    msgpack_globals.php_only = php_only != 0;
-    msgpack_globals.assoc = assoc;
+    (*msgpack_globals.as_ptr()).error_display = error_display != 0;
+    (*msgpack_globals.as_ptr()).php_only = php_only != 0;
+    (*msgpack_globals.as_ptr()).assoc = assoc;
     if !str.is_null() {
         if !offset.is_null() {
             let mut __z: *mut zval = offset;
@@ -2791,7 +2791,7 @@ pub unsafe fn msgpack_init_class() {
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw mut msgpack_base_methods
+    ce.info.internal.builtin_functions = msgpack_base_methods.as_ptr()
         as *mut zend_function_entry;
     msgpack_ce.set(zend_register_internal_class(&raw mut ce));
     (*msgpack_ce.get()).c2rust_unnamed_0.create_object = Some(
@@ -2842,7 +2842,7 @@ pub unsafe fn msgpack_init_class() {
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw mut msgpack_unpacker_methods
+    ce.info.internal.builtin_functions = msgpack_unpacker_methods.as_ptr()
         as *mut zend_function_entry;
     msgpack_unpacker_ce.set(zend_register_internal_class(&raw mut ce));
     (*msgpack_unpacker_ce.get()).c2rust_unnamed_0.create_object = Some(
@@ -2883,7 +2883,7 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe fn run_static_initializers() {
-    msgpack_unpacker_methods = [
+    msgpack_unpacker_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -3014,8 +3014,8 @@ unsafe fn run_static_initializers() {
             >(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
-    msgpack_base_methods = [
+    ]);
+    msgpack_base_methods.set([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -3112,7 +3112,7 @@ unsafe fn run_static_initializers() {
             >(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
