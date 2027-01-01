@@ -2055,7 +2055,7 @@ pub const IPC_CREAT: ::core::ffi::c_int = 0o1000 as ::core::ffi::c_int;
 pub const IPC_EXCL: ::core::ffi::c_int = 0o2000 as ::core::ffi::c_int;
 pub const IPC_RMID: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IPC_STAT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

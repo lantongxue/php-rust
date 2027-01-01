@@ -27861,7 +27861,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const __LONG_MAX__: ::core::ffi::c_long = ::core::ffi::c_long::MAX;
 pub const OPENSSL_VERSION_TEXT: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"OpenSSL 3.0.13 30 Jan 2024\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

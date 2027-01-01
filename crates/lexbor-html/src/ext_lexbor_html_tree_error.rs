@@ -355,7 +355,7 @@ pub unsafe fn lxb_html_tree_error_add(
     return entry;
 }
 
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

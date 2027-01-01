@@ -10517,7 +10517,7 @@ pub const EINVAL: ::core::ffi::c_int = 22;
 
 pub const ENOSPC: ::core::ffi::c_int = 28;
 pub const __ATOMIC_SEQ_CST: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -11770,7 +11770,7 @@ unsafe fn register_class_GMP() -> *mut zend_class_entry {
     return class_entry;
 }
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

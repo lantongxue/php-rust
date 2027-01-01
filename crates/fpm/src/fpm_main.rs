@@ -6027,7 +6027,7 @@ pub fn fpm_main_entry() {
         )
     }
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
