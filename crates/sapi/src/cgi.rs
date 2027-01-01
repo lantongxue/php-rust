@@ -90,7 +90,7 @@ pub unsafe fn cgi_globals_ctor() {
 /// displayer is the boolean one for the STD_PHP_INI_BOOLEAN
 /// entries; redirect_status_env (STD_PHP_INI_ENTRY, default
 /// NULL) has none.
-pub static mut CGI_INI_ENTRIES: [crate::zend_ini::zend_ini_entry_def; 9] = {
+pub static CGI_INI_ENTRIES: php_zend_helpers::SyncStatic<[crate::zend_ini::zend_ini_entry_def; 9]> = php_zend_helpers::SyncStatic({
     use crate::zend_ini::zend_ini_entry_def as E;
     const fn boolean(
         name: &'static [u8],
@@ -180,7 +180,7 @@ pub static mut CGI_INI_ENTRIES: [crate::zend_ini::zend_ini_entry_def; 9] = {
             modifiable: 0,
         },
     ]
-};
+});
 
 /// Round 552: the current FastCGI request (cgi_main.c
 /// SG(server_context) in fastcgi mode) and the pre-fork parent

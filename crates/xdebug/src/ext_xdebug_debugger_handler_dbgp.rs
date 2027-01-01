@@ -731,7 +731,7 @@ pub const DBGP_STATUS_STOPPED: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const DBGP_STATUS_RUNNING: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const DBGP_STATUS_BREAK: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const DBGP_STATUS_DETACHED: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-pub static mut xdebug_dbgp_status_strings: [*const ::core::ffi::c_char; 7] = [
+pub static xdebug_dbgp_status_strings: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 7]> = php_zend_helpers::SyncStatic([
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"starting\0" as *const u8 as *const ::core::ffi::c_char,
     b"stopping\0" as *const u8 as *const ::core::ffi::c_char,
@@ -739,17 +739,17 @@ pub static mut xdebug_dbgp_status_strings: [*const ::core::ffi::c_char; 7] = [
     b"running\0" as *const u8 as *const ::core::ffi::c_char,
     b"break\0" as *const u8 as *const ::core::ffi::c_char,
     b"detached\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 pub const DBGP_REASON_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const DBGP_REASON_ERROR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const DBGP_REASON_ABORTED: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const DBGP_REASON_EXCEPTION: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-pub static mut xdebug_dbgp_reason_strings: [*const ::core::ffi::c_char; 4] = [
+pub static xdebug_dbgp_reason_strings: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 4]> = php_zend_helpers::SyncStatic([
     b"ok\0" as *const u8 as *const ::core::ffi::c_char,
     b"error\0" as *const u8 as *const ::core::ffi::c_char,
     b"aborted\0" as *const u8 as *const ::core::ffi::c_char,
     b"exception\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 pub const XDEBUG_ERROR_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_ERROR_INVALID_ARGS: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 static mut xdebug_error_codes: [xdebug_error_entry; 24] = [
@@ -871,7 +871,7 @@ unsafe fn error_message_from_code(
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
 pub const XDEBUG_TYPES_COUNT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-pub static mut xdebug_dbgp_typemap: [[*const ::core::ffi::c_char; 3]; 8] = [
+pub static xdebug_dbgp_typemap: php_zend_helpers::SyncStatic<[[*const ::core::ffi::c_char; 3]; 8]> = php_zend_helpers::SyncStatic([
     [
         b"bool\0" as *const u8 as *const ::core::ffi::c_char,
         b"bool\0" as *const u8 as *const ::core::ffi::c_char,
@@ -912,9 +912,9 @@ pub static mut xdebug_dbgp_typemap: [[*const ::core::ffi::c_char; 3]; 8] = [
         b"resource\0" as *const u8 as *const ::core::ffi::c_char,
         ::core::ptr::null::<::core::ffi::c_char>(),
     ],
-];
+]);
 pub const XDEBUG_BREAKPOINT_TYPES_COUNT: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-pub static mut xdebug_breakpoint_types: [xdebug_breakpoint_entry; 6] = [
+pub static xdebug_breakpoint_types: php_zend_helpers::SyncStatic<[xdebug_breakpoint_entry; 6]> = php_zend_helpers::SyncStatic([
     xdebug_breakpoint_entry {
         value: XDEBUG_BREAKPOINT_TYPE_LINE,
         name: b"line\0" as *const u8 as *const ::core::ffi::c_char,
@@ -939,7 +939,7 @@ pub static mut xdebug_breakpoint_types: [xdebug_breakpoint_entry; 6] = [
         value: XDEBUG_BREAKPOINT_TYPE_WATCH,
         name: b"watch\0" as *const u8 as *const ::core::ffi::c_char,
     },
-];
+]);
 pub const XDEBUG_DBGP_SCAN_RANGE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 static mut dbgp_commands: [xdebug_dbgp_cmd; 29] = {
     [

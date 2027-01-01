@@ -8315,7 +8315,7 @@ pub unsafe fn zm_info_phar(mut zend_module: *mut zend_module_entry) {
     php_info_print_box_end();
     display_ini_entries(zend_module);
 }
-static mut phar_deps: [zend_module_dep; 8] = [
+static phar_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 8]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"apc\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -8364,7 +8364,7 @@ static mut phar_deps: [zend_module_dep; 8] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut phar_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {

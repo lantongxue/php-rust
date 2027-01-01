@@ -541,13 +541,13 @@ pub const KEY_FILL_SOCKADDR: [::core::ffi::c_char; 14] = { const __S: &[u8; 14] 
 pub const KEY_RECVMSG_RET: [::core::ffi::c_char; 12] = { const __S: &[u8; 12] = b"recvmsg_ret\0"; let mut __a = [0 as ::core::ffi::c_char; 12]; let mut __i = 0usize; while __i < 12 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const KEY_CMSG_LEN: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"cmsg_len\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub static mut empty_key_value_list: [key_value; 1] = [
+pub static empty_key_value_list: php_zend_helpers::SyncStatic<[key_value; 1]> = php_zend_helpers::SyncStatic([
     key_value {
         key: ::core::ptr::null::<::core::ffi::c_char>(),
         key_size: 0,
         value: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     },
-];
+]);
 unsafe fn param_get_bool(
     mut ctx: *mut ::core::ffi::c_void,
     mut key: *const ::core::ffi::c_char,
@@ -1407,7 +1407,7 @@ unsafe extern "C" fn to_zval_read_sin_addr(
         &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char,
     );
 }
-static mut descriptors_sockaddr_in: [field_descriptor; 4] = {
+static descriptors_sockaddr_in: php_zend_helpers::SyncStatic<[field_descriptor; 4]> = php_zend_helpers::SyncStatic({
     [
         field_descriptor {
             name: b"family\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1463,7 +1463,7 @@ static mut descriptors_sockaddr_in: [field_descriptor; 4] = {
             to_zval: None,
         },
     ]
-};
+});
 unsafe fn from_zval_write_sockaddr_in(
     mut container: *const zval,
     mut sockaddr: *mut ::core::ffi::c_char,
@@ -1575,7 +1575,7 @@ unsafe extern "C" fn to_zval_read_sin6_addr(
         &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char,
     );
 }
-static mut descriptors_sockaddr_in6: [field_descriptor; 6] = {
+static descriptors_sockaddr_in6: php_zend_helpers::SyncStatic<[field_descriptor; 6]> = php_zend_helpers::SyncStatic({
     [
         field_descriptor {
             name: b"family\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1661,7 +1661,7 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = {
             to_zval: None,
         },
     ]
-};
+});
 unsafe fn from_zval_write_sockaddr_in6(
     mut container: *const zval,
     mut sockaddr6: *mut ::core::ffi::c_char,
@@ -1756,7 +1756,7 @@ unsafe extern "C" fn to_zval_read_sun_path(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-static mut descriptors_sockaddr_un: [field_descriptor; 3] = {
+static descriptors_sockaddr_un: php_zend_helpers::SyncStatic<[field_descriptor; 3]> = php_zend_helpers::SyncStatic({
     [
         field_descriptor {
             name: b"family\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1797,7 +1797,7 @@ static mut descriptors_sockaddr_un: [field_descriptor; 3] = {
             to_zval: None,
         },
     ]
-};
+});
 unsafe fn from_zval_write_sockaddr_un(
     mut container: *const zval,
     mut sockaddr: *mut ::core::ffi::c_char,
@@ -3053,7 +3053,7 @@ unsafe extern "C" fn from_zval_write_ifindex(
         );
     }
 }
-static mut descriptors_in6_pktinfo: [field_descriptor; 3] = {
+static descriptors_in6_pktinfo: php_zend_helpers::SyncStatic<[field_descriptor; 3]> = php_zend_helpers::SyncStatic({
     [
         field_descriptor {
             name: b"addr\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3094,7 +3094,7 @@ static mut descriptors_in6_pktinfo: [field_descriptor; 3] = {
             to_zval: None,
         },
     ]
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn from_zval_write_in6_pktinfo(
     mut container: *const zval,
@@ -3133,7 +3133,7 @@ pub unsafe extern "C" fn to_zval_read_in6_pktinfo(
         ctx,
     );
 }
-static mut descriptors_ucred: [field_descriptor; 4] = {
+static descriptors_ucred: php_zend_helpers::SyncStatic<[field_descriptor; 4]> = php_zend_helpers::SyncStatic({
     [
         field_descriptor {
             name: b"pid\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3189,7 +3189,7 @@ static mut descriptors_ucred: [field_descriptor; 4] = {
             to_zval: None,
         },
     ]
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn from_zval_write_ucred(
     mut container: *const zval,

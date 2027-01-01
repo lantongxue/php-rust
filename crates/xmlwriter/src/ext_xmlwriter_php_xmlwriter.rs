@@ -798,7 +798,7 @@ unsafe fn xml_writer_create_static(
         xmlFreeTextWriter(writer);
     };
 }
-static mut xmlwriter_deps: [zend_module_dep; 2] = [
+static xmlwriter_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"libxml\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -811,7 +811,7 @@ static mut xmlwriter_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut xmlwriter_module_entry: zend_module_entry = {
     _zend_module_entry {

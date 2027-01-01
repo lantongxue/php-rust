@@ -3862,7 +3862,7 @@ unsafe fn cls_method_pdtor(mut el: *mut zval) {
         _efree(func as *mut ::core::ffi::c_void);
     };
 }
-static mut driver_specific_method_deprecations: [driver_specific_method_deprecation; 13] = [
+static driver_specific_method_deprecations: php_zend_helpers::SyncStatic<[driver_specific_method_deprecation; 13]> = php_zend_helpers::SyncStatic([
     driver_specific_method_deprecation {
         old_name: b"pgsqlCopyFromArray\0" as *const u8 as *const ::core::ffi::c_char,
         new_name: b"Pdo\\Pgsql::copyFromArray\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3915,7 +3915,7 @@ static mut driver_specific_method_deprecations: [driver_specific_method_deprecat
         old_name: ::core::ptr::null::<::core::ffi::c_char>(),
         new_name: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn pdo_hash_methods(
     mut dbh_obj: *mut pdo_dbh_object_t,
@@ -4179,7 +4179,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
         _efree(lc_name as *mut ::core::ffi::c_void);
         let mut new_name: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
         let mut d: *const driver_specific_method_deprecation =
-            &raw const driver_specific_method_deprecations
+            &raw const driver_specific_method_deprecations as *const _
                 as *const driver_specific_method_deprecation;
         while php_zend_type_core::ptr_is_present((*d).old_name.is_null()) {
             if strcmp((*d).old_name, (*funcs).fname) == 0 as ::core::ffi::c_int {

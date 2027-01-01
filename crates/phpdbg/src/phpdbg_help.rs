@@ -963,7 +963,7 @@ pub unsafe fn phpdbg_do_help_aliases(
     pretty_print(get_help(b"aliases!\0" as *const u8 as *const ::core::ffi::c_char));
     return SUCCESS as ::core::ffi::c_int;
 }
-pub static mut phpdbg_help_text: [phpdbg_help_text_t; 32] = [
+pub static phpdbg_help_text: php_zend_helpers::SyncStatic<[phpdbg_help_text_t; 32]> = php_zend_helpers::SyncStatic([
     _phpdbg_help_text_t {
         key: b"overview!\0" as *const u8 as *const ::core::ffi::c_char
             as *mut ::core::ffi::c_char,
@@ -1154,7 +1154,7 @@ pub static mut phpdbg_help_text: [phpdbg_help_text_t; 32] = [
         key: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
         text: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     },
-];
+]);
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

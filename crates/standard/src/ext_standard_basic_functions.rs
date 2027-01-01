@@ -2396,7 +2396,7 @@ pub static mut basic_globals: php_basic_globals = _php_basic_globals {
     umask: 0,
     unserialize_max_depth: 0,
 };
-static mut standard_deps: [zend_module_dep; 3] = [
+static standard_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"uri\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2415,7 +2415,7 @@ static mut standard_deps: [zend_module_dep; 3] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut basic_functions_module: zend_module_entry = {
     _zend_module_entry {
@@ -50087,7 +50087,7 @@ static arginfo_version_compare: php_zend_helpers::SyncStatic<[zend_internal_arg_
             default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ]);
-static mut frameless_function_infos_min: [zend_frameless_function_info; 2] = unsafe {
+static frameless_function_infos_min: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 2]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50103,8 +50103,8 @@ static mut frameless_function_infos_min: [zend_frameless_function_info; 2] = uns
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_max: [zend_frameless_function_info; 2] = unsafe {
+});
+static frameless_function_infos_max: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 2]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50120,8 +50120,8 @@ static mut frameless_function_infos_max: [zend_frameless_function_info; 2] = uns
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_in_array: [zend_frameless_function_info; 3] = unsafe {
+});
+static frameless_function_infos_in_array: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 3]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50147,8 +50147,8 @@ static mut frameless_function_infos_in_array: [zend_frameless_function_info; 3] 
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_trim: [zend_frameless_function_info; 3] = unsafe {
+});
+static frameless_function_infos_trim: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 3]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50173,8 +50173,8 @@ static mut frameless_function_infos_trim: [zend_frameless_function_info; 3] = un
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_implode: [zend_frameless_function_info; 3] = unsafe {
+});
+static frameless_function_infos_implode: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 3]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50199,8 +50199,8 @@ static mut frameless_function_infos_implode: [zend_frameless_function_info; 3] =
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_dirname: [zend_frameless_function_info; 3] = unsafe {
+});
+static frameless_function_infos_dirname: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 3]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50225,8 +50225,8 @@ static mut frameless_function_infos_dirname: [zend_frameless_function_info; 3] =
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_strstr: [zend_frameless_function_info; 3] = unsafe {
+});
+static frameless_function_infos_strstr: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 3]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50252,8 +50252,8 @@ static mut frameless_function_infos_strstr: [zend_frameless_function_info; 3] = 
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_strpos: [zend_frameless_function_info; 3] = unsafe {
+});
+static frameless_function_infos_strpos: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 3]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50279,8 +50279,8 @@ static mut frameless_function_infos_strpos: [zend_frameless_function_info; 3] = 
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_str_contains: [zend_frameless_function_info; 2] = unsafe {
+});
+static frameless_function_infos_str_contains: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 2]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50296,8 +50296,8 @@ static mut frameless_function_infos_str_contains: [zend_frameless_function_info;
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_str_starts_with: [zend_frameless_function_info; 2] = unsafe {
+});
+static frameless_function_infos_str_starts_with: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 2]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50314,8 +50314,8 @@ static mut frameless_function_infos_str_starts_with: [zend_frameless_function_in
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_substr: [zend_frameless_function_info; 3] = unsafe {
+});
+static frameless_function_infos_substr: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 3]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50341,8 +50341,8 @@ static mut frameless_function_infos_substr: [zend_frameless_function_info; 3] = 
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_strtr: [zend_frameless_function_info; 3] = unsafe {
+});
+static frameless_function_infos_strtr: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 3]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50368,8 +50368,8 @@ static mut frameless_function_infos_strtr: [zend_frameless_function_info; 3] = u
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_str_replace: [zend_frameless_function_info; 2] = unsafe {
+});
+static frameless_function_infos_str_replace: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 2]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50386,8 +50386,8 @@ static mut frameless_function_infos_str_replace: [zend_frameless_function_info; 
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_dechex: [zend_frameless_function_info; 2] = unsafe {
+});
+static frameless_function_infos_dechex: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 2]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50403,8 +50403,8 @@ static mut frameless_function_infos_dechex: [zend_frameless_function_info; 2] = 
             num_args: 0,
         },
     ]
-};
-static mut frameless_function_infos_is_numeric: [zend_frameless_function_info; 2] = unsafe {
+});
+static frameless_function_infos_is_numeric: php_zend_helpers::SyncStatic<[zend_frameless_function_info; 2]> = php_zend_helpers::SyncStatic(unsafe {
     [
         zend_frameless_function_info {
             handler: ::core::mem::transmute::<
@@ -50420,7 +50420,7 @@ static mut frameless_function_infos_is_numeric: [zend_frameless_function_info; 2
             num_args: 0,
         },
     ]
-};
+});
 pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"set_time_limit\0" as *const u8 as *const ::core::ffi::c_char,
@@ -50983,7 +50983,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_min
+            frameless_function_infos: &raw const frameless_function_infos_min as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -50995,7 +50995,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_max
+            frameless_function_infos: &raw const frameless_function_infos_max as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -51036,7 +51036,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_in_array
+            frameless_function_infos: &raw const frameless_function_infos_in_array as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53207,7 +53207,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_trim
+            frameless_function_infos: &raw const frameless_function_infos_trim as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53286,7 +53286,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_implode
+            frameless_function_infos: &raw const frameless_function_infos_implode as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53391,7 +53391,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: 0 as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_dirname
+            frameless_function_infos: &raw const frameless_function_infos_dirname as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53431,7 +53431,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_strstr
+            frameless_function_infos: &raw const frameless_function_infos_strstr as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53458,7 +53458,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_strpos
+            frameless_function_infos: &raw const frameless_function_infos_strpos as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53524,7 +53524,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_str_contains
+            frameless_function_infos: &raw const frameless_function_infos_str_contains as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53539,7 +53539,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_str_starts_with
+            frameless_function_infos: &raw const frameless_function_infos_str_starts_with as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53579,7 +53579,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_substr
+            frameless_function_infos: &raw const frameless_function_infos_substr as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53680,7 +53680,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_strtr
+            frameless_function_infos: &raw const frameless_function_infos_strtr as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -53772,7 +53772,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_str_replace
+            frameless_function_infos: &raw const frameless_function_infos_str_replace as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -56103,7 +56103,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_dechex
+            frameless_function_infos: &raw const frameless_function_infos_dechex as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
@@ -57183,7 +57183,7 @@ pub static ext_functions: php_zend_helpers::SyncStatic<[zend_function_entry; 543
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 27 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: &raw const frameless_function_infos_is_numeric
+            frameless_function_infos: &raw const frameless_function_infos_is_numeric as *const _
                 as *const zend_frameless_function_info,
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },

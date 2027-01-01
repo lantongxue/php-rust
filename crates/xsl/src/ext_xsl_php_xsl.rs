@@ -881,7 +881,7 @@ static mut xsl_object_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-static mut xsl_deps: [zend_module_dep; 3] = [
+static xsl_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"libxml\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -900,7 +900,7 @@ static mut xsl_deps: [zend_module_dep; 3] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut xsl_module_entry: zend_module_entry = {
     _zend_module_entry {

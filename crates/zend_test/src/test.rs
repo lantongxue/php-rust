@@ -8198,7 +8198,7 @@ unsafe fn zend_test_internal_dnf_arguments(
     (*__z_0).value.obj = __o as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-static mut dynamic_function_entries: [zend_function_entry; 2] = {
+static dynamic_function_entries: php_zend_helpers::SyncStatic<[zend_function_entry; 2]> = php_zend_helpers::SyncStatic({
     [
         _zend_function_entry {
             fname: b"zend_test_internal_dnf_arguments\0" as *const u8
@@ -8228,7 +8228,7 @@ static mut dynamic_function_entries: [zend_function_entry; 2] = {
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]
-};
+});
 unsafe fn register_dynamic_function_entries(
     mut module_type: ::core::ffi::c_int,
 ) {

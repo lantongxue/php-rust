@@ -1419,7 +1419,7 @@ unsafe fn _xmlreader_get_relaxNG(
     xmlKeepBlanksDefault(xml_old_blanks_parse);
     return sptr;
 }
-static mut xmlreader_deps: [zend_module_dep; 3] = [
+static xmlreader_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"dom\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1438,7 +1438,7 @@ static mut xmlreader_deps: [zend_module_dep; 3] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut xmlreader_module_entry: zend_module_entry = {
     _zend_module_entry {

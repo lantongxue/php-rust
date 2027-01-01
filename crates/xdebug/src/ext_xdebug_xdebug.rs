@@ -3694,7 +3694,7 @@ pub static mut extension_version_info: zend_extension_version_info = _zend_exten
     build_id: b"API420250925,NTS\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char,
 };
-pub static mut zend_extension_entry: zend_extension = {
+pub static zend_extension_entry: php_zend_helpers::SyncStatic<zend_extension> = php_zend_helpers::SyncStatic({
     _zend_extension {
         name: XDEBUG_NAME.as_ptr() as *mut ::core::ffi::c_char,
         version: XDEBUG_VERSION.as_ptr() as *mut ::core::ffi::c_char,
@@ -3732,7 +3732,7 @@ pub static mut zend_extension_entry: zend_extension = {
         handle: NULL,
         resource_number: -(1 as ::core::ffi::c_int),
     }
-};
+});
 pub const XDEBUG_MODE_OFF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_CONTROL_SOCKET_OFF: ::core::ffi::c_int = 1;
 pub const XDEBUG_CONTROL_SOCKET_DEFAULT: ::core::ffi::c_int = 2;

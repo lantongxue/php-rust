@@ -3622,7 +3622,7 @@ unsafe fn posix_addlimit(
     }
     return SUCCESS;
 }
-static mut limits: [limitlist; 12] = [
+static limits: php_zend_helpers::SyncStatic<[limitlist; 12]> = php_zend_helpers::SyncStatic([
     limitlist {
         limit: RLIMIT_CORE as ::core::ffi::c_int,
         name: b"core\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3671,7 +3671,7 @@ static mut limits: [limitlist; 12] = [
         limit: 0 as ::core::ffi::c_int,
         name: ::core::ptr::null::<::core::ffi::c_char>(),
     },
-];
+]);
 pub unsafe fn zif_posix_getrlimit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

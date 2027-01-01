@@ -10111,7 +10111,7 @@ pub unsafe fn zim_RedisCluster_exec(
         }
         fi = (*fi).next;
     }
-    cluster_multi_mbulk_resp(execute_data, return_value, c, redis_empty_ctx);
+    cluster_multi_mbulk_resp(execute_data, return_value, c, *redis_empty_ctx);
     cluster_free_queue(c);
     cluster_reset_multi(c);
 }
@@ -10219,9 +10219,9 @@ unsafe fn cluster_process_directed_response(
         cb
             .expect(
                 "non-null function pointer",
-            )(execute_data, return_value, c, redis_empty_ctx);
+            )(execute_data, return_value, c, *redis_empty_ctx);
     } else {
-        cluster_enqueue_response(c, slot, cb, redis_empty_ctx);
+        cluster_enqueue_response(c, slot, cb, *redis_empty_ctx);
         let mut __z: *mut zval = return_value;
         let mut __zv: *mut zval = if zval_get_type(&raw mut (*execute_data).This)
             as ::core::ffi::c_int == 8 as ::core::ffi::c_int
@@ -10636,7 +10636,7 @@ unsafe fn cluster_raw_cmd(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    cluster_variant_resp(execute_data, return_value, c, redis_empty_ctx);
+    cluster_variant_resp(execute_data, return_value, c, *redis_empty_ctx);
     redis_cmd_free(cmd);
 }
 unsafe fn cluster_kscan_cmd(
@@ -11229,9 +11229,9 @@ pub unsafe fn zim_RedisCluster_acl(
         cb
             .expect(
                 "non-null function pointer",
-            )(execute_data, return_value, c, redis_empty_ctx);
+            )(execute_data, return_value, c, *redis_empty_ctx);
     } else {
-        cluster_enqueue_response(c, (*cmd).slot, cb, redis_empty_ctx);
+        cluster_enqueue_response(c, (*cmd).slot, cb, *redis_empty_ctx);
     }
     redis_cmd_free(cmd);
 }
@@ -11780,7 +11780,7 @@ pub unsafe fn zim_RedisCluster_info(
         return;
     }
     if cluster_is_atomic(c) {
-        cluster_info_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_info_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
         cluster_enqueue_response(
             c,
@@ -11789,7 +11789,7 @@ pub unsafe fn zim_RedisCluster_info(
                 cluster_info_resp
                    ,
             ),
-            redis_empty_ctx,
+            *redis_empty_ctx,
         );
     }
     redis_cmd_free(cmd);
@@ -12047,9 +12047,9 @@ pub unsafe fn zim_RedisCluster_client(
         cb
             .expect(
                 "non-null function pointer",
-            )(execute_data, return_value, c, redis_empty_ctx);
+            )(execute_data, return_value, c, *redis_empty_ctx);
     } else {
-        cluster_enqueue_response(c, slot, cb, redis_empty_ctx);
+        cluster_enqueue_response(c, slot, cb, *redis_empty_ctx);
     }
     redis_cmd_free(cmd);
 }
@@ -12162,7 +12162,7 @@ pub unsafe fn zim_RedisCluster_script(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    cluster_variant_resp(execute_data, return_value, c, redis_empty_ctx);
+    cluster_variant_resp(execute_data, return_value, c, *redis_empty_ctx);
     redis_cmd_free(cmd);
     _efree(z_args as *mut ::core::ffi::c_void);
 }
@@ -12933,7 +12933,7 @@ pub unsafe fn zim_RedisCluster_ping(
     redis_cmd_free(cmd);
     if cluster_is_atomic(c) {
         if php_zend_type_core::ptr_is_present(arg.is_null()) {
-            cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_bulk_resp(execute_data, return_value, c, *redis_empty_ctx);
         } else {
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
             return;
@@ -12947,7 +12947,7 @@ pub unsafe fn zim_RedisCluster_ping(
                     cluster_bulk_resp
                        ,
                 ),
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         } else {
             cluster_enqueue_response(
@@ -12957,7 +12957,7 @@ pub unsafe fn zim_RedisCluster_ping(
                     cluster_variant_resp
                        ,
                 ),
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         let mut __z_1: *mut zval = return_value;
@@ -13956,7 +13956,7 @@ pub unsafe fn zim_RedisCluster_echo(
         return;
     }
     if cluster_is_atomic(c) {
-        cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_bulk_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
         cluster_enqueue_response(
             c,
@@ -13965,7 +13965,7 @@ pub unsafe fn zim_RedisCluster_echo(
                 cluster_bulk_resp
                    ,
             ),
-            redis_empty_ctx,
+            *redis_empty_ctx,
         );
     }
     redis_cmd_free(cmd);
@@ -14190,7 +14190,7 @@ pub unsafe fn zim_RedisCluster_rawcommand(
         return;
     }
     if cluster_is_atomic(c) {
-        cluster_variant_raw_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_variant_raw_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
         cluster_enqueue_response(
             c,
@@ -14199,7 +14199,7 @@ pub unsafe fn zim_RedisCluster_rawcommand(
                 cluster_variant_raw_resp
                    ,
             ),
-            redis_empty_ctx,
+            *redis_empty_ctx,
         );
     }
     redis_cmd_free(cmd);

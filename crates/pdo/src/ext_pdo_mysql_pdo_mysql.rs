@@ -1420,7 +1420,7 @@ unsafe fn zm_globals_ctor_pdo_mysql(
 ) {
     (*pdo_mysql_globals_0).default_socket = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-static mut pdo_mysql_deps: [zend_module_dep; 3] = [
+static pdo_mysql_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1439,7 +1439,7 @@ static mut pdo_mysql_deps: [zend_module_dep; 3] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut pdo_mysql_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {

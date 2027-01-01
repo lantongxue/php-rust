@@ -450,7 +450,7 @@ pub static mut dblib_globals: zend_dblib_globals = _zend_dblib_globals {
 };
 static mut PdoDblib_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
-static mut pdo_dblib_deps: [zend_module_dep; 2] = [
+static pdo_dblib_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"pdo\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -463,7 +463,7 @@ static mut pdo_dblib_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut pdo_dblib_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {

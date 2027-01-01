@@ -7566,7 +7566,7 @@ pub unsafe fn request_startup() {
         // xdebug_zend_startup (it would zend_startup_module
         // a second registration). statement_handler and
         // op_array_ctor stay wired.
-        let mut xdebug_ext = xdebug::zend_extension_entry;
+        let mut xdebug_ext = *xdebug::zend_extension_entry;
         xdebug_ext.startup = None;
         xdebug_ext.shutdown = None;
         ze::zend_register_extension(

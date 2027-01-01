@@ -6550,7 +6550,7 @@ pub unsafe fn zend_observer_error_notify(
     mut error_lineno: uint32_t,
     mut message: *mut zend_string,
 ) {
-    if zend_observer_errors_observed {
+    if *zend_observer_errors_observed {
         _zend_observer_error_notify(type_0, error_filename, error_lineno, message);
     }
 }

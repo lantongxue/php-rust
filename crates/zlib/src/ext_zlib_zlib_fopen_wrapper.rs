@@ -644,7 +644,7 @@ unsafe fn rust_gzip_set_option(
 }
 
 #[cfg(unix)]
-static mut RUST_GZIP_OPS: php_stream_ops = _php_stream_ops {
+static RUST_GZIP_OPS: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic(_php_stream_ops {
     write: Some(rust_gzip_write),
     read: Some(rust_gzip_read),
     close: Some(rust_gzip_close),
@@ -654,7 +654,7 @@ static mut RUST_GZIP_OPS: php_stream_ops = _php_stream_ops {
     cast: None,
     stat: None,
     set_option: Some(rust_gzip_set_option),
-};
+});
 
 /// The caller retains ownership of fd on fallback. On success the stream owns
 /// it; a failed PHP allocation returns it to the legacy backend.
@@ -684,7 +684,7 @@ unsafe fn try_open_rust_gzip(
         inner,
     }));
     let stream = {
-        _php_stream_alloc(&raw const RUST_GZIP_OPS, state.cast(), ::core::ptr::null(), mode)
+        _php_stream_alloc(&raw const RUST_GZIP_OPS as *const _, state.cast(), ::core::ptr::null(), mode)
     };
     if php_zend_type_core::ptr_is_absent(stream.is_null()) {
         let state = { Box::from_raw(state) };

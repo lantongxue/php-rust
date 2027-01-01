@@ -1010,14 +1010,14 @@ pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 pub static mut snmp_globals: zend_snmp_globals = _zend_snmp_globals {
     valueretrieval: 0,
 };
-static mut objid_mib: [oid; 6] = [
+static objid_mib: php_zend_helpers::SyncStatic<[oid; 6]> = php_zend_helpers::SyncStatic([
     1 as ::core::ffi::c_int as oid,
     3 as ::core::ffi::c_int as oid,
     6 as ::core::ffi::c_int as oid,
     1 as ::core::ffi::c_int as oid,
     2 as ::core::ffi::c_int as oid,
     1 as ::core::ffi::c_int as oid,
-];
+]);
 static mut php_snmp_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -6836,7 +6836,7 @@ pub unsafe fn zm_info_snmp(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-static mut snmp_module_deps: [zend_module_dep; 2] = [
+static snmp_module_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"spl\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6849,7 +6849,7 @@ static mut snmp_module_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut snmp_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {

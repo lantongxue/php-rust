@@ -1757,7 +1757,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 37]> =
             modifiable: 0 as uint8_t,
         },
     ]);
-static mut redis_deps: [zend_module_dep; 5] = [
+static redis_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 5]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"igbinary\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1788,7 +1788,7 @@ static mut redis_deps: [zend_module_dep; 5] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 pub static mut redis_globals: zend_redis_globals = _zend_redis_globals {
     salt: [0; 65],
 };
@@ -4587,7 +4587,7 @@ pub unsafe fn zim_Redis_multi(
                     (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as usize)
                         .wrapping_sub(1 as usize) as ::core::ffi::c_int,
                 );
-                redis_save_callback(redis_sock, None, redis_empty_ctx);
+                redis_save_callback(redis_sock, None, *redis_empty_ctx);
                 (*redis_sock).mode = ((*redis_sock).mode as ::core::ffi::c_int | MULTI)
                     as ::core::ffi::c_short;
             } else {
@@ -4816,7 +4816,7 @@ pub unsafe fn zim_Redis_exec(
                 (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
                     .wrapping_sub(1 as usize) as ::core::ffi::c_int,
             );
-            redis_save_callback(redis_sock, None, redis_empty_ctx);
+            redis_save_callback(redis_sock, None, *redis_empty_ctx);
             (*redis_sock).mode = ((*redis_sock).mode as ::core::ffi::c_int & !MULTI)
                 as ::core::ffi::c_short;
             let mut __z: *mut zval = return_value;

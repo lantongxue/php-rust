@@ -1503,7 +1503,7 @@ pub static mut soap_globals: zend_soap_globals = _zend_soap_globals {
 };
 static mut old_error_handler: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 
-static mut soap_deps: [zend_module_dep; 4] = [
+static soap_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 4]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"date\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -1528,7 +1528,7 @@ static mut soap_deps: [zend_module_dep; 4] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut soap_module_entry: zend_module_entry = {
     _zend_module_entry {

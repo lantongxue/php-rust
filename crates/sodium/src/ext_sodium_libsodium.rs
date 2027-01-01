@@ -976,7 +976,7 @@ unsafe fn zend_string_checked_alloc(
         as ::core::ffi::c_char;
     return zs;
 }
-static mut sodium_deps: [zend_module_dep; 2] = [
+static sodium_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"standard\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -989,7 +989,7 @@ static mut sodium_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut sodium_module_entry: zend_module_entry = {
     _zend_module_entry {

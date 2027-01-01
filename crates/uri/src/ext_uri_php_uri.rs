@@ -698,7 +698,7 @@ static mut object_handlers_whatwg_uri: zend_object_handlers = _zend_object_handl
     compare: None,
     get_properties_for: None,
 };
-static mut uri_deps: [zend_module_dep; 2] = [
+static uri_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"lexbor\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -711,7 +711,7 @@ static mut uri_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 static mut uri_parsers: zend_array = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,

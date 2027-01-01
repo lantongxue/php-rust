@@ -3689,7 +3689,7 @@ pub unsafe fn zm_deactivate_spl(
     }
     return SUCCESS;
 }
-static mut spl_deps: [zend_module_dep; 2] = [
+static spl_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"json\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3702,7 +3702,7 @@ static mut spl_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut spl_module_entry: zend_module_entry = {
     _zend_module_entry {

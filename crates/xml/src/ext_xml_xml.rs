@@ -985,7 +985,7 @@ static mut xml_parser_object_handlers: zend_object_handlers = _zend_object_handl
     compare: None,
     get_properties_for: None,
 };
-static mut xml_deps: [zend_module_dep; 2] = [
+static xml_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"libxml\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -998,7 +998,7 @@ static mut xml_deps: [zend_module_dep; 2] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut xml_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
@@ -1041,7 +1041,7 @@ pub static mut xml_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut xml_encodings: [xml_encoding; 4] = {
+static xml_encodings: php_zend_helpers::SyncStatic<[xml_encoding; 4]> = php_zend_helpers::SyncStatic({
     [
         xml_encoding {
             name: b"ISO-8859-1\0" as *const u8 as *const ::core::ffi::c_char
@@ -1078,7 +1078,7 @@ static mut xml_encodings: [xml_encoding; 4] = {
             encoding_function: None,
         },
     ]
-};
+});
 static mut php_xml_mem_hdlrs: XML_Memory_Handling_Suite = XML_Memory_Handling_Suite {
     malloc_fcn: None,
     realloc_fcn: None,

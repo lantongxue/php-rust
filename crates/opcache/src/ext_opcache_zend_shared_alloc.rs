@@ -232,11 +232,11 @@ static mut handler_table: [zend_shared_memory_handler_entry; 4] = {
         },
         _handler_entry {
             name: b"shm\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: &raw const zend_alloc_shm_handlers,
+            handler: &raw const zend_alloc_shm_handlers as *const _,
         },
         _handler_entry {
             name: b"posix\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: &raw const zend_alloc_posix_handlers,
+            handler: &raw const zend_alloc_posix_handlers as *const _,
         },
         _handler_entry {
             name: ::core::ptr::null::<::core::ffi::c_char>(),

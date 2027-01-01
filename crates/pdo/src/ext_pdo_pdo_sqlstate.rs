@@ -194,7 +194,7 @@ static mut err_hash: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-static mut err_initializer: [pdo_sqlstate_info; 266] = unsafe {
+static err_initializer: php_zend_helpers::SyncStatic<[pdo_sqlstate_info; 266]> = php_zend_helpers::SyncStatic(unsafe {
     [
         pdo_sqlstate_info {
             state: { const __S: &[u8; 5] = b"00000"; let mut __a = [0 as ::core::ffi::c_char; 5]; let mut __i = 0usize; while __i < 5 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a },
@@ -1306,7 +1306,7 @@ static mut err_initializer: [pdo_sqlstate_info; 266] = unsafe {
             desc: b"Index corrupted\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ]
-};
+});
 pub unsafe fn pdo_sqlstate_fini_error_table() {
     zend_hash_destroy(&raw mut err_hash);
 }

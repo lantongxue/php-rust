@@ -288,17 +288,17 @@ unsafe fn state_set_local_prefix(
     (*state).current_local_prefix = trimmed_prefix;
     return true_0 != 0;
 }
-pub static mut mapping_type_as_string: [*const ::core::ffi::c_char; 5] = [
+pub static mapping_type_as_string: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 5]> = php_zend_helpers::SyncStatic([
     b"unknown\0" as *const u8 as *const ::core::ffi::c_char,
     b"directory\0" as *const u8 as *const ::core::ffi::c_char,
     b"file\0" as *const u8 as *const ::core::ffi::c_char,
     b"line-range\0" as *const u8 as *const ::core::ffi::c_char,
     b"skip\0" as *const u8 as *const ::core::ffi::c_char,
-];
-pub static mut element_name_as_string: [*const ::core::ffi::c_char; 2] = [
+]);
+pub static element_name_as_string: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 2]> = php_zend_helpers::SyncStatic([
     b"Remote\0" as *const u8 as *const ::core::ffi::c_char,
     b"Local\0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 unsafe fn has_no_separator(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,

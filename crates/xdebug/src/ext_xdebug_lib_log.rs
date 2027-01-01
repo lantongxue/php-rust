@@ -508,7 +508,7 @@ pub unsafe fn xdebug_lib_docs_base() -> *mut ::core::ffi::c_char {
     return b"https://xdebug.org/docs/\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char;
 }
-pub static mut xdebug_level_msg_prefix: [*const ::core::ffi::c_char; 11] = [
+pub static xdebug_level_msg_prefix: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 11]> = php_zend_helpers::SyncStatic([
     b"C\0" as *const u8 as *const ::core::ffi::c_char,
     b"E\0" as *const u8 as *const ::core::ffi::c_char,
     b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -520,8 +520,8 @@ pub static mut xdebug_level_msg_prefix: [*const ::core::ffi::c_char; 11] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"D\0" as *const u8 as *const ::core::ffi::c_char,
-];
-pub static mut xdebug_log_prefix: [*const ::core::ffi::c_char; 11] = [
+]);
+pub static xdebug_log_prefix: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 11]> = php_zend_helpers::SyncStatic([
     b"CRIT:\0" as *const u8 as *const ::core::ffi::c_char,
     b"ERR: \0" as *const u8 as *const ::core::ffi::c_char,
     b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -533,8 +533,8 @@ pub static mut xdebug_log_prefix: [*const ::core::ffi::c_char; 11] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"DEBUG: \0" as *const u8 as *const ::core::ffi::c_char,
-];
-pub static mut xdebug_log_prefix_emoji: [*const ::core::ffi::c_char; 11] = [
+]);
+pub static xdebug_log_prefix_emoji: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 11]> = php_zend_helpers::SyncStatic([
     b"\xE2\x98\xA0\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xF0\x9F\x9B\x91 \0" as *const u8 as *const ::core::ffi::c_char,
     b"\0" as *const u8 as *const ::core::ffi::c_char,
@@ -546,8 +546,8 @@ pub static mut xdebug_log_prefix_emoji: [*const ::core::ffi::c_char; 11] = [
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"\0" as *const u8 as *const ::core::ffi::c_char,
     b"\xE2\x80\xA2 \0" as *const u8 as *const ::core::ffi::c_char,
-];
-pub static mut xdebug_channel_msg_prefix: [*const ::core::ffi::c_char; 9] = [
+]);
+pub static xdebug_channel_msg_prefix: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 9]> = php_zend_helpers::SyncStatic([
     b"CFG-\0" as *const u8 as *const ::core::ffi::c_char,
     b"LOG-\0" as *const u8 as *const ::core::ffi::c_char,
     b"DBG-\0" as *const u8 as *const ::core::ffi::c_char,
@@ -557,8 +557,8 @@ pub static mut xdebug_channel_msg_prefix: [*const ::core::ffi::c_char; 9] = [
     b"COV-\0" as *const u8 as *const ::core::ffi::c_char,
     b"BASE-\0" as *const u8 as *const ::core::ffi::c_char,
     b"PATHMAP-\0" as *const u8 as *const ::core::ffi::c_char,
-];
-pub static mut xdebug_channel_name: [*const ::core::ffi::c_char; 9] = [
+]);
+pub static xdebug_channel_name: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 9]> = php_zend_helpers::SyncStatic([
     b"[Config] \0" as *const u8 as *const ::core::ffi::c_char,
     b"[Log Files] \0" as *const u8 as *const ::core::ffi::c_char,
     b"[Step Debug] \0" as *const u8 as *const ::core::ffi::c_char,
@@ -568,7 +568,7 @@ pub static mut xdebug_channel_name: [*const ::core::ffi::c_char; 9] = [
     b"[Coverage] \0" as *const u8 as *const ::core::ffi::c_char,
     b"[Base] \0" as *const u8 as *const ::core::ffi::c_char,
     b"[Path Mapping] \0" as *const u8 as *const ::core::ffi::c_char,
-];
+]);
 #[inline]
 unsafe fn xdebug_internal_log(
     mut channel: ::core::ffi::c_int,

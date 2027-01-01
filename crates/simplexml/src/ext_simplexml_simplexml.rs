@@ -5432,7 +5432,7 @@ pub unsafe fn zif_simplexml_import_dom(
         (*return_value).u1.type_info = IS_NULL as uint32_t;
     };
 }
-static mut simplexml_deps: [zend_module_dep; 3] = [
+static simplexml_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"libxml\0" as *const u8 as *const ::core::ffi::c_char,
         rel: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -5451,7 +5451,7 @@ static mut simplexml_deps: [zend_module_dep; 3] = [
         version: ::core::ptr::null::<::core::ffi::c_char>(),
         type_0: 0 as ::core::ffi::c_uchar,
     },
-];
+]);
 #[no_mangle]
 pub static mut simplexml_module_entry: zend_module_entry = {
     _zend_module_entry {

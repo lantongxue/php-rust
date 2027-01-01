@@ -856,12 +856,12 @@ pub const SCORE_DECODE_DOUBLE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const REDIS_CALLBACKS_INIT_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const REDIS_CALLBACKS_MAX_DOUBLE: ::core::ffi::c_int = 32768 as ::core::ffi::c_int;
 pub const REDIS_CALLBACKS_ADD_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-pub static mut redis_empty_ctx: RedisCmdCtx = RedisCmdCtx {
+pub static redis_empty_ctx: php_zend_helpers::SyncStatic<RedisCmdCtx> = php_zend_helpers::SyncStatic(RedisCmdCtx {
     c2rust_unnamed: C2RustUnnamed_15 {
         ptr: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     },
     dtor: None,
-};
+});
 unsafe fn redis_sock_get_connection_pool(
     mut redis_sock: *const RedisSock,
 ) -> *mut ConnectionPool {
@@ -1422,7 +1422,7 @@ pub unsafe fn redis_pubsub_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         4 => {
@@ -1431,7 +1431,7 @@ pub unsafe fn redis_pubsub_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         7 => {
@@ -1440,7 +1440,7 @@ pub unsafe fn redis_pubsub_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         _ => {
@@ -3125,7 +3125,7 @@ pub unsafe fn redis_zadd_response(
     return cb
         .expect(
             "non-null function pointer",
-        )(execute_data, return_value, redis_sock, z_tab, redis_empty_ctx);
+        )(execute_data, return_value, redis_sock, z_tab, *redis_empty_ctx);
 }
 pub unsafe fn redis_increx_response(
     mut execute_data: *mut zend_execute_data,
@@ -3151,7 +3151,7 @@ pub unsafe fn redis_increx_response(
     return cb
         .expect(
             "non-null function pointer",
-        )(execute_data, return_value, redis_sock, z_tab, redis_empty_ctx);
+        )(execute_data, return_value, redis_sock, z_tab, *redis_empty_ctx);
 }
 pub unsafe fn redis_zrandmember_response(
     mut execute_data: *mut zend_execute_data,
@@ -3167,7 +3167,7 @@ pub unsafe fn redis_zrandmember_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         16 => {
@@ -3176,7 +3176,7 @@ pub unsafe fn redis_zrandmember_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         17 => {
@@ -3185,7 +3185,7 @@ pub unsafe fn redis_zrandmember_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         _ => {
@@ -3208,7 +3208,7 @@ pub unsafe fn redis_zdiff_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     } else if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_WITHSCORES as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -3218,7 +3218,7 @@ pub unsafe fn redis_zdiff_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     } else {
         unreachable!();
@@ -3239,7 +3239,7 @@ pub unsafe fn redis_set_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     } else if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_STRING as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -3249,7 +3249,7 @@ pub unsafe fn redis_set_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     } else {
         unreachable!();
@@ -3269,7 +3269,7 @@ pub unsafe fn redis_hrandfield_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         16 => {
@@ -3278,7 +3278,7 @@ pub unsafe fn redis_hrandfield_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         18 => {
@@ -3287,7 +3287,7 @@ pub unsafe fn redis_hrandfield_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         _ => {
@@ -3310,7 +3310,7 @@ pub unsafe fn redis_pop_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     } else if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_COUNT as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -3320,7 +3320,7 @@ pub unsafe fn redis_pop_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     } else {
         unreachable!();
@@ -3341,7 +3341,7 @@ pub unsafe fn redis_object_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     } else {
         return redis_string_response(
@@ -3349,7 +3349,7 @@ pub unsafe fn redis_object_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     };
 }
@@ -3368,7 +3368,7 @@ pub unsafe fn redis_himport_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     } else {
         return redis_boolean_response(
@@ -3376,7 +3376,7 @@ pub unsafe fn redis_himport_response(
             return_value,
             redis_sock,
             z_tab,
-            redis_empty_ctx,
+            *redis_empty_ctx,
         )
     };
 }
@@ -4530,7 +4530,7 @@ pub unsafe fn redis_select_response(
         return_value,
         redis_sock,
         z_tab,
-        redis_empty_ctx,
+        *redis_empty_ctx,
     ) < 0 as ::core::ffi::c_int
     {
         return FAILURE as ::core::ffi::c_int;
@@ -4587,7 +4587,7 @@ pub unsafe fn redis_boolean_response(
         return_value,
         redis_sock,
         z_tab,
-        redis_empty_ctx,
+        *redis_empty_ctx,
         None,
     );
 }
@@ -5579,7 +5579,7 @@ pub unsafe fn redis_client_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         12 => {
@@ -5588,7 +5588,7 @@ pub unsafe fn redis_client_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         1 => {
@@ -5597,7 +5597,7 @@ pub unsafe fn redis_client_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         3 => {
@@ -5606,7 +5606,7 @@ pub unsafe fn redis_client_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         2 => {
@@ -5615,7 +5615,7 @@ pub unsafe fn redis_client_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         13 => {
@@ -5624,7 +5624,7 @@ pub unsafe fn redis_client_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         _ => {
@@ -5883,7 +5883,7 @@ pub unsafe fn redis_function_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         2 => {
@@ -5892,7 +5892,7 @@ pub unsafe fn redis_function_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         15 => {
@@ -5901,7 +5901,7 @@ pub unsafe fn redis_function_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         _ => {
@@ -5966,7 +5966,7 @@ pub unsafe fn redis_command_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         3 => {
@@ -5975,7 +5975,7 @@ pub unsafe fn redis_command_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         5 => {
@@ -5984,7 +5984,7 @@ pub unsafe fn redis_command_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         8 => {
@@ -5993,7 +5993,7 @@ pub unsafe fn redis_command_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         _ => {
@@ -7104,7 +7104,7 @@ pub unsafe fn redis_acl_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         1 => {
@@ -7113,7 +7113,7 @@ pub unsafe fn redis_acl_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         2 => {
@@ -7122,7 +7122,7 @@ pub unsafe fn redis_acl_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         3 => {
@@ -7131,7 +7131,7 @@ pub unsafe fn redis_acl_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         9 => {
@@ -7140,7 +7140,7 @@ pub unsafe fn redis_acl_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         10 => {
@@ -7149,7 +7149,7 @@ pub unsafe fn redis_acl_response(
                 return_value,
                 redis_sock,
                 z_tab,
-                redis_empty_ctx,
+                *redis_empty_ctx,
             );
         }
         _ => {

@@ -4678,13 +4678,13 @@ pub unsafe fn cluster_hrandfield_resp(
 ) {
     match ctx.c2rust_unnamed.mode as ::core::ffi::c_uint {
         2 => {
-            cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_bulk_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         16 => {
-            cluster_mbulk_raw_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_mbulk_raw_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         18 => {
-            cluster_mbulk_zipdbl_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_mbulk_zipdbl_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         _ => {
             unreachable!();
@@ -4700,11 +4700,11 @@ pub unsafe fn cluster_pop_resp(
     if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_bulk_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_COUNT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_mbulk_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_mbulk_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
         unreachable!();
     };
@@ -4848,11 +4848,11 @@ pub unsafe fn cluster_zdiff_resp(
     if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_mbulk_raw_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_mbulk_raw_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_WITHSCORES as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_mbulk_zipdbl_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_mbulk_zipdbl_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
         unreachable!();
     };
@@ -4866,9 +4866,9 @@ pub unsafe fn cluster_zadd_resp(
     if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_long_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_long_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
-        cluster_dbl_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_dbl_resp(execute_data, return_value, c, *redis_empty_ctx);
     };
 }
 pub unsafe fn cluster_increx_resp(
@@ -4880,9 +4880,9 @@ pub unsafe fn cluster_increx_resp(
     if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_variant_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_variant_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
-        cluster_mbulk_dbl_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_mbulk_dbl_resp(execute_data, return_value, c, *redis_empty_ctx);
     };
 }
 pub unsafe fn cluster_zrandmember_resp(
@@ -4893,13 +4893,13 @@ pub unsafe fn cluster_zrandmember_resp(
 ) {
     match ctx.c2rust_unnamed.mode as ::core::ffi::c_uint {
         2 => {
-            cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_bulk_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         16 => {
-            cluster_mbulk_raw_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_mbulk_raw_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         17 => {
-            cluster_mbulk_zipdbl_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_mbulk_zipdbl_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         _ => {
             unreachable!();
@@ -4915,11 +4915,11 @@ pub unsafe fn cluster_randmember_resp(
     if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_bulk_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_COUNT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_mbulk_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_mbulk_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
         unreachable!();
     };
@@ -4933,9 +4933,9 @@ pub unsafe fn cluster_object_resp(
     if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_LONG as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_long_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_long_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
-        cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_bulk_resp(execute_data, return_value, c, *redis_empty_ctx);
     };
 }
 pub unsafe fn cluster_himport_resp(
@@ -4947,9 +4947,9 @@ pub unsafe fn cluster_himport_resp(
     if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_LONG as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_long_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_long_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
-        cluster_bool_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_bool_resp(execute_data, return_value, c, *redis_empty_ctx);
     };
 }
 pub unsafe fn cluster_set_resp(
@@ -4961,9 +4961,9 @@ pub unsafe fn cluster_set_resp(
     if ctx.c2rust_unnamed.mode as ::core::ffi::c_uint
         == REDIS_CTX_DEFAULT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        cluster_bool_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_bool_resp(execute_data, return_value, c, *redis_empty_ctx);
     } else {
-        cluster_bulk_resp(execute_data, return_value, c, redis_empty_ctx);
+        cluster_bulk_resp(execute_data, return_value, c, *redis_empty_ctx);
     };
 }
 pub unsafe fn cluster_1_resp(
@@ -5872,16 +5872,16 @@ pub unsafe extern "C" fn cluster_scan_resp(
     }
     match type_0 as ::core::ffi::c_uint {
         0 => {
-            cluster_mbulk_raw_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_mbulk_raw_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         1 => {
-            cluster_mbulk_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_mbulk_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         2 => {
-            cluster_mbulk_zipstr_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_mbulk_zipstr_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         3 => {
-            cluster_mbulk_zipdbl_resp(execute_data, return_value, c, redis_empty_ctx);
+            cluster_mbulk_zipdbl_resp(execute_data, return_value, c, *redis_empty_ctx);
         }
         _ => return FAILURE as ::core::ffi::c_int,
     }
@@ -6928,7 +6928,7 @@ pub unsafe fn cluster_zval_mbulk_resp(
     if cb
         .expect(
             "non-null function pointer",
-        )((*c).cmd_sock, z_ret, (*c).reply_len, redis_empty_ctx)
+        )((*c).cmd_sock, z_ret, (*c).reply_len, *redis_empty_ctx)
         == FAILURE as ::core::ffi::c_int
     {
         zval_ptr_dtor_nogc(z_ret as *mut zval);
@@ -7034,7 +7034,7 @@ pub unsafe fn cluster_mbulk_mget_resp(
     let fail: ::core::ffi::c_short = ((*c).reply_type as ::core::ffi::c_int
         != TYPE_MULTIBULK as ::core::ffi::c_int
         || (*c).reply_len == -(1 as ::core::ffi::c_int) as ::core::ffi::c_longlong
-        || mbulk_resp_loop((*c).cmd_sock, z_multi, (*c).reply_len, redis_empty_ctx)
+        || mbulk_resp_loop((*c).cmd_sock, z_multi, (*c).reply_len, *redis_empty_ctx)
             == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_short;
     if php_zend_type_core::value_is_nonzero(fail) {
@@ -7259,7 +7259,7 @@ pub unsafe fn cluster_mbulk_raw_resp(
             mbulk_resp_loop_raw
                ,
         ),
-        redis_empty_ctx,
+        *redis_empty_ctx,
     );
 }
 pub unsafe fn cluster_mbulk_resp(
@@ -7277,7 +7277,7 @@ pub unsafe fn cluster_mbulk_resp(
             mbulk_resp_loop
                ,
         ),
-        redis_empty_ctx,
+        *redis_empty_ctx,
     );
 }
 pub unsafe fn cluster_mbulk_zipstr_resp(
@@ -7295,7 +7295,7 @@ pub unsafe fn cluster_mbulk_zipstr_resp(
             mbulk_resp_loop_zipstr
                ,
         ),
-        redis_empty_ctx,
+        *redis_empty_ctx,
     );
 }
 pub unsafe fn cluster_mbulk_zipdbl_resp(
@@ -7313,7 +7313,7 @@ pub unsafe fn cluster_mbulk_zipdbl_resp(
             mbulk_resp_loop_zipdbl
                ,
         ),
-        redis_empty_ctx,
+        *redis_empty_ctx,
     );
 }
 pub unsafe fn cluster_mbulk_dbl_resp(
