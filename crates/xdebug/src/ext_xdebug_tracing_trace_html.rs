@@ -286,11 +286,12 @@ pub type xdebug_trace_html_context = _xdebug_trace_html_context;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
 pub const XFUNC_EVAL: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
-pub unsafe fn xdebug_trace_html_init(
+pub fn xdebug_trace_html_init(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp_html_context: *mut xdebug_trace_html_context = ::core::ptr::null_mut::<
         xdebug_trace_html_context,
     >();
@@ -307,18 +308,22 @@ pub unsafe fn xdebug_trace_html_init(
         return NULL;
     }
     return tmp_html_context as *mut ::core::ffi::c_void;
+    }
 }
-pub unsafe fn xdebug_trace_html_deinit(mut ctxt: *mut ::core::ffi::c_void) {
+pub fn xdebug_trace_html_deinit(mut ctxt: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut context: *mut xdebug_trace_html_context = ctxt
         as *mut xdebug_trace_html_context;
     xdebug_file_close((*context).trace_file);
     xdebug_file_dtor((*context).trace_file);
     (*context).trace_file = ::core::ptr::null_mut::<xdebug_file>();
     free(context as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_trace_html_write_header(
+pub fn xdebug_trace_html_write_header(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut context: *mut xdebug_trace_html_context = ctxt
         as *mut xdebug_trace_html_context;
     xdebug_file_printf(
@@ -340,10 +345,12 @@ pub unsafe fn xdebug_trace_html_write_header(
             as *const ::core::ffi::c_char,
     );
     xdebug_file_flush((*context).trace_file);
+    }
 }
-pub unsafe fn xdebug_trace_html_write_footer(
+pub fn xdebug_trace_html_write_footer(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut context: *mut xdebug_trace_html_context = ctxt
         as *mut xdebug_trace_html_context;
     xdebug_file_printf(
@@ -351,18 +358,22 @@ pub unsafe fn xdebug_trace_html_write_footer(
         b"</table>\n\0" as *const u8 as *const ::core::ffi::c_char,
     );
     xdebug_file_flush((*context).trace_file);
+    }
 }
-pub unsafe fn xdebug_trace_html_get_filename(
+pub fn xdebug_trace_html_get_filename(
     mut ctxt: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut context: *mut xdebug_trace_html_context = ctxt
         as *mut xdebug_trace_html_context;
     return (*(*context).trace_file).name;
+    }
 }
-pub unsafe fn xdebug_trace_html_function_entry(
+pub fn xdebug_trace_html_function_entry(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut context: *mut xdebug_trace_html_context = ctxt
         as *mut xdebug_trace_html_context;
     let mut tmp_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -483,6 +494,7 @@ pub unsafe fn xdebug_trace_html_function_entry(
     );
     xdebug_file_flush((*context).trace_file);
     free(str.d as *mut ::core::ffi::c_void);
+    }
 }
 pub static xdebug_trace_handler_html: php_zend_helpers::SyncCell<xdebug_trace_handler_t> = php_zend_helpers::SyncCell::new({
     xdebug_trace_handler_t {

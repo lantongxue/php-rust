@@ -411,12 +411,13 @@ unsafe fn compute_inclusive_value(
     }
     return value;
 }
-pub unsafe fn xdebug_trace_flamegraph_init(
+pub fn xdebug_trace_flamegraph_init(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut mode: ::core::ffi::c_int,
     mut options: ::core::ffi::c_long,
 ) -> *mut xdebug_trace_flamegraph_context {
+    unsafe {
     let mut tmp_flamegraph_context: *mut xdebug_trace_flamegraph_context = ::core::ptr::null_mut::<
         xdebug_trace_flamegraph_context,
     >();
@@ -441,34 +442,40 @@ pub unsafe fn xdebug_trace_flamegraph_init(
         >(Some(fg_function_dtor)),
     );
     return tmp_flamegraph_context;
+    }
 }
-pub unsafe fn xdebug_trace_flamegraph_init_cost(
+pub fn xdebug_trace_flamegraph_init_cost(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return xdebug_trace_flamegraph_init(
         fname,
         script_filename,
         XDEBUG_TRACE_OPTION_FLAMEGRAPH_COST,
         options,
     ) as *mut ::core::ffi::c_void;
+    }
 }
-pub unsafe fn xdebug_trace_flamegraph_init_mem(
+pub fn xdebug_trace_flamegraph_init_mem(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     return xdebug_trace_flamegraph_init(
         fname,
         script_filename,
         XDEBUG_TRACE_OPTION_FLAMEGRAPH_MEM,
         options,
     ) as *mut ::core::ffi::c_void;
+    }
 }
-pub unsafe fn xdebug_trace_flamegraph_deinit(
+pub fn xdebug_trace_flamegraph_deinit(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut context: *mut xdebug_trace_flamegraph_context = ctxt
         as *mut xdebug_trace_flamegraph_context;
     xdebug_file_close((*context).trace_file);
@@ -479,18 +486,22 @@ pub unsafe fn xdebug_trace_flamegraph_deinit(
         (*context).functions = ::core::ptr::null_mut::<xdebug_hash>();
     }
     free(context as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_trace_flamegraph_get_filename(
+pub fn xdebug_trace_flamegraph_get_filename(
     mut ctxt: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut context: *mut xdebug_trace_flamegraph_context = ctxt
         as *mut xdebug_trace_flamegraph_context;
     return (*(*context).trace_file).name;
+    }
 }
-pub unsafe fn xdebug_trace_flamegraph_function_entry(
+pub fn xdebug_trace_flamegraph_function_entry(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut context: *mut xdebug_trace_flamegraph_context = ctxt
         as *mut xdebug_trace_flamegraph_context;
     let mut parent_fse: *mut function_stack_entry = ::core::ptr::null_mut::<
@@ -530,11 +541,13 @@ pub unsafe fn xdebug_trace_flamegraph_function_entry(
     (*function).prefix = prefix;
     fg_function_add(context, (*fse).function_nr as ::core::ffi::c_int, function);
     free(tmp_name as *mut ::core::ffi::c_void);
+    }
 }
-pub unsafe fn xdebug_trace_flamegraph_function_exit(
+pub fn xdebug_trace_flamegraph_function_exit(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
 ) {
+    unsafe {
     let mut context: *mut xdebug_trace_flamegraph_context = ctxt
         as *mut xdebug_trace_flamegraph_context;
     let mut function: *mut flamegraph_function = ::core::ptr::null_mut::<
@@ -584,6 +597,7 @@ pub unsafe fn xdebug_trace_flamegraph_function_exit(
         str.d,
     );
     free(str.d as *mut ::core::ffi::c_void);
+    }
 }
 pub static xdebug_trace_handler_flamegraph_cost: php_zend_helpers::SyncCell<xdebug_trace_handler_t> = php_zend_helpers::SyncCell::new({
     xdebug_trace_handler_t {

@@ -454,11 +454,12 @@ unsafe fn xdebug_select_trace_handler(
     }
     return tmp;
 }
-pub unsafe fn xdebug_trace_open_file(
+pub fn xdebug_trace_open_file(
     mut requested_filename: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
 ) -> *mut xdebug_file {
+    unsafe {
     let mut file: *mut xdebug_file = xdebug_file_ctor();
     let mut filename_to_use: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -520,6 +521,7 @@ pub unsafe fn xdebug_trace_open_file(
     }
     free(filename_to_use as *mut ::core::ffi::c_void);
     return file;
+    }
 }
 unsafe fn xdebug_start_trace(
     mut fname: *mut ::core::ffi::c_char,
@@ -577,7 +579,8 @@ unsafe fn xdebug_stop_trace() {
         )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
     (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
 }
-pub unsafe fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
+pub fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
+    unsafe {
     if !(!(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
         && !(*xdebug_globals.as_ptr()).globals.tracing.trace_handler.is_null()
         && (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).get_filename.is_some())
@@ -589,6 +592,7 @@ pub unsafe fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
         .expect(
             "non-null function pointer",
         )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
+    }
 }
 pub fn zif_xdebug_start_trace(
     mut execute_data: *mut zend_execute_data,
@@ -1505,209 +1509,260 @@ unsafe fn xdebug_common_assign_dim_handler(
         execute_data,
     );
 }
-pub unsafe fn xdebug_assign_handler(
+pub fn xdebug_assign_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"=\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_qm_assign_handler(
+pub fn xdebug_qm_assign_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"=\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_assign_op_handler(
+pub fn xdebug_assign_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
         (*(*execute_data).opline).extended_value,
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
+    }
 }
-pub unsafe fn xdebug_assign_dim_op_handler(
+pub fn xdebug_assign_dim_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
         (*(*execute_data).opline).extended_value,
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
+    }
 }
-pub unsafe fn xdebug_assign_obj_op_handler(
+pub fn xdebug_assign_obj_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
         (*(*execute_data).opline).extended_value,
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
+    }
 }
-pub unsafe fn xdebug_assign_static_prop_op_handler(
+pub fn xdebug_assign_static_prop_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
         (*(*execute_data).opline).extended_value,
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
+    }
 }
-pub unsafe fn xdebug_pre_inc_handler(
+pub fn xdebug_pre_inc_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_post_inc_handler(
+pub fn xdebug_post_inc_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_pre_dec_handler(
+pub fn xdebug_pre_dec_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_post_dec_handler(
+pub fn xdebug_post_dec_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_pre_inc_obj_handler(
+pub fn xdebug_pre_inc_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_post_inc_obj_handler(
+pub fn xdebug_post_inc_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_pre_dec_obj_handler(
+pub fn xdebug_pre_dec_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_post_dec_obj_handler(
+pub fn xdebug_post_dec_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
 
-pub unsafe fn xdebug_assign_dim_handler(
+pub fn xdebug_assign_dim_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"=\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_assign_obj_handler(
+pub fn xdebug_assign_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"=\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_assign_ref_handler(
+pub fn xdebug_assign_ref_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"=&\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_assign_obj_ref_handler(
+pub fn xdebug_assign_obj_ref_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"=&\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_assign_static_prop_handler(
+pub fn xdebug_assign_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"=\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_assign_static_prop_ref_handler(
+pub fn xdebug_assign_static_prop_ref_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"=&\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_pre_inc_static_prop_handler(
+pub fn xdebug_pre_inc_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_pre_dec_static_prop_handler(
+pub fn xdebug_pre_dec_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_post_inc_static_prop_handler(
+pub fn xdebug_post_inc_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_post_dec_static_prop_handler(
+pub fn xdebug_post_dec_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return xdebug_common_assign_dim_handler(
         b"\0" as *const u8 as *const ::core::ffi::c_char,
         execute_data,
     );
+    }
 }
-pub unsafe fn xdebug_init_tracing_globals(
+pub fn xdebug_init_tracing_globals(
     mut xg: *mut xdebug_tracing_globals_t,
 ) {
+    unsafe {
     (*xg).trace_handler = ::core::ptr::null_mut::<xdebug_trace_handler_t>();
     (*xg).trace_context = NULL_0;
+    }
 }
-pub unsafe fn xdebug_tracing_minit(
+pub fn xdebug_tracing_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     xdebug_register_with_opcode_multi_handler(
         ZEND_ASSIGN,
         Some(
@@ -1876,11 +1931,13 @@ pub unsafe fn xdebug_tracing_minit(
                ,
         ),
     );
+    }
 }
-pub unsafe fn xdebug_tracing_register_constants(
+pub fn xdebug_tracing_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
+    unsafe {
     zend_register_long_constant(
         b"XDEBUG_TRACE_APPEND\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)
@@ -1929,23 +1986,29 @@ pub unsafe fn xdebug_tracing_register_constants(
         0 as ::core::ffi::c_int | (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-pub unsafe fn xdebug_tracing_rinit() {
+pub fn xdebug_tracing_rinit() {
+    unsafe {
     (*xdebug_globals.as_ptr()).globals.tracing.trace_handler = ::core::ptr::null_mut::<
         xdebug_trace_handler_t,
     >();
     (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
     xdebug_disable_opcache_optimizer();
+    }
 }
-pub unsafe fn xdebug_tracing_post_deactivate() {
+pub fn xdebug_tracing_post_deactivate() {
+    unsafe {
     if !(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         xdebug_stop_trace();
     }
     (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
+    }
 }
-pub unsafe fn xdebug_tracing_init_if_requested(
+pub fn xdebug_tracing_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
+    unsafe {
     if xdebug_lib_start_with_request(XDEBUG_MODE_TRACING) != 0
         || xdebug_lib_start_with_trigger(
             XDEBUG_MODE_TRACING,
@@ -1959,6 +2022,7 @@ pub unsafe fn xdebug_tracing_init_if_requested(
                 (*xdebug_globals.as_ptr()).settings.tracing.trace_options as ::core::ffi::c_long,
             ) as *mut ::core::ffi::c_void,
         );
+    }
     }
 }
 #[no_mangle]
@@ -2076,16 +2140,20 @@ pub unsafe extern "C" fn xdebug_tracing_execute_internal_end(
             )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse, return_value);
     }
 }
-pub unsafe fn xdebug_tracing_save_trace_context(
+pub fn xdebug_tracing_save_trace_context(
     mut original_trace_context: *mut *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     *original_trace_context = (*xdebug_globals.as_ptr()).globals.tracing.trace_context;
     (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
+    }
 }
-pub unsafe fn xdebug_tracing_restore_trace_context(
+pub fn xdebug_tracing_restore_trace_context(
     mut original_trace_context: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     (*xdebug_globals.as_ptr()).globals.tracing.trace_context = original_trace_context;
+    }
 }
 pub const XLOG_CRIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XLOG_CHAN_TRACE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
