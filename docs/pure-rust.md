@@ -7873,3 +7873,43 @@ handler 引用化与 dl 集成放第一批，static mut/
 globals 只作顺手项，不再整轮追尾巴。standard
 offset 1880 起。可并行分片：dl 登记表、handler
 按扩展；应用验证推送单线。php-test 不刷新。
+
+## 第 207 轮（2027-01-01，转段 handler + dl，5 批 + docs）
+强制转段执行：handler 引用化与 dl 集成放第一批，
+static mut/globals 本轮未追。
+b1 handler 签名 safe 化 ab366fedd offset1920 双边同
+28 过/12 跳（ctype/calendar/bcmath/bz2 67 个 zif/zim
+定义剥 unsafe 签名、函数体 unsafe 块隔离；safe fn
+强制转换到 unsafe fn 指针表型，表型未翻）。
+b2 dl 静态注册表解析 d9ae921f8 offset1960 双边同
+40 过：php_load_extension 在 dlopen 前按 basename
+去 .so/.dll/php_ 前缀（opcache 别名 Zend OPcache）
+查 module_registry，已静态加载报 Module "x" is
+already loaded 并 FAILURE，不再走 dlopen 失败文案；
+smoke dl("ctype.so") Rust 侧该警告（@ 不抑制，
+同 C 版重复加载路径），oracle 为静默失败——新口径
+预期差异登记。dl 217 登记不变（静态 199/不做 6/
+评估 12），临时注册模拟等三决策仍待定。
+b3 handler 签名 safe 化 e02151707 offset2000 双边同
+37 过/2 失败/1 跳（date/uri/gmp/ldap/openssl/zip/
+mbstring 443 个）。
+b4 handler 签名 safe 化 f675a049b offset2040 双边同
+37 过/3 跳（standard 507 个）。
+b5 handler 签名 safe 化 e9620294c offset2080 双边同
+32 过/8 跳（spl/intl 620 个）。
+各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺
+PECL，zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,165→26,166（+1 为 dl
+helper 签名；handler 1,637 个签名 unsafe 转函数体
+unsafe 块隔离、字面量净 0，不冒充消除，剩余
+handler unsafe 签名 3,391，翻 NominalZifHandler
+表型须全部转完）；extern "C" 2,961、no_mangle
+2,565、static mut 254、transmute 1,916、
+export_name 83、*mut 241,534；forbid 15+64、
+crate 98；VPS 剩 12G/target 892M。尚未真正纯 Rust。
+下一轮继续 handler 签名 safe 化大切片（redis/
+imagick/reflection/dom/event 等）+ dl 集成续
+（zend_extension 静态解析），static mut 只作顺手
+项；standard offset 2120 起。可并行分片：handler
+按扩展、dl 登记表；应用验证推送单线。php-test
+不刷新。
