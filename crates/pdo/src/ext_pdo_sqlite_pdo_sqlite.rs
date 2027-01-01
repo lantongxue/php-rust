@@ -710,13 +710,14 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
 use php_zend_helpers::zend_add_class_constant_attribute;
 
 #[inline]
-unsafe fn pdo_declare_deprecated_class_constant_long(
+fn pdo_declare_deprecated_class_constant_long(
     mut ce: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,
     mut value: zend_long,
     mut since: *mut zend_string,
     mut message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut zvalue: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -783,12 +784,15 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
                 IS_STRING_EX
             }) as uint32_t;
     }
+    }
 }
 #[inline]
-unsafe fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+    unsafe {
     return (*((obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_dbh_object_t))
         .inner;
+    }
 }
 
 static pdosqlite_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -931,11 +935,12 @@ pub fn zim_Pdo_Sqlite_loadExtension(
     );
     }
 }
-unsafe fn php_pdosqlite3_stream_write(
+fn php_pdosqlite3_stream_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut sqlite3_stream: *mut php_stream_pdosqlite3_data =
         (*stream).abstract_0 as *mut php_stream_pdosqlite3_data;
     if php_zend_type_core::flags_any_set((*sqlite3_stream).flags, SQLITE_OPEN_READONLY) {
@@ -972,12 +977,14 @@ unsafe fn php_pdosqlite3_stream_write(
         (*sqlite3_stream).position = (*sqlite3_stream).position.wrapping_add(count);
     }
     return count as ssize_t;
+    }
 }
-unsafe fn php_pdosqlite3_stream_read(
+fn php_pdosqlite3_stream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut sqlite3_stream: *mut php_stream_pdosqlite3_data =
         (*stream).abstract_0 as *mut php_stream_pdosqlite3_data;
     if (*sqlite3_stream).position.wrapping_add(count) >= (*sqlite3_stream).size {
@@ -999,28 +1006,32 @@ unsafe fn php_pdosqlite3_stream_read(
         (*sqlite3_stream).position = (*sqlite3_stream).position.wrapping_add(count);
     }
     return count as ssize_t;
+    }
 }
-unsafe fn php_pdosqlite3_stream_close(
+fn php_pdosqlite3_stream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sqlite3_stream: *mut php_stream_pdosqlite3_data =
         (*stream).abstract_0 as *mut php_stream_pdosqlite3_data;
     sqlite3_blob_close((*sqlite3_stream).blob) != SQLITE_OK;
     _efree(sqlite3_stream as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn php_pdosqlite3_stream_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn php_pdosqlite3_stream_seek(
+fn php_pdosqlite3_stream_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffs: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sqlite3_stream: *mut php_stream_pdosqlite3_data =
         (*stream).abstract_0 as *mut php_stream_pdosqlite3_data;
     match whence {
@@ -1084,6 +1095,7 @@ unsafe fn php_pdosqlite3_stream_seek(
             return -(1 as ::core::ffi::c_int);
         }
     };
+    }
 }
 fn php_pdosqlite3_stream_cast(
     mut stream: *mut php_stream,
@@ -1092,14 +1104,16 @@ fn php_pdosqlite3_stream_cast(
 ) -> ::core::ffi::c_int {
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe fn php_pdosqlite3_stream_stat(
+fn php_pdosqlite3_stream_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut sqlite3_stream: *mut php_stream_pdosqlite3_data =
         (*stream).abstract_0 as *mut php_stream_pdosqlite3_data;
     (*ssb).sb.st_size = (*sqlite3_stream).size as __off_t;
     return 0 as ::core::ffi::c_int;
+    }
 }
 static php_stream_pdosqlite3_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -1426,13 +1440,14 @@ pub fn zim_Pdo_Sqlite_setAuthorizer(
     };
     }
 }
-unsafe extern "C" fn php_sqlite_collation_callback(
+extern "C" fn php_sqlite_collation_callback(
     mut context: *mut ::core::ffi::c_void,
     mut string1_len: ::core::ffi::c_int,
     mut string1: *const ::core::ffi::c_void,
     mut string2_len: ::core::ffi::c_int,
     mut string2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut zargs: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
@@ -1500,6 +1515,7 @@ unsafe extern "C" fn php_sqlite_collation_callback(
         };
     }
     return ret;
+    }
 }
 pub fn zim_Pdo_Sqlite_createAggregate(
     mut execute_data: *mut zend_execute_data,
@@ -2775,9 +2791,10 @@ static class_Pdo_Sqlite_methods: php_zend_helpers::SyncStatic<[zend_function_ent
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_Pdo_Sqlite(
+fn register_class_Pdo_Sqlite(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3427,6 +3444,7 @@ unsafe fn register_class_Pdo_Sqlite(
     );
     zend_string_release(const_IGNORE_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

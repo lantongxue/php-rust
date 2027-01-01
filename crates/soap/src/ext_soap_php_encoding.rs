@@ -737,12 +737,14 @@ pub const SOAP_MAX_XML_DEPTH: ::core::ffi::c_int = 2048 as ::core::ffi::c_int;
 pub const SOAP_MAX_DECODE_DEPTH: ::core::ffi::c_int = SOAP_MAX_XML_DEPTH
     * 2 as ::core::ffi::c_int;
 #[inline(always)]
-pub(crate) unsafe fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
+pub(crate) fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
+    unsafe {
     if (zval_get_type(zv) as ::core::ffi::c_int == 10 as ::core::ffi::c_int)
     {
         return &raw mut (*(*zv).value.ref_0).val;
     }
     return zv;
+    }
 }
 pub const XSD_1999_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"http://www.w3.org/1999/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_1999_TIMEINSTANT: ::core::ffi::c_int = 401 as ::core::ffi::c_int;
@@ -2222,10 +2224,11 @@ pub fn whiteSpace_collapse(mut str: *mut xmlChar) {
     *str.offset(new_len as isize) = 0 as xmlChar;
     }
 }
-unsafe fn find_encoder_by_type_name(
+fn find_encoder_by_type_name(
     mut sdl: sdlPtr,
     mut type_0: *const ::core::ffi::c_char,
 ) -> encodePtr {
+    unsafe {
     if php_zend_type_core::ptr_is_present(sdl.is_null()) && php_zend_type_core::ptr_is_present((*sdl).encoders.is_null()) {
         let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
         let mut __ht: *const HashTable = (*sdl).encoders;
@@ -2267,11 +2270,13 @@ unsafe fn find_encoder_by_type_name(
         }
     }
     return ::core::ptr::null_mut::<_encode>();
+    }
 }
-unsafe fn soap_check_zval_ref(
+fn soap_check_zval_ref(
     mut data: *mut zval,
     mut node: xmlNodePtr,
 ) -> bool {
+    unsafe {
     let mut node_ptr: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).ref_map.is_null()) {
         if zval_get_type(data) as ::core::ffi::c_int == IS_OBJECT {
@@ -2386,11 +2391,13 @@ unsafe fn soap_check_zval_ref(
         }
     }
     return false;
+    }
 }
-unsafe fn soap_check_xml_ref(
+fn soap_check_xml_ref(
     mut data: *mut zval,
     mut node: xmlNodePtr,
 ) -> bool {
+    unsafe {
     let mut data_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).ref_map.is_null()) {
         data_ptr = zend_hash_index_find((*soap_globals.as_ptr()).ref_map, node as zend_ulong)
@@ -2417,8 +2424,10 @@ unsafe fn soap_check_xml_ref(
         }
     }
     return false;
+    }
 }
-unsafe fn soap_add_xml_ref(mut data: *mut zval, mut node: xmlNodePtr) {
+fn soap_add_xml_ref(mut data: *mut zval, mut node: xmlNodePtr) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).ref_map.is_null()) {
         let mut _pz: *mut zval = data;
         if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
@@ -2430,14 +2439,16 @@ unsafe fn soap_add_xml_ref(mut data: *mut zval, mut node: xmlNodePtr) {
             data as *mut zval,
         );
     }
+    }
 }
-unsafe fn master_to_xml_int(
+fn master_to_xml_int(
     mut encode: encodePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
     mut check_class_map: ::core::ffi::c_int,
 ) -> xmlNodePtr {
+    unsafe {
     let mut node: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut add_type: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present(data.is_null()) {
@@ -2687,6 +2698,7 @@ unsafe fn master_to_xml_int(
         }
     }
     return node;
+    }
 }
 pub fn master_to_xml(
     mut encode: encodePtr,
@@ -2698,11 +2710,12 @@ pub fn master_to_xml(
     return master_to_xml_int(encode, data, style, parent, 1 as ::core::ffi::c_int);
     }
 }
-unsafe fn master_to_zval_int(
+fn master_to_zval_int(
     mut ret: *mut zval,
     mut encode: encodePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).typemap.is_null()) {
         if php_zend_type_core::ptr_is_present((*encode).details.type_str.is_null()) {
             let mut nscat: smart_str = smart_str {
@@ -2790,6 +2803,7 @@ unsafe fn master_to_zval_int(
         (*soap_globals.as_ptr()).decode_depth = (*soap_globals.as_ptr()).decode_depth.wrapping_sub(1);
     }
     return ret;
+    }
 }
 pub fn master_to_zval(
     mut ret: *mut zval,
@@ -2968,11 +2982,12 @@ pub fn to_zval_user(
     return ret;
     }
 }
-unsafe fn to_zval_string(
+fn to_zval_string(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     (*ret).u1.type_info = IS_NULL as uint32_t;
     let mut null: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
@@ -3072,12 +3087,14 @@ unsafe fn to_zval_string(
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn to_zval_stringr(
+fn to_zval_stringr(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     (*ret).u1.type_info = IS_NULL as uint32_t;
     let mut null: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
@@ -3178,12 +3195,14 @@ unsafe fn to_zval_stringr(
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn to_zval_stringc(
+fn to_zval_stringc(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     (*ret).u1.type_info = IS_NULL as uint32_t;
     let mut null: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
@@ -3284,12 +3303,14 @@ unsafe fn to_zval_stringc(
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn to_zval_base64(
+fn to_zval_base64(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*ret).u1.type_info = IS_NULL as uint32_t;
     let mut null: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
@@ -3372,12 +3393,14 @@ unsafe fn to_zval_base64(
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn to_zval_hexbin(
+fn to_zval_hexbin(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut i: size_t = 0;
     let mut j: size_t = 0;
@@ -3502,10 +3525,12 @@ unsafe fn to_zval_hexbin(
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn get_serialization_string_from_zval(
+fn get_serialization_string_from_zval(
     mut data: *mut zval,
 ) -> *mut zend_string {
+    unsafe {
     match zval_get_type(data) as ::core::ffi::c_int {
         IS_OBJECT => {
             if php_zend_type_core::flags_any_set((*(*(*data).value.obj).ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
@@ -3525,8 +3550,10 @@ unsafe fn get_serialization_string_from_zval(
         _ => {}
     }
     return zval_get_string_func(data as *mut zval);
+    }
 }
-unsafe fn get_serialization_long_from_zval(mut data: *mut zval) -> zend_long {
+fn get_serialization_long_from_zval(mut data: *mut zval) -> zend_long {
+    unsafe {
     match zval_get_type(data) as ::core::ffi::c_int {
         IS_OBJECT => {
             if php_zend_type_core::flags_any_set((*(*(*data).value.obj).ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
@@ -3555,13 +3582,15 @@ unsafe fn get_serialization_long_from_zval(mut data: *mut zval) -> zend_long {
         _ => {}
     }
     return zval_get_long(data);
+    }
 }
-unsafe fn to_xml_string(
+fn to_xml_string(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut text: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     ret = xmlNewDocNode(
@@ -3793,13 +3822,15 @@ unsafe fn to_xml_string(
         set_ns_and_type(ret, type_0);
     }
     return ret;
+    }
 }
-unsafe fn to_xml_base64(
+fn to_xml_base64(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut text: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     ret = xmlNewDocNode(
@@ -3832,13 +3863,15 @@ unsafe fn to_xml_base64(
         set_ns_and_type(ret, type_0);
     }
     return ret;
+    }
 }
-unsafe fn to_xml_hexbin(
+fn to_xml_hexbin(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     static hexconvtab: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"0123456789ABCDEF\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut text: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -3914,12 +3947,14 @@ unsafe fn to_xml_hexbin(
         set_ns_and_type(ret, type_0);
     }
     return ret;
+    }
 }
-unsafe fn to_zval_double(
+fn to_zval_double(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     (*ret).u1.type_info = IS_NULL as uint32_t;
     let mut null: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
@@ -4014,12 +4049,14 @@ unsafe fn to_zval_double(
         (*ret).u1.type_info = IS_NULL as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn to_zval_long(
+fn to_zval_long(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     (*ret).u1.type_info = IS_NULL as uint32_t;
     let mut null: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
@@ -4083,13 +4120,15 @@ unsafe fn to_zval_long(
         (*ret).u1.type_info = IS_NULL as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn to_xml_long(
+fn to_xml_long(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     ret = xmlNewDocNode(
         (*parent).doc as xmlDocPtr,
@@ -4128,13 +4167,15 @@ unsafe fn to_xml_long(
         set_ns_and_type(ret, type_0);
     }
     return ret;
+    }
 }
-unsafe fn to_xml_double(
+fn to_xml_double(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -4182,12 +4223,14 @@ unsafe fn to_xml_double(
         set_ns_and_type(ret, type_0);
     }
     return ret;
+    }
 }
-unsafe fn to_zval_bool(
+fn to_zval_bool(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     let mut null: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
         (*ret).u1.type_info = IS_NULL as uint32_t;
@@ -4239,13 +4282,15 @@ unsafe fn to_zval_bool(
         (*ret).u1.type_info = IS_TRUE as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn to_xml_bool(
+fn to_xml_bool(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     ret = xmlNewDocNode(
         (*parent).doc as xmlDocPtr,
@@ -4275,21 +4320,25 @@ unsafe fn to_xml_bool(
         set_ns_and_type(ret, type_0);
     }
     return ret;
+    }
 }
-unsafe fn to_zval_null(
+fn to_zval_null(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     (*ret).u1.type_info = IS_NULL as uint32_t;
     return ret;
+    }
 }
-unsafe fn to_xml_null(
+fn to_xml_null(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     ret = xmlNewDocNode(
         (*parent).doc as xmlDocPtr,
@@ -4302,12 +4351,14 @@ unsafe fn to_xml_null(
         set_xsi_nil(ret);
     }
     return ret;
+    }
 }
-unsafe fn set_zval_property(
+fn set_zval_property(
     mut object: *mut zval,
     mut name: *mut ::core::ffi::c_char,
     mut val: *mut zval,
 ) {
+    unsafe {
     zend_update_property(
         (*(*object).value.obj).ce,
         (*object).value.obj as *mut zend_object,
@@ -4319,12 +4370,14 @@ unsafe fn set_zval_property(
     if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
         zval_delref_p(_pz as *mut zval);
     }
+    }
 }
-unsafe fn get_zval_property(
+fn get_zval_property(
     mut object: *mut zval,
     mut name: *mut ::core::ffi::c_char,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if zval_get_type(object) as ::core::ffi::c_int == IS_OBJECT {
         let mut data: *mut zval = zend_read_property(
             (*(*object).value.obj).ce as *mut zend_class_entry,
@@ -4347,11 +4400,13 @@ unsafe fn get_zval_property(
             as *mut zval
     }
     return ::core::ptr::null_mut::<zval>();
+    }
 }
-unsafe fn unset_zval_property(
+fn unset_zval_property(
     mut object: *mut zval,
     mut name: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     if zval_get_type(object) as ::core::ffi::c_int == IS_OBJECT {
         zend_unset_property(
             (*(*object).value.obj).ce,
@@ -4362,8 +4417,10 @@ unsafe fn unset_zval_property(
     } else if zval_get_type(object) as ::core::ffi::c_int == IS_ARRAY {
         zend_hash_str_del((*object).value.arr as *mut HashTable, name, strlen(name));
     }
+    }
 }
-unsafe fn model_to_zval_any(mut ret: *mut zval, mut node: xmlNodePtr) {
+fn model_to_zval_any(mut ret: *mut zval, mut node: xmlNodePtr) {
+    unsafe {
     let mut rv: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4522,13 +4579,15 @@ unsafe fn model_to_zval_any(mut ret: *mut zval, mut node: xmlNodePtr) {
             any,
         );
     }
+    }
 }
-unsafe fn model_to_zval_object(
+fn model_to_zval_object(
     mut ret: *mut zval,
     mut model: sdlContentModelPtr,
     mut data: xmlNodePtr,
     mut sdl: sdlPtr,
 ) {
+    unsafe {
     match (*model).kind as ::core::ffi::c_uint {
         0 => {
             if !(*(*model).u.element).name.is_null() {
@@ -4803,13 +4862,15 @@ unsafe fn model_to_zval_object(
         }
         _ => {}
     };
+    }
 }
-unsafe fn to_zval_object_ex(
+fn to_zval_object_ex(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
     mut pce: *mut zend_class_entry,
 ) -> *mut zval {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut sdl: sdlPtr = ::core::ptr::null_mut::<_sdl>();
     let mut sdlType: sdlTypePtr = (*type_0).sdl_type;
@@ -5325,26 +5386,30 @@ unsafe fn to_zval_object_ex(
         }
     }
     return ret;
+    }
 }
-unsafe fn to_zval_object(
+fn to_zval_object(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     return to_zval_object_ex(
         ret,
         type_0,
         data,
         ::core::ptr::null_mut::<zend_class_entry>(),
     );
+    }
 }
-unsafe fn model_to_xml_object(
+fn model_to_xml_object(
     mut node: xmlNodePtr,
     mut model: sdlContentModelPtr,
     mut object: *mut zval,
     mut style: ::core::ffi::c_int,
     mut strict: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     match (*model).kind as ::core::ffi::c_uint {
         0 => {
             let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5703,8 +5768,10 @@ unsafe fn model_to_xml_object(
         _ => {}
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn model_array_element(mut model: sdlContentModelPtr) -> sdlTypePtr {
+fn model_array_element(mut model: sdlContentModelPtr) -> sdlTypePtr {
+    unsafe {
     's_104: {
         match (*model).kind as ::core::ffi::c_uint {
             0 => {
@@ -5757,13 +5824,15 @@ unsafe fn model_array_element(mut model: sdlContentModelPtr) -> sdlTypePtr {
         return model_array_element((*(*model).u.group).model);
     }
     return ::core::ptr::null_mut::<_sdlType>();
+    }
 }
-unsafe fn to_xml_object(
+fn to_xml_object(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut xmlParam: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut prop: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut sdlType: sdlTypePtr = (*type_0).sdl_type;
@@ -6195,13 +6264,15 @@ unsafe fn to_xml_object(
         }
     }
     return xmlParam;
+    }
 }
-unsafe fn guess_array_map(
+fn guess_array_map(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     if php_zend_type_core::ptr_is_present(data.is_null()) && zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY {
         if !zend_array_is_list((*data).value.arr) {
@@ -6214,10 +6285,12 @@ unsafe fn guess_array_map(
         enc = get_conversion(IS_NULL);
     }
     return master_to_xml(enc, data, style, parent);
+    }
 }
-unsafe fn calc_dimension_12(
+fn calc_dimension_12(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut flag: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while *str as ::core::ffi::c_int != '\0' as i32
@@ -6251,11 +6324,13 @@ unsafe fn calc_dimension_12(
         str = str.offset(1);
     }
     return if i != 0 as ::core::ffi::c_int { i } else { 1 as ::core::ffi::c_int };
+    }
 }
-unsafe fn soap_array_position_add_digit(
+fn soap_array_position_add_digit(
     mut position: *mut ::core::ffi::c_int,
     mut digit: ::core::ffi::c_int,
 ) {
+    unsafe {
     if *position > (INT_MAX - digit) / 10 as ::core::ffi::c_int {
         zend_error(
             (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long,
@@ -6264,11 +6339,13 @@ unsafe fn soap_array_position_add_digit(
         );
     }
     *position = *position * 10 as ::core::ffi::c_int + digit;
+    }
 }
-unsafe fn get_position_12(
+fn get_position_12(
     mut dimension: ::core::ffi::c_int,
     mut str: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_int {
+    unsafe {
     let mut pos: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
     let mut i: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
     let mut flag: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -6318,10 +6395,12 @@ unsafe fn get_position_12(
         str = str.offset(1);
     }
     return pos;
+    }
 }
-unsafe fn calc_dimension(
+fn calc_dimension(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     while *str as ::core::ffi::c_int != ']' as i32
         && *str as ::core::ffi::c_int != '\0' as i32
@@ -6332,12 +6411,14 @@ unsafe fn calc_dimension(
         str = str.wrapping_offset(1);
     }
     return i;
+    }
 }
-unsafe fn get_position_ex(
+fn get_position_ex(
     mut dimension: ::core::ffi::c_int,
     mut str: *const ::core::ffi::c_char,
     mut pos: *mut *mut ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     memset(
         *pos as *mut ::core::ffi::c_void,
@@ -6360,11 +6441,13 @@ unsafe fn get_position_ex(
         }
         str = str.offset(1);
     }
+    }
 }
-unsafe fn get_position(
+fn get_position(
     mut dimension: ::core::ffi::c_int,
     mut str: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_int {
+    unsafe {
     let mut pos: *mut ::core::ffi::c_int = ::core::ptr::null_mut::<::core::ffi::c_int>();
     pos = _safe_emalloc(
         ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
@@ -6373,8 +6456,9 @@ unsafe fn get_position(
     ) as *mut ::core::ffi::c_int;
     get_position_ex(dimension, str, &raw mut pos);
     return pos;
+    }
 }
-unsafe fn add_xml_array_elements(
+fn add_xml_array_elements(
     mut xmlParam: xmlNodePtr,
     mut type_0: sdlTypePtr,
     mut enc: encodePtr,
@@ -6384,6 +6468,7 @@ unsafe fn add_xml_array_elements(
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut j: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut zdata: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut xparam: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -6576,13 +6661,15 @@ unsafe fn add_xml_array_elements(
             j += 1;
         }
     };
+    }
 }
-unsafe fn to_xml_array(
+fn to_xml_array(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut current_block: u64;
     let mut sdl_type: sdlTypePtr = (*type_0).sdl_type;
     let mut element_type: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
@@ -7320,34 +7407,42 @@ unsafe fn to_xml_array(
     }
     zval_ptr_dtor(&raw mut array_copy);
     return xmlParam;
+    }
 }
-unsafe fn get_soap_1_1_enc_attribute(
+fn get_soap_1_1_enc_attribute(
     mut props: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
 ) -> xmlAttrPtr {
+    unsafe {
     return get_attribute_ex(props, name, SOAP_1_1_ENC_NAMESPACE.as_ptr());
+    }
 }
-unsafe fn get_soap_1_2_enc_attribute(
+fn get_soap_1_2_enc_attribute(
     mut props: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
 ) -> xmlAttrPtr {
+    unsafe {
     return get_attribute_ex(props, name, SOAP_1_2_ENC_NAMESPACE.as_ptr());
+    }
 }
-unsafe fn get_soap_enc_attribute(
+fn get_soap_enc_attribute(
     mut props: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
 ) -> xmlAttrPtr {
+    unsafe {
     let mut res: xmlAttrPtr = get_soap_1_1_enc_attribute(props, name);
     if php_zend_type_core::ptr_is_absent(res.is_null()) {
         res = get_soap_1_2_enc_attribute(props, name);
     }
     return res;
+    }
 }
-unsafe fn to_zval_array(
+fn to_zval_array(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     let mut dimension: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -8318,13 +8413,15 @@ unsafe fn to_zval_array(
     _efree(dims as *mut ::core::ffi::c_void);
     _efree(pos as *mut ::core::ffi::c_void);
     return ret;
+    }
 }
-unsafe fn to_xml_map(
+fn to_xml_map(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut temp_data: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut key_val: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut int_val: zend_ulong = 0;
@@ -8476,12 +8573,14 @@ unsafe fn to_xml_map(
         set_ns_and_type(xmlParam, type_0);
     }
     return xmlParam;
+    }
 }
-unsafe fn to_zval_map(
+fn to_zval_map(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     let mut key: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -8602,13 +8701,15 @@ unsafe fn to_zval_map(
         (*ret).u1.type_info = IS_NULL as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn guess_xml_convert(
+fn guess_xml_convert(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     if php_zend_type_core::ptr_is_present(data.is_null()) {
@@ -8618,12 +8719,14 @@ unsafe fn guess_xml_convert(
     }
     ret = master_to_xml_int(enc, data, style, parent, 0 as ::core::ffi::c_int);
     return ret;
+    }
 }
-unsafe fn guess_zval_convert(
+fn guess_zval_convert(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     let mut enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     let mut tmpattr: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut type_name: *mut xmlChar = ::core::ptr::null_mut::<xmlChar>();
@@ -8780,8 +8883,9 @@ unsafe fn guess_zval_convert(
         (*_z1_0).u1.type_info = _t_0 as uint32_t;
     }
     return ret;
+    }
 }
-unsafe fn to_xml_datetime_ex(
+fn to_xml_datetime_ex(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut format: *mut ::core::ffi::c_char,
@@ -8790,6 +8894,7 @@ unsafe fn to_xml_datetime_ex(
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ta: *mut tm = ::core::ptr::null_mut::<tm>();
     let mut tmbuf: tm = tm {
         tm_sec: 0,
@@ -8997,21 +9102,25 @@ unsafe fn to_xml_datetime_ex(
         set_ns_and_type(xmlParam, type_0);
     }
     return xmlParam;
+    }
 }
-unsafe fn to_xml_duration(
+fn to_xml_duration(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_string(type_0, data, style, parent);
+    }
 }
-unsafe fn to_xml_datetime(
+fn to_xml_datetime(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_datetime_ex(
         type_0,
         data,
@@ -9022,13 +9131,15 @@ unsafe fn to_xml_datetime(
         style,
         parent,
     );
+    }
 }
-unsafe fn to_xml_time(
+fn to_xml_time(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_datetime_ex(
         type_0,
         data,
@@ -9039,13 +9150,15 @@ unsafe fn to_xml_time(
         style,
         parent,
     );
+    }
 }
-unsafe fn to_xml_date(
+fn to_xml_date(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_datetime_ex(
         type_0,
         data,
@@ -9056,13 +9169,15 @@ unsafe fn to_xml_date(
         style,
         parent,
     );
+    }
 }
-unsafe fn to_xml_gyearmonth(
+fn to_xml_gyearmonth(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_datetime_ex(
         type_0,
         data,
@@ -9073,13 +9188,15 @@ unsafe fn to_xml_gyearmonth(
         style,
         parent,
     );
+    }
 }
-unsafe fn to_xml_gyear(
+fn to_xml_gyear(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_datetime_ex(
         type_0,
         data,
@@ -9089,13 +9206,15 @@ unsafe fn to_xml_gyear(
         style,
         parent,
     );
+    }
 }
-unsafe fn to_xml_gmonthday(
+fn to_xml_gmonthday(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_datetime_ex(
         type_0,
         data,
@@ -9106,13 +9225,15 @@ unsafe fn to_xml_gmonthday(
         style,
         parent,
     );
+    }
 }
-unsafe fn to_xml_gday(
+fn to_xml_gday(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_datetime_ex(
         type_0,
         data,
@@ -9123,13 +9244,15 @@ unsafe fn to_xml_gday(
         style,
         parent,
     );
+    }
 }
-unsafe fn to_xml_gmonth(
+fn to_xml_gmonth(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_datetime_ex(
         type_0,
         data,
@@ -9140,20 +9263,24 @@ unsafe fn to_xml_gmonth(
         style,
         parent,
     );
+    }
 }
-unsafe fn to_zval_list(
+fn to_zval_list(
     mut ret: *mut zval,
     mut enc: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     return to_zval_stringc(ret, enc, data);
+    }
 }
-unsafe fn to_xml_list(
+fn to_xml_list(
     mut enc: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut list_enc: encodePtr = ::core::ptr::null_mut::<_encode>();
     if php_zend_type_core::ptr_is_present((*enc).sdl_type.is_null())
@@ -9385,28 +9512,34 @@ unsafe fn to_xml_list(
     }
     *ref_map = old_ref_map;
     return ret;
+    }
 }
-unsafe fn to_xml_list1(
+fn to_xml_list1(
     mut enc: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     return to_xml_list(enc, data, style, parent);
+    }
 }
-unsafe fn to_zval_union(
+fn to_zval_union(
     mut ret: *mut zval,
     mut enc: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     return to_zval_list(ret, enc, data);
+    }
 }
 use self::to_xml_list1 as to_xml_union;
-unsafe fn to_zval_any(
+fn to_zval_any(
     mut ret: *mut zval,
     mut type_0: encodeTypePtr,
     mut data: xmlNodePtr,
 ) -> *mut zval {
+    unsafe {
     let mut buf: xmlBufferPtr = ::core::ptr::null_mut::<xmlBuffer>();
     if php_zend_type_core::ptr_is_present((*soap_globals.as_ptr()).sdl.is_null()) && php_zend_type_core::ptr_is_present((*(*soap_globals.as_ptr()).sdl).elements.is_null())
         && php_zend_type_core::ptr_is_present((*data).name.is_null())
@@ -9455,13 +9588,15 @@ unsafe fn to_zval_any(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     xmlBufferFree(buf);
     return ret;
+    }
 }
-unsafe fn to_xml_any(
+fn to_xml_any(
     mut type_0: encodeTypePtr,
     mut data: *mut zval,
     mut style: ::core::ffi::c_int,
     mut parent: xmlNodePtr,
 ) -> xmlNodePtr {
+    unsafe {
     let mut ret: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     if zval_get_type(data) as ::core::ffi::c_int == IS_ARRAY {
         let mut el: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -9538,6 +9673,7 @@ unsafe fn to_xml_any(
     }
     (*parent).last = ret as *mut _xmlNode;
     return ret;
+    }
 }
 pub fn sdl_guess_convert_zval(
     mut ret: *mut zval,
@@ -9637,7 +9773,8 @@ pub fn sdl_guess_convert_xml(
     return ret;
     }
 }
-unsafe fn check_and_resolve_href(mut data: xmlNodePtr) -> xmlNodePtr {
+fn check_and_resolve_href(mut data: xmlNodePtr) -> xmlNodePtr {
+    unsafe {
     if php_zend_type_core::ptr_is_present(data.is_null()) && php_zend_type_core::ptr_is_present((*data).properties.is_null()) {
         let mut href: xmlAttrPtr = get_attribute_ex(
             (*data).properties as xmlAttrPtr,
@@ -9719,15 +9856,19 @@ unsafe fn check_and_resolve_href(mut data: xmlNodePtr) -> xmlNodePtr {
         }
     }
     return data;
+    }
 }
-unsafe fn set_ns_and_type(mut node: xmlNodePtr, mut type_0: encodeTypePtr) {
+fn set_ns_and_type(mut node: xmlNodePtr, mut type_0: encodeTypePtr) {
+    unsafe {
     set_ns_and_type_ex(node, (*type_0).ns, (*type_0).type_str);
+    }
 }
-unsafe fn set_ns_and_type_ex(
+fn set_ns_and_type_ex(
     mut node: xmlNodePtr,
     mut ns: *mut ::core::ffi::c_char,
     mut type_0: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut nstype: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -9735,12 +9876,14 @@ unsafe fn set_ns_and_type_ex(
     get_type_str(node, ns, type_0, &raw mut nstype);
     set_xsi_type(node, &raw mut (*nstype.s).val as *mut ::core::ffi::c_char);
     smart_str_free(&raw mut nstype);
+    }
 }
-unsafe fn xmlSearchNsPrefixByHref(
+fn xmlSearchNsPrefixByHref(
     mut doc: xmlDocPtr,
     mut node: xmlNodePtr,
     mut href: *const xmlChar,
 ) -> xmlNsPtr {
+    unsafe {
     let mut cur: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
     let mut orig: xmlNodePtr = node;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
@@ -9783,6 +9926,7 @@ unsafe fn xmlSearchNsPrefixByHref(
         node = (*node).parent as xmlNodePtr;
     }
     return ::core::ptr::null_mut::<xmlNs>();
+    }
 }
 pub fn encode_add_ns(
     mut node: xmlNodePtr,
@@ -9866,37 +10010,43 @@ pub fn encode_add_ns(
     return xmlns;
     }
 }
-unsafe fn set_ns_prop(
+fn set_ns_prop(
     mut node: xmlNodePtr,
     mut ns: *mut ::core::ffi::c_char,
     mut name: *mut ::core::ffi::c_char,
     mut val: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     xmlSetNsProp(
         node,
         encode_add_ns(node, ns),
         name as *mut xmlChar,
         val as *mut xmlChar,
     );
+    }
 }
-unsafe fn set_xsi_nil(mut node: xmlNodePtr) {
+fn set_xsi_nil(mut node: xmlNodePtr) {
+    unsafe {
     set_ns_prop(
         node,
         XSI_NAMESPACE.as_ptr() as *mut ::core::ffi::c_char,
         b"nil\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         b"true\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
     );
+    }
 }
-unsafe fn set_xsi_type(
+fn set_xsi_type(
     mut node: xmlNodePtr,
     mut type_0: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     set_ns_prop(
         node,
         XSI_NAMESPACE.as_ptr() as *mut ::core::ffi::c_char,
         b"type\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char,
         type_0,
     );
+    }
 }
 pub fn encode_reset_ns() {
     unsafe {
@@ -10014,11 +10164,12 @@ pub unsafe extern "C" fn get_conversion(mut encode: ::core::ffi::c_int) -> encod
         return enc
     };
 }
-unsafe fn get_array_type(
+fn get_array_type(
     mut node: xmlNodePtr,
     mut array: *mut zval,
     mut type_0: *mut smart_str,
 ) -> encodePtr {
+    unsafe {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut i: ::core::ffi::c_int = 0;
     let mut cur_type: ::core::ffi::c_int = 0;
@@ -10207,13 +10358,15 @@ unsafe fn get_array_type(
             return enc;
         }
     };
+    }
 }
-unsafe fn get_type_str(
+fn get_type_str(
     mut node: xmlNodePtr,
     mut ns: *const ::core::ffi::c_char,
     mut type_0: *const ::core::ffi::c_char,
     mut ret: *mut smart_str,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(ns.is_null()) {
         let mut xmlns: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
         if (*soap_globals.as_ptr()).soap_version == SOAP_1_2
@@ -10231,12 +10384,15 @@ unsafe fn get_type_str(
     }
     smart_str_appendl(ret, type_0, strlen(type_0));
     smart_str_0(ret);
+    }
 }
-unsafe fn delete_mapping(mut data: *mut ::core::ffi::c_void) {
+fn delete_mapping(mut data: *mut ::core::ffi::c_void) {
+    unsafe {
     let mut map: soapMappingPtr = data as soapMappingPtr;
     zval_ptr_dtor(&raw mut (*map).to_xml);
     zval_ptr_dtor(&raw mut (*map).to_zval);
     _efree(map as *mut ::core::ffi::c_void);
+    }
 }
 pub fn delete_encoder(mut zv: *mut zval) {
     unsafe {

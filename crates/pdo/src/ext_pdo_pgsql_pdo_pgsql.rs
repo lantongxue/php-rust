@@ -637,13 +637,14 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
 use php_zend_helpers::zend_add_class_constant_attribute;
 
 #[inline]
-unsafe fn pdo_declare_deprecated_class_constant_long(
+fn pdo_declare_deprecated_class_constant_long(
     mut ce: *mut zend_class_entry,
     mut name: *const ::core::ffi::c_char,
     mut value: zend_long,
     mut since: *mut zend_string,
     mut message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut zvalue: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -711,15 +712,18 @@ unsafe fn pdo_declare_deprecated_class_constant_long(
             IS_STRING_EX
         }) as uint32_t;
     }
+    }
 }
 pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-pub(crate) unsafe fn php_pdo_dbh_fetch_inner(
+pub(crate) fn php_pdo_dbh_fetch_inner(
     mut obj: *mut zend_object,
 ) -> *mut pdo_dbh_t {
+    unsafe {
     return (*((obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut pdo_dbh_object_t))
         .inner;
+    }
 }
 static PdoPgsql_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
@@ -2803,9 +2807,10 @@ static class_Pdo_Pgsql_methods: php_zend_helpers::SyncStatic<[zend_function_entr
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_Pdo_Pgsql(
+fn register_class_Pdo_Pgsql(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -3399,6 +3404,7 @@ unsafe fn register_class_Pdo_Pgsql(
     *fresh11 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

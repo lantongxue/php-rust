@@ -626,7 +626,8 @@ pub const SQL_CP_OFF: ::core::ffi::c_ulong = 0 as ::core::ffi::c_ulong;
 pub const SQL_CP_ONE_PER_HENV: ::core::ffi::c_ulong = 2 as ::core::ffi::c_ulong;
 pub const SQL_CP_STRICT_MATCH: ::core::ffi::c_ulong = 0 as ::core::ffi::c_ulong;
 pub const SQL_CP_RELAXED_MATCH: ::core::ffi::c_ulong = 1 as ::core::ffi::c_ulong;
-unsafe fn register_pdo_odbc_symbols(mut module_number: ::core::ffi::c_int) {
+fn register_pdo_odbc_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_string_constant(
         b"PDO_ODBC_TYPE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
@@ -635,10 +636,12 @@ unsafe fn register_pdo_odbc_symbols(mut module_number: ::core::ffi::c_int) {
         (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int,
         module_number,
     );
+    }
 }
-unsafe fn register_class_Pdo_Odbc(
+fn register_class_Pdo_Odbc(
     mut class_entry_PDO: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -942,6 +945,7 @@ unsafe fn register_class_Pdo_Odbc(
     );
     zend_string_release(const_SQL_USE_ODBC_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

@@ -504,10 +504,11 @@ use php_zend_helpers::zend_dval_to_lval_safe;
 use php_zend_helpers::zval_get_long;
 
 #[inline(always)]
-unsafe fn zend_safe_assign_to_variable_noref(
+fn zend_safe_assign_to_variable_noref(
     mut variable_ptr: *mut zval,
     mut value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::TypeFlags::new((*variable_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*variable_ptr).value.counted;
         let mut _z1: *mut zval = variable_ptr;
@@ -530,6 +531,7 @@ unsafe fn zend_safe_assign_to_variable_noref(
         (*_z1_0).value.counted = _gc_0;
         (*_z1_0).u1.type_info = _t_0;
     };
+    }
 }
 use php_zend_helpers::zend_object_properties_size;
 
@@ -1677,12 +1679,13 @@ static class_SplFixedArray_methods: php_zend_helpers::SyncStatic<[zend_function_
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_SplFixedArray(
+fn register_class_SplFixedArray(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
     mut class_entry_ArrayAccess: *mut zend_class_entry,
     mut class_entry_Countable: *mut zend_class_entry,
     mut class_entry_JsonSerializable: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -1903,6 +1906,7 @@ unsafe fn register_class_SplFixedArray(
     *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
+    }
 }
 static spl_handler_SplFixedArray: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -1939,25 +1943,30 @@ fn spl_fixed_array_from_obj(
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(32 as ::core::ffi::c_ulong as isize))
         as *mut spl_fixedarray_object;
 }
-unsafe fn spl_fixedarray_empty(mut array: *mut spl_fixedarray) -> bool {
+fn spl_fixedarray_empty(mut array: *mut spl_fixedarray) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*array).elements.is_null()) {
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 fn spl_fixedarray_resize_in_progress(array: &spl_fixedarray) -> bool {
     return php_zend_type_core::value_is_nonnegative((*array).cached_resize);
 }
-unsafe fn spl_fixedarray_default_ctor(mut array: *mut spl_fixedarray) {
+fn spl_fixedarray_default_ctor(mut array: *mut spl_fixedarray) {
+    unsafe {
     (*array).size = 0 as zend_long;
     (*array).elements = ::core::ptr::null_mut::<zval>();
     (*array).cached_resize = -(1 as ::core::ffi::c_int) as zend_long;
+    }
 }
-unsafe fn spl_fixedarray_init_elems(
+fn spl_fixedarray_init_elems(
     mut array: *mut spl_fixedarray,
     mut from: zend_long,
     mut to: zend_long,
 ) {
+    unsafe {
     let mut begin: *mut zval = (*array).elements.offset(from as isize);
     let mut end: *mut zval = (*array).elements.offset(to as isize);
     while begin != end {
@@ -1965,11 +1974,13 @@ unsafe fn spl_fixedarray_init_elems(
         begin = begin.offset(1);
         (*fresh0).u1.type_info = IS_NULL as uint32_t;
     }
+    }
 }
-unsafe fn spl_fixedarray_init_non_empty_struct(
+fn spl_fixedarray_init_non_empty_struct(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
 ) -> zend_result {
+    unsafe {
     (*array).size = 0 as zend_long;
     (*array).cached_resize = -(1 as ::core::ffi::c_int) as zend_long;
     if php_zend_type_core::value_is_nonzero(size) {
@@ -1994,11 +2005,13 @@ unsafe fn spl_fixedarray_init_non_empty_struct(
         (*array).elements = ::core::ptr::null_mut::<zval>();
     }
     return SUCCESS;
+    }
 }
-unsafe fn spl_fixedarray_init(
+fn spl_fixedarray_init(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::value_is_positive(size) {
         if (spl_fixedarray_init_non_empty_struct(array, size) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int) as ::core::ffi::c_int
@@ -2012,13 +2025,15 @@ unsafe fn spl_fixedarray_init(
         spl_fixedarray_default_ctor(array);
     }
     return SUCCESS;
+    }
 }
-unsafe fn spl_fixedarray_copy_range(
+fn spl_fixedarray_copy_range(
     mut array: *mut spl_fixedarray,
     mut offset: zend_long,
     mut begin: *mut zval,
     mut end: *mut zval,
 ) {
+    unsafe {
     let mut to: *mut zval = (*array).elements.offset(offset as isize) as *mut zval;
     while begin != end {
         let fresh4 = to;
@@ -2035,11 +2050,13 @@ unsafe fn spl_fixedarray_copy_range(
             zend_gc_addref(&mut (*_gc).gc);
         }
     }
+    }
 }
-unsafe fn spl_fixedarray_copy_ctor(
+fn spl_fixedarray_copy_ctor(
     mut to: *mut spl_fixedarray,
     mut from: *mut spl_fixedarray,
 ) -> zend_result {
+    unsafe {
     let mut size: zend_long = (*from).size;
     if (spl_fixedarray_init(to, size) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int)
     {
@@ -2051,12 +2068,14 @@ unsafe fn spl_fixedarray_copy_ctor(
         spl_fixedarray_copy_range(to, 0 as zend_long, begin, end);
     }
     return SUCCESS;
+    }
 }
-unsafe fn spl_fixedarray_dtor_range(
+fn spl_fixedarray_dtor_range(
     mut array: *mut spl_fixedarray,
     mut from: zend_long,
     mut to: zend_long,
 ) {
+    unsafe {
     (*array).size = from;
     let mut begin: *mut zval = (*array).elements.offset(from as isize);
     let mut end: *mut zval = (*array).elements.offset(to as isize);
@@ -2065,8 +2084,10 @@ unsafe fn spl_fixedarray_dtor_range(
         begin = begin.offset(1);
         zval_ptr_dtor(fresh1);
     }
+    }
 }
-unsafe fn spl_fixedarray_dtor(mut array: *mut spl_fixedarray) {
+fn spl_fixedarray_dtor(mut array: *mut spl_fixedarray) {
+    unsafe {
     if !spl_fixedarray_empty(array) {
         let mut begin: *mut zval = (*array).elements;
         let mut end: *mut zval = (*array).elements.offset((*array).size as isize);
@@ -2078,11 +2099,13 @@ unsafe fn spl_fixedarray_dtor(mut array: *mut spl_fixedarray) {
         }
         _efree(begin as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn spl_fixedarray_resize(
+fn spl_fixedarray_resize(
     mut array: *mut spl_fixedarray,
     mut size: zend_long,
 ) -> zend_result {
+    unsafe {
     if size == (*array).size {
         return SUCCESS;
     }
@@ -2133,12 +2156,14 @@ unsafe fn spl_fixedarray_resize(
         return spl_fixedarray_resize(array, cached_resize);
     }
     return SUCCESS;
+    }
 }
-unsafe fn spl_fixedarray_object_get_gc(
+fn spl_fixedarray_object_get_gc(
     mut obj: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(&mut *(obj));
     *table = (*intern).array.elements;
     *n = (*intern).array.size as ::core::ffi::c_int;
@@ -2149,11 +2174,13 @@ unsafe fn spl_fixedarray_object_get_gc(
     } else {
         return zend_std_get_properties(obj);
     };
+    }
 }
-unsafe fn spl_fixedarray_object_get_properties_for(
+fn spl_fixedarray_object_get_properties_for(
     mut obj: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
+    unsafe {
     let mut intern: *const spl_fixedarray_object = spl_fixed_array_from_obj(&mut *(obj));
     let mut source_properties: *mut HashTable = if php_zend_type_core::ptr_is_present((*obj).properties.is_null()) {
         (*obj).properties
@@ -2230,17 +2257,21 @@ unsafe fn spl_fixedarray_object_get_properties_for(
         }
     }
     return ht;
+    }
 }
-unsafe fn spl_fixedarray_object_free_storage(mut object: *mut zend_object) {
+fn spl_fixedarray_object_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(&mut *(object));
     spl_fixedarray_dtor(&raw mut (*intern).array);
     zend_object_std_dtor(&raw mut (*intern).std);
+    }
 }
-unsafe fn spl_fixedarray_object_new_ex(
+fn spl_fixedarray_object_new_ex(
     mut class_type: *mut zend_class_entry,
     mut orig: *mut zend_object,
     mut clone_orig: bool,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut spl_fixedarray_object = ::core::ptr::null_mut::<spl_fixedarray_object>();
     let mut parent: *mut zend_class_entry = class_type;
     intern = zend_object_alloc(
@@ -2273,17 +2304,21 @@ unsafe fn spl_fixedarray_object_new_ex(
         (*intern).fptr_count = fptr_count;
     }
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn spl_fixedarray_new(mut class_type: *mut zend_class_entry) -> *mut zend_object {
+fn spl_fixedarray_new(mut class_type: *mut zend_class_entry) -> *mut zend_object {
+    unsafe {
     return spl_fixedarray_object_new_ex(
         class_type,
         ::core::ptr::null_mut::<zend_object>(),
         false,
     );
+    }
 }
-unsafe fn spl_fixedarray_object_clone(
+fn spl_fixedarray_object_clone(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut new_object: *mut zend_object = spl_fixedarray_object_new_ex(
         (*old_object).ce as *mut zend_class_entry,
         old_object,
@@ -2291,9 +2326,11 @@ unsafe fn spl_fixedarray_object_clone(
     );
     zend_objects_clone_members(new_object, old_object);
     return new_object;
+    }
 }
 #[inline(never)]
-unsafe fn spl_offset_convert_to_ulong_slow(mut offset: *const zval) -> zend_ulong {
+fn spl_offset_convert_to_ulong_slow(mut offset: *const zval) -> zend_ulong {
+    unsafe {
     loop {
         match zval_get_type(offset) as ::core::ffi::c_int {
             IS_STRING => {
@@ -2331,20 +2368,24 @@ unsafe fn spl_offset_convert_to_ulong_slow(mut offset: *const zval) -> zend_ulon
         BP_VAR_R,
     );
     return 0 as zend_ulong;
+    }
 }
 #[inline(always)]
-unsafe fn spl_offset_convert_to_ulong(mut offset: *const zval) -> zend_ulong {
+fn spl_offset_convert_to_ulong(mut offset: *const zval) -> zend_ulong {
+    unsafe {
     if (zval_get_type(offset) as ::core::ffi::c_int == 4 as ::core::ffi::c_int)
     {
         return (*offset).value.lval as zend_ulong;
     } else {
         return spl_offset_convert_to_ulong_slow(offset);
     };
+    }
 }
-unsafe fn spl_fixedarray_object_read_dimension_helper(
+fn spl_fixedarray_object_read_dimension_helper(
     mut intern: *mut spl_fixedarray_object,
     mut offset: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2368,13 +2409,15 @@ unsafe fn spl_fixedarray_object_read_dimension_helper(
     } else {
         return (*intern).array.elements.offset(index as isize) as *mut zval;
     };
+    }
 }
-unsafe fn spl_fixedarray_object_read_dimension(
+fn spl_fixedarray_object_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if type_0 == BP_VAR_IS
         && spl_fixedarray_object_has_dimension(object, offset, 0 as ::core::ffi::c_int) == 0
     {
@@ -2408,12 +2451,14 @@ unsafe fn spl_fixedarray_object_read_dimension(
     }
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(&mut *(object));
     return spl_fixedarray_object_read_dimension_helper(intern, offset);
+    }
 }
-unsafe fn spl_fixedarray_object_write_dimension_helper(
+fn spl_fixedarray_object_write_dimension_helper(
     mut intern: *mut spl_fixedarray_object,
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(offset.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2441,12 +2486,14 @@ unsafe fn spl_fixedarray_object_write_dimension_helper(
         }
         zend_safe_assign_to_variable_noref(ptr, value);
     };
+    }
 }
-unsafe fn spl_fixedarray_object_write_dimension(
+fn spl_fixedarray_object_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
+    unsafe {
     if ((*object).ce != spl_ce_SplFixedArray.get()
         && (*(*(*(*object).ce).arrayaccess_funcs_ptr).zf_offsetset)
             .common
@@ -2473,11 +2520,13 @@ unsafe fn spl_fixedarray_object_write_dimension(
     }
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(&mut *(object));
     spl_fixedarray_object_write_dimension_helper(intern, offset, value);
+    }
 }
-unsafe fn spl_fixedarray_object_unset_dimension_helper(
+fn spl_fixedarray_object_unset_dimension_helper(
     mut intern: *mut spl_fixedarray_object,
     mut offset: *mut zval,
 ) {
+    unsafe {
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return;
@@ -2503,11 +2552,13 @@ unsafe fn spl_fixedarray_object_unset_dimension_helper(
             &raw mut null,
         );
     };
+    }
 }
-unsafe fn spl_fixedarray_object_unset_dimension(
+fn spl_fixedarray_object_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
+    unsafe {
     if (((*object).ce != spl_ce_SplFixedArray.get()
         && (*(*(*(*object).ce).arrayaccess_funcs_ptr).zf_offsetunset)
             .common
@@ -2524,12 +2575,14 @@ unsafe fn spl_fixedarray_object_unset_dimension(
     }
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(&mut *(object));
     spl_fixedarray_object_unset_dimension_helper(intern, offset);
+    }
 }
-unsafe fn spl_fixedarray_object_has_dimension_helper(
+fn spl_fixedarray_object_has_dimension_helper(
     mut intern: *mut spl_fixedarray_object,
     mut offset: *mut zval,
     mut check_empty: bool,
 ) -> bool {
+    unsafe {
     let mut index: zend_ulong = spl_offset_convert_to_ulong(offset);
     if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
         return false_0 != 0;
@@ -2543,12 +2596,14 @@ unsafe fn spl_fixedarray_object_has_dimension_helper(
     return zval_get_type((*intern).array.elements.offset(index as isize) as *mut zval)
         as ::core::ffi::c_int
         != IS_NULL;
+    }
 }
-unsafe fn spl_fixedarray_object_has_dimension(
+fn spl_fixedarray_object_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if ((*object).ce != spl_ce_SplFixedArray.get()
         && (*(*(*(*object).ce).arrayaccess_funcs_ptr).zf_offsetexists)
             .common
@@ -2573,11 +2628,13 @@ unsafe fn spl_fixedarray_object_has_dimension(
     let mut intern: *mut spl_fixedarray_object = spl_fixed_array_from_obj(&mut *(object));
     return spl_fixedarray_object_has_dimension_helper(intern, offset, php_zend_type_core::value_is_nonzero(check_empty))
         as ::core::ffi::c_int;
+    }
 }
-unsafe fn spl_fixedarray_object_count_elements(
+fn spl_fixedarray_object_count_elements(
     mut object: *mut zend_object,
     mut count: *mut zend_long,
 ) -> zend_result {
+    unsafe {
     let mut intern: *mut spl_fixedarray_object = ::core::ptr::null_mut::<spl_fixedarray_object>();
     intern = spl_fixed_array_from_obj(&mut *(object));
     if php_zend_type_core::ptr_is_present((*intern).fptr_count.is_null()) {
@@ -2597,6 +2654,7 @@ unsafe fn spl_fixedarray_object_count_elements(
         *count = (*intern).array.size;
     }
     return SUCCESS;
+    }
 }
 pub fn zim_SplFixedArray___construct(
     mut execute_data: *mut zend_execute_data,
@@ -3434,10 +3492,13 @@ pub fn zim_SplFixedArray_getIterator(
     }
 }
 use crate::ext_spl_array::spl_array_it_dtor as spl_fixedarray_it_dtor;
-unsafe fn spl_fixedarray_it_rewind(mut iter: *mut zend_object_iterator) {
+fn spl_fixedarray_it_rewind(mut iter: *mut zend_object_iterator) {
+    unsafe {
     (*(iter as *mut spl_fixedarray_it)).current = 0 as zend_long;
+    }
 }
-unsafe fn spl_fixedarray_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
+fn spl_fixedarray_it_valid(mut iter: *mut zend_object_iterator) -> zend_result {
+    unsafe {
     let mut iterator: *mut spl_fixedarray_it = iter as *mut spl_fixedarray_it;
     let mut object: *mut spl_fixedarray_object =
         spl_fixed_array_from_obj(&mut *((*iter).data.value.obj as *mut zend_object));
@@ -3445,10 +3506,12 @@ unsafe fn spl_fixedarray_it_valid(mut iter: *mut zend_object_iterator) -> zend_r
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
-unsafe fn spl_fixedarray_it_get_current_data(
+fn spl_fixedarray_it_get_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
+    unsafe {
     let mut zindex: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3466,18 +3529,23 @@ unsafe fn spl_fixedarray_it_get_current_data(
         data = &raw mut (*executor_globals.as_ptr()).uninitialized_zval;
     }
     return data;
+    }
 }
-unsafe fn spl_fixedarray_it_get_current_key(
+fn spl_fixedarray_it_get_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
+    unsafe {
     let mut __z: *mut zval = key;
     (*__z).value.lval = (*(iter as *mut spl_fixedarray_it)).current;
     (*__z).u1.type_info = IS_LONG as uint32_t;
+    }
 }
-unsafe fn spl_fixedarray_it_move_forward(mut iter: *mut zend_object_iterator) {
+fn spl_fixedarray_it_move_forward(mut iter: *mut zend_object_iterator) {
+    unsafe {
     let ref mut fresh6 = (*(iter as *mut spl_fixedarray_it)).current;
     *fresh6 += 1;
+    }
 }
 static spl_fixedarray_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
@@ -3504,11 +3572,12 @@ static spl_fixedarray_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterato
         get_gc: None,
     }
 });
-unsafe fn spl_fixedarray_get_iterator(
+fn spl_fixedarray_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
 ) -> *mut zend_object_iterator {
+    unsafe {
     let mut iterator: *mut spl_fixedarray_it = ::core::ptr::null_mut::<spl_fixedarray_it>();
     if php_zend_type_core::value_is_nonzero(by_ref) {
         zend_throw_error(
@@ -3595,6 +3664,7 @@ unsafe fn spl_fixedarray_get_iterator(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     (*iterator).intern.funcs = &raw const spl_fixedarray_it_funcs as *const _;
     return &raw mut (*iterator).intern;
+    }
 }
 pub fn zm_startup_spl_fixedarray(
     mut type_0: ::core::ffi::c_int,

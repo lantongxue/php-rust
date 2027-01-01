@@ -600,11 +600,12 @@ pub const FLOAT8LABEL: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"floa
 pub const FIN_DISCARD: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const FIN_CLOSE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const FIN_ABORT: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
-unsafe fn pdo_pgsql_try_cmd(
+fn pdo_pgsql_try_cmd(
     mut cmd: *const ::core::ffi::c_char,
     mut ok_sqlstate: *const ::core::ffi::c_char,
     mut H: *mut pdo_pgsql_db_handle,
 ) -> bool {
+    unsafe {
     let mut result: bool = false_0 != 0;
     let mut q: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
@@ -654,11 +655,13 @@ unsafe fn pdo_pgsql_try_cmd(
         PQclear(res);
     }
     return result;
+    }
 }
-unsafe fn pgsql_stmt_finish(
+fn pgsql_stmt_finish(
     mut S: *mut pdo_pgsql_stmt,
     mut fin_mode: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*S).H;
     if php_zend_type_core::value_is_nonzero((*S).is_running_unbuffered as ::core::ffi::c_int) && (*H).running_stmt == S
         && php_zend_type_core::ptr_is_present((*S).result.is_null()) && php_zend_type_core::flags_any_set(fin_mode, FIN_ABORT)
@@ -751,8 +754,10 @@ unsafe fn pgsql_stmt_finish(
         }
         (*S).is_prepared = false_0 != 0;
     }
+    }
 }
-unsafe fn pgsql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+fn pgsql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     let mut server_obj_usable: bool = php_pdo_stmt_valid_db_obj_handle(stmt);
     if server_obj_usable {
@@ -830,10 +835,12 @@ unsafe fn pgsql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     _efree(S as *mut ::core::ffi::c_void);
     (*stmt).driver_data = NULL_1;
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pgsql_stmt_execute(
+fn pgsql_stmt_execute(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     let mut H: *mut pdo_pgsql_db_handle = (*S).H;
     let mut status: ExecStatusType = PGRES_EMPTY_QUERY;
@@ -1113,12 +1120,14 @@ unsafe fn pgsql_stmt_execute(
         pdo_pgsql_close_lob_streams((*stmt).dbh);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pgsql_stmt_param_hook(
+fn pgsql_stmt_param_hook(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,
     mut event_type: pdo_param_event,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     if (*stmt).supports_placeholders() as ::core::ffi::c_int
         == PDO_PLACEHOLDER_NAMED as ::core::ffi::c_int && php_zend_type_core::value_is_nonzero((*param).is_param)
@@ -1406,12 +1415,14 @@ unsafe fn pgsql_stmt_param_hook(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pgsql_stmt_fetch(
+fn pgsql_stmt_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     if php_zend_type_core::ptr_is_present((*S).cursor_name.is_null()) {
         let mut ori_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1551,11 +1562,13 @@ unsafe fn pgsql_stmt_fetch(
             return 0 as ::core::ffi::c_int
         }
     };
+    }
 }
-unsafe fn pgsql_stmt_describe(
+fn pgsql_stmt_describe(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     let mut cols: *mut pdo_column_data = (*stmt).columns;
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1572,13 +1585,15 @@ unsafe fn pgsql_stmt_describe(
     (*cols.offset(colno as isize)).precision = PQfmod((*S).result, colno) as zend_ulong;
     (*(*S).cols.offset(colno as isize)).pgsql_type = PQftype((*S).result, colno);
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pgsql_stmt_get_col(
+fn pgsql_stmt_get_col(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut result: *mut zval,
     mut type_0: *mut pdo_param_type,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     if php_zend_type_core::ptr_is_absent((*S).result.is_null()) {
         return 0 as ::core::ffi::c_int;
@@ -1726,12 +1741,14 @@ unsafe fn pgsql_stmt_get_col(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 #[inline(always)]
-unsafe fn pdo_pgsql_translate_oid_to_table(
+fn pdo_pgsql_translate_oid_to_table(
     mut oid: Oid,
     mut conn: *mut PGconn,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut table_name: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1775,12 +1792,14 @@ unsafe fn pdo_pgsql_translate_oid_to_table(
     table_name = _estrdup(table_name);
     PQclear(tmp_res);
     return table_name;
+    }
 }
-unsafe fn pgsql_stmt_get_column_meta(
+fn pgsql_stmt_get_column_meta(
     mut stmt: *mut pdo_stmt_t,
     mut colno: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     let mut q: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1950,17 +1969,19 @@ unsafe fn pgsql_stmt_get_column_meta(
         param_type as zend_long,
     );
     return 1 as ::core::ffi::c_int;
+    }
 }
 fn pdo_pgsql_stmt_cursor_closer(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     return 1 as ::core::ffi::c_int;
 }
-unsafe fn pgsql_stmt_get_attr(
+fn pgsql_stmt_get_attr(
     mut stmt: *mut pdo_stmt_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     match attr {
         1001 => {
@@ -1996,6 +2017,7 @@ unsafe fn pgsql_stmt_get_attr(
         }
         _ => return 0 as ::core::ffi::c_int,
     };
+    }
 }
 pub static pgsql_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {

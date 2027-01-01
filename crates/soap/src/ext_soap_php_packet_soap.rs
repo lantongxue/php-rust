@@ -437,12 +437,13 @@ pub const SOAP_1_1_ENV_NAMESPACE: [::core::ffi::c_char; 42] = { const __S: &[u8;
 pub const SOAP_1_2_ENV_NAMESPACE: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"http://www.w3.org/2003/05/soap-envelope\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SOAP_1_1_ENC_NAMESPACE: [::core::ffi::c_char; 42] = { const __S: &[u8; 42] = b"http://schemas.xmlsoap.org/soap/encoding/\0"; let mut __a = [0 as ::core::ffi::c_char; 42]; let mut __i = 0usize; while __i < 42 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const RPC_SOAP12_NAMESPACE: [::core::ffi::c_char; 35] = { const __S: &[u8; 35] = b"http://www.w3.org/2003/05/soap-rpc\0"; let mut __a = [0 as ::core::ffi::c_char; 35]; let mut __i = 0usize; while __i < 35 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe fn master_to_zval_with_doc_cleanup(
+fn master_to_zval_with_doc_cleanup(
     mut ret: *mut zval,
     mut encode: encodePtr,
     mut data: xmlNodePtr,
     mut doc: xmlDocPtr,
 ) {
+    unsafe {
     let mut bailout: bool = false_0 != 0;
     (*ret).u1.type_info = IS_UNDEF as uint32_t;
     let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
@@ -472,6 +473,7 @@ unsafe fn master_to_zval_with_doc_cleanup(
                 as *const ::core::ffi::c_char,
             39 as uint32_t,
         );
+    }
     }
 }
 pub fn parse_packet_soap(

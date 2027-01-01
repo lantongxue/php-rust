@@ -784,11 +784,12 @@ use php_zend_helpers::zend_string_release_ex;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn zend_hash_index_add_ptr(
+fn zend_hash_index_add_ptr(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -799,6 +800,7 @@ unsafe fn zend_hash_index_add_ptr(
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add(ht, h, &raw mut tmp);
     return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL_0 };
+    }
 }
 use php_zend_helpers::zval_ptr_dtor_str;
 
@@ -816,11 +818,12 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
     | PHP_STREAM_FREE_RELEASE_STREAM;
 pub const PHP_POLLREADABLE: ::core::ffi::c_int = POLLIN | POLLERR | POLLHUP;
 #[inline]
-unsafe fn php_pollfd_for_ms(
+fn php_pollfd_for_ms(
     mut fd: php_socket_t,
     mut events: ::core::ffi::c_int,
     mut timeout: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: php_pollfd = pollfd {
         fd: 0,
         events: 0,
@@ -835,24 +838,28 @@ unsafe fn php_pollfd_for_ms(
         return p.revents as ::core::ffi::c_int;
     }
     return n;
+    }
 }
 pub const PDO_DRIVER_API: ::core::ffi::c_int = 20240423 as ::core::ffi::c_int;
 pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 use php_zend_helpers::pdo_attr_lval;
 
 #[inline]
-unsafe fn php_pdo_dbh_fetch_inner(
+fn php_pdo_dbh_fetch_inner(
     mut obj: *mut zend_object,
 ) -> *mut pdo_dbh_t {
+    unsafe {
     return (*((obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut pdo_dbh_object_t))
         .inner;
+    }
 }
 pub const InvalidOid: Oid = 0 as ::core::ffi::c_int as Oid;
-unsafe fn _pdo_pgsql_trim_message(
+fn _pdo_pgsql_trim_message(
     mut message: *const ::core::ffi::c_char,
     mut persistent: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut i: size_t = strlen(message);
     let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1024,10 +1031,12 @@ unsafe fn _pdo_pgsql_trim_message(
     memcpy(tmp as *mut ::core::ffi::c_void, message as *const ::core::ffi::c_void, i);
     *tmp.offset(i as isize) = '\0' as i32 as ::core::ffi::c_char;
     return tmp;
+    }
 }
-unsafe fn _pdo_pgsql_escape_credentials(
+fn _pdo_pgsql_escape_credentials(
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::ptr_is_present(str.is_null()) {
         return php_addcslashes_str(
             str,
@@ -1037,6 +1046,7 @@ unsafe fn _pdo_pgsql_escape_credentials(
         );
     }
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn _pdo_pgsql_error(
@@ -1094,7 +1104,8 @@ pub unsafe extern "C" fn _pdo_pgsql_error(
     }
     return errcode;
 }
-unsafe fn pdo_pgsql_gc_active() -> bool {
+fn pdo_pgsql_gc_active() -> bool {
+    unsafe {
     let mut status: zend_gc_status = _zend_gc_status {
         active: false,
         gc_protected: false,
@@ -1111,11 +1122,13 @@ unsafe fn pdo_pgsql_gc_active() -> bool {
     };
     zend_gc_get_status(&raw mut status);
     return status.active;
+    }
 }
-unsafe fn _pdo_pgsql_notice(
+fn _pdo_pgsql_notice(
     mut context: *mut ::core::ffi::c_void,
     mut message: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let mut dbh: *mut pdo_dbh_t = context as *mut pdo_dbh_t;
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut fc: *mut zend_fcall_info_cache = (*H).notice_callback;
@@ -1146,12 +1159,14 @@ unsafe fn _pdo_pgsql_notice(
         );
         zval_ptr_dtor_str(&raw mut zarg);
     }
+    }
 }
-unsafe fn pdo_pgsql_fetch_error_func(
+fn pdo_pgsql_fetch_error_func(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut info: *mut zval,
 ) {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut einfo: *mut pdo_pgsql_error_info = &raw mut (*H).einfo;
     if php_zend_type_core::value_is_nonzero((*einfo).errcode) {
@@ -1161,6 +1176,7 @@ unsafe fn pdo_pgsql_fetch_error_func(
     }
     if php_zend_type_core::ptr_is_present((*einfo).errmsg.is_null()) {
         add_next_index_string(info, (*einfo).errmsg);
+    }
     }
 }
 #[no_mangle]
@@ -1173,11 +1189,12 @@ pub unsafe extern "C" fn pdo_pgsql_cleanup_notice_callback(
         (*H).notice_callback = ::core::ptr::null_mut::<zend_fcall_info_cache>();
     }
 }
-unsafe fn pgsql_lob_write(
+fn pgsql_lob_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut self_0: *mut pdo_pgsql_lob_self = (*stream).abstract_0
         as *mut pdo_pgsql_lob_self;
     return lo_write(
@@ -1186,20 +1203,24 @@ unsafe fn pgsql_lob_write(
         buf as *mut ::core::ffi::c_char,
         count,
     ) as ssize_t;
+    }
 }
-unsafe fn pgsql_lob_read(
+fn pgsql_lob_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
+    unsafe {
     let mut self_0: *mut pdo_pgsql_lob_self = (*stream).abstract_0
         as *mut pdo_pgsql_lob_self;
     return lo_read((*self_0).conn, (*self_0).lfd, buf, count) as ssize_t;
+    }
 }
-unsafe fn pgsql_lob_close(
+fn pgsql_lob_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut self_0: *mut pdo_pgsql_lob_self = (*stream).abstract_0
         as *mut pdo_pgsql_lob_self;
     let mut H: *mut pdo_pgsql_db_handle = (*php_pdo_dbh_fetch_inner((*self_0).dbh.value.obj as *mut zend_object))
@@ -1211,16 +1232,18 @@ unsafe fn pgsql_lob_close(
     zval_ptr_dtor(&raw mut (*self_0).dbh);
     _efree(self_0 as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn pgsql_lob_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn pgsql_lob_seek(
+fn pgsql_lob_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
     mut newoffset: *mut zend_off_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut self_0: *mut pdo_pgsql_lob_self = (*stream).abstract_0
         as *mut pdo_pgsql_lob_self;
     let mut pos: zend_off_t = lo_lseek64(
@@ -1235,6 +1258,7 @@ unsafe fn pgsql_lob_seek(
     } else {
         -(1 as ::core::ffi::c_int)
     };
+    }
 }
 pub static pdo_pgsql_lob_stream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
@@ -1335,7 +1359,8 @@ pub fn pdo_pgsql_close_lob_streams(mut dbh: *mut pdo_dbh_t) {
     }
     }
 }
-unsafe fn pgsql_handle_closer(mut dbh: *mut pdo_dbh_t) {
+fn pgsql_handle_closer(mut dbh: *mut pdo_dbh_t) {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     if php_zend_type_core::ptr_is_present(H.is_null()) {
         if php_zend_type_core::ptr_is_present((*H).lob_streams.is_null()) {
@@ -1368,13 +1393,15 @@ unsafe fn pgsql_handle_closer(mut dbh: *mut pdo_dbh_t) {
         };
         (*dbh).driver_data = NULL_1;
     }
+    }
 }
-unsafe fn pgsql_handle_preparer(
+fn pgsql_handle_preparer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *mut zend_string,
     mut stmt: *mut pdo_stmt_t,
     mut driver_options: *mut zval,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut S: *mut pdo_pgsql_stmt = _ecalloc(
         1 as size_t,
@@ -1477,11 +1504,13 @@ unsafe fn pgsql_handle_preparer(
         );
     }
     return true_0 != 0;
+    }
 }
-unsafe fn pgsql_handle_doer(
+fn pgsql_handle_doer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,
 ) -> zend_long {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     let mut ret: zend_long = 1 as zend_long;
@@ -1533,12 +1562,14 @@ unsafe fn pgsql_handle_doer(
         pdo_pgsql_close_lob_streams(dbh);
     }
     return ret;
+    }
 }
-unsafe fn pgsql_handle_quoter(
+fn pgsql_handle_quoter(
     mut dbh: *mut pdo_dbh_t,
     mut unquoted: *const zend_string,
     mut paramtype: pdo_param_type,
 ) -> *mut zend_string {
+    unsafe {
     let mut escaped: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
         ::core::ffi::c_uchar,
     >();
@@ -1672,11 +1703,13 @@ unsafe fn pgsql_handle_quoter(
         as *mut zend_string;
     _efree(quoted as *mut ::core::ffi::c_void);
     return quoted_str;
+    }
 }
-unsafe fn pdo_pgsql_last_insert_id(
+fn pdo_pgsql_last_insert_id(
     mut dbh: *mut pdo_dbh_t,
     mut name: *const zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut id: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
@@ -1729,6 +1762,7 @@ unsafe fn pdo_pgsql_last_insert_id(
         PQclear(res);
     }
     return id;
+    }
 }
 pub fn pdo_libpq_version(
     mut buf: *mut ::core::ffi::c_char,
@@ -1761,11 +1795,12 @@ pub fn pdo_libpq_version(
     };
     }
 }
-unsafe fn pdo_pgsql_get_attribute(
+fn pdo_pgsql_get_attribute(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     match attr {
         20 => {
@@ -1941,8 +1976,10 @@ unsafe fn pdo_pgsql_get_attribute(
         _ => return 0 as ::core::ffi::c_int,
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_pgsql_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
+fn pdo_pgsql_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     if PQconsumeInput((*H).server) == 0
         || PQstatus((*H).server) as ::core::ffi::c_uint
@@ -1957,16 +1994,20 @@ unsafe fn pdo_pgsql_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
+    }
 }
-unsafe fn pgsql_handle_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+fn pgsql_handle_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     return PQtransactionStatus((*H).server) as ::core::ffi::c_uint
         > PQTRANS_IDLE as ::core::ffi::c_int as ::core::ffi::c_uint;
+    }
 }
-unsafe fn pdo_pgsql_transaction_cmd(
+fn pdo_pgsql_transaction_cmd(
     mut cmd: *const ::core::ffi::c_char,
     mut dbh: *mut pdo_dbh_t,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     let mut ret: bool = true_0 != 0;
@@ -1988,14 +2029,18 @@ unsafe fn pdo_pgsql_transaction_cmd(
     }
     PQclear(res);
     return ret;
+    }
 }
-unsafe fn pgsql_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+fn pgsql_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     return pdo_pgsql_transaction_cmd(
         b"BEGIN\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
     );
+    }
 }
-unsafe fn pgsql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+fn pgsql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut ret: bool = pdo_pgsql_transaction_cmd(
         b"COMMIT\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
@@ -2006,8 +2051,10 @@ unsafe fn pgsql_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
         (*dbh).set_in_txn(pgsql_handle_in_transaction(dbh) as bool);
     }
     return ret;
+    }
 }
-unsafe fn pgsql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+fn pgsql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut ret: ::core::ffi::c_int = pdo_pgsql_transaction_cmd(
         b"ROLLBACK\0" as *const u8 as *const ::core::ffi::c_char,
         dbh,
@@ -2016,11 +2063,13 @@ unsafe fn pgsql_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
         pdo_pgsql_close_lob_streams(dbh);
     }
     return php_zend_type_core::value_is_nonzero(ret);
+    }
 }
-unsafe fn _pdo_pgsql_send_copy_data(
+fn _pdo_pgsql_send_copy_data(
     mut H: *mut pdo_pgsql_db_handle,
     mut line: *mut zval,
 ) -> bool {
+    unsafe {
     let mut query_len: size_t = 0;
     let mut query: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if !try_convert_to_string(line as *mut zval) {
@@ -2059,6 +2108,7 @@ unsafe fn _pdo_pgsql_send_copy_data(
     }
     zend_string_release_ex(query as *mut zend_string, false_0 != 0);
     return true_0 != 0;
+    }
 }
 pub fn pgsqlCopyFromArray_internal(
     mut execute_data: *mut zend_execute_data,
@@ -3835,7 +3885,8 @@ fn pdo_pgsql_get_driver_methods(
         _ => return ::core::ptr::null::<zend_function_entry>(),
     };
 }
-unsafe fn pdo_pgsql_request_shutdown(mut dbh: *mut pdo_dbh_t) {
+fn pdo_pgsql_request_shutdown(mut dbh: *mut pdo_dbh_t) {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     if php_zend_type_core::ptr_is_present(H.is_null()) {
         (*H).set_in_stmt_dtor(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
@@ -3843,12 +3894,14 @@ unsafe fn pdo_pgsql_request_shutdown(mut dbh: *mut pdo_dbh_t) {
     if php_zend_type_core::ptr_is_present(H.is_null()) && (*dbh).refcount <= 2 as uint32_t {
         pdo_pgsql_cleanup_notice_callback(H);
     }
+    }
 }
-unsafe fn pdo_pgsql_set_attr(
+fn pdo_pgsql_set_attr(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> bool {
+    unsafe {
     let mut bval: bool = false;
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     match attr {
@@ -3875,14 +3928,17 @@ unsafe fn pdo_pgsql_set_attr(
         }
         _ => return false_0 != 0,
     };
+    }
 }
-unsafe fn pdo_pgsql_get_gc(
+fn pdo_pgsql_get_gc(
     mut dbh: *mut pdo_dbh_t,
     mut gc_buffer: *mut zend_get_gc_buffer,
 ) {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     if !(*dbh).is_persistent() && php_zend_type_core::ptr_is_present(H.is_null()) && php_zend_type_core::ptr_is_present((*H).notice_callback.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, (*H).notice_callback);
+    }
     }
 }
 static pgsql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
@@ -3947,10 +4003,11 @@ static pgsql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_h
         ),
     }
 });
-unsafe fn pdo_pgsql_handle_factory(
+fn pdo_pgsql_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_pgsql_db_handle = ::core::ptr::null_mut::<pdo_pgsql_db_handle>();
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4161,6 +4218,7 @@ unsafe fn pdo_pgsql_handle_factory(
         pgsql_handle_closer(dbh);
     }
     return ret;
+    }
 }
 #[no_mangle]
 pub static pdo_pgsql_driver: php_zend_helpers::SyncStatic<pdo_driver_t> = php_zend_helpers::SyncStatic(pdo_driver_t {

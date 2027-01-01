@@ -707,10 +707,12 @@ pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
 use php_zend_helpers::pdo_attr_lval;
 
 #[inline]
-unsafe fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+    unsafe {
     return (*((obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_dbh_object_t))
         .inner;
+    }
 }
 
 pub const SQLITE_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -820,19 +822,22 @@ pub fn _pdo_sqlite_error(
     return (*einfo).errcode as ::core::ffi::c_int;
     }
 }
-unsafe fn pdo_sqlite_fetch_error_func(
+fn pdo_sqlite_fetch_error_func(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut info: *mut zval,
 ) {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     let mut einfo: *mut pdo_sqlite_error_info = &raw mut (*H).einfo;
     if php_zend_type_core::value_is_nonzero((*einfo).errcode) {
         add_next_index_long(info, (*einfo).errcode as zend_long);
         add_next_index_string(info, (*einfo).errmsg);
     }
+    }
 }
-unsafe fn pdo_sqlite_cleanup_callbacks(mut H: *mut pdo_sqlite_db_handle) {
+fn pdo_sqlite_cleanup_callbacks(mut H: *mut pdo_sqlite_db_handle) {
+    unsafe {
     let mut func: *mut pdo_sqlite_func = ::core::ptr::null_mut::<pdo_sqlite_func>();
     if php_zend_type_core::ptr_is_present((*H).authorizer_fcc.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*H).authorizer_fcc);
@@ -884,8 +889,10 @@ unsafe fn pdo_sqlite_cleanup_callbacks(mut H: *mut pdo_sqlite_db_handle) {
         }
         _efree(collation as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn sqlite_handle_closer(mut dbh: *mut pdo_dbh_t) {
+fn sqlite_handle_closer(mut dbh: *mut pdo_dbh_t) {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     if php_zend_type_core::ptr_is_present(H.is_null()) {
         let mut einfo: *mut pdo_sqlite_error_info = &raw mut (*H).einfo;
@@ -909,13 +916,15 @@ unsafe fn sqlite_handle_closer(mut dbh: *mut pdo_dbh_t) {
         };
         (*dbh).driver_data = NULL_0;
     }
+    }
 }
-unsafe fn sqlite_handle_preparer(
+fn sqlite_handle_preparer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *mut zend_string,
     mut stmt: *mut pdo_stmt_t,
     mut driver_options: *mut zval,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     let mut S: *mut pdo_sqlite_stmt = _ecalloc(
         1 as size_t,
@@ -965,11 +974,13 @@ unsafe fn sqlite_handle_preparer(
         202 as ::core::ffi::c_int,
     );
     return false_0 != 0;
+    }
 }
-unsafe fn sqlite_handle_doer(
+fn sqlite_handle_doer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,
 ) -> zend_long {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     if sqlite3_exec(
         (*H).db,
@@ -990,19 +1001,23 @@ unsafe fn sqlite_handle_doer(
     } else {
         return sqlite3_changes((*H).db) as zend_long;
     };
+    }
 }
-unsafe fn pdo_sqlite_last_insert_id(
+fn pdo_sqlite_last_insert_id(
     mut dbh: *mut pdo_dbh_t,
     mut name: *const zend_string,
 ) -> *mut zend_string {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     return zend_i64_to_str(sqlite3_last_insert_rowid((*H).db) as int64_t);
+    }
 }
-unsafe fn sqlite_handle_quoter(
+fn sqlite_handle_quoter(
     mut dbh: *mut pdo_dbh_t,
     mut unquoted: *const zend_string,
     mut paramtype: pdo_param_type,
 ) -> *mut zend_string {
+    unsafe {
     let mut quoted: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if (*unquoted).len > ((INT_MAX - 3 as ::core::ffi::c_int) / 2 as ::core::ffi::c_int) as size_t {
         return ::core::ptr::null_mut::<zend_string>();
@@ -1040,8 +1055,10 @@ unsafe fn sqlite_handle_quoter(
         zend_string_init(quoted, strlen(quoted), false) as *mut zend_string;
     _efree(quoted as *mut ::core::ffi::c_void);
     return quoted_str;
+    }
 }
-unsafe fn sqlite_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+fn sqlite_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     let mut begin_statement: *const ::core::ffi::c_char =
         b"BEGIN\0" as *const u8 as *const ::core::ffi::c_char;
@@ -1078,8 +1095,10 @@ unsafe fn sqlite_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn sqlite_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+fn sqlite_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     if sqlite3_exec(
         (*H).db,
@@ -1099,8 +1118,10 @@ unsafe fn sqlite_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn sqlite_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+fn sqlite_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     if sqlite3_exec(
         (*H).db,
@@ -1120,12 +1141,14 @@ unsafe fn sqlite_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
-unsafe fn pdo_sqlite_get_attribute(
+fn pdo_sqlite_get_attribute(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     match attr {
         5 | 4 => {
@@ -1145,16 +1168,20 @@ unsafe fn pdo_sqlite_get_attribute(
         _ => return 0 as ::core::ffi::c_int,
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_sqlite_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+fn pdo_sqlite_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     return php_zend_type_core::ptr_is_present((*H).db.is_null()) && sqlite3_get_autocommit((*H).db) == 0 as ::core::ffi::c_int;
+    }
 }
-unsafe fn pdo_sqlite_set_attr(
+fn pdo_sqlite_set_attr(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut val: *mut zval,
 ) -> bool {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     let mut lval: zend_long = 0;
     match attr {
@@ -1187,14 +1214,16 @@ unsafe fn pdo_sqlite_set_attr(
         _ => {}
     }
     return false_0 != 0;
+    }
 }
-unsafe fn do_callback(
+fn do_callback(
     mut fcc: *mut zend_fcall_info_cache,
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut sqlite3_value,
     mut context: *mut sqlite3_context,
     mut is_agg: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zargs: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1424,12 +1453,14 @@ unsafe fn do_callback(
         zval_ptr_dtor(&raw mut retval);
     }
     return ret;
+    }
 }
-unsafe fn php_sqlite3_func_step_callback(
+fn php_sqlite3_func_step_callback(
     mut context: *mut sqlite3_context,
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut sqlite3_value,
 ) {
+    unsafe {
     let mut func: *mut pdo_sqlite_func = sqlite3_user_data(context) as *mut pdo_sqlite_func;
     do_callback(
         &raw mut (*func).step,
@@ -1438,8 +1469,10 @@ unsafe fn php_sqlite3_func_step_callback(
         context,
         1 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe fn php_sqlite3_func_final_callback(mut context: *mut sqlite3_context) {
+fn php_sqlite3_func_final_callback(mut context: *mut sqlite3_context) {
+    unsafe {
     let mut func: *mut pdo_sqlite_func = sqlite3_user_data(context) as *mut pdo_sqlite_func;
     do_callback(
         &raw mut (*func).fini,
@@ -1448,14 +1481,16 @@ unsafe fn php_sqlite3_func_final_callback(mut context: *mut sqlite3_context) {
         context,
         1 as ::core::ffi::c_int,
     );
+    }
 }
-unsafe extern "C" fn php_sqlite3_collation_callback(
+extern "C" fn php_sqlite3_collation_callback(
     mut context: *mut ::core::ffi::c_void,
     mut string1_len: ::core::ffi::c_int,
     mut string1: *const ::core::ffi::c_void,
     mut string2_len: ::core::ffi::c_int,
     mut string2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut zargs: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
@@ -1523,12 +1558,14 @@ unsafe extern "C" fn php_sqlite3_collation_callback(
         };
     }
     return ret;
+    }
 }
-unsafe fn php_sqlite3_func_callback(
+fn php_sqlite3_func_callback(
     mut context: *mut sqlite3_context,
     mut argc: ::core::ffi::c_int,
     mut argv: *mut *mut sqlite3_value,
 ) {
+    unsafe {
     let mut func: *mut pdo_sqlite_func = sqlite3_user_data(context) as *mut pdo_sqlite_func;
     do_callback(
         &raw mut (*func).func,
@@ -1537,6 +1574,7 @@ unsafe fn php_sqlite3_func_callback(
         context,
         0 as ::core::ffi::c_int,
     );
+    }
 }
 pub fn pdo_sqlite_create_function_internal(
     mut execute_data: *mut zend_execute_data,
@@ -2228,16 +2266,19 @@ fn get_driver_methods(
         _ => return ::core::ptr::null::<zend_function_entry>(),
     };
 }
-unsafe fn pdo_sqlite_request_shutdown(mut dbh: *mut pdo_dbh_t) {
+fn pdo_sqlite_request_shutdown(mut dbh: *mut pdo_dbh_t) {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     if php_zend_type_core::ptr_is_present(H.is_null()) {
         pdo_sqlite_cleanup_callbacks(H);
     }
+    }
 }
-unsafe fn pdo_sqlite_get_gc(
+fn pdo_sqlite_get_gc(
     mut dbh: *mut pdo_dbh_t,
     mut gc_buffer: *mut zend_get_gc_buffer,
 ) {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = (*dbh).driver_data as *mut pdo_sqlite_db_handle;
     if php_zend_type_core::ptr_is_present((*H).authorizer_fcc.function_handler.is_null()) {
         zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*H).authorizer_fcc);
@@ -2261,6 +2302,7 @@ unsafe fn pdo_sqlite_get_gc(
             zend_get_gc_buffer_add_fcc(gc_buffer, &raw mut (*collation).callback);
         }
         collation = (*collation).next;
+    }
     }
 }
 static sqlite_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
@@ -2317,9 +2359,10 @@ static sqlite_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_
         ),
     }
 });
-unsafe fn make_filename_safe(
+fn make_filename_safe(
     mut filename: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(filename.is_null()) {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
@@ -2355,8 +2398,9 @@ unsafe fn make_filename_safe(
         return fullpath;
     }
     return _estrdup(filename);
+    }
 }
-unsafe fn authorizer(
+fn authorizer(
     mut autharg: *mut ::core::ffi::c_void,
     mut access_type: ::core::ffi::c_int,
     mut arg1: *const ::core::ffi::c_char,
@@ -2364,6 +2408,7 @@ unsafe fn authorizer(
     mut arg3: *const ::core::ffi::c_char,
     mut arg4: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*core_globals.as_ptr()).open_basedir.is_null()) && php_zend_type_core::value_is_nonzero(*(*core_globals.as_ptr()).open_basedir as ::core::ffi::c_int)
     {
         if access_type == SQLITE_ATTACH {
@@ -2490,11 +2535,13 @@ unsafe fn authorizer(
         (&raw mut argv as *mut zval).offset(4 as ::core::ffi::c_int as isize) as *mut zval,
     );
     return authreturn;
+    }
 }
-unsafe fn pdo_sqlite_handle_factory(
+fn pdo_sqlite_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut H: *mut pdo_sqlite_db_handle = ::core::ptr::null_mut::<pdo_sqlite_db_handle>();
     let mut i: ::core::ffi::c_int = 0;
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -2576,6 +2623,7 @@ unsafe fn pdo_sqlite_handle_factory(
     }
     (*dbh).methods = &raw const sqlite_methods as *const _;
     return ret;
+    }
 }
 #[no_mangle]
 pub static pdo_sqlite_driver: php_zend_helpers::SyncStatic<pdo_driver_t> = php_zend_helpers::SyncStatic(pdo_driver_t {

@@ -633,10 +633,11 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 #[inline(always)]
-pub(crate) unsafe fn zend_hash_get_current_data_ptr_ex(
+pub(crate) fn zend_hash_get_current_data_ptr_ex(
     mut ht: *const HashTable,
     mut pos: *const HashPosition,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_get_current_data_ex(ht, pos);
     if php_zend_type_core::ptr_is_present(zv.is_null()) {
@@ -644,6 +645,7 @@ pub(crate) unsafe fn zend_hash_get_current_data_ptr_ex(
     } else {
         return NULL;
     };
+    }
 }
 use php_zend_helpers::zend_get_gc_buffer_add_zval;
 
@@ -654,7 +656,8 @@ use php_zend_helpers::zend_get_gc_buffer_use;
 use php_zend_helpers::instanceof_function;
 
 #[inline(always)]
-unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
+fn i_zend_is_true(mut op: *const zval) -> bool {
+    unsafe {
     // pure-Rust line: truthiness logic in forbid php-zend-type-core.
     use php_zend_type_core::{IsTrueDecision, IsTrueInput};
     loop {
@@ -699,16 +702,19 @@ unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
             }
         }
     }
+    }
 }
 pub const ZEND_UNCOMPARABLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
+fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mut zval) -> bool {
+    unsafe {
     if zval_get_type(op1) as ::core::ffi::c_int != zval_get_type(op2) as ::core::ffi::c_int {
         return false;
     } else if zval_get_type(op1) as ::core::ffi::c_int <= IS_TRUE {
         return true;
     }
     return zend_is_identical(op1, op2);
+    }
 }
 use php_zend_helpers::zend_object_release;
 
@@ -814,22 +820,27 @@ pub const SOS_OVERRIDDEN_READ_DIMENSION: ::core::ffi::c_int = 1 as ::core::ffi::
 pub const SOS_OVERRIDDEN_WRITE_DIMENSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const SOS_OVERRIDDEN_UNSET_DIMENSION: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[inline]
-unsafe fn spl_object_storage_from_obj(
+fn spl_object_storage_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut spl_SplObjectStorage {
+    unsafe {
     return (obj as *mut ::core::ffi::c_char).offset(-(88 as ::core::ffi::c_ulong as isize))
         as *mut spl_SplObjectStorage;
+    }
 }
-unsafe fn spl_SplObjectStorage_free_storage(mut object: *mut zend_object) {
+fn spl_SplObjectStorage_free_storage(mut object: *mut zend_object) {
+    unsafe {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
     zend_object_std_dtor(&raw mut (*intern).std);
     zend_hash_destroy(&raw mut (*intern).storage);
+    }
 }
-unsafe fn spl_object_storage_get_hash(
+fn spl_object_storage_get_hash(
     mut key: *mut zend_hash_key,
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
 ) -> zend_result {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*intern).fptr_get_hash.is_null()) {
         let mut param: zval = _zval_struct {
             value: _zend_value { lval: 0 },
@@ -874,16 +885,20 @@ unsafe fn spl_object_storage_get_hash(
         (*key).h = (*obj).handle as zend_ulong;
         return SUCCESS;
     };
+    }
 }
-unsafe fn spl_object_storage_free_hash(
+fn spl_object_storage_free_hash(
     mut intern: *mut spl_SplObjectStorage,
     mut key: *mut zend_hash_key,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*key).key.is_null()) {
         zend_string_release_ex((*key).key, false);
     }
+    }
 }
-unsafe fn spl_object_storage_dtor(mut element: *mut zval) {
+fn spl_object_storage_dtor(mut element: *mut zval) {
+    unsafe {
     let mut el: *mut spl_SplObjectStorageElement =
         (*element).value.ptr as *mut spl_SplObjectStorageElement;
     if php_zend_type_core::ptr_is_present(el.is_null()) {
@@ -891,11 +906,13 @@ unsafe fn spl_object_storage_dtor(mut element: *mut zval) {
         zval_ptr_dtor(&raw mut (*el).inf);
         _efree(el as *mut ::core::ffi::c_void);
     }
+    }
 }
-unsafe fn spl_object_storage_get(
+fn spl_object_storage_get(
     mut intern: *mut spl_SplObjectStorage,
     mut key: *mut zend_hash_key,
 ) -> *mut spl_SplObjectStorageElement {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*key).key.is_null()) {
         return zend_hash_find_ptr(&raw mut (*intern).storage, (*key).key)
             as *mut spl_SplObjectStorageElement;
@@ -903,11 +920,13 @@ unsafe fn spl_object_storage_get(
         return zend_hash_index_find_ptr(&raw mut (*intern).storage, (*key).h)
             as *mut spl_SplObjectStorageElement;
     };
+    }
 }
-unsafe fn spl_object_storage_create_element(
+fn spl_object_storage_create_element(
     mut obj: *mut zend_object,
     mut inf: *mut zval,
 ) -> *mut spl_SplObjectStorageElement {
+    unsafe {
     let mut pelement: *mut spl_SplObjectStorageElement = (if false {
         if ::core::mem::size_of::<spl_SplObjectStorageElement>() as usize <= 8 as usize {
             _emalloc_8()
@@ -995,12 +1014,14 @@ unsafe fn spl_object_storage_create_element(
         (*pelement).inf.u1.type_info = IS_NULL as uint32_t;
     }
     return pelement;
+    }
 }
-unsafe fn spl_object_storage_attach_handle(
+fn spl_object_storage_attach_handle(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
     mut inf: *mut zval,
 ) -> *mut spl_SplObjectStorageElement {
+    unsafe {
     let mut handle: uint32_t = (*obj).handle;
     let mut entry_zv: *mut zval =
         zend_hash_index_lookup(&raw mut (*intern).storage, handle as zend_ulong) as *mut zval;
@@ -1040,12 +1061,14 @@ unsafe fn spl_object_storage_attach_handle(
     pelement = spl_object_storage_create_element(obj, inf);
     (*entry_zv).value.ptr = pelement as *mut ::core::ffi::c_void;
     return pelement;
+    }
 }
-unsafe fn spl_object_storage_attach(
+fn spl_object_storage_attach(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
     mut inf: *mut zval,
 ) -> *mut spl_SplObjectStorageElement {
+    unsafe {
     if ((*intern).flags & 2 as zend_long == 0) {
         return spl_object_storage_attach_handle(intern, obj, inf);
     }
@@ -1130,11 +1153,13 @@ unsafe fn spl_object_storage_attach(
     }
     spl_object_storage_free_hash(intern, &raw mut key);
     return pelement;
+    }
 }
-unsafe fn spl_object_storage_detach(
+fn spl_object_storage_detach(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
 ) -> zend_result {
+    unsafe {
     if ((*intern).flags & 4 as zend_long == 0) {
         return zend_hash_index_del(&raw mut (*intern).storage, (*obj).handle as zend_ulong);
     }
@@ -1155,11 +1180,13 @@ unsafe fn spl_object_storage_detach(
     }
     spl_object_storage_free_hash(intern, &raw mut key);
     return ret;
+    }
 }
-unsafe fn spl_object_storage_addall(
+fn spl_object_storage_addall(
     mut intern: *mut spl_SplObjectStorage,
     mut other: *mut spl_SplObjectStorage,
 ) {
+    unsafe {
     let mut element: *mut spl_SplObjectStorageElement =
         ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
     let mut __ht: *const HashTable = &raw mut (*other).storage;
@@ -1208,11 +1235,13 @@ unsafe fn spl_object_storage_addall(
         ) as *mut zval;
     }
     (*intern).index = 0 as zend_long;
+    }
 }
-unsafe fn spl_object_storage_new_ex(
+fn spl_object_storage_new_ex(
     mut class_type: *mut zend_class_entry,
     mut orig: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut intern: *mut spl_SplObjectStorage = ::core::ptr::null_mut::<spl_SplObjectStorage>();
     let mut parent: *mut zend_class_entry = class_type;
     intern = zend_object_alloc(
@@ -1279,17 +1308,21 @@ unsafe fn spl_object_storage_new_ex(
         spl_object_storage_addall(intern, other);
     }
     return &raw mut (*intern).std;
+    }
 }
-unsafe fn spl_object_storage_clone(
+fn spl_object_storage_clone(
     mut old_object: *mut zend_object,
 ) -> *mut zend_object {
+    unsafe {
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     new_object = spl_object_storage_new_ex((*old_object).ce as *mut zend_class_entry, old_object);
     zend_objects_clone_members(new_object, old_object);
     return new_object;
+    }
 }
 #[inline]
-unsafe fn spl_object_storage_debug_info(mut obj: *mut zend_object) -> *mut HashTable {
+fn spl_object_storage_debug_info(mut obj: *mut zend_object) -> *mut HashTable {
+    unsafe {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(obj);
     let mut element: *mut spl_SplObjectStorageElement =
         ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
@@ -1403,12 +1436,14 @@ unsafe fn spl_object_storage_debug_info(mut obj: *mut zend_object) -> *mut HashT
         &raw mut storage,
     );
     return debug_info;
+    }
 }
-unsafe fn spl_object_storage_get_gc(
+fn spl_object_storage_get_gc(
     mut obj: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(obj);
     let mut element: *mut spl_SplObjectStorageElement =
         ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
@@ -1435,21 +1470,25 @@ unsafe fn spl_object_storage_get_gc(
     }
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(obj);
+    }
 }
-unsafe fn spl_object_storage_compare_info(
+fn spl_object_storage_compare_info(
     mut e1: *mut zval,
     mut e2: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut s1: *mut spl_SplObjectStorageElement =
         (*e1).value.ptr as *mut spl_SplObjectStorageElement;
     let mut s2: *mut spl_SplObjectStorageElement =
         (*e2).value.ptr as *mut spl_SplObjectStorageElement;
     return zend_compare(&raw mut (*s1).inf, &raw mut (*s2).inf);
+    }
 }
-unsafe fn spl_object_storage_compare_objects(
+fn spl_object_storage_compare_objects(
     mut o1: *mut zval,
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut zo1: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut zo2: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     if zval_get_type(o1) as ::core::ffi::c_int != IS_OBJECT
@@ -1483,16 +1522,20 @@ unsafe fn spl_object_storage_compare_objects(
         )),
         false,
     );
+    }
 }
-unsafe fn spl_SplObjectStorage_new(
+fn spl_SplObjectStorage_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
+    unsafe {
     return spl_object_storage_new_ex(class_type, ::core::ptr::null_mut::<zend_object>());
+    }
 }
-unsafe fn spl_object_storage_contains(
+fn spl_object_storage_contains(
     mut intern: *mut spl_SplObjectStorage,
     mut obj: *mut zend_object,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*intern).fptr_get_hash.is_null()) {
         return !zend_hash_index_find(&raw mut (*intern).storage, (*obj).handle as zend_ulong)
             .is_null();
@@ -1509,6 +1552,7 @@ unsafe fn spl_object_storage_contains(
     let mut found: bool = zend_hash_exists(&raw mut (*intern).storage, key.key);
     zend_string_release_ex(key.key, false);
     return found;
+    }
 }
 pub fn zim_SplObjectStorage_attach(
     mut execute_data: *mut zend_execute_data,
@@ -1608,11 +1652,12 @@ pub fn zim_SplObjectStorage_attach(
     spl_object_storage_attach(intern, obj, inf);
     }
 }
-unsafe fn spl_object_storage_has_dimension(
+fn spl_object_storage_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
     if (php_zend_type_core::ptr_is_absent(offset.is_null())
         || zval_get_type(offset) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
@@ -1633,13 +1678,15 @@ unsafe fn spl_object_storage_has_dimension(
         return i_zend_is_true(&raw mut (*element).inf) as ::core::ffi::c_int;
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
-unsafe fn spl_object_storage_read_dimension(
+fn spl_object_storage_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
+    unsafe {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
     if (php_zend_type_core::ptr_is_absent(offset.is_null())
         || zval_get_type(offset) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
@@ -1687,12 +1734,14 @@ unsafe fn spl_object_storage_read_dimension(
         (*_z1).u1.type_info = _t;
         return rv;
     };
+    }
 }
-unsafe fn spl_object_storage_write_dimension(
+fn spl_object_storage_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut inf: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
     if (php_zend_type_core::ptr_is_absent(offset.is_null())
         || zval_get_type(offset) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
@@ -1704,12 +1753,14 @@ unsafe fn spl_object_storage_write_dimension(
         return;
     }
     spl_object_storage_attach_handle(intern, (*offset).value.obj as *mut zend_object, inf);
+    }
 }
-unsafe fn spl_multiple_iterator_write_dimension(
+fn spl_multiple_iterator_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut inf: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
     if (php_zend_type_core::ptr_is_absent(offset.is_null())
         || zval_get_type(offset) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
@@ -1732,11 +1783,13 @@ unsafe fn spl_multiple_iterator_write_dimension(
         return;
     }
     spl_object_storage_attach_handle(intern, (*offset).value.obj as *mut zend_object, inf);
+    }
 }
-unsafe fn spl_object_storage_unset_dimension(
+fn spl_object_storage_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
+    unsafe {
     let mut intern: *mut spl_SplObjectStorage = spl_object_storage_from_obj(object);
     if (zval_get_type(offset) as ::core::ffi::c_int != 8 as ::core::ffi::c_int
         || (*intern).flags & 4 as zend_long != 0) as ::core::ffi::c_int
@@ -1750,6 +1803,7 @@ unsafe fn spl_object_storage_unset_dimension(
         &raw mut (*intern).storage,
         (*(*offset).value.obj).handle as zend_ulong,
     );
+    }
 }
 pub fn zim_SplObjectStorage_detach(
     mut execute_data: *mut zend_execute_data,
@@ -3528,11 +3582,12 @@ pub fn zim_MultipleIterator_valid(
     (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(expect) { IS_TRUE } else { IS_FALSE }) as uint32_t;
     }
 }
-unsafe fn spl_multiple_iterator_get_all(
+fn spl_multiple_iterator_get_all(
     mut intern: *mut spl_SplObjectStorage,
     mut get_type: ::core::ffi::c_int,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     let mut element: *mut spl_SplObjectStorageElement =
         ::core::ptr::null_mut::<spl_SplObjectStorageElement>();
     let mut retval: zval = _zval_struct {
@@ -3682,6 +3737,7 @@ unsafe fn spl_multiple_iterator_get_all(
         zend_object_release(it);
         zval_ptr_dtor(&raw mut inf);
         zend_hash_move_forward_ex(&raw mut (*intern).storage, &raw mut (*intern).pos);
+    }
     }
 }
 pub fn zim_MultipleIterator_current(
@@ -6621,7 +6677,8 @@ static class_MultipleIterator_methods: php_zend_helpers::SyncStatic<[zend_functi
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_SplObserver() -> *mut zend_class_entry {
+fn register_class_SplObserver() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -6772,8 +6829,10 @@ unsafe fn register_class_SplObserver() -> *mut zend_class_entry {
         as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
+    }
 }
-unsafe fn register_class_SplSubject() -> *mut zend_class_entry {
+fn register_class_SplSubject() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -6924,13 +6983,15 @@ unsafe fn register_class_SplSubject() -> *mut zend_class_entry {
         as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
+    }
 }
-unsafe fn register_class_SplObjectStorage(
+fn register_class_SplObjectStorage(
     mut class_entry_Countable: *mut zend_class_entry,
     mut class_entry_SeekableIterator: *mut zend_class_entry,
     mut class_entry_Serializable: *mut zend_class_entry,
     mut class_entry_ArrayAccess: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -7270,10 +7331,12 @@ unsafe fn register_class_SplObjectStorage(
     *fresh5 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
+    }
 }
-unsafe fn register_class_MultipleIterator(
+fn register_class_MultipleIterator(
     mut class_entry_Iterator: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -7533,6 +7596,7 @@ unsafe fn register_class_MultipleIterator(
     );
     zend_string_release(const_MIT_KEYS_ASSOC_name as *mut zend_string);
     return class_entry;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

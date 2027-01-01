@@ -399,23 +399,27 @@ use php_zend_helpers::zend_hash_str_exists;
 use php_zend_helpers::zend_hash_move_forward;
 
 #[inline(always)]
-unsafe fn zend_hash_get_current_key(
+fn zend_hash_get_current_key(
     mut ht: *const HashTable,
     mut str_index: *mut *mut zend_string,
     mut num_index: *mut zend_ulong,
 ) -> zend_hash_key_type {
+    unsafe {
     return zend_hash_get_current_key_ex(
         ht,
         str_index,
         num_index,
         &raw const (*ht).nInternalPointer,
     );
+    }
 }
 #[inline(always)]
-unsafe fn zend_hash_get_current_key_type(
+fn zend_hash_get_current_key_type(
     mut ht: *const HashTable,
 ) -> zend_hash_key_type {
+    unsafe {
     return zend_hash_get_current_key_type_ex(ht, &raw const (*ht).nInternalPointer);
+    }
 }
 use php_zend_helpers::zend_hash_internal_pointer_reset;
 
@@ -430,11 +434,12 @@ use php_zend_helpers::zend_hash_update_ptr;
 use php_zend_helpers::zend_hash_str_update_ptr;
 
 #[inline(always)]
-pub(crate) unsafe fn zend_hash_index_add_ptr(
+pub(crate) fn zend_hash_index_add_ptr(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -445,6 +450,7 @@ pub(crate) unsafe fn zend_hash_index_add_ptr(
     tmp.u1.type_info = IS_PTR as uint32_t;
     zv = zend_hash_index_add(ht, h, &raw mut tmp);
     return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL_0 };
+    }
 }
 use php_zend_helpers::zend_hash_next_index_insert_ptr;
 
@@ -455,13 +461,15 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 use php_zend_helpers::zend_hash_index_find_ptr;
 
 #[inline(always)]
-pub(crate) unsafe fn zend_hash_get_current_data_ptr_ex(
+pub(crate) fn zend_hash_get_current_data_ptr_ex(
     mut ht: *const HashTable,
     mut pos: *const HashPosition,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     zv = zend_hash_get_current_data_ex(ht, pos);
     if php_zend_type_core::ptr_is_present(zv.is_null()) { return (*zv).value.ptr } else { return NULL_0 };
+    }
 }
 use php_zend_helpers::zend_print_ulong_to_buf;
 
@@ -493,10 +501,11 @@ pub const XSD_1999_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33]
 pub const XSD_DRAFT_2000_NAMESPACE: [::core::ffi::c_char; 36] = { const __S: &[u8; 36] = b"http://www.w3.org/2000/10/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 36]; let mut __i = 0usize; while __i < 36 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_NAMESPACE: [::core::ffi::c_char; 33] = { const __S: &[u8; 33] = b"http://www.w3.org/2001/XMLSchema\0"; let mut __a = [0 as ::core::ffi::c_char; 33]; let mut __i = 0usize; while __i < 33 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const XSD_ANYXML: ::core::ffi::c_int = 147 as ::core::ffi::c_int;
-unsafe fn node_is_equal_xsd(
+fn node_is_equal_xsd(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
 ) -> bool {
+    unsafe {
     static mut ns: [*const ::core::ffi::c_char; 4] = [
         XSD_NAMESPACE.as_ptr(),
         XSD_DRAFT_2000_NAMESPACE.as_ptr(),
@@ -508,13 +517,15 @@ unsafe fn node_is_equal_xsd(
         name,
         &raw mut ns as *mut *const ::core::ffi::c_char,
     ) != 0;
+    }
 }
-unsafe fn create_encoder(
+fn create_encoder(
     mut sdl: sdlPtr,
     mut cur_type: sdlTypePtr,
     mut ns: *const xmlChar,
     mut type_0: *const xmlChar,
 ) -> encodePtr {
+    unsafe {
     let mut nscat: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -727,13 +738,15 @@ unsafe fn create_encoder(
     }
     smart_str_free(&raw mut nscat);
     return enc;
+    }
 }
-unsafe fn get_create_encoder(
+fn get_create_encoder(
     mut sdl: sdlPtr,
     mut cur_type: sdlTypePtr,
     mut ns: *const xmlChar,
     mut type_0: *const xmlChar,
 ) -> encodePtr {
+    unsafe {
     let mut enc: encodePtr = get_encoder(
         sdl,
         ns as *mut ::core::ffi::c_char,
@@ -743,20 +756,24 @@ unsafe fn get_create_encoder(
         enc = create_encoder(sdl, cur_type, ns, type_0);
     }
     return enc;
+    }
 }
-unsafe fn requestify_string(mut str: *mut *mut xmlChar) {
+fn requestify_string(mut str: *mut *mut xmlChar) {
+    unsafe {
     let mut copy: *mut xmlChar = _estrdup(*str as *const ::core::ffi::c_char)
         as *mut xmlChar;
     xmlFree.expect("non-null function pointer")(*str as *mut ::core::ffi::c_void);
     *str = copy;
+    }
 }
-unsafe fn schema_load_file(
+fn schema_load_file(
     mut ctx: *mut sdlCtx,
     mut ns: xmlAttrPtr,
     mut location: *mut xmlChar,
     mut tns: xmlAttrPtr,
     mut import: ::core::ffi::c_int,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(location.is_null())
         && !zend_hash_str_exists(
             &raw mut (*ctx).docs,
@@ -882,6 +899,7 @@ unsafe fn schema_load_file(
             doc as *mut ::core::ffi::c_void,
         );
         load_schema(ctx, schema);
+    }
     }
 }
 pub fn schema_location_construct_uri(
@@ -1366,12 +1384,13 @@ pub unsafe extern "C" fn load_schema(
     }
     return TRUE;
 }
-unsafe fn schema_simpleType(
+fn schema_simpleType(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut simpleType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut name: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut ns: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
@@ -1964,13 +1983,15 @@ unsafe fn schema_simpleType(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_list(
+fn schema_list(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut listType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut itemType: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     itemType = get_attribute_ex(
@@ -2850,13 +2871,15 @@ unsafe fn schema_list(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_union(
+fn schema_union(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut unionType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut memberTypes: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     memberTypes = get_attribute_ex(
@@ -3848,13 +3871,15 @@ unsafe fn schema_union(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_simpleContent(
+fn schema_simpleContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut simpCompType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     trav = (*simpCompType).children as xmlNodePtr;
     if php_zend_type_core::ptr_is_present(trav.is_null())
@@ -3910,14 +3935,16 @@ unsafe fn schema_simpleContent(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_restriction_simpleContent(
+fn schema_restriction_simpleContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut restType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
     mut simpleType: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut base: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     base = get_attribute_ex(
@@ -4363,13 +4390,15 @@ unsafe fn schema_restriction_simpleContent(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_restriction_complexContent(
+fn schema_restriction_complexContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut restType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut base: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     base = get_attribute_ex(
@@ -4513,11 +4542,13 @@ unsafe fn schema_restriction_complexContent(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_restriction_var_int(
+fn schema_restriction_var_int(
     mut val: xmlNodePtr,
     mut valptr: *mut sdlRestrictionIntPtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fixed: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut value: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent((*valptr).is_null()) {
@@ -4682,11 +4713,13 @@ unsafe fn schema_restriction_var_int(
     }
     (**valptr).value = atoi((*(*value).children).content as *mut ::core::ffi::c_char);
     return TRUE;
+    }
 }
-unsafe fn schema_restriction_var_char(
+fn schema_restriction_var_char(
     mut val: xmlNodePtr,
     mut valptr: *mut sdlRestrictionCharPtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut fixed: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut value: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     if php_zend_type_core::ptr_is_absent((*valptr).is_null()) {
@@ -4862,13 +4895,15 @@ unsafe fn schema_restriction_var_char(
         (*(*value).children).content as *mut ::core::ffi::c_char,
     );
     return TRUE;
+    }
 }
-unsafe fn schema_extension_simpleContent(
+fn schema_extension_simpleContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut extType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut base: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     base = get_attribute_ex(
@@ -4961,13 +4996,15 @@ unsafe fn schema_extension_simpleContent(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_extension_complexContent(
+fn schema_extension_complexContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut extType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut base: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     base = get_attribute_ex(
@@ -5111,6 +5148,7 @@ unsafe fn schema_extension_complexContent(
         );
     }
     return TRUE;
+    }
 }
 pub fn schema_min_max(
     mut node: xmlNodePtr,
@@ -5152,13 +5190,14 @@ pub fn schema_min_max(
     };
     }
 }
-unsafe fn schema_all(
+fn schema_all(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut all: xmlNodePtr,
     mut cur_type: sdlTypePtr,
     mut model: sdlContentModelPtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut newModel: sdlContentModelPtr = ::core::ptr::null_mut::<_sdlContentModel>();
     newModel = (if false {
@@ -5344,14 +5383,16 @@ unsafe fn schema_all(
         trav = (*trav).next as xmlNodePtr;
     }
     return TRUE;
+    }
 }
-unsafe fn schema_group(
+fn schema_group(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut groupType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
     mut model: sdlContentModelPtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut ns: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut name: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
@@ -6090,14 +6131,16 @@ unsafe fn schema_group(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_choice(
+fn schema_choice(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut choiceType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
     mut model: sdlContentModelPtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut newModel: sdlContentModelPtr = ::core::ptr::null_mut::<_sdlContentModel>();
     newModel = (if false {
@@ -6303,14 +6346,16 @@ unsafe fn schema_choice(
         trav = (*trav).next as xmlNodePtr;
     }
     return TRUE;
+    }
 }
-unsafe fn schema_sequence(
+fn schema_sequence(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut seqType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
     mut model: sdlContentModelPtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut newModel: sdlContentModelPtr = ::core::ptr::null_mut::<_sdlContentModel>();
     newModel = (if false {
@@ -6516,14 +6561,16 @@ unsafe fn schema_sequence(
         trav = (*trav).next as xmlNodePtr;
     }
     return TRUE;
+    }
 }
-unsafe fn schema_any(
+fn schema_any(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut anyType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
     mut model: sdlContentModelPtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present(model.is_null()) {
         let mut newModel: sdlContentModelPtr = ::core::ptr::null_mut::<
             _sdlContentModel,
@@ -6627,13 +6674,15 @@ unsafe fn schema_any(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_complexContent(
+fn schema_complexContent(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut compCont: xmlNodePtr,
     mut cur_type: sdlTypePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     trav = (*compCont).children as xmlNodePtr;
     if php_zend_type_core::ptr_is_present(trav.is_null())
@@ -6683,13 +6732,15 @@ unsafe fn schema_complexContent(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_complexType(
+fn schema_complexType(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut compType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut attrs: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut name: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
@@ -7210,14 +7261,16 @@ unsafe fn schema_complexType(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_element(
+fn schema_element(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut element: xmlNodePtr,
     mut cur_type: sdlTypePtr,
     mut model: sdlContentModelPtr,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut attrs: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut attr: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
@@ -8067,14 +8120,16 @@ unsafe fn schema_element(
         trav = (*trav).next as xmlNodePtr;
     }
     return TRUE;
+    }
 }
-unsafe fn schema_attribute(
+fn schema_attribute(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut attrType: xmlNodePtr,
     mut cur_type: sdlTypePtr,
     mut ctx: *mut sdlCtx,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut newAttr: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
     let mut attr: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut name: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
@@ -9515,14 +9570,16 @@ unsafe fn schema_attribute(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn schema_attributeGroup(
+fn schema_attributeGroup(
     mut sdl: sdlPtr,
     mut tns: xmlAttrPtr,
     mut attrGroup: xmlNodePtr,
     mut cur_type: sdlTypePtr,
     mut ctx: *mut sdlCtx,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut trav: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
     let mut name: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
     let mut ref_0: xmlAttrPtr = ::core::ptr::null_mut::<xmlAttr>();
@@ -10028,8 +10085,10 @@ unsafe fn schema_attributeGroup(
         );
     }
     return TRUE;
+    }
 }
-unsafe fn copy_extra_attribute(mut zv: *mut zval) {
+fn copy_extra_attribute(mut zv: *mut zval) {
+    unsafe {
     let mut new_attr: sdlExtraAttributePtr = ::core::ptr::null_mut::<
         _sdlExtraAttribute,
     >();
@@ -10116,11 +10175,13 @@ unsafe fn copy_extra_attribute(mut zv: *mut zval) {
     if php_zend_type_core::ptr_is_present((*new_attr).val.is_null()) {
         (*new_attr).val = _estrdup((*new_attr).val);
     }
+    }
 }
-unsafe fn schema_find_by_ref(
+fn schema_find_by_ref(
     mut ht: *mut HashTable,
     mut ref_0: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut tmp: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -10137,11 +10198,13 @@ unsafe fn schema_find_by_ref(
         }
     }
     return NULL_1;
+    }
 }
-unsafe fn schema_attribute_fixup(
+fn schema_attribute_fixup(
     mut ctx: *mut sdlCtx,
     mut attr: sdlAttributePtr,
 ) {
+    unsafe {
     let mut tmp: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
     if php_zend_type_core::ptr_is_present((*attr).ref_0.is_null()) {
         if php_zend_type_core::ptr_is_present((*ctx).attributes.is_null()) {
@@ -10332,12 +10395,14 @@ unsafe fn schema_attribute_fixup(
         _efree((*attr).ref_0 as *mut ::core::ffi::c_void);
         (*attr).ref_0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-unsafe fn schema_attributegroup_fixup(
+fn schema_attributegroup_fixup(
     mut ctx: *mut sdlCtx,
     mut attr: sdlAttributePtr,
     mut ht: *mut HashTable,
 ) {
+    unsafe {
     let mut tmp: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
     let mut tmp_attr: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
     if php_zend_type_core::ptr_is_present((*attr).ref_0.is_null()) {
@@ -10719,11 +10784,13 @@ unsafe fn schema_attributegroup_fixup(
         _efree((*attr).ref_0 as *mut ::core::ffi::c_void);
         (*attr).ref_0 = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
+    }
 }
-unsafe fn schema_content_model_fixup(
+fn schema_content_model_fixup(
     mut ctx: *mut sdlCtx,
     mut model: sdlContentModelPtr,
 ) {
+    unsafe {
     let mut current_block_32: u64;
     match (*model).kind as ::core::ffi::c_uint {
         4 => {
@@ -10840,8 +10907,10 @@ unsafe fn schema_content_model_fixup(
         }
         _ => {}
     };
+    }
 }
-unsafe fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlTypePtr) {
+fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlTypePtr) {
+    unsafe {
     let mut tmp: sdlTypePtr = ::core::ptr::null_mut::<_sdlType>();
     let mut attr: sdlAttributePtr = ::core::ptr::null_mut::<_sdlAttribute>();
     zend_hash_index_add_ptr(
@@ -10945,6 +11014,7 @@ unsafe fn schema_type_fixup(mut ctx: *mut sdlCtx, mut type_0: sdlTypePtr) {
         }
     }
     zend_hash_index_del(&raw mut (*ctx).fixupInProgress, type_0 as zend_ulong);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
@@ -11105,7 +11175,8 @@ pub fn delete_model(mut zv: *mut zval) {
     _efree(tmp as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn delete_model_persistent_int(mut tmp: sdlContentModelPtr) {
+fn delete_model_persistent_int(mut tmp: sdlContentModelPtr) {
+    unsafe {
     match (*tmp).kind as ::core::ffi::c_uint {
         1 | 2 | 3 => {
             zend_hash_destroy((*tmp).u.content);
@@ -11117,6 +11188,7 @@ unsafe fn delete_model_persistent_int(mut tmp: sdlContentModelPtr) {
         0 | 5 | _ => {}
     }
     free(tmp as *mut ::core::ffi::c_void);
+    }
 }
 pub fn delete_model_persistent(mut zv: *mut zval) {
     unsafe {

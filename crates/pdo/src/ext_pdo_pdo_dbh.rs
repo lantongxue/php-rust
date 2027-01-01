@@ -799,7 +799,8 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
 use php_zend_helpers::zend_hash_num_elements;
 
 #[inline(always)]
-unsafe fn zend_hash_release(mut array: *mut zend_array) {
+fn zend_hash_release(mut array: *mut zend_array) {
+    unsafe {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*array).gc.u.type_info), IS_ARRAY_IMMUTABLE as uint32_t) {
         if zend_gc_delref(&mut (*array).gc) == 0 as uint32_t {
             zend_hash_destroy(array as *mut HashTable);
@@ -812,6 +813,7 @@ unsafe fn zend_hash_release(mut array: *mut zend_array) {
                 _efree(array as *mut ::core::ffi::c_void);
             };
         }
+    }
     }
 }
 use php_zend_helpers::zend_hash_str_add_mem;
@@ -1155,11 +1157,12 @@ pub unsafe extern "C" fn pdo_handle_error(mut dbh: *mut pdo_dbh_t, mut stmt: *mu
         _efree(supp as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn dsn_from_uri(
+fn dsn_from_uri(
     mut uri: *mut ::core::ffi::c_char,
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut dsn: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     stream = _php_stream_open_wrapper_ex(
@@ -1174,12 +1177,14 @@ unsafe fn dsn_from_uri(
         _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     }
     return dsn;
+    }
 }
-unsafe fn create_driver_specific_pdo_object(
+fn create_driver_specific_pdo_object(
     mut driver: *mut pdo_driver_t,
     mut called_scope: *mut zend_class_entry,
     mut new_zval_object: *mut zval,
 ) -> bool {
+    unsafe {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut ce_based_on_driver_name: *mut zend_class_entry =
         ::core::ptr::null_mut::<zend_class_entry>();
@@ -1310,6 +1315,7 @@ unsafe fn create_driver_specific_pdo_object(
         object_init_ex(new_zval_object, called_scope);
     }
     return true_0 != 0;
+    }
 }
 pub fn php_pdo_internal_construct_driver(
     mut execute_data: *mut zend_execute_data,
@@ -1984,12 +1990,13 @@ pub fn zim_PDO_connect(
     );
     }
 }
-unsafe fn pdo_stmt_instantiate(
+fn pdo_stmt_instantiate(
     mut dbh: *mut pdo_dbh_t,
     mut object: *mut zval,
     mut dbstmt_ce: *mut zend_class_entry,
     mut ctor_args: *mut zval,
 ) -> *mut zval {
+    unsafe {
     if !(zval_get_type(ctor_args) as ::core::ffi::c_int == IS_UNDEF) {
         if php_zend_type_core::ptr_is_absent((*dbstmt_ce).constructor.is_null()) {
             zend_throw_error(
@@ -2012,13 +2019,15 @@ unsafe fn pdo_stmt_instantiate(
         return ::core::ptr::null_mut::<zval>();
     }
     return object;
+    }
 }
-unsafe fn pdo_stmt_construct(
+fn pdo_stmt_construct(
     mut stmt: *mut pdo_stmt_t,
     mut object: *mut zval,
     mut dbstmt_ce: *mut zend_class_entry,
     mut ctor_args: *mut HashTable,
 ) {
+    unsafe {
     let mut query_string: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2056,6 +2065,7 @@ unsafe fn pdo_stmt_construct(
             ::core::ptr::null_mut::<zval>(),
             ctor_args,
         );
+    }
     }
 }
 pub fn zim_PDO_prepare(
@@ -2315,13 +2325,15 @@ pub fn zim_PDO_prepare(
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
 }
-unsafe fn pdo_is_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+fn pdo_is_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
+    unsafe {
     if (*(*dbh).methods).in_transaction.is_some() {
         return (*(*dbh).methods)
             .in_transaction
             .expect("non-null function pointer")(dbh);
     }
     return (*dbh).in_txn();
+    }
 }
 pub fn zim_PDO_beginTransaction(
     mut execute_data: *mut zend_execute_data,
@@ -2558,12 +2570,13 @@ pub unsafe extern "C" fn pdo_get_bool_param(mut bval: *mut bool, mut value: *con
         }
     };
 }
-unsafe fn pdo_dbh_attribute_set(
+fn pdo_dbh_attribute_set(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut value: *mut zval,
     mut value_arg_num: uint32_t,
 ) -> bool {
+    unsafe {
     let mut lval: zend_long = 0;
     let mut bval: bool = false;
     match attr {
@@ -2796,6 +2809,7 @@ unsafe fn pdo_dbh_attribute_set(
         pdo_handle_error(dbh, ::core::ptr::null_mut::<pdo_stmt_t>());
     }
     return false_0 != 0;
+    }
 }
 pub fn zim_PDO_setAttribute(
     mut execute_data: *mut zend_execute_data,
@@ -3860,7 +3874,8 @@ pub fn zim_PDO_getAvailableDrivers(
     }
     }
 }
-unsafe fn cls_method_dtor(mut el: *mut zval) {
+fn cls_method_dtor(mut el: *mut zval) {
+    unsafe {
     let mut func: *mut zend_function = (*el).value.ptr as *mut zend_function;
     if php_zend_type_core::ptr_is_present((*func).common.function_name.is_null()) {
         zend_string_release_ex(
@@ -3875,8 +3890,10 @@ unsafe fn cls_method_dtor(mut el: *mut zval) {
         zend_hash_release((*func).common.attributes as *mut zend_array);
     }
     _efree(func as *mut ::core::ffi::c_void);
+    }
 }
-unsafe fn cls_method_pdtor(mut el: *mut zval) {
+fn cls_method_pdtor(mut el: *mut zval) {
+    unsafe {
     let mut func: *mut zend_function = (*el).value.ptr as *mut zend_function;
     if php_zend_type_core::ptr_is_present((*func).common.function_name.is_null()) {
         zend_string_release_ex(
@@ -3899,6 +3916,7 @@ unsafe fn cls_method_pdtor(mut el: *mut zval) {
     } else {
         _efree(func as *mut ::core::ffi::c_void);
     };
+    }
 }
 static driver_specific_method_deprecations: php_zend_helpers::SyncStatic<[driver_specific_method_deprecation; 13]> = php_zend_helpers::SyncStatic([
     driver_specific_method_deprecation {
@@ -4294,11 +4312,12 @@ pub unsafe extern "C" fn pdo_hash_methods(
     }
     return true_0 != 0;
 }
-unsafe fn dbh_method_get(
+fn dbh_method_get(
     mut object: *mut *mut zend_object,
     mut method_name: *mut zend_string,
     mut key: *const zval,
 ) -> *mut zend_function {
+    unsafe {
     let mut current_block: u64;
     let mut fbc: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut dbh_obj: *mut pdo_dbh_object_t = php_pdo_dbh_fetch_object(*object);
@@ -4340,12 +4359,14 @@ unsafe fn dbh_method_get(
         }
     }
     return fbc;
+    }
 }
-unsafe fn dbh_get_gc(
+fn dbh_get_gc(
     mut object: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_count: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
+    unsafe {
     let mut dbh: *mut pdo_dbh_t = php_pdo_dbh_fetch_inner(object);
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
     zend_get_gc_buffer_add_zval(gc_buffer, &raw mut (*dbh).def_stmt_ctor_args);
@@ -4354,6 +4375,7 @@ unsafe fn dbh_get_gc(
     }
     zend_get_gc_buffer_use(gc_buffer, gc_data as *mut *mut zval, gc_count);
     return zend_std_get_properties(object);
+    }
 }
 static pdo_dbh_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -4413,7 +4435,8 @@ pub fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
     );
     }
 }
-unsafe fn dbh_free(mut dbh: *mut pdo_dbh_t, mut free_persistent: bool) {
+fn dbh_free(mut dbh: *mut pdo_dbh_t, mut free_persistent: bool) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_present((*dbh).query_stmt.is_null()) {
         zend_object_release((*dbh).query_stmt_obj);
@@ -4479,8 +4502,10 @@ unsafe fn dbh_free(mut dbh: *mut pdo_dbh_t, mut free_persistent: bool) {
     } else {
         _efree(dbh as *mut ::core::ffi::c_void);
     };
+    }
 }
-unsafe fn pdo_dbh_free_storage(mut std: *mut zend_object) {
+fn pdo_dbh_free_storage(mut std: *mut zend_object) {
+    unsafe {
     let mut dbh: *mut pdo_dbh_t = php_pdo_dbh_fetch_inner(std);
     if php_zend_type_core::ptr_is_absent(dbh.is_null()) {
         return;
@@ -4515,6 +4540,7 @@ unsafe fn pdo_dbh_free_storage(mut std: *mut zend_object) {
     }
     zend_object_std_dtor(std);
     dbh_free(dbh, false);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn pdo_dbh_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
@@ -4543,10 +4569,12 @@ pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
 use php_zend_helpers::pdo_attr_lval;
 
 #[inline]
-unsafe fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut pdo_dbh_t {
+    unsafe {
     return (*((obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_dbh_object_t))
         .inner;
+    }
 }
 
 #[inline]
@@ -6133,7 +6161,8 @@ static class_PDO_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 17]
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-unsafe fn register_class_PDO() -> *mut zend_class_entry {
+fn register_class_PDO() -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
         name: ::core::ptr::null_mut::<zend_string>(),
@@ -8246,6 +8275,7 @@ unsafe fn register_class_PDO() -> *mut zend_class_entry {
         0 as uint32_t,
     );
     return class_entry;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

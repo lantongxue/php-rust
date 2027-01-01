@@ -629,13 +629,14 @@ pub fn basic_authentication(
     return 0 as ::core::ffi::c_int;
     }
 }
-unsafe fn http_context_add_header(
+fn http_context_add_header(
     mut s: *const ::core::ffi::c_char,
     mut has_authorization: bool,
     mut has_proxy_authorization: bool,
     mut has_cookies: bool,
     mut soap_headers: *mut smart_str,
 ) {
+    unsafe {
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut name_len: ::core::ffi::c_int = 0;
     while *s != 0 {
@@ -774,6 +775,7 @@ unsafe fn http_context_add_header(
             p
         };
     }
+    }
 }
 pub fn http_context_headers(
     mut context: *mut php_stream_context,
@@ -843,13 +845,14 @@ pub fn http_context_headers(
     }
     }
 }
-unsafe fn http_connect(
+fn http_connect(
     mut this_ptr: *mut zval,
     mut uri: *mut php_uri,
     mut use_ssl: ::core::ffi::c_int,
     mut context: *mut php_stream_context,
     mut use_proxy: *mut ::core::ffi::c_int,
 ) -> *mut php_stream {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ssl_proxy_peer_name: zval = _zval_struct {
@@ -1094,11 +1097,13 @@ unsafe fn http_connect(
     }
     (*executor_globals.as_ptr()).error_reporting = old_error_reporting;
     return stream;
+    }
 }
-unsafe fn in_domain(
+fn in_domain(
     mut host: *const zend_string,
     mut domain: *const zend_string,
 ) -> bool {
+    unsafe {
     if *(&raw const (*domain).val as *const ::core::ffi::c_char)
         .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '.' as i32
     {
@@ -1118,6 +1123,7 @@ unsafe fn in_domain(
             domain as *const zend_string,
         )
     };
+    }
 }
 pub fn make_http_soap_request(
     mut this_ptr: *mut zval,
@@ -3855,11 +3861,12 @@ pub fn make_http_soap_request(
     return TRUE;
     }
 }
-unsafe fn get_http_header_value_nodup(
+fn get_http_header_value_nodup(
     mut headers: *mut ::core::ffi::c_char,
     mut type_0: *mut ::core::ffi::c_char,
     mut len: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut pos: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -3912,11 +3919,13 @@ unsafe fn get_http_header_value_nodup(
         }
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn get_http_header_value(
+fn get_http_header_value(
     mut headers: *mut ::core::ffi::c_char,
     mut type_0: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut len: size_t = 0;
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -3926,12 +3935,14 @@ unsafe fn get_http_header_value(
         return _estrndup(value, len);
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
 }
-unsafe fn get_http_body(
+fn get_http_body(
     mut stream: *mut php_stream,
     mut close: ::core::ffi::c_int,
     mut headers: *mut ::core::ffi::c_char,
 ) -> *mut zend_string {
+    unsafe {
     let mut http_buf: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut header: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -4196,8 +4207,10 @@ unsafe fn get_http_body(
         .offset(http_buf_size as isize) = '\0' as i32 as ::core::ffi::c_char;
     (*http_buf).len = http_buf_size;
     return http_buf;
+    }
 }
-unsafe fn get_http_headers(mut stream: *mut php_stream) -> *mut zend_string {
+fn get_http_headers(mut stream: *mut php_stream) -> *mut zend_string {
+    unsafe {
     let mut tmp_response: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -4233,6 +4246,7 @@ unsafe fn get_http_headers(mut stream: *mut php_stream) -> *mut zend_string {
     }
     smart_str_free(&raw mut tmp_response);
     return ::core::ptr::null_mut::<zend_string>();
+    }
 }
 use php_zend_helpers::php_hash_bin2hex;
 

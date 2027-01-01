@@ -568,7 +568,8 @@ use php_zend_helpers::zval_get_long;
 
 use php_zend_helpers::zval_try_get_string;
 
-unsafe fn default_scanner(mut s: *mut pdo_scanner_t) -> ::core::ffi::c_int {
+fn default_scanner(mut s: *mut pdo_scanner_t) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut cursor: *const ::core::ffi::c_char = (*s).cur;
     (*s).tok = cursor;
@@ -961,9 +962,12 @@ unsafe fn default_scanner(mut s: *mut pdo_scanner_t) -> ::core::ffi::c_int {
             return 1 as ::core::ffi::c_int;
         }
     };
+    }
 }
-unsafe fn free_param_name(mut el: *mut zval) {
+fn free_param_name(mut el: *mut zval) {
+    unsafe {
     zend_string_release((*el).value.ptr as *mut zend_string);
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn pdo_parse_params(
