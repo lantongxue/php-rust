@@ -2641,7 +2641,7 @@ unsafe fn php_var_serialize_class_name(
 ) -> bool {
     let mut class_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut incomplete_class: bool = false;
-    if (*(*struc).value.obj).ce == php_ce_incomplete_class {
+    if (*(*struc).value.obj).ce == php_ce_incomplete_class.get() {
         class_name = php_lookup_class_name((*struc).value.obj as *mut zend_object);
         if php_zend_type_core::ptr_is_absent(class_name.is_null()) {
             class_name = zend_string_init(
@@ -3309,7 +3309,7 @@ unsafe fn php_var_serialize_intern(
                     (*(*struc).value.obj).ce as *mut zend_class_entry;
                 let mut incomplete_class: bool = false;
                 let mut count: uint32_t = 0;
-                if ce == php_ce_incomplete_class
+                if ce == php_ce_incomplete_class.get()
                     && php_zend_type_core::value_is_nonzero((*var_hash).incomplete_classes_only as ::core::ffi::c_int)
                     && php_zend_type_core::value_is_nonzero(php_var_serialize_incomplete_raw(buf, struc) as ::core::ffi::c_int)
                 {
@@ -3330,7 +3330,7 @@ unsafe fn php_var_serialize_intern(
                     let mut incomplete_class_0: bool = false;
                     let mut case_name_zval: *mut zval =
                         zend_enum_fetch_case_name(&mut *((*struc).value.obj as *mut zend_object));
-                    if (*(*struc).value.obj).ce == php_ce_incomplete_class {
+                    if (*(*struc).value.obj).ce == php_ce_incomplete_class.get() {
                         class_name = php_lookup_class_name((*struc).value.obj as *mut zend_object);
                         if php_zend_type_core::ptr_is_absent(class_name.is_null()) {
                             class_name = zend_string_init(
@@ -3619,7 +3619,7 @@ unsafe fn php_var_serialize_intern(
                     }
                     return;
                 }
-                if ce != php_ce_incomplete_class {
+                if ce != php_ce_incomplete_class.get() {
                     let mut zv: *mut zval = zend_hash_find_known_hash(
                         &raw mut (*ce).function_table,
                         *zend_known_strings.offset(ZEND_STR_SLEEP as ::core::ffi::c_int as isize),

@@ -798,7 +798,7 @@ use php_zend_helpers::zend_arena_destroy;
 
 static php_token_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry);
-pub static mut tokenizer_module_entry: zend_module_entry = {
+pub static tokenizer_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -830,7 +830,7 @@ pub static mut tokenizer_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe fn php_token_get_id(mut obj: *mut zval) -> *mut zval {
     let mut id: *mut zval = (&raw mut (*(*obj).value.obj).properties_table as *mut zval)
         .offset(0 as ::core::ffi::c_int as isize) as *mut zval;

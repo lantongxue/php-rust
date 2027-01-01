@@ -256,8 +256,7 @@ use php_zend_helpers::zend_string_copy;
 use php_zend_helpers::zend_string_release_ex;
 
 pub const INCOMPLETE_CLASS_MSG: [::core::ffi::c_char; 236] = { const __S: &[u8; 236] = b"The script tried to %s on an incomplete object. Please ensure that the class definition \"%s\" of the object you are trying to operate on was loaded _before_ unserialize() gets called or provide an autoloader to load the class definition\0"; let mut __a = [0 as ::core::ffi::c_char; 236]; let mut __i = 0usize; while __i < 236 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub static mut php_ce_incomplete_class: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static php_ce_incomplete_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static php_incomplete_object_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -430,7 +429,7 @@ pub unsafe fn php_register_incomplete_class_handlers() {
         incomplete_class_get_method
            ,
     );
-    (*php_ce_incomplete_class).c2rust_unnamed_0.create_object = Some(
+    (*php_ce_incomplete_class.get()).c2rust_unnamed_0.create_object = Some(
         php_create_incomplete_object
            ,
     )

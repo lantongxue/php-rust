@@ -806,7 +806,7 @@ unsafe fn fiber_enter_observer(
                 b"<init '%p'>\n\0" as *const u8 as *const ::core::ffi::c_char,
                 to,
             );
-        } else if (*to).kind == zend_ce_fiber as *mut ::core::ffi::c_void {
+        } else if (*to).kind == zend_ce_fiber.get() as *mut ::core::ffi::c_void {
             let mut fiber: *mut zend_fiber = zend_fiber_from_context(to);
             if (*fiber).caller != from {
                 return;
@@ -837,7 +837,7 @@ unsafe fn fiber_suspend_observer(
             == ZEND_FIBER_STATUS_DEAD as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             let mut fiber: *mut zend_fiber = if (*from).kind
-                == zend_ce_fiber as *mut ::core::ffi::c_void
+                == zend_ce_fiber.get() as *mut ::core::ffi::c_void
             {
                 zend_fiber_from_context(from)
             } else {
@@ -863,7 +863,7 @@ unsafe fn fiber_suspend_observer(
                     from,
                 );
             }
-        } else if (*from).kind == zend_ce_fiber as *mut ::core::ffi::c_void {
+        } else if (*from).kind == zend_ce_fiber.get() as *mut ::core::ffi::c_void {
             let mut fiber_0: *mut zend_fiber = zend_fiber_from_context(from);
             if php_zend_type_core::ptr_is_absent((*fiber_0).caller.is_null()) {
                 php_printf(

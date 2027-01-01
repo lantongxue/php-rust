@@ -480,8 +480,7 @@ unsafe fn zend_fiber_restore_vm_state(mut state: *mut zend_fiber_vm_state) {
     executor_globals.stack_base = (*state).stack_base;
     executor_globals.stack_limit = (*state).stack_limit;
 }
-pub static mut zend_ce_fiber: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_fiber: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static zend_ce_fiber_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static zend_fiber_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -1013,7 +1012,7 @@ pub unsafe fn zend_fiber_start(
 ) -> zend_result {
     if zend_fiber_init_context(
         &raw mut (*fiber).context,
-        zend_ce_fiber as *mut ::core::ffi::c_void,
+        zend_ce_fiber.get() as *mut ::core::ffi::c_void,
         Some(zend_fiber_execute),
         executor_globals.fiber_stack_size,
     ) as ::core::ffi::c_int
@@ -1465,7 +1464,7 @@ pub unsafe fn zim_Fiber_start(
     }
     if zend_fiber_init_context(
         &raw mut (*fiber).context,
-        zend_ce_fiber as *mut ::core::ffi::c_void,
+        zend_ce_fiber.get() as *mut ::core::ffi::c_void,
         Some(zend_fiber_execute),
         executor_globals.fiber_stack_size,
     ) as ::core::ffi::c_int
@@ -1933,12 +1932,12 @@ pub unsafe fn zim_FiberError___construct(
     );
 }
 pub unsafe fn zend_register_fiber_ce() {
-    zend_ce_fiber = register_class_Fiber();
-    (*zend_ce_fiber).c2rust_unnamed_0.create_object = Some(
+    zend_ce_fiber.set(register_class_Fiber());
+    (*zend_ce_fiber.get()).c2rust_unnamed_0.create_object = Some(
         zend_fiber_object_create,
     )
        ;
-    (*zend_ce_fiber).default_object_handlers = zend_fiber_handlers.as_ptr();
+    (*zend_ce_fiber.get()).default_object_handlers = zend_fiber_handlers.as_ptr();
     zend_fiber_handlers.set(std_object_handlers);
     (*zend_fiber_handlers.as_ptr()).dtor_obj =
         Some(zend_fiber_object_destroy);

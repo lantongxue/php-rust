@@ -507,8 +507,7 @@ pub static mut zend_ce_division_by_zero_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut zend_ce_unhandled_match_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_request_parse_body_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_request_parse_body_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut zend_ce_unwind_exit: zend_class_entry = _zend_class_entry {
     type_0: 0,
     name: ::core::ptr::null::<zend_string>() as *mut zend_string,
@@ -2425,9 +2424,8 @@ pub unsafe fn zend_register_default_exception() {
     zend_init_exception_class_entry(zend_ce_division_by_zero_error);
     zend_ce_unhandled_match_error = register_class_UnhandledMatchError(zend_ce_error);
     zend_init_exception_class_entry(zend_ce_unhandled_match_error);
-    zend_ce_request_parse_body_exception =
-        register_class_RequestParseBodyException(zend_ce_exception);
-    zend_init_exception_class_entry(zend_ce_request_parse_body_exception);
+    zend_ce_request_parse_body_exception.set(register_class_RequestParseBodyException(zend_ce_exception));
+    zend_init_exception_class_entry(zend_ce_request_parse_body_exception.get());
     memset(
         &raw mut zend_ce_unwind_exit as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,

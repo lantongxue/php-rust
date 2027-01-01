@@ -2656,7 +2656,7 @@ unsafe fn gc_create_destructor_fiber() -> *mut zend_fiber {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut fiber: *mut zend_fiber = ::core::ptr::null_mut::<zend_fiber>();
-    if (object_init_ex(&raw mut zobj, zend_ce_fiber) as ::core::ffi::c_int
+    if (object_init_ex(&raw mut zobj, zend_ce_fiber.get()) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int)
     {
         gc_create_destructor_fiber_error();

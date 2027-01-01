@@ -6889,7 +6889,7 @@ unsafe fn zim__ZendTestClass_variadicTest(
         let mut arg: *mut zval = args.offset(i as isize);
         if !(zval_get_type(arg) as ::core::ffi::c_int == IS_STRING) {
             if !(zval_get_type(arg) as ::core::ffi::c_int == IS_OBJECT
-                && instanceof_function((*(*arg).value.obj).ce, zend_ce_iterator)
+                && instanceof_function((*(*arg).value.obj).ce, zend_ce_iterator.get())
                     as ::core::ffi::c_int != 0)
             {
                 zend_argument_type_error(
@@ -7955,7 +7955,7 @@ unsafe fn zim__ZendTestClass_takesUnionType(
     }
     let mut type_matches: bool = instanceof_function((*obj).ce, zend_standard_class_def)
         as ::core::ffi::c_int != 0
-        || php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, zend_ce_iterator) as ::core::ffi::c_int);
+        || php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, zend_ce_iterator.get()) as ::core::ffi::c_int);
     if !type_matches {
         let mut ty: *mut zend_string = zend_type_to_string(
             (*(*(*execute_data).func).internal_function.arg_info).type_0,
@@ -8173,7 +8173,7 @@ unsafe fn zend_test_internal_dnf_arguments(
         }
         return;
     }
-    let mut type_matches: bool = instanceof_function((*obj).ce, zend_ce_iterator)
+    let mut type_matches: bool = instanceof_function((*obj).ce, zend_ce_iterator.get())
         as ::core::ffi::c_int != 0
         || php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, zend_ce_traversable) as ::core::ffi::c_int)
             && instanceof_function((*obj).ce, zend_ce_countable) as ::core::ffi::c_int

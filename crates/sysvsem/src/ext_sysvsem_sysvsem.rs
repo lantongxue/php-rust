@@ -928,7 +928,7 @@ unsafe fn register_class_SysvSemaphore() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-pub static mut sysvsem_module_entry: zend_module_entry = {
+pub static sysvsem_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -960,7 +960,7 @@ pub static mut sysvsem_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 pub const SYSVSEM_SEM: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SYSVSEM_USAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SYSVSEM_SETVAL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

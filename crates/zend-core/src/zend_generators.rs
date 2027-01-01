@@ -607,8 +607,7 @@ use php_zend_helpers::zend_object_release;
 
 use php_zend_helpers::zend_rethrow_exception;
 
-pub static mut zend_ce_generator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_generator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static zend_ce_ClosedGeneratorException: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static zend_generator_handlers: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(_zend_object_handlers {
     offset: 0,
@@ -1311,7 +1310,7 @@ pub unsafe fn zend_generator_check_placeholder_frame(
     if crate::zend_type_core::ptr_is_absent((*ptr).func.is_null())
         && zval_get_type(&raw const (*ptr).This) as ::core::ffi::c_int == IS_OBJECT
     {
-        if (*(*ptr).This.value.obj).ce == zend_ce_generator {
+        if (*(*ptr).This.value.obj).ce == zend_ce_generator.get() {
             let mut generator: *mut zend_generator = (*ptr).This.value.obj as *mut zend_generator;
             let mut prev: *mut zend_execute_data = (*ptr).prev_execute_data;
             while !(*(*generator).node.parent).node.parent.is_null() {
@@ -2603,17 +2602,17 @@ unsafe fn zend_generator_get_iterator(
     return iterator;
 }
 pub unsafe fn zend_register_generator_ce() {
-    zend_ce_generator = register_class_Generator(zend_ce_iterator);
-    (*zend_ce_generator).c2rust_unnamed_0.create_object = Some(
+    zend_ce_generator.set(register_class_Generator(zend_ce_iterator.get()));
+    (*zend_ce_generator.get()).c2rust_unnamed_0.create_object = Some(
         zend_generator_create,
     )
        ;
-    (*zend_ce_generator).get_iterator = Some(
+    (*zend_ce_generator.get()).get_iterator = Some(
         zend_generator_get_iterator
            ,
     )
        ;
-    (*zend_ce_generator).default_object_handlers = zend_generator_handlers.as_ptr();
+    (*zend_ce_generator.get()).default_object_handlers = zend_generator_handlers.as_ptr();
     memcpy(
         zend_generator_handlers.as_ptr() as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

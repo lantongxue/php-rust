@@ -41366,7 +41366,7 @@ unsafe fn zend_func_return_info(
         _ => {
             (*ret).type_0 = ((MAY_BE_OBJECT | MAY_BE_RC1) as ::core::ffi::c_uint
                 | MAY_BE_RCN) as uint32_t;
-            (*ret).ce = zend_ce_generator;
+            (*ret).ce = zend_ce_generator.get();
             (*ret).set_is_instanceof((false) as bool);
             (*ret).range = tmp_range;
             (*ret).set_has_range((false) as bool);

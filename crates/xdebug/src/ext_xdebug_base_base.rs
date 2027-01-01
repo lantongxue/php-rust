@@ -707,11 +707,11 @@ pub const XDEBUG_BREAKPOINT_TYPE_RETURN: ::core::ffi::c_int = 0x8 as ::core::ffi
 pub const XDEBUG_BREAKPOINT_TYPE_EXTERNAL: ::core::ffi::c_int = 0x40
     as ::core::ffi::c_int;
 pub const OUTPUT_NOT_CHECKED: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-pub static mut orig_error_reporting_func: zif_handler = None;
-pub static mut orig_set_time_limit_func: zif_handler = None;
-pub static mut orig_pcntl_exec_func: zif_handler = None;
-pub static mut orig_pcntl_fork_func: zif_handler = None;
-pub static mut orig_exit_func: zif_handler = None;
+pub static orig_error_reporting_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
+pub static orig_set_time_limit_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
+pub static orig_pcntl_exec_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
+pub static orig_pcntl_fork_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
+pub static orig_exit_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
 pub static xdebug_old_error_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>> = php_zend_helpers::SyncCell::new(None);
 pub static mut xdebug_new_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 pub static mut old_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array> = None;
@@ -2079,7 +2079,7 @@ unsafe fn xdebug_base_overloaded_functions_setup() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        orig_set_time_limit_func = (*orig).internal_function.handler;
+        orig_set_time_limit_func.set((*orig).internal_function.handler);
         (*orig).internal_function.handler = Some(
             zif_xdebug_set_time_limit
                ,
@@ -2092,7 +2092,7 @@ unsafe fn xdebug_base_overloaded_functions_setup() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        orig_error_reporting_func = (*orig).internal_function.handler;
+        orig_error_reporting_func.set((*orig).internal_function.handler);
         (*orig).internal_function.handler = Some(
             zif_xdebug_error_reporting
                ,
@@ -2105,7 +2105,7 @@ unsafe fn xdebug_base_overloaded_functions_setup() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        orig_pcntl_exec_func = (*orig).internal_function.handler;
+        orig_pcntl_exec_func.set((*orig).internal_function.handler);
         (*orig).internal_function.handler = Some(
             zif_xdebug_pcntl_exec
                ,
@@ -2118,7 +2118,7 @@ unsafe fn xdebug_base_overloaded_functions_setup() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        orig_pcntl_fork_func = (*orig).internal_function.handler;
+        orig_pcntl_fork_func.set((*orig).internal_function.handler);
         (*orig).internal_function.handler = Some(
             zif_xdebug_pcntl_fork
                ,
@@ -2131,7 +2131,7 @@ unsafe fn xdebug_base_overloaded_functions_setup() {
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_present(orig.is_null()) {
-        orig_exit_func = (*orig).internal_function.handler;
+        orig_exit_func.set((*orig).internal_function.handler);
         (*orig).internal_function.handler = Some(
             zif_xdebug_exit
                ,
@@ -2680,7 +2680,7 @@ pub unsafe fn zif_xdebug_set_time_limit(
     mut return_value: *mut zval,
 ) {
     if !xdebug_globals.globals.debugger.remote_connection_enabled {
-        orig_set_time_limit_func
+        orig_set_time_limit_func.get()
             .expect("non-null function pointer")(execute_data, return_value);
         return;
     }
@@ -2699,7 +2699,7 @@ pub unsafe fn zif_xdebug_error_reporting(
         (*__z).u1.type_info = IS_LONG as uint32_t;
         return;
     }
-    orig_error_reporting_func
+    orig_error_reporting_func.get()
         .expect("non-null function pointer")(execute_data, return_value);
 }
 pub unsafe fn zif_xdebug_pcntl_exec(
@@ -2707,20 +2707,20 @@ pub unsafe fn zif_xdebug_pcntl_exec(
     mut return_value: *mut zval,
 ) {
     xdebug_profiler_pcntl_exec_handler();
-    orig_pcntl_exec_func.expect("non-null function pointer")(execute_data, return_value);
+    (*orig_pcntl_exec_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
 }
 pub unsafe fn zif_xdebug_exit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    orig_exit_func.expect("non-null function pointer")(execute_data, return_value);
+    (*orig_exit_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     xdebug_profiler_exit_function_handler();
 }
 pub unsafe fn zif_xdebug_pcntl_fork(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    orig_pcntl_fork_func.expect("non-null function pointer")(execute_data, return_value);
+    (*orig_pcntl_fork_func.as_ptr()).expect("non-null function pointer")(execute_data, return_value);
     xdebug_debugger_restart_if_pid_changed();
 }
 pub const XDEBUG_FILTER_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

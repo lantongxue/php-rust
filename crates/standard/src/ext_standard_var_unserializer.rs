@@ -2412,7 +2412,7 @@ unsafe fn object_common(
         (*_z1_1).u1.type_info = _t_1;
         return 1 as ::core::ffi::c_int;
     }
-    has_wakeup = (*(*rval).value.obj).ce != php_ce_incomplete_class
+    has_wakeup = (*(*rval).value.obj).ce != php_ce_incomplete_class.get()
         && zend_hash_exists(
             &raw mut (*(*(*rval).value.obj).ce).function_table,
             *zend_known_strings.offset(ZEND_STR_WAKEUP as ::core::ffi::c_int as isize),
@@ -2911,7 +2911,7 @@ unsafe fn php_var_unserialize_internal(
                                     return 0 as ::core::ffi::c_int;
                                 }
                                 incomplete_class = true;
-                                ce = php_ce_incomplete_class;
+                                ce = php_ce_incomplete_class.get();
                             } else {
                                 if (**var_hash).allowed_classes.is_null()
                                     && php_zend_type_core::value_is_nonzero(zstr_has_ce_cache(class_name) as ::core::ffi::c_int)
@@ -2974,7 +2974,7 @@ unsafe fn php_var_unserialize_internal(
                                                 return 0 as ::core::ffi::c_int;
                                             }
                                             incomplete_class = true;
-                                            ce = php_ce_incomplete_class;
+                                            ce = php_ce_incomplete_class.get();
                                         } else {
                                             if !(**var_hash).allowed_classes.is_null()
                                                 && zstr_has_ce_cache(class_name)
@@ -3085,7 +3085,7 @@ unsafe fn php_var_unserialize_internal(
                                                             {
                                                                 incomplete_class =
                                                                     true;
-                                                                ce = php_ce_incomplete_class;
+                                                                ce = php_ce_incomplete_class.get();
                                                             } else {
                                                                 let mut _s: *const ::core::ffi::c_char = core_globals
                                                                     .unserialize_callback_func;
@@ -3178,7 +3178,7 @@ unsafe fn php_var_unserialize_internal(
                                                                     incomplete_class = 1
                                                                         as ::core::ffi::c_int
                                                                         != 0;
-                                                                    ce = php_ce_incomplete_class;
+                                                                    ce = php_ce_incomplete_class.get();
                                                                 }
                                                                 basic_globals.serialize_lock =
                                                                     basic_globals
@@ -3433,7 +3433,7 @@ unsafe fn php_var_unserialize_internal(
                                         };
                                         cursor = cursor.offset(2 as ::core::ffi::c_int as isize);
                                         *p = cursor;
-                                        object_init_ex(rval, php_ce_incomplete_class);
+                                        object_init_ex(rval, php_ce_incomplete_class.get());
                                         if !((executor_globals.delayed_oom.state
                                             as ::core::ffi::c_uint
                                             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int

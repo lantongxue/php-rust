@@ -392,8 +392,7 @@ use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::zval_get_double;
 
-pub static mut rounding_mode_ce: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static rounding_mode_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 
 
 pub unsafe fn _php_math_round(
@@ -810,7 +809,7 @@ pub unsafe fn zif_round(
                                         if !zend_parse_arg_obj_or_long(
                                             _arg,
                                             &raw mut mode_object,
-                                            rounding_mode_ce,
+                                            rounding_mode_ce.get(),
                                             &raw mut mode,
                                             &raw mut _dummy,
                                             false,
@@ -820,7 +819,7 @@ pub unsafe fn zif_round(
                                             as ::core::ffi::c_long
                                             != 0
                                         {
-                                            _error = &raw mut (*(*rounding_mode_ce).name).val
+                                            _error = &raw mut (*(*rounding_mode_ce.get()).name).val
                                                 as *mut ::core::ffi::c_char;
                                             _error_code = if false {
                                                 ZPP_ERROR_WRONG_CLASS_OR_LONG_OR_NULL

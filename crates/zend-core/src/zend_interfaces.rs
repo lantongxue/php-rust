@@ -486,8 +486,7 @@ pub static mut zend_ce_traversable: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut zend_ce_aggregate: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-pub static mut zend_ce_iterator: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_iterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub static mut zend_ce_arrayaccess: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
@@ -925,7 +924,7 @@ unsafe fn zend_implement_traversable(
         let mut i: uint32_t = 0 as uint32_t;
         while i < (*class_type).num_interfaces {
             if *(*class_type).c2rust_unnamed_1.interfaces.offset(i as isize) == zend_ce_aggregate
-                || *(*class_type).c2rust_unnamed_1.interfaces.offset(i as isize) == zend_ce_iterator
+                || *(*class_type).c2rust_unnamed_1.interfaces.offset(i as isize) == zend_ce_iterator.get()
             {
                 return SUCCESS as ::core::ffi::c_int;
             }
@@ -939,7 +938,7 @@ unsafe fn zend_implement_traversable(
         zend_get_object_type_uc(class_type),
         &raw mut (*(*class_type).name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*zend_ce_traversable).name).val as *mut ::core::ffi::c_char,
-        &raw mut (*(*zend_ce_iterator).name).val as *mut ::core::ffi::c_char,
+        &raw mut (*(*zend_ce_iterator.get()).name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*zend_ce_aggregate).name).val as *mut ::core::ffi::c_char,
     );
 }
@@ -947,7 +946,7 @@ unsafe fn zend_implement_aggregate(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
-    if zend_class_implements_interface(class_type, zend_ce_iterator) {
+    if zend_class_implements_interface(class_type, zend_ce_iterator.get()) {
         zend_error_noreturn(
             E_ERROR,
             b"Class %s cannot implement both Iterator and IteratorAggregate at the same time\0"
@@ -1894,8 +1893,8 @@ pub unsafe fn zend_register_interfaces() {
            ,
     )
        ;
-    zend_ce_iterator = register_class_Iterator(zend_ce_traversable);
-    (*zend_ce_iterator)
+    zend_ce_iterator.set(register_class_Iterator(zend_ce_traversable));
+    (*zend_ce_iterator.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_iterator
@@ -1920,7 +1919,7 @@ pub unsafe fn zend_register_interfaces() {
        ;
     zend_ce_countable = register_class_Countable();
     zend_ce_stringable = register_class_Stringable();
-    zend_ce_internal_iterator = register_class_InternalIterator(zend_ce_iterator);
+    zend_ce_internal_iterator = register_class_InternalIterator(zend_ce_iterator.get());
     (*zend_ce_internal_iterator).c2rust_unnamed_0.create_object = Some(
         zend_internal_iterator_create
            ,

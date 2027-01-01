@@ -904,8 +904,8 @@ unsafe fn fast_is_identical_function(mut op1: *mut zval, mut op2: *mut zval) -> 
 }
 use php_zend_helpers::zend_arena_alloc;
 
-pub static mut zend_inheritance_cache_get: php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut zend_class_entry> = None;
-pub static mut zend_inheritance_cache_add: php_zend_layout::OptRustFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry> = None;
+pub static zend_inheritance_cache_get: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
+pub static zend_inheritance_cache_add: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn5<*mut zend_class_entry, *mut zend_class_entry, *mut zend_class_entry, *mut *mut zend_class_entry, *mut HashTable, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
 unsafe fn zend_type_list_copy_ctor(
     parent_type: *mut zend_type,
     mut use_arena: bool,
@@ -10383,8 +10383,8 @@ pub unsafe extern "C" fn zend_do_link_class(
         is_cacheable = false_0 as uint32_t;
     }
     if crate::zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_IMMUTABLE as uint32_t) && crate::zend_type_core::value_is_nonzero(is_cacheable) {
-        if zend_inheritance_cache_get.is_some() && zend_inheritance_cache_add.is_some() {
-            let mut ret: *mut zend_class_entry = zend_inheritance_cache_get
+        if (*zend_inheritance_cache_get.as_ptr()).is_some() && (*zend_inheritance_cache_add.as_ptr()).is_some() {
+            let mut ret: *mut zend_class_entry = zend_inheritance_cache_get.get()
                 .expect("non-null function pointer")(
                 ce, parent, traits_and_interfaces
             );
@@ -11067,7 +11067,7 @@ pub unsafe extern "C" fn zend_do_link_class(
         let mut ht: *mut HashTable = (*ce).inheritance_cache as *mut HashTable;
         let mut new_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
         (*ce).inheritance_cache = ::core::ptr::null_mut::<zend_inheritance_cache_entry>();
-        new_ce = zend_inheritance_cache_add.expect("non-null function pointer")(
+        new_ce = (*zend_inheritance_cache_add.as_ptr()).expect("non-null function pointer")(
             ce,
             proto,
             parent,
@@ -11483,8 +11483,8 @@ pub unsafe extern "C" fn zend_try_early_bind(
         is_cacheable &= (*parent_ce).ce_flags;
     }
     if crate::zend_type_core::value_is_nonzero(is_cacheable) {
-        if zend_inheritance_cache_get.is_some() && zend_inheritance_cache_add.is_some() {
-            let mut ret: *mut zend_class_entry = zend_inheritance_cache_get
+        if (*zend_inheritance_cache_get.as_ptr()).is_some() && (*zend_inheritance_cache_add.as_ptr()).is_some() {
+            let mut ret: *mut zend_class_entry = zend_inheritance_cache_get.get()
                 .expect("non-null function pointer")(
                 ce,
                 parent_ce,
@@ -11582,7 +11582,7 @@ pub unsafe extern "C" fn zend_try_early_bind(
             let mut ht: *mut HashTable = (*ce).inheritance_cache as *mut HashTable;
             let mut new_ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
             (*ce).inheritance_cache = ::core::ptr::null_mut::<zend_inheritance_cache_entry>();
-            new_ce = zend_inheritance_cache_add.expect("non-null function pointer")(
+            new_ce = (*zend_inheritance_cache_add.as_ptr()).expect("non-null function pointer")(
                 ce,
                 proto,
                 parent_ce,

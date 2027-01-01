@@ -2947,7 +2947,7 @@ pub unsafe fn zim_XMLReader_expand(
         (*execute_data).This.u2.num_args,
         b"|O!\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut basenode,
-        dom_node_class_entry,
+        dom_node_class_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

@@ -532,7 +532,7 @@ pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::
 static xdebug_orig_post_startup_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<zend_result>> = php_zend_helpers::SyncCell::new(None);
 pub static mut zend_xdebug_initialised: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub static mut xdebug_global_mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub static mut xdebug_module_entry: zend_module_entry = {
+pub static xdebug_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
         zend_api: ZEND_MODULE_API_NO as ::core::ffi::c_uint,
@@ -575,7 +575,7 @@ pub static mut xdebug_module_entry: zend_module_entry = {
         module_number: 0 as ::core::ffi::c_int,
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 #[no_mangle]
 pub static mut xdebug_globals: zend_xdebug_globals = _zend_xdebug_globals {
     globals: C2RustUnnamed_22 {
@@ -3655,7 +3655,7 @@ pub unsafe fn xdebug_zend_startup(
     zend_post_startup_cb = Some(
         xdebug_post_startup,
     );
-    return zend_startup_module(&raw mut xdebug_module_entry) as ::core::ffi::c_int;
+    return zend_startup_module(xdebug_module_entry.as_ptr()) as ::core::ffi::c_int;
 }
 unsafe fn xdebug_post_startup() -> zend_result {
     if xdebug_orig_post_startup_cb.get().is_some() {

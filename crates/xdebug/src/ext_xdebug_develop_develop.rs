@@ -322,7 +322,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 pub const ZEND_USER_OPCODE_CONTINUE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_LAST_EXCEPTION_TRACE_SLOTS: ::core::ffi::c_int = 8
     as ::core::ffi::c_int;
-pub static mut orig_var_dump_func: zif_handler = None;
+pub static orig_var_dump_func: php_zend_helpers::SyncCell<zif_handler> = php_zend_helpers::SyncCell::new(None);
 unsafe fn xdebug_develop_overloaded_functions_setup() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     orig = zend_hash_str_find_ptr(
@@ -331,7 +331,7 @@ unsafe fn xdebug_develop_overloaded_functions_setup() {
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) as *mut zend_function;
-    orig_var_dump_func = (*orig).internal_function.handler;
+    orig_var_dump_func.set((*orig).internal_function.handler);
     (*orig).internal_function.handler = Some(
         zif_xdebug_var_dump
            ,

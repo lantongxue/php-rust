@@ -15145,7 +15145,7 @@ unsafe fn ZEND_GENERATOR_CREATE_SPEC_HANDLER(
         let mut used_stack: uint32_t = 0;
         let mut call_info: uint32_t = 0;
         (*execute_data).opline = opline as *const zend_op;
-        object_init_ex(return_value, zend_ce_generator);
+        object_init_ex(return_value, zend_ce_generator.get());
         num_args = (*execute_data).This.u2.num_args;
         if (num_args <= (*(*execute_data).func).op_array.num_args) as ::core::ffi::c_int
             as ::core::ffi::c_long
@@ -25270,7 +25270,7 @@ unsafe fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
             && (*(*(*val).value.obj).ce).get_iterator.is_some()
         {
             let mut ce: *mut zend_class_entry = (*(*val).value.obj).ce as *mut zend_class_entry;
-            if ce == zend_ce_generator {
+            if ce == zend_ce_generator.get() {
                 let mut new_gen: *mut zend_generator = (*val).value.obj as *mut zend_generator;
                 zval_addref_p(val as *mut zval);
                 if crate::zend_type_core::ptr_is_absent((*new_gen).execute_data.is_null())
@@ -48587,7 +48587,7 @@ unsafe fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
             && (*(*(*val).value.obj).ce).get_iterator.is_some()
         {
             let mut ce: *mut zend_class_entry = (*(*val).value.obj).ce as *mut zend_class_entry;
-            if ce == zend_ce_generator {
+            if ce == zend_ce_generator.get() {
                 let mut new_gen: *mut zend_generator = (*val).value.obj as *mut zend_generator;
                 zval_addref_p(val as *mut zval);
                 zval_ptr_dtor_nogc(
@@ -124026,7 +124026,7 @@ unsafe fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
             && (*(*(*val).value.obj).ce).get_iterator.is_some()
         {
             let mut ce: *mut zend_class_entry = (*(*val).value.obj).ce as *mut zend_class_entry;
-            if ce == zend_ce_generator {
+            if ce == zend_ce_generator.get() {
                 let mut new_gen: *mut zend_generator = (*val).value.obj as *mut zend_generator;
                 zval_addref_p(val as *mut zval);
                 if crate::zend_type_core::ptr_is_absent((*new_gen).execute_data.is_null())
