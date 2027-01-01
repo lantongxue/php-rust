@@ -436,7 +436,7 @@ pub unsafe fn zend_finalize_system_id() {
         _ => {}
     }
     let mut current_block_13: u64;
-    if zend_interrupt_function.is_some() {
+    if (*zend_interrupt_function.as_ptr()).is_some() {
         current_block_13 = 2868539653012386629;
     } else {
         current_block_13 = 5399440093318478209;

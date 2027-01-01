@@ -405,13 +405,13 @@ use php_zend_helpers::zval_ptr_dtor_str;
 pub unsafe fn zend_html_putc(mut c: ::core::ffi::c_char) {
     match crate::zend_highlight_core::html_escape(c as u8) {
         Some(rep) => {
-            zend_write.expect("non-null function pointer")(
+            (*zend_write.as_ptr()).expect("non-null function pointer")(
                 rep.as_ptr() as *const ::core::ffi::c_char,
                 rep.len(),
             );
         }
         None => {
-            zend_write.expect("non-null function pointer")(&raw mut c, 1 as size_t);
+            (*zend_write.as_ptr()).expect("non-null function pointer")(&raw mut c, 1 as size_t);
         }
     };
 }
@@ -557,7 +557,7 @@ pub unsafe fn zend_strip() {
         match crate::zend_highlight_core::strip_action(token_type) {
             crate::zend_highlight_core::StripAction::Space => {
                 if crate::zend_type_core::value_is_zero(prev_space) {
-                    zend_write.expect("non-null function pointer")(
+                    (*zend_write.as_ptr()).expect("non-null function pointer")(
                         b" \0" as *const u8 as *const ::core::ffi::c_char,
                         (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                             .wrapping_sub(1 as size_t),
@@ -567,7 +567,7 @@ pub unsafe fn zend_strip() {
             }
             crate::zend_highlight_core::StripAction::Drop => {}
             crate::zend_highlight_core::StripAction::OpenTagEcho => {
-                zend_write.expect("non-null function pointer")(
+                (*zend_write.as_ptr()).expect("non-null function pointer")(
                     language_scanner_globals.yy_text as *mut ::core::ffi::c_char,
                     language_scanner_globals.yy_leng as size_t,
                 );
@@ -576,12 +576,12 @@ pub unsafe fn zend_strip() {
                     ::core::ptr::null_mut::<zend_parser_stack_elem>(),
                 ) != T_WHITESPACE as ::core::ffi::c_int
                 {
-                    zend_write.expect("non-null function pointer")(
+                    (*zend_write.as_ptr()).expect("non-null function pointer")(
                         language_scanner_globals.yy_text as *mut ::core::ffi::c_char,
                         language_scanner_globals.yy_leng as size_t,
                     );
                 }
-                zend_write.expect("non-null function pointer")(
+                (*zend_write.as_ptr()).expect("non-null function pointer")(
                     b"\n\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as size_t)
                         .wrapping_sub(1 as size_t),
@@ -591,7 +591,7 @@ pub unsafe fn zend_strip() {
                 continue;
             }
             crate::zend_highlight_core::StripAction::Print => {
-                zend_write.expect("non-null function pointer")(
+                (*zend_write.as_ptr()).expect("non-null function pointer")(
                     language_scanner_globals.yy_text as *mut ::core::ffi::c_char,
                     language_scanner_globals.yy_leng as size_t,
                 );

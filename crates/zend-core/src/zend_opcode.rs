@@ -806,7 +806,7 @@ pub unsafe fn init_op_array(
     );
     if crate::zend_type_core::flags_any_set(zend_extension_flags.get(), ZEND_EXTENSIONS_HAVE_OP_ARRAY_CTOR as uint32_t) {
         zend_llist_apply_with_argument(
-            &raw mut zend_extensions,
+            zend_extensions.as_ptr(),
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_op_array, ()>,
                 llist_apply_with_arg_func_t,
@@ -1704,7 +1704,7 @@ pub unsafe fn destroy_op_array(mut op_array: *mut zend_op_array) {
     if crate::zend_type_core::flags_any_set(zend_extension_flags.get(), ZEND_EXTENSIONS_HAVE_OP_ARRAY_DTOR as uint32_t) {
         if crate::zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_DONE_PASS_TWO as uint32_t) {
             zend_llist_apply_with_argument(
-                &raw mut zend_extensions,
+                zend_extensions.as_ptr(),
                 ::core::mem::transmute::<
                     php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_op_array, ()>,
                     llist_apply_with_arg_func_t,
@@ -2460,7 +2460,7 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
     if crate::zend_type_core::flags_any_set((*compiler_globals.as_ptr()).compiler_options, ZEND_COMPILE_HANDLE_OP_ARRAY as uint32_t) {
         if crate::zend_type_core::flags_any_set(zend_extension_flags.get(), ZEND_EXTENSIONS_HAVE_OP_ARRAY_HANDLER as uint32_t) {
             zend_llist_apply_with_argument(
-                &raw mut zend_extensions,
+                zend_extensions.as_ptr(),
                 ::core::mem::transmute::<
                     php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_op_array, ()>,
                     llist_apply_with_arg_func_t,

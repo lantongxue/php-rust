@@ -1344,12 +1344,12 @@ pub unsafe fn zend_ini_boolean_displayer_cb(
         value = 0 as ::core::ffi::c_int;
     }
     if crate::zend_type_core::value_is_nonzero(value) {
-        zend_write.expect("non-null function pointer")(
+        (*zend_write.as_ptr()).expect("non-null function pointer")(
             b"On\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"On\0" as *const u8 as *const ::core::ffi::c_char),
         );
     } else {
-        zend_write.expect("non-null function pointer")(
+        (*zend_write.as_ptr()).expect("non-null function pointer")(
             b"Off\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"Off\0" as *const u8 as *const ::core::ffi::c_char),
         );
@@ -1375,15 +1375,15 @@ pub unsafe fn zend_ini_color_displayer_cb(
                 value,
             );
         } else {
-            zend_write.expect("non-null function pointer")(value, strlen(value));
+            (*zend_write.as_ptr()).expect("non-null function pointer")(value, strlen(value));
         }
     } else if (*zend_uv.as_ptr()).html_errors {
-        zend_write.expect("non-null function pointer")(
+        (*zend_write.as_ptr()).expect("non-null function pointer")(
             b"<i>no value</i>\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"<i>no value</i>\0" as *const u8 as *const ::core::ffi::c_char),
         );
     } else {
-        zend_write.expect("non-null function pointer")(
+        (*zend_write.as_ptr()).expect("non-null function pointer")(
             b"no value\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"no value\0" as *const u8 as *const ::core::ffi::c_char),
         );
@@ -1403,7 +1403,7 @@ pub unsafe fn display_link_numbers(
     }
     if crate::zend_type_core::ptr_is_present(value.is_null()) {
         if atoi(value) == -(1 as ::core::ffi::c_int) {
-            zend_write.expect("non-null function pointer")(
+            (*zend_write.as_ptr()).expect("non-null function pointer")(
                 b"Unlimited\0" as *const u8 as *const ::core::ffi::c_char,
                 strlen(b"Unlimited\0" as *const u8 as *const ::core::ffi::c_char),
             );

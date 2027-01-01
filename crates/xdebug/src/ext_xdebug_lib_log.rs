@@ -576,39 +576,39 @@ unsafe fn xdebug_internal_log(
     mut message: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut pid: zend_ulong = 0;
-    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.library.log_file.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.library.log_file.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
     pid = xdebug_get_pid();
-    if !xdebug_globals.globals.library.log_opened_message_sent
-        && php_zend_type_core::ptr_is_present(xdebug_globals.globals.library.log_open_timestring.is_null())
+    if !(*xdebug_globals.as_ptr()).globals.library.log_opened_message_sent
+        && php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.log_open_timestring.is_null())
     {
-        xdebug_globals.globals.library.log_opened_message_sent = 1 as ::core::ffi::c_int
+        (*xdebug_globals.as_ptr()).globals.library.log_opened_message_sent = 1 as ::core::ffi::c_int
             != 0;
         fprintf(
-            xdebug_globals.globals.library.log_file,
+            (*xdebug_globals.as_ptr()).globals.library.log_file,
             b"[%lu] Log opened at %s\n\0" as *const u8 as *const ::core::ffi::c_char,
             pid,
-            xdebug_globals.globals.library.log_open_timestring,
+            (*xdebug_globals.as_ptr()).globals.library.log_open_timestring,
         );
-        fflush(xdebug_globals.globals.library.log_file);
+        fflush((*xdebug_globals.as_ptr()).globals.library.log_file);
         free(
-            xdebug_globals.globals.library.log_open_timestring
+            (*xdebug_globals.as_ptr()).globals.library.log_open_timestring
                 as *mut ::core::ffi::c_void,
         );
-        xdebug_globals.globals.library.log_open_timestring = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.library.log_open_timestring = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
     fprintf(
-        xdebug_globals.globals.library.log_file,
+        (*xdebug_globals.as_ptr()).globals.library.log_file,
         b"[%lu] %s%s%s\n\0" as *const u8 as *const ::core::ffi::c_char,
         pid,
         xdebug_channel_name[channel as usize],
         xdebug_log_prefix[log_level as usize],
         message,
     );
-    fflush(xdebug_globals.globals.library.log_file);
+    fflush((*xdebug_globals.as_ptr()).globals.library.log_file);
     return 1 as ::core::ffi::c_int;
 }
 #[inline]
@@ -618,58 +618,58 @@ unsafe fn xdebug_diagnostic_log(
     mut error_code: *const ::core::ffi::c_char,
     mut message: *const ::core::ffi::c_char,
 ) {
-    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.library.diagnosis_buffer.is_null()) || log_level > XLOG_WARN
+    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer.is_null()) || log_level > XLOG_WARN
     {
         return;
     }
     if php_zend_type_core::value_is_nonzero(sapi_module.phpinfo_as_text) {
         xdebug_str_add(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             xdebug_channel_name[channel as usize],
             0 as ::core::ffi::c_int,
         );
         xdebug_str_add(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             xdebug_log_prefix[log_level as usize],
             0 as ::core::ffi::c_int,
         );
         xdebug_str_add(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             message,
             0 as ::core::ffi::c_int,
         );
     } else {
         xdebug_str_addl(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             b"<tr><td class=\"i\">\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"<tr><td class=\"i\">\0" as *const u8 as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
         xdebug_str_add(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             xdebug_log_prefix_emoji[log_level as usize],
             0 as ::core::ffi::c_int,
         );
         xdebug_str_addl(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             b"</td><td class=\"v\">\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"</td><td class=\"v\">\0" as *const u8 as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
         xdebug_str_add(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             xdebug_channel_name[channel as usize],
             0 as ::core::ffi::c_int,
         );
         xdebug_str_add(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             message,
             0 as ::core::ffi::c_int,
         );
         xdebug_str_addl(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             b"</td><td class=\"d\"><a href=\"\0" as *const u8
                 as *const ::core::ffi::c_char,
             strlen(
@@ -679,40 +679,40 @@ unsafe fn xdebug_diagnostic_log(
             0 as ::core::ffi::c_int,
         );
         xdebug_str_add(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             xdebug_lib_docs_base(),
             0 as ::core::ffi::c_int,
         );
         xdebug_str_addl(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             b"errors#\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"errors#\0" as *const u8 as *const ::core::ffi::c_char)
                 as ::core::ffi::c_int,
             0 as ::core::ffi::c_int,
         );
         xdebug_str_add(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             xdebug_channel_msg_prefix[channel as usize],
             0 as ::core::ffi::c_int,
         );
         xdebug_str_add(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             xdebug_level_msg_prefix[log_level as usize],
             0 as ::core::ffi::c_int,
         );
         if php_zend_type_core::ptr_is_present(error_code.is_null()) {
             xdebug_str_addc(
-                xdebug_globals.globals.library.diagnosis_buffer,
+                (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
                 '-' as i32 as ::core::ffi::c_char,
             );
             xdebug_str_add(
-                xdebug_globals.globals.library.diagnosis_buffer,
+                (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
                 error_code,
                 0 as ::core::ffi::c_int,
             );
         }
         xdebug_str_addl(
-            xdebug_globals.globals.library.diagnosis_buffer,
+            (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
             b"\">\xE2\x8A\x95</a></td></tr>\0" as *const u8
                 as *const ::core::ffi::c_char,
             strlen(
@@ -723,7 +723,7 @@ unsafe fn xdebug_diagnostic_log(
         );
     }
     xdebug_str_addc(
-        xdebug_globals.globals.library.diagnosis_buffer,
+        (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer,
         '\n' as i32 as ::core::ffi::c_char,
     );
 }
@@ -810,7 +810,7 @@ pub unsafe extern "C" fn xdebug_log_ex(
     };
     let mut argv: crate::valist::VaListImpl;
     let mut logged_to_xdebug_log: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if xdebug_globals.settings.library.log_level < log_level as zend_long {
+    if (*xdebug_globals.as_ptr()).settings.library.log_level < log_level as zend_long {
         return;
     }
     argv = crate::valist::VaListImpl::from_va_list(args.clone());
@@ -818,7 +818,7 @@ pub unsafe extern "C" fn xdebug_log_ex(
     logged_to_xdebug_log = xdebug_internal_log(channel, log_level, message.d);
     xdebug_diagnostic_log(channel, log_level, error_code, message.d);
     if php_zend_type_core::value_is_zero(logged_to_xdebug_log)
-        || xdebug_globals.settings.library.log_level == XLOG_CRIT as zend_long
+        || (*xdebug_globals.as_ptr()).settings.library.log_level == XLOG_CRIT as zend_long
     {
         xdebug_php_log(channel, log_level, error_code, message.d);
     }
@@ -1031,7 +1031,7 @@ pub unsafe fn xdebug_print_info() {
     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
         php_info_print_table_colspan_header(
             3 as ::core::ffi::c_int,
-            (if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.library.mode_from_environment) {
+            (if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.library.mode_from_environment) {
                 b"Enabled Features<br/>(through 'XDEBUG_MODE' env variable)\0"
                     as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -1042,7 +1042,7 @@ pub unsafe fn xdebug_print_info() {
     } else {
         php_info_print_table_colspan_header(
             2 as ::core::ffi::c_int,
-            (if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.library.mode_from_environment) {
+            (if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.library.mode_from_environment) {
                 b"Enabled Features (through 'XDEBUG_MODE' env variable)\0" as *const u8
                     as *const ::core::ffi::c_char
             } else {
@@ -1115,7 +1115,7 @@ pub unsafe fn xdebug_print_info() {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"TSC Clock Source\0" as *const u8 as *const ::core::ffi::c_char,
-        if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.base.working_tsc_clock) {
+        if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.base.working_tsc_clock) {
             b"available\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"unavailable\0" as *const u8 as *const ::core::ffi::c_char
@@ -1133,12 +1133,12 @@ pub unsafe fn xdebug_print_info() {
             as *const ::core::ffi::c_char,
         b"yes\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.private_tmp.is_null()) {
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.private_tmp.is_null()) {
         php_info_print_table_row(
             2 as ::core::ffi::c_int,
             b"Systemd Private Temp Directory\0" as *const u8
                 as *const ::core::ffi::c_char,
-            xdebug_globals.globals.base.private_tmp,
+            (*xdebug_globals.as_ptr()).globals.base.private_tmp,
         );
     } else {
         php_info_print_table_row(
@@ -1164,12 +1164,12 @@ unsafe fn xdebug_print_php_section() {
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Version (Run Time)\0" as *const u8 as *const ::core::ffi::c_char,
-        xdebug_globals.globals.base.php_version_run_time,
+        (*xdebug_globals.as_ptr()).globals.base.php_version_run_time,
     );
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
         b"Version (Compile Time)\0" as *const u8 as *const ::core::ffi::c_char,
-        xdebug_globals.globals.base.php_version_compile_time,
+        (*xdebug_globals.as_ptr()).globals.base.php_version_compile_time,
     );
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1292,7 +1292,7 @@ unsafe fn if_overridden_xdebug_mode(
 ) -> ::core::ffi::c_int {
     if strcmp(b"xdebug.mode\0" as *const u8 as *const ::core::ffi::c_char, name)
         == 0 as ::core::ffi::c_int
-        && php_zend_type_core::value_is_nonzero(xdebug_globals.globals.library.mode_from_environment)
+        && php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.library.mode_from_environment)
     {
         return 1 as ::core::ffi::c_int;
     }
@@ -1304,7 +1304,7 @@ unsafe fn is_using_private_tmp_directory(
     if php_zend_type_core::ptr_is_absent(file_name.is_null()) {
         return 0 as ::core::ffi::c_int;
     }
-    return (php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.private_tmp.is_null())
+    return (php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.base.private_tmp.is_null())
         && strstr(file_name, b"/tmp\0" as *const u8 as *const ::core::ffi::c_char)
             == file_name) as ::core::ffi::c_int;
 }
@@ -1312,7 +1312,7 @@ unsafe fn private_tmp_directory(
     mut file_name: *mut ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
     if is_using_private_tmp_directory(file_name) != 0 {
-        return xdebug_globals.globals.base.private_tmp;
+        return (*xdebug_globals.as_ptr()).globals.base.private_tmp;
     }
     return b"\0" as *const u8 as *const ::core::ffi::c_char;
 }
@@ -1428,7 +1428,7 @@ unsafe fn xdebug_print_settings() {
                                         as *mut ::core::ffi::c_char,
                                 ) != 0
                             {
-                                let mut __str_4: *const ::core::ffi::c_char = xdebug_globals
+                                let mut __str_4: *const ::core::ffi::c_char = xdebug_globals.get()
                                     .globals
                                     .base
                                     .private_tmp;
@@ -1625,8 +1625,8 @@ unsafe fn print_diagnostic_log() {
                 as *mut ::core::ffi::c_char,
         );
     }
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.library.diagnosis_buffer.is_null())
-        && php_zend_type_core::value_is_nonzero((*xdebug_globals.globals.library.diagnosis_buffer).l)
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer.is_null())
+        && php_zend_type_core::value_is_nonzero((*(*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer).l)
     {
         if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
             let mut __str: *const ::core::ffi::c_char = b"<tr class=\"h\"><th colspan=\"2\">Message</th><th>Docs</th></tr>\n\0"
@@ -1634,8 +1634,8 @@ unsafe fn print_diagnostic_log() {
             php_output_write(__str, strlen(__str));
         }
         php_output_write(
-            (*xdebug_globals.globals.library.diagnosis_buffer).d,
-            (*xdebug_globals.globals.library.diagnosis_buffer).l,
+            (*(*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer).d,
+            (*(*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer).l,
         );
     } else if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
         let mut __str_0: *const ::core::ffi::c_char = b"<tr><td class=\"v\" colspan=\"3\">No messages</td></tr>\n\0"
@@ -1694,7 +1694,7 @@ unsafe fn print_profile_information() {
                     2 as ::core::ffi::c_int,
                     b"Profile File Directory\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    xdebug_globals.globals.base.private_tmp,
+                    (*xdebug_globals.as_ptr()).globals.base.private_tmp,
                 );
             }
             php_info_print_table_row(
@@ -1721,7 +1721,7 @@ unsafe fn print_step_debug_information() {
     {
         return;
     }
-    is_active = xdebug_globals.globals.debugger.remote_connection_enabled
+    is_active = (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled
         as ::core::ffi::c_int;
     php_info_print_table_start();
     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) {
@@ -1733,7 +1733,7 @@ unsafe fn print_step_debug_information() {
                 as *const u8 as *const ::core::ffi::c_char,
             if php_zend_type_core::value_is_nonzero(is_active) {
                 b"Active\0" as *const u8 as *const ::core::ffi::c_char
-            } else if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.debugger.detached as ::core::ffi::c_int)
+            } else if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.debugger.detached as ::core::ffi::c_int)
             {
                 b"Detached\0" as *const u8 as *const ::core::ffi::c_char
             } else {
@@ -1741,51 +1741,51 @@ unsafe fn print_step_debug_information() {
             },
             xdebug_lib_docs_base(),
         );
-        if php_zend_type_core::ptr_is_present(xdebug_globals.globals.debugger.context.connected_hostname.is_null()) {
+        if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname.is_null()) {
             if strcmp(
-                xdebug_globals.settings.debugger.cloud_id,
+                (*xdebug_globals.as_ptr()).settings.debugger.cloud_id,
                 b"\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int
             {
                 xdebug_info_printf(
                     b"<tr><td class=\"e\">Connected Client</td><td class=\"v\">%s:%d</td><td class=\"d\">&nbsp;</td></tr>\n\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    xdebug_globals.globals.debugger.context.connected_hostname,
-                    xdebug_globals.globals.debugger.context.connected_port,
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname,
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_port,
                 );
             } else {
                 xdebug_info_printf(
                     b"<tr><td class=\"e\">Xdebug Cloud Host</td><td class=\"v\">%s:%d</td><td class=\"d\">&nbsp;</td></tr>\n\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    xdebug_globals.globals.debugger.context.connected_hostname,
-                    xdebug_globals.globals.debugger.context.connected_port,
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname,
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_port,
                 );
                 xdebug_info_printf(
                     b"<tr><td class=\"e\">Xdebug Cloud ID</td><td class=\"v\">%s</td><td class=\"d\">&nbsp;</td></tr>\n\0"
                         as *const u8 as *const ::core::ffi::c_char,
-                    xdebug_globals.settings.debugger.cloud_id,
+                    (*xdebug_globals.as_ptr()).settings.debugger.cloud_id,
                 );
             }
         }
-        if xdebug_globals.globals.debugger.detached {
+        if (*xdebug_globals.as_ptr()).globals.debugger.detached {
             xdebug_info_printf(
                 b"<tr><td class=\"e\">Detached</td><td class=\"v\">%s</td><td class=\"d\">&nbsp;</td></tr>\n\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if php_zend_type_core::ptr_is_present(xdebug_globals.globals.debugger.context.detached_message.is_null()) {
-                    xdebug_globals.globals.debugger.context.detached_message
+                if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.debugger.context.detached_message.is_null()) {
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.detached_message
                         as *const ::core::ffi::c_char
                 } else {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 },
             );
-        } else if php_zend_type_core::ptr_is_present(xdebug_globals.globals.debugger.context.options.is_null()) {
+        } else if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.debugger.context.options.is_null()) {
             let mut options: *mut xdebug_var_export_options = ::core::ptr::null_mut::<
                 xdebug_var_export_options,
             >();
             let mut __str_0: *const ::core::ffi::c_char = b"<tr class=\"h\"><th colspan=\"3\">DBGp Settings</th></tr>\n\0"
                 as *const u8 as *const ::core::ffi::c_char;
             php_output_write(__str_0, strlen(__str_0));
-            options = xdebug_globals.globals.debugger.context.options
+            options = (*xdebug_globals.as_ptr()).globals.debugger.context.options
                 as *mut xdebug_var_export_options;
             xdebug_info_printf(
                 b"<tr><td class=\"e\">Max Children</td><td class=\"v\">%d</td><td class=\"d\">&nbsp;</td></tr>\n\0"
@@ -1823,7 +1823,7 @@ unsafe fn print_step_debug_information() {
             xdebug_info_printf(
                 b"<tr><td class=\"e\">Notifications</td><td class=\"v\">%s</td><td class=\"d\">&nbsp;</td></tr>\n\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.debugger.context.send_notifications) {
+                if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.debugger.context.send_notifications) {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -1832,7 +1832,7 @@ unsafe fn print_step_debug_information() {
             xdebug_info_printf(
                 b"<tr><td class=\"e\">Resolved Breakpoints</td><td class=\"v\">%s</td><td class=\"d\">&nbsp;</td></tr>\n\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.debugger.context.resolved_breakpoints) {
+                if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.debugger.context.resolved_breakpoints) {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -1841,7 +1841,7 @@ unsafe fn print_step_debug_information() {
             xdebug_info_printf(
                 b"<tr><td class=\"e\">Breakpoint: Details</td><td class=\"v\">%s</td><td class=\"d\">&nbsp;</td></tr>\n\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.debugger.context.breakpoint_details) {
+                if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_details) {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -1850,7 +1850,7 @@ unsafe fn print_step_debug_information() {
             xdebug_info_printf(
                 b"<tr><td class=\"e\">Breakpoint: Include Return Values</td><td class=\"v\">%s</td><td class=\"d\">&nbsp;</td></tr>\n\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if xdebug_globals
+                if xdebug_globals.get()
                     .globals
                     .debugger
                     .context
@@ -1864,7 +1864,7 @@ unsafe fn print_step_debug_information() {
             xdebug_info_printf(
                 b"<tr><td class=\"e\">Virtual __EXCEPTION Value</td><td class=\"v\">%s</td><td class=\"d\">&nbsp;</td></tr>\n\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.debugger.context.virtual_exception_value) {
+                if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.debugger.context.virtual_exception_value) {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -1886,44 +1886,44 @@ unsafe fn print_step_debug_information() {
                 as *const u8 as *const ::core::ffi::c_char;
             php_output_write(__str_2, strlen(__str_2));
         }
-        if php_zend_type_core::ptr_is_present(xdebug_globals.globals.debugger.context.connected_hostname.is_null()) {
+        if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname.is_null()) {
             if strcmp(
-                xdebug_globals.settings.debugger.cloud_id,
+                (*xdebug_globals.as_ptr()).settings.debugger.cloud_id,
                 b"\0" as *const u8 as *const ::core::ffi::c_char,
             ) == 0 as ::core::ffi::c_int
             {
                 xdebug_info_printf(
                     b"Connected Client => %s:%d\n\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    xdebug_globals.globals.debugger.context.connected_hostname,
-                    xdebug_globals.globals.debugger.context.connected_port,
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname,
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_port,
                 );
             } else {
                 xdebug_info_printf(
                     b"Xdebug Cloud Host => %s:%d\n\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    xdebug_globals.globals.debugger.context.connected_hostname,
-                    xdebug_globals.globals.debugger.context.connected_port,
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_hostname,
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.connected_port,
                 );
                 xdebug_info_printf(
                     b"Xdebug Cloud ID => %s\n\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    xdebug_globals.settings.debugger.cloud_id,
+                    (*xdebug_globals.as_ptr()).settings.debugger.cloud_id,
                 );
             }
         }
-        if xdebug_globals.globals.debugger.detached {
+        if (*xdebug_globals.as_ptr()).globals.debugger.detached {
             xdebug_info_printf(
                 b"Detached => %s\n\0" as *const u8 as *const ::core::ffi::c_char,
-                if php_zend_type_core::ptr_is_present(xdebug_globals.globals.debugger.context.detached_message.is_null()) {
-                    xdebug_globals.globals.debugger.context.detached_message
+                if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.debugger.context.detached_message.is_null()) {
+                    (*xdebug_globals.as_ptr()).globals.debugger.context.detached_message
                         as *const ::core::ffi::c_char
                 } else {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 },
             );
-        } else if php_zend_type_core::ptr_is_present(xdebug_globals.globals.debugger.context.options.is_null()) {
-            let mut options_0: *mut xdebug_var_export_options = xdebug_globals
+        } else if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.debugger.context.options.is_null()) {
+            let mut options_0: *mut xdebug_var_export_options = xdebug_globals.get()
                 .globals
                 .debugger
                 .context
@@ -1963,7 +1963,7 @@ unsafe fn print_step_debug_information() {
             );
             xdebug_info_printf(
                 b"Notifications => %s\n\0" as *const u8 as *const ::core::ffi::c_char,
-                if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.debugger.context.send_notifications) {
+                if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.debugger.context.send_notifications) {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -1972,7 +1972,7 @@ unsafe fn print_step_debug_information() {
             xdebug_info_printf(
                 b"Resolved Breakpoints => %s\n\0" as *const u8
                     as *const ::core::ffi::c_char,
-                if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.debugger.context.resolved_breakpoints) {
+                if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.debugger.context.resolved_breakpoints) {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -1981,7 +1981,7 @@ unsafe fn print_step_debug_information() {
             xdebug_info_printf(
                 b"Breakpoint: Details => %s\n\0" as *const u8
                     as *const ::core::ffi::c_char,
-                if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.debugger.context.breakpoint_details) {
+                if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.debugger.context.breakpoint_details) {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -1990,7 +1990,7 @@ unsafe fn print_step_debug_information() {
             xdebug_info_printf(
                 b"Breakpoint: Include Return Values => %s\n\0" as *const u8
                     as *const ::core::ffi::c_char,
-                if xdebug_globals
+                if xdebug_globals.get()
                     .globals
                     .debugger
                     .context
@@ -2004,7 +2004,7 @@ unsafe fn print_step_debug_information() {
             xdebug_info_printf(
                 b"Virtual __EXCEPTION Value => %s\n\0" as *const u8
                     as *const ::core::ffi::c_char,
-                if php_zend_type_core::value_is_nonzero(xdebug_globals.globals.debugger.context.virtual_exception_value) {
+                if php_zend_type_core::value_is_nonzero((*xdebug_globals.as_ptr()).globals.debugger.context.virtual_exception_value) {
                     b"Yes\0" as *const u8 as *const ::core::ffi::c_char
                 } else {
                     b"No\0" as *const u8 as *const ::core::ffi::c_char
@@ -2059,7 +2059,7 @@ unsafe fn print_trace_information() {
                 php_info_print_table_row(
                     2 as ::core::ffi::c_int,
                     b"Trace File Directory\0" as *const u8 as *const ::core::ffi::c_char,
-                    xdebug_globals.globals.base.private_tmp,
+                    (*xdebug_globals.as_ptr()).globals.base.private_tmp,
                 );
             }
             php_info_print_table_row(
@@ -2207,7 +2207,7 @@ unsafe fn info_extension_flags_set(
         b"control-socket\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"control-socket\0" as *const u8 as *const ::core::ffi::c_char),
     );
-    if xdebug_globals.globals.base.working_tsc_clock == 1 as ::core::ffi::c_uint {
+    if (*xdebug_globals.as_ptr()).globals.base.working_tsc_clock == 1 as ::core::ffi::c_uint {
         add_next_index_stringl(
             return_value,
             b"tsc\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2320,32 +2320,32 @@ pub unsafe fn zif_xdebug_info(
     );
 }
 pub unsafe fn xdebug_open_log() {
-    xdebug_globals.globals.library.log_file = ::core::ptr::null_mut::<FILE>();
-    xdebug_globals.globals.library.log_opened_message_sent = 0 as ::core::ffi::c_int
+    (*xdebug_globals.as_ptr()).globals.library.log_file = ::core::ptr::null_mut::<FILE>();
+    (*xdebug_globals.as_ptr()).globals.library.log_opened_message_sent = 0 as ::core::ffi::c_int
         != 0;
-    xdebug_globals.globals.library.log_open_timestring = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.library.log_open_timestring = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if php_zend_type_core::ptr_is_present(xdebug_globals.settings.library.log.is_null())
-        && strlen(xdebug_globals.settings.library.log) != 0
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).settings.library.log.is_null())
+        && strlen((*xdebug_globals.as_ptr()).settings.library.log) != 0
     {
-        xdebug_globals.globals.library.log_file = xdebug_fopen(
-            xdebug_globals.settings.library.log,
+        (*xdebug_globals.as_ptr()).globals.library.log_file = xdebug_fopen(
+            (*xdebug_globals.as_ptr()).settings.library.log,
             b"a\0" as *const u8 as *const ::core::ffi::c_char,
             ::core::ptr::null::<::core::ffi::c_char>(),
             ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
         );
     }
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.library.log_file.is_null()) {
-        xdebug_globals.globals.library.log_open_timestring = xdebug_nanotime_to_chars(
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.log_file.is_null()) {
+        (*xdebug_globals.as_ptr()).globals.library.log_open_timestring = xdebug_nanotime_to_chars(
             xdebug_get_nanotime(),
             6 as ::core::ffi::c_uchar,
         );
-    } else if strlen(xdebug_globals.settings.library.log) != 0 {
+    } else if strlen((*xdebug_globals.as_ptr()).settings.library.log) != 0 {
         xdebug_log_diagnose_permissions(
             XLOG_CHAN_LOGFILE,
             ::core::ptr::null::<::core::ffi::c_char>(),
-            xdebug_globals.settings.library.log,
+            (*xdebug_globals.as_ptr()).settings.library.log,
         );
     }
 }
@@ -2353,10 +2353,10 @@ pub unsafe fn xdebug_close_log() {
     let mut timestr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.library.log_file.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*xdebug_globals.as_ptr()).globals.library.log_file.is_null()) {
         return;
     }
-    if xdebug_globals.globals.library.log_opened_message_sent {
+    if (*xdebug_globals.as_ptr()).globals.library.log_opened_message_sent {
         let mut pid: zend_ulong = 0;
         pid = xdebug_get_pid();
         timestr = xdebug_nanotime_to_chars(
@@ -2364,25 +2364,25 @@ pub unsafe fn xdebug_close_log() {
             6 as ::core::ffi::c_uchar,
         );
         fprintf(
-            xdebug_globals.globals.library.log_file,
+            (*xdebug_globals.as_ptr()).globals.library.log_file,
             b"[%lu] Log closed at %s\n\n\0" as *const u8 as *const ::core::ffi::c_char,
             pid,
             timestr,
         );
-        fflush(xdebug_globals.globals.library.log_file);
+        fflush((*xdebug_globals.as_ptr()).globals.library.log_file);
         free(timestr as *mut ::core::ffi::c_void);
     }
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.library.log_open_timestring.is_null()) {
+    if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.library.log_open_timestring.is_null()) {
         free(
-            xdebug_globals.globals.library.log_open_timestring
+            (*xdebug_globals.as_ptr()).globals.library.log_open_timestring
                 as *mut ::core::ffi::c_void,
         );
-        xdebug_globals.globals.library.log_open_timestring = ::core::ptr::null_mut::<
+        (*xdebug_globals.as_ptr()).globals.library.log_open_timestring = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
         >();
     }
-    fclose(xdebug_globals.globals.library.log_file);
-    xdebug_globals.globals.library.log_file = ::core::ptr::null_mut::<FILE>();
+    fclose((*xdebug_globals.as_ptr()).globals.library.log_file);
+    (*xdebug_globals.as_ptr()).globals.library.log_file = ::core::ptr::null_mut::<FILE>();
 }
 pub const XLOG_CRIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XLOG_ERR: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

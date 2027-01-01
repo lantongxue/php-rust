@@ -577,7 +577,7 @@ pub static xdebug_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = 
     }
 });
 #[no_mangle]
-pub static mut xdebug_globals: zend_xdebug_globals = _zend_xdebug_globals {
+pub static xdebug_globals: php_zend_helpers::SyncCell<zend_xdebug_globals> = php_zend_helpers::SyncCell::new(_zend_xdebug_globals {
     globals: C2RustUnnamed_22 {
         base: _xdebug_base_globals_t {
             stack: ::core::ptr::null::<xdebug_vector>() as *mut xdebug_vector,
@@ -930,7 +930,7 @@ pub static mut xdebug_globals: zend_xdebug_globals = _zend_xdebug_globals {
             collect_return: false,
         },
     },
-};
+});
 unsafe fn OnUpdateServer(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -939,7 +939,7 @@ unsafe fn OnUpdateServer(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    xdebug_llist_empty(&raw mut xdebug_globals.globals.develop.server, NULL);
+    xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.server, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
     {
@@ -948,7 +948,7 @@ unsafe fn OnUpdateServer(
             (*new_value).len,
         );
         xdebug_superglobals_dump_tok(
-            &raw mut xdebug_globals.globals.develop.server,
+            &raw mut (*xdebug_globals.as_ptr()).globals.develop.server,
             str,
         );
         _efree(str as *mut ::core::ffi::c_void);
@@ -963,7 +963,7 @@ unsafe fn OnUpdateGet(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    xdebug_llist_empty(&raw mut xdebug_globals.globals.develop.get, NULL);
+    xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.get, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
     {
@@ -971,7 +971,7 @@ unsafe fn OnUpdateGet(
             &raw mut (*new_value).val as *mut ::core::ffi::c_char,
             (*new_value).len,
         );
-        xdebug_superglobals_dump_tok(&raw mut xdebug_globals.globals.develop.get, str);
+        xdebug_superglobals_dump_tok(&raw mut (*xdebug_globals.as_ptr()).globals.develop.get, str);
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
@@ -984,7 +984,7 @@ unsafe fn OnUpdatePost(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    xdebug_llist_empty(&raw mut xdebug_globals.globals.develop.post, NULL);
+    xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.post, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
     {
@@ -992,7 +992,7 @@ unsafe fn OnUpdatePost(
             &raw mut (*new_value).val as *mut ::core::ffi::c_char,
             (*new_value).len,
         );
-        xdebug_superglobals_dump_tok(&raw mut xdebug_globals.globals.develop.post, str);
+        xdebug_superglobals_dump_tok(&raw mut (*xdebug_globals.as_ptr()).globals.develop.post, str);
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
@@ -1005,7 +1005,7 @@ unsafe fn OnUpdateCookie(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    xdebug_llist_empty(&raw mut xdebug_globals.globals.develop.cookie, NULL);
+    xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.cookie, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
     {
@@ -1014,7 +1014,7 @@ unsafe fn OnUpdateCookie(
             (*new_value).len,
         );
         xdebug_superglobals_dump_tok(
-            &raw mut xdebug_globals.globals.develop.cookie,
+            &raw mut (*xdebug_globals.as_ptr()).globals.develop.cookie,
             str,
         );
         _efree(str as *mut ::core::ffi::c_void);
@@ -1029,7 +1029,7 @@ unsafe fn OnUpdateFiles(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    xdebug_llist_empty(&raw mut xdebug_globals.globals.develop.files, NULL);
+    xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.files, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
     {
@@ -1037,7 +1037,7 @@ unsafe fn OnUpdateFiles(
             &raw mut (*new_value).val as *mut ::core::ffi::c_char,
             (*new_value).len,
         );
-        xdebug_superglobals_dump_tok(&raw mut xdebug_globals.globals.develop.files, str);
+        xdebug_superglobals_dump_tok(&raw mut (*xdebug_globals.as_ptr()).globals.develop.files, str);
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
@@ -1050,7 +1050,7 @@ unsafe fn OnUpdateEnv(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    xdebug_llist_empty(&raw mut xdebug_globals.globals.develop.env, NULL);
+    xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.env, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
     {
@@ -1058,7 +1058,7 @@ unsafe fn OnUpdateEnv(
             &raw mut (*new_value).val as *mut ::core::ffi::c_char,
             (*new_value).len,
         );
-        xdebug_superglobals_dump_tok(&raw mut xdebug_globals.globals.develop.env, str);
+        xdebug_superglobals_dump_tok(&raw mut (*xdebug_globals.as_ptr()).globals.develop.env, str);
         _efree(str as *mut ::core::ffi::c_void);
     }
     return SUCCESS as ::core::ffi::c_int;
@@ -1071,7 +1071,7 @@ unsafe fn OnUpdateRequest(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    xdebug_llist_empty(&raw mut xdebug_globals.globals.develop.request, NULL);
+    xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.request, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
     {
@@ -1080,7 +1080,7 @@ unsafe fn OnUpdateRequest(
             (*new_value).len,
         );
         xdebug_superglobals_dump_tok(
-            &raw mut xdebug_globals.globals.develop.request,
+            &raw mut (*xdebug_globals.as_ptr()).globals.develop.request,
             str,
         );
         _efree(str as *mut ::core::ffi::c_void);
@@ -1095,7 +1095,7 @@ unsafe fn OnUpdateSession(
     mut mh_arg3: *mut ::core::ffi::c_void,
     mut stage: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    xdebug_llist_empty(&raw mut xdebug_globals.globals.develop.session, NULL);
+    xdebug_llist_empty(&raw mut (*xdebug_globals.as_ptr()).globals.develop.session, NULL);
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && !(&raw mut (*new_value).val as *mut ::core::ffi::c_char).is_null()
     {
@@ -1104,7 +1104,7 @@ unsafe fn OnUpdateSession(
             (*new_value).len,
         );
         xdebug_superglobals_dump_tok(
-            &raw mut xdebug_globals.globals.develop.session,
+            &raw mut (*xdebug_globals.as_ptr()).globals.develop.session,
             str,
         );
         _efree(str as *mut ::core::ffi::c_void);
@@ -1234,7 +1234,7 @@ pub unsafe fn display_removed_setting(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
-    zend_write
+    zend_write.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1248,7 +1248,7 @@ pub unsafe fn display_changed_setting(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
-    zend_write
+    zend_write.get()
         .expect(
             "non-null function pointer",
         )(
@@ -1262,9 +1262,9 @@ pub unsafe fn display_control_socket(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
-    match xdebug_globals.settings.base.control_socket_granularity {
+    match (*xdebug_globals.as_ptr()).settings.base.control_socket_granularity {
         XDEBUG_CONTROL_SOCKET_OFF => {
-            zend_write
+            zend_write.get()
                 .expect(
                     "non-null function pointer",
                 )(
@@ -1275,13 +1275,13 @@ pub unsafe fn display_control_socket(
         XDEBUG_CONTROL_SOCKET_DEFAULT => {
             php_printf(
                 b"time: %ldms\0" as *const u8 as *const ::core::ffi::c_char,
-                xdebug_globals.settings.base.control_socket_threshold_ms,
+                (*xdebug_globals.as_ptr()).settings.base.control_socket_threshold_ms,
             );
         }
         XDEBUG_CONTROL_SOCKET_TIME => {
             php_printf(
                 b"time: %ldms\0" as *const u8 as *const ::core::ffi::c_char,
-                xdebug_globals.settings.base.control_socket_threshold_ms,
+                (*xdebug_globals.as_ptr()).settings.base.control_socket_threshold_ms,
             );
         }
         _ => {}
@@ -1311,7 +1311,7 @@ pub unsafe fn display_start_with_request(
         value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     if php_zend_type_core::ptr_is_present(value.is_null()) {
-        zend_write
+        zend_write.get()
             .expect(
                 "non-null function pointer",
             )(
@@ -1323,7 +1323,7 @@ pub unsafe fn display_start_with_request(
             ),
         );
     } else {
-        zend_write
+        zend_write.get()
             .expect(
                 "non-null function pointer",
             )(
@@ -1355,7 +1355,7 @@ pub unsafe fn display_start_upon_error(
         value = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     if php_zend_type_core::ptr_is_present(value.is_null()) {
-        zend_write
+        zend_write.get()
             .expect(
                 "non-null function pointer",
             )(
@@ -1365,7 +1365,7 @@ pub unsafe fn display_start_upon_error(
             ),
         );
     } else {
-        zend_write
+        zend_write.get()
             .expect(
                 "non-null function pointer",
             )(
@@ -1382,7 +1382,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5640 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"develop\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1443,7 +1443,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5648 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"/tmp\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1462,7 +1462,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5681 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1481,7 +1481,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5656 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1500,7 +1500,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5664 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1519,7 +1519,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5672 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1560,7 +1560,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5680 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1579,7 +1579,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5712 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1598,7 +1598,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5720 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"7\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1618,7 +1618,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5688 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"128\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1638,7 +1638,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5696 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"512\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1658,7 +1658,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5704 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"3\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1678,7 +1678,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5504 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"512\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1697,7 +1697,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5616 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1717,7 +1717,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5595 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1738,7 +1738,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5600 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1755,7 +1755,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5608 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1775,7 +1775,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5584 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1795,7 +1795,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5593 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1818,7 +1818,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5592 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1840,7 +1840,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5594 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2014,7 +2014,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5624 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2036,7 +2036,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5625 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2058,7 +2058,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5626 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2081,7 +2081,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5728 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"cachegrind.out.%p\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2099,7 +2099,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5736 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2120,7 +2120,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5520 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2137,7 +2137,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5544 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"localhost\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2156,7 +2156,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5536 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"9003\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2176,7 +2176,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5552 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2199,7 +2199,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5560 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"HTTP_X_FORWARDED_FOR,REMOTE_ADDR\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -2219,7 +2219,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5576 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2239,7 +2239,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5568 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"200\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2258,7 +2258,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5627 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2281,7 +2281,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5632 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"gcstats.%p\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2300,7 +2300,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5744 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"trace.%c\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2319,7 +2319,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5760 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2338,7 +2338,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5752 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2358,7 +2358,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5768 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2380,7 +2380,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5769 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2402,7 +2402,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 78]> =
                    ,
             ),
             mh_arg1: 5770 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut xdebug_globals as *mut ::core::ffi::c_void,
+            mh_arg2: xdebug_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -3237,10 +3237,10 @@ unsafe fn xdebug_env_config() {
     xdebug_arg_dtor(parts);
 }
 pub unsafe fn xdebug_is_output_tty() -> ::core::ffi::c_int {
-    if xdebug_globals.globals.base.output_is_tty == OUTPUT_NOT_CHECKED {
-        xdebug_globals.globals.base.output_is_tty = isatty(STDOUT_FILENO);
+    if (*xdebug_globals.as_ptr()).globals.base.output_is_tty == OUTPUT_NOT_CHECKED {
+        (*xdebug_globals.as_ptr()).globals.base.output_is_tty = isatty(STDOUT_FILENO);
     }
-    return xdebug_globals.globals.base.output_is_tty;
+    return (*xdebug_globals.as_ptr()).globals.base.output_is_tty;
 }
 pub unsafe fn zm_startup_xdebug(
     mut type_0: ::core::ffi::c_int,
@@ -3265,7 +3265,7 @@ pub unsafe fn zm_startup_xdebug(
     if !minit_ran {
         return SUCCESS;
     }
-    if xdebug_lib_set_mode(xdebug_globals.settings.library.requested_mode) == 0 {
+    if xdebug_lib_set_mode((*xdebug_globals.as_ptr()).settings.library.requested_mode) == 0 {
         xdebug_lib_set_mode(b"develop\0" as *const u8 as *const ::core::ffi::c_char);
     }
     if xdebug_global_mode.get() == XDEBUG_MODE_OFF {
@@ -3384,7 +3384,7 @@ pub unsafe fn zm_shutdown_xdebug(
         xdebug_profiler_mshutdown();
     }
     xdebug_library_mshutdown();
-    php_xdebug_shutdown_globals(&raw mut xdebug_globals);
+    php_xdebug_shutdown_globals(xdebug_globals.as_ptr());
     return SUCCESS;
 }
 unsafe fn xdebug_init_auto_globals() {

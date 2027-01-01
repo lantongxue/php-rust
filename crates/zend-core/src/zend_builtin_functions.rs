@@ -1114,7 +1114,7 @@ pub unsafe fn zif_exit(
     if crate::zend_type_core::ptr_is_present(str.is_null()) {
         let mut len: size_t = (*str).len;
         if crate::zend_type_core::value_is_nonzero(len) {
-            zend_write.expect("non-null function pointer")(
+            (*zend_write.as_ptr()).expect("non-null function pointer")(
                 &raw mut (*str).val as *mut ::core::ffi::c_char,
                 len,
             );
@@ -5853,7 +5853,7 @@ pub unsafe fn zif_get_loaded_extensions(
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     if crate::zend_type_core::loaded_extensions_mode(zendext) == crate::zend_type_core::LoadedExtensionsMode::ZendExtensions {
         zend_llist_apply_with_argument(
-            &raw mut zend_extensions,
+            zend_extensions.as_ptr(),
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn2<*mut zend_extension, *mut ::core::ffi::c_void, ()>,
                 llist_apply_with_arg_func_t,
@@ -6796,7 +6796,7 @@ pub unsafe fn zif_debug_print_backtrace(
         limit as ::core::ffi::c_int,
     );
     let mut str: *mut zend_string = zend_trace_to_string(backtrace.value.arr, false_0 != 0);
-    zend_write.expect("non-null function pointer")(
+    (*zend_write.as_ptr()).expect("non-null function pointer")(
         &raw mut (*str).val as *mut ::core::ffi::c_char,
         (*str).len,
     );

@@ -1,6 +1,6 @@
 
 //! Safe kernels for Zend/zend_highlight.c. The unsafe adapters
-//! own lex_scan, zend_write/zend_printf and token zvals.
+//! own lex_scan, zend_write.get()/zend_printf and token zvals.
 //! Token numbers are the scanner's T_* values as they appear
 //! in the translated adapter.
 

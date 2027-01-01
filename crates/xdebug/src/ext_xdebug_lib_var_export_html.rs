@@ -1104,7 +1104,7 @@ pub unsafe fn xdebug_get_zval_value_html(
             b"%f\0" as *const u8 as *const ::core::ffi::c_char,
             zend_get_executed_filename_ex(),
         );
-        if strlen(xdebug_globals.settings.library.file_link_format) > 0 as size_t
+        if strlen((*xdebug_globals.as_ptr()).settings.library.file_link_format) > 0 as size_t
             && strcmp(
                 zend_get_executed_filename(),
                 b"Unknown\0" as *const u8 as *const ::core::ffi::c_char,

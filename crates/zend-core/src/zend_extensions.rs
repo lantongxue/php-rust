@@ -288,7 +288,7 @@ pub const ZEND_INTERNAL_FUNCTION: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
 #[no_mangle]
-pub static mut zend_extensions: zend_llist = _zend_llist {
+pub static zend_extensions: php_zend_helpers::SyncCell<zend_llist> = php_zend_helpers::SyncCell::new(_zend_llist {
     head: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     tail: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     count: 0,
@@ -296,7 +296,7 @@ pub static mut zend_extensions: zend_llist = _zend_llist {
     dtor: None,
     persistent: 0,
     traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
-};
+});
 pub static zend_extension_flags: php_zend_helpers::SyncCell<uint32_t> = php_zend_helpers::SyncCell::new(0 as uint32_t);
 pub static zend_op_array_extension_handles: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
 pub static zend_internal_function_extension_handles: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0 as ::core::ffi::c_int);
@@ -457,7 +457,7 @@ pub unsafe fn zend_register_extension(
         &raw mut extension as *mut ::core::ffi::c_void,
     );
     zend_llist_add_element(
-        &raw mut zend_extensions,
+        zend_extensions.as_ptr(),
         &raw mut extension as *const ::core::ffi::c_void,
     );
     if extension.op_array_ctor.is_some() {
@@ -496,7 +496,7 @@ unsafe fn zend_extension_startup(
 }
 pub unsafe fn zend_startup_extensions_mechanism() {
     zend_llist_init(
-        &raw mut zend_extensions,
+        zend_extensions.as_ptr(),
         ::core::mem::size_of::<zend_extension>() as size_t,
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
@@ -512,7 +512,7 @@ pub unsafe fn zend_startup_extensions_mechanism() {
 }
 pub unsafe fn zend_startup_extensions() {
     zend_llist_apply_with_del(
-        &raw mut zend_extensions,
+        zend_extensions.as_ptr(),
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_extension, ::core::ffi::c_int>,
             php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
@@ -524,7 +524,7 @@ pub unsafe fn zend_startup_extensions() {
 }
 pub unsafe fn zend_shutdown_extensions() {
     zend_llist_apply(
-        &raw mut zend_extensions,
+        zend_extensions.as_ptr(),
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
             llist_apply_func_t,
@@ -532,7 +532,7 @@ pub unsafe fn zend_shutdown_extensions() {
             zend_extension_shutdown,
         )),
     );
-    zend_llist_destroy(&raw mut zend_extensions);
+    zend_llist_destroy(zend_extensions.as_ptr());
 }
 pub unsafe fn zend_extension_dtor(mut extension: *mut zend_extension) {
     if crate::zend_type_core::ptr_is_present((*extension).handle.is_null())
@@ -564,7 +564,7 @@ pub unsafe fn zend_extension_dispatch_message(
     mut arg: *mut ::core::ffi::c_void,
 ) {
     zend_llist_apply_with_arguments(
-        &raw mut zend_extensions,
+        zend_extensions.as_ptr(),
         ::core::mem::transmute::<
             Option<
                 unsafe extern "C" fn(
@@ -903,7 +903,7 @@ pub unsafe fn zend_get_extension(
     mut extension_name: *const ::core::ffi::c_char,
 ) -> *mut zend_extension {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
-    element = zend_extensions.head;
+    element = (*zend_extensions.as_ptr()).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
         let mut extension: *mut zend_extension =
             &raw mut (*element).data as *mut ::core::ffi::c_char as *mut zend_extension;
@@ -957,7 +957,7 @@ pub unsafe fn zend_extensions_op_array_persist_calc(
         data.size = 0 as size_t;
         data.mem = ::core::ptr::null_mut::<::core::ffi::c_char>();
         zend_llist_apply_with_argument(
-            &raw mut zend_extensions,
+            zend_extensions.as_ptr(),
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_extension_persist_data, ()>,
                 llist_apply_with_arg_func_t,
@@ -985,7 +985,7 @@ pub unsafe fn zend_extensions_op_array_persist(
         data.size = 0 as size_t;
         data.mem = mem as *mut ::core::ffi::c_char;
         zend_llist_apply_with_argument(
-            &raw mut zend_extensions,
+            zend_extensions.as_ptr(),
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn2<*mut zend_extension, *mut zend_extension_persist_data, ()>,
                 llist_apply_with_arg_func_t,

@@ -10150,7 +10150,7 @@ pub unsafe extern "C" fn zend_is_iterable(mut iterable: *const zval) -> bool {
         IS_OBJECT => {
             return zend_class_implements_interface(
                 (*(*iterable).value.obj).ce,
-                zend_ce_traversable,
+                zend_ce_traversable.get(),
             );
         }
         _ => return false,

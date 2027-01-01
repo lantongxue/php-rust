@@ -476,21 +476,21 @@ pub unsafe fn xdebug_init_profiler_globals(
 pub fn xdebug_profiler_minit() {}
 pub fn xdebug_profiler_mshutdown() {}
 pub unsafe fn xdebug_profiler_rinit() {
-    xdebug_file_init(&raw mut xdebug_globals.globals.profiler.profile_file);
-    xdebug_globals.globals.profiler.profile_filename_refs = ::core::ptr::null_mut::<
+    xdebug_file_init(&raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file);
+    (*xdebug_globals.as_ptr()).globals.profiler.profile_filename_refs = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    xdebug_globals.globals.profiler.profile_functionname_refs = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.profiler.profile_functionname_refs = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    xdebug_globals.globals.profiler.profile_last_filename_ref = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.profiler.php_internal_seen_before = 0 as ::core::ffi::c_int;
-    xdebug_globals.globals.profiler.profile_last_functionname_ref = 0
+    (*xdebug_globals.as_ptr()).globals.profiler.profile_last_filename_ref = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.profiler.php_internal_seen_before = 0 as ::core::ffi::c_int;
+    (*xdebug_globals.as_ptr()).globals.profiler.profile_last_functionname_ref = 0
         as ::core::ffi::c_int;
-    xdebug_globals.globals.profiler.active = false;
+    (*xdebug_globals.as_ptr()).globals.profiler.active = false;
 }
 unsafe fn deinit_if_active() {
-    if !xdebug_globals.globals.profiler.active {
+    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_deinit();
@@ -503,8 +503,8 @@ pub unsafe fn xdebug_profiler_pcntl_exec_handler() {
 }
 pub unsafe fn xdebug_profiler_exit_function_handler() {
     let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
-        (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+        (*xdebug_globals.as_ptr()).globals.base.stack,
+        (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     deinit_if_active();
     xdebug_profiler_free_function_details(fse);
@@ -513,7 +513,7 @@ pub unsafe fn xdebug_profiler_exit_function_handler() {
 pub unsafe fn xdebug_profiler_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
-    if xdebug_globals.globals.profiler.active {
+    if (*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     if php_zend_type_core::flags_any_set((*executor_globals.as_ptr()).flags as ::core::ffi::c_int, EG_FLAGS_IN_SHUTDOWN) {
@@ -535,7 +535,7 @@ pub unsafe extern "C" fn xdebug_profiler_execute_ex(
     mut fse: *mut function_stack_entry,
     mut op_array: *mut zend_op_array,
 ) {
-    if !xdebug_globals.globals.profiler.active {
+    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_add_function_details_user(fse, op_array);
@@ -552,7 +552,7 @@ pub unsafe extern "C" fn xdebug_profiler_execute_ex_end(
 pub unsafe extern "C" fn xdebug_profiler_execute_internal(
     mut fse: *mut function_stack_entry,
 ) {
-    if !xdebug_globals.globals.profiler.active {
+    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_add_function_details_internal(fse);
@@ -562,7 +562,7 @@ pub unsafe extern "C" fn xdebug_profiler_execute_internal(
 pub unsafe extern "C" fn xdebug_profiler_execute_internal_end(
     mut fse: *mut function_stack_entry,
 ) {
-    if !xdebug_globals.globals.profiler.active {
+    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     xdebug_profiler_function_end(fse);
@@ -585,7 +585,7 @@ unsafe fn profiler_write_header(
     mut file: *mut xdebug_file,
     mut script_name: *mut ::core::ffi::c_char,
 ) {
-    if xdebug_globals.settings.profiler.profiler_append {
+    if (*xdebug_globals.as_ptr()).settings.profiler.profiler_append {
         xdebug_file_printf(
             file,
             b"\n==== NEW PROFILING FILE ==============================================\n\0"
@@ -597,7 +597,7 @@ unsafe fn profiler_write_header(
         b"version: 1\ncreator: xdebug %s (PHP %s)\n\0" as *const u8
             as *const ::core::ffi::c_char,
         XDEBUG_VERSION.as_ptr(),
-        xdebug_globals.globals.base.php_version_run_time,
+        (*xdebug_globals.as_ptr()).globals.base.php_version_run_time,
     );
     xdebug_file_printf(
         file,
@@ -624,13 +624,13 @@ pub unsafe fn xdebug_profiler_init(
     let mut output_dir: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if xdebug_globals.globals.profiler.active {
+    if (*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
-    if strlen(xdebug_globals.settings.profiler.profiler_output_name) == 0
+    if strlen((*xdebug_globals.as_ptr()).settings.profiler.profiler_output_name) == 0
         || xdebug_format_output_filename(
             &raw mut fname,
-            xdebug_globals.settings.profiler.profiler_output_name,
+            (*xdebug_globals.as_ptr()).settings.profiler.profiler_output_name,
             script_name,
         ) <= 0 as ::core::ffi::c_int
     {
@@ -654,10 +654,10 @@ pub unsafe fn xdebug_profiler_init(
         );
     }
     if xdebug_file_open(
-        &raw mut xdebug_globals.globals.profiler.profile_file,
+        &raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file,
         filename,
         ::core::ptr::null::<::core::ffi::c_char>(),
-        if xdebug_globals.settings.profiler.profiler_append as ::core::ffi::c_int != 0 {
+        if (*xdebug_globals.as_ptr()).settings.profiler.profiler_append as ::core::ffi::c_int != 0 {
             b"ab\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"wb\0" as *const u8 as *const ::core::ffi::c_char
@@ -667,7 +667,7 @@ pub unsafe fn xdebug_profiler_init(
         xdebug_log_diagnose_permissions(XLOG_CHAN_PROFILE, output_dir, fname);
     } else {
         profiler_write_header(
-            &raw mut xdebug_globals.globals.profiler.profile_file,
+            &raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file,
             script_name,
         );
         if sapi_globals.headers_sent == 0 {
@@ -681,7 +681,7 @@ pub unsafe fn xdebug_profiler_init(
             ctr.line = xdebug_sprintf(
                 b"X-Xdebug-Profile-Filename: %s\0" as *const u8
                     as *const ::core::ffi::c_char,
-                xdebug_globals.globals.profiler.profile_file.name,
+                (*xdebug_globals.as_ptr()).globals.profiler.profile_file.name,
             );
             ctr.line_len = strlen(ctr.line);
             sapi_header_op(
@@ -690,19 +690,19 @@ pub unsafe fn xdebug_profiler_init(
             );
             free(ctr.line as *mut ::core::ffi::c_void);
         }
-        xdebug_globals.globals.profiler.profiler_start_nanotime = xdebug_get_nanotime();
-        xdebug_globals.globals.profiler.active = true;
-        xdebug_globals.globals.profiler.profile_filename_refs = xdebug_hash_alloc(
+        (*xdebug_globals.as_ptr()).globals.profiler.profiler_start_nanotime = xdebug_get_nanotime();
+        (*xdebug_globals.as_ptr()).globals.profiler.active = true;
+        (*xdebug_globals.as_ptr()).globals.profiler.profile_filename_refs = xdebug_hash_alloc(
             128 as ::core::ffi::c_int,
             Some(php_zend_helpers::transmute_const(free as *const ())),
         );
-        xdebug_globals.globals.profiler.profile_functionname_refs = xdebug_hash_alloc(
+        (*xdebug_globals.as_ptr()).globals.profiler.profile_functionname_refs = xdebug_hash_alloc(
             128 as ::core::ffi::c_int,
             Some(php_zend_helpers::transmute_const(free as *const ())),
         );
-        xdebug_globals.globals.profiler.profile_last_filename_ref = 1
+        (*xdebug_globals.as_ptr()).globals.profiler.profile_last_filename_ref = 1
             as ::core::ffi::c_int;
-        xdebug_globals.globals.profiler.profile_last_functionname_ref = 0
+        (*xdebug_globals.as_ptr()).globals.profiler.profile_last_functionname_ref = 0
             as ::core::ffi::c_int;
     }
     free(filename as *mut ::core::ffi::c_void);
@@ -710,37 +710,37 @@ pub unsafe fn xdebug_profiler_init(
 }
 pub unsafe fn xdebug_profiler_deinit() {
     let mut fse: *mut function_stack_entry = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
-        (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+        (*xdebug_globals.as_ptr()).globals.base.stack,
+        (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
     ) as *mut function_stack_entry;
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
-    while (i as size_t) < (*xdebug_globals.globals.base.stack).count {
+    while (i as size_t) < (*(*xdebug_globals.as_ptr()).globals.base.stack).count {
         xdebug_profiler_function_end(fse);
         i += 1;
         fse = fse.offset(-1);
     }
     xdebug_file_printf(
-        &raw mut xdebug_globals.globals.profiler.profile_file,
+        &raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file,
         b"summary: %lu %zd\n\n\0" as *const u8 as *const ::core::ffi::c_char,
         xdebug_get_nanotime()
-            .wrapping_sub(xdebug_globals.globals.profiler.profiler_start_nanotime)
+            .wrapping_sub((*xdebug_globals.as_ptr()).globals.profiler.profiler_start_nanotime)
             .wrapping_add(5 as uint64_t)
             .wrapping_div(10 as uint64_t) as ::core::ffi::c_ulong,
         zend_memory_peak_usage(false),
     );
-    xdebug_globals.globals.profiler.active = false;
-    xdebug_file_flush(&raw mut xdebug_globals.globals.profiler.profile_file);
-    if xdebug_globals.globals.profiler.profile_file.type_0 != XDEBUG_FILE_TYPE_NULL {
-        xdebug_file_close(&raw mut xdebug_globals.globals.profiler.profile_file);
-        xdebug_file_deinit(&raw mut xdebug_globals.globals.profiler.profile_file);
+    (*xdebug_globals.as_ptr()).globals.profiler.active = false;
+    xdebug_file_flush(&raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file);
+    if (*xdebug_globals.as_ptr()).globals.profiler.profile_file.type_0 != XDEBUG_FILE_TYPE_NULL {
+        xdebug_file_close(&raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file);
+        xdebug_file_deinit(&raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file);
     }
-    xdebug_hash_destroy(xdebug_globals.globals.profiler.profile_filename_refs);
-    xdebug_hash_destroy(xdebug_globals.globals.profiler.profile_functionname_refs);
-    xdebug_globals.globals.profiler.profile_filename_refs = ::core::ptr::null_mut::<
+    xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.profiler.profile_filename_refs);
+    xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.profiler.profile_functionname_refs);
+    (*xdebug_globals.as_ptr()).globals.profiler.profile_filename_refs = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
-    xdebug_globals.globals.profiler.profile_functionname_refs = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.profiler.profile_functionname_refs = ::core::ptr::null_mut::<
         xdebug_hash,
     >();
 }
@@ -769,7 +769,7 @@ unsafe fn add_filename_ref(
         ::core::ffi::c_char,
     >();
     if xdebug_hash_extended_find(
-        xdebug_globals.globals.profiler.profile_filename_refs,
+        (*xdebug_globals.as_ptr()).globals.profiler.profile_filename_refs,
         name,
         strlen(name) as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -778,13 +778,13 @@ unsafe fn add_filename_ref(
     {
         xdebug_str_add(buffer, ref_0, 0 as ::core::ffi::c_int);
     } else {
-        xdebug_globals.globals.profiler.profile_last_filename_ref += 1;
+        (*xdebug_globals.as_ptr()).globals.profiler.profile_last_filename_ref += 1;
         ref_0 = xdebug_sprintf(
             b"(%d)\0" as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.globals.profiler.profile_last_filename_ref,
+            (*xdebug_globals.as_ptr()).globals.profiler.profile_last_filename_ref,
         );
         xdebug_hash_add_or_update(
-            xdebug_globals.globals.profiler.profile_filename_refs,
+            (*xdebug_globals.as_ptr()).globals.profiler.profile_filename_refs,
             name,
             strlen(name) as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -804,7 +804,7 @@ unsafe fn add_functionname_ref(
         ::core::ffi::c_char,
     >();
     if xdebug_hash_extended_find(
-        xdebug_globals.globals.profiler.profile_functionname_refs,
+        (*xdebug_globals.as_ptr()).globals.profiler.profile_functionname_refs,
         name,
         strlen(name) as ::core::ffi::c_uint,
         0 as ::core::ffi::c_ulong,
@@ -813,13 +813,13 @@ unsafe fn add_functionname_ref(
     {
         xdebug_str_add(buffer, ref_0, 0 as ::core::ffi::c_int);
     } else {
-        xdebug_globals.globals.profiler.profile_last_functionname_ref += 1;
+        (*xdebug_globals.as_ptr()).globals.profiler.profile_last_functionname_ref += 1;
         ref_0 = xdebug_sprintf(
             b"(%d)\0" as *const u8 as *const ::core::ffi::c_char,
-            xdebug_globals.globals.profiler.profile_last_functionname_ref,
+            (*xdebug_globals.as_ptr()).globals.profiler.profile_last_functionname_ref,
         );
         xdebug_hash_add_or_update(
-            xdebug_globals.globals.profiler.profile_functionname_refs,
+            (*xdebug_globals.as_ptr()).globals.profiler.profile_functionname_refs,
             name,
             strlen(name) as ::core::ffi::c_uint,
             0 as ::core::ffi::c_ulong,
@@ -948,7 +948,7 @@ pub unsafe fn xdebug_profiler_function_end(
         is_static: true_0 != 0,
     };
     let mut tmp_key: [::core::ffi::c_char; 1024] = [0; 1024];
-    if !xdebug_globals.globals.profiler.active {
+    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return;
     }
     memcpy(
@@ -957,7 +957,7 @@ pub unsafe fn xdebug_profiler_function_end(
         TMP_KEY_PREFIX_LEN,
     );
     if xdebug_vector_element_is_valid(
-        xdebug_globals.globals.base.stack,
+        (*xdebug_globals.as_ptr()).globals.base.stack,
         fse.offset(-(1 as ::core::ffi::c_int as isize)) as *mut ::core::ffi::c_void,
     ) != 0
         && (*fse.offset(-(1 as ::core::ffi::c_int as isize))).profile.call_list.is_null()
@@ -982,7 +982,7 @@ pub unsafe fn xdebug_profiler_function_end(
     }
     xdebug_profiler_function_push(fse);
     if xdebug_vector_element_is_valid(
-        xdebug_globals.globals.base.stack,
+        (*xdebug_globals.as_ptr()).globals.base.stack,
         fse.offset(-(1 as ::core::ffi::c_int as isize)) as *mut ::core::ffi::c_void,
     ) != 0
     {
@@ -1018,7 +1018,7 @@ pub unsafe fn xdebug_profiler_function_end(
         );
         tmp_key[(TMP_KEY_BUFFER_LEN - 1 as ::core::ffi::c_int) as usize] = '\0' as i32
             as ::core::ffi::c_char;
-        if xdebug_globals.globals.profiler.php_internal_seen_before != 0 {
+        if (*xdebug_globals.as_ptr()).globals.profiler.php_internal_seen_before != 0 {
             xdebug_str_addl(
                 &raw mut file_buffer,
                 b"fl=(1)\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1034,7 +1034,7 @@ pub unsafe fn xdebug_profiler_function_end(
                     .wrapping_sub(1 as usize) as ::core::ffi::c_int,
                 0 as ::core::ffi::c_int,
             );
-            xdebug_globals.globals.profiler.php_internal_seen_before = 1
+            (*xdebug_globals.as_ptr()).globals.profiler.php_internal_seen_before = 1
                 as ::core::ffi::c_int;
         }
         xdebug_str_addl(
@@ -1119,7 +1119,7 @@ pub unsafe fn xdebug_profiler_function_end(
             );
             tmp_key[(TMP_KEY_BUFFER_LEN - 1 as ::core::ffi::c_int) as usize] = '\0'
                 as i32 as ::core::ffi::c_char;
-            if xdebug_globals.globals.profiler.php_internal_seen_before != 0 {
+            if (*xdebug_globals.as_ptr()).globals.profiler.php_internal_seen_before != 0 {
                 xdebug_str_addl(
                     &raw mut file_buffer,
                     b"cfl=(1)\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1136,7 +1136,7 @@ pub unsafe fn xdebug_profiler_function_end(
                         .wrapping_sub(1 as usize) as ::core::ffi::c_int,
                     0 as ::core::ffi::c_int,
                 );
-                xdebug_globals.globals.profiler.php_internal_seen_before = 1
+                (*xdebug_globals.as_ptr()).globals.profiler.php_internal_seen_before = 1
                     as ::core::ffi::c_int;
             }
             xdebug_str_addl(
@@ -1209,7 +1209,7 @@ pub unsafe fn xdebug_profiler_function_end(
         file_buffer.d as *const ::core::ffi::c_void,
         ::core::mem::size_of::<::core::ffi::c_char>() as size_t,
         file_buffer.l,
-        &raw mut xdebug_globals.globals.profiler.profile_file,
+        &raw mut (*xdebug_globals.as_ptr()).globals.profiler.profile_file,
     );
     xdebug_str_destroy(&raw mut file_buffer);
 }
@@ -1226,10 +1226,10 @@ pub unsafe fn xdebug_profiler_free_function_details(
     }
 }
 pub unsafe fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char {
-    if !xdebug_globals.globals.profiler.active {
+    if !(*xdebug_globals.as_ptr()).globals.profiler.active {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    return xdebug_globals.globals.profiler.profile_file.name;
+    return (*xdebug_globals.as_ptr()).globals.profiler.profile_file.name;
 }
 pub unsafe fn zif_xdebug_get_profiler_filename(
     mut execute_data: *mut zend_execute_data,

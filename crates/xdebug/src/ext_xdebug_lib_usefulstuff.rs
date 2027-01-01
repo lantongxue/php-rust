@@ -1184,7 +1184,7 @@ pub unsafe fn xdebug_format_file_link(
         rc: 0 as size_t,
         is_static: true_0 != 0,
     };
-    let mut format: *mut ::core::ffi::c_char = xdebug_globals
+    let mut format: *mut ::core::ffi::c_char = xdebug_globals.get()
         .settings
         .library
         .file_link_format;
@@ -1247,7 +1247,7 @@ pub unsafe fn xdebug_format_filename(
         b"%c\0" as *const u8 as *const ::core::ffi::c_char,
         DEFAULT_SLASH,
     );
-    let mut fmt: *mut ::core::ffi::c_char = xdebug_globals
+    let mut fmt: *mut ::core::ffi::c_char = xdebug_globals.get()
         .settings
         .library
         .filename_format;

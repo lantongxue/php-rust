@@ -376,11 +376,11 @@ unsafe fn fg_parent_find() -> *mut function_stack_entry {
     let mut parent_fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
-    let mut parent_index: ::core::ffi::c_int = (*xdebug_globals.globals.base.stack)
+    let mut parent_index: ::core::ffi::c_int = (*(*xdebug_globals.as_ptr()).globals.base.stack)
         .count
         .wrapping_sub(2 as size_t) as ::core::ffi::c_int;
     parent_fse = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
+        (*xdebug_globals.as_ptr()).globals.base.stack,
         parent_index as size_t,
     ) as *mut function_stack_entry;
     return parent_fse;

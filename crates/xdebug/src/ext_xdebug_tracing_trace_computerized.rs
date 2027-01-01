@@ -382,7 +382,7 @@ pub unsafe fn xdebug_trace_computerized_write_footer(
     xdebug_file_printf(
         (*context).trace_file,
         b"\t\t\t%F\t\0" as *const u8 as *const ::core::ffi::c_char,
-        nanotime.wrapping_sub(xdebug_globals.globals.base.start_nanotime)
+        nanotime.wrapping_sub((*xdebug_globals.as_ptr()).globals.base.start_nanotime)
             as ::core::ffi::c_double / NANOS_IN_SEC as ::core::ffi::c_double,
     );
     xdebug_file_printf(
@@ -510,7 +510,7 @@ pub unsafe fn xdebug_trace_computerized_function_entry(
     xdebug_str_add_fmt(
         &raw mut str,
         b"%F\t\0" as *const u8 as *const ::core::ffi::c_char,
-        (*fse).nanotime.wrapping_sub(xdebug_globals.globals.base.start_nanotime)
+        (*fse).nanotime.wrapping_sub((*xdebug_globals.as_ptr()).globals.base.start_nanotime)
             as ::core::ffi::c_double / NANOS_IN_SEC as ::core::ffi::c_double,
     );
     xdebug_str_add_fmt(
@@ -564,7 +564,7 @@ pub unsafe fn xdebug_trace_computerized_function_entry(
         &raw mut (*(*fse).filename).val as *mut ::core::ffi::c_char,
         (*fse).lineno,
     );
-    if xdebug_globals.settings.tracing.collect_params {
+    if (*xdebug_globals.as_ptr()).settings.tracing.collect_params {
         add_arguments(&raw mut str, fse);
     }
     xdebug_str_addc(&raw mut str, '\n' as i32 as ::core::ffi::c_char);
@@ -609,7 +609,7 @@ pub unsafe fn xdebug_trace_computerized_function_exit(
     xdebug_str_add_fmt(
         &raw mut str,
         b"%F\t\0" as *const u8 as *const ::core::ffi::c_char,
-        xdebug_get_nanotime().wrapping_sub(xdebug_globals.globals.base.start_nanotime)
+        xdebug_get_nanotime().wrapping_sub((*xdebug_globals.as_ptr()).globals.base.start_nanotime)
             as ::core::ffi::c_double / NANOS_IN_SEC as ::core::ffi::c_double,
     );
     xdebug_str_add_fmt(

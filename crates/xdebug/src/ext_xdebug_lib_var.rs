@@ -705,7 +705,7 @@ pub unsafe fn xdebug_objdebug_pp(
 ) -> *mut HashTable {
     let mut dzval: zval = **zval_pp;
     let mut tmp: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if !xdebug_globals.globals.base.in_debug_info
+    if !(*xdebug_globals.as_ptr()).globals.base.in_debug_info
         && (object_or_ancestor_is_internal(dzval) != 0
             || php_zend_type_core::flags_any_set(flags, XDEBUG_VAR_OBJDEBUG_USE_DEBUGINFO))
         && object_with_missing_closure_variables(dzval) == 0
@@ -719,14 +719,14 @@ pub unsafe fn xdebug_objdebug_pp(
             zend_object,
         >();
         xdebug_tracing_save_trace_context(&raw mut original_trace_context);
-        xdebug_globals.globals.base.in_debug_info = true;
+        (*xdebug_globals.as_ptr()).globals.base.in_debug_info = true;
         orig_exception = (*executor_globals.as_ptr()).exception;
         (*executor_globals.as_ptr()).exception = ::core::ptr::null_mut::<zend_object>();
         tmp = zend_get_properties_for(&raw mut dzval, ZEND_PROP_PURPOSE_DEBUG);
         if php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null()) {
             zend_clear_exception();
         }
-        xdebug_globals.globals.base.in_debug_info = false;
+        (*xdebug_globals.as_ptr()).globals.base.in_debug_info = false;
         xdebug_tracing_restore_trace_context(original_trace_context);
         (*executor_globals.as_ptr()).exception = orig_exception;
         return tmp;
@@ -1151,7 +1151,7 @@ unsafe fn fetch_zval_from_symbol_table(
             current_block = 4465625859357894654;
         }
         XF_ST_ROOT => {
-            if php_zend_type_core::ptr_is_present(xdebug_globals.globals.debugger.current_return_value.is_null())
+            if php_zend_type_core::ptr_is_present((*xdebug_globals.as_ptr()).globals.debugger.current_return_value.is_null())
                 && strncmp(
                     name,
                     XDEBUG_RETURN_VALUE_VAR_NAME.as_ptr(),
@@ -1159,7 +1159,7 @@ unsafe fn fetch_zval_from_symbol_table(
                 ) == 0 as ::core::ffi::c_int
             {
                 let mut _z1_1: *mut zval = &raw mut tmp_retval;
-                let mut _z2_1: *const zval = xdebug_globals
+                let mut _z2_1: *const zval = xdebug_globals.get()
                     .globals
                     .debugger
                     .current_return_value;
@@ -1171,7 +1171,7 @@ unsafe fn fetch_zval_from_symbol_table(
                     zend_gc_addref(&mut (*_gc_1).gc);
                 }
                 current_block = 4465625859357894654;
-            } else if xdebug_globals.globals.debugger.context.virtual_exception_value
+            } else if (*xdebug_globals.as_ptr()).globals.debugger.context.virtual_exception_value
                 != 0 && php_zend_type_core::ptr_is_present((*executor_globals.as_ptr()).exception.is_null())
                 && strncmp(
                     name,
@@ -2151,11 +2151,11 @@ pub unsafe fn xdebug_var_export_options_from_ini() -> *mut xdebug_var_export_opt
     >();
     options = malloc(::core::mem::size_of::<xdebug_var_export_options>() as size_t)
         as *mut xdebug_var_export_options;
-    (*options).max_children = xdebug_globals.settings.library.display_max_children
+    (*options).max_children = (*xdebug_globals.as_ptr()).settings.library.display_max_children
         as ::core::ffi::c_int;
-    (*options).max_data = xdebug_globals.settings.library.display_max_data
+    (*options).max_data = (*xdebug_globals.as_ptr()).settings.library.display_max_data
         as ::core::ffi::c_int;
-    (*options).max_depth = xdebug_globals.settings.library.display_max_depth
+    (*options).max_depth = (*xdebug_globals.as_ptr()).settings.library.display_max_depth
         as ::core::ffi::c_int;
     (*options).show_hidden = 0 as ::core::ffi::c_int;
     (*options).show_location = 1 as ::core::ffi::c_int;

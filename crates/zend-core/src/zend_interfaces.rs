@@ -482,8 +482,7 @@ use php_zend_helpers::zend_unwrap_reference;
 use php_zend_helpers::zend_arena_alloc;
 
 #[no_mangle]
-pub static mut zend_ce_traversable: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_traversable: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mut zend_ce_aggregate: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static zend_ce_iterator: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -937,7 +936,7 @@ unsafe fn zend_implement_traversable(
             as *const ::core::ffi::c_char,
         zend_get_object_type_uc(class_type),
         &raw mut (*(*class_type).name).val as *mut ::core::ffi::c_char,
-        &raw mut (*(*zend_ce_traversable).name).val as *mut ::core::ffi::c_char,
+        &raw mut (*(*zend_ce_traversable.get()).name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*zend_ce_iterator.get()).name).val as *mut ::core::ffi::c_char,
         &raw mut (*(*zend_ce_aggregate).name).val as *mut ::core::ffi::c_char,
     );
@@ -1877,15 +1876,15 @@ pub unsafe fn zim_InternalIterator_rewind(
     (*(*intern).iter).index = 0 as zend_ulong;
 }
 pub unsafe fn zend_register_interfaces() {
-    zend_ce_traversable = register_class_Traversable();
-    (*zend_ce_traversable)
+    zend_ce_traversable.set(register_class_Traversable());
+    (*zend_ce_traversable.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         zend_implement_traversable
            ,
     )
        ;
-    zend_ce_aggregate = register_class_IteratorAggregate(zend_ce_traversable);
+    zend_ce_aggregate = register_class_IteratorAggregate(zend_ce_traversable.get());
     (*zend_ce_aggregate)
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
@@ -1893,7 +1892,7 @@ pub unsafe fn zend_register_interfaces() {
            ,
     )
        ;
-    zend_ce_iterator.set(register_class_Iterator(zend_ce_traversable));
+    zend_ce_iterator.set(register_class_Iterator(zend_ce_traversable.get()));
     (*zend_ce_iterator.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(

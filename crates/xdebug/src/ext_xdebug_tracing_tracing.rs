@@ -403,7 +403,7 @@ unsafe fn xdebug_select_trace_handler(
     let mut tmp: *mut xdebug_trace_handler_t = ::core::ptr::null_mut::<
         xdebug_trace_handler_t,
     >();
-    match xdebug_globals.settings.tracing.trace_format {
+    match (*xdebug_globals.as_ptr()).settings.tracing.trace_format {
         0 => {
             tmp = xdebug_trace_handler_textual.as_ptr();
         }
@@ -424,7 +424,7 @@ unsafe fn xdebug_select_trace_handler(
                 E_NOTICE,
                 b"A wrong value for xdebug.trace_format was selected (%d), defaulting to the textual format\0"
                     as *const u8 as *const ::core::ffi::c_char,
-                xdebug_globals.settings.tracing.trace_format as ::core::ffi::c_int,
+                (*xdebug_globals.as_ptr()).settings.tracing.trace_format as ::core::ffi::c_int,
             );
             tmp = xdebug_trace_handler_textual.as_ptr();
         }
@@ -470,10 +470,10 @@ pub unsafe fn xdebug_trace_open_file(
     if !requested_filename.is_null() && strlen(requested_filename) != 0 {
         filename_to_use = strdup(requested_filename);
     } else {
-        if strlen(xdebug_globals.settings.tracing.trace_output_name) == 0
+        if strlen((*xdebug_globals.as_ptr()).settings.tracing.trace_output_name) == 0
             || xdebug_format_output_filename(
                 &raw mut generated_filename,
-                xdebug_globals.settings.tracing.trace_output_name,
+                (*xdebug_globals.as_ptr()).settings.tracing.trace_output_name,
                 &raw mut (*script_filename).val as *mut ::core::ffi::c_char,
             ) <= 0 as ::core::ffi::c_int
         {
@@ -526,69 +526,69 @@ unsafe fn xdebug_start_trace(
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
 ) -> *mut ::core::ffi::c_char {
-    if !xdebug_globals.globals.tracing.trace_context.is_null() {
+    if !(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    xdebug_globals.globals.tracing.trace_handler = xdebug_select_trace_handler(
+    (*xdebug_globals.as_ptr()).globals.tracing.trace_handler = xdebug_select_trace_handler(
         options as ::core::ffi::c_int,
     );
-    if xdebug_globals.globals.tracing.trace_handler.is_null() {
+    if (*xdebug_globals.as_ptr()).globals.tracing.trace_handler.is_null() {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    xdebug_globals.globals.tracing.trace_context = (*xdebug_globals
+    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = (*xdebug_globals.get()
         .globals
         .tracing
         .trace_handler)
         .init
         .expect("non-null function pointer")(fname, script_filename, options);
-    if xdebug_globals.globals.tracing.trace_context.is_null() {
+    if (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    if (*xdebug_globals.globals.tracing.trace_handler).write_header.is_some() {
-        (*xdebug_globals.globals.tracing.trace_handler)
+    if (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).write_header.is_some() {
+        (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .write_header
             .expect(
                 "non-null function pointer",
-            )(xdebug_globals.globals.tracing.trace_context);
+            )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
     }
     return strdup(
-        (*xdebug_globals.globals.tracing.trace_handler)
+        (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .get_filename
             .expect(
                 "non-null function pointer",
-            )(xdebug_globals.globals.tracing.trace_context),
+            )((*xdebug_globals.as_ptr()).globals.tracing.trace_context),
     );
 }
 unsafe fn xdebug_stop_trace() {
-    if xdebug_globals.globals.tracing.trace_context.is_null() {
+    if (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         return;
     }
-    if (*xdebug_globals.globals.tracing.trace_handler).write_footer.is_some() {
-        (*xdebug_globals.globals.tracing.trace_handler)
+    if (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).write_footer.is_some() {
+        (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .write_footer
             .expect(
                 "non-null function pointer",
-            )(xdebug_globals.globals.tracing.trace_context);
+            )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
     }
-    (*xdebug_globals.globals.tracing.trace_handler)
+    (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
         .deinit
         .expect(
             "non-null function pointer",
-        )(xdebug_globals.globals.tracing.trace_context);
-    xdebug_globals.globals.tracing.trace_context = NULL_0;
+        )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
+    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
 }
 pub unsafe fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
-    if !(!xdebug_globals.globals.tracing.trace_context.is_null()
-        && !xdebug_globals.globals.tracing.trace_handler.is_null()
-        && (*xdebug_globals.globals.tracing.trace_handler).get_filename.is_some())
+    if !(!(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
+        && !(*xdebug_globals.as_ptr()).globals.tracing.trace_handler.is_null()
+        && (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).get_filename.is_some())
     {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    return (*xdebug_globals.globals.tracing.trace_handler)
+    return (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
         .get_filename
         .expect(
             "non-null function pointer",
-        )(xdebug_globals.globals.tracing.trace_context);
+        )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
 }
 pub unsafe fn zif_xdebug_start_trace(
     mut execute_data: *mut zend_execute_data,
@@ -601,7 +601,7 @@ pub unsafe fn zif_xdebug_start_trace(
     let mut trace_fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    let mut options: zend_long = xdebug_globals.settings.tracing.trace_options;
+    let mut options: zend_long = (*xdebug_globals.as_ptr()).settings.tracing.trace_options;
     let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
         function_stack_entry,
     >();
@@ -618,7 +618,7 @@ pub unsafe fn zif_xdebug_start_trace(
         );
         return;
     }
-    if !xdebug_globals.globals.tracing.trace_context.is_null() {
+    if !(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         zend_error(
             E_NOTICE,
             b"Function trace already started\0" as *const u8
@@ -680,7 +680,7 @@ pub unsafe fn zif_xdebug_stop_trace(
         );
         return;
     }
-    if xdebug_globals.globals.tracing.trace_context.is_null() {
+    if (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         zend_error(
             E_NOTICE,
             b"Function trace was not started\0" as *const u8
@@ -689,14 +689,14 @@ pub unsafe fn zif_xdebug_stop_trace(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    let mut _s: *const ::core::ffi::c_char = (*xdebug_globals
+    let mut _s: *const ::core::ffi::c_char = (*xdebug_globals.get()
         .globals
         .tracing
         .trace_handler)
         .get_filename
         .expect(
             "non-null function pointer",
-        )(xdebug_globals.globals.tracing.trace_context);
+        )((*xdebug_globals.as_ptr()).globals.tracing.trace_context);
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string = zend_string_init(
         _s,
@@ -1262,8 +1262,8 @@ unsafe fn xdebug_common_assign_dim_handler(
     next_opcode = cur_opcode.offset(1 as ::core::ffi::c_int as isize);
     file = &raw mut (*(*op_array).filename).val as *mut ::core::ffi::c_char;
     lineno = (*cur_opcode).lineno as ::core::ffi::c_int;
-    if !xdebug_globals.globals.tracing.trace_context.is_null()
-        && xdebug_globals.settings.tracing.collect_assignments as ::core::ffi::c_int != 0
+    if !(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
+        && (*xdebug_globals.as_ptr()).settings.tracing.collect_assignments as ::core::ffi::c_int != 0
     {
         let mut full_varname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             ::core::ffi::c_char,
@@ -1468,20 +1468,20 @@ unsafe fn xdebug_common_assign_dim_handler(
             );
         }
         fse = xdebug_vector_element_get(
-            xdebug_globals.globals.base.stack,
-            (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
+            (*xdebug_globals.as_ptr()).globals.base.stack,
+            (*(*xdebug_globals.as_ptr()).globals.base.stack).count.wrapping_sub(1 as size_t),
         ) as *mut function_stack_entry;
-        if !xdebug_globals.globals.tracing.trace_context.is_null()
-            && xdebug_globals.settings.tracing.collect_assignments as ::core::ffi::c_int
+        if !(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
+            && (*xdebug_globals.as_ptr()).settings.tracing.collect_assignments as ::core::ffi::c_int
                 != 0
-            && (*xdebug_globals.globals.tracing.trace_handler).assignment.is_some()
+            && (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).assignment.is_some()
         {
-            (*xdebug_globals.globals.tracing.trace_handler)
+            (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
                 .assignment
                 .expect(
                     "non-null function pointer",
                 )(
-                xdebug_globals.globals.tracing.trace_context,
+                (*xdebug_globals.as_ptr()).globals.tracing.trace_context,
                 fse,
                 full_varname,
                 val,
@@ -1925,17 +1925,17 @@ pub unsafe fn xdebug_tracing_register_constants(
     );
 }
 pub unsafe fn xdebug_tracing_rinit() {
-    xdebug_globals.globals.tracing.trace_handler = ::core::ptr::null_mut::<
+    (*xdebug_globals.as_ptr()).globals.tracing.trace_handler = ::core::ptr::null_mut::<
         xdebug_trace_handler_t,
     >();
-    xdebug_globals.globals.tracing.trace_context = NULL_0;
+    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
     xdebug_disable_opcache_optimizer();
 }
 pub unsafe fn xdebug_tracing_post_deactivate() {
-    if !xdebug_globals.globals.tracing.trace_context.is_null() {
+    if !(*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null() {
         xdebug_stop_trace();
     }
-    xdebug_globals.globals.tracing.trace_context = NULL_0;
+    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
 }
 pub unsafe fn xdebug_tracing_init_if_requested(
     mut op_array: *mut zend_op_array,
@@ -1950,7 +1950,7 @@ pub unsafe fn xdebug_tracing_init_if_requested(
             xdebug_start_trace(
                 ::core::ptr::null_mut::<::core::ffi::c_char>(),
                 (*op_array).filename,
-                xdebug_globals.settings.tracing.trace_options as ::core::ffi::c_long,
+                (*xdebug_globals.as_ptr()).settings.tracing.trace_options as ::core::ffi::c_long,
             ) as *mut ::core::ffi::c_void,
         );
     }
@@ -1958,16 +1958,16 @@ pub unsafe fn xdebug_tracing_init_if_requested(
 #[no_mangle]
 pub unsafe extern "C" fn xdebug_tracing_execute_ex(mut fse: *mut function_stack_entry) {
     if (*fse).filtered_tracing as ::core::ffi::c_int != 0
-        || xdebug_globals.globals.tracing.trace_context.is_null()
+        || (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
     {
         return;
     }
-    if (*xdebug_globals.globals.tracing.trace_handler).function_entry.is_some() {
-        (*xdebug_globals.globals.tracing.trace_handler)
+    if (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).function_entry.is_some() {
+        (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .function_entry
             .expect(
                 "non-null function pointer",
-            )(xdebug_globals.globals.tracing.trace_context, fse);
+            )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse);
     }
 }
 #[no_mangle]
@@ -1978,18 +1978,18 @@ pub unsafe extern "C" fn xdebug_tracing_execute_ex_end(
 ) {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     if (*fse).filtered_tracing as ::core::ffi::c_int != 0
-        || xdebug_globals.globals.tracing.trace_context.is_null()
+        || (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
     {
         return;
     }
-    if (*xdebug_globals.globals.tracing.trace_handler).function_exit.is_some() {
-        (*xdebug_globals.globals.tracing.trace_handler)
+    if (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).function_exit.is_some() {
+        (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .function_exit
             .expect(
                 "non-null function pointer",
-            )(xdebug_globals.globals.tracing.trace_context, fse);
+            )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse);
     }
-    if !xdebug_globals.settings.tracing.collect_return {
+    if !(*xdebug_globals.as_ptr()).settings.tracing.collect_return {
         return;
     }
     op_array = &raw mut (*(*execute_data).func).op_array;
@@ -1997,26 +1997,26 @@ pub unsafe extern "C" fn xdebug_tracing_execute_ex_end(
         return;
     }
     if php_zend_type_core::flags_any_set((*op_array).fn_flags, ZEND_ACC_GENERATOR as uint32_t) {
-        if (*xdebug_globals.globals.tracing.trace_handler)
+        if (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .generator_return_value
             .is_some()
         {
-            (*xdebug_globals.globals.tracing.trace_handler)
+            (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
                 .generator_return_value
                 .expect(
                     "non-null function pointer",
                 )(
-                xdebug_globals.globals.tracing.trace_context,
+                (*xdebug_globals.as_ptr()).globals.tracing.trace_context,
                 fse,
                 (*execute_data).return_value as *mut zend_generator,
             );
         }
-    } else if (*xdebug_globals.globals.tracing.trace_handler).return_value.is_some() {
-        (*xdebug_globals.globals.tracing.trace_handler)
+    } else if (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).return_value.is_some() {
+        (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .return_value
             .expect(
                 "non-null function pointer",
-            )(xdebug_globals.globals.tracing.trace_context, fse, return_value);
+            )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse, return_value);
     }
 }
 #[no_mangle]
@@ -2024,18 +2024,18 @@ pub unsafe extern "C" fn xdebug_tracing_execute_internal(
     mut fse: *mut function_stack_entry,
 ) -> ::core::ffi::c_int {
     if (*fse).filtered_tracing as ::core::ffi::c_int != 0
-        || xdebug_globals.globals.tracing.trace_context.is_null()
+        || (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
     {
         return 0 as ::core::ffi::c_int;
     }
     if (*fse).function.type_0 != XFUNC_ZEND_PASS
-        && (*xdebug_globals.globals.tracing.trace_handler).function_entry.is_some()
+        && (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).function_entry.is_some()
     {
-        (*xdebug_globals.globals.tracing.trace_handler)
+        (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .function_entry
             .expect(
                 "non-null function pointer",
-            )(xdebug_globals.globals.tracing.trace_context, fse);
+            )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse);
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
@@ -2046,40 +2046,40 @@ pub unsafe extern "C" fn xdebug_tracing_execute_internal_end(
     mut return_value: *mut zval,
 ) {
     if (*fse).filtered_tracing as ::core::ffi::c_int != 0
-        || xdebug_globals.globals.tracing.trace_context.is_null()
+        || (*xdebug_globals.as_ptr()).globals.tracing.trace_context.is_null()
     {
         return;
     }
     if (*fse).function.type_0 != XFUNC_ZEND_PASS
-        && (*xdebug_globals.globals.tracing.trace_handler).function_exit.is_some()
+        && (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).function_exit.is_some()
     {
-        (*xdebug_globals.globals.tracing.trace_handler)
+        (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .function_exit
             .expect(
                 "non-null function pointer",
-            )(xdebug_globals.globals.tracing.trace_context, fse);
+            )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse);
     }
-    if xdebug_globals.settings.tracing.collect_return as ::core::ffi::c_int != 0
+    if (*xdebug_globals.as_ptr()).settings.tracing.collect_return as ::core::ffi::c_int != 0
         && (*fse).function.type_0 != XFUNC_ZEND_PASS && !return_value.is_null()
-        && (*xdebug_globals.globals.tracing.trace_handler).return_value.is_some()
+        && (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler).return_value.is_some()
     {
-        (*xdebug_globals.globals.tracing.trace_handler)
+        (*(*xdebug_globals.as_ptr()).globals.tracing.trace_handler)
             .return_value
             .expect(
                 "non-null function pointer",
-            )(xdebug_globals.globals.tracing.trace_context, fse, return_value);
+            )((*xdebug_globals.as_ptr()).globals.tracing.trace_context, fse, return_value);
     }
 }
 pub unsafe fn xdebug_tracing_save_trace_context(
     mut original_trace_context: *mut *mut ::core::ffi::c_void,
 ) {
-    *original_trace_context = xdebug_globals.globals.tracing.trace_context;
-    xdebug_globals.globals.tracing.trace_context = NULL_0;
+    *original_trace_context = (*xdebug_globals.as_ptr()).globals.tracing.trace_context;
+    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = NULL_0;
 }
 pub unsafe fn xdebug_tracing_restore_trace_context(
     mut original_trace_context: *mut ::core::ffi::c_void,
 ) {
-    xdebug_globals.globals.tracing.trace_context = original_trace_context;
+    (*xdebug_globals.as_ptr()).globals.tracing.trace_context = original_trace_context;
 }
 pub const XLOG_CRIT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XLOG_CHAN_TRACE: ::core::ffi::c_int = 5 as ::core::ffi::c_int;

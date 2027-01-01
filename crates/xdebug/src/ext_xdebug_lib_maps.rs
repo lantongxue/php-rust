@@ -437,7 +437,7 @@ unsafe fn scan_directory(mut dir: *const ::core::ffi::c_char) {
             *globbuf.gl_pathv.offset(i as isize),
         );
         if !xdebug_path_maps_parse_file(
-            xdebug_globals.globals.library.path_mapping_information,
+            (*xdebug_globals.as_ptr()).globals.library.path_mapping_information,
             dir,
             *globbuf.gl_pathv.offset(i as isize),
             &raw mut error_code,
@@ -613,10 +613,10 @@ pub unsafe fn xdebug_path_maps_scan(
         XLOG_DEBUG,
         b"RULES\0" as *const u8 as *const ::core::ffi::c_char,
         b"Found %zd path mapping rules\0" as *const u8 as *const ::core::ffi::c_char,
-        (*(*xdebug_globals.globals.library.path_mapping_information).remote_to_local_map)
+        (*(*(*xdebug_globals.as_ptr()).globals.library.path_mapping_information).remote_to_local_map)
             .size,
     );
-    dump_mapping_rules(xdebug_globals.globals.library.path_mapping_information);
+    dump_mapping_rules((*xdebug_globals.as_ptr()).globals.library.path_mapping_information);
 }
 pub unsafe fn xdebug_path_maps_local_to_remote(
     mut local_path: *const ::core::ffi::c_char,
@@ -625,7 +625,7 @@ pub unsafe fn xdebug_path_maps_local_to_remote(
     mut remote_line: *mut size_t,
 ) -> ::core::ffi::c_int {
     return local_to_remote(
-        xdebug_globals.globals.library.path_mapping_information,
+        (*xdebug_globals.as_ptr()).globals.library.path_mapping_information,
         local_path,
         local_line,
         remote_path,
@@ -639,7 +639,7 @@ pub unsafe fn xdebug_path_maps_remote_to_local(
     mut local_line: *mut size_t,
 ) -> ::core::ffi::c_int {
     return remote_to_local(
-        xdebug_globals.globals.library.path_mapping_information,
+        (*xdebug_globals.as_ptr()).globals.library.path_mapping_information,
         remote_path,
         remote_line,
         local_path,

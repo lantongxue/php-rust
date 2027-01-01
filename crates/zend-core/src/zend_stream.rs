@@ -1,3 +1,4 @@
+use crate::zend::zend_stream_open_function;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -55,8 +56,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    static mut zend_stream_open_function:
-        php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -418,8 +417,8 @@ pub unsafe fn zend_stream_init_filename_ex(
 }
 pub unsafe fn zend_stream_open(mut handle: *mut zend_file_handle) -> zend_result {
     let mut opened_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zend_stream_open_function.is_some() {
-        return zend_stream_open_function.expect("non-null function pointer")(handle);
+    if (*zend_stream_open_function.as_ptr()).is_some() {
+        return (*zend_stream_open_function.as_ptr()).expect("non-null function pointer")(handle);
     }
     (*handle).handle.fp = zend_fopen.expect("non-null function pointer")(
         (*handle).filename as *mut zend_string,

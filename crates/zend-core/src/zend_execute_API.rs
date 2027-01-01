@@ -1020,7 +1020,7 @@ pub unsafe fn init_executor() {
         false,
     );
     zend_llist_apply(
-        &raw mut zend_extensions,
+        zend_extensions.as_ptr(),
         ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
             llist_apply_func_t,
@@ -1687,7 +1687,7 @@ pub unsafe fn shutdown_executor() {
     ) == 0 as ::core::ffi::c_int
     {
         zend_llist_apply(
-            &raw mut zend_extensions,
+            zend_extensions.as_ptr(),
             ::core::mem::transmute::<
                 php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
                 llist_apply_func_t,
@@ -3086,8 +3086,8 @@ pub unsafe extern "C" fn zend_call_function(
                     zend_handle_delayed_oom();
                     zval_ptr_dtor((*fci).retval as *mut zval);
                     (*(*fci).retval).u1.type_info = IS_UNDEF as uint32_t;
-                } else if zend_interrupt_function.is_some() {
-                    zend_interrupt_function.expect("non-null function pointer")(
+                } else if (*zend_interrupt_function.as_ptr()).is_some() {
+                    (*zend_interrupt_function.as_ptr()).expect("non-null function pointer")(
                         (*executor_globals.as_ptr()).current_execute_data as *mut zend_execute_data,
                     );
                 }

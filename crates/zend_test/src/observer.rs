@@ -1650,24 +1650,24 @@ pub unsafe fn zend_test_observer_init(
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_set_vm_interrupt_on_begin)
         || php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_set_vm_interrupt_on_end)
     {
-        zend_test_prev_interrupt_function = zend_interrupt_function;
-        zend_interrupt_function = Some(
+        zend_test_prev_interrupt_function = zend_interrupt_function.get();
+        zend_interrupt_function.set(Some(
             zend_test_interrupt_function
                ,
-        );
+        ));
     }
 }
 pub unsafe fn zend_test_observer_shutdown(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
-    if zend_interrupt_function
+    if zend_interrupt_function.get()
         == Some(
             zend_test_interrupt_function
                ,
         )
     {
-        zend_interrupt_function = zend_test_prev_interrupt_function;
+        zend_interrupt_function.set(zend_test_prev_interrupt_function);
         zend_test_prev_interrupt_function = None;
     }
     if type_0 != MODULE_TEMPORARY {

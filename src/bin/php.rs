@@ -208,7 +208,7 @@ fn php_single_quote(s: &str) -> String {
 
 /// `-m` snippet (round 31): C's print_modules sorts module_registry.get()
 /// with module_name_cmp = strcasecmp, print_extensions sorts the
-/// zend_extensions llist with strcmp (sapi/cli/php_cli.c:174). PHP's
+/// zend_extensions.get() llist with strcmp (sapi/cli/php_cli.c:174). PHP's
 /// sort(SORT_STRING|SORT_FLAG_CASE) is the case-insensitive one,
 /// plain sort(SORT_STRING) the case-sensitive one. Verified against
 /// the oracle's `-m` output byte-for-byte.

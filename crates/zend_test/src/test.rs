@@ -8175,7 +8175,7 @@ unsafe fn zend_test_internal_dnf_arguments(
     }
     let mut type_matches: bool = instanceof_function((*obj).ce, zend_ce_iterator.get())
         as ::core::ffi::c_int != 0
-        || php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, zend_ce_traversable) as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(instanceof_function((*obj).ce, zend_ce_traversable.get()) as ::core::ffi::c_int)
             && instanceof_function((*obj).ce, zend_ce_countable) as ::core::ffi::c_int
                 != 0;
     if !type_matches {
@@ -8380,11 +8380,11 @@ pub unsafe fn zm_startup_zend_test(
         );
     }
     if (*zend_test_globals.as_ptr()).rearm_vm_interrupt {
-        zend_test_prev_interrupt_function = zend_interrupt_function;
-        zend_interrupt_function = Some(
+        zend_test_prev_interrupt_function = zend_interrupt_function.get();
+        zend_interrupt_function.set(Some(
             zend_test_rearm_interrupt_function
                ,
-        );
+        ));
     }
     zend_test_observer_init(type_0, module_number);
     zend_test_mm_custom_handlers_minit(type_0, module_number);
@@ -8409,13 +8409,13 @@ pub unsafe fn zm_shutdown_zend_test(
         zend_unregister_ini_entries_ex(module_number, type_0);
     }
     zend_test_observer_shutdown(type_0, module_number);
-    if zend_interrupt_function
+    if zend_interrupt_function.get()
         == Some(
             zend_test_rearm_interrupt_function
                ,
         )
     {
-        zend_interrupt_function = zend_test_prev_interrupt_function;
+        zend_interrupt_function.set(zend_test_prev_interrupt_function);
         zend_test_prev_interrupt_function = None;
     }
     if (*zend_test_globals.as_ptr()).print_stderr_mshutdown {

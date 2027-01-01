@@ -363,7 +363,7 @@ pub unsafe fn xdebug_get_nanotime() -> uint64_t {
     let mut context: *mut xdebug_nanotime_context = ::core::ptr::null_mut::<
         xdebug_nanotime_context,
     >();
-    context = &raw mut xdebug_globals.globals.base.nanotime_context;
+    context = &raw mut (*xdebug_globals.as_ptr()).globals.base.nanotime_context;
     if php_zend_type_core::value_is_nonzero((*context).use_rel_time) {
         nanotime = xdebug_get_nanotime_rel(context);
         if nanotime < (*context).last_rel.wrapping_add(NANOTIME_MIN_STEP as uint64_t) {

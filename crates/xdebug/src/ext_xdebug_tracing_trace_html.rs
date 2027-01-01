@@ -391,7 +391,7 @@ pub unsafe fn xdebug_trace_html_function_entry(
     xdebug_str_add_fmt(
         &raw mut str,
         b"<td>%0.6F</td>\0" as *const u8 as *const ::core::ffi::c_char,
-        (*fse).nanotime.wrapping_sub(xdebug_globals.globals.base.start_nanotime)
+        (*fse).nanotime.wrapping_sub((*xdebug_globals.as_ptr()).globals.base.start_nanotime)
             as ::core::ffi::c_double / NANOS_IN_SEC as ::core::ffi::c_double,
     );
     xdebug_str_add_fmt(

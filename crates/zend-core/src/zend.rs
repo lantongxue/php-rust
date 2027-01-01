@@ -981,16 +981,15 @@ pub static mut zend_printf: Option<
     unsafe extern "C" fn(*const ::core::ffi::c_char, ...) -> size_t,
 > = None;
 #[no_mangle]
-pub static mut zend_write: zend_write_func_t = None;
+pub static zend_write: php_zend_helpers::SyncCell<zend_write_func_t> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static mut zend_fopen: php_zend_layout::OptRustFn2<*mut zend_string, *mut *mut zend_string, *mut FILE> = None;
 #[no_mangle]
-pub static mut zend_stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result> = None;
+pub static zend_stream_open_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static mut zend_ticks_function: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()> = None;
 #[no_mangle]
-pub static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()> =
-    None;
+pub static zend_interrupt_function: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
 pub static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = Some(zend_error_cb_default);
 #[no_mangle]
@@ -1002,7 +1001,7 @@ pub static mut zend_printf_to_smart_str: Option<
 > = None;
 pub static zend_getenv: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
-pub static mut zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> = None;
+pub static zend_resolve_path: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>> = php_zend_helpers::SyncCell::new(None);
 pub static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
 pub static zend_post_shutdown_cb: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
@@ -1051,12 +1050,12 @@ unsafe fn zend_gc_enabled_displayer_cb(
     mut type_0: ::core::ffi::c_int,
 ) {
     if gc_enabled() {
-        zend_write.expect("non-null function pointer")(
+        (*zend_write.as_ptr()).expect("non-null function pointer")(
             b"On\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"On\0" as *const u8 as *const ::core::ffi::c_char),
         );
     } else {
-        zend_write.expect("non-null function pointer")(
+        (*zend_write.as_ptr()).expect("non-null function pointer")(
             b"Off\0" as *const u8 as *const ::core::ffi::c_char,
             strlen(b"Off\0" as *const u8 as *const ::core::ffi::c_char),
         );
@@ -1815,7 +1814,7 @@ pub unsafe fn zend_print_zval(
     let mut str: *mut zend_string = zval_get_tmp_string(expr as *mut zval, &raw mut tmp_str);
     let mut len: size_t = (*str).len;
     if crate::zend_type_core::value_is_nonzero(len) {
-        zend_write.expect("non-null function pointer")(
+        (*zend_write.as_ptr()).expect("non-null function pointer")(
             &raw mut (*str).val as *mut ::core::ffi::c_char,
             len,
         );
@@ -1906,7 +1905,7 @@ pub unsafe fn zend_print_flat_zval_r(mut expr: *mut zval) {
     };
     zend_print_flat_zval_r_to_buf(&raw mut buf, expr);
     smart_str_0(&raw mut buf);
-    zend_write.expect("non-null function pointer")(
+    (*zend_write.as_ptr()).expect("non-null function pointer")(
         &raw mut (*buf.s).val as *mut ::core::ffi::c_char,
         (*buf.s).len,
     );
@@ -2060,7 +2059,7 @@ pub unsafe fn zend_print_zval_r_to_str(
 }
 pub unsafe fn zend_print_zval_r(mut expr: *mut zval, mut indent: ::core::ffi::c_int) {
     let mut str: *mut zend_string = zend_print_zval_r_to_str(expr, indent);
-    zend_write.expect("non-null function pointer")(
+    (*zend_write.as_ptr()).expect("non-null function pointer")(
         &raw mut (*str).val as *mut ::core::ffi::c_char,
         (*str).len,
     );
@@ -2157,7 +2156,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_startup_extensions_mechanism();
     zend_error_cb = php_zend_helpers::transmute_const((*utility_functions).error_function);
     zend_printf = (*utility_functions).printf_function;
-    zend_write = php_zend_helpers::transmute_const((*utility_functions).write_function);
+    zend_write.set(php_zend_helpers::transmute_const((*utility_functions).write_function));
     zend_fopen = (*utility_functions).fopen_function;
     if zend_fopen.is_none() {
         zend_fopen = Some(
@@ -2166,7 +2165,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
         )
            ;
     }
-    zend_stream_open_function = (*utility_functions).stream_open_function;
+    zend_stream_open_function.set((*utility_functions).stream_open_function);
     zend_message_dispatcher_p.set((*utility_functions).message_handler);
     zend_get_configuration_directive_p.set((*utility_functions).get_configuration_directive
        );
@@ -2175,8 +2174,8 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_printf_to_smart_string = (*utility_functions).printf_to_smart_string_function;
     zend_printf_to_smart_str = (*utility_functions).printf_to_smart_str_function;
     zend_getenv.set((*utility_functions).getenv_function);
-    zend_resolve_path = (*utility_functions).resolve_path_function;
-    zend_interrupt_function = None;
+    zend_resolve_path.set((*utility_functions).resolve_path_function);
+    zend_interrupt_function.set(None);
     zend_compile_file.set(Some(
         php_zend_helpers::transmute_const(compile_file as *const ())
            ,
