@@ -568,9 +568,9 @@ pub const APC_ITER_MEM_SIZE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const APC_ITER_TTL: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 10 as ::core::ffi::c_int;
 pub const APC_ITER_ALL: ::core::ffi::c_long = 0xffffffff as ::core::ffi::c_long;
-static mut apc_iterator_ce: *mut zend_class_entry = ::core::ptr::null::<
+static apc_iterator_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 pub static mut apc_iterator_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1993,13 +1993,13 @@ pub unsafe fn apc_iterator_init(
     ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_APCUIterator_methods
         as *const zend_function_entry as *const _zend_function_entry;
-    apc_iterator_ce = zend_register_internal_class(&raw mut ce);
-    (*apc_iterator_ce).c2rust_unnamed_0.create_object = Some(
+    apc_iterator_ce.set(zend_register_internal_class(&raw mut ce));
+    (*apc_iterator_ce.get()).c2rust_unnamed_0.create_object = Some(
         apc_iterator_create
            ,
     );
-    (*apc_iterator_ce).ce_flags |= ZEND_ACC_NOT_SERIALIZABLE as uint32_t;
-    zend_class_implements(apc_iterator_ce, 1 as ::core::ffi::c_int, zend_ce_iterator);
+    (*apc_iterator_ce.get()).ce_flags |= ZEND_ACC_NOT_SERIALIZABLE as uint32_t;
+    zend_class_implements(apc_iterator_ce.get(), 1 as ::core::ffi::c_int, zend_ce_iterator);
     zend_register_long_constant(
         b"APC_LIST_ACTIVE\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
@@ -2144,7 +2144,7 @@ pub unsafe fn apc_iterator_delete(mut zobj: *mut zval) -> ::core::ffi::c_int {
     let mut item: *mut apc_iterator_item_t = ::core::ptr::null_mut::<
         apc_iterator_item_t,
     >();
-    if php_zend_type_core::ptr_is_absent(ce.is_null()) || !instanceof_function(ce, apc_iterator_ce) {
+    if php_zend_type_core::ptr_is_absent(ce.is_null()) || !instanceof_function(ce, apc_iterator_ce.get()) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_ERROR,

@@ -1038,150 +1038,150 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_global_constant_attribute;
 
-pub static mut dom_domexception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+pub static dom_domexception_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_parentnode_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_parentnode_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_parentnode_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_parentnode_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_childnode_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_childnode_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_childnode_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_childnode_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_domimplementation_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_domimplementation_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_domimplementation_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_domimplementation_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_documentfragment_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_documentfragment_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_documentfragment_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_documentfragment_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_document_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_document_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_html_document_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_html_document_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_xml_document_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_xml_document_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_nodelist_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_nodelist_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_nodelist_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_nodelist_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_namednodemap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_namednodemap_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_namednodemap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_namednodemap_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_dtd_namednodemap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_dtd_namednodemap_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_html_collection_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_html_collection_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_characterdata_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_characterdata_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_characterdata_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_characterdata_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_attr_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_attr_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_attr_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_attr_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_element_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_element_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_element_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_element_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_html_element_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_html_element_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_text_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_text_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_text_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_text_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_comment_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_comment_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_comment_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_comment_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_cdatasection_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_cdatasection_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_cdatasection_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_cdatasection_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_documenttype_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_documenttype_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_documenttype_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_documenttype_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_notation_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_notation_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_notation_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_notation_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_entity_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_entity_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_entity_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_entity_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_entityreference_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_entityreference_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_entityreference_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_entityreference_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_processinginstruction_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_processinginstruction_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_processinginstruction_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_processinginstruction_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_abstract_base_document_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_abstract_base_document_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_token_list_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_token_list_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_xpath_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_xpath_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_modern_xpath_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_modern_xpath_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_namespace_node_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_namespace_node_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_adjacent_position_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_adjacent_position_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut dom_namespace_info_class_entry: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static dom_namespace_info_class_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut dom_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -3488,24 +3488,24 @@ pub unsafe fn zm_startup_dom(
            ,
     );
     _zend_hash_init(&raw mut classes, 0 as uint32_t, None, true);
-    dom_adjacent_position_class_entry = register_class_Dom_AdjacentPosition();
-    dom_domexception_class_entry = register_class_DOMException(zend_ce_exception);
-    dom_parentnode_class_entry = register_class_DOMParentNode();
-    dom_modern_parentnode_class_entry = register_class_Dom_ParentNode();
-    dom_childnode_class_entry = register_class_DOMChildNode();
-    dom_modern_childnode_class_entry = register_class_Dom_ChildNode();
-    dom_domimplementation_class_entry = register_class_DOMImplementation();
-    (*dom_domimplementation_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_adjacent_position_class_entry.set(register_class_Dom_AdjacentPosition());
+    dom_domexception_class_entry.set(register_class_DOMException(zend_ce_exception));
+    dom_parentnode_class_entry.set(register_class_DOMParentNode());
+    dom_modern_parentnode_class_entry.set(register_class_Dom_ParentNode());
+    dom_childnode_class_entry.set(register_class_DOMChildNode());
+    dom_modern_childnode_class_entry.set(register_class_Dom_ChildNode());
+    dom_domimplementation_class_entry.set(register_class_DOMImplementation());
+    (*dom_domimplementation_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_domimplementation_class_entry).default_object_handlers = &raw mut dom_object_handlers;
-    dom_modern_domimplementation_class_entry = register_class_Dom_Implementation();
-    (*dom_modern_domimplementation_class_entry).c2rust_unnamed_0.create_object = Some(
+    (*dom_domimplementation_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
+    dom_modern_domimplementation_class_entry.set(register_class_Dom_Implementation());
+    (*dom_modern_domimplementation_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_domimplementation_class_entry).default_object_handlers = &raw mut dom_modern_domimplementation_object_handlers;
+    (*dom_modern_domimplementation_class_entry.get()).default_object_handlers = &raw mut dom_modern_domimplementation_object_handlers;
     dom_node_class_entry = register_class_DOMNode();
     (*dom_node_class_entry).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
@@ -4061,12 +4061,12 @@ pub unsafe fn zm_startup_dom(
         (*dom_modern_node_class_entry).name as *mut zend_string,
         &raw mut dom_modern_node_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_namespace_node_class_entry = register_class_DOMNameSpaceNode();
-    (*dom_namespace_node_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_namespace_node_class_entry.set(register_class_DOMNameSpaceNode());
+    (*dom_namespace_node_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_namespace_node_new
            ,
     );
-    (*dom_namespace_node_class_entry).default_object_handlers = &raw mut dom_object_namespace_node_handlers;
+    (*dom_namespace_node_class_entry.get()).default_object_handlers = &raw mut dom_object_namespace_node_handlers;
     _zend_hash_init(
         &raw mut dom_namespace_node_prop_handlers,
         0 as uint32_t,
@@ -4235,19 +4235,19 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_namespace_node_class_entry).name as *mut zend_string,
+        (*dom_namespace_node_class_entry.get()).name as *mut zend_string,
         &raw mut dom_namespace_node_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_namespace_info_class_entry = register_class_Dom_NamespaceInfo();
-    dom_documentfragment_class_entry = register_class_DOMDocumentFragment(
+    dom_namespace_info_class_entry.set(register_class_Dom_NamespaceInfo());
+    dom_documentfragment_class_entry.set(register_class_DOMDocumentFragment(
         dom_node_class_entry,
-        dom_parentnode_class_entry,
-    );
-    (*dom_documentfragment_class_entry).c2rust_unnamed_0.create_object = Some(
+        dom_parentnode_class_entry.get(),
+    ));
+    (*dom_documentfragment_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_documentfragment_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_documentfragment_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_documentfragment_prop_handlers,
         0 as uint32_t,
@@ -4310,18 +4310,18 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_documentfragment_class_entry).name as *mut zend_string,
+        (*dom_documentfragment_class_entry.get()).name as *mut zend_string,
         &raw mut dom_documentfragment_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_documentfragment_class_entry = register_class_Dom_DocumentFragment(
+    dom_modern_documentfragment_class_entry.set(register_class_Dom_DocumentFragment(
         dom_modern_node_class_entry,
-        dom_modern_parentnode_class_entry,
-    );
-    (*dom_modern_documentfragment_class_entry).c2rust_unnamed_0.create_object = Some(
+        dom_modern_parentnode_class_entry.get(),
+    ));
+    (*dom_modern_documentfragment_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_documentfragment_class_entry).default_object_handlers = &raw mut dom_unset_children_property_object_handlers;
+    (*dom_modern_documentfragment_class_entry.get()).default_object_handlers = &raw mut dom_unset_children_property_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_documentfragment_prop_handlers,
         0 as uint32_t,
@@ -4419,14 +4419,14 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_documentfragment_class_entry).name as *mut zend_string,
+        (*dom_modern_documentfragment_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_documentfragment_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_abstract_base_document_class_entry = register_class_Dom_Document(
+    dom_abstract_base_document_class_entry.set(register_class_Dom_Document(
         dom_modern_node_class_entry,
-        dom_modern_parentnode_class_entry,
-    );
-    (*dom_abstract_base_document_class_entry).default_object_handlers = &raw mut dom_unset_children_property_object_handlers;
+        dom_modern_parentnode_class_entry.get(),
+    ));
+    (*dom_abstract_base_document_class_entry.get()).default_object_handlers = &raw mut dom_unset_children_property_object_handlers;
     _zend_hash_init(
         &raw mut dom_abstract_base_document_prop_handlers,
         0 as uint32_t,
@@ -4700,15 +4700,15 @@ pub unsafe fn zm_startup_dom(
         None,
         false_0 != 0,
     );
-    dom_document_class_entry = register_class_DOMDocument(
+    dom_document_class_entry.set(register_class_DOMDocument(
         dom_node_class_entry,
-        dom_parentnode_class_entry,
-    );
-    (*dom_document_class_entry).c2rust_unnamed_0.create_object = Some(
+        dom_parentnode_class_entry.get(),
+    ));
+    (*dom_document_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_document_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_document_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_document_prop_handlers,
         0 as uint32_t,
@@ -5114,22 +5114,22 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_document_class_entry).name as *mut zend_string,
+        (*dom_document_class_entry.get()).name as *mut zend_string,
         &raw mut dom_document_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_html_document_class_entry = register_class_Dom_HTMLDocument(
-        dom_abstract_base_document_class_entry,
-    );
-    (*dom_html_document_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    dom_html_document_class_entry.set(register_class_Dom_HTMLDocument(
+        dom_abstract_base_document_class_entry.get(),
+    ));
+    (*dom_html_document_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_html_document_class_entry).name as *mut zend_string,
+        (*dom_html_document_class_entry.get()).name as *mut zend_string,
         &raw mut dom_abstract_base_document_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_xml_document_class_entry = register_class_Dom_XMLDocument(
-        dom_abstract_base_document_class_entry,
-    );
-    (*dom_xml_document_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    dom_xml_document_class_entry.set(register_class_Dom_XMLDocument(
+        dom_abstract_base_document_class_entry.get(),
+    ));
+    (*dom_xml_document_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_xml_document_prop_handlers,
         0 as uint32_t,
@@ -5217,19 +5217,19 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_xml_document_class_entry).name as *mut zend_string,
+        (*dom_xml_document_class_entry.get()).name as *mut zend_string,
         &raw mut dom_xml_document_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_nodelist_class_entry = register_class_DOMNodeList(
+    dom_nodelist_class_entry.set(register_class_DOMNodeList(
         zend_ce_aggregate,
         zend_ce_countable,
-    );
-    (*dom_nodelist_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_nodelist_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_nodelist_class_entry).default_object_handlers = &raw mut dom_nodelist_object_handlers;
-    (*dom_nodelist_class_entry).get_iterator = Some(
+    (*dom_nodelist_class_entry.get()).default_object_handlers = &raw mut dom_nodelist_object_handlers;
+    (*dom_nodelist_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
     )
@@ -5258,38 +5258,38 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_nodelist_class_entry).name as *mut zend_string,
+        (*dom_nodelist_class_entry.get()).name as *mut zend_string,
         &raw mut dom_nodelist_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_nodelist_class_entry = register_class_Dom_NodeList(
+    dom_modern_nodelist_class_entry.set(register_class_Dom_NodeList(
         zend_ce_aggregate,
         zend_ce_countable,
-    );
-    (*dom_modern_nodelist_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_modern_nodelist_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_modern_nodelist_class_entry).default_object_handlers = &raw mut dom_modern_nodelist_object_handlers;
-    (*dom_modern_nodelist_class_entry).get_iterator = Some(
+    (*dom_modern_nodelist_class_entry.get()).default_object_handlers = &raw mut dom_modern_nodelist_object_handlers;
+    (*dom_modern_nodelist_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
     )
        ;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_nodelist_class_entry).name as *mut zend_string,
+        (*dom_modern_nodelist_class_entry.get()).name as *mut zend_string,
         &raw mut dom_nodelist_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_namednodemap_class_entry = register_class_DOMNamedNodeMap(
+    dom_namednodemap_class_entry.set(register_class_DOMNamedNodeMap(
         zend_ce_aggregate,
         zend_ce_countable,
-    );
-    (*dom_namednodemap_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_namednodemap_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_namednodemap_class_entry).default_object_handlers = &raw mut dom_nnodemap_object_handlers;
-    (*dom_namednodemap_class_entry).get_iterator = Some(
+    (*dom_namednodemap_class_entry.get()).default_object_handlers = &raw mut dom_nnodemap_object_handlers;
+    (*dom_namednodemap_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
     )
@@ -5318,75 +5318,75 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_namednodemap_class_entry).name as *mut zend_string,
+        (*dom_namednodemap_class_entry.get()).name as *mut zend_string,
         &raw mut dom_namednodemap_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_namednodemap_class_entry = register_class_Dom_NamedNodeMap(
+    dom_modern_namednodemap_class_entry.set(register_class_Dom_NamedNodeMap(
         zend_ce_aggregate,
         zend_ce_countable,
-    );
-    (*dom_modern_namednodemap_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_modern_namednodemap_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_modern_namednodemap_class_entry).default_object_handlers = &raw mut dom_modern_nnodemap_object_handlers;
-    (*dom_modern_namednodemap_class_entry).get_iterator = Some(
+    (*dom_modern_namednodemap_class_entry.get()).default_object_handlers = &raw mut dom_modern_nnodemap_object_handlers;
+    (*dom_modern_namednodemap_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
     )
        ;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_namednodemap_class_entry).name as *mut zend_string,
+        (*dom_modern_namednodemap_class_entry.get()).name as *mut zend_string,
         &raw mut dom_namednodemap_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_dtd_namednodemap_class_entry = register_class_Dom_DtdNamedNodeMap(
+    dom_modern_dtd_namednodemap_class_entry.set(register_class_Dom_DtdNamedNodeMap(
         zend_ce_aggregate,
         zend_ce_countable,
-    );
-    (*dom_modern_dtd_namednodemap_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_modern_dtd_namednodemap_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_modern_dtd_namednodemap_class_entry).default_object_handlers = &raw mut dom_modern_nnodemap_object_handlers;
-    (*dom_modern_dtd_namednodemap_class_entry).get_iterator = Some(
+    (*dom_modern_dtd_namednodemap_class_entry.get()).default_object_handlers = &raw mut dom_modern_nnodemap_object_handlers;
+    (*dom_modern_dtd_namednodemap_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
     )
        ;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_dtd_namednodemap_class_entry).name as *mut zend_string,
+        (*dom_modern_dtd_namednodemap_class_entry.get()).name as *mut zend_string,
         &raw mut dom_namednodemap_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_html_collection_class_entry = register_class_Dom_HTMLCollection(
+    dom_html_collection_class_entry.set(register_class_Dom_HTMLCollection(
         zend_ce_aggregate,
         zend_ce_countable,
-    );
-    (*dom_html_collection_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_html_collection_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_nnodemap_objects_new
            ,
     );
-    (*dom_html_collection_class_entry).default_object_handlers = &raw mut dom_html_collection_object_handlers;
-    (*dom_html_collection_class_entry).get_iterator = Some(
+    (*dom_html_collection_class_entry.get()).default_object_handlers = &raw mut dom_html_collection_object_handlers;
+    (*dom_html_collection_class_entry.get()).get_iterator = Some(
         php_dom_get_iterator
            ,
     )
        ;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_html_collection_class_entry).name as *mut zend_string,
+        (*dom_html_collection_class_entry.get()).name as *mut zend_string,
         &raw mut dom_nodelist_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_characterdata_class_entry = register_class_DOMCharacterData(
+    dom_characterdata_class_entry.set(register_class_DOMCharacterData(
         dom_node_class_entry,
-        dom_childnode_class_entry,
-    );
-    (*dom_characterdata_class_entry).c2rust_unnamed_0.create_object = Some(
+        dom_childnode_class_entry.get(),
+    ));
+    (*dom_characterdata_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_characterdata_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_characterdata_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_characterdata_prop_handlers,
         0 as uint32_t,
@@ -5468,18 +5468,18 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_characterdata_class_entry).name as *mut zend_string,
+        (*dom_characterdata_class_entry.get()).name as *mut zend_string,
         &raw mut dom_characterdata_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_characterdata_class_entry = register_class_Dom_CharacterData(
+    dom_modern_characterdata_class_entry.set(register_class_Dom_CharacterData(
         dom_modern_node_class_entry,
-        dom_modern_childnode_class_entry,
-    );
-    (*dom_modern_characterdata_class_entry).c2rust_unnamed_0.create_object = Some(
+        dom_modern_childnode_class_entry.get(),
+    ));
+    (*dom_modern_characterdata_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_characterdata_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_characterdata_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_characterdata_prop_handlers,
         0 as uint32_t,
@@ -5599,15 +5599,15 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_characterdata_class_entry).name as *mut zend_string,
+        (*dom_modern_characterdata_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_characterdata_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_attr_class_entry = register_class_DOMAttr(dom_node_class_entry);
-    (*dom_attr_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_attr_class_entry.set(register_class_DOMAttr(dom_node_class_entry));
+    (*dom_attr_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_attr_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_attr_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_attr_prop_handlers,
         0 as uint32_t,
@@ -5705,15 +5705,15 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_attr_class_entry).name as *mut zend_string,
+        (*dom_attr_class_entry.get()).name as *mut zend_string,
         &raw mut dom_attr_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_attr_class_entry = register_class_Dom_Attr(dom_modern_node_class_entry);
-    (*dom_modern_attr_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_modern_attr_class_entry.set(register_class_Dom_Attr(dom_modern_node_class_entry));
+    (*dom_modern_attr_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_attr_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_attr_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_attr_prop_handlers,
         0 as uint32_t,
@@ -5881,19 +5881,19 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_attr_class_entry).name as *mut zend_string,
+        (*dom_modern_attr_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_attr_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_element_class_entry = register_class_DOMElement(
+    dom_element_class_entry.set(register_class_DOMElement(
         dom_node_class_entry,
-        dom_parentnode_class_entry,
-        dom_childnode_class_entry,
-    );
-    (*dom_element_class_entry).c2rust_unnamed_0.create_object = Some(
+        dom_parentnode_class_entry.get(),
+        dom_childnode_class_entry.get(),
+    ));
+    (*dom_element_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_element_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_element_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_element_prop_handlers,
         0 as uint32_t,
@@ -6058,19 +6058,19 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_element_class_entry).name as *mut zend_string,
+        (*dom_element_class_entry.get()).name as *mut zend_string,
         &raw mut dom_element_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_element_class_entry = register_class_Dom_Element(
+    dom_modern_element_class_entry.set(register_class_Dom_Element(
         dom_modern_node_class_entry,
-        dom_modern_parentnode_class_entry,
-        dom_modern_childnode_class_entry,
-    );
-    (*dom_modern_element_class_entry).c2rust_unnamed_0.create_object = Some(
+        dom_modern_parentnode_class_entry.get(),
+        dom_modern_childnode_class_entry.get(),
+    ));
+    (*dom_modern_element_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_element_class_entry).default_object_handlers = &raw mut dom_modern_element_object_handlers;
+    (*dom_modern_element_class_entry.get()).default_object_handlers = &raw mut dom_modern_element_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_element_prop_handlers,
         0 as uint32_t,
@@ -6391,28 +6391,28 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_element_class_entry).name as *mut zend_string,
+        (*dom_modern_element_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_element_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_html_element_class_entry = register_class_Dom_HTMLElement(
-        dom_modern_element_class_entry,
-    );
-    (*dom_html_element_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_html_element_class_entry.set(register_class_Dom_HTMLElement(
+        dom_modern_element_class_entry.get(),
+    ));
+    (*dom_html_element_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_html_element_class_entry).default_object_handlers = &raw mut dom_modern_element_object_handlers;
+    (*dom_html_element_class_entry.get()).default_object_handlers = &raw mut dom_modern_element_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_html_element_class_entry).name as *mut zend_string,
+        (*dom_html_element_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_element_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_text_class_entry = register_class_DOMText(dom_characterdata_class_entry);
-    (*dom_text_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_text_class_entry.set(register_class_DOMText(dom_characterdata_class_entry.get()));
+    (*dom_text_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_text_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_text_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_text_prop_handlers,
         0 as uint32_t,
@@ -6443,17 +6443,17 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_text_class_entry).name as *mut zend_string,
+        (*dom_text_class_entry.get()).name as *mut zend_string,
         &raw mut dom_text_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_text_class_entry = register_class_Dom_Text(
-        dom_modern_characterdata_class_entry,
-    );
-    (*dom_modern_text_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_modern_text_class_entry.set(register_class_Dom_Text(
+        dom_modern_characterdata_class_entry.get(),
+    ));
+    (*dom_modern_text_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_text_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_text_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_text_prop_handlers,
         0 as uint32_t,
@@ -6484,63 +6484,63 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_text_class_entry).name as *mut zend_string,
+        (*dom_modern_text_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_text_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_comment_class_entry = register_class_DOMComment(dom_characterdata_class_entry);
-    (*dom_comment_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_comment_class_entry.set(register_class_DOMComment(dom_characterdata_class_entry.get()));
+    (*dom_comment_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_comment_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_comment_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_comment_class_entry).name as *mut zend_string,
+        (*dom_comment_class_entry.get()).name as *mut zend_string,
         &raw mut dom_characterdata_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_comment_class_entry = register_class_Dom_Comment(
-        dom_modern_characterdata_class_entry,
-    );
-    (*dom_modern_comment_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_modern_comment_class_entry.set(register_class_Dom_Comment(
+        dom_modern_characterdata_class_entry.get(),
+    ));
+    (*dom_modern_comment_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_comment_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_comment_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_comment_class_entry).name as *mut zend_string,
+        (*dom_modern_comment_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_characterdata_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_cdatasection_class_entry = register_class_DOMCdataSection(dom_text_class_entry);
-    (*dom_cdatasection_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_cdatasection_class_entry.set(register_class_DOMCdataSection(dom_text_class_entry.get()));
+    (*dom_cdatasection_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_cdatasection_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_cdatasection_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_cdatasection_class_entry).name as *mut zend_string,
+        (*dom_cdatasection_class_entry.get()).name as *mut zend_string,
         &raw mut dom_text_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_cdatasection_class_entry = register_class_Dom_CDATASection(
-        dom_modern_text_class_entry,
-    );
-    (*dom_modern_cdatasection_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_modern_cdatasection_class_entry.set(register_class_Dom_CDATASection(
+        dom_modern_text_class_entry.get(),
+    ));
+    (*dom_modern_cdatasection_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_cdatasection_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_cdatasection_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_cdatasection_class_entry).name as *mut zend_string,
+        (*dom_modern_cdatasection_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_text_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_documenttype_class_entry = register_class_DOMDocumentType(dom_node_class_entry);
-    (*dom_documenttype_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_documenttype_class_entry.set(register_class_DOMDocumentType(dom_node_class_entry));
+    (*dom_documenttype_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_documenttype_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_documenttype_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_documenttype_prop_handlers,
         0 as uint32_t,
@@ -6651,18 +6651,18 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_documenttype_class_entry).name as *mut zend_string,
+        (*dom_documenttype_class_entry.get()).name as *mut zend_string,
         &raw mut dom_documenttype_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_documenttype_class_entry = register_class_Dom_DocumentType(
+    dom_modern_documenttype_class_entry.set(register_class_Dom_DocumentType(
         dom_modern_node_class_entry,
-        dom_modern_childnode_class_entry,
-    );
-    (*dom_modern_documenttype_class_entry).c2rust_unnamed_0.create_object = Some(
+        dom_modern_childnode_class_entry.get(),
+    ));
+    (*dom_modern_documenttype_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_documenttype_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_documenttype_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_documenttype_prop_handlers,
         0 as uint32_t,
@@ -6773,15 +6773,15 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_documenttype_class_entry).name as *mut zend_string,
+        (*dom_modern_documenttype_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_documenttype_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_notation_class_entry = register_class_DOMNotation(dom_node_class_entry);
-    (*dom_notation_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_notation_class_entry.set(register_class_DOMNotation(dom_node_class_entry));
+    (*dom_notation_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_notation_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_notation_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_notation_prop_handlers,
         0 as uint32_t,
@@ -6828,17 +6828,17 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_notation_class_entry).name as *mut zend_string,
+        (*dom_notation_class_entry.get()).name as *mut zend_string,
         &raw mut dom_notation_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_notation_class_entry = register_class_Dom_Notation(
+    dom_modern_notation_class_entry.set(register_class_Dom_Notation(
         dom_modern_node_class_entry,
-    );
-    (*dom_modern_notation_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_modern_notation_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_notation_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_notation_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_notation_prop_handlers,
         0 as uint32_t,
@@ -6885,15 +6885,15 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_notation_class_entry).name as *mut zend_string,
+        (*dom_modern_notation_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_notation_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_entity_class_entry = register_class_DOMEntity(dom_node_class_entry);
-    (*dom_entity_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_entity_class_entry.set(register_class_DOMEntity(dom_node_class_entry));
+    (*dom_entity_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_entity_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_entity_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_entity_prop_handlers,
         0 as uint32_t,
@@ -7004,17 +7004,17 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_entity_class_entry).name as *mut zend_string,
+        (*dom_entity_class_entry.get()).name as *mut zend_string,
         &raw mut dom_entity_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_entity_class_entry = register_class_Dom_Entity(
+    dom_modern_entity_class_entry.set(register_class_Dom_Entity(
         dom_modern_node_class_entry,
-    );
-    (*dom_modern_entity_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_modern_entity_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_entity_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_entity_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_entity_prop_handlers,
         0 as uint32_t,
@@ -7077,17 +7077,17 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_entity_class_entry).name as *mut zend_string,
+        (*dom_modern_entity_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_entity_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_entityreference_class_entry = register_class_DOMEntityReference(
+    dom_entityreference_class_entry.set(register_class_DOMEntityReference(
         dom_node_class_entry,
-    );
-    (*dom_entityreference_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_entityreference_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_entityreference_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_entityreference_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_entity_reference_prop_handlers,
         0 as uint32_t,
@@ -7166,17 +7166,17 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_entityreference_class_entry).name as *mut zend_string,
+        (*dom_entityreference_class_entry.get()).name as *mut zend_string,
         &raw mut dom_entity_reference_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_entityreference_class_entry = register_class_Dom_EntityReference(
+    dom_modern_entityreference_class_entry.set(register_class_Dom_EntityReference(
         dom_modern_node_class_entry,
-    );
-    (*dom_modern_entityreference_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_modern_entityreference_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_entityreference_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_entityreference_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_entity_reference_prop_handlers,
         0 as uint32_t,
@@ -7255,17 +7255,17 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_entityreference_class_entry).name as *mut zend_string,
+        (*dom_modern_entityreference_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_entity_reference_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_processinginstruction_class_entry = register_class_DOMProcessingInstruction(
+    dom_processinginstruction_class_entry.set(register_class_DOMProcessingInstruction(
         dom_node_class_entry,
-    );
-    (*dom_processinginstruction_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_processinginstruction_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_processinginstruction_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_processinginstruction_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_processinginstruction_prop_handlers,
         0 as uint32_t,
@@ -7315,17 +7315,17 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_processinginstruction_class_entry).name as *mut zend_string,
+        (*dom_processinginstruction_class_entry.get()).name as *mut zend_string,
         &raw mut dom_processinginstruction_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_processinginstruction_class_entry = register_class_Dom_ProcessingInstruction(
-        dom_modern_characterdata_class_entry,
-    );
-    (*dom_modern_processinginstruction_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_modern_processinginstruction_class_entry.set(register_class_Dom_ProcessingInstruction(
+        dom_modern_characterdata_class_entry.get(),
+    ));
+    (*dom_modern_processinginstruction_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_objects_new
            ,
     );
-    (*dom_modern_processinginstruction_class_entry).default_object_handlers = &raw mut dom_object_handlers;
+    (*dom_modern_processinginstruction_class_entry.get()).default_object_handlers = &raw mut dom_object_handlers;
     _zend_hash_init(
         &raw mut dom_modern_processinginstruction_prop_handlers,
         0 as uint32_t,
@@ -7375,7 +7375,7 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_processinginstruction_class_entry).name as *mut zend_string,
+        (*dom_modern_processinginstruction_class_entry.get()).name as *mut zend_string,
         &raw mut dom_modern_processinginstruction_prop_handlers
             as *mut ::core::ffi::c_void,
     );
@@ -7394,12 +7394,12 @@ pub unsafe fn zm_startup_dom(
            ,
     );
     dom_xpath_object_handlers.clone_obj = None;
-    dom_xpath_class_entry = register_class_DOMXPath();
-    (*dom_xpath_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_xpath_class_entry.set(register_class_DOMXPath());
+    (*dom_xpath_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_xpath_objects_new
            ,
     );
-    (*dom_xpath_class_entry).default_object_handlers = &raw mut dom_xpath_object_handlers;
+    (*dom_xpath_class_entry.get()).default_object_handlers = &raw mut dom_xpath_object_handlers;
     _zend_hash_init(
         &raw mut dom_xpath_prop_handlers,
         0 as uint32_t,
@@ -7443,30 +7443,30 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_xpath_class_entry).name as *mut zend_string,
+        (*dom_xpath_class_entry.get()).name as *mut zend_string,
         &raw mut dom_xpath_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_modern_xpath_class_entry = register_class_Dom_XPath();
-    (*dom_modern_xpath_class_entry).c2rust_unnamed_0.create_object = Some(
+    dom_modern_xpath_class_entry.set(register_class_Dom_XPath());
+    (*dom_modern_xpath_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_xpath_objects_new
            ,
     );
-    (*dom_modern_xpath_class_entry).default_object_handlers = &raw mut dom_xpath_object_handlers;
+    (*dom_modern_xpath_class_entry.get()).default_object_handlers = &raw mut dom_xpath_object_handlers;
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_modern_xpath_class_entry).name as *mut zend_string,
+        (*dom_modern_xpath_class_entry.get()).name as *mut zend_string,
         &raw mut dom_xpath_prop_handlers as *mut ::core::ffi::c_void,
     );
-    dom_token_list_class_entry = register_class_Dom_TokenList(
+    dom_token_list_class_entry.set(register_class_Dom_TokenList(
         zend_ce_aggregate,
         zend_ce_countable,
-    );
-    (*dom_token_list_class_entry).c2rust_unnamed_0.create_object = Some(
+    ));
+    (*dom_token_list_class_entry.get()).c2rust_unnamed_0.create_object = Some(
         dom_token_list_new
            ,
     );
-    (*dom_token_list_class_entry).default_object_handlers = &raw mut dom_token_list_object_handlers;
-    (*dom_token_list_class_entry).get_iterator = Some(
+    (*dom_token_list_class_entry.get()).default_object_handlers = &raw mut dom_token_list_object_handlers;
+    (*dom_token_list_class_entry.get()).get_iterator = Some(
         dom_token_list_get_iterator
            ,
     )
@@ -7514,7 +7514,7 @@ pub unsafe fn zm_startup_dom(
     );
     zend_hash_add_new_ptr(
         &raw mut classes,
-        (*dom_token_list_class_entry).name as *mut zend_string,
+        (*dom_token_list_class_entry.get()).name as *mut zend_string,
         &raw mut dom_token_list_prop_handlers as *mut ::core::ffi::c_void,
     );
     register_php_dom_symbols(module_number);
@@ -7787,12 +7787,12 @@ unsafe fn dom_get_element_ce(
 ) -> *mut zend_class_entry {
     if modern {
         if php_dom_ns_is_fast(node, php_dom_ns_is_html_magic_token) {
-            return dom_html_element_class_entry
+            return dom_html_element_class_entry.get()
         } else {
-            return dom_modern_element_class_entry
+            return dom_modern_element_class_entry.get()
         }
     } else {
-        return dom_element_class_entry
+        return dom_element_class_entry.get()
     };
 }
 pub unsafe fn php_dom_create_nullable_object(
@@ -7864,7 +7864,7 @@ pub unsafe fn php_dom_create_object(
             ce = dom_get_notation_ce(modern);
         }
         18 => {
-            ce = dom_namespace_node_class_entry;
+            ce = dom_namespace_node_class_entry.get();
         }
         _ => {
             zend_throw_error(
@@ -9268,34 +9268,34 @@ unsafe fn dom_get_html_document_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_html_document_class_entry
+        dom_html_document_class_entry.get()
     } else {
-        dom_document_class_entry
+        dom_document_class_entry.get()
     };
 }
 #[inline(always)]
 unsafe fn dom_get_xml_document_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_xml_document_class_entry
+        dom_xml_document_class_entry.get()
     } else {
-        dom_document_class_entry
+        dom_document_class_entry.get()
     };
 }
 #[inline(always)]
 unsafe fn dom_get_documenttype_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_documenttype_class_entry
+        dom_modern_documenttype_class_entry.get()
     } else {
-        dom_documenttype_class_entry
+        dom_documenttype_class_entry.get()
     };
 }
 use crate::ext_dom_element::dom_get_attr_ce as dom_get_attr_ce;
 #[inline(always)]
 unsafe fn dom_get_entity_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_entity_class_entry
+        dom_modern_entity_class_entry.get()
     } else {
-        dom_entity_class_entry
+        dom_entity_class_entry.get()
     };
 }
 #[inline(always)]
@@ -9303,9 +9303,9 @@ unsafe fn dom_get_entityreference_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_entityreference_class_entry
+        dom_modern_entityreference_class_entry.get()
     } else {
-        dom_entityreference_class_entry
+        dom_entityreference_class_entry.get()
     };
 }
 #[inline(always)]
@@ -9313,41 +9313,41 @@ unsafe fn dom_get_processinginstruction_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_processinginstruction_class_entry
+        dom_modern_processinginstruction_class_entry.get()
     } else {
-        dom_processinginstruction_class_entry
+        dom_processinginstruction_class_entry.get()
     };
 }
 #[inline(always)]
 unsafe fn dom_get_comment_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_comment_class_entry
+        dom_modern_comment_class_entry.get()
     } else {
-        dom_comment_class_entry
+        dom_comment_class_entry.get()
     };
 }
 #[inline(always)]
 unsafe fn dom_get_text_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_text_class_entry
+        dom_modern_text_class_entry.get()
     } else {
-        dom_text_class_entry
+        dom_text_class_entry.get()
     };
 }
 #[inline(always)]
 unsafe fn dom_get_cdatasection_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_cdatasection_class_entry
+        dom_modern_cdatasection_class_entry.get()
     } else {
-        dom_cdatasection_class_entry
+        dom_cdatasection_class_entry.get()
     };
 }
 #[inline(always)]
 unsafe fn dom_get_notation_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_notation_class_entry
+        dom_modern_notation_class_entry.get()
     } else {
-        dom_notation_class_entry
+        dom_notation_class_entry.get()
     };
 }
 #[inline(always)]
@@ -9355,9 +9355,9 @@ unsafe fn dom_get_documentfragment_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_documentfragment_class_entry
+        dom_modern_documentfragment_class_entry.get()
     } else {
-        dom_documentfragment_class_entry
+        dom_documentfragment_class_entry.get()
     };
 }
 #[inline(always)]
@@ -9365,9 +9365,9 @@ unsafe fn dom_get_domimplementation_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_domimplementation_class_entry
+        dom_modern_domimplementation_class_entry.get()
     } else {
-        dom_domimplementation_class_entry
+        dom_domimplementation_class_entry.get()
     };
 }
 static arginfo_dom_import_simplexml: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 2]> = php_zend_helpers::SyncStatic([

@@ -1272,9 +1272,9 @@ static mut handler: [dba_handler; 12] = {
     ]
 };
 static mut le_pdb: ::core::ffi::c_int = 0;
-static mut dba_connection_ce: *mut zend_class_entry = ::core::ptr::null::<
+static dba_connection_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut dba_connection_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1572,12 +1572,12 @@ pub unsafe fn zm_startup_dba(
         module_number,
     );
     register_dba_symbols(module_number);
-    dba_connection_ce = register_class_Dba_Connection();
-    (*dba_connection_ce).c2rust_unnamed_0.create_object = Some(
+    dba_connection_ce.set(register_class_Dba_Connection());
+    (*dba_connection_ce.get()).c2rust_unnamed_0.create_object = Some(
         dba_connection_create_object
            ,
     );
-    (*dba_connection_ce).default_object_handlers = &raw mut dba_connection_object_handlers;
+    (*dba_connection_ce.get()).default_object_handlers = &raw mut dba_connection_object_handlers;
     memcpy(
         &raw mut dba_connection_object_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -1763,12 +1763,12 @@ unsafe fn php_dba_update(
                                         if !zend_parse_arg_object(
                                             _arg,
                                             &raw mut id,
-                                            dba_connection_ce,
+                                            dba_connection_ce.get(),
                                             false,
                                         )
                                         {
-                                            if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
-                                                _error = &raw mut (*(*dba_connection_ce).name).val
+                                            if php_zend_type_core::ptr_is_present(dba_connection_ce.get().is_null()) {
+                                                _error = &raw mut (*(*dba_connection_ce.get()).name).val
                                                     as *mut ::core::ffi::c_char;
                                                 _error_code = if false {
                                                     ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2056,7 +2056,7 @@ unsafe fn php_dba_open(
                 return;
             }
             zend_gc_addref(&mut (*le).gc);
-            object_init_ex(return_value, dba_connection_ce);
+            object_init_ex(return_value, dba_connection_ce.get());
             let mut connection: *mut dba_connection = dba_connection_from_obj(
                 (*return_value).value.obj as *mut zend_object,
             );
@@ -2323,7 +2323,7 @@ unsafe fn php_dba_open(
         resource_key as *mut zend_string,
     ) as *mut zval;
     if php_zend_type_core::ptr_is_absent(connection_zval.is_null()) {
-        object_init_ex(return_value, dba_connection_ce);
+        object_init_ex(return_value, dba_connection_ce.get());
         connection_0 = dba_connection_from_obj(
             (*return_value).value.obj as *mut zend_object,
         );
@@ -2655,7 +2655,7 @@ pub unsafe fn zif_dba_close(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut id,
-        dba_connection_ce,
+        dba_connection_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -2776,12 +2776,12 @@ pub unsafe fn zif_dba_exists(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut id,
-                                dba_connection_ce,
+                                dba_connection_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
-                                    _error = &raw mut (*(*dba_connection_ce).name).val
+                                if php_zend_type_core::ptr_is_present(dba_connection_ce.get().is_null()) {
+                                    _error = &raw mut (*(*dba_connection_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2961,12 +2961,12 @@ pub unsafe fn zif_dba_fetch(
                                             if !zend_parse_arg_object(
                                                 _arg,
                                                 &raw mut id,
-                                                dba_connection_ce,
+                                                dba_connection_ce.get(),
                                                 false,
                                             )
                                             {
-                                                if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
-                                                    _error = &raw mut (*(*dba_connection_ce).name).val
+                                                if php_zend_type_core::ptr_is_present(dba_connection_ce.get().is_null()) {
+                                                    _error = &raw mut (*(*dba_connection_ce.get()).name).val
                                                         as *mut ::core::ffi::c_char;
                                                     _error_code = if false {
                                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3104,12 +3104,12 @@ pub unsafe fn zif_dba_fetch(
                                     if !zend_parse_arg_object(
                                         _arg_0,
                                         &raw mut id,
-                                        dba_connection_ce,
+                                        dba_connection_ce.get(),
                                         false,
                                     )
                                     {
-                                        if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
-                                            _error_0 = &raw mut (*(*dba_connection_ce).name).val
+                                        if php_zend_type_core::ptr_is_present(dba_connection_ce.get().is_null()) {
+                                            _error_0 = &raw mut (*(*dba_connection_ce.get()).name).val
                                                 as *mut ::core::ffi::c_char;
                                             _error_code_0 = if false {
                                                 ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3367,7 +3367,7 @@ pub unsafe fn zif_dba_firstkey(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut id,
-        dba_connection_ce,
+        dba_connection_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -3408,7 +3408,7 @@ pub unsafe fn zif_dba_nextkey(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut id,
-        dba_connection_ce,
+        dba_connection_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -3524,12 +3524,12 @@ pub unsafe fn zif_dba_delete(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut id,
-                                dba_connection_ce,
+                                dba_connection_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(dba_connection_ce.is_null()) {
-                                    _error = &raw mut (*(*dba_connection_ce).name).val
+                                if php_zend_type_core::ptr_is_present(dba_connection_ce.get().is_null()) {
+                                    _error = &raw mut (*(*dba_connection_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -3625,7 +3625,7 @@ pub unsafe fn zif_dba_optimize(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut id,
-        dba_connection_ce,
+        dba_connection_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -3673,7 +3673,7 @@ pub unsafe fn zif_dba_sync(
         (*execute_data).This.u2.num_args,
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut id,
-        dba_connection_ce,
+        dba_connection_ce.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;

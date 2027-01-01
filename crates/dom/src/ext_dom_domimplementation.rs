@@ -459,7 +459,7 @@ pub unsafe fn zim_Dom_Implementation_createDocumentType(
     }
     php_dom_instantiate_object_helper(
         return_value,
-        dom_modern_documenttype_class_entry,
+        dom_modern_documenttype_class_entry.get(),
         doctype as xmlNodePtr,
         ::core::ptr::null_mut::<dom_object>(),
     );
@@ -497,7 +497,7 @@ pub unsafe fn zim_DOMImplementation_createDocument(
         &raw mut name,
         &raw mut name_len,
         &raw mut node,
-        dom_documenttype_class_entry,
+        dom_documenttype_class_entry.get(),
     ) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         return;
@@ -643,7 +643,7 @@ pub unsafe fn zim_Dom_Implementation_createDocument(
         &raw mut uri,
         &raw mut qualified_name,
         &raw mut dtd,
-        dom_modern_documenttype_class_entry,
+        dom_modern_documenttype_class_entry.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -727,7 +727,7 @@ pub unsafe fn zim_Dom_Implementation_createDocument(
             _ => {
                 intern = php_dom_instantiate_object_helper(
                     return_value,
-                    dom_xml_document_class_entry,
+                    dom_xml_document_class_entry.get(),
                     document as xmlNodePtr,
                     ::core::ptr::null_mut::<dom_object>(),
                 );
@@ -838,7 +838,7 @@ pub unsafe fn zim_Dom_Implementation_createHTMLDocument(
     }
     let mut intern: *mut dom_object = php_dom_instantiate_object_helper(
         return_value,
-        dom_html_document_class_entry,
+        dom_html_document_class_entry.get(),
         doc as xmlNodePtr,
         ::core::ptr::null_mut::<dom_object>(),
     );

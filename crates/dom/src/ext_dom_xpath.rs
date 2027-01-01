@@ -935,7 +935,7 @@ pub unsafe fn zim_DOMXPath___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    dom_xpath_construct(execute_data, return_value, dom_document_class_entry);
+    dom_xpath_construct(execute_data, return_value, dom_document_class_entry.get());
 }
 pub unsafe fn zim_Dom_XPath___construct(
     mut execute_data: *mut zend_execute_data,
@@ -944,7 +944,7 @@ pub unsafe fn zim_Dom_XPath___construct(
     dom_xpath_construct(
         execute_data,
         return_value,
-        dom_abstract_base_document_class_entry,
+        dom_abstract_base_document_class_entry.get(),
     );
 }
 pub unsafe fn dom_xpath_document_read(

@@ -379,12 +379,12 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_release;
 
-pub static mut curl_CURLFile_class: *mut zend_class_entry = ::core::ptr::null::<
+pub static curl_CURLFile_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
-pub static mut curl_CURLStringFile_class: *mut zend_class_entry = ::core::ptr::null::<
+>() as *mut zend_class_entry);
+pub static curl_CURLStringFile_class: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 unsafe fn curlfile_ctor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -530,7 +530,7 @@ unsafe fn curlfile_ctor(
         return;
     }
     zend_update_property_str(
-        curl_CURLFile_class,
+        curl_CURLFile_class.get(),
         (*cf).value.obj as *mut zend_object,
         b"name\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -539,7 +539,7 @@ unsafe fn curlfile_ctor(
     );
     if php_zend_type_core::ptr_is_present(mime.is_null()) {
         zend_update_property_str(
-            curl_CURLFile_class,
+            curl_CURLFile_class.get(),
             (*cf).value.obj as *mut zend_object,
             b"mime\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -549,7 +549,7 @@ unsafe fn curlfile_ctor(
     }
     if php_zend_type_core::ptr_is_present(postname.is_null()) {
         zend_update_property_str(
-            curl_CURLFile_class,
+            curl_CURLFile_class.get(),
             (*cf).value.obj as *mut zend_object,
             b"postname\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
@@ -569,7 +569,7 @@ pub unsafe fn zif_curl_file_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    object_init_ex(return_value, curl_CURLFile_class);
+    object_init_ex(return_value, curl_CURLFile_class.get());
     curlfile_ctor(execute_data, return_value);
 }
 unsafe fn curlfile_get_property(
@@ -591,7 +591,7 @@ unsafe fn curlfile_get_property(
         return;
     }
     res = zend_read_property(
-        curl_CURLFile_class,
+        curl_CURLFile_class.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         name,
         name_len,
@@ -693,7 +693,7 @@ unsafe fn curlfile_set_property(
         return;
     }
     zend_update_property_str(
-        curl_CURLFile_class,
+        curl_CURLFile_class.get(),
         (*execute_data).This.value.obj as *mut zend_object,
         name,
         name_len,
@@ -906,7 +906,7 @@ pub unsafe fn zim_CURLStringFile___construct(
         return;
     }
     zend_update_property_str(
-        curl_CURLStringFile_class,
+        curl_CURLStringFile_class.get(),
         (*object).value.obj as *mut zend_object,
         b"data\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -914,7 +914,7 @@ pub unsafe fn zim_CURLStringFile___construct(
         data,
     );
     zend_update_property_str(
-        curl_CURLStringFile_class,
+        curl_CURLStringFile_class.get(),
         (*object).value.obj as *mut zend_object,
         b"postname\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
@@ -923,7 +923,7 @@ pub unsafe fn zim_CURLStringFile___construct(
     );
     if php_zend_type_core::ptr_is_present(mime.is_null()) {
         zend_update_property_str(
-            curl_CURLStringFile_class,
+            curl_CURLStringFile_class.get(),
             (*object).value.obj as *mut zend_object,
             b"mime\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -932,7 +932,7 @@ pub unsafe fn zim_CURLStringFile___construct(
         );
     } else {
         zend_update_property_string(
-            curl_CURLStringFile_class,
+            curl_CURLStringFile_class.get(),
             (*object).value.obj as *mut zend_object,
             b"mime\0" as *const u8 as *const ::core::ffi::c_char,
             (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
@@ -942,8 +942,8 @@ pub unsafe fn zim_CURLStringFile___construct(
     };
 }
 pub unsafe fn curlfile_register_class() {
-    curl_CURLFile_class = register_class_CURLFile();
-    curl_CURLStringFile_class = register_class_CURLStringFile();
+    curl_CURLFile_class.set(register_class_CURLFile());
+    curl_CURLStringFile_class.set(register_class_CURLStringFile());
 }
 static arginfo_class_CURLFile___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

@@ -2169,7 +2169,7 @@ pub unsafe fn zim_Dom_HTMLDocument_createEmpty(
         (*lxml_doc).encoding = xmlStrdup(encoding as *const xmlChar);
         intern = php_dom_instantiate_object_helper(
             return_value,
-            dom_html_document_class_entry,
+            dom_html_document_class_entry.get(),
             lxml_doc as xmlNodePtr,
             ::core::ptr::null_mut::<dom_object>(),
         );
@@ -2444,7 +2444,7 @@ pub unsafe fn zim_Dom_HTMLDocument_createFromString(
                             }
                             intern = php_dom_instantiate_object_helper(
                                 return_value,
-                                dom_html_document_class_entry,
+                                dom_html_document_class_entry.get(),
                                 lxml_doc as xmlNodePtr,
                                 ::core::ptr::null_mut::<dom_object>(),
                             );
@@ -2852,7 +2852,7 @@ pub unsafe fn zim_Dom_HTMLDocument_createFromFile(
                                         stream = ::core::ptr::null_mut::<php_stream>();
                                         intern = php_dom_instantiate_object_helper(
                                             return_value,
-                                            dom_html_document_class_entry,
+                                            dom_html_document_class_entry.get(),
                                             lxml_doc as xmlNodePtr,
                                             ::core::ptr::null_mut::<dom_object>(),
                                         );

@@ -395,7 +395,7 @@ pub unsafe fn dom_documenttype_entities_read(
     object_init_ex(
         retval,
         dom_get_dtd_namednodemap_ce(
-            instanceof_function((*obj).std.ce, dom_modern_documenttype_class_entry),
+            instanceof_function((*obj).std.ce, dom_modern_documenttype_class_entry.get()),
         ),
     );
     let mut entityht: *mut xmlHashTable = (*dtdptr).entities as *mut xmlHashTable;
@@ -424,7 +424,7 @@ pub unsafe fn dom_documenttype_notations_read(
     object_init_ex(
         retval,
         dom_get_dtd_namednodemap_ce(
-            instanceof_function((*obj).std.ce, dom_modern_documenttype_class_entry),
+            instanceof_function((*obj).std.ce, dom_modern_documenttype_class_entry.get()),
         ),
     );
     let mut notationht: *mut xmlHashTable = (*dtdptr).notations as *mut xmlHashTable;
@@ -558,9 +558,9 @@ unsafe fn dom_get_dtd_namednodemap_ce(
     mut modern: bool,
 ) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_dtd_namednodemap_class_entry
+        dom_modern_dtd_namednodemap_class_entry.get()
     } else {
-        dom_namednodemap_class_entry
+        dom_namednodemap_class_entry.get()
     };
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

@@ -369,7 +369,7 @@ pub unsafe fn zif_curl_share_init(
         zend_wrong_parameters_none_error();
         return;
     }
-    object_init_ex(return_value, curl_share_ce);
+    object_init_ex(return_value, curl_share_ce.get());
     sh = curl_share_from_obj((*return_value).value.obj as *mut zend_object);
     (*sh).share = curl_share_init();
 }
@@ -424,12 +424,12 @@ pub unsafe fn zif_curl_share_close(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_sh,
-                    curl_share_ce,
+                    curl_share_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_share_ce.is_null()) {
-                        _error = &raw mut (*(*curl_share_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_share_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_share_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -538,12 +538,12 @@ pub unsafe fn zif_curl_share_setopt(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_sh,
-                    curl_share_ce,
+                    curl_share_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_share_ce.is_null()) {
-                        _error = &raw mut (*(*curl_share_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_share_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_share_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -690,12 +690,12 @@ pub unsafe fn zif_curl_share_errno(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_sh,
-                    curl_share_ce,
+                    curl_share_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_share_ce.is_null()) {
-                        _error = &raw mut (*(*curl_share_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_share_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_share_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -987,7 +987,7 @@ pub unsafe fn zif_curl_share_init_persistent(
         match current_block {
             2389386706309205262 => {}
             _ => {
-                object_init_ex(return_value, curl_share_persistent_ce);
+                object_init_ex(return_value, curl_share_persistent_ce.get());
                 let mut __arr_0: *mut zend_array = if false {
                     if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                         _zend_new_array_0() as *mut zend_array
@@ -1037,7 +1037,7 @@ pub unsafe fn zif_curl_share_init_persistent(
                     );
                 }
                 zend_update_property(
-                    curl_share_persistent_ce,
+                    curl_share_persistent_ce.get(),
                     (*return_value).value.obj as *mut zend_object,
                     b"options\0" as *const u8 as *const ::core::ffi::c_char,
                     (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
@@ -1183,11 +1183,11 @@ static mut curl_share_handlers: zend_object_handlers = _zend_object_handlers {
     get_properties_for: None,
 };
 pub unsafe fn curl_share_register_handlers() {
-    (*curl_share_ce).c2rust_unnamed_0.create_object = Some(
+    (*curl_share_ce.get()).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
            ,
     );
-    (*curl_share_ce).default_object_handlers = &raw mut curl_share_handlers;
+    (*curl_share_ce.get()).default_object_handlers = &raw mut curl_share_handlers;
     memcpy(
         &raw mut curl_share_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -1246,11 +1246,11 @@ unsafe fn curl_share_persistent_get_constructor(
     return ::core::ptr::null_mut::<zend_function>();
 }
 pub unsafe fn curl_share_persistent_register_handlers() {
-    (*curl_share_persistent_ce).c2rust_unnamed_0.create_object = Some(
+    (*curl_share_persistent_ce.get()).c2rust_unnamed_0.create_object = Some(
         curl_share_create_object
            ,
     );
-    (*curl_share_persistent_ce).default_object_handlers = &raw mut curl_share_persistent_handlers;
+    (*curl_share_persistent_ce.get()).default_object_handlers = &raw mut curl_share_persistent_handlers;
     memcpy(
         &raw mut curl_share_persistent_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

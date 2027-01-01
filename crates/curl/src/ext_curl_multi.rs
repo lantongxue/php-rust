@@ -705,9 +705,9 @@ use php_zend_helpers::zend_object_alloc;
 
 use php_zend_helpers::smart_str_0;
 
-pub static mut curl_multi_ce: *mut zend_class_entry = ::core::ptr::null::<
+pub static curl_multi_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 #[inline]
 fn curl_multi_from_obj(obj: &mut zend_object) -> *mut php_curlm {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
@@ -737,7 +737,7 @@ pub unsafe fn zif_curl_multi_init(
         );
         return;
     }
-    object_init_ex(return_value, curl_multi_ce);
+    object_init_ex(return_value, curl_multi_ce.get());
     mh = curl_multi_from_obj(&mut *((*return_value).value.obj as *mut zend_object));
     (*mh).multi = multi;
     zend_llist_init(
@@ -805,12 +805,12 @@ pub unsafe fn zif_curl_multi_add_handle(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_mh,
-                    curl_multi_ce,
+                    curl_multi_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_multi_ce.is_null()) {
-                        _error = &raw mut (*(*curl_multi_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_multi_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_multi_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -845,12 +845,12 @@ pub unsafe fn zif_curl_multi_add_handle(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut z_ch,
-                                curl_ce,
+                                curl_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(curl_ce.is_null()) {
-                                    _error = &raw mut (*(*curl_ce).name).val
+                                if php_zend_type_core::ptr_is_present(curl_ce.get().is_null()) {
+                                    _error = &raw mut (*(*curl_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -983,12 +983,12 @@ pub unsafe fn zif_curl_multi_remove_handle(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_mh,
-                    curl_multi_ce,
+                    curl_multi_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_multi_ce.is_null()) {
-                        _error = &raw mut (*(*curl_multi_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_multi_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_multi_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1023,12 +1023,12 @@ pub unsafe fn zif_curl_multi_remove_handle(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut z_ch,
-                                curl_ce,
+                                curl_ce.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(curl_ce.is_null()) {
-                                    _error = &raw mut (*(*curl_ce).name).val
+                                if php_zend_type_core::ptr_is_present(curl_ce.get().is_null()) {
+                                    _error = &raw mut (*(*curl_ce.get()).name).val
                                         as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1133,12 +1133,12 @@ pub unsafe fn zif_curl_multi_get_handles(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_mh,
-                    curl_multi_ce,
+                    curl_multi_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_multi_ce.is_null()) {
-                        _error = &raw mut (*(*curl_multi_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_multi_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_multi_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1248,12 +1248,12 @@ pub unsafe fn zif_curl_multi_select(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_mh,
-                    curl_multi_ce,
+                    curl_multi_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_multi_ce.is_null()) {
-                        _error = &raw mut (*(*curl_multi_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_multi_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_multi_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1397,12 +1397,12 @@ pub unsafe fn zif_curl_multi_exec(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_mh,
-                    curl_multi_ce,
+                    curl_multi_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_multi_ce.is_null()) {
-                        _error = &raw mut (*(*curl_multi_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_multi_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_multi_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1548,12 +1548,12 @@ pub unsafe fn zif_curl_multi_getcontent(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_ch,
-                    curl_ce,
+                    curl_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_ce.is_null()) {
-                        _error = &raw mut (*(*curl_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1659,12 +1659,12 @@ pub unsafe fn zif_curl_multi_info_read(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_mh,
-                    curl_multi_ce,
+                    curl_multi_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_multi_ce.is_null()) {
-                        _error = &raw mut (*(*curl_multi_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_multi_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_multi_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1842,12 +1842,12 @@ pub unsafe fn zif_curl_multi_close(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_mh,
-                    curl_multi_ce,
+                    curl_multi_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_multi_ce.is_null()) {
-                        _error = &raw mut (*(*curl_multi_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_multi_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_multi_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -1938,12 +1938,12 @@ pub unsafe fn zif_curl_multi_errno(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_mh,
-                    curl_multi_ce,
+                    curl_multi_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_multi_ce.is_null()) {
-                        _error = &raw mut (*(*curl_multi_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_multi_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_multi_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2273,12 +2273,12 @@ pub unsafe fn zif_curl_multi_setopt(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut z_mh,
-                    curl_multi_ce,
+                    curl_multi_ce.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(curl_multi_ce.is_null()) {
-                        _error = &raw mut (*(*curl_multi_ce).name).val
+                    if php_zend_type_core::ptr_is_present(curl_multi_ce.get().is_null()) {
+                        _error = &raw mut (*(*curl_multi_ce.get()).name).val
                             as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -2478,11 +2478,11 @@ static mut curl_multi_handlers: zend_object_handlers = _zend_object_handlers {
     get_properties_for: None,
 };
 pub unsafe fn curl_multi_register_handlers() {
-    (*curl_multi_ce).c2rust_unnamed_0.create_object = Some(
+    (*curl_multi_ce.get()).c2rust_unnamed_0.create_object = Some(
         curl_multi_create_object
            ,
     );
-    (*curl_multi_ce).default_object_handlers = &raw mut curl_multi_handlers;
+    (*curl_multi_ce.get()).default_object_handlers = &raw mut curl_multi_handlers;
     memcpy(
         &raw mut curl_multi_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,

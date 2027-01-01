@@ -43,6 +43,33 @@ impl<T> ::core::ops::Deref for SyncStatic<T> {
     }
 }
 
+/// Runtime-assigned global wrapper (pure-Rust line round 197):
+/// replaces `static mut` globals that are written during
+/// MINIT/registration and read afterwards (class-entry
+/// pointers and similar Copy values). The unsafe cell access
+/// is quarantined here; call sites use safe get/set/as_ptr.
+/// Callers must only wrap globals whose access pattern matches
+/// the old `static mut` one (single-threaded engine globals).
+#[repr(transparent)]
+pub struct SyncCell<T>(::core::cell::UnsafeCell<T>);
+// SAFETY: same access discipline as the `static mut` globals
+// this replaces; see above.
+unsafe impl<T> Sync for SyncCell<T> {}
+impl<T: Copy> SyncCell<T> {
+    pub const fn new(v: T) -> Self {
+        SyncCell(::core::cell::UnsafeCell::new(v))
+    }
+    pub fn get(&self) -> T {
+        unsafe { *self.0.get() }
+    }
+    pub fn set(&self, v: T) {
+        unsafe { *self.0.get() = v }
+    }
+    pub fn as_ptr(&self) -> *mut T {
+        self.0.get()
+    }
+}
+
 /// Const-context transmute for fn-pointer table entries whose
 /// declared field type erases the context type (hash ops tables).
 /// Quarantined here so call sites in static initializers stay

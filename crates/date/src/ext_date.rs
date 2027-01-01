@@ -1166,44 +1166,30 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-static mut date_ce_period: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_interval: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+static date_ce_period: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_interval: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut date_ce_timezone: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_immutable: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_interface: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date_object_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date_range_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date_invalid_timezone_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date_invalid_operation_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date_malformed_string_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date_malformed_interval_string_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-static mut date_ce_date_malformed_period_string_exception: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+static date_ce_date: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_immutable: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_interface: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_date_object_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_date_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_date_range_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_date_invalid_timezone_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_date_invalid_operation_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_date_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_date_malformed_string_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_date_malformed_interval_string_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
+static date_ce_date_malformed_period_string_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
 pub unsafe extern "C" fn php_date_get_date_ce() -> *mut zend_class_entry {
-    return date_ce_date;
+    return date_ce_date.get();
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn php_date_get_interface_ce() -> *mut zend_class_entry {
-    return date_ce_interface;
+    return date_ce_interface.get();
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_date_get_timezone_ce() -> *mut zend_class_entry {
@@ -1354,7 +1340,7 @@ static mut date_object_handlers_period: zend_object_handlers = _zend_object_hand
 unsafe fn date_throw_uninitialized_error(mut ce: *mut zend_class_entry) {
     if (*ce).type_0 as ::core::ffi::c_int == ZEND_INTERNAL_CLASS {
         zend_throw_error(
-            date_ce_date_object_error as *mut zend_class_entry,
+            date_ce_date_object_error.get() as *mut zend_class_entry,
             b"Object of type %s has not been correctly initialized by calling parent::__construct() in its constructor\0"
                 as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
@@ -1369,7 +1355,7 @@ unsafe fn date_throw_uninitialized_error(mut ce: *mut zend_class_entry) {
         }
         if (*ce_ptr).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_CLASS {
             zend_throw_error(
-                date_ce_date_object_error as *mut zend_class_entry,
+                date_ce_date_object_error.get() as *mut zend_class_entry,
                 b"Object of type %s not been correctly initialized by calling parent::__construct() in its constructor\0"
                     as *const u8 as *const ::core::ffi::c_char,
                 &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
@@ -1377,7 +1363,7 @@ unsafe fn date_throw_uninitialized_error(mut ce: *mut zend_class_entry) {
             return;
         }
         zend_throw_error(
-            date_ce_date_object_error as *mut zend_class_entry,
+            date_ce_date_object_error.get() as *mut zend_class_entry,
             b"Object of type %s (inheriting %s) has not been correctly initialized by calling parent::__construct() in its constructor\0"
                 as *const u8 as *const ::core::ffi::c_char,
             &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
@@ -1806,7 +1792,7 @@ pub unsafe extern "C" fn get_timezone_info() -> *mut timelib_tzinfo {
     );
     if php_zend_type_core::ptr_is_absent(tzi.is_null()) {
         zend_throw_error(
-            date_ce_date_error as *mut zend_class_entry,
+            date_ce_date_error.get() as *mut zend_class_entry,
             b"Timezone database is corrupt. Please file a bug report as this should never happen\0"
                 as *const u8 as *const ::core::ffi::c_char,
         );
@@ -4472,7 +4458,7 @@ unsafe fn create_date_period_interval(
 ) {
     if php_zend_type_core::ptr_is_present(interval.is_null()) {
         let mut interval_obj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
-        object_init_ex(zv, date_ce_interval);
+        object_init_ex(zv, date_ce_interval.get());
         interval_obj = php_interval_obj_from_obj((*zv).value.obj as *mut zend_object);
         (*interval_obj).diff = timelib_rel_time_clone(interval);
         (*interval_obj).initialized = true;
@@ -4529,7 +4515,7 @@ unsafe fn get_base_date_class(
     mut start_ce: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut tmp: *mut zend_class_entry = start_ce;
-    while tmp != date_ce_date && tmp != date_ce_immutable && php_zend_type_core::ptr_is_present((*tmp).c2rust_unnamed.parent.is_null())
+    while tmp != date_ce_date.get() && tmp != date_ce_immutable.get() && php_zend_type_core::ptr_is_present((*tmp).c2rust_unnamed.parent.is_null())
     {
         tmp = (*tmp).c2rust_unnamed.parent as *mut zend_class_entry;
     }
@@ -4600,7 +4586,7 @@ unsafe fn date_period_it_rewind(mut iter: *mut zend_object_iterator) {
         timelib_time_dtor((*(*iterator).object).current);
     }
     if (*(*iterator).object).start.is_null() {
-        date_throw_uninitialized_error(date_ce_period);
+        date_throw_uninitialized_error(date_ce_period.get());
         return;
     }
     (*(*iterator).object).current = timelib_time_clone((*(*iterator).object).start);
@@ -4739,8 +4725,8 @@ unsafe fn implement_date_interface_handler(
     mut implementor: *mut zend_class_entry,
 ) -> ::core::ffi::c_int {
     if (*implementor).type_0 as ::core::ffi::c_int == ZEND_USER_CLASS
-        && !instanceof_function(implementor, date_ce_date)
-        && !instanceof_function(implementor, date_ce_immutable)
+        && !instanceof_function(implementor, date_ce_date.get())
+        && !instanceof_function(implementor, date_ce_immutable.get())
     {
         zend_error_noreturn(
             E_ERROR,
@@ -4784,20 +4770,20 @@ unsafe fn date_interval_has_property(
     return retval;
 }
 pub unsafe fn date_register_classes() {
-    date_ce_interface = register_class_DateTimeInterface();
-    (*date_ce_interface)
+    date_ce_interface.set(register_class_DateTimeInterface());
+    (*date_ce_interface.get())
         .c2rust_unnamed_0
         .interface_gets_implemented = Some(
         implement_date_interface_handler
            ,
     )
        ;
-    date_ce_date = register_class_DateTime(date_ce_interface);
-    (*date_ce_date).c2rust_unnamed_0.create_object = Some(
+    date_ce_date.set(register_class_DateTime(date_ce_interface.get()));
+    (*date_ce_date.get()).c2rust_unnamed_0.create_object = Some(
         date_object_new_date,
     )
        ;
-    (*date_ce_date).default_object_handlers = &raw mut date_object_handlers_date;
+    (*date_ce_date.get()).default_object_handlers = &raw mut date_object_handlers_date;
     memcpy(
         &raw mut date_object_handlers_date as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -4820,12 +4806,12 @@ pub unsafe fn date_register_classes() {
         date_object_get_gc
            ,
     );
-    date_ce_immutable = register_class_DateTimeImmutable(date_ce_interface);
-    (*date_ce_immutable).c2rust_unnamed_0.create_object = Some(
+    date_ce_immutable.set(register_class_DateTimeImmutable(date_ce_interface.get()));
+    (*date_ce_immutable.get()).c2rust_unnamed_0.create_object = Some(
         date_object_new_date,
     )
        ;
-    (*date_ce_immutable).default_object_handlers = &raw mut date_object_handlers_date;
+    (*date_ce_immutable.get()).default_object_handlers = &raw mut date_object_handlers_date;
     memcpy(
         &raw mut date_object_handlers_immutable as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -4878,12 +4864,12 @@ pub unsafe fn date_register_classes() {
         date_object_compare_timezone
            ,
     );
-    date_ce_interval = register_class_DateInterval();
-    (*date_ce_interval).c2rust_unnamed_0.create_object = Some(
+    date_ce_interval.set(register_class_DateInterval());
+    (*date_ce_interval.get()).c2rust_unnamed_0.create_object = Some(
         date_object_new_interval,
     )
        ;
-    (*date_ce_interval).default_object_handlers = &raw mut date_object_handlers_interval;
+    (*date_ce_interval.get()).default_object_handlers = &raw mut date_object_handlers_interval;
     memcpy(
         &raw mut date_object_handlers_interval as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -4923,13 +4909,13 @@ pub unsafe fn date_register_classes() {
         date_interval_compare_objects
            ,
     );
-    date_ce_period = register_class_DatePeriod(zend_ce_aggregate);
-    (*date_ce_period).c2rust_unnamed_0.create_object = Some(
+    date_ce_period.set(register_class_DatePeriod(zend_ce_aggregate));
+    (*date_ce_period.get()).c2rust_unnamed_0.create_object = Some(
         date_object_new_period,
     )
        ;
-    (*date_ce_period).default_object_handlers = &raw mut date_object_handlers_period;
-    (*date_ce_period).get_iterator = Some(
+    (*date_ce_period.get()).default_object_handlers = &raw mut date_object_handlers_period;
+    (*date_ce_period.get()).get_iterator = Some(
         date_object_period_get_iterator
            ,
     )
@@ -4973,20 +4959,15 @@ pub unsafe fn date_register_classes() {
         date_period_unset_property
            ,
     );
-    date_ce_date_error = register_class_DateError(zend_ce_error);
-    date_ce_date_object_error = register_class_DateObjectError(date_ce_date_error);
-    date_ce_date_range_error = register_class_DateRangeError(date_ce_date_error);
-    date_ce_date_exception = register_class_DateException(zend_ce_exception);
-    date_ce_date_invalid_timezone_exception =
-        register_class_DateInvalidTimeZoneException(date_ce_date_exception);
-    date_ce_date_invalid_operation_exception =
-        register_class_DateInvalidOperationException(date_ce_date_exception);
-    date_ce_date_malformed_string_exception =
-        register_class_DateMalformedStringException(date_ce_date_exception);
-    date_ce_date_malformed_interval_string_exception =
-        register_class_DateMalformedIntervalStringException(date_ce_date_exception);
-    date_ce_date_malformed_period_string_exception =
-        register_class_DateMalformedPeriodStringException(date_ce_date_exception);
+    date_ce_date_error.set(register_class_DateError(zend_ce_error));
+    date_ce_date_object_error.set(register_class_DateObjectError(date_ce_date_error.get()));
+    date_ce_date_range_error.set(register_class_DateRangeError(date_ce_date_error.get()));
+    date_ce_date_exception.set(register_class_DateException(zend_ce_exception));
+    date_ce_date_invalid_timezone_exception.set(register_class_DateInvalidTimeZoneException(date_ce_date_exception.get()));
+    date_ce_date_invalid_operation_exception.set(register_class_DateInvalidOperationException(date_ce_date_exception.get()));
+    date_ce_date_malformed_string_exception.set(register_class_DateMalformedStringException(date_ce_date_exception.get()));
+    date_ce_date_malformed_interval_string_exception.set(register_class_DateMalformedIntervalStringException(date_ce_date_exception.get()));
+    date_ce_date_malformed_period_string_exception.set(register_class_DateMalformedPeriodStringException(date_ce_date_exception.get()));
 }
 unsafe fn date_object_new_date(
     mut class_type: *mut zend_class_entry,
@@ -5039,7 +5020,7 @@ unsafe fn date_object_compare_date(
     o2 = php_date_obj_from_obj((*d2).value.obj as *mut zend_object);
     if php_zend_type_core::ptr_is_absent((*o1).time.is_null()) || php_zend_type_core::ptr_is_absent((*o2).time.is_null()) {
         zend_throw_error(
-            date_ce_date_object_error as *mut zend_class_entry,
+            date_ce_date_object_error.get() as *mut zend_class_entry,
             b"Trying to compare an incomplete DateTime or DateTimeImmutable object\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -5245,7 +5226,7 @@ unsafe fn date_object_compare_timezone(
     o2 = php_timezone_obj_from_obj((*tz2).value.obj as *mut zend_object);
     if !(*o1).initialized || !(*o2).initialized {
         zend_throw_error(
-            date_ce_date_object_error as *mut zend_class_entry,
+            date_ce_date_object_error.get() as *mut zend_class_entry,
             b"Trying to compare uninitialized DateTimeZone objects\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -5253,7 +5234,7 @@ unsafe fn date_object_compare_timezone(
     }
     if (*o1).type_0 != (*o2).type_0 {
         zend_throw_error(
-            date_ce_date_exception as *mut zend_class_entry,
+            date_ce_date_exception.get() as *mut zend_class_entry,
             b"Cannot compare two different kinds of DateTimeZone objects\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
@@ -5826,7 +5807,7 @@ pub unsafe fn php_date_initialize(
     update_errors_warnings(&raw mut err);
     if php_zend_type_core::flags_any_set(flags, PHP_DATE_INIT_CTOR) && php_zend_type_core::ptr_is_present(err.is_null()) && php_zend_type_core::value_is_nonzero((*err).error_count) {
         zend_throw_exception_ex(
-            date_ce_date_malformed_string_exception,
+            date_ce_date_malformed_string_exception.get(),
             0 as zend_long,
             b"Failed to parse time string (%s) at position %d (%c): %s\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5962,7 +5943,7 @@ pub unsafe fn php_date_initialize_from_ts_double(
                     as ::core::ffi::c_double))
     {
         zend_argument_error(
-            date_ce_date_range_error,
+            date_ce_date_range_error.get(),
             1 as uint32_t,
             b"must be a finite number between %ld and %ld.999999, %g given\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -5992,7 +5973,7 @@ pub unsafe fn php_date_initialize_from_ts_double(
             != 0
         {
             zend_argument_error(
-                date_ce_date_range_error,
+                date_ce_date_range_error.get(),
                 1 as uint32_t,
                 b"must be a finite number between %ld and %ld.999999, %g given\0" as *const u8
                     as *const ::core::ffi::c_char,
@@ -6124,7 +6105,7 @@ pub unsafe fn zif_date_create(
         }
         return;
     }
-    php_date_instantiate(date_ce_date, return_value);
+    php_date_instantiate(date_ce_date.get(), return_value);
     if !php_date_initialize(
         php_date_obj_from_obj((*return_value).value.obj as *mut zend_object),
         time_str,
@@ -6254,7 +6235,7 @@ pub unsafe fn zif_date_create_immutable(
         }
         return;
     }
-    php_date_instantiate(date_ce_immutable, return_value);
+    php_date_instantiate(date_ce_immutable.get(), return_value);
     if !php_date_initialize(
         php_date_obj_from_obj((*return_value).value.obj as *mut zend_object),
         time_str,
@@ -6429,7 +6410,7 @@ pub unsafe fn zif_date_create_from_format(
         (if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce as *mut zend_class_entry
         } else {
-            date_ce_date
+            date_ce_date.get()
         }),
     ) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
@@ -6610,7 +6591,7 @@ pub unsafe fn zif_date_create_immutable_from_format(
         (if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce as *mut zend_class_entry
         } else {
-            date_ce_immutable
+            date_ce_immutable.get()
         }),
     ) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
@@ -6929,13 +6910,13 @@ pub unsafe fn zim_DateTime_createFromImmutable(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut datetimeimmutable_object,
-                    date_ce_immutable,
+                    date_ce_immutable.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(date_ce_immutable.is_null()) {
+                    if php_zend_type_core::ptr_is_present(date_ce_immutable.get().is_null()) {
                         _error =
-                            &raw mut (*(*date_ce_immutable).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*date_ce_immutable.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -6971,7 +6952,7 @@ pub unsafe fn zim_DateTime_createFromImmutable(
         (if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce as *mut zend_class_entry
         } else {
-            date_ce_date
+            date_ce_date.get()
         }),
     ) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
@@ -7030,13 +7011,13 @@ pub unsafe fn zim_DateTime_createFromInterface(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut datetimeinterface_object,
-                    date_ce_interface,
+                    date_ce_interface.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(date_ce_interface.is_null()) {
+                    if php_zend_type_core::ptr_is_present(date_ce_interface.get().is_null()) {
                         _error =
-                            &raw mut (*(*date_ce_interface).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*date_ce_interface.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -7072,7 +7053,7 @@ pub unsafe fn zim_DateTime_createFromInterface(
         (if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce as *mut zend_class_entry
         } else {
-            date_ce_date
+            date_ce_date.get()
         }),
     ) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
@@ -7160,7 +7141,7 @@ pub unsafe fn zim_DateTime_createFromTimestamp(
         (if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce as *mut zend_class_entry
         } else {
-            date_ce_date
+            date_ce_date.get()
         }),
     ) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
@@ -7239,12 +7220,12 @@ pub unsafe fn zim_DateTimeImmutable_createFromMutable(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut datetime_object,
-                    date_ce_date,
+                    date_ce_date.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(date_ce_date.is_null()) {
-                        _error = &raw mut (*(*date_ce_date).name).val as *mut ::core::ffi::c_char;
+                    if php_zend_type_core::ptr_is_present(date_ce_date.get().is_null()) {
+                        _error = &raw mut (*(*date_ce_date.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -7278,7 +7259,7 @@ pub unsafe fn zim_DateTimeImmutable_createFromMutable(
         (if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce as *mut zend_class_entry
         } else {
-            date_ce_immutable
+            date_ce_immutable.get()
         }),
     ) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
@@ -7337,13 +7318,13 @@ pub unsafe fn zim_DateTimeImmutable_createFromInterface(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut datetimeinterface_object,
-                    date_ce_interface,
+                    date_ce_interface.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(date_ce_interface.is_null()) {
+                    if php_zend_type_core::ptr_is_present(date_ce_interface.get().is_null()) {
                         _error =
-                            &raw mut (*(*date_ce_interface).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*date_ce_interface.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -7379,7 +7360,7 @@ pub unsafe fn zim_DateTimeImmutable_createFromInterface(
         (if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce as *mut zend_class_entry
         } else {
-            date_ce_immutable
+            date_ce_immutable.get()
         }),
     ) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
@@ -7467,7 +7448,7 @@ pub unsafe fn zim_DateTimeImmutable_createFromTimestamp(
         (if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce as *mut zend_class_entry
         } else {
-            date_ce_immutable
+            date_ce_immutable.get()
         }),
     ) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
@@ -7663,7 +7644,7 @@ pub unsafe fn zim_DateTime___set_state(
         return;
     }
     myht = (*array).value.arr as *mut HashTable;
-    php_date_instantiate(date_ce_date, return_value);
+    php_date_instantiate(date_ce_date.get(), return_value);
     dateobj = php_date_obj_from_obj((*return_value).value.obj as *mut zend_object);
     if !php_date_initialize_from_hash(&raw mut dateobj, myht) {
         zend_throw_error(
@@ -7744,7 +7725,7 @@ pub unsafe fn zim_DateTimeImmutable___set_state(
         return;
     }
     myht = (*array).value.arr as *mut HashTable;
-    php_date_instantiate(date_ce_immutable, return_value);
+    php_date_instantiate(date_ce_immutable.get(), return_value);
     dateobj = php_date_obj_from_obj((*return_value).value.obj as *mut zend_object);
     if !php_date_initialize_from_hash(&raw mut dateobj, myht) {
         zend_throw_error(
@@ -8722,7 +8703,7 @@ pub unsafe fn zif_date_format(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_interface,
+        date_ce_interface.get(),
         &raw mut format,
         &raw mut format_len,
     ) as ::core::ffi::c_int
@@ -8884,7 +8865,7 @@ pub unsafe fn zif_date_modify(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_date,
+        date_ce_date.get(),
         &raw mut modify,
         &raw mut modify_len,
     ) as ::core::ffi::c_int
@@ -8979,7 +8960,7 @@ pub unsafe fn zim_DateTime_modify(
     }
     zend_replace_error_handling(
         EH_THROW,
-        date_ce_date_malformed_string_exception as *mut zend_class_entry,
+        date_ce_date_malformed_string_exception.get() as *mut zend_class_entry,
         &raw mut zeh,
     );
     if !php_date_modify(object, modify, modify_len) {
@@ -9076,7 +9057,7 @@ pub unsafe fn zim_DateTimeImmutable_modify(
     date_clone_immutable(object, &raw mut new_object);
     zend_replace_error_handling(
         EH_THROW,
-        date_ce_date_malformed_string_exception as *mut zend_class_entry,
+        date_ce_date_malformed_string_exception.get() as *mut zend_class_entry,
         &raw mut zeh,
     );
     if !php_date_modify(&raw mut new_object, modify, modify_len) {
@@ -9130,9 +9111,9 @@ pub unsafe fn zif_date_add(
         }),
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_date,
+        date_ce_date.get(),
         &raw mut interval,
-        date_ce_interval,
+        date_ce_interval.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -9199,13 +9180,13 @@ pub unsafe fn zim_DateTimeImmutable_add(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut interval,
-                    date_ce_interval,
+                    date_ce_interval.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(date_ce_interval.is_null()) {
+                    if php_zend_type_core::ptr_is_present(date_ce_interval.get().is_null()) {
                         _error =
-                            &raw mut (*(*date_ce_interval).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*date_ce_interval.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -9286,9 +9267,9 @@ pub unsafe fn zif_date_sub(
         }),
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_date,
+        date_ce_date.get(),
         &raw mut interval,
-        date_ce_interval,
+        date_ce_interval.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -9320,9 +9301,9 @@ pub unsafe fn zim_DateTime_sub(
         }),
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_date,
+        date_ce_date.get(),
         &raw mut interval,
-        date_ce_interval,
+        date_ce_interval.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -9330,7 +9311,7 @@ pub unsafe fn zim_DateTime_sub(
     }
     zend_replace_error_handling(
         EH_THROW,
-        date_ce_date_invalid_operation_exception as *mut zend_class_entry,
+        date_ce_date_invalid_operation_exception.get() as *mut zend_class_entry,
         &raw mut zeh,
     );
     php_date_sub(object, interval, return_value);
@@ -9399,13 +9380,13 @@ pub unsafe fn zim_DateTimeImmutable_sub(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut interval,
-                    date_ce_interval,
+                    date_ce_interval.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(date_ce_interval.is_null()) {
+                    if php_zend_type_core::ptr_is_present(date_ce_interval.get().is_null()) {
                         _error =
-                            &raw mut (*(*date_ce_interval).name).val as *mut ::core::ffi::c_char;
+                            &raw mut (*(*date_ce_interval.get()).name).val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
                         } else {
@@ -9432,7 +9413,7 @@ pub unsafe fn zim_DateTimeImmutable_sub(
     date_clone_immutable(object, &raw mut new_object);
     zend_replace_error_handling(
         EH_THROW,
-        date_ce_date_invalid_operation_exception as *mut zend_class_entry,
+        date_ce_date_invalid_operation_exception.get() as *mut zend_class_entry,
         &raw mut zeh,
     );
     php_date_sub(&raw mut new_object, interval, return_value);
@@ -9480,7 +9461,7 @@ pub unsafe fn zif_date_timezone_get(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_interface,
+        date_ce_interface.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -9543,7 +9524,7 @@ pub unsafe fn zif_date_timezone_set(
         }),
         b"OO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_date,
+        date_ce_date.get(),
         &raw mut timezone_object,
         date_ce_timezone,
     ) as ::core::ffi::c_int
@@ -9664,7 +9645,7 @@ pub unsafe fn zif_date_offset_get(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_interface,
+        date_ce_interface.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -9746,7 +9727,7 @@ pub unsafe fn zif_date_time_set(
         }),
         b"Oll|ll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_date,
+        date_ce_date.get(),
         &raw mut h,
         &raw mut i,
         &raw mut s,
@@ -10000,7 +9981,7 @@ pub unsafe fn zif_date_date_set(
         }),
         b"Olll\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_date,
+        date_ce_date.get(),
         &raw mut y,
         &raw mut m,
         &raw mut d,
@@ -10216,7 +10197,7 @@ pub unsafe fn zif_date_isodate_set(
         }),
         b"Oll|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_date,
+        date_ce_date.get(),
         &raw mut y,
         &raw mut w,
         &raw mut d,
@@ -10420,7 +10401,7 @@ pub unsafe fn zif_date_timestamp_set(
         }),
         b"Ol\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_date,
+        date_ce_date.get(),
         &raw mut timestamp,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -10593,7 +10574,7 @@ pub unsafe fn zim_DateTimeImmutable_setMicrosecond(
     }
     if !crate::date_core::microsecond_valid(us) {
         zend_argument_error(
-            date_ce_date_range_error,
+            date_ce_date_range_error.get(),
             1 as uint32_t,
             b"must be between 0 and 999999, %ld given\0" as *const u8 as *const ::core::ffi::c_char,
             us,
@@ -10685,7 +10666,7 @@ pub unsafe fn zim_DateTime_setMicrosecond(
     }
     if !crate::date_core::microsecond_valid(us) {
         zend_argument_error(
-            date_ce_date_range_error,
+            date_ce_date_range_error.get(),
             1 as uint32_t,
             b"must be between 0 and 999999, %ld given\0" as *const u8 as *const ::core::ffi::c_char,
             us,
@@ -10722,7 +10703,7 @@ pub unsafe fn zif_date_timestamp_get(
         }),
         b"O\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_interface,
+        date_ce_interface.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -10740,7 +10721,7 @@ pub unsafe fn zif_date_timestamp_get(
         timelib_date_to_int((*dateobj).time, &raw mut epoch_does_not_fit_in_zend_long) as zend_long;
     if php_zend_type_core::value_is_nonzero(epoch_does_not_fit_in_zend_long) {
         zend_throw_error(
-            date_ce_date_range_error as *mut zend_class_entry,
+            date_ce_date_range_error.get() as *mut zend_class_entry,
             b"Epoch doesn't fit in a PHP integer\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -10791,9 +10772,9 @@ pub unsafe fn zif_date_diff(
         }),
         b"OO|b\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object1,
-        date_ce_interface,
+        date_ce_interface.get(),
         &raw mut object2,
-        date_ce_interface,
+        date_ce_interface.get(),
         &raw mut absolute,
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -10810,7 +10791,7 @@ pub unsafe fn zif_date_diff(
         date_throw_uninitialized_error((*(*object2).value.obj).ce as *mut zend_class_entry);
         return;
     }
-    php_date_instantiate(date_ce_interval, return_value);
+    php_date_instantiate(date_ce_interval.get(), return_value);
     interval = php_interval_obj_from_obj((*return_value).value.obj as *mut zend_object);
     (*interval).diff = timelib_diff((*dateobj1).time, (*dateobj2).time);
     if absolute {
@@ -11092,7 +11073,7 @@ pub unsafe fn zim_DateTimeZone___construct(
     tzobj = php_timezone_obj_from_obj((*execute_data).This.value.obj as *mut zend_object);
     if !timezone_initialize(tzobj, tz, &raw mut exception_message) {
         zend_throw_exception_ex(
-            date_ce_date_invalid_timezone_exception,
+            date_ce_date_invalid_timezone_exception.get(),
             0 as zend_long,
             b"DateTimeZone::__construct(): %s\0" as *const u8 as *const ::core::ffi::c_char,
             exception_message,
@@ -11650,7 +11631,7 @@ pub unsafe fn zif_timezone_offset_get(
         &raw mut object,
         date_ce_timezone,
         &raw mut dateobject,
-        date_ce_interface,
+        date_ce_interface.get(),
     ) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -12373,7 +12354,7 @@ unsafe fn date_interval_initialize(
     );
     if (*errors).error_count > 0 as ::core::ffi::c_int {
         zend_throw_exception_ex(
-            date_ce_date_malformed_interval_string_exception,
+            date_ce_date_malformed_interval_string_exception.get(),
             0 as zend_long,
             b"Unknown or bad format (%s)\0" as *const u8 as *const ::core::ffi::c_char,
             format,
@@ -12392,7 +12373,7 @@ unsafe fn date_interval_initialize(
         retval = true_0 != 0;
     } else {
         zend_throw_exception_ex(
-            date_ce_date_malformed_interval_string_exception,
+            date_ce_date_malformed_interval_string_exception.get(),
             0 as zend_long,
             b"Failed to parse interval (%s)\0" as *const u8 as *const ::core::ffi::c_char,
             format,
@@ -13075,7 +13056,7 @@ pub unsafe fn zim_DateInterval___set_state(
         }
         return;
     }
-    php_date_instantiate(date_ce_interval, return_value);
+    php_date_instantiate(date_ce_interval.get(), return_value);
     intobj = php_interval_obj_from_obj((*return_value).value.obj as *mut zend_object);
     php_date_interval_initialize_from_hash(&raw mut return_value, &raw mut intobj, myht);
 }
@@ -13348,7 +13329,7 @@ unsafe fn date_interval_instantiate_from_time(
     mut time_str: *mut zend_string,
 ) {
     let mut diobj: *mut php_interval_obj = ::core::ptr::null_mut::<php_interval_obj>();
-    php_date_instantiate(date_ce_interval, return_value);
+    php_date_instantiate(date_ce_interval.get(), return_value);
     diobj = php_interval_obj_from_obj((*return_value).value.obj as *mut zend_object);
     (*diobj).diff = timelib_rel_time_clone(&raw mut (*time_0).relative);
     (*diobj).initialized = true;
@@ -13569,7 +13550,7 @@ pub unsafe fn zim_DateInterval_createFromDateString(
     );
     if (*err).error_count > 0 as ::core::ffi::c_int {
         zend_throw_error(
-            date_ce_date_malformed_interval_string_exception as *mut zend_class_entry,
+            date_ce_date_malformed_interval_string_exception.get() as *mut zend_class_entry,
             b"Unknown or bad format (%s) at position %d (%c): %s\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*time_str).val as *mut ::core::ffi::c_char,
@@ -13597,7 +13578,7 @@ pub unsafe fn zim_DateInterval_createFromDateString(
         );
     } else if php_zend_type_core::value_is_nonzero((*time_0).have_date) || php_zend_type_core::value_is_nonzero((*time_0).have_time) || php_zend_type_core::value_is_nonzero((*time_0).have_zone) {
         zend_throw_error(
-            date_ce_date_malformed_interval_string_exception as *mut zend_class_entry,
+            date_ce_date_malformed_interval_string_exception.get() as *mut zend_class_entry,
             b"String '%s' contains non-relative elements\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*time_str).val as *mut ::core::ffi::c_char,
@@ -13830,7 +13811,7 @@ pub unsafe fn zif_date_interval_format(
         }),
         b"Os\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut object,
-        date_ce_interval,
+        date_ce_interval.get(),
         &raw mut format,
         &raw mut format_len,
     ) as ::core::ffi::c_int
@@ -13880,7 +13861,7 @@ unsafe fn date_period_initialize(
     if (*errors).error_count > 0 as ::core::ffi::c_int {
         retval = false_0 != 0;
         zend_throw_exception_ex(
-            date_ce_date_malformed_period_string_exception,
+            date_ce_date_malformed_period_string_exception.get(),
             0 as zend_long,
             b"Unknown or bad format (%s)\0" as *const u8 as *const ::core::ffi::c_char,
             format,
@@ -13924,7 +13905,7 @@ unsafe fn date_period_init_iso8601_string(
     if php_zend_type_core::ptr_is_absent((*dpobj).start.is_null()) {
         let mut func: *mut zend_string = get_active_function_or_method_name();
         zend_throw_exception_ex(
-            date_ce_date_malformed_period_string_exception,
+            date_ce_date_malformed_period_string_exception.get(),
             0 as zend_long,
             b"%s(): ISO interval must contain a start date, \"%s\" given\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -13937,7 +13918,7 @@ unsafe fn date_period_init_iso8601_string(
     if php_zend_type_core::ptr_is_absent((*dpobj).interval.is_null()) {
         let mut func_0: *mut zend_string = get_active_function_or_method_name();
         zend_throw_exception_ex(
-            date_ce_date_malformed_period_string_exception,
+            date_ce_date_malformed_period_string_exception.get(),
             0 as zend_long,
             b"%s(): ISO interval must contain an interval, \"%s\" given\0" as *const u8
                 as *const ::core::ffi::c_char,
@@ -13950,7 +13931,7 @@ unsafe fn date_period_init_iso8601_string(
     if php_zend_type_core::ptr_is_absent((*dpobj).end.is_null()) && *recurrences == 0 as zend_long {
         let mut func_1: *mut zend_string = get_active_function_or_method_name();
         zend_throw_exception_ex(
-            date_ce_date_malformed_period_string_exception,
+            date_ce_date_malformed_period_string_exception.get(),
             0 as zend_long,
             b"%s(): ISO interval must contain an end date or a recurrence count, \"%s\" given\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -13983,7 +13964,7 @@ unsafe fn date_period_init_finish(
     if period == Err(crate::date_core::PeriodError::Count) {
         let mut func: *mut zend_string = get_active_function_or_method_name();
         zend_throw_exception_ex(
-            date_ce_date_malformed_period_string_exception,
+            date_ce_date_malformed_period_string_exception.get(),
             0 as zend_long,
             b"%s(): Recurrence count must be greater or equal to 1 and lower than %ld\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -14008,7 +13989,7 @@ unsafe fn date_period_init_finish(
     if matches!(period, Err(crate::date_core::PeriodError::CountWithOptions(..))) {
         let mut func_0: *mut zend_string = get_active_function_or_method_name();
         zend_throw_exception_ex(
-            date_ce_date_malformed_string_exception,
+            date_ce_date_malformed_string_exception.get(),
             0 as zend_long,
             b"%s(): Recurrence count must be greater or equal to 1 and lower than %ld (including options)\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -14136,7 +14117,7 @@ pub unsafe fn zim_DatePeriod_createFromISO8601String(
         (if php_zend_type_core::ptr_is_present((*execute_data).This.value.ce.is_null()) {
             (*execute_data).This.value.ce as *mut zend_class_entry
         } else {
-            date_ce_period
+            date_ce_period.get()
         }),
     ) as ::core::ffi::c_int
         != SUCCESS as ::core::ffi::c_int
@@ -14147,7 +14128,7 @@ pub unsafe fn zim_DatePeriod_createFromISO8601String(
     (*dpobj).current = ::core::ptr::null_mut::<timelib_time>();
     if !date_period_init_iso8601_string(
         dpobj,
-        date_ce_immutable,
+        date_ce_immutable.get(),
         isostr,
         isostr_len,
         &raw mut recurrences,
@@ -14196,9 +14177,9 @@ pub unsafe fn zim_DatePeriod___construct(
         (*execute_data).This.u2.num_args,
         b"OOl|l\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut start,
-        date_ce_interface,
+        date_ce_interface.get(),
         &raw mut interval,
-        date_ce_interval,
+        date_ce_interval.get(),
         &raw mut recurrences,
         &raw mut options,
     ) as ::core::ffi::c_int
@@ -14209,11 +14190,11 @@ pub unsafe fn zim_DatePeriod___construct(
             (*execute_data).This.u2.num_args,
             b"OOO|l\0" as *const u8 as *const ::core::ffi::c_char,
             &raw mut start,
-            date_ce_interface,
+            date_ce_interface.get(),
             &raw mut interval,
-            date_ce_interval,
+            date_ce_interval.get(),
             &raw mut end,
-            date_ce_interface,
+            date_ce_interface.get(),
             &raw mut options,
         ) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int
@@ -14249,7 +14230,7 @@ pub unsafe fn zim_DatePeriod___construct(
         }
         if !date_period_init_iso8601_string(
             dpobj,
-            date_ce_date,
+            date_ce_date.get(),
             isostr,
             isostr_len,
             &raw mut recurrences,
@@ -14261,7 +14242,7 @@ pub unsafe fn zim_DatePeriod___construct(
             .time
             .is_null()
         {
-            date_throw_uninitialized_error(date_ce_interface);
+            date_throw_uninitialized_error(date_ce_interface.get());
             return;
         }
         if php_zend_type_core::ptr_is_present(end.is_null()) {
@@ -14269,7 +14250,7 @@ pub unsafe fn zim_DatePeriod___construct(
                 .time
                 .is_null()
             {
-                date_throw_uninitialized_error(date_ce_interface);
+                date_throw_uninitialized_error(date_ce_interface.get());
                 return;
             }
         }
@@ -14387,7 +14368,7 @@ pub unsafe fn zim_DatePeriod_getDateInterval(
         );
         return;
     }
-    php_date_instantiate(date_ce_interval, return_value);
+    php_date_instantiate(date_ce_interval.get(), return_value);
     diobj = php_interval_obj_from_obj((*return_value).value.obj as *mut zend_object);
     (*diobj).diff = timelib_rel_time_clone((*dpobj).interval);
     (*diobj).initialized = true;
@@ -15883,7 +15864,7 @@ unsafe fn php_date_period_initialize_from_hash(
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(ht_entry.is_null()) {
         if zval_get_type(ht_entry) as ::core::ffi::c_int == IS_OBJECT
-            && instanceof_function((*(*ht_entry).value.obj).ce, date_ce_interface)
+            && instanceof_function((*(*ht_entry).value.obj).ce, date_ce_interface.get())
                 as ::core::ffi::c_int
                 != 0
         {
@@ -15910,7 +15891,7 @@ unsafe fn php_date_period_initialize_from_hash(
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(ht_entry.is_null()) {
         if zval_get_type(ht_entry) as ::core::ffi::c_int == IS_OBJECT
-            && instanceof_function((*(*ht_entry).value.obj).ce, date_ce_interface)
+            && instanceof_function((*(*ht_entry).value.obj).ce, date_ce_interface.get())
                 as ::core::ffi::c_int
                 != 0
         {
@@ -15936,7 +15917,7 @@ unsafe fn php_date_period_initialize_from_hash(
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(ht_entry.is_null()) {
         if zval_get_type(ht_entry) as ::core::ffi::c_int == IS_OBJECT
-            && instanceof_function((*(*ht_entry).value.obj).ce, date_ce_interface)
+            && instanceof_function((*(*ht_entry).value.obj).ce, date_ce_interface.get())
                 as ::core::ffi::c_int
                 != 0
         {
@@ -15962,7 +15943,7 @@ unsafe fn php_date_period_initialize_from_hash(
     ) as *mut zval;
     if php_zend_type_core::ptr_is_present(ht_entry.is_null()) {
         if zval_get_type(ht_entry) as ::core::ffi::c_int == IS_OBJECT
-            && (*(*ht_entry).value.obj).ce == date_ce_interval
+            && (*(*ht_entry).value.obj).ce == date_ce_interval.get()
         {
             let mut interval_obj: *mut php_interval_obj =
                 ::core::ptr::null_mut::<php_interval_obj>();
@@ -16092,7 +16073,7 @@ pub unsafe fn zim_DatePeriod___set_state(
         }
         return;
     }
-    object_init_ex(return_value, date_ce_period);
+    object_init_ex(return_value, date_ce_period.get());
     period_obj = php_period_obj_from_obj((*return_value).value.obj as *mut zend_object);
     if !php_date_period_initialize_from_hash(period_obj, myht) {
         zend_throw_error(

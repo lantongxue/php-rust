@@ -3136,9 +3136,9 @@ pub unsafe fn zim_DOMNode_cloneNode(
             let mut ce: *mut zend_class_entry = if (*n).type_0 as ::core::ffi::c_uint
                 == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
             {
-                dom_xml_document_class_entry
+                dom_xml_document_class_entry.get()
             } else {
-                dom_html_document_class_entry
+                dom_html_document_class_entry.get()
             };
             new_intern = php_dom_instantiate_object_helper(
                 return_value,
@@ -5149,7 +5149,7 @@ pub unsafe fn zim_DOMNode_contains(
     if (!instanceof_function((*(*other).value.obj).ce, dom_node_class_entry)
         && !instanceof_function(
             (*(*other).value.obj).ce,
-            dom_namespace_node_class_entry,
+            dom_namespace_node_class_entry.get(),
         ))
     {
         zend_argument_type_error(
@@ -5743,17 +5743,17 @@ use php_dom_helpers::dom_get_node_ce;
 #[inline(always)]
 unsafe fn dom_get_namednodemap_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_namednodemap_class_entry
+        dom_modern_namednodemap_class_entry.get()
     } else {
-        dom_namednodemap_class_entry
+        dom_namednodemap_class_entry.get()
     };
 }
 #[inline(always)]
 pub(crate) unsafe fn dom_get_nodelist_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_nodelist_class_entry
+        dom_modern_nodelist_class_entry.get()
     } else {
-        dom_nodelist_class_entry
+        dom_nodelist_class_entry.get()
     };
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

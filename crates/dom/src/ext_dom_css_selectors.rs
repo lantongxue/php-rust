@@ -1030,7 +1030,7 @@ pub unsafe fn dom_parent_node_query_selector_all(
         zend_array_destroy(list);
         return;
     } else {
-        object_init_ex(return_value, dom_modern_nodelist_class_entry);
+        object_init_ex(return_value, dom_modern_nodelist_class_entry.get());
         let mut ret_obj: *mut dom_object = php_dom_obj_from_obj(
             (*return_value).value.obj as *mut zend_object,
         );

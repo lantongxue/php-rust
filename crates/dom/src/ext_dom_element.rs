@@ -936,7 +936,7 @@ pub unsafe fn dom_element_class_list_read(
 ) -> zend_result {
     let mut cached_token_list: *mut zval = dom_element_class_list_zval(obj);
     if zval_get_type(cached_token_list) as ::core::ffi::c_int == IS_UNDEF {
-        object_init_ex(cached_token_list, dom_token_list_class_entry);
+        object_init_ex(cached_token_list, dom_token_list_class_entry.get());
         let mut intern: *mut dom_token_list_object = php_dom_token_list_from_obj(&mut *((*cached_token_list).value.obj as *mut zend_object));
         dom_token_list_ctor(intern, obj);
     }
@@ -2221,7 +2221,7 @@ pub unsafe fn zim_DOMElement_removeAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    dom_element_remove_attribute_node(execute_data, return_value, dom_attr_class_entry);
+    dom_element_remove_attribute_node(execute_data, return_value, dom_attr_class_entry.get());
 }
 pub unsafe fn zim_Dom_Element_removeAttributeNode(
     mut execute_data: *mut zend_execute_data,
@@ -2230,7 +2230,7 @@ pub unsafe fn zim_Dom_Element_removeAttributeNode(
     dom_element_remove_attribute_node(
         execute_data,
         return_value,
-        dom_modern_attr_class_entry,
+        dom_modern_attr_class_entry.get(),
     );
 }
 unsafe fn dom_element_get_elements_by_tag_name(
@@ -2283,7 +2283,7 @@ pub unsafe fn zim_DOMElement_getElementsByTagName(
     dom_element_get_elements_by_tag_name(
         execute_data,
         return_value,
-        dom_nodelist_class_entry,
+        dom_nodelist_class_entry.get(),
     );
 }
 pub unsafe fn zim_Dom_Element_getElementsByTagName(
@@ -2293,7 +2293,7 @@ pub unsafe fn zim_Dom_Element_getElementsByTagName(
     dom_element_get_elements_by_tag_name(
         execute_data,
         return_value,
-        dom_html_collection_class_entry,
+        dom_html_collection_class_entry.get(),
     );
 }
 pub unsafe fn zim_Dom_Element_getElementsByClassName(
@@ -2327,7 +2327,7 @@ pub unsafe fn zim_Dom_Element_getElementsByClassName(
         );
         return;
     }
-    object_init_ex(return_value, dom_html_collection_class_entry);
+    object_init_ex(return_value, dom_html_collection_class_entry.get());
     namednode = php_dom_obj_from_obj((*return_value).value.obj as *mut zend_object);
     let mut token_set: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     token_set = (if false {
@@ -3171,7 +3171,7 @@ pub unsafe fn zim_DOMElement_getElementsByTagNameNS(
     dom_element_get_elements_by_tag_name_ns(
         execute_data,
         return_value,
-        dom_nodelist_class_entry,
+        dom_nodelist_class_entry.get(),
     );
 }
 pub unsafe fn zim_Dom_Element_getElementsByTagNameNS(
@@ -3181,7 +3181,7 @@ pub unsafe fn zim_Dom_Element_getElementsByTagNameNS(
     dom_element_get_elements_by_tag_name_ns(
         execute_data,
         return_value,
-        dom_html_collection_class_entry,
+        dom_html_collection_class_entry.get(),
     );
 }
 pub unsafe fn zim_DOMElement_hasAttribute(
@@ -3480,7 +3480,7 @@ pub unsafe fn zim_DOMElement_setIdAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    dom_element_set_id_attribute_node(execute_data, return_value, dom_attr_class_entry);
+    dom_element_set_id_attribute_node(execute_data, return_value, dom_attr_class_entry.get());
 }
 pub unsafe fn zim_Dom_Element_setIdAttributeNode(
     mut execute_data: *mut zend_execute_data,
@@ -3489,7 +3489,7 @@ pub unsafe fn zim_Dom_Element_setIdAttributeNode(
     dom_element_set_id_attribute_node(
         execute_data,
         return_value,
-        dom_modern_attr_class_entry,
+        dom_modern_attr_class_entry.get(),
     );
 }
 pub unsafe fn zim_DOMElement_remove(
@@ -4167,7 +4167,7 @@ pub unsafe fn zim_DOMElement_insertAdjacentElement(
         b"SO\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut where_0,
         &raw mut element_zval,
-        dom_element_class_entry,
+        dom_element_class_entry.get(),
     ) as ::core::ffi::c_int != SUCCESS as ::core::ffi::c_int
     {
         return;
@@ -4231,12 +4231,12 @@ pub unsafe fn zim_Dom_Element_insertAdjacentElement(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut where_zv,
-                    dom_adjacent_position_class_entry,
+                    dom_adjacent_position_class_entry.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(dom_adjacent_position_class_entry.is_null()) {
-                        _error = &raw mut (*(*dom_adjacent_position_class_entry).name)
+                    if php_zend_type_core::ptr_is_present(dom_adjacent_position_class_entry.get().is_null()) {
+                        _error = &raw mut (*(*dom_adjacent_position_class_entry.get()).name)
                             .val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4271,12 +4271,12 @@ pub unsafe fn zim_Dom_Element_insertAdjacentElement(
                             if !zend_parse_arg_object(
                                 _arg,
                                 &raw mut element_zval,
-                                dom_modern_element_class_entry,
+                                dom_modern_element_class_entry.get(),
                                 false,
                             )
                             {
-                                if php_zend_type_core::ptr_is_present(dom_modern_element_class_entry.is_null()) {
-                                    _error = &raw mut (*(*dom_modern_element_class_entry).name)
+                                if php_zend_type_core::ptr_is_present(dom_modern_element_class_entry.get().is_null()) {
+                                    _error = &raw mut (*(*dom_modern_element_class_entry.get()).name)
                                         .val as *mut ::core::ffi::c_char;
                                     _error_code = if false {
                                         ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4429,12 +4429,12 @@ pub unsafe fn zim_Dom_Element_insertAdjacentText(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut where_zv,
-                    dom_adjacent_position_class_entry,
+                    dom_adjacent_position_class_entry.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(dom_adjacent_position_class_entry.is_null()) {
-                        _error = &raw mut (*(*dom_adjacent_position_class_entry).name)
+                    if php_zend_type_core::ptr_is_present(dom_adjacent_position_class_entry.get().is_null()) {
+                        _error = &raw mut (*(*dom_adjacent_position_class_entry.get()).name)
                             .val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -4557,12 +4557,12 @@ pub unsafe fn zim_Dom_Element_insertAdjacentHTML(
                 if !zend_parse_arg_object(
                     _arg,
                     &raw mut where_zv,
-                    dom_adjacent_position_class_entry,
+                    dom_adjacent_position_class_entry.get(),
                     false,
                 )
                 {
-                    if php_zend_type_core::ptr_is_present(dom_adjacent_position_class_entry.is_null()) {
-                        _error = &raw mut (*(*dom_adjacent_position_class_entry).name)
+                    if php_zend_type_core::ptr_is_present(dom_adjacent_position_class_entry.get().is_null()) {
+                        _error = &raw mut (*(*dom_adjacent_position_class_entry.get()).name)
                             .val as *mut ::core::ffi::c_char;
                         _error_code = if false {
                             ZPP_ERROR_WRONG_CLASS_OR_NULL
@@ -5318,7 +5318,7 @@ unsafe fn dom_element_get_in_scope_namespace_info(
                     u1: C2RustUnnamed_0 { type_info: 0 },
                     u2: C2RustUnnamed { next: 0 },
                 };
-                object_init_ex(&raw mut zv_0, dom_namespace_info_class_entry);
+                object_init_ex(&raw mut zv_0, dom_namespace_info_class_entry.get());
                 let mut obj: *mut zend_object = zv_0.value.obj as *mut zend_object;
                 if php_zend_type_core::value_is_nonzero((*prefix_0).len) {
                     let mut __z: *mut zval = (&raw mut (*obj).properties_table
@@ -5735,9 +5735,9 @@ pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] =
 #[inline(always)]
 pub(crate) unsafe fn dom_get_attr_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
-        dom_modern_attr_class_entry
+        dom_modern_attr_class_entry.get()
     } else {
-        dom_attr_class_entry
+        dom_attr_class_entry.get()
     };
 }
 use php_dom_helpers::dom_minimum_modification_nr_since_parsing;

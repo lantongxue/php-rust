@@ -324,7 +324,7 @@ pub unsafe fn dom_parent_node_children_read(
 ) -> zend_result {
     let mut cached_children: *mut zval = dom_parent_node_children(obj);
     if zval_get_type(cached_children) as ::core::ffi::c_int == IS_UNDEF {
-        object_init_ex(cached_children, dom_html_collection_class_entry);
+        object_init_ex(cached_children, dom_html_collection_class_entry.get());
         php_dom_create_obj_map(
             obj,
             php_dom_obj_from_obj((*cached_children).value.obj as *mut zend_object),

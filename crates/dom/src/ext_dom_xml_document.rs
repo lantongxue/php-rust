@@ -605,7 +605,7 @@ pub unsafe fn zim_Dom_XMLDocument_createEmpty(
         (*lxml_doc).encoding = xmlStrdup(encoding as *const xmlChar);
         intern = php_dom_instantiate_object_helper(
             return_value,
-            dom_xml_document_class_entry,
+            dom_xml_document_class_entry.get(),
             lxml_doc as xmlNodePtr,
             ::core::ptr::null_mut::<dom_object>(),
         );
@@ -765,7 +765,7 @@ unsafe fn load_from_helper(
     }
     let mut intern: *mut dom_object = php_dom_instantiate_object_helper(
         return_value,
-        dom_xml_document_class_entry,
+        dom_xml_document_class_entry.get(),
         lxml_doc as xmlNodePtr,
         ::core::ptr::null_mut::<dom_object>(),
     );

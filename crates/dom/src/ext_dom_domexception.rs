@@ -187,7 +187,7 @@ pub unsafe fn php_dom_throw_error_with_message(
 ) {
     if strict_error {
         zend_throw_exception(
-            dom_domexception_class_entry,
+            dom_domexception_class_entry.get(),
             error_message,
             error_code as zend_long,
         );

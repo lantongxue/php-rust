@@ -6554,9 +6554,9 @@ pub unsafe fn zif_bcscale(
     (*__z_0).value.lval = old_scale;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-static mut bcmath_number_ce: *mut zend_class_entry = ::core::ptr::null::<
+static bcmath_number_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
->() as *mut zend_class_entry;
+>() as *mut zend_class_entry);
 static mut bcmath_number_obj_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -6634,7 +6634,7 @@ unsafe fn bcmath_number_free(mut obj: *mut zend_object) {
 unsafe fn bcmath_number_clone(mut obj: *mut zend_object) -> *mut zend_object {
     let mut original: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(obj);
     let mut clone: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(
-        bcmath_number_create(bcmath_number_ce),
+        bcmath_number_create(bcmath_number_ce.get()),
     );
     (*clone).num = bc_copy_num((*original).num);
     if php_zend_type_core::ptr_is_present((*original).value.is_null()) {
@@ -6830,12 +6830,12 @@ unsafe fn bcmath_number_cast_object(
     return zend_std_cast_object_tostring(obj, ret as *mut zval, type_0);
 }
 unsafe fn bcmath_number_register_class() {
-    bcmath_number_ce = register_class_BcMath_Number(zend_ce_stringable);
-    (*bcmath_number_ce).c2rust_unnamed_0.create_object = Some(
+    bcmath_number_ce.set(register_class_BcMath_Number(zend_ce_stringable));
+    (*bcmath_number_ce.get()).c2rust_unnamed_0.create_object = Some(
         bcmath_number_create
            ,
     );
-    (*bcmath_number_ce).default_object_handlers = &raw mut bcmath_number_obj_handlers;
+    (*bcmath_number_ce.get()).default_object_handlers = &raw mut bcmath_number_obj_handlers;
     memcpy(
         &raw mut bcmath_number_obj_handlers as *mut ::core::ffi::c_void,
         &raw const std_object_handlers as *const ::core::ffi::c_void,
@@ -7139,7 +7139,7 @@ unsafe fn bcmath_number_new_obj(
     mut scale: size_t,
 ) -> *mut bcmath_number_obj_t {
     let mut intern: *mut bcmath_number_obj_t = get_bcmath_number_from_obj(
-        bcmath_number_create(bcmath_number_ce),
+        bcmath_number_create(bcmath_number_ce.get()),
     );
     (*intern).num = ret;
     (*intern).scale = scale;
@@ -7152,7 +7152,7 @@ unsafe fn bcmath_number_parse_num(
     mut lval: *mut zend_long,
 ) -> zend_result {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT
-        && instanceof_function((*(*zv).value.obj).ce, bcmath_number_ce)
+        && instanceof_function((*(*zv).value.obj).ce, bcmath_number_ce.get())
             as ::core::ffi::c_int != 0
     {
         *obj = (*zv).value.obj as *mut zend_object;
@@ -7584,7 +7584,7 @@ pub unsafe fn zim_BcMath_Number___construct(
     );
     if php_zend_type_core::ptr_is_present((*intern).num.is_null()) {
         zend_readonly_property_modification_error_ex(
-            &raw mut (*(*bcmath_number_ce).name).val as *mut ::core::ffi::c_char,
+            &raw mut (*(*bcmath_number_ce.get()).name).val as *mut ::core::ffi::c_char,
             b"value\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
@@ -7671,7 +7671,7 @@ unsafe fn bcmath_number_calc_method(
                 if !(zend_parse_arg_obj(
                     _arg,
                     &raw mut num_obj,
-                    bcmath_number_ce,
+                    bcmath_number_ce.get(),
                     false,
                 ) as ::core::ffi::c_int != 0
                     || zend_parse_arg_str_or_long(
@@ -7688,7 +7688,7 @@ unsafe fn bcmath_number_calc_method(
                         _i,
                         b"must be of type int, string, or %s, %s given\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        &raw mut (*(*bcmath_number_ce).name).val
+                        &raw mut (*(*bcmath_number_ce.get()).name).val
                             as *mut ::core::ffi::c_char,
                         zend_zval_value_name(_arg),
                     );
@@ -7981,7 +7981,7 @@ pub unsafe fn zim_BcMath_Number_divmod(
                 if !(zend_parse_arg_obj(
                     _arg,
                     &raw mut num_obj,
-                    bcmath_number_ce,
+                    bcmath_number_ce.get(),
                     false,
                 ) as ::core::ffi::c_int != 0
                     || zend_parse_arg_str_or_long(
@@ -7998,7 +7998,7 @@ pub unsafe fn zim_BcMath_Number_divmod(
                         _i,
                         b"must be of type int, string, or %s, %s given\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        &raw mut (*(*bcmath_number_ce).name).val
+                        &raw mut (*(*bcmath_number_ce.get()).name).val
                             as *mut ::core::ffi::c_char,
                         zend_zval_value_name(_arg),
                     );
@@ -8187,7 +8187,7 @@ pub unsafe fn zim_BcMath_Number_powmod(
                 if !(zend_parse_arg_obj(
                     _arg,
                     &raw mut exponent_obj,
-                    bcmath_number_ce,
+                    bcmath_number_ce.get(),
                     false,
                 ) as ::core::ffi::c_int != 0
                     || zend_parse_arg_str_or_long(
@@ -8204,7 +8204,7 @@ pub unsafe fn zim_BcMath_Number_powmod(
                         _i,
                         b"must be of type int, string, or %s, %s given\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        &raw mut (*(*bcmath_number_ce).name).val
+                        &raw mut (*(*bcmath_number_ce.get()).name).val
                             as *mut ::core::ffi::c_char,
                         zend_zval_value_name(_arg),
                     );
@@ -8229,7 +8229,7 @@ pub unsafe fn zim_BcMath_Number_powmod(
                             if !(zend_parse_arg_obj(
                                 _arg,
                                 &raw mut modulus_obj,
-                                bcmath_number_ce,
+                                bcmath_number_ce.get(),
                                 false,
                             ) as ::core::ffi::c_int != 0
                                 || zend_parse_arg_str_or_long(
@@ -8246,7 +8246,7 @@ pub unsafe fn zim_BcMath_Number_powmod(
                                     _i,
                                     b"must be of type int, string, or %s, %s given\0"
                                         as *const u8 as *const ::core::ffi::c_char,
-                                    &raw mut (*(*bcmath_number_ce).name).val
+                                    &raw mut (*(*bcmath_number_ce.get()).name).val
                                         as *mut ::core::ffi::c_char,
                                     zend_zval_value_name(_arg),
                                 );
@@ -8592,7 +8592,7 @@ pub unsafe fn zim_BcMath_Number_compare(
                 if !(zend_parse_arg_obj(
                     _arg,
                     &raw mut num_obj,
-                    bcmath_number_ce,
+                    bcmath_number_ce.get(),
                     false,
                 ) as ::core::ffi::c_int != 0
                     || zend_parse_arg_str_or_long(
@@ -8609,7 +8609,7 @@ pub unsafe fn zim_BcMath_Number_compare(
                         _i,
                         b"must be of type int, string, or %s, %s given\0" as *const u8
                             as *const ::core::ffi::c_char,
-                        &raw mut (*(*bcmath_number_ce).name).val
+                        &raw mut (*(*bcmath_number_ce.get()).name).val
                             as *mut ::core::ffi::c_char,
                         zend_zval_value_name(_arg),
                     );
@@ -9048,7 +9048,7 @@ pub unsafe fn zim_BcMath_Number___unserialize(
         intern = get_bcmath_number_from_zval(&raw mut (*execute_data).This);
         if php_zend_type_core::ptr_is_present((*intern).num.is_null()) {
             zend_readonly_property_modification_error_ex(
-                &raw mut (*(*bcmath_number_ce).name).val as *mut ::core::ffi::c_char,
+                &raw mut (*(*bcmath_number_ce.get()).name).val as *mut ::core::ffi::c_char,
                 b"value\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return;
@@ -9071,7 +9071,7 @@ pub unsafe fn zim_BcMath_Number___unserialize(
         0 as zend_long,
         b"Invalid serialization data for %s object\0" as *const u8
             as *const ::core::ffi::c_char,
-        &raw mut (*(*bcmath_number_ce).name).val as *mut ::core::ffi::c_char,
+        &raw mut (*(*bcmath_number_ce.get()).name).val as *mut ::core::ffi::c_char,
     );
 }
 use php_zend_helpers::bc_copy_num;
