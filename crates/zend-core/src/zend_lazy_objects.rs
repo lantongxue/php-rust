@@ -542,13 +542,11 @@ pub fn zend_class_can_be_lazy(mut ce: *const zend_class_entry) -> bool {
     }
 }
 fn zlo_hash_remove_dyn_props_func(mut pDest: *mut zval) -> ::core::ffi::c_int {
-    unsafe {
     if zval_get_type(pDest) as ::core::ffi::c_int == IS_INDIRECT {
         return ZEND_HASH_APPLY_STOP;
     }
     return ZEND_HASH_APPLY_REMOVE;
     }
-}
 fn zlo_is_iterating(mut object: *mut zend_object) -> bool {
     unsafe {
     if crate::zend_type_core::ptr_is_present((*object).properties.is_null())

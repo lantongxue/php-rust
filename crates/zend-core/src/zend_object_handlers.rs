@@ -651,10 +651,8 @@ use php_zend_helpers::zend_lazy_object_must_init;
 
 #[inline]
 fn zend_lazy_object_initialize_on_serialize(mut obj: *const zend_object) -> bool {
-    unsafe {
     return crate::zend_type_core::flags_are_clear(zend_lazy_object_get_flags(obj) as ::core::ffi::c_int, ZEND_LAZY_OBJECT_SKIP_INITIALIZATION_ON_SERIALIZE);
     }
-}
 pub const ZEND_ASSIGN_OBJ: ::core::ffi::c_int = 24 as ::core::ffi::c_int;
 pub const ZEND_FETCH_OBJ_R: ::core::ffi::c_int = 82 as ::core::ffi::c_int;
 pub const ZEND_PARSE_PARAMS_QUIET: ::core::ffi::c_int =
@@ -840,10 +838,8 @@ pub fn zend_std_build_object_properties_array(
     }
 }
 pub fn zend_std_get_properties(mut zobj: *mut zend_object) -> *mut HashTable {
-    unsafe {
     return zend_std_get_properties_ex(zobj);
     }
-}
 pub fn zend_get_properties_no_lazy_init(
     mut zobj: *mut zend_object,
 ) -> *mut HashTable {
@@ -1103,14 +1099,12 @@ fn is_protected_compatible_scope(
     mut ce: *const zend_class_entry,
     mut scope: *const zend_class_entry,
 ) -> ::core::ffi::c_int {
-    unsafe {
     return (crate::zend_type_core::ptr_is_present(scope.is_null())
         && (ce == scope
             || crate::zend_type_core::value_is_nonzero(is_derived_class(ce, scope) as ::core::ffi::c_int)
             || crate::zend_type_core::value_is_nonzero(is_derived_class(scope, ce) as ::core::ffi::c_int)))
         as ::core::ffi::c_int;
     }
-}
 #[inline(never)]
 fn zend_get_parent_private_property(
     mut scope: *const zend_class_entry,

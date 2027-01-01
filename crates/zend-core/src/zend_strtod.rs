@@ -292,12 +292,10 @@ pub const Big1: ::core::ffi::c_uint = 0xffffffff as ::core::ffi::c_uint;
 pub const FFFFFFFF: ::core::ffi::c_ulong = 0xffffffff as ::core::ffi::c_ulong;
 pub const Kmax: ::core::ffi::c_int = ZEND_STRTOD_K_MAX;
 pub fn zend_shutdown_strtod() -> ::core::ffi::c_int {
-    unsafe {
     destroy_freelist();
     free_p5s();
     return 1 as ::core::ffi::c_int;
     }
-}
 fn Balloc(mut k: ::core::ffi::c_int) -> *mut _zend_strtod_bigint {
     unsafe {
     let mut x: ::core::ffi::c_int = 0;

@@ -906,10 +906,8 @@ pub fn zend_observer_fcall_begin_prechecked(
     }
 }
 pub fn zend_observer_generator_resume(mut execute_data: *mut zend_execute_data) {
-    unsafe {
     _zend_observe_fcall_begin(execute_data);
     }
-}
 pub fn zend_observer_fcall_begin(mut execute_data: *mut zend_execute_data) {
     unsafe {
     if crate::zend_type_core::flags_are_clear((*(*execute_data).func).common.fn_flags, ZEND_ACC_GENERATOR as uint32_t) {

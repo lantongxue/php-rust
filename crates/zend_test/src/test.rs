@@ -4799,14 +4799,12 @@ pub static zend_call_stack_use_all_fun: php_zend_helpers::SyncStatic<php_zend_la
 fn zend_call_stack_use_all(
     mut limit: *mut ::core::ffi::c_void,
 ) -> zend_long {
-    unsafe {
     if zend_call_stack_overflowed(limit) {
         return 1 as zend_long;
     }
     return 1 as zend_long
         + zend_call_stack_use_all_fun.expect("non-null function pointer")(limit);
     }
-}
 fn zif_zend_test_zend_call_stack_use_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8044,10 +8042,8 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 12]> = php
     ]);
 pub static old_zend_execute_ex: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>> = php_zend_helpers::SyncCell::new(None);
 fn custom_zend_execute_ex(mut execute_data: *mut zend_execute_data) {
-    unsafe {
     old_zend_execute_ex.get().expect("non-null function pointer")(execute_data);
     }
-}
 fn le_throwing_resource_dtor(mut rsrc: *mut zend_resource) {
     unsafe {
     zend_throw_exception(
@@ -8814,11 +8810,9 @@ fn zm_globals_ctor_zend_test(
 fn zm_globals_dtor_zend_test(
     mut zend_test_globals_0: *mut zend_zend_test_globals,
 ) {
-    unsafe {
     zend_test_observer_gshutdown(zend_test_globals_0);
     zend_test_reset_heap(zend_test_globals_0);
     }
-}
 pub fn zm_info_zend_test(mut zend_module: *mut zend_module_entry) {
     unsafe {
     php_info_print_table_start();

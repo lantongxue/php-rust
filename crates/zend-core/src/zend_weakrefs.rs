@@ -1052,10 +1052,8 @@ fn zend_weakrefs_hash_clean_ex(
     }
 }
 pub fn zend_weakrefs_hash_clean(mut ht: *mut HashTable) {
-    unsafe {
     zend_weakrefs_hash_clean_ex(ht, ZEND_WEAKREF_TAG_BARE_HT);
     }
-}
 pub fn zend_weakrefs_init() {
     unsafe {
     _zend_hash_init(

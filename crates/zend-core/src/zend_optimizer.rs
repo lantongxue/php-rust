@@ -3757,15 +3757,11 @@ pub fn zend_optimizer_register_pass(
 }
 
 pub fn zend_optimizer_startup() -> zend_result {
-    unsafe {
     return zend_func_info_startup();
     }
-}
 pub fn zend_optimizer_shutdown() -> zend_result {
-    unsafe {
     return zend_func_info_shutdown();
     }
-}
 pub const ZEND_FUNC_INDIRECT_VAR_ACCESS: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_FUNC_VARARG: ::core::ffi::c_int =

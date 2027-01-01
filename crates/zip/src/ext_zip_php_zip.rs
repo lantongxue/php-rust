@@ -3373,34 +3373,26 @@ pub fn zif_zip_entry_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_entry_get_info(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 pub fn zif_zip_entry_compressedsize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_entry_get_info(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zif_zip_entry_filesize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_entry_get_info(execute_data, return_value, 2 as ::core::ffi::c_int);
     }
-}
 pub fn zif_zip_entry_compressionmethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_entry_get_info(execute_data, return_value, 3 as ::core::ffi::c_int);
     }
-}
 pub fn zim_ZipArchive_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4110,18 +4102,14 @@ pub fn zim_ZipArchive_addGlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_add_from_pattern(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zim_ZipArchive_addPattern(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_add_from_pattern(execute_data, return_value, 2 as ::core::ffi::c_int);
     }
-}
 pub fn zim_ZipArchive_addFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6927,18 +6915,14 @@ pub fn zim_ZipArchive_getFromName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_get_from(execute_data, return_value, 1 as ::core::ffi::c_int);
     }
-}
 pub fn zim_ZipArchive_getFromIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_get_from(execute_data, return_value, 0 as ::core::ffi::c_int);
     }
-}
 fn php_zip_get_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7059,23 +7043,18 @@ pub fn zim_ZipArchive_getStreamName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_get_stream(execute_data, return_value, 1 as ::core::ffi::c_int, true_0 != 0);
     }
-}
 pub fn zim_ZipArchive_getStreamIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_get_stream(execute_data, return_value, 0 as ::core::ffi::c_int, true_0 != 0);
     }
-}
 pub fn zim_ZipArchive_getStream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     php_zip_get_stream(
         execute_data,
         return_value,
@@ -7083,7 +7062,6 @@ pub fn zim_ZipArchive_getStream(
         false_0 != 0,
     );
     }
-}
 fn php_zip_progress_callback(
     mut arch: *mut zip_t,
     mut state: ::core::ffi::c_double,

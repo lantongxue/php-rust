@@ -1330,19 +1330,15 @@ pub fn zend_ini_parse_quantity(
     mut value: *mut zend_string,
     mut errstr: *mut *mut zend_string,
 ) -> zend_long {
-    unsafe {
     return zend_ini_parse_quantity_internal(value, ZEND_INI_PARSE_QUANTITY_SIGNED, errstr)
         as zend_long;
     }
-}
 pub fn zend_ini_parse_uquantity(
     mut value: *mut zend_string,
     mut errstr: *mut *mut zend_string,
 ) -> zend_ulong {
-    unsafe {
     return zend_ini_parse_quantity_internal(value, ZEND_INI_PARSE_QUANTITY_UNSIGNED, errstr);
     }
-}
 pub fn zend_ini_parse_quantity_warn(
     mut value: *mut zend_string,
     mut setting: *mut zend_string,

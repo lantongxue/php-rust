@@ -577,40 +577,32 @@ fn pi_range_equals(
     mut var: ::core::ffi::c_int,
     mut val: zend_long,
 ) {
-    unsafe {
     pi_range(phi, var, var, val, val, 0 as ::core::ffi::c_char, 0 as ::core::ffi::c_char, 0 as ::core::ffi::c_char);
     }
-}
 #[inline]
 fn pi_range_not_equals(
     mut phi: *mut zend_ssa_phi,
     mut var: ::core::ffi::c_int,
     mut val: zend_long,
 ) {
-    unsafe {
     pi_range(phi, var, var, val, val, 0 as ::core::ffi::c_char, 0 as ::core::ffi::c_char, 1 as ::core::ffi::c_char);
     }
-}
 #[inline]
 fn pi_range_min(
     mut phi: *mut zend_ssa_phi,
     mut var: ::core::ffi::c_int,
     mut val: zend_long,
 ) {
-    unsafe {
     pi_range(phi, var, -(1 as ::core::ffi::c_int), val, ZEND_LONG_MAX as zend_long, 0 as ::core::ffi::c_char, 1 as ::core::ffi::c_char, 0 as ::core::ffi::c_char);
     }
-}
 #[inline]
 fn pi_range_max(
     mut phi: *mut zend_ssa_phi,
     mut var: ::core::ffi::c_int,
     mut val: zend_long,
 ) {
-    unsafe {
     pi_range(phi, -(1 as ::core::ffi::c_int), var, ZEND_LONG_MIN as zend_long, val, 1 as ::core::ffi::c_char, 0 as ::core::ffi::c_char, 0 as ::core::ffi::c_char);
     }
-}
 fn pi_type_mask(mut phi: *mut zend_ssa_phi, mut type_mask: uint32_t) {
     unsafe {
     (*phi).has_range_constraint = false_0 != 0;
@@ -625,12 +617,10 @@ fn pi_type_mask(mut phi: *mut zend_ssa_phi, mut type_mask: uint32_t) {
 }
 #[inline]
 fn pi_not_type_mask(mut phi: *mut zend_ssa_phi, mut type_mask: uint32_t) {
-    unsafe {
     let mut relevant: uint32_t =
         (MAY_BE_ANY | MAY_BE_ARRAY_KEY_ANY | MAY_BE_ARRAY_OF_ANY | MAY_BE_ARRAY_OF_REF) as uint32_t;
     pi_type_mask(phi, !type_mask & relevant);
     }
-}
 #[inline]
 fn mask_for_type_check(mut type_0: uint32_t) -> uint32_t {
     if crate::zend_type_core::flags_any_set(type_0, MAY_BE_ARRAY as uint32_t) {

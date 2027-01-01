@@ -2191,10 +2191,8 @@ pub fn zend_hash_real_finit_packed_ex(
 }
 #[inline(always)]
 pub fn zend_hash_real_init_packed_ex(mut ht: *mut HashTable) {
-    unsafe {
     zend_hash_real_finit_packed_ex(ht, false_0 != 0);
     }
-}
 #[inline(always)]
 pub fn zend_hash_real_finit_mixed_ex(
     mut ht: *mut HashTable,
@@ -3306,30 +3304,24 @@ pub fn zend_hash_real_finit_mixed_ex(
 }
 #[inline(always)]
 pub fn zend_hash_real_init_mixed_ex(mut ht: *mut HashTable) {
-    unsafe {
     zend_hash_real_finit_mixed_ex(ht, false_0 != 0);
     }
-}
 #[inline(always)]
 pub fn zend_hash_real_finit_ex(
     mut ht: *mut HashTable,
     mut packed: bool,
     mut fallible: bool,
 ) -> zend_result {
-    unsafe {
     if packed {
         return zend_hash_real_finit_packed_ex(ht, fallible);
     } else {
         return zend_hash_real_finit_mixed_ex(ht, fallible);
     };
     }
-}
 #[inline(always)]
 pub fn zend_hash_real_init_ex(mut ht: *mut HashTable, mut packed: bool) {
-    unsafe {
     zend_hash_real_finit_ex(ht, packed, false_0 != 0);
     }
-}
 static mut uninitialized_bucket: [uint32_t; 2] = [HT_INVALID_IDX, HT_INVALID_IDX];
 #[no_mangle]
 pub static zend_empty_array: php_zend_helpers::SyncStatic<HashTable> = php_zend_helpers::SyncStatic(_zend_array {
@@ -3403,10 +3395,8 @@ pub fn _zend_hash_init_int(
     mut pDestructor: dtor_func_t,
     mut persistent: bool,
 ) {
-    unsafe {
     _zend_hash_finit_int(ht, nSize, pDestructor, persistent, false_0 != 0);
     }
-}
 #[no_mangle]
 pub unsafe fn _zend_hash_init(
     mut ht: *mut HashTable,
@@ -3962,15 +3952,11 @@ pub fn zend_hash_packed_fgrow(
     }
 }
 pub fn zend_hash_packed_grow(mut ht: *mut HashTable) {
-    unsafe {
     zend_hash_packed_fgrow(ht, false_0 != 0);
     }
-}
 pub fn zend_hash_real_init(mut ht: *mut HashTable, mut packed: bool) {
-    unsafe {
     zend_hash_real_init_ex(ht, packed);
     }
-}
 #[no_mangle]
 pub unsafe extern "C" fn zend_hash_real_finit(
     mut ht: *mut HashTable,
@@ -3990,18 +3976,14 @@ pub unsafe fn zend_hash_real_finit_packed(
     return zend_hash_real_finit_packed_ex(ht, fallible);
 }
 pub fn zend_hash_real_init_mixed(mut ht: *mut HashTable) {
-    unsafe {
     zend_hash_real_init_mixed_ex(ht);
     }
-}
 pub fn zend_hash_real_finit_mixed(
     mut ht: *mut HashTable,
     mut fallible: bool,
 ) -> zend_result {
-    unsafe {
     return zend_hash_real_finit_mixed_ex(ht, fallible);
     }
-}
 pub fn zend_hash_fconvert_packed_to_hash(
     mut ht: *mut HashTable,
     mut fallible: bool,
@@ -4391,10 +4373,8 @@ pub fn zend_hash_fconvert_packed_to_hash(
     }
 }
 pub fn zend_hash_packed_to_hash(mut ht: *mut HashTable) {
-    unsafe {
     zend_hash_fconvert_packed_to_hash(ht, false_0 != 0);
     }
-}
 pub fn zend_hash_to_packed(mut ht: *mut HashTable) {
     unsafe {
     let mut new_data: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
@@ -5275,19 +5255,15 @@ pub fn zend_hash_fextend(
     mut nSize: uint32_t,
     mut packed: bool,
 ) -> zend_result {
-    unsafe {
     return _zend_hash_fextend(ht, nSize, packed, true_0 != 0);
     }
-}
 pub fn zend_hash_extend(
     mut ht: *mut HashTable,
     mut nSize: uint32_t,
     mut packed: bool,
 ) {
-    unsafe {
     _zend_hash_fextend(ht, nSize, packed, false_0 != 0);
     }
-}
 pub fn zend_hash_discard(mut ht: *mut HashTable, mut nNumUsed: uint32_t) {
     unsafe {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
@@ -5396,18 +5372,14 @@ pub fn _zend_hash_get_current_pos(mut ht: *const HashTable) -> HashPosition {
     }
 }
 pub fn zend_hash_get_current_pos(mut ht: *const HashTable) -> HashPosition {
-    unsafe {
     return _zend_hash_get_current_pos(ht);
     }
-}
 pub fn zend_hash_get_current_pos_ex(
     mut ht: *const HashTable,
     mut pos: HashPosition,
 ) -> HashPosition {
-    unsafe {
     return _zend_hash_get_valid_pos(ht, pos);
     }
-}
 pub fn zend_hash_remove_iterator_copies(mut idx: uint32_t) {
     unsafe {
     let mut iterators: *mut HashTableIterator = (*executor_globals.as_ptr()).ht_iterators;
@@ -12299,9 +12271,7 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub fn run_static_initializers() {
-    unsafe {
     }
-}
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
 #[cfg_attr(target_os = "windows", link_section = ".CRT$XIB")]

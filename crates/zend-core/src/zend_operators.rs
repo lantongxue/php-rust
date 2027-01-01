@@ -7035,10 +7035,8 @@ fn zend_print_u64_to_buf(
     mut buf: *mut ::core::ffi::c_char,
     mut num64: uint64_t,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     return zend_print_ulong_to_buf(buf, num64 as zend_ulong);
     }
-}
 #[inline(always)]
 fn zend_print_i64_to_buf(
     mut buf: *mut ::core::ffi::c_char,

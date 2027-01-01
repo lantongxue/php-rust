@@ -1446,10 +1446,8 @@ fn lookup_class(
     mut scope: *mut zend_class_entry,
     mut name: *mut zend_string,
 ) -> *mut zend_class_entry {
-    unsafe {
     return lookup_class_ex(scope, name, false_0 != 0);
     }
-}
 fn unlinked_instanceof(
     mut ce1: *const zend_class_entry,
     mut ce2: *const zend_class_entry,
@@ -2615,7 +2613,6 @@ fn perform_delayable_implementation_check(
     mut proto: *const zend_function,
     mut proto_scope: *mut zend_class_entry,
 ) {
-    unsafe {
     let mut status: inheritance_status =
         zend_do_perform_implementation_check(fe, fe_scope, proto, proto_scope);
     if (status as ::core::ffi::c_int != INHERITANCE_SUCCESS as ::core::ffi::c_int)
@@ -2628,7 +2625,6 @@ fn perform_delayable_implementation_check(
         }
     }
     }
-}
 pub const ZEND_INHERITANCE_LAZY_CHILD_CLONE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_INHERITANCE_CHECK_SILENT: ::core::ffi::c_int =

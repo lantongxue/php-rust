@@ -2068,10 +2068,8 @@ fn donc_object_create_ex(
 fn donc_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return donc_object_create_ex(ce, 0 as zend_long);
     }
-}
 #[inline]
 fn donc_create(mut target: *mut zval, mut l: zend_long) {
     unsafe {
@@ -2330,10 +2328,8 @@ fn long_castable_no_operation_object_create_ex(
 fn long_castable_no_operation_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return long_castable_no_operation_object_create_ex(ce, 0 as zend_long);
     }
-}
 fn long_castable_no_operation_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
@@ -2406,10 +2402,8 @@ fn float_castable_no_operation_object_create_ex(
 fn float_castable_no_operation_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return float_castable_no_operation_object_create_ex(ce, 0.0f64);
     }
-}
 fn float_castable_no_operation_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
@@ -2739,10 +2733,8 @@ fn vm_interrupt_comparable_object_create_ex(
 fn vm_interrupt_comparable_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     return vm_interrupt_comparable_object_create_ex(ce, 0 as zend_long);
     }
-}
 fn vm_interrupt_comparable_compare(
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -2874,10 +2866,8 @@ fn dimension_handlers_no_ArrayAccess_write_dimension(
     mut offset: *mut zval,
     mut value: *mut zval,
 ) {
-    unsafe {
     dimension_common_helper(object, offset, 1 as ::core::ffi::c_int);
     }
-}
 fn dimension_handlers_no_ArrayAccess_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
@@ -2896,10 +2886,8 @@ fn dimension_handlers_no_ArrayAccess_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
-    unsafe {
     dimension_common_helper(object, offset, 3 as ::core::ffi::c_int);
     }
-}
 pub fn zend_test_object_handlers_init() {
     unsafe {
     donc_ce.set(register_class_DoOperationNoCast());

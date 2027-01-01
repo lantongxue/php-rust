@@ -280,11 +280,9 @@ pub fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
     }
 }
 pub fn virtual_cwd_startup() {
-    unsafe {
     virtual_cwd_main_cwd_init(0 as uint8_t);
     cwd_globals_ctor(cwd_globals.as_ptr());
     }
-}
 pub fn virtual_cwd_shutdown() {
     unsafe {
     cwd_globals_dtor(cwd_globals.as_ptr());

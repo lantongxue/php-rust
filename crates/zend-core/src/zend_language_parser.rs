@@ -1183,7 +1183,6 @@ fn zend_ast_create_binary_op(
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
 ) -> *mut zend_ast {
-    unsafe {
     return zend_ast_create_ex_2(
         ZEND_AST_BINARY_OP as ::core::ffi::c_int as zend_ast_kind,
         opcode as zend_ast_attr,
@@ -1191,14 +1190,12 @@ fn zend_ast_create_binary_op(
         op1,
     );
     }
-}
 #[inline(always)]
 fn zend_ast_create_assign_op(
     mut opcode: uint32_t,
     mut op0: *mut zend_ast,
     mut op1: *mut zend_ast,
 ) -> *mut zend_ast {
-    unsafe {
     return zend_ast_create_ex_2(
         ZEND_AST_ASSIGN_OP as ::core::ffi::c_int as zend_ast_kind,
         opcode as zend_ast_attr,
@@ -1206,20 +1203,17 @@ fn zend_ast_create_assign_op(
         op1,
     );
     }
-}
 #[inline(always)]
 fn zend_ast_create_cast(
     mut type_0: uint32_t,
     mut op0: *mut zend_ast,
 ) -> *mut zend_ast {
-    unsafe {
     return zend_ast_create_ex_1(
         ZEND_AST_CAST as ::core::ffi::c_int as zend_ast_kind,
         type_0 as zend_ast_attr,
         op0,
     );
     }
-}
 #[inline(always)]
 fn zend_ast_list_rtrim(mut ast: *mut zend_ast) -> *mut zend_ast {
     unsafe {
