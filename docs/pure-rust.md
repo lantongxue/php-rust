@@ -7371,3 +7371,49 @@ get_module 导出仅 dl_test/skeleton；handler
 起。可并行分片：dl 登记表、handler 按扩展、
 static mut 按 crate；应用验证推送单线。
 php-test 不刷新。
+
+第 196 轮（2027-01-01）：只读 static mut
+SyncStatic 新杠杆 + 赋值表续 + clean 签名
+safe 化，4 批 + docs（b5 净 0 登记）。
+b1 只读表转换 238 处逐波/逐名修复净
+static mut -196（标量/指针值使用解引用、
+&raw const 改 cast、字段/限定/复合赋值
+漏检恢复、phpdbg 闭合括号修复、服务重启
+丢锁一次重获 HELD），offset3280 双边同
+38 过/2 跳，96381fa83。b2 赋值表 22 处
+净 zend/mbstring（c_bool_is_true(0) 改
+false、static 内 offset 改 wrapping、
+css_value 截断恢复、mbstring 标量 len
+解引用），offset3320 oracle 35 过/5 跳、
+Rust 34 过/1 失败（已知 crypt_blowfish
+抖动首跑保留），7949c6f76。b3 clean
+unsafe 剥离 13+wrap 1 逐波恢复净 4 文件
+（eg 别名/hash SIMD/zlib/redis 值使用
+恢复，首验保留）+ soap strip 导出 2，
+offset3360 双边同 34 过/6 跳，92e155702。
+b4 只读第二遍 30 处净 27（复合赋值恢复
+3、lexbor-unicode 加 zend-helpers 依赖），
+offset3400 双边同 38 过/2 跳，e70d244b1。
+b5 赋值表 1（css 截断）+ clean 再剥 10
+全为已登记恢复面净 0，验证 offset3440
+双边同 39 过/1 跳。各批 Rust 独有失败 0
+（b2 已知抖动除外），php -m 79 行差仅
+oracle 缺 PECL，zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,189→26,184
+（-5 b3 真签名 safe 化；SyncStatic 化
+不消 unsafe 定义，不冒充消除）；static
+mut 2,224→1,980；extern "C" 2,964→2,962、
+no_mangle 2,665→2,663（soap ABI 内化）；
+transmute 1,908、transmute_const 975、
+export_name 83、*mut 241,569；forbid
+15+64、crate 98；VPS 剩 12G/target 1.2G。
+尚未真正纯 Rust。登记：dl 217 不变
+（静态 199/不做 6/评估 12），get_module
+仅 dl_test/skeleton；handler OptRustFn
+2,475/NominalZifHandler 525；下一轮 dl
+集成、handler 引用化、剩余 extern 值
+使用回调型 Rust 化、static mut 剩余
+（赋值/&raw mut 面）；standard offset
+3480 起。可并行分片：dl 登记表、handler
+按扩展、static mut 按 crate；应用验证
+推送单线。php-test 不刷新。
