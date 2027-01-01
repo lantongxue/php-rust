@@ -5850,9 +5850,7 @@ pub extern "C" fn zend_mm_set_heap(
 }
 #[no_mangle]
 pub extern "C" fn zend_mm_get_heap() -> *mut zend_mm_heap {
-    unsafe {
-    return (*alloc_globals.as_ptr()).mm_heap;
-    }
+    return php_zend_helpers::ptr_ref(alloc_globals.as_ptr()).mm_heap;
 }
 
 

@@ -240,9 +240,7 @@ pub static php_hash_joaat_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
         init
     });
 pub fn PHP_JOAATInit(mut context: *mut PHP_JOAAT_CTX, mut args: *mut HashTable) {
-    unsafe {
-    (*context).state = 0 as uint32_t;
-    }
+    php_zend_helpers::ptr_mut(context).state = 0 as uint32_t;
 }
 pub fn PHP_JOAATUpdate(
     mut context: *mut PHP_JOAAT_CTX,

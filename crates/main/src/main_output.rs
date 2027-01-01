@@ -1469,9 +1469,7 @@ pub fn php_output_get_start_filename() -> *const ::core::ffi::c_char {
     }
 }
 pub fn php_output_get_start_lineno() -> ::core::ffi::c_int {
-    unsafe {
-    return (*output_globals.as_ptr()).output_start_lineno;
-    }
+    return php_zend_helpers::ptr_ref(output_globals.as_ptr()).output_start_lineno;
 }
 #[inline]
 fn php_output_lock_error(mut op: ::core::ffi::c_int) -> bool {

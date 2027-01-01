@@ -683,10 +683,8 @@ pub extern "C" fn lxb_css_parser_types_push(
 }
 #[no_mangle]
 pub extern "C" fn lxb_css_parser_stop(mut parser: *mut lxb_css_parser_t) -> bool {
-    unsafe {
-    (*parser).loop_0 = false_0 != 0;
+    php_zend_helpers::ptr_mut(parser).loop_0 = false_0 != 0;
     return true_0 != 0;
-    }
 }
 #[no_mangle]
 pub extern "C" fn lxb_css_parser_fail(

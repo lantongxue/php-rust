@@ -2680,9 +2680,7 @@ pub fn phar_intercept_functions() {
     }
 }
 pub fn phar_release_functions() {
-    unsafe {
-    (*phar_globals.as_ptr()).intercepted = false;
-    }
+    php_zend_helpers::ptr_mut(phar_globals.as_ptr()).intercepted = false;
 }
 pub fn phar_intercept_functions_init() {
     unsafe {

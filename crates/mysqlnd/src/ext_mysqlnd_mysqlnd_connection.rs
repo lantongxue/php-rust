@@ -1104,9 +1104,7 @@ pub fn mysqlnd_mysqlnd_upsert_status_reset_pub(
 pub fn mysqlnd_mysqlnd_upsert_status_set_affected_rows_to_error_pub(
     mut upsert_status: *mut MYSQLND_UPSERT_STATUS,
 ) {
-    unsafe {
-    (*upsert_status).affected_rows = !(0 as ::core::ffi::c_int) as uint64_t;
-    }
+    php_zend_helpers::ptr_mut(upsert_status).affected_rows = !(0 as ::core::ffi::c_int) as uint64_t;
 }
 pub static mysqlnd_mysqlnd_upsert_status_methods: php_zend_helpers::SyncCell<st_mysqlnd_upsert_status_methods> = php_zend_helpers::SyncCell::new({
     st_mysqlnd_upsert_status_methods {
@@ -2971,9 +2969,7 @@ fn mysqlnd_mysqlnd_conn_data_free_reference_priv(
 fn mysqlnd_mysqlnd_conn_data_field_count_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> ::core::ffi::c_uint {
-    unsafe {
-    return (*conn).field_count;
-    }
+    return php_zend_helpers::ptr_ref(conn).field_count;
 }
 fn mysqlnd_mysqlnd_conn_data_server_status_pub(
     conn: *const MYSQLND_CONN_DATA,
@@ -3019,23 +3015,17 @@ pub fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong {
 fn mysqlnd_mysqlnd_conn_data_get_server_info_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    return (*conn).server_version;
-    }
+    return php_zend_helpers::ptr_ref(conn).server_version;
 }
 fn mysqlnd_mysqlnd_conn_data_get_host_info_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
-    return (*conn).host_info;
-    }
+    return php_zend_helpers::ptr_ref(conn).host_info;
 }
 fn mysqlnd_mysqlnd_conn_data_get_proto_info_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> ::core::ffi::c_uint {
-    unsafe {
-    return (*conn).protocol_version;
-    }
+    return php_zend_helpers::ptr_ref(conn).protocol_version;
 }
 fn mysqlnd_mysqlnd_conn_data_charset_name_pub(
     conn: *const MYSQLND_CONN_DATA,
@@ -3047,9 +3037,7 @@ fn mysqlnd_mysqlnd_conn_data_charset_name_pub(
 fn mysqlnd_mysqlnd_conn_data_thread_id_pub(
     conn: *const MYSQLND_CONN_DATA,
 ) -> uint64_t {
-    unsafe {
-    return (*conn).thread_id;
-    }
+    return php_zend_helpers::ptr_ref(conn).thread_id;
 }
 fn mysqlnd_mysqlnd_conn_data_get_server_version_pub(
     conn: *const MYSQLND_CONN_DATA,

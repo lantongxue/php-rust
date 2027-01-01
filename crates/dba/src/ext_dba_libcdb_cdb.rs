@@ -282,9 +282,7 @@ pub fn cdb_hash(
 #[no_mangle]
 pub extern "C" fn cdb_free(mut c: *mut cdb) {}
 pub fn cdb_findstart(mut c: *mut cdb) {
-    unsafe {
-    (*c).loop_0 = 0 as uint32;
-    }
+    php_zend_helpers::ptr_mut(c).loop_0 = 0 as uint32;
 }
 #[no_mangle]
 pub extern "C" fn cdb_init(mut c: *mut cdb, mut fp: *mut php_stream) {

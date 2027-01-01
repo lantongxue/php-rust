@@ -5460,9 +5460,7 @@ pub fn php_session_flush(
     }
 }
 pub fn php_get_session_status() -> php_session_status {
-    unsafe {
-    return (*ps_globals.as_ptr()).session_status;
-    }
+    return php_zend_helpers::ptr_ref(ps_globals.as_ptr()).session_status;
 }
 fn php_session_abort() -> zend_result {
     unsafe {

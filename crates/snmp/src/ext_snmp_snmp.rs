@@ -1093,9 +1093,7 @@ pub const SNMP_ORIGINAL_NAMES_AS_KEYS: ::core::ffi::c_int = (1 as ::core::ffi::c
 pub const SNMP_USE_SUFFIX_AS_KEYS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 9 as ::core::ffi::c_int;
 pub fn zm_globals_ctor_snmp(mut snmp_globals_0: *mut zend_snmp_globals) {
-    unsafe {
-    (*snmp_globals_0).valueretrieval = SNMP_VALUE_LIBRARY;
-    }
+    php_zend_helpers::ptr_mut(snmp_globals_0).valueretrieval = SNMP_VALUE_LIBRARY;
 }
 fn snmp_session_free(mut session: *mut *mut php_snmp_session) {
     unsafe {

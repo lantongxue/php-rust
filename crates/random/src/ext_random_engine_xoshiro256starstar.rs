@@ -285,9 +285,7 @@ pub extern "C" fn php_random_xoshiro256starstar_seed256(
     mut s2: uint64_t,
     mut s3: uint64_t,
 ) {
-    unsafe {
-    (*state).state = [s0, s1, s2, s3];
-    }
+    php_zend_helpers::ptr_mut(state).state = [s0, s1, s2, s3];
 }
 #[inline]
 fn php_random_xoshiro256starstar_seed64(

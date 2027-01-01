@@ -2594,9 +2594,7 @@ pub fn lexbor_str_init_append(
     }
 }
 pub fn lexbor_str_clean(mut str: *mut lexbor_str_t) {
-    unsafe {
-    (*str).length = 0 as size_t;
-    }
+    php_zend_helpers::ptr_mut(str).length = 0 as size_t;
 }
 pub fn lexbor_str_clean_all(mut str: *mut lexbor_str_t) {
     unsafe {

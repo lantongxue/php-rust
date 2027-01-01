@@ -4060,9 +4060,7 @@ pub fn zim_Redis_reset(
     }
 }
 pub extern "C" fn redis_set_watch(mut redis_sock: *mut RedisSock) {
-    unsafe {
-    (*redis_sock).watching = true;
-    }
+    php_zend_helpers::ptr_mut(redis_sock).watching = true;
 }
 pub extern "C" fn redis_watch_response(
     mut execute_data: *mut zend_execute_data,
@@ -4083,9 +4081,7 @@ pub extern "C" fn redis_watch_response(
     }
 }
 pub extern "C" fn redis_clear_watch(mut redis_sock: *mut RedisSock) {
-    unsafe {
-    (*redis_sock).watching = false;
-    }
+    php_zend_helpers::ptr_mut(redis_sock).watching = false;
 }
 pub extern "C" fn redis_unwatch_response(
     mut execute_data: *mut zend_execute_data,

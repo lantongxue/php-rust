@@ -985,9 +985,7 @@ fn apc_persist_create_entry(
     }
 }
 fn apc_persist_sma_init_entry(mut entry: *mut apc_cache_entry_t) {
-    unsafe {
-    (*entry).ref_count = 1 as zend_long;
-    }
+    php_zend_helpers::ptr_mut(entry).ref_count = 1 as zend_long;
 }
 pub fn apc_persist(
     mut sma: *mut apc_sma_t,

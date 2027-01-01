@@ -663,10 +663,8 @@ pub fn zm_activate_dir(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    (*dir_globals.as_ptr()).default_dir = ::core::ptr::null_mut::<zend_resource>();
+    php_zend_helpers::ptr_mut(dir_globals.as_ptr()).default_dir = ::core::ptr::null_mut::<zend_resource>();
     return SUCCESS;
-    }
 }
 pub fn zm_startup_dir(
     mut type_0: ::core::ffi::c_int,

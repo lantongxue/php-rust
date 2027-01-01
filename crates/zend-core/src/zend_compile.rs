@@ -2750,21 +2750,15 @@ pub fn zend_restore_compiled_filename(
 }
 #[no_mangle]
 pub extern "C" fn zend_get_compiled_filename() -> *mut zend_string {
-    unsafe {
-    return (*compiler_globals.as_ptr()).compiled_filename;
-    }
+    return php_zend_helpers::ptr_ref(compiler_globals.as_ptr()).compiled_filename;
 }
 #[no_mangle]
 pub extern "C" fn zend_get_compiled_lineno() -> ::core::ffi::c_int {
-    unsafe {
-    return (*compiler_globals.as_ptr()).zend_lineno;
-    }
+    return php_zend_helpers::ptr_ref(compiler_globals.as_ptr()).zend_lineno;
 }
 #[no_mangle]
 pub extern "C" fn zend_is_compiling() -> bool {
-    unsafe {
-    return (*compiler_globals.as_ptr()).in_compilation;
-    }
+    return php_zend_helpers::ptr_ref(compiler_globals.as_ptr()).in_compilation;
 }
 #[inline(always)]
 fn get_temporary_variable() -> uint32_t {

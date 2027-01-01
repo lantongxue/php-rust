@@ -1431,9 +1431,7 @@ fn zm_info_pdo_mysql(mut zend_module: *mut zend_module_entry) {
 fn zm_globals_ctor_pdo_mysql(
     mut pdo_mysql_globals_0: *mut zend_pdo_mysql_globals,
 ) {
-    unsafe {
-    (*pdo_mysql_globals_0).default_socket = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    }
+    php_zend_helpers::ptr_mut(pdo_mysql_globals_0).default_socket = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
 static pdo_mysql_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 3]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {

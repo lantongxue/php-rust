@@ -7399,9 +7399,7 @@ pub extern "C" fn php_pcre_pce_decref(mut pce: *mut pcre_cache_entry) {
 }
 #[no_mangle]
 pub extern "C" fn php_pcre_pce_re(mut pce: *mut pcre_cache_entry) -> *mut pcre2_code_8 {
-    unsafe {
-    return (*pce).re;
-    }
+    return php_zend_helpers::ptr_ref(pce).re;
 }
 pub const PHP_PCRE_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 static arginfo_preg_match: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 6]> = php_zend_helpers::SyncStatic([

@@ -861,9 +861,7 @@ pub extern "C" fn gc_enable(mut enable: bool) -> bool {
 }
 #[no_mangle]
 pub extern "C" fn gc_enabled() -> bool {
-    unsafe {
-    return (*gc_globals.as_ptr()).gc_enabled;
-    }
+    return php_zend_helpers::ptr_ref(gc_globals.as_ptr()).gc_enabled;
 }
 pub fn gc_protect(mut protect: bool) -> bool {
     unsafe {
@@ -873,9 +871,7 @@ pub fn gc_protect(mut protect: bool) -> bool {
     }
 }
 pub fn gc_protected() -> bool {
-    unsafe {
-    return (*gc_globals.as_ptr()).gc_protected;
-    }
+    return php_zend_helpers::ptr_ref(gc_globals.as_ptr()).gc_protected;
 }
 fn gc_grow_root_buffer() {
     unsafe {

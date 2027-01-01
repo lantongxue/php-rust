@@ -827,61 +827,47 @@ pub extern "C" fn php_var_unserialize_destroy(mut d: php_unserialize_data_t) {
 pub extern "C" fn php_var_unserialize_get_allowed_classes(
     mut d: php_unserialize_data_t,
 ) -> *mut HashTable {
-    unsafe {
-    return (*d).allowed_classes;
-    }
+    return php_zend_helpers::ptr_ref(d).allowed_classes;
 }
 #[no_mangle]
 pub extern "C" fn php_var_unserialize_set_allowed_classes(
     mut d: php_unserialize_data_t,
     mut classes: *mut HashTable,
 ) {
-    unsafe {
-    (*d).allowed_classes = classes;
-    }
+    php_zend_helpers::ptr_mut(d).allowed_classes = classes;
 }
 #[no_mangle]
 pub extern "C" fn php_var_unserialize_set_incomplete_classes_only(
     mut d: php_unserialize_data_t,
     mut incomplete_classes_only: bool,
 ) {
-    unsafe {
-    (*d).incomplete_classes_only = incomplete_classes_only;
-    }
+    php_zend_helpers::ptr_mut(d).incomplete_classes_only = incomplete_classes_only;
 }
 #[no_mangle]
 pub extern "C" fn php_var_unserialize_set_max_depth(
     mut d: php_unserialize_data_t,
     mut max_depth: zend_long,
 ) {
-    unsafe {
-    (*d).max_depth = max_depth;
-    }
+    php_zend_helpers::ptr_mut(d).max_depth = max_depth;
 }
 #[no_mangle]
 pub extern "C" fn php_var_unserialize_get_max_depth(
     mut d: php_unserialize_data_t,
 ) -> zend_long {
-    unsafe {
-    return (*d).max_depth;
-    }
+    return php_zend_helpers::ptr_ref(d).max_depth;
 }
 #[no_mangle]
 pub extern "C" fn php_var_unserialize_set_cur_depth(
     mut d: php_unserialize_data_t,
     mut cur_depth: zend_long,
 ) {
-    unsafe {
-    (*d).cur_depth = cur_depth;
-    }
+    php_zend_helpers::ptr_mut(d).cur_depth = cur_depth;
 }
 #[no_mangle]
 pub extern "C" fn php_var_unserialize_get_cur_depth(
     mut d: php_unserialize_data_t,
 ) -> zend_long {
-    unsafe {
-    return (*d).cur_depth;
-    }
+    return php_zend_helpers::ptr_ref(d).cur_depth;
 }
 #[inline]
 fn var_push(mut var_hashx: *mut php_unserialize_data_t, mut rval: *mut zval) {

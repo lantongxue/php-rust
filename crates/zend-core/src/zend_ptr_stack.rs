@@ -95,9 +95,7 @@ pub fn zend_ptr_stack_clean(
 pub fn zend_ptr_stack_num_elements(
     mut stack: *mut zend_ptr_stack,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    return (*stack).top;
-    }
+    return php_zend_helpers::ptr_ref(stack).top;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 

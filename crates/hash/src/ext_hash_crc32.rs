@@ -195,9 +195,7 @@ pub type X86_CRC32_TYPE = ::core::ffi::c_uint;
 
 
 pub fn PHP_CRC32Init(mut context: *mut PHP_CRC32_CTX, mut args: *mut HashTable) {
-    unsafe {
-    (*context).state = php_hash_algorithms::crc::INIT;
-    }
+    php_zend_helpers::ptr_mut(context).state = php_hash_algorithms::crc::INIT;
 }
 pub fn PHP_CRC32Update(
     mut context: *mut PHP_CRC32_CTX,

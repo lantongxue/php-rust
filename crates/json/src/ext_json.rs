@@ -459,10 +459,8 @@ fn zm_activate_json(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    (*json_globals.as_ptr()).error_code = PHP_JSON_ERROR_NONE;
+    php_zend_helpers::ptr_mut(json_globals.as_ptr()).error_code = PHP_JSON_ERROR_NONE;
     return SUCCESS;
-    }
 }
 pub static json_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
     _zend_module_entry {

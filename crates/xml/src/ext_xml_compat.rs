@@ -1073,17 +1073,13 @@ pub extern "C" fn php_XML_SetUserData(
     mut parser: XML_Parser,
     mut user: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
-    (*parser).user = user;
-    }
+    php_zend_helpers::ptr_mut(parser).user = user;
 }
 #[no_mangle]
 pub extern "C" fn XML_GetUserData(
     mut parser: XML_Parser,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return (*parser).user;
-    }
+    return php_zend_helpers::ptr_ref(parser).user;
 }
 #[no_mangle]
 pub fn php_XML_SetElementHandler(
@@ -1101,18 +1097,14 @@ pub fn php_XML_SetCharacterDataHandler(
     mut parser: XML_Parser,
     mut cdata: XML_CharacterDataHandler,
 ) {
-    unsafe {
-    (*parser).h_cdata = cdata;
-    }
+    php_zend_helpers::ptr_mut(parser).h_cdata = cdata;
 }
 #[no_mangle]
 pub fn php_XML_SetProcessingInstructionHandler(
     mut parser: XML_Parser,
     mut pi: XML_ProcessingInstructionHandler,
 ) {
-    unsafe {
-    (*parser).h_pi = pi;
-    }
+    php_zend_helpers::ptr_mut(parser).h_pi = pi;
 }
 
 #[no_mangle]
@@ -1120,54 +1112,42 @@ pub fn php_XML_SetDefaultHandler(
     mut parser: XML_Parser,
     mut d: XML_DefaultHandler,
 ) {
-    unsafe {
-    (*parser).h_default = d;
-    }
+    php_zend_helpers::ptr_mut(parser).h_default = d;
 }
 #[no_mangle]
 pub fn php_XML_SetUnparsedEntityDeclHandler(
     mut parser: XML_Parser,
     mut unparsed_decl: XML_UnparsedEntityDeclHandler,
 ) {
-    unsafe {
-    (*parser).h_unparsed_entity_decl = unparsed_decl;
-    }
+    php_zend_helpers::ptr_mut(parser).h_unparsed_entity_decl = unparsed_decl;
 }
 #[no_mangle]
 pub fn php_XML_SetNotationDeclHandler(
     mut parser: XML_Parser,
     mut notation_decl: XML_NotationDeclHandler,
 ) {
-    unsafe {
-    (*parser).h_notation_decl = notation_decl;
-    }
+    php_zend_helpers::ptr_mut(parser).h_notation_decl = notation_decl;
 }
 #[no_mangle]
 pub fn php_XML_SetExternalEntityRefHandler(
     mut parser: XML_Parser,
     mut ext_entity: XML_ExternalEntityRefHandler,
 ) {
-    unsafe {
-    (*parser).h_external_entity_ref = ext_entity;
-    }
+    php_zend_helpers::ptr_mut(parser).h_external_entity_ref = ext_entity;
 }
 #[no_mangle]
 pub fn php_XML_SetStartNamespaceDeclHandler(
     mut parser: XML_Parser,
     mut start_ns: XML_StartNamespaceDeclHandler,
 ) {
-    unsafe {
-    (*parser).h_start_ns = start_ns;
-    }
+    php_zend_helpers::ptr_mut(parser).h_start_ns = start_ns;
 }
 #[no_mangle]
 pub fn php_XML_SetEndNamespaceDeclHandler(
     mut parser: XML_Parser,
     mut end_ns: XML_EndNamespaceDeclHandler,
 ) {
-    unsafe {
-    (*parser).h_end_ns = end_ns;
-    }
+    php_zend_helpers::ptr_mut(parser).h_end_ns = end_ns;
 }
 #[no_mangle]
 pub extern "C" fn php_XML_Parse(

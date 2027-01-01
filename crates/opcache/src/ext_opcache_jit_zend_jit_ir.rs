@@ -1822,9 +1822,7 @@ fn zend_jit_exit_num() -> u32 {
     }
 }
 fn set_zend_jit_exit_num(v: u32) {
-    unsafe {
-    (*zend_jit_traces.get()).exit_count = v;
-    }
+    php_zend_helpers::ptr_mut(zend_jit_traces.get()).exit_count = v;
 }
 
 pub fn zend_jit_trace_allocate_exit_group(n: u32) -> *const c_void {

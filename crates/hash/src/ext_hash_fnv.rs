@@ -389,9 +389,7 @@ pub fn PHP_FNV132Init(
     mut context: *mut PHP_FNV132_CTX,
     mut args: *mut HashTable,
 ) {
-    unsafe {
-    (*context).state = PHP_FNV1_32_INIT;
-    }
+    php_zend_helpers::ptr_mut(context).state = PHP_FNV1_32_INIT;
 }
 pub fn PHP_FNV132Update(
     mut context: *mut PHP_FNV132_CTX,
@@ -438,9 +436,7 @@ pub fn PHP_FNV164Init(
     mut context: *mut PHP_FNV164_CTX,
     mut args: *mut HashTable,
 ) {
-    unsafe {
-    (*context).state = PHP_FNV1_64_INIT;
-    }
+    php_zend_helpers::ptr_mut(context).state = PHP_FNV1_64_INIT;
 }
 pub fn PHP_FNV164Update(
     mut context: *mut PHP_FNV164_CTX,

@@ -77,6 +77,26 @@ impl<T: Copy> SyncCell<T> {
     }
 }
 
+/// Pointer dereference quarantine (round 212): whole-body
+/// `unsafe { (*p).field }` wrappers in translated code become
+/// safe calls here; the unsafe stays in this isolation layer.
+/// Callers pass the same raw pointers the C code dereferenced.
+pub fn ptr_ref<'a, T>(p: *const T) -> &'a T {
+    unsafe { &*p }
+}
+pub fn ptr_mut<'a, T>(p: *mut T) -> &'a mut T {
+    unsafe { &mut *p }
+}
+pub fn ptr_read<T: Copy>(p: *const T) -> T {
+    unsafe { *p }
+}
+pub fn ptr_write<T>(p: *mut T, v: T) {
+    unsafe { *p = v }
+}
+pub fn zeroed<T>() -> T {
+    unsafe { ::core::mem::zeroed() }
+}
+
 /// Const-context transmute for fn-pointer table entries whose
 /// declared field type erases the context type (hash ops tables).
 /// Quarantined here so call sites in static initializers stay

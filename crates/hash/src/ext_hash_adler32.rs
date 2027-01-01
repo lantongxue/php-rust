@@ -193,9 +193,7 @@ pub fn PHP_ADLER32Init(
     mut context: *mut PHP_ADLER32_CTX,
     mut args: *mut HashTable,
 ) {
-    unsafe {
-    (*context).state = php_hash_algorithms::ADLER32_INIT;
-    }
+    php_zend_helpers::ptr_mut(context).state = php_hash_algorithms::ADLER32_INIT;
 }
 pub fn PHP_ADLER32Update(
     mut context: *mut PHP_ADLER32_CTX,

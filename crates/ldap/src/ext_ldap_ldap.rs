@@ -2985,18 +2985,14 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
         },
     ]);
 pub fn zm_globals_ctor_ldap(mut ldap_globals_0: *mut zend_ldap_globals) {
-    unsafe {
-    (*ldap_globals_0).num_links = 0 as zend_long;
-    }
+    php_zend_helpers::ptr_mut(ldap_globals_0).num_links = 0 as zend_long;
 }
 pub fn zm_activate_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    (*ldap_globals.as_ptr()).tls_newctx = true_0 != 0;
+    php_zend_helpers::ptr_mut(ldap_globals.as_ptr()).tls_newctx = true_0 != 0;
     return SUCCESS;
-    }
 }
 pub fn zm_startup_ldap(
     mut type_0: ::core::ffi::c_int,

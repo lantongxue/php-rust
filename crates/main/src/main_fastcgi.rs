@@ -834,9 +834,7 @@ pub extern "C" fn fcgi_request_set_keep(
     mut req: *mut fcgi_request,
     mut new_value: ::core::ffi::c_int,
 ) {
-    unsafe {
-    (*req).keep = new_value;
-    }
+    php_zend_helpers::ptr_mut(req).keep = new_value;
 }
 // Round 551: C fastcgi.c defines fcgi_log as a weak symbol
 // (HAVE_ATTRIBUTE_WEAK) that sapi/fpm's strong definition

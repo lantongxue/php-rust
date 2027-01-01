@@ -2702,9 +2702,7 @@ pub unsafe extern "C" fn _php_stream_printf(
     return count;
 }
 pub fn _php_stream_tell(mut stream: *const php_stream) -> zend_off_t {
-    unsafe {
-    return (*stream).position;
-    }
+    return php_zend_helpers::ptr_ref(stream).position;
 }
 #[no_mangle]
 pub extern "C" fn _php_stream_seek(

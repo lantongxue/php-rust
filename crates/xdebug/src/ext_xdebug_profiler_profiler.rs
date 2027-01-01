@@ -471,9 +471,7 @@ pub const XDEBUG_FILE_TYPE_NULL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub fn xdebug_init_profiler_globals(
     mut xg: *mut xdebug_profiler_globals_t,
 ) {
-    unsafe {
-    (*xg).active = false;
-    }
+    php_zend_helpers::ptr_mut(xg).active = false;
 }
 pub fn xdebug_profiler_minit() {}
 pub fn xdebug_profiler_mshutdown() {}

@@ -103,9 +103,7 @@ pub fn xdebug_llist_remove(
 
 
 pub fn xdebug_llist_count(mut l: *mut xdebug_llist) -> size_t {
-    unsafe {
-    return (*l).size;
-    }
+    return php_zend_helpers::ptr_ref(l).size;
 }
 pub fn xdebug_llist_empty(
     mut l: *mut xdebug_llist,

@@ -85,14 +85,10 @@ pub fn zend_stack_destroy(mut stack: *mut zend_stack) {
     }
 }
 pub fn zend_stack_base(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
-    unsafe {
-    return (*stack).elements;
-    }
+    return php_zend_helpers::ptr_ref(stack).elements;
 }
 pub fn zend_stack_count(mut stack: *const zend_stack) -> ::core::ffi::c_int {
-    unsafe {
-    return (*stack).top;
-    }
+    return php_zend_helpers::ptr_ref(stack).top;
 }
 
 pub fn zend_stack_apply_with_argument(

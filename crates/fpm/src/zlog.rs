@@ -969,9 +969,7 @@ pub fn zlog_stream_set_child_pid(
     mut stream: *mut zlog_stream,
     mut child_pid: ::core::ffi::c_int,
 ) {
-    unsafe {
-    (*stream).child_pid = child_pid;
-    }
+    php_zend_helpers::ptr_mut(stream).child_pid = child_pid;
 }
 pub fn zlog_stream_set_msg_quoting(
     mut stream: *mut zlog_stream,

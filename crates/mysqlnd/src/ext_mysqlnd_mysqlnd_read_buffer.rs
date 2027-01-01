@@ -33,9 +33,7 @@ fn mysqlnd_read_buffer_read(
     }
 }
 fn mysqlnd_read_buffer_bytes_left(buffer: *const MYSQLND_READ_BUFFER) -> size_t {
-    unsafe {
-    return (*buffer).len;
-    }
+    return php_zend_helpers::ptr_ref(buffer).len;
 }
 fn mysqlnd_read_buffer_free(mut buffer: *mut *mut MYSQLND_READ_BUFFER) {
     unsafe {

@@ -134,9 +134,7 @@ pub fn redis_initialize_backoff(
     }
 }
 pub fn redis_backoff_reset(mut self_0: *mut RedisBackoff) {
-    unsafe {
-    (*self_0).previous_backoff = 0 as zend_ulong;
-    }
+    php_zend_helpers::ptr_mut(self_0).previous_backoff = 0 as zend_ulong;
 }
 pub fn redis_backoff_compute(
     mut self_0: *mut RedisBackoff,

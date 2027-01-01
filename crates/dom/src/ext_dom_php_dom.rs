@@ -2294,9 +2294,7 @@ pub static dom_globals: php_zend_helpers::SyncCell<zend_dom_globals> = php_zend_
     suppress_warnings: false,
 });
 pub fn zm_globals_ctor_dom(mut dom_globals_0: *mut zend_dom_globals) {
-    unsafe {
-    (*dom_globals_0).suppress_warnings = false_0 != 0;
-    }
+    php_zend_helpers::ptr_mut(dom_globals_0).suppress_warnings = false_0 != 0;
 }
 pub fn dom_get_doc_props(
     mut document: *mut php_libxml_ref_obj,

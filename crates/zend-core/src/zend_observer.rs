@@ -523,9 +523,7 @@ pub fn zend_observer_post_startup() {
     }
 }
 pub fn zend_observer_activate() {
-    unsafe {
-    (*executor_globals.as_ptr()).current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
-    }
+    php_zend_helpers::ptr_mut(executor_globals.as_ptr()).current_observed_frame = ::core::ptr::null_mut::<zend_execute_data>();
 }
 pub fn zend_observer_shutdown() {
     zend_llist_destroy(zend_observers_fcall_list.as_ptr());

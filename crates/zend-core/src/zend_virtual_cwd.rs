@@ -675,9 +675,7 @@ fn realpath_cache_find(
 
 #[no_mangle]
 pub fn realpath_cache_size() -> zend_long {
-    unsafe {
-    return (*cwd_globals.as_ptr()).realpath_cache_size;
-    }
+    return php_zend_helpers::ptr_ref(cwd_globals.as_ptr()).realpath_cache_size;
 }
 #[no_mangle]
 pub extern "C" fn realpath_cache_max_buckets() -> zend_long {

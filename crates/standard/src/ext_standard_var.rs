@@ -3959,9 +3959,7 @@ pub extern "C" fn php_var_serialize_set_incomplete_classes_only(
     mut d: php_serialize_data_t,
     mut incomplete_classes_only: bool,
 ) {
-    unsafe {
-    (*d).incomplete_classes_only = incomplete_classes_only;
-    }
+    php_zend_helpers::ptr_mut(d).incomplete_classes_only = incomplete_classes_only;
 }
 #[no_mangle]
 pub extern "C" fn php_var_serialize_destroy(mut d: php_serialize_data_t) {

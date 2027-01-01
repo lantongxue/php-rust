@@ -231,14 +231,10 @@ pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type zend_executor_globals = _zend_executor_globals;
 pub fn zend_init_fpu() {
-    unsafe {
-    (*executor_globals.as_ptr()).saved_fpu_cw_ptr = NULL;
-    }
+    php_zend_helpers::ptr_mut(executor_globals.as_ptr()).saved_fpu_cw_ptr = NULL;
 }
 pub fn zend_shutdown_fpu() {
-    unsafe {
-    (*executor_globals.as_ptr()).saved_fpu_cw_ptr = NULL;
-    }
+    php_zend_helpers::ptr_mut(executor_globals.as_ptr()).saved_fpu_cw_ptr = NULL;
 }
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

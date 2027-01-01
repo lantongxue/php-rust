@@ -2561,9 +2561,7 @@ fn mysqlnd_mysqlnd_result_unbuffered_num_rows_pub(
 fn mysqlnd_mysqlnd_result_buffered_num_rows_pub(
     result: *const MYSQLND_RES_BUFFERED,
 ) -> uint64_t {
-    unsafe {
-    return (*result).row_count;
-    }
+    return php_zend_helpers::ptr_ref(result).row_count;
 }
 fn mysqlnd_mysqlnd_res_num_rows_pub(result: *const MYSQLND_RES) -> uint64_t {
     unsafe {
@@ -2585,9 +2583,7 @@ fn mysqlnd_mysqlnd_res_num_rows_pub(result: *const MYSQLND_RES) -> uint64_t {
 fn mysqlnd_mysqlnd_res_num_fields_pub(
     result: *const MYSQLND_RES,
 ) -> ::core::ffi::c_uint {
-    unsafe {
-    return (*result).field_count;
-    }
+    return php_zend_helpers::ptr_ref(result).field_count;
 }
 fn mysqlnd_mysqlnd_res_fetch_field_pub(
     result: *mut MYSQLND_RES,

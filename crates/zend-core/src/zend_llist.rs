@@ -961,9 +961,7 @@ pub unsafe extern "C" fn zend_llist_apply_with_arguments(
     }
 }
 pub fn zend_llist_count(mut l: *mut zend_llist) -> size_t {
-    unsafe {
-    return (*l).count;
-    }
+    return php_zend_helpers::ptr_ref(l).count;
 }
 pub fn zend_llist_get_first_ex(
     mut l: *mut zend_llist,

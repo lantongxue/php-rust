@@ -625,18 +625,14 @@ pub extern "C" fn lxb_dom_document_attach_doctype(
     mut document: *mut lxb_dom_document_t,
     mut doctype: *mut lxb_dom_document_type_t,
 ) {
-    unsafe {
-    (*document).doctype = doctype;
-    }
+    php_zend_helpers::ptr_mut(document).doctype = doctype;
 }
 #[no_mangle]
 pub extern "C" fn lxb_dom_document_attach_element(
     mut document: *mut lxb_dom_document_t,
     mut element: *mut lxb_dom_element_t,
 ) {
-    unsafe {
-    (*document).element = element;
-    }
+    php_zend_helpers::ptr_mut(document).element = element;
 }
 #[no_mangle]
 pub extern "C" fn lxb_dom_document_create_element(

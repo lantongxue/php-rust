@@ -966,9 +966,7 @@ pub fn zend_shared_alloc_get_xlat_entry(
     }
 }
 pub fn zend_shared_alloc_get_free_memory() -> size_t {
-    unsafe {
-    return (*smm_shared_globals.get()).shared_free;
-    }
+    return php_zend_helpers::ptr_ref(smm_shared_globals.get()).shared_free;
 }
 pub fn zend_shared_alloc_save_state() {
     unsafe {
