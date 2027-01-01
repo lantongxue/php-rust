@@ -1571,10 +1571,11 @@ pub fn php_imagick_imagickdraw_rw_fail_to_exception(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
+pub extern "C" fn php_imagick_zval_to_pointinfo_array(
     mut coordinate_array: *mut zval,
     mut num_elements: *mut ::core::ffi::c_int,
 ) -> *mut PointInfo {
+    unsafe {
     let mut coordinates: *mut PointInfo = ::core::ptr::null_mut::<PointInfo>();
     let mut elements: ::core::ffi::c_long = 0;
     let mut sub_elements: ::core::ffi::c_long = 0;
@@ -1795,6 +1796,7 @@ pub unsafe extern "C" fn php_imagick_zval_to_pointinfo_array(
         _count = _count.wrapping_sub(1);
     }
     return coordinates;
+    }
 }
 pub fn php_imagick_throw_exception(
     mut type_0: php_imagick_class_type_t,

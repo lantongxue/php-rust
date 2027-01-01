@@ -201,10 +201,11 @@ fn timelib_diff_with_tzid(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_diff(
+pub extern "C" fn timelib_diff(
     mut one: *mut timelib_time,
     mut two: *mut timelib_time,
 ) -> *mut timelib_rel_time {
+    unsafe {
     let mut rt: *mut timelib_rel_time = ::core::ptr::null_mut::<timelib_rel_time>();
     if (*one).zone_type == TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint
         && (*two).zone_type == TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint
@@ -231,6 +232,7 @@ pub unsafe extern "C" fn timelib_diff(
     (*rt).days = timelib_diff_days(one, two) as timelib_sll;
     timelib_do_rel_normalize(if php_zend_type_core::value_is_nonzero((*rt).invert) { one } else { two }, rt);
     return rt;
+    }
 }
 pub fn timelib_diff_days(
     mut one: *mut timelib_time,
@@ -281,10 +283,11 @@ pub fn timelib_diff_days(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_add(
+pub extern "C" fn timelib_add(
     mut old_time: *mut timelib_time,
     mut interval: *mut timelib_rel_time,
 ) -> *mut timelib_time {
+    unsafe {
     let mut bias: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut t: *mut timelib_time = timelib_time_clone(old_time);
     if php_zend_type_core::value_is_nonzero((*interval).have_weekday_relative) || php_zend_type_core::value_is_nonzero((*interval).have_special_relative) {
@@ -316,12 +319,14 @@ pub unsafe extern "C" fn timelib_add(
     timelib_update_from_sse(t);
     (*t).have_relative = 0 as ::core::ffi::c_uint;
     return t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_sub(
+pub extern "C" fn timelib_sub(
     mut old_time: *mut timelib_time,
     mut interval: *mut timelib_rel_time,
 ) -> *mut timelib_time {
+    unsafe {
     let mut bias: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut t: *mut timelib_time = timelib_time_clone(old_time);
     if php_zend_type_core::value_is_nonzero((*interval).invert) {
@@ -345,6 +350,7 @@ pub unsafe extern "C" fn timelib_sub(
     timelib_update_from_sse(t);
     (*t).have_relative = 0 as ::core::ffi::c_uint;
     return t;
+    }
 }
 fn do_range_limit(
     mut start: timelib_sll,
@@ -363,10 +369,11 @@ fn do_range_limit(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_add_wall(
+pub extern "C" fn timelib_add_wall(
     mut old_time: *mut timelib_time,
     mut interval: *mut timelib_rel_time,
 ) -> *mut timelib_time {
+    unsafe {
     let mut bias: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut t: *mut timelib_time = timelib_time_clone(old_time);
     (*t).have_relative = 1 as ::core::ffi::c_uint;
@@ -420,12 +427,14 @@ pub unsafe extern "C" fn timelib_add_wall(
     }
     (*t).have_relative = 0 as ::core::ffi::c_uint;
     return t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_sub_wall(
+pub extern "C" fn timelib_sub_wall(
     mut old_time: *mut timelib_time,
     mut interval: *mut timelib_rel_time,
 ) -> *mut timelib_time {
+    unsafe {
     let mut bias: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut t: *mut timelib_time = timelib_time_clone(old_time);
     (*t).have_relative = 1 as ::core::ffi::c_uint;
@@ -479,5 +488,6 @@ pub unsafe extern "C" fn timelib_sub_wall(
     }
     (*t).have_relative = 0 as ::core::ffi::c_uint;
     return t;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

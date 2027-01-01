@@ -1557,32 +1557,37 @@ fn lexbor_libxml2_bridge_convert(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_libxml2_bridge_parse_context_init(
+pub extern "C" fn lexbor_libxml2_bridge_parse_context_init(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
 ) {
+    unsafe {
     memset(
         ctx as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<lexbor_libxml2_bridge_parse_context>() as size_t,
     );
+    }
 }
 #[no_mangle]
-pub unsafe fn lexbor_libxml2_bridge_parse_set_error_callbacks(
+pub fn lexbor_libxml2_bridge_parse_set_error_callbacks(
     mut ctx: *mut lexbor_libxml2_bridge_parse_context,
     mut tokenizer_error_reporter: lexbor_libxml2_bridge_tokenizer_error_reporter,
     mut tree_error_reporter: lexbor_libxml2_bridge_tree_error_reporter,
 ) {
+    unsafe {
     (*ctx).tokenizer_error_reporter = tokenizer_error_reporter;
     (*ctx).tree_error_reporter = tree_error_reporter;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_libxml2_bridge_convert_document(
+pub extern "C" fn lexbor_libxml2_bridge_convert_document(
     mut document: *mut lxb_html_document_t,
     mut doc_out: *mut xmlDocPtr,
     mut compact_text_nodes: bool,
     mut create_default_ns: bool,
     mut private_data: *mut php_dom_private_data,
 ) -> lexbor_libxml2_bridge_status {
+    unsafe {
     let mut lxml_doc: xmlDocPtr = php_dom_create_html_doc();
     if php_zend_type_core::ptr_is_absent(lxml_doc.is_null()) {
         return LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
@@ -1608,9 +1613,10 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_convert_document(
     }
     *doc_out = lxml_doc;
     return LEXBOR_LIBXML2_BRIDGE_STATUS_OK;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_libxml2_bridge_convert_fragment(
+pub extern "C" fn lexbor_libxml2_bridge_convert_fragment(
     mut start_node: *mut lxb_dom_node_t,
     mut lxml_doc: xmlDocPtr,
     mut fragment_out: *mut xmlNodePtr,
@@ -1619,6 +1625,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_convert_fragment(
     mut in_template_contents: bool,
     mut private_data: *mut php_dom_private_data,
 ) -> lexbor_libxml2_bridge_status {
+    unsafe {
     let mut fragment: xmlNodePtr = xmlNewDocFragment(lxml_doc);
     if php_zend_type_core::ptr_is_absent(fragment.is_null()) {
         return LEXBOR_LIBXML2_BRIDGE_STATUS_OOM;
@@ -1641,9 +1648,10 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_convert_fragment(
     }
     *fragment_out = fragment;
     return LEXBOR_LIBXML2_BRIDGE_STATUS_OK;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
+pub extern "C" fn lexbor_libxml2_bridge_report_errors(
     mut ctx: *const lexbor_libxml2_bridge_parse_context,
     mut parser: *mut lxb_html_parser_t,
     mut input_html: *const lxb_char_t,
@@ -1651,6 +1659,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
     mut error_index_offset_tokenizer: *mut size_t,
     mut error_index_offset_tree: *mut size_t,
 ) {
+    unsafe {
     let mut error: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -1705,6 +1714,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
         index = index.wrapping_add(1);
     }
     *error_index_offset_tree = index;
+    }
 }
 fn dom_translate_quirks_mode(
     mut quirks_mode: lxb_dom_document_cmode_t,
@@ -1715,15 +1725,17 @@ fn dom_translate_quirks_mode(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lexbor_libxml2_bridge_copy_observations(
+pub extern "C" fn lexbor_libxml2_bridge_copy_observations(
     mut tree: *mut lxb_html_tree_t,
     mut observations: *mut lexbor_libxml2_bridge_extracted_observations,
 ) {
+    unsafe {
     (*observations).has_explicit_html_tag = (*tree).has_explicit_html_tag;
     (*observations).has_explicit_head_tag = (*tree).has_explicit_head_tag;
     (*observations).has_explicit_body_tag = (*tree).has_explicit_body_tag;
     (*observations).quirks_mode = dom_translate_quirks_mode(
         (*((*tree).document as *mut lxb_dom_document_t)).compat_mode,
     );
+    }
 }
 pub const __SHRT_MAX__: ::core::ffi::c_int = 32767 as ::core::ffi::c_int;

@@ -795,16 +795,19 @@ pub static intl_globals: php_zend_helpers::SyncCell<zend_intl_globals> = php_zen
     use_exceptions: false,
 });
 #[no_mangle]
-pub unsafe extern "C" fn intl_locale_get_default() -> *const ::core::ffi::c_char {
+pub extern "C" fn intl_locale_get_default() -> *const ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*intl_globals.as_ptr()).default_locale.is_null()) {
         return uloc_getDefault_74();
     }
     return (*intl_globals.as_ptr()).default_locale;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn canonicalize_locale_string(
+pub extern "C" fn canonicalize_locale_string(
     mut locale: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut canonicalized: [::core::ffi::c_char; 157] = [0; 157];
     let mut status: UErrorCode = U_ZERO_ERROR;
     let mut canonicalized_len: int32_t = 0;
@@ -820,6 +823,7 @@ pub unsafe extern "C" fn canonicalize_locale_string(
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return _estrdup(&raw mut canonicalized as *mut ::core::ffi::c_char);
+    }
 }
 fn OnUpdateErrorLevel(
     mut entry: *mut zend_ini_entry,

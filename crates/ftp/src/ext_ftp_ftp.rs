@@ -647,11 +647,12 @@ pub const PHP_FTP_FINISHED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_FTP_MOREDATA: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const FTP_BUFSIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn ftp_open(
+pub extern "C" fn ftp_open(
     mut host: *const ::core::ffi::c_char,
     mut port: ::core::ffi::c_short,
     mut timeout_sec: zend_long,
 ) -> *mut ftpbuf_t {
+    unsafe {
     let mut ftp: *mut ftpbuf_t = ::core::ptr::null_mut::<ftpbuf_t>();
     let mut size: socklen_t = 0;
     let mut tv: timeval = timeval { tv_sec: 0, tv_usec: 0 };
@@ -709,9 +710,11 @@ pub unsafe extern "C" fn ftp_open(
     }
     _efree(ftp as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<ftpbuf_t>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_close(mut ftp: *mut ftpbuf_t) {
+pub extern "C" fn ftp_close(mut ftp: *mut ftpbuf_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return;
     }
@@ -730,6 +733,7 @@ pub unsafe extern "C" fn ftp_close(mut ftp: *mut ftpbuf_t) {
     }
     ftp_gc(ftp);
     _efree(ftp as *mut ::core::ffi::c_void);
+    }
 }
 pub fn ftp_gc(mut ftp: *mut ftpbuf_t) {
     unsafe {
@@ -747,7 +751,8 @@ pub fn ftp_gc(mut ftp: *mut ftpbuf_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_quit(mut ftp: *mut ftpbuf_t) -> bool {
+pub extern "C" fn ftp_quit(mut ftp: *mut ftpbuf_t) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -769,6 +774,7 @@ pub unsafe extern "C" fn ftp_quit(mut ftp: *mut ftpbuf_t) -> bool {
         (*ftp).pwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     return true_0 != 0;
+    }
 }
 fn ftp_ssl_new_session_cb(
     mut ssl: *mut SSL,
@@ -785,13 +791,14 @@ fn ftp_ssl_new_session_cb(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_login(
+pub extern "C" fn ftp_login(
     mut ftp: *mut ftpbuf_t,
     mut user: *const ::core::ffi::c_char,
     user_len: size_t,
     mut pass: *const ::core::ffi::c_char,
     pass_len: size_t,
 ) -> bool {
+    unsafe {
     let mut ctx: *mut SSL_CTX = ::core::ptr::null_mut::<SSL_CTX>();
     let mut ssl_ctx_options: ::core::ffi::c_long = SSL_OP_ALL as ::core::ffi::c_long;
     let mut err: ::core::ffi::c_int = 0;
@@ -993,10 +1000,12 @@ pub unsafe extern "C" fn ftp_login(
         return false_0 != 0;
     }
     return (*ftp).resp == 230 as ::core::ffi::c_int;
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn ftp_syst(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char {
+pub extern "C" fn ftp_syst(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut syst: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1035,9 +1044,11 @@ pub unsafe extern "C" fn ftp_syst(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi:
         *end = ' ' as i32 as ::core::ffi::c_char;
     }
     return (*ftp).syst;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_pwd(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char {
+pub extern "C" fn ftp_pwd(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut pwd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1074,13 +1085,15 @@ pub unsafe extern "C" fn ftp_pwd(mut ftp: *mut ftpbuf_t) -> *const ::core::ffi::
     }
     (*ftp).pwd = _estrndup(pwd, end.offset_from(pwd) as ::core::ffi::c_long as size_t);
     return (*ftp).pwd;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_exec(
+pub extern "C" fn ftp_exec(
     mut ftp: *mut ftpbuf_t,
     mut cmd: *const ::core::ffi::c_char,
     cmd_len: size_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -1098,14 +1111,16 @@ pub unsafe extern "C" fn ftp_exec(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_raw(
+pub extern "C" fn ftp_raw(
     mut ftp: *mut ftpbuf_t,
     mut cmd: *const ::core::ffi::c_char,
     cmd_len: size_t,
     mut return_value: *mut zval,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) || php_zend_type_core::ptr_is_absent(cmd.is_null()) {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
@@ -1164,13 +1179,15 @@ pub unsafe extern "C" fn ftp_raw(
             return;
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_chdir(
+pub extern "C" fn ftp_chdir(
     mut ftp: *mut ftpbuf_t,
     mut dir: *const ::core::ffi::c_char,
     dir_len: size_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -1192,9 +1209,11 @@ pub unsafe extern "C" fn ftp_chdir(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_cdup(mut ftp: *mut ftpbuf_t) -> bool {
+pub extern "C" fn ftp_cdup(mut ftp: *mut ftpbuf_t) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -1216,13 +1235,15 @@ pub unsafe extern "C" fn ftp_cdup(mut ftp: *mut ftpbuf_t) -> bool {
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_mkdir(
+pub extern "C" fn ftp_mkdir(
     mut ftp: *mut ftpbuf_t,
     mut dir: *const ::core::ffi::c_char,
     dir_len: size_t,
 ) -> *mut zend_string {
+    unsafe {
     let mut mkd: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1264,13 +1285,15 @@ pub unsafe extern "C" fn ftp_mkdir(
     ) as *mut zend_string;
     *end = '"' as i32 as ::core::ffi::c_char;
     return ret;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_rmdir(
+pub extern "C" fn ftp_rmdir(
     mut ftp: *mut ftpbuf_t,
     mut dir: *const ::core::ffi::c_char,
     dir_len: size_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -1288,14 +1311,16 @@ pub unsafe extern "C" fn ftp_rmdir(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_chmod(
+pub extern "C" fn ftp_chmod(
     mut ftp: *mut ftpbuf_t,
     mode: ::core::ffi::c_int,
     mut filename: *const ::core::ffi::c_char,
     filename_len: size_t,
 ) -> bool {
+    unsafe {
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1329,13 +1354,15 @@ pub unsafe extern "C" fn ftp_chmod(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_alloc(
+pub extern "C" fn ftp_alloc(
     mut ftp: *mut ftpbuf_t,
     size: zend_long,
     mut response: *mut *mut zend_string,
 ) -> bool {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 64] = [0; 64];
     let mut buffer_len: ::core::ffi::c_int = 0;
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) || php_zend_type_core::value_is_nonpositive(size) {
@@ -1377,13 +1404,15 @@ pub unsafe extern "C" fn ftp_alloc(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_nlist(
+pub extern "C" fn ftp_nlist(
     mut ftp: *mut ftpbuf_t,
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> *mut *mut ::core::ffi::c_char {
+    unsafe {
     return ftp_genlist(
         ftp,
         b"NLST\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1392,14 +1421,16 @@ pub unsafe extern "C" fn ftp_nlist(
         path,
         path_len,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_list(
+pub extern "C" fn ftp_list(
     mut ftp: *mut ftpbuf_t,
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
     mut recursive: ::core::ffi::c_int,
 ) -> *mut *mut ::core::ffi::c_char {
+    unsafe {
     return ftp_genlist(
         ftp,
         if recursive != 0 {
@@ -1417,13 +1448,15 @@ pub unsafe extern "C" fn ftp_list(
         path,
         path_len,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_mlsd(
+pub extern "C" fn ftp_mlsd(
     mut ftp: *mut ftpbuf_t,
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> *mut *mut ::core::ffi::c_char {
+    unsafe {
     return ftp_genlist(
         ftp,
         b"MLSD\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1432,6 +1465,7 @@ pub unsafe extern "C" fn ftp_mlsd(
         path,
         path_len,
     );
+    }
 }
 pub fn ftp_mlsd_parse_line(
     mut ht: *mut HashTable,
@@ -1542,10 +1576,11 @@ fn ftp_type(mut ftp: *mut ftpbuf_t, mut type_0: ftptype_t) -> bool {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_pasv(
+pub extern "C" fn ftp_pasv(
     mut ftp: *mut ftpbuf_t,
     mut pasv: ::core::ffi::c_int,
 ) -> bool {
+    unsafe {
     let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1685,9 +1720,10 @@ pub unsafe extern "C" fn ftp_pasv(
     (*sin).sin_port = ipbox.s[2 as ::core::ffi::c_int as usize] as in_port_t;
     (*ftp).pasv = 2 as ::core::ffi::c_int;
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_get(
+pub extern "C" fn ftp_get(
     mut ftp: *mut ftpbuf_t,
     mut outstream: *mut php_stream,
     mut path: *const ::core::ffi::c_char,
@@ -1695,6 +1731,7 @@ pub unsafe extern "C" fn ftp_get(
     mut type_0: ftptype_t,
     mut resumepos: zend_long,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut rcvd: size_t = 0;
@@ -1850,6 +1887,7 @@ pub unsafe extern "C" fn ftp_get(
     data_close(ftp);
     (*ftp).in_use = false_0 != 0;
     return false_0 != 0;
+    }
 }
 fn ftp_send_stream_to_data_socket(
     mut ftp: *mut ftpbuf_t,
@@ -1963,7 +2001,7 @@ fn ftp_send_stream_to_data_socket(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_put(
+pub extern "C" fn ftp_put(
     mut ftp: *mut ftpbuf_t,
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
@@ -1971,6 +2009,7 @@ pub unsafe extern "C" fn ftp_put(
     mut type_0: ftptype_t,
     mut startpos: zend_long,
 ) -> bool {
+    unsafe {
     let mut current_block: u64;
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut arg: [::core::ffi::c_char; 20] = [0; 20];
@@ -2061,15 +2100,17 @@ pub unsafe extern "C" fn ftp_put(
     data_close(ftp);
     (*ftp).in_use = false_0 != 0;
     return false_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_append(
+pub extern "C" fn ftp_append(
     mut ftp: *mut ftpbuf_t,
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
     mut instream: *mut php_stream,
     mut type_0: ftptype_t,
 ) -> bool {
+    unsafe {
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
@@ -2128,13 +2169,15 @@ pub unsafe extern "C" fn ftp_append(
     data_close(ftp);
     (*ftp).in_use = false_0 != 0;
     return false_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_size(
+pub extern "C" fn ftp_size(
     mut ftp: *mut ftpbuf_t,
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> zend_long {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return -(1 as ::core::ffi::c_int) as zend_long;
     }
@@ -2155,13 +2198,15 @@ pub unsafe extern "C" fn ftp_size(
         return -(1 as ::core::ffi::c_int) as zend_long;
     }
     return atoll(&raw mut (*ftp).inbuf as *mut ::core::ffi::c_char) as zend_long;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_mdtm(
+pub extern "C" fn ftp_mdtm(
     mut ftp: *mut ftpbuf_t,
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> time_t {
+    unsafe {
     let mut stamp: time_t = 0;
     let mut gmt: *mut tm = ::core::ptr::null_mut::<tm>();
     let mut tmbuf: tm = tm {
@@ -2246,13 +2291,15 @@ pub unsafe extern "C" fn ftp_mdtm(
     tm.tm_isdst = (*gmt).tm_isdst;
     stamp = mktime(&raw mut tm);
     return stamp;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_delete(
+pub extern "C" fn ftp_delete(
     mut ftp: *mut ftpbuf_t,
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -2270,15 +2317,17 @@ pub unsafe extern "C" fn ftp_delete(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_rename(
+pub extern "C" fn ftp_rename(
     mut ftp: *mut ftpbuf_t,
     mut src: *const ::core::ffi::c_char,
     src_len: size_t,
     mut dest: *const ::core::ffi::c_char,
     dest_len: size_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -2309,13 +2358,15 @@ pub unsafe extern "C" fn ftp_rename(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_site(
+pub extern "C" fn ftp_site(
     mut ftp: *mut ftpbuf_t,
     mut cmd: *const ::core::ffi::c_char,
     cmd_len: size_t,
 ) -> bool {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;
     }
@@ -2335,6 +2386,7 @@ pub unsafe extern "C" fn ftp_site(
         return false_0 != 0;
     }
     return true_0 != 0;
+    }
 }
 fn ftp_putcmd(
     mut ftp: *mut ftpbuf_t,
@@ -3521,7 +3573,7 @@ fn ftp_genlist(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_nb_get(
+pub extern "C" fn ftp_nb_get(
     mut ftp: *mut ftpbuf_t,
     mut outstream: *mut php_stream,
     mut path: *const ::core::ffi::c_char,
@@ -3529,6 +3581,7 @@ pub unsafe extern "C" fn ftp_nb_get(
     mut type_0: ftptype_t,
     mut resumepos: zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut arg: [::core::ffi::c_char; 20] = [0; 20];
@@ -3627,11 +3680,13 @@ pub unsafe extern "C" fn ftp_nb_get(
     }
     data_close(ftp);
     return PHP_FTP_FAILED;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_nb_continue_read(
+pub extern "C" fn ftp_nb_continue_read(
     mut ftp: *mut ftpbuf_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -3723,9 +3778,10 @@ pub unsafe extern "C" fn ftp_nb_continue_read(
     (*ftp).in_use = false_0 != 0;
     data_close(ftp);
     return PHP_FTP_FAILED;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_nb_put(
+pub extern "C" fn ftp_nb_put(
     mut ftp: *mut ftpbuf_t,
     mut path: *const ::core::ffi::c_char,
     path_len: size_t,
@@ -3733,6 +3789,7 @@ pub unsafe extern "C" fn ftp_nb_put(
     mut type_0: ftptype_t,
     mut startpos: zend_long,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut data: *mut databuf_t = ::core::ptr::null_mut::<databuf_t>();
     let mut arg: [::core::ffi::c_char; 20] = [0; 20];
@@ -3808,11 +3865,13 @@ pub unsafe extern "C" fn ftp_nb_put(
     }
     data_close(ftp);
     return PHP_FTP_FAILED;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn ftp_nb_continue_write(
+pub extern "C" fn ftp_nb_continue_write(
     mut ftp: *mut ftpbuf_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*ftp).in_use {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
@@ -3852,6 +3911,7 @@ pub unsafe extern "C" fn ftp_nb_continue_write(
     (*ftp).nb = false;
     (*ftp).in_use = false_0 != 0;
     return PHP_FTP_FAILED;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

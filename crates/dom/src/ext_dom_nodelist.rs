@@ -494,9 +494,10 @@ pub fn zim_DOMNodeList_getIterator(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn dom_modern_nodelist_get_index(
+pub extern "C" fn dom_modern_nodelist_get_index(
     mut offset: *const zval,
 ) -> dom_nodelist_dimension_index {
+    unsafe {
     let mut ret: dom_nodelist_dimension_index = dom_nodelist_dimension_index {
         c2rust_unnamed: C2RustUnnamed_17 { lval: 0 },
         type_0: DOM_NODELIST_DIM_ILLEGAL,
@@ -528,6 +529,7 @@ pub unsafe extern "C" fn dom_modern_nodelist_get_index(
         ret.type_0 = DOM_NODELIST_DIM_ILLEGAL;
     }
     return ret;
+    }
 }
 pub fn dom_modern_nodelist_read_dimension(
     mut object: *mut zend_object,

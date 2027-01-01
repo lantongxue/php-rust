@@ -950,9 +950,10 @@ fn lxb_selectors_adapted_set_entry_id(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_selectors_init(
+pub extern "C" fn lxb_selectors_init(
     mut selectors: *mut lxb_selectors_t,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     (*selectors).objs = lexbor_dobject_create();
     status = lexbor_dobject_init(
@@ -974,6 +975,7 @@ pub unsafe extern "C" fn lxb_selectors_init(
     }
     (*selectors).options = LXB_SELECTORS_OPT_DEFAULT;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    }
 }
 pub fn lxb_selectors_clean(mut selectors: *mut lxb_selectors_t) {
     unsafe {
@@ -982,16 +984,19 @@ pub fn lxb_selectors_clean(mut selectors: *mut lxb_selectors_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_selectors_destroy(mut selectors: *mut lxb_selectors_t) {
+pub extern "C" fn lxb_selectors_destroy(mut selectors: *mut lxb_selectors_t) {
+    unsafe {
     (*selectors).objs = lexbor_dobject_destroy((*selectors).objs, true_0 != 0);
     (*selectors).nested = lexbor_dobject_destroy((*selectors).nested, true_0 != 0);
+    }
 }
-unsafe fn lxb_selectors_state_entry_create(
+fn lxb_selectors_state_entry_create(
     mut selectors: *mut lxb_selectors_t,
     mut selector: *const lxb_css_selector_t,
     mut root: *mut lxb_selectors_entry_t,
     mut node: *const xmlNode,
 ) -> *mut lxb_selectors_entry_t {
+    unsafe {
     let mut entry: *mut lxb_selectors_entry_t = ::core::ptr::null_mut::<
         lxb_selectors_entry_t,
     >();
@@ -1018,6 +1023,7 @@ unsafe fn lxb_selectors_state_entry_create(
     }
     (*entry).combinator = combinator;
     return entry;
+    }
 }
 fn lxb_selectors_state_entry_create_forward(
     mut selectors: *mut lxb_selectors_t,
@@ -1325,13 +1331,14 @@ fn lxb_selectors_switch_to_not_found(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_selectors_find(
+pub extern "C" fn lxb_selectors_find(
     mut selectors: *mut lxb_selectors_t,
     mut root: *const xmlNode,
     mut list: *const lxb_css_selector_list_t,
     mut cb: lxb_selectors_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut entry: *mut lxb_selectors_entry_t = ::core::ptr::null_mut::<
         lxb_selectors_entry_t,
     >();
@@ -1358,15 +1365,17 @@ pub unsafe extern "C" fn lxb_selectors_find(
     (*selectors).current = &raw mut nested;
     (*selectors).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     return lxb_selectors_tree(selectors, root);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_selectors_match_node(
+pub extern "C" fn lxb_selectors_match_node(
     mut selectors: *mut lxb_selectors_t,
     mut node: *const xmlNode,
     mut list: *const lxb_css_selector_list_t,
     mut cb: lxb_selectors_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
+    unsafe {
     let mut status: lxb_status_t = 0;
     let mut entry: *mut lxb_selectors_entry_t = ::core::ptr::null_mut::<
         lxb_selectors_entry_t,
@@ -1401,6 +1410,7 @@ pub unsafe extern "C" fn lxb_selectors_match_node(
     status = lxb_selectors_run(selectors, node);
     lxb_selectors_clean(selectors);
     return status;
+    }
 }
 
 fn lxb_selectors_tree(

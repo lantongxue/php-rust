@@ -11,7 +11,8 @@ pub type zend_bool = bool;
 pub type zend_long = int64_t;
 pub type int64_t = __int64_t;
 #[no_mangle]
-pub unsafe extern "C" fn apc_time() -> time_t {
+pub extern "C" fn apc_time() -> time_t {
+    unsafe {
     if (*apcu_globals.as_ptr()).use_request_time {
         if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).request_time) {
             (*apcu_globals.as_ptr()).request_time = sapi_get_request_time() as time_t;
@@ -20,4 +21,5 @@ pub unsafe extern "C" fn apc_time() -> time_t {
     } else {
         return time(::core::ptr::null_mut::<time_t>())
     };
+    }
 }

@@ -112,12 +112,13 @@ fn csv_parse(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_is_csv(
+pub extern "C" fn file_is_csv(
     mut ms: *mut magic_set,
     mut b: *const buffer,
     mut looks_text: ::core::ffi::c_int,
     mut code: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uc: *const ::core::ffi::c_uchar = (*b).fbuf as *const ::core::ffi::c_uchar;
     let mut ue: *const ::core::ffi::c_uchar = uc.offset((*b).flen as isize);
     let mut mime: ::core::ffi::c_int = (*ms).flags & MAGIC_MIME;
@@ -159,6 +160,7 @@ pub unsafe extern "C" fn file_is_csv(
         return -(1 as ::core::ffi::c_int);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub const MAGIC_MIME_TYPE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const MAGIC_MIME_ENCODING: ::core::ffi::c_int = 0x400 as ::core::ffi::c_int;

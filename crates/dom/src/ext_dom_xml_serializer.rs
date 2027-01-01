@@ -2897,7 +2897,7 @@ fn dom_xml_serialization_algorithm(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn dom_xml_serialize(
+pub extern "C" fn dom_xml_serialize(
     mut ctxt: xmlSaveCtxtPtr,
     mut out: xmlOutputBufferPtr,
     mut node: xmlNodePtr,
@@ -2905,6 +2905,7 @@ pub unsafe extern "C" fn dom_xml_serialize(
     mut require_well_formed: bool,
     mut private_data: *mut php_dom_private_data,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut namespace: *const xmlChar = ::core::ptr::null::<xmlChar>();
     let mut namespace_prefix_map: dom_xml_ns_prefix_map = dom_xml_ns_prefix_map {
         ht: ::core::ptr::null_mut::<HashTable>(),
@@ -2942,6 +2943,7 @@ pub unsafe extern "C" fn dom_xml_serialize(
     );
     dom_xml_ns_prefix_map_dtor(&raw mut namespace_prefix_map);
     return result;
+    }
 }
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

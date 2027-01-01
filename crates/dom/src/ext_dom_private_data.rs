@@ -340,7 +340,8 @@ pub fn php_dom_ns_mapper_from_private(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_data {
+pub extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_data {
+    unsafe {
     let mut private_data: *mut php_dom_private_data = (if false {
         if ::core::mem::size_of::<php_dom_private_data>() as usize <= 8 as usize {
             _emalloc_8()
@@ -467,6 +468,7 @@ pub unsafe extern "C" fn php_dom_private_data_create() -> *mut php_dom_private_d
     );
     (*private_data).template_fragments = ::core::ptr::null_mut::<HashTable>();
     return private_data;
+    }
 }
 pub fn php_dom_private_data_destroy(
     mut data: *mut php_dom_private_data,

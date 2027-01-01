@@ -318,14 +318,17 @@ pub const EVENT_HAD_ERR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 #[used]
 static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: magic.c,v 1.123 2023/12/29 18:04:48 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub unsafe extern "C" fn magic_open(mut flags: ::core::ffi::c_int) -> magic_t {
+pub extern "C" fn magic_open(mut flags: ::core::ffi::c_int) -> magic_t {
+    unsafe {
     return file_ms_alloc(flags) as magic_t;
+    }
 }
-unsafe fn unreadable_info(
+fn unreadable_info(
     mut ms: *mut magic_set,
     mut md: mode_t,
     mut file: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_present(file.is_null()) {
         if access(file, W_OK) == 0 as ::core::ffi::c_int {
             if file_printf(
@@ -363,23 +366,28 @@ unsafe fn unreadable_info(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn magic_close(mut ms: *mut magic_set) {
+pub extern "C" fn magic_close(mut ms: *mut magic_set) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return;
     }
     file_ms_free(ms);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn magic_load(
+pub extern "C" fn magic_load(
     mut ms: *mut magic_set,
     mut magicfile: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     return file_apprentice(ms, magicfile, FILE_LOAD);
+    }
 }
 
 
@@ -387,14 +395,16 @@ pub unsafe extern "C" fn magic_load(
 
 
 #[no_mangle]
-pub unsafe extern "C" fn magic_stream(
+pub extern "C" fn magic_stream(
     mut ms: *mut magic_set,
     mut stream: *mut php_stream,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     return file_or_stream(ms, ::core::ptr::null::<::core::ffi::c_char>(), stream);
+    }
 }
 fn file_or_stream(
     mut ms: *mut magic_set,
@@ -863,11 +873,12 @@ fn file_or_stream(
 pub const SLOP: usize = (1 as usize)
     .wrapping_add(::core::mem::size_of::<VALUETYPE>() as usize);
 #[no_mangle]
-pub unsafe extern "C" fn magic_buffer(
+pub extern "C" fn magic_buffer(
     mut ms: *mut magic_set,
     mut buf: *const ::core::ffi::c_void,
     mut nb: size_t,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
@@ -886,11 +897,13 @@ pub unsafe extern "C" fn magic_buffer(
         return ::core::ptr::null::<::core::ffi::c_char>();
     }
     return file_getbuffer(ms);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn magic_error(
+pub extern "C" fn magic_error(
     mut ms: *mut magic_set,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return b"Magic database is not open\0" as *const u8
             as *const ::core::ffi::c_char;
@@ -900,9 +913,11 @@ pub unsafe extern "C" fn magic_error(
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn magic_errno(mut ms: *mut magic_set) -> ::core::ffi::c_int {
+pub extern "C" fn magic_errno(mut ms: *mut magic_set) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return EINVAL;
     }
@@ -911,24 +926,29 @@ pub unsafe extern "C" fn magic_errno(mut ms: *mut magic_set) -> ::core::ffi::c_i
     } else {
         0 as ::core::ffi::c_int
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn magic_getflags(mut ms: *mut magic_set) -> ::core::ffi::c_int {
+pub extern "C" fn magic_getflags(mut ms: *mut magic_set) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     return (*ms).flags;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn magic_setflags(
+pub extern "C" fn magic_setflags(
     mut ms: *mut magic_set,
     mut flags: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
     (*ms).flags = flags;
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub fn magic_version() -> ::core::ffi::c_int {
     return MAGIC_VERSION;

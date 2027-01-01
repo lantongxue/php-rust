@@ -259,10 +259,12 @@ pub fn zend_string_realloc(s: *mut zend_string, len: usize, _persistent: bool) -
 }
 /// zend_string_truncate(s, len, false)
 #[no_mangle]
-pub unsafe extern "C" fn zend_string_truncate(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
+pub extern "C" fn zend_string_truncate(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
+    unsafe {
     zstr_set_len(s, len);
     *zstr_val(s).add(len) = 0;
     s
+    }
 }
 
 pub fn retval_long(rv: &mut zval, v: i64) {

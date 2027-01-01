@@ -1811,7 +1811,7 @@ fn php_dom_xpath_callbacks_ensure_ns(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_xpath_callbacks_update_method_handler(
+pub extern "C" fn php_dom_xpath_callbacks_update_method_handler(
     mut registry: *mut php_dom_xpath_callbacks,
     mut ctxt: xmlXPathContextPtr,
     mut ns: *mut zend_string,
@@ -1820,6 +1820,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_update_method_handler(
     mut name_validation: php_dom_xpath_callback_name_validation,
     mut register_func: php_dom_xpath_callbacks_register_func_ctx,
 ) -> zend_result {
+    unsafe {
     let mut namespace: *mut php_dom_xpath_callback_ns = php_dom_xpath_callbacks_ensure_ns(
         registry,
         ns,
@@ -1833,9 +1834,10 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_update_method_handler(
         name_validation,
         register_func,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_xpath_callbacks_update_single_method_handler(
+pub extern "C" fn php_dom_xpath_callbacks_update_single_method_handler(
     mut registry: *mut php_dom_xpath_callbacks,
     mut ctxt: xmlXPathContextPtr,
     mut ns: *mut zend_string,
@@ -1844,6 +1846,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_update_single_method_handler(
     mut name_validation: php_dom_xpath_callback_name_validation,
     mut register_func: php_dom_xpath_callbacks_register_func_ctx,
 ) -> zend_result {
+    unsafe {
     if !php_dom_xpath_is_callback_name_valid_and_throw(
         name,
         name_validation,
@@ -1996,6 +1999,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_update_single_method_handler(
     }
     (*namespace).mode = PHP_DOM_REG_FUNC_MODE_SET;
     return SUCCESS;
+    }
 }
 fn php_dom_xpath_callback_fetch_args(
     mut ctxt: xmlXPathParserContextPtr,
@@ -2366,7 +2370,7 @@ fn php_dom_xpath_callback_dispatch(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_xpath_callbacks_call_php_ns(
+pub extern "C" fn php_dom_xpath_callbacks_call_php_ns(
     mut xpath_callbacks: *mut php_dom_xpath_callbacks,
     mut ctxt: xmlXPathParserContextPtr,
     mut num_args: ::core::ffi::c_int,
@@ -2374,6 +2378,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_call_php_ns(
     mut intern: *mut dom_object,
     mut proxy_factory: php_dom_xpath_callbacks_proxy_factory,
 ) -> zend_result {
+    unsafe {
     let mut function_name: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -2430,9 +2435,10 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_call_php_ns(
         );
     }
     return result;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_xpath_callbacks_call_custom_ns(
+pub extern "C" fn php_dom_xpath_callbacks_call_custom_ns(
     mut xpath_callbacks: *mut php_dom_xpath_callbacks,
     mut ctxt: xmlXPathParserContextPtr,
     mut num_args: ::core::ffi::c_int,
@@ -2440,6 +2446,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_call_custom_ns(
     mut intern: *mut dom_object,
     mut proxy_factory: php_dom_xpath_callbacks_proxy_factory,
 ) -> zend_result {
+    unsafe {
     let mut param_count: uint32_t = num_args as uint32_t;
     let mut params: *mut zval = php_dom_xpath_callback_fetch_args(
         ctxt,
@@ -2478,6 +2485,7 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_call_custom_ns(
         );
     }
     return result;
+    }
 }
 use php_dom_helpers::dom_get_node_ce;
 

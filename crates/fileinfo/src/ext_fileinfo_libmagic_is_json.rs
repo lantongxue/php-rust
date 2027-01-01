@@ -455,10 +455,11 @@ fn json_parse(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_is_json(
+pub extern "C" fn file_is_json(
     mut ms: *mut magic_set,
     mut b: *const buffer,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut uc: *const ::core::ffi::c_uchar = (*b).fbuf as *const ::core::ffi::c_uchar;
     let mut ue: *const ::core::ffi::c_uchar = uc.offset((*b).flen as isize);
     let mut st: [size_t; 6] = [0; 6];
@@ -507,6 +508,7 @@ pub unsafe extern "C" fn file_is_json(
         return -(1 as ::core::ffi::c_int);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub const MAGIC_MIME_TYPE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const MAGIC_MIME_ENCODING: ::core::ffi::c_int = 0x400 as ::core::ffi::c_int;

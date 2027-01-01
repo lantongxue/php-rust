@@ -913,13 +913,15 @@ static php_hashcontext_handlers: php_zend_helpers::SyncCell<zend_object_handlers
     get_properties_for: None,
 });
 #[no_mangle]
-pub unsafe extern "C" fn php_hash_fetch_ops(mut algo: *mut zend_string) -> *const php_hash_ops {
+pub extern "C" fn php_hash_fetch_ops(mut algo: *mut zend_string) -> *const php_hash_ops {
+    unsafe {
     let mut lower: *mut zend_string = zend_string_tolower(algo);
     let mut ops: *const php_hash_ops =
         zend_hash_find_ptr(php_hash_hashtable.as_ptr(), lower as *mut zend_string)
             as *const php_hash_ops;
     zend_string_release(lower as *mut zend_string);
     return ops;
+    }
 }
 pub fn php_hash_register_algo(
     mut algo: *const ::core::ffi::c_char,
@@ -941,14 +943,16 @@ pub fn php_hash_register_algo(
     }
 }
 #[no_mangle]
-pub unsafe fn php_hash_copy(
+pub fn php_hash_copy(
     mut ops: *const ::core::ffi::c_void,
     mut orig_context: *const ::core::ffi::c_void,
     mut dest_context: *mut ::core::ffi::c_void,
 ) -> zend_result {
+    unsafe {
     let mut hash_ops: *mut php_hash_ops = ops as *mut php_hash_ops;
     memcpy(dest_context, orig_context, (*hash_ops).context_size);
     return SUCCESS;
+    }
 }
 #[inline]
 fn align_to(mut pos: size_t, mut alignment: size_t) -> size_t {
@@ -1231,29 +1235,33 @@ pub fn php_hash_unserialize_spec(
     }
 }
 #[no_mangle]
-pub unsafe fn php_hash_serialize(
+pub fn php_hash_serialize(
     mut hash: *const php_hashcontext_object,
     mut magic: *mut zend_long,
     mut zv: *mut zval,
 ) -> hash_spec_result {
+    unsafe {
     if (*(*hash).ops).serialize_spec.is_null() {
         return HASH_SPEC_FAILURE;
     }
     *magic = PHP_HASH_SERIALIZE_MAGIC_SPEC as zend_long;
     return php_hash_serialize_spec(hash, zv, (*(*hash).ops).serialize_spec);
+    }
 }
 #[no_mangle]
-pub unsafe fn php_hash_unserialize(
+pub fn php_hash_unserialize(
     mut hash: *mut php_hashcontext_object,
     mut magic: zend_long,
     mut zv: *const zval,
 ) -> hash_spec_result {
+    unsafe {
     if !(*(*hash).ops).serialize_spec.is_null()
         && magic == PHP_HASH_SERIALIZE_MAGIC_SPEC as zend_long
     {
         return php_hash_unserialize_spec(hash, zv, (*(*hash).ops).serialize_spec);
     }
     return HASH_SPEC_FAILURE;
+    }
 }
 fn php_hash_do_hash(
     mut return_value: *mut zval,

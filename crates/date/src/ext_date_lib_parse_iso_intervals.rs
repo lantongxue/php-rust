@@ -1933,7 +1933,7 @@ fn scan(mut s: *mut Scanner) -> ::core::ffi::c_int {
 }
 pub const YYMAXFILL: ::core::ffi::c_int = 20 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn timelib_strtointerval(
+pub extern "C" fn timelib_strtointerval(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut begin: *mut *mut timelib_time,
@@ -1942,6 +1942,7 @@ pub unsafe extern "C" fn timelib_strtointerval(
     mut recurrences: *mut ::core::ffi::c_int,
     mut errors: *mut *mut timelib_error_container,
 ) {
+    unsafe {
     let mut in_0: Scanner = _Scanner {
         fd: 0,
         lim: ::core::ptr::null_mut::<uchar>(),
@@ -2293,6 +2294,7 @@ pub unsafe extern "C" fn timelib_strtointerval(
     }
     if php_zend_type_core::value_is_nonzero(in_0.have_recurrences) {
         *recurrences = in_0.recurrences;
+    }
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

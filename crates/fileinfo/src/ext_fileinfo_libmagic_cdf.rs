@@ -927,15 +927,17 @@ pub fn cdf_unpack_dir(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_zero_stream(
+pub extern "C" fn cdf_zero_stream(
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     (*scn).sst_len = 0 as size_t;
     (*scn).sst_dirlen = 0 as size_t;
     (*scn).sst_ss = 0 as size_t;
     _efree((*scn).sst_tab);
     (*scn).sst_tab = NULL;
     return -(1 as ::core::ffi::c_int);
+    }
 }
 fn cdf_check_stream(
     sst: &cdf_stream_t,
@@ -1003,10 +1005,11 @@ fn cdf_read(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_read_header(
+pub extern "C" fn cdf_read_header(
     mut info: *const cdf_info_t,
     mut h: *mut cdf_header_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 512] = [0; 512];
     memcpy(
         &raw mut (*cdf_bo.as_ptr()).s as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
@@ -1036,6 +1039,7 @@ pub unsafe extern "C" fn cdf_read_header(
     }
     *__errno_location() = EFTYPE;
     return -(1 as ::core::ffi::c_int);
+    }
 }
 pub fn cdf_read_sector(
     mut info: *const cdf_info_t,
@@ -1110,11 +1114,12 @@ pub fn cdf_read_short_sector(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_read_sat(
+pub extern "C" fn cdf_read_sat(
     mut info: *const cdf_info_t,
     mut h: *mut cdf_header_t,
     mut sat: *mut cdf_sat_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut i: size_t = 0;
     let mut j: size_t = 0;
@@ -1280,6 +1285,7 @@ pub unsafe extern "C" fn cdf_read_sat(
     }
     _efree((*sat).sat_tab as *mut ::core::ffi::c_void);
     return -(1 as ::core::ffi::c_int);
+    }
 }
 pub fn cdf_count_chain(
     mut sat: *const cdf_sat_t,
@@ -1500,12 +1506,13 @@ pub fn cdf_read_sector_chain(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_read_dir(
+pub extern "C" fn cdf_read_dir(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
     mut sat: *const cdf_sat_t,
     mut dir: *mut cdf_dir_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut i: size_t = 0;
     let mut j: size_t = 0;
@@ -1605,14 +1612,16 @@ pub unsafe extern "C" fn cdf_read_dir(
             return 0 as ::core::ffi::c_int;
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_read_ssat(
+pub extern "C" fn cdf_read_ssat(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
     mut sat: *const cdf_sat_t,
     mut ssat: *mut cdf_sat_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut i: size_t = 0;
     let mut j: size_t = 0;
@@ -1684,9 +1693,10 @@ pub unsafe extern "C" fn cdf_read_ssat(
     }
     _efree((*ssat).sat_tab as *mut ::core::ffi::c_void);
     return -(1 as ::core::ffi::c_int);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_read_short_stream(
+pub extern "C" fn cdf_read_short_stream(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
     mut sat: *const cdf_sat_t,
@@ -1694,6 +1704,7 @@ pub unsafe extern "C" fn cdf_read_short_stream(
     mut scn: *mut cdf_stream_t,
     mut root: *mut *const cdf_directory_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     let mut d: *const cdf_directory_t = ::core::ptr::null::<cdf_directory_t>();
     *root = ::core::ptr::null::<cdf_directory_t>();
@@ -1723,6 +1734,7 @@ pub unsafe extern "C" fn cdf_read_short_stream(
     (*scn).sst_tab = NULL;
     cdf_zero_stream(scn);
     return 0 as ::core::ffi::c_int;
+    }
 }
 fn cdf_namecmp(
     mut d: *const ::core::ffi::c_char,
@@ -1757,7 +1769,7 @@ fn cdf_namecmp(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_read_doc_summary_info(
+pub extern "C" fn cdf_read_doc_summary_info(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
     mut sat: *const cdf_sat_t,
@@ -1766,6 +1778,7 @@ pub unsafe extern "C" fn cdf_read_doc_summary_info(
     mut dir: *const cdf_dir_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return cdf_read_user_stream(
         info,
         h,
@@ -1776,9 +1789,10 @@ pub unsafe extern "C" fn cdf_read_doc_summary_info(
         b"\x05DocumentSummaryInformation\0" as *const u8 as *const ::core::ffi::c_char,
         scn,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_read_summary_info(
+pub extern "C" fn cdf_read_summary_info(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
     mut sat: *const cdf_sat_t,
@@ -1787,6 +1801,7 @@ pub unsafe extern "C" fn cdf_read_summary_info(
     mut dir: *const cdf_dir_t,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     return cdf_read_user_stream(
         info,
         h,
@@ -1797,9 +1812,10 @@ pub unsafe extern "C" fn cdf_read_summary_info(
         b"\x05SummaryInformation\0" as *const u8 as *const ::core::ffi::c_char,
         scn,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_read_user_stream(
+pub extern "C" fn cdf_read_user_stream(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
     mut sat: *const cdf_sat_t,
@@ -1809,6 +1825,7 @@ pub unsafe extern "C" fn cdf_read_user_stream(
     mut name: *const ::core::ffi::c_char,
     mut scn: *mut cdf_stream_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut d: *const cdf_directory_t = ::core::ptr::null::<cdf_directory_t>();
     let mut i: ::core::ffi::c_int = cdf_find_stream(dir, name, CDF_DIR_TYPE_USER_STREAM);
     if i <= 0 as ::core::ffi::c_int {
@@ -1831,13 +1848,15 @@ pub unsafe extern "C" fn cdf_read_user_stream(
         (*d).d_size as size_t,
         scn,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_find_stream(
+pub extern "C" fn cdf_find_stream(
     mut dir: *const cdf_dir_t,
     mut name: *const ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     let mut name_len: size_t = strlen(name).wrapping_add(1 as size_t);
     i = (*dir).dir_len;
@@ -1860,6 +1879,7 @@ pub unsafe extern "C" fn cdf_find_stream(
     }
     *__errno_location() = ESRCH;
     return 0 as ::core::ffi::c_int;
+    }
 }
 pub const CDF_SHLEN_LIMIT: ::core::ffi::c_uint = UINT32_MAX
     .wrapping_div(64 as ::core::ffi::c_uint);
@@ -2711,13 +2731,14 @@ pub fn cdf_read_property_info(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_unpack_summary_info(
+pub extern "C" fn cdf_unpack_summary_info(
     mut sst: *const cdf_stream_t,
     mut h: *const cdf_header_t,
     mut ssi: *mut cdf_summary_info_header_t,
     mut info: *mut *mut cdf_property_info_t,
     mut count: *mut size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut maxcount: size_t = 0;
     let mut si: *const cdf_summary_info_header_t = (*sst).sst_tab
         as *const cdf_summary_info_header_t;
@@ -2783,13 +2804,15 @@ pub unsafe extern "C" fn cdf_unpack_summary_info(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_unpack_catalog(
+pub extern "C" fn cdf_unpack_catalog(
     mut h: *const cdf_header_t,
     mut sst: *const cdf_stream_t,
     mut cat: *mut *mut cdf_catalog_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ss: size_t = cdf_check_stream(&*(sst), &*(h));
     let mut b: *const ::core::ffi::c_char = (*sst).sst_tab as *const ::core::ffi::c_char;
     let mut nb: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
@@ -2991,6 +3014,7 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
     }
     (**cat).cat_num = j;
     return 0 as ::core::ffi::c_int;
+    }
 }
 
 static vn: php_zend_helpers::SyncStatic<[C2RustUnnamed_2; 20]> = php_zend_helpers::SyncStatic([
@@ -3076,11 +3100,12 @@ static vn: php_zend_helpers::SyncStatic<[C2RustUnnamed_2; 20]> = php_zend_helper
     },
 ]);
 #[no_mangle]
-pub unsafe extern "C" fn cdf_print_property_name(
+pub extern "C" fn cdf_print_property_name(
     mut buf: *mut ::core::ffi::c_char,
     mut bufsiz: size_t,
     mut p: uint32_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i
@@ -3103,13 +3128,15 @@ pub unsafe extern "C" fn cdf_print_property_name(
         b"%#x\0" as *const u8 as *const ::core::ffi::c_char,
         p,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_print_elapsed_time(
+pub extern "C" fn cdf_print_elapsed_time(
     mut buf: *mut ::core::ffi::c_char,
     mut bufsiz: size_t,
     mut ts: cdf_timestamp_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut days: ::core::ffi::c_int = 0;
     let mut hours: ::core::ffi::c_int = 0;
@@ -3165,13 +3192,15 @@ pub unsafe extern "C" fn cdf_print_elapsed_time(
             secs,
         );
     return len;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cdf_u16tos8(
+pub extern "C" fn cdf_u16tos8(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
     mut p: *const uint16_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < len && php_zend_type_core::value_is_nonzero(*p.offset(i as isize) as ::core::ffi::c_int) {
@@ -3180,6 +3209,7 @@ pub unsafe extern "C" fn cdf_u16tos8(
     }
     *buf.offset(i as isize) = '\0' as i32 as ::core::ffi::c_char;
     return buf;
+    }
 }
 pub const CDF_LOOP_LIMIT: ::core::ffi::c_int = 10000 as ::core::ffi::c_int;
 pub const CDF_ELEMENT_LIMIT: ::core::ffi::c_int = 100000 as ::core::ffi::c_int;

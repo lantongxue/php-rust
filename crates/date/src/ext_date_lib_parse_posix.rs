@@ -468,11 +468,12 @@ pub fn timelib_ts_at_start_of_year(mut year: timelib_sll) -> timelib_sll {
             - epoch_leap_years);
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_get_transitions_for_year(
+pub extern "C" fn timelib_get_transitions_for_year(
     mut tz: *mut timelib_tzinfo,
     mut year: timelib_sll,
     mut transitions: *mut timelib_posix_transitions,
 ) {
+    unsafe {
     let mut trans_begin: timelib_sll = 0;
     let mut trans_end: timelib_sll = 0;
     let mut year_begin_ts: timelib_sll = timelib_ts_at_start_of_year(year);
@@ -500,6 +501,7 @@ pub unsafe extern "C" fn timelib_get_transitions_for_year(
             (*(*tz).posix_info).type_index_std_type as timelib_sll;
     }
     (*transitions).count = (*transitions).count.wrapping_add(2 as size_t);
+    }
 }
 pub fn timelib_fetch_posix_timezone_offset(
     mut tz: *mut timelib_tzinfo,

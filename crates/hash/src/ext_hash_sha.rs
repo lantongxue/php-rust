@@ -592,10 +592,11 @@ pub static php_hash_sha224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
         init
     });
 #[no_mangle]
-pub unsafe fn PHP_SHA256InitArgs(
+pub fn PHP_SHA256InitArgs(
     mut context: *mut PHP_SHA256_CTX,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     (*context).count[1 as ::core::ffi::c_int as usize] = 0 as uint32_t;
     (*context).count[0 as ::core::ffi::c_int as usize] =
         (*context).count[1 as ::core::ffi::c_int as usize];
@@ -610,6 +611,7 @@ pub unsafe fn PHP_SHA256InitArgs(
         0x9b05688c as ::core::ffi::c_uint as uint32_t;
     (*context).state[6 as ::core::ffi::c_int as usize] = 0x1f83d9ab as uint32_t;
     (*context).state[7 as ::core::ffi::c_int as usize] = 0x5be0cd19 as uint32_t;
+    }
 }
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 fn SHA256Transform(
@@ -777,11 +779,12 @@ pub fn PHP_SHA224Final(
     }
 }
 #[no_mangle]
-pub unsafe fn PHP_SHA256Update(
+pub fn PHP_SHA256Update(
     mut context: *mut PHP_SHA256_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
+    unsafe {
     let mut index: ::core::ffi::c_uint = 0;
     let mut partLen: ::core::ffi::c_uint = 0;
     let mut i: size_t = 0;
@@ -830,12 +833,14 @@ pub unsafe fn PHP_SHA256Update(
             as *const ::core::ffi::c_void,
         inputLen.wrapping_sub(i),
     );
+    }
 }
 #[no_mangle]
-pub unsafe fn PHP_SHA256Final(
+pub fn PHP_SHA256Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA256_CTX,
 ) {
+    unsafe {
     let mut bits: [::core::ffi::c_uchar; 8] = [0; 8];
     let mut index: ::core::ffi::c_uint = 0;
     let mut padLen: ::core::ffi::c_uint = 0;
@@ -883,6 +888,7 @@ pub unsafe fn PHP_SHA256Final(
         context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<PHP_SHA256_CTX>() as size_t,
     );
+    }
 }
 fn SHAEncode64(
     mut output: *mut ::core::ffi::c_uchar,
@@ -1121,19 +1127,23 @@ pub static php_hash_sha384_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
         init
     });
 #[no_mangle]
-pub unsafe fn PHP_SHA512InitArgs(
+pub fn PHP_SHA512InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     (*context).count = [0; 2];
     (*context).state = php_hash_algorithms::sha512::SHA512_IV;
+    }
 }
-pub unsafe fn PHP_SHA512_256InitArgs(
+pub fn PHP_SHA512_256InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     (*context).count = [0; 2];
     (*context).state = php_hash_algorithms::sha512::SHA512_256_IV;
+    }
 }
 pub fn PHP_SHA512_224InitArgs(
     mut context: *mut PHP_SHA512_CTX,
@@ -1145,11 +1155,12 @@ pub fn PHP_SHA512_224InitArgs(
     }
 }
 #[no_mangle]
-pub unsafe fn PHP_SHA512Update(
+pub fn PHP_SHA512Update(
     mut context: *mut PHP_SHA512_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
+    unsafe {
     let mut index: ::core::ffi::c_uint = 0;
     let mut partLen: ::core::ffi::c_uint = 0;
     let mut i: size_t = 0;
@@ -1198,12 +1209,14 @@ pub unsafe fn PHP_SHA512Update(
             as *const ::core::ffi::c_void,
         inputLen.wrapping_sub(i),
     );
+    }
 }
 #[no_mangle]
-pub unsafe fn PHP_SHA512Final(
+pub fn PHP_SHA512Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA512_CTX,
 ) {
+    unsafe {
     let mut bits: [::core::ffi::c_uchar; 16] = [0; 16];
     let mut index: ::core::ffi::c_uint = 0;
     let mut padLen: ::core::ffi::c_uint = 0;
@@ -1275,6 +1288,7 @@ pub unsafe fn PHP_SHA512Final(
         context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<PHP_SHA512_CTX>() as size_t,
     );
+    }
 }
 pub fn PHP_SHA512_256Final(
     mut digest: *mut ::core::ffi::c_uchar,

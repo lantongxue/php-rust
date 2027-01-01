@@ -254,11 +254,12 @@ fn der_data(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn der_offs(
+pub extern "C" fn der_offs(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut nbytes: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut b: *const uint8_t = (*ms).search.s as uintptr_t as *const uint8_t;
     let mut offs: size_t = 0 as size_t;
     let mut len: size_t = if php_zend_type_core::value_is_nonzero((*ms).search.s_len) {
@@ -289,12 +290,14 @@ pub unsafe extern "C" fn der_offs(
             .off = offs.wrapping_add(tlen as size_t) as ::core::ffi::c_int as int32_t;
     }
     return offs as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn der_cmp(
+pub extern "C" fn der_cmp(
     mut ms: *mut magic_set,
     mut m: *mut magic,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut b: *const uint8_t = (*ms).search.s as uintptr_t as *const uint8_t;
     let mut s: *const ::core::ffi::c_char = &raw mut (*m).value.s
         as *mut ::core::ffi::c_char;
@@ -409,5 +412,6 @@ pub unsafe extern "C" fn der_cmp(
             }
         }
     };
+    }
 }
 pub const MAGIC_DEBUG: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

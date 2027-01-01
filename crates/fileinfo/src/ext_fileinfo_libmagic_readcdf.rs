@@ -1160,10 +1160,11 @@ fn cdf_file_dir_info(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_trycdf(
+pub extern "C" fn file_trycdf(
     mut ms: *mut magic_set,
     mut b: *const buffer,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut fd: ::core::ffi::c_int = (*b).fd;
     let mut buf: *const ::core::ffi::c_uchar = (*b).fbuf as *const ::core::ffi::c_uchar;
@@ -1420,6 +1421,7 @@ pub unsafe extern "C" fn file_trycdf(
         }
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 pub const HWP5_SIGNATURE: [::core::ffi::c_char; 18] = { const __S: &[u8; 18] = b"HWP Document File\0"; let mut __a = [0 as ::core::ffi::c_char; 18]; let mut __i = 0usize; while __i < 18 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const CDF_DIR_TYPE_USER_STORAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

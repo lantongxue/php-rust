@@ -1014,7 +1014,8 @@ fn php_date_llabs(mut i: int64_t) -> uint64_t {
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_time() -> time_t {
+pub extern "C" fn php_time() -> time_t {
+    unsafe {
     let mut tm: timeval = timeval {
         tv_sec: 0,
         tv_usec: 0,
@@ -1025,6 +1026,7 @@ pub unsafe extern "C" fn php_time() -> time_t {
         return time(::core::ptr::null_mut::<time_t>());
     }
     return tm.tv_sec as time_t;
+    }
 }
 pub const DATE_FORMAT_RFC822: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"D, d M y H:i:s O\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DATE_FORMAT_RFC850: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"l, d-M-y H:i:s T\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -1187,17 +1189,23 @@ static date_ce_date_malformed_string_exception: php_zend_helpers::SyncCell<*mut 
 static date_ce_date_malformed_interval_string_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static date_ce_date_malformed_period_string_exception: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 #[no_mangle]
-pub unsafe extern "C" fn php_date_get_date_ce() -> *mut zend_class_entry {
+pub extern "C" fn php_date_get_date_ce() -> *mut zend_class_entry {
+    unsafe {
     return date_ce_date.get();
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn php_date_get_interface_ce() -> *mut zend_class_entry {
+pub extern "C" fn php_date_get_interface_ce() -> *mut zend_class_entry {
+    unsafe {
     return date_ce_interface.get();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_date_get_timezone_ce() -> *mut zend_class_entry {
+pub extern "C" fn php_date_get_timezone_ce() -> *mut zend_class_entry {
+    unsafe {
     return date_ce_timezone.get();
+    }
 }
 
 
@@ -1801,7 +1809,8 @@ fn guess_timezone(mut tzdb: *const timelib_tzdb) -> *const ::core::ffi::c_char {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn get_timezone_info() -> *mut timelib_tzinfo {
+pub extern "C" fn get_timezone_info() -> *mut timelib_tzinfo {
+    unsafe {
     let mut tzi: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
     let mut tz: *const ::core::ffi::c_char =
         guess_timezone(if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
@@ -1825,6 +1834,7 @@ pub unsafe extern "C" fn get_timezone_info() -> *mut timelib_tzinfo {
         );
     }
     return tzi;
+    }
 }
 fn update_property(
     mut object: *mut zend_object,
@@ -2739,11 +2749,12 @@ fn date_format(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_format_date_obj(
+pub extern "C" fn php_format_date_obj(
     mut format: *const ::core::ffi::c_char,
     mut format_len: size_t,
     mut date_obj: *const php_date_obj,
 ) -> *mut zend_string {
+    unsafe {
     if php_zend_type_core::ptr_is_absent((*date_obj).time.is_null()) {
         return ::core::ptr::null_mut::<zend_string>();
     }
@@ -2753,6 +2764,7 @@ pub unsafe extern "C" fn php_format_date_obj(
         (*date_obj).time,
         (*(*date_obj).time).is_localtime != 0,
     );
+    }
 }
 fn php_date(
     mut execute_data: *mut zend_execute_data,
@@ -2882,12 +2894,13 @@ fn php_date(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_format_date(
+pub extern "C" fn php_format_date(
     mut format: *const ::core::ffi::c_char,
     mut format_len: size_t,
     mut ts: time_t,
     mut localtime: bool,
 ) -> *mut zend_string {
+    unsafe {
     let mut t: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
     let mut tzi: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
     let mut string: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2904,6 +2917,7 @@ pub unsafe extern "C" fn php_format_date(
     string = date_format(format, format_len, t, localtime);
     timelib_time_dtor(t);
     return string;
+    }
 }
 pub fn php_idate(
     mut format: ::core::ffi::c_char,

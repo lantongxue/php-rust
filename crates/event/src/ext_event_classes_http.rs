@@ -729,7 +729,8 @@ pub fn zim_EventHttp___wakeup(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_event_free_http_cb(mut http_cb: *mut php_event_http_cb_t) {
+pub extern "C" fn _php_event_free_http_cb(mut http_cb: *mut php_event_http_cb_t) {
+    unsafe {
     if !(zval_get_type(&raw mut (*http_cb).data) as ::core::ffi::c_int == IS_UNDEF) {
         zval_ptr_dtor(&raw mut (*http_cb).data);
     }
@@ -738,6 +739,7 @@ pub unsafe extern "C" fn _php_event_free_http_cb(mut http_cb: *mut php_event_htt
     }
     php_event_free_callback(&raw mut (*http_cb).cb);
     _efree(http_cb as *mut ::core::ffi::c_void);
+    }
 }
 pub fn zim_EventHttp___construct(
     mut execute_data: *mut zend_execute_data,

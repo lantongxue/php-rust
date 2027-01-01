@@ -552,9 +552,10 @@ fn php_dom_libxml_ns_mapper_ensure_cached_ns(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_html_ns(
+pub extern "C" fn php_dom_libxml_ns_mapper_ensure_html_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
 ) -> xmlNsPtr {
+    unsafe {
     return php_dom_libxml_ns_mapper_ensure_cached_ns(
         mapper,
         &raw mut (*mapper).html_ns,
@@ -563,6 +564,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_ensure_html_ns(
             .wrapping_sub(1 as size_t),
         *php_dom_ns_is_html_magic_token as *const php_dom_ns_magic_token,
     );
+    }
 }
 pub fn php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
@@ -704,12 +706,13 @@ pub fn php_dom_libxml_ns_mapper_get_ns(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
+pub extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut prefix: *const xmlChar,
     mut prefix_len: size_t,
     mut uri: *mut zend_string,
 ) -> xmlNsPtr {
+    unsafe {
     let mut ns: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
     if php_zend_type_core::value_is_zero(prefix_len) {
         ns = php_dom_libxml_ns_mapper_get_ns(
@@ -727,6 +730,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
         zend_string_release_ex(prefix_str as *mut zend_string, false_0 != 0);
     }
     return ns;
+    }
 }
 fn php_dom_libxml_ns_mapper_get_ns_raw_strings_ex(
     mut mapper: *mut php_dom_libxml_ns_mapper,
@@ -766,11 +770,12 @@ fn php_dom_libxml_ns_mapper_get_ns_raw_strings(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
+pub extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut prefix: *const ::core::ffi::c_char,
     mut uri: *const ::core::ffi::c_char,
 ) -> xmlNsPtr {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(prefix.is_null()) {
         prefix = b"\0" as *const u8 as *const ::core::ffi::c_char;
     }
@@ -778,6 +783,7 @@ pub unsafe extern "C" fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
         uri = b"\0" as *const u8 as *const ::core::ffi::c_char;
     }
     return php_dom_libxml_ns_mapper_get_ns_raw_strings(mapper, prefix, uri);
+    }
 }
 fn php_dom_libxml_ns_mapper_store_and_normalize_parsed_ns(
     mut mapper: *mut php_dom_libxml_ns_mapper,
@@ -815,18 +821,21 @@ fn php_dom_libxml_ns_mapper_store_and_normalize_parsed_ns(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_get_ns_mapper(
+pub extern "C" fn php_dom_get_ns_mapper(
     mut object: *mut dom_object,
 ) -> *mut php_dom_libxml_ns_mapper {
+    unsafe {
     return &raw mut (*(php_dom_get_private_data
        )(object))
         .ns_mapper;
+    }
 }
-pub unsafe fn php_dom_ns_compat_mark_attribute(
+pub fn php_dom_ns_compat_mark_attribute(
     mut mapper: *mut php_dom_libxml_ns_mapper,
     mut node: xmlNodePtr,
     mut ns: xmlNsPtr,
 ) -> xmlAttrPtr {
+    unsafe {
     let mut xmlns_ns: xmlNsPtr = ::core::ptr::null_mut::<xmlNs>();
     let mut name: *const xmlChar = ::core::ptr::null::<xmlChar>();
     if php_zend_type_core::ptr_is_present((*ns).prefix.is_null()) {
@@ -841,6 +850,7 @@ pub unsafe fn php_dom_ns_compat_mark_attribute(
         name = b"xmlns\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar;
     }
     return xmlSetNsProp(node, xmlns_ns, name, (*ns).href);
+    }
 }
 pub fn php_dom_ns_compat_mark_attribute_list(
     mut mapper: *mut php_dom_libxml_ns_mapper,
@@ -899,15 +909,17 @@ pub fn php_dom_ns_is_fast_ex(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_ns_is_fast(
+pub extern "C" fn php_dom_ns_is_fast(
     mut nodep: *const xmlNode,
     mut magic_token: *const php_dom_ns_magic_token,
 ) -> bool {
+    unsafe {
     let mut ns: xmlNsPtr = (*nodep).ns as xmlNsPtr;
     if php_zend_type_core::ptr_is_present(ns.is_null()) {
         return php_dom_ns_is_fast_ex(ns, magic_token);
     }
     return false_0 != 0;
+    }
 }
 pub fn php_dom_ns_is_html_and_document_is_html(
     mut nodep: *const xmlNode,
@@ -1088,11 +1100,12 @@ pub fn php_dom_libxml_reconcile_modern(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_dom_get_in_scope_ns(
+pub extern "C" fn php_dom_get_in_scope_ns(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut node: *const xmlNode,
     mut ignore_elements: bool,
 ) -> php_dom_in_scope_ns {
+    unsafe {
     let mut in_scope_ns: php_dom_in_scope_ns = php_dom_in_scope_ns {
         list: ::core::ptr::null_mut::<xmlNsPtr>(),
         count: 0,
@@ -1211,6 +1224,7 @@ pub unsafe extern "C" fn php_dom_get_in_scope_ns(
     }
     zend_hash_destroy(&raw mut tmp_prefix_to_ns_table);
     return in_scope_ns;
+    }
 }
 pub fn php_dom_get_in_scope_ns_legacy(
     mut node: *const xmlNode,

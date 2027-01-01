@@ -11140,10 +11140,12 @@ pub fn zim_FFI_scope(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_cleanup_dcl(mut dcl: *mut zend_ffi_dcl) {
+pub extern "C" fn zend_ffi_cleanup_dcl(mut dcl: *mut zend_ffi_dcl) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(dcl.is_null()) {
         zend_ffi_type_dtor((*dcl).type_0);
         (*dcl).type_0 = ::core::ptr::null_mut::<zend_ffi_type>();
+    }
     }
 }
 unsafe extern "C" fn zend_ffi_throw_parser_error(
@@ -11366,7 +11368,8 @@ fn zend_ffi_validate_var_type(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_validate_type_name(mut dcl: *mut zend_ffi_dcl) {
+pub extern "C" fn zend_ffi_validate_type_name(mut dcl: *mut zend_ffi_dcl) {
+    unsafe {
     zend_ffi_finalize_type(dcl);
     if zend_ffi_validate_var_type(
         ((*dcl).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -11379,6 +11382,7 @@ pub unsafe extern "C" fn zend_ffi_validate_type_name(mut dcl: *mut zend_ffi_dcl)
             &raw mut (*ffi_globals.as_ptr()).bailout as *mut __jmp_buf_tag,
             FAILURE as ::core::ffi::c_int,
         );
+    }
     }
 }
 fn zend_ffi_subst_type(
@@ -17223,11 +17227,12 @@ pub fn zend_ffi_is_typedef_name(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_resolve_typedef(
+pub extern "C" fn zend_ffi_resolve_typedef(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     let mut sym: *mut zend_ffi_symbol = ::core::ptr::null_mut::<zend_ffi_symbol>();
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     if php_zend_type_core::ptr_is_present((*ffi_globals.as_ptr()).symbols.is_null()) {
@@ -17259,13 +17264,15 @@ pub unsafe extern "C" fn zend_ffi_resolve_typedef(
         name,
         (*ffi_globals.as_ptr()).line,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_resolve_const(
+pub extern "C" fn zend_ffi_resolve_const(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut val: *mut zend_ffi_val,
 ) {
+    unsafe {
     if (*ffi_globals.as_ptr()).attribute_parsing {
         (*val).kind = ZEND_FFI_VAL_NAME;
         (*val).c2rust_unnamed.c2rust_unnamed.str_0 = name;
@@ -17303,9 +17310,11 @@ pub unsafe extern "C" fn zend_ffi_resolve_const(
         }
     }
     (*val).kind = ZEND_FFI_VAL_ERROR;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_make_enum_type(mut dcl: *mut zend_ffi_dcl) {
+pub extern "C" fn zend_ffi_make_enum_type(mut dcl: *mut zend_ffi_dcl) {
+    unsafe {
     let mut type_0: *mut zend_ffi_type = (if (*ffi_globals.as_ptr()).persistent as ::core::ffi::c_int
         != 0
     {
@@ -17399,9 +17408,10 @@ pub unsafe extern "C" fn zend_ffi_make_enum_type(mut dcl: *mut zend_ffi_dcl) {
     (*dcl).type_0 = (type_0 as uintptr_t | ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type;
     (*dcl).attr = ((*dcl).attr as ::core::ffi::c_int & !ZEND_FFI_ENUM_ATTRS) as uint16_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_add_enum_val(
+pub extern "C" fn zend_ffi_add_enum_val(
     mut enum_dcl: *mut zend_ffi_dcl,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -17410,6 +17420,7 @@ pub unsafe extern "C" fn zend_ffi_add_enum_val(
     mut max: *mut int64_t,
     mut last: *mut int64_t,
 ) {
+    unsafe {
     let mut sym: *mut zend_ffi_symbol = ::core::ptr::null_mut::<zend_ffi_symbol>();
     let mut sym_type: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
     let mut value: int64_t = 0;
@@ -17759,9 +17770,11 @@ pub unsafe extern "C" fn zend_ffi_add_enum_val(
             sym as *mut ::core::ffi::c_void,
         );
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_make_struct_type(mut dcl: *mut zend_ffi_dcl) {
+pub extern "C" fn zend_ffi_make_struct_type(mut dcl: *mut zend_ffi_dcl) {
+    unsafe {
     let mut type_0: *mut zend_ffi_type = (if (*ffi_globals.as_ptr()).persistent as ::core::ffi::c_int
         != 0
     {
@@ -17868,6 +17881,7 @@ pub unsafe extern "C" fn zend_ffi_make_struct_type(mut dcl: *mut zend_ffi_dcl) {
     (*dcl).attr = ((*dcl).attr as ::core::ffi::c_int & !ZEND_FFI_STRUCT_ATTRS)
         as uint16_t;
     (*dcl).align = 0 as uint32_t;
+    }
 }
 fn zend_ffi_validate_prev_field_type(
     mut struct_type: *mut zend_ffi_type,
@@ -17945,12 +17959,13 @@ fn zend_ffi_validate_field_type(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_add_field(
+pub extern "C" fn zend_ffi_add_field(
     mut struct_dcl: *mut zend_ffi_dcl,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut field_dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     let mut field: *mut zend_ffi_field = ::core::ptr::null_mut::<zend_ffi_field>();
     let mut struct_type: *mut zend_ffi_type = ((*struct_dcl).type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
@@ -18110,12 +18125,14 @@ pub unsafe extern "C" fn zend_ffi_add_field(
             (*ffi_globals.as_ptr()).line,
         );
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_add_anonymous_field(
+pub extern "C" fn zend_ffi_add_anonymous_field(
     mut struct_dcl: *mut zend_ffi_dcl,
     mut field_dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     let mut struct_type: *mut zend_ffi_type = ((*struct_dcl).type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
     let mut field_type: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -18382,15 +18399,17 @@ pub unsafe extern "C" fn zend_ffi_add_anonymous_field(
     }
     zend_ffi_type_dtor((*field_dcl).type_0);
     (*field_dcl).type_0 = ::core::ptr::null_mut::<zend_ffi_type>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_add_bit_field(
+pub extern "C" fn zend_ffi_add_bit_field(
     mut struct_dcl: *mut zend_ffi_dcl,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut field_dcl: *mut zend_ffi_dcl,
     mut bits: *const zend_ffi_val,
 ) {
+    unsafe {
     let mut struct_type: *mut zend_ffi_type = ((*struct_dcl).type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
     let mut field_type: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -18770,9 +18789,11 @@ pub unsafe extern "C" fn zend_ffi_add_bit_field(
             field as *mut ::core::ffi::c_void,
         );
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_adjust_struct_size(mut dcl: *mut zend_ffi_dcl) {
+pub extern "C" fn zend_ffi_adjust_struct_size(mut dcl: *mut zend_ffi_dcl) {
+    unsafe {
     let mut struct_type: *mut zend_ffi_type = ((*dcl).type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type;
     if (*dcl).align > (*struct_type).align {
@@ -18786,9 +18807,11 @@ pub unsafe extern "C" fn zend_ffi_adjust_struct_size(mut dcl: *mut zend_ffi_dcl)
             .wrapping_mul((*struct_type).align as size_t);
     }
     (*dcl).align = 0 as uint32_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_make_pointer_type(mut dcl: *mut zend_ffi_dcl) {
+pub extern "C" fn zend_ffi_make_pointer_type(mut dcl: *mut zend_ffi_dcl) {
+    unsafe {
     let mut type_0: *mut zend_ffi_type = (if (*ffi_globals.as_ptr()).persistent as ::core::ffi::c_int
         != 0
     {
@@ -18889,6 +18912,7 @@ pub unsafe extern "C" fn zend_ffi_make_pointer_type(mut dcl: *mut zend_ffi_dcl) 
     (*dcl).attr = ((*dcl).attr as ::core::ffi::c_int & !ZEND_FFI_POINTER_ATTRS)
         as uint16_t;
     (*dcl).align = 0 as uint32_t;
+    }
 }
 fn zend_ffi_validate_array_element_type(
     mut type_0: *const zend_ffi_type,
@@ -18922,10 +18946,11 @@ fn zend_ffi_validate_array_element_type(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_make_array_type(
+pub extern "C" fn zend_ffi_make_array_type(
     mut dcl: *mut zend_ffi_dcl,
     mut len: *const zend_ffi_val,
 ) {
+    unsafe {
     let mut length: int64_t = 0 as int64_t;
     let mut element_type: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
@@ -19063,6 +19088,7 @@ pub unsafe extern "C" fn zend_ffi_make_array_type(
     (*dcl).attr = ((*dcl).attr as ::core::ffi::c_int & !ZEND_FFI_ARRAY_ATTRS)
         as uint16_t;
     (*dcl).align = 0 as uint32_t;
+    }
 }
 fn zend_ffi_validate_func_ret_type(
     mut type_0: *const zend_ffi_type,
@@ -19095,11 +19121,12 @@ fn zend_ffi_validate_func_ret_type(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_make_func_type(
+pub extern "C" fn zend_ffi_make_func_type(
     mut dcl: *mut zend_ffi_dcl,
     mut args: *mut HashTable,
     mut nested_dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     let mut ret_type: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     zend_ffi_finalize_type(dcl);
@@ -19287,14 +19314,16 @@ pub unsafe extern "C" fn zend_ffi_make_func_type(
     (*dcl).attr = ((*dcl).attr as ::core::ffi::c_int & !ZEND_FFI_FUNC_ATTRS) as uint16_t;
     (*dcl).align = 0 as uint32_t;
     (*dcl).abi = 0 as uint16_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_add_arg(
+pub extern "C" fn zend_ffi_add_arg(
     mut args: *mut *mut HashTable,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut arg_dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     let mut type_0: *mut zend_ffi_type = ::core::ptr::null_mut::<zend_ffi_type>();
     if php_zend_type_core::ptr_is_absent((*args).is_null()) {
         *args = (if php_zend_type_core::value_is_nonzero((*ffi_globals.as_ptr()).persistent as ::core::ffi::c_int) {
@@ -19638,13 +19667,15 @@ pub unsafe extern "C" fn zend_ffi_add_arg(
         *args,
         (*arg_dcl).type_0 as *mut ::core::ffi::c_void,
     );
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_declare(
+pub extern "C" fn zend_ffi_declare(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     let mut sym: *mut zend_ffi_symbol = ::core::ptr::null_mut::<zend_ffi_symbol>();
     if php_zend_type_core::ptr_is_absent((*ffi_globals.as_ptr()).symbols.is_null()) {
         (*ffi_globals.as_ptr()).symbols = (if php_zend_type_core::value_is_nonzero((*ffi_globals.as_ptr()).persistent as ::core::ffi::c_int) {
@@ -20242,14 +20273,16 @@ pub unsafe extern "C" fn zend_ffi_declare(
             zend_ffi_type_dtor((*dcl).type_0);
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_declare_tag(
+pub extern "C" fn zend_ffi_declare_tag(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut dcl: *mut zend_ffi_dcl,
     mut incomplete: bool,
 ) {
+    unsafe {
     let mut tag: *mut zend_ffi_tag = ::core::ptr::null_mut::<zend_ffi_tag>();
     if php_zend_type_core::ptr_is_absent((*ffi_globals.as_ptr()).tags.is_null()) {
         (*ffi_globals.as_ptr()).tags = (if php_zend_type_core::value_is_nonzero((*ffi_globals.as_ptr()).persistent as ::core::ffi::c_int) {
@@ -20537,12 +20570,14 @@ pub unsafe extern "C" fn zend_ffi_declare_tag(
         );
         zend_string_release(tag_name as *mut zend_string);
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_set_abi(
+pub extern "C" fn zend_ffi_set_abi(
     mut dcl: *mut zend_ffi_dcl,
     mut abi: uint16_t,
 ) {
+    unsafe {
     if (*dcl).abi as ::core::ffi::c_int != ZEND_FFI_ABI_DEFAULT {
         zend_ffi_parser_error(
             b"Multiple calling convention specifiers at line %d\0" as *const u8
@@ -20552,13 +20587,15 @@ pub unsafe extern "C" fn zend_ffi_set_abi(
     } else {
         (*dcl).abi = abi;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_add_attribute(
+pub extern "C" fn zend_ffi_add_attribute(
     mut dcl: *mut zend_ffi_dcl,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) {
+    unsafe {
     let mut id: ::core::ffi::c_int = 0;
     if name_len > 4 as size_t
         && *name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -20635,15 +20672,17 @@ pub unsafe extern "C" fn zend_ffi_add_attribute(
         }
         _ => {}
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_add_attribute_value(
+pub extern "C" fn zend_ffi_add_attribute_value(
     mut dcl: *mut zend_ffi_dcl,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut n: ::core::ffi::c_int,
     mut val: *const zend_ffi_val,
 ) {
+    unsafe {
     let mut id: ::core::ffi::c_int = 0;
     if name_len > 4 as size_t
         && *name.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -20865,14 +20904,16 @@ pub unsafe extern "C" fn zend_ffi_add_attribute_value(
         }
         _ => {}
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_add_msvc_attribute_value(
+pub extern "C" fn zend_ffi_add_msvc_attribute_value(
     mut dcl: *mut zend_ffi_dcl,
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut val: *const zend_ffi_val,
 ) {
+    unsafe {
     if name_len
         == (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
             .wrapping_sub(1 as usize)
@@ -20905,6 +20946,7 @@ pub unsafe extern "C" fn zend_ffi_add_msvc_attribute_value(
                 (*ffi_globals.as_ptr()).line,
             );
         }
+    }
     }
 }
 fn zend_ffi_nested_type(
@@ -20984,10 +21026,11 @@ fn zend_ffi_nested_type(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_nested_declaration(
+pub extern "C" fn zend_ffi_nested_declaration(
     mut dcl: *mut zend_ffi_dcl,
     mut nested_dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     zend_ffi_finalize_type(dcl);
     if php_zend_type_core::ptr_is_absent((*nested_dcl).type_0.is_null())
         || (*nested_dcl).type_0 == &raw const zend_ffi_type_char as *mut zend_ffi_type
@@ -21003,12 +21046,14 @@ pub unsafe extern "C" fn zend_ffi_nested_declaration(
         );
     }
     (*dcl).type_0 = (*nested_dcl).type_0;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_align_as_type(
+pub extern "C" fn zend_ffi_align_as_type(
     mut dcl: *mut zend_ffi_dcl,
     mut align_dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     zend_ffi_finalize_type(align_dcl);
     (*dcl).align = if (*align_dcl).align
         > (*(((*align_dcl).type_0 as uintptr_t
@@ -21023,12 +21068,14 @@ pub unsafe extern "C" fn zend_ffi_align_as_type(
             as *mut zend_ffi_type))
             .align
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_align_as_val(
+pub extern "C" fn zend_ffi_align_as_val(
     mut dcl: *mut zend_ffi_dcl,
     mut align_val: *const zend_ffi_val,
 ) {
+    unsafe {
     match (*align_val).kind as ::core::ffi::c_uint {
         2 | 4 => {
             (*dcl).align = zend_ffi_type_uint32.align;
@@ -21050,13 +21097,15 @@ pub unsafe extern "C" fn zend_ffi_align_as_val(
         }
         _ => {}
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_conditional(
+pub extern "C" fn zend_ffi_expr_conditional(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
     mut op3: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -21101,12 +21150,14 @@ pub unsafe extern "C" fn zend_ffi_expr_conditional(
             *val = *op3;
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_bool_or(
+pub extern "C" fn zend_ffi_expr_bool_or(
     mut val: *mut zend_ffi_val,
     mut op2: *mut zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -21187,12 +21238,14 @@ pub unsafe extern "C" fn zend_ffi_expr_bool_or(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_bool_and(
+pub extern "C" fn zend_ffi_expr_bool_and(
     mut val: *mut zend_ffi_val,
     mut op2: *mut zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -21273,12 +21326,14 @@ pub unsafe extern "C" fn zend_ffi_expr_bool_and(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_bw_or(
+pub extern "C" fn zend_ffi_expr_bw_or(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -21428,12 +21483,14 @@ pub unsafe extern "C" fn zend_ffi_expr_bw_or(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_bw_xor(
+pub extern "C" fn zend_ffi_expr_bw_xor(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -21583,12 +21640,14 @@ pub unsafe extern "C" fn zend_ffi_expr_bw_xor(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_bw_and(
+pub extern "C" fn zend_ffi_expr_bw_and(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -21738,12 +21797,14 @@ pub unsafe extern "C" fn zend_ffi_expr_bw_and(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_is_equal(
+pub extern "C" fn zend_ffi_expr_is_equal(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -21911,12 +21972,14 @@ pub unsafe extern "C" fn zend_ffi_expr_is_equal(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_is_not_equal(
+pub extern "C" fn zend_ffi_expr_is_not_equal(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -22084,12 +22147,14 @@ pub unsafe extern "C" fn zend_ffi_expr_is_not_equal(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_is_less(
+pub extern "C" fn zend_ffi_expr_is_less(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -22257,12 +22322,14 @@ pub unsafe extern "C" fn zend_ffi_expr_is_less(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_is_greater(
+pub extern "C" fn zend_ffi_expr_is_greater(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -22430,12 +22497,14 @@ pub unsafe extern "C" fn zend_ffi_expr_is_greater(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_is_less_or_equal(
+pub extern "C" fn zend_ffi_expr_is_less_or_equal(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -22603,12 +22672,14 @@ pub unsafe extern "C" fn zend_ffi_expr_is_less_or_equal(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_is_greater_or_equal(
+pub extern "C" fn zend_ffi_expr_is_greater_or_equal(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -22776,12 +22847,14 @@ pub unsafe extern "C" fn zend_ffi_expr_is_greater_or_equal(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_shift_left(
+pub extern "C" fn zend_ffi_expr_shift_left(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -22931,12 +23004,14 @@ pub unsafe extern "C" fn zend_ffi_expr_shift_left(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_shift_right(
+pub extern "C" fn zend_ffi_expr_shift_right(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -23086,12 +23161,14 @@ pub unsafe extern "C" fn zend_ffi_expr_shift_right(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_add(
+pub extern "C" fn zend_ffi_expr_add(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -23279,12 +23356,14 @@ pub unsafe extern "C" fn zend_ffi_expr_add(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_sub(
+pub extern "C" fn zend_ffi_expr_sub(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -23472,12 +23551,14 @@ pub unsafe extern "C" fn zend_ffi_expr_sub(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_mul(
+pub extern "C" fn zend_ffi_expr_mul(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -23665,12 +23746,14 @@ pub unsafe extern "C" fn zend_ffi_expr_mul(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_div(
+pub extern "C" fn zend_ffi_expr_div(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -23858,12 +23941,14 @@ pub unsafe extern "C" fn zend_ffi_expr_div(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_mod(
+pub extern "C" fn zend_ffi_expr_mod(
     mut val: *mut zend_ffi_val,
     mut op2: *const zend_ffi_val,
 ) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -24026,12 +24111,14 @@ pub unsafe extern "C" fn zend_ffi_expr_mod(
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_cast(
+pub extern "C" fn zend_ffi_expr_cast(
     mut val: *mut zend_ffi_val,
     mut dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     zend_ffi_finalize_type(dcl);
     match (*(((*dcl).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
         as *mut zend_ffi_type))
@@ -24296,9 +24383,11 @@ pub unsafe extern "C" fn zend_ffi_expr_cast(
         }
     }
     zend_ffi_type_dtor((*dcl).type_0);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_plus(mut val: *mut zend_ffi_val) {
+pub extern "C" fn zend_ffi_expr_plus(mut val: *mut zend_ffi_val) {
+    unsafe {
     if !((*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -24325,9 +24414,11 @@ pub unsafe extern "C" fn zend_ffi_expr_plus(mut val: *mut zend_ffi_val) {
             }
         }
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_neg(mut val: *mut zend_ffi_val) {
+pub extern "C" fn zend_ffi_expr_neg(mut val: *mut zend_ffi_val) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -24356,9 +24447,11 @@ pub unsafe extern "C" fn zend_ffi_expr_neg(mut val: *mut zend_ffi_val) {
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_bw_not(mut val: *mut zend_ffi_val) {
+pub extern "C" fn zend_ffi_expr_bw_not(mut val: *mut zend_ffi_val) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -24379,9 +24472,11 @@ pub unsafe extern "C" fn zend_ffi_expr_bw_not(mut val: *mut zend_ffi_val) {
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_bool_not(mut val: *mut zend_ffi_val) {
+pub extern "C" fn zend_ffi_expr_bool_not(mut val: *mut zend_ffi_val) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -24423,9 +24518,11 @@ pub unsafe extern "C" fn zend_ffi_expr_bool_not(mut val: *mut zend_ffi_val) {
         (*val).c2rust_unnamed.i64_0 = (php_zend_type_core::value_is_zero((*val).c2rust_unnamed.i64_0))
             as ::core::ffi::c_int as int64_t;
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_sizeof_val(mut val: *mut zend_ffi_val) {
+pub extern "C" fn zend_ffi_expr_sizeof_val(mut val: *mut zend_ffi_val) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -24482,12 +24579,14 @@ pub unsafe extern "C" fn zend_ffi_expr_sizeof_val(mut val: *mut zend_ffi_val) {
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_sizeof_type(
+pub extern "C" fn zend_ffi_expr_sizeof_type(
     mut val: *mut zend_ffi_val,
     mut dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     let mut type_0: *const zend_ffi_type = ::core::ptr::null::<zend_ffi_type>();
     zend_ffi_finalize_type(dcl);
     type_0 = ((*dcl).type_0 as uintptr_t & !ZEND_FFI_TYPE_OWNED as uintptr_t)
@@ -24499,9 +24598,11 @@ pub unsafe extern "C" fn zend_ffi_expr_sizeof_type(
     }) as zend_ffi_val_kind;
     (*val).c2rust_unnamed.u64_0 = (*type_0).size as uint64_t;
     zend_ffi_type_dtor((*dcl).type_0);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_alignof_val(mut val: *mut zend_ffi_val) {
+pub extern "C" fn zend_ffi_expr_alignof_val(mut val: *mut zend_ffi_val) {
+    unsafe {
     if (*val).kind as ::core::ffi::c_uint
         == ZEND_FFI_VAL_UINT32 as ::core::ffi::c_int as ::core::ffi::c_uint
         || (*val).kind as ::core::ffi::c_uint
@@ -24545,26 +24646,30 @@ pub unsafe extern "C" fn zend_ffi_expr_alignof_val(mut val: *mut zend_ffi_val) {
     } else {
         (*val).kind = ZEND_FFI_VAL_ERROR;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_expr_alignof_type(
+pub extern "C" fn zend_ffi_expr_alignof_type(
     mut val: *mut zend_ffi_val,
     mut dcl: *mut zend_ffi_dcl,
 ) {
+    unsafe {
     zend_ffi_finalize_type(dcl);
     (*val).kind = ZEND_FFI_VAL_UINT32;
     (*val).c2rust_unnamed.u64_0 = (*(((*dcl).type_0 as uintptr_t
         & !ZEND_FFI_TYPE_OWNED as uintptr_t) as *mut zend_ffi_type))
         .align as uint64_t;
     zend_ffi_type_dtor((*dcl).type_0);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_val_number(
+pub extern "C" fn zend_ffi_val_number(
     mut val: *mut zend_ffi_val,
     mut base: ::core::ffi::c_int,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) {
+    unsafe {
     let mut u: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut l: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if *str.offset(str_len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
@@ -24653,13 +24758,15 @@ pub unsafe extern "C" fn zend_ffi_val_number(
             (*val).kind = ZEND_FFI_VAL_INT64;
         }
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_val_float_number(
+pub extern "C" fn zend_ffi_val_float_number(
     mut val: *mut zend_ffi_val,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) {
+    unsafe {
     (*val).c2rust_unnamed.d = crate::f128::strtold(
         str,
         ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
@@ -24679,13 +24786,15 @@ pub unsafe extern "C" fn zend_ffi_val_float_number(
     } else {
         (*val).kind = ZEND_FFI_VAL_DOUBLE;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_val_string(
+pub extern "C" fn zend_ffi_val_string(
     mut val: *mut zend_ffi_val,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) {
+    unsafe {
     if *str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != '"' as i32
     {
         (*val).kind = ZEND_FFI_VAL_ERROR;
@@ -24695,13 +24804,15 @@ pub unsafe extern "C" fn zend_ffi_val_string(
             .offset(1 as ::core::ffi::c_int as isize);
         (*val).c2rust_unnamed.c2rust_unnamed.len = str_len.wrapping_sub(2 as size_t);
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_val_character(
+pub extern "C" fn zend_ffi_val_character(
     mut val: *mut zend_ffi_val,
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
 ) {
+    unsafe {
     let mut n: ::core::ffi::c_int = 0;
     if *str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int != '\'' as i32
     {
@@ -24845,6 +24956,7 @@ pub unsafe extern "C" fn zend_ffi_val_character(
             (*val).kind = ZEND_FFI_VAL_ERROR;
         }
     };
+    }
 }
 pub const ZEND_FFI_DCL_VOID: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;

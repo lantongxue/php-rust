@@ -87,7 +87,7 @@ pub struct accept_range {
 #[used]
 static rcsid: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"@(#)$File: encoding.c,v 1.43 2024/10/29 20:56:48 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub unsafe extern "C" fn file_encoding(
+pub extern "C" fn file_encoding(
     mut ms: *mut magic_set,
     mut b: *const buffer,
     mut ubuf: *mut *mut file_unichar_t,
@@ -96,6 +96,7 @@ pub unsafe extern "C" fn file_encoding(
     mut code_mime: *mut *const ::core::ffi::c_char,
     mut type_0: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: *const ::core::ffi::c_uchar = (*b).fbuf as *const ::core::ffi::c_uchar;
     let mut nbytes: size_t = (*b).flen;
     let mut mlen: size_t = 0;
@@ -282,6 +283,7 @@ pub unsafe extern "C" fn file_encoding(
         _efree(udefbuf as *mut ::core::ffi::c_void);
     }
     return rv;
+    }
 }
 pub const F: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const T: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

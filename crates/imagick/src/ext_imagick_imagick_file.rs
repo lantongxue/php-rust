@@ -445,11 +445,12 @@ fn php_imagick_is_url(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_imagick_file_init(
+pub extern "C" fn php_imagick_file_init(
     mut file: *mut php_imagick_file_t,
     mut filename: *const ::core::ffi::c_char,
     mut filename_len: size_t,
 ) -> zend_bool {
+    unsafe {
     let mut magick_path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut head_path: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut tail_path: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -532,12 +533,15 @@ pub unsafe extern "C" fn php_imagick_file_init(
         );
     }
     return true;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_imagick_file_deinit(mut file: *mut php_imagick_file_t) {
+pub extern "C" fn php_imagick_file_deinit(mut file: *mut php_imagick_file_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*file).absolute_path.is_null()) {
         _efree((*file).absolute_path as *mut ::core::ffi::c_void);
         (*file).absolute_path = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    }
     }
 }
 fn php_imagick_read_image_using_imagemagick(
@@ -687,11 +691,12 @@ pub fn php_imagick_safe_mode_check(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_imagick_read_file(
+pub extern "C" fn php_imagick_read_file(
     mut intern: *mut php_imagick_object,
     mut file: *mut php_imagick_file_t,
     mut type_0: ImagickOperationType,
 ) -> php_imagick_rw_result_t {
+    unsafe {
     let mut rc: php_imagick_rw_result_t = IMAGICK_RW_OK;
     if (*file).type_0 as ::core::ffi::c_uint
         == ImagickFile as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -713,14 +718,16 @@ pub unsafe extern "C" fn php_imagick_read_file(
         return php_imagick_read_image_using_imagemagick(intern, file, type_0)
             as php_imagick_rw_result_t
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_imagick_write_file(
+pub extern "C" fn php_imagick_write_file(
     mut intern: *mut php_imagick_object,
     mut file: *mut php_imagick_file_t,
     mut type_0: ImagickOperationType,
     mut adjoin: zend_bool,
 ) -> php_imagick_rw_result_t {
+    unsafe {
     let mut rc: php_imagick_rw_result_t = IMAGICK_RW_OK;
     let mut status: MagickBooleanType = MagickFalse;
     if (*file).type_0 as ::core::ffi::c_uint
@@ -756,6 +763,7 @@ pub unsafe extern "C" fn php_imagick_write_file(
         return IMAGICK_RW_UNDERLYING_LIBRARY;
     }
     return IMAGICK_RW_OK;
+    }
 }
 pub fn php_imagick_stream_handler(
     mut intern: *mut php_imagick_object,

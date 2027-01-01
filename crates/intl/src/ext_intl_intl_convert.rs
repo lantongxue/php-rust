@@ -266,11 +266,12 @@ pub fn intl_convert_utf8_to_utf16(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn intl_convert_utf8_to_utf16_zstr(
+pub extern "C" fn intl_convert_utf8_to_utf16_zstr(
     mut src: *const ::core::ffi::c_char,
     mut src_len: size_t,
     mut status: *mut UErrorCode,
 ) -> *mut zend_string {
+    unsafe {
     let mut dst_len: int32_t = 0 as int32_t;
     *status = U_ZERO_ERROR;
     if src_len > INT32_MAX as size_t {
@@ -315,13 +316,15 @@ pub unsafe extern "C" fn intl_convert_utf8_to_utf16_zstr(
     }
     *dst_buf.offset(dst_len as isize) = 0 as UChar;
     return dst;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn intl_convert_utf16_to_utf8(
+pub extern "C" fn intl_convert_utf16_to_utf8(
     mut src: *const UChar,
     mut src_len: int32_t,
     mut status: *mut UErrorCode,
 ) -> *mut zend_string {
+    unsafe {
     let mut dst: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut dst_len: int32_t = 0;
     *status = U_ZERO_ERROR;
@@ -358,6 +361,7 @@ pub unsafe extern "C" fn intl_convert_utf16_to_utf8(
     *(&raw mut (*dst).val as *mut ::core::ffi::c_char).offset(dst_len as isize) = 0
         as ::core::ffi::c_char;
     return dst;
+    }
 }
 pub fn intl_convert_utf8_offset_to_utf16(
     mut str: *const ::core::ffi::c_char,

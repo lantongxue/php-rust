@@ -41,10 +41,11 @@ fn nextpow2(mut n: uint32_t) -> uint32_t {
     return m;
 }
 #[no_mangle]
-pub unsafe extern "C" fn hash_si_ptr_init(
+pub extern "C" fn hash_si_ptr_init(
     mut h: *mut hash_si_ptr,
     mut size: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     size = nextpow2(size as uint32_t) as size_t;
     (*h).size = size;
     (*h).used = 0 as size_t;
@@ -54,13 +55,17 @@ pub unsafe extern "C" fn hash_si_ptr_init(
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn hash_si_ptr_deinit(mut h: *mut hash_si_ptr) {
+pub extern "C" fn hash_si_ptr_deinit(mut h: *mut hash_si_ptr) {
+    unsafe {
     _efree((*h).data as *mut ::core::ffi::c_void);
+    }
 }
 #[inline]
-unsafe fn hash_si_ptr_rehash(mut h: *mut hash_si_ptr) {
+fn hash_si_ptr_rehash(mut h: *mut hash_si_ptr) {
+    unsafe {
     let mut i: size_t = 0;
     let mut old_size: size_t = 0;
     let mut size: size_t = 0;
@@ -95,13 +100,15 @@ unsafe fn hash_si_ptr_rehash(mut h: *mut hash_si_ptr) {
         i = i.wrapping_add(1);
     }
     _efree(old_data as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn hash_si_ptr_find_or_insert(
+pub extern "C" fn hash_si_ptr_find_or_insert(
     mut h: *mut hash_si_ptr,
     key: uintptr_t,
     mut value: uint32_t,
 ) -> size_t {
+    unsafe {
     let mut size: size_t = 0;
     let mut mask: size_t = 0;
     let mut hv: uint32_t = 0;
@@ -124,12 +131,14 @@ pub unsafe extern "C" fn hash_si_ptr_find_or_insert(
         }
         hv = (hv.wrapping_add(1 as uint32_t) as size_t & mask) as uint32_t;
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn hash_si_ptr_find(
+pub extern "C" fn hash_si_ptr_find(
     mut h: *const hash_si_ptr,
     key: uintptr_t,
 ) -> size_t {
+    unsafe {
     let mut mask: size_t = (*h).size.wrapping_sub(1 as size_t);
     let mut hv: uint32_t = (inline_hash_of_address(key) as size_t & mask) as uint32_t;
     while (*(*h).data.offset(hv as isize)).key != HASH_PTR_KEY_INVALID as uintptr_t {
@@ -139,19 +148,22 @@ pub unsafe extern "C" fn hash_si_ptr_find(
         hv = (hv.wrapping_add(1 as uint32_t) as size_t & mask) as uint32_t;
     }
     return SIZE_MAX as size_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn hash_si_ptr_set(
+pub extern "C" fn hash_si_ptr_set(
     mut h: *mut hash_si_ptr,
     key: uintptr_t,
     mut value: uint32_t,
 ) {
+    unsafe {
     let mut mask: size_t = (*h).size.wrapping_sub(1 as size_t);
     let mut hv: uint32_t = (inline_hash_of_address(key) as size_t & mask) as uint32_t;
     while (*(*h).data.offset(hv as isize)).key != key {
         hv = (hv.wrapping_add(1 as uint32_t) as size_t & mask) as uint32_t;
     }
     (*(*h).data.offset(hv as isize)).value = value;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

@@ -650,13 +650,15 @@ pub unsafe extern "C" fn file_magerror(
     file_error_core(ms, 0 as ::core::ffi::c_int, f, va.clone(), (*ms).line);
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_oomem(mut ms: *mut magic_set, mut len: size_t) {
+pub extern "C" fn file_oomem(mut ms: *mut magic_set, mut len: size_t) {
+    unsafe {
     file_error(
         ms,
         *__errno_location(),
         b"cannot allocate %zu bytes\0" as *const u8 as *const ::core::ffi::c_char,
         len,
     );
+    }
 }
 
 pub fn file_badread(mut ms: *mut magic_set) {
@@ -670,10 +672,13 @@ pub fn file_badread(mut ms: *mut magic_set) {
 }
 pub const FILE_SEPARATOR: [::core::ffi::c_char; 4] = { const __S: &[u8; 4] = b"\n- \0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub unsafe extern "C" fn file_separator(mut ms: *mut magic_set) -> ::core::ffi::c_int {
+pub extern "C" fn file_separator(mut ms: *mut magic_set) -> ::core::ffi::c_int {
+    unsafe {
     return file_printf(ms, FILE_SEPARATOR.as_ptr());
+    }
 }
-unsafe fn trim_separator(mut ms: *mut magic_set) {
+fn trim_separator(mut ms: *mut magic_set) {
+    unsafe {
     let mut l: size_t = 0;
     if php_zend_type_core::ptr_is_absent((*ms).o.buf.is_null()) {
         return;
@@ -693,6 +698,7 @@ unsafe fn trim_separator(mut ms: *mut magic_set) {
         return;
     }
     *(*ms).o.buf.offset(l as isize) = '\0' as i32 as ::core::ffi::c_char;
+    }
 }
 fn checkdone(
     mut ms: *mut magic_set,
@@ -749,7 +755,7 @@ pub fn file_default(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_buffer(
+pub extern "C" fn file_buffer(
     mut ms: *mut magic_set,
     mut stream: *mut php_stream,
     mut st: *mut zend_stat_t,
@@ -757,6 +763,7 @@ pub unsafe extern "C" fn file_buffer(
     mut buf: *const ::core::ffi::c_void,
     mut nb: size_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut current_block: u64;
     let mut m: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut rv: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1084,12 +1091,14 @@ pub unsafe extern "C" fn file_buffer(
         return rv;
     }
     return m;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_reset(
+pub extern "C" fn file_reset(
     mut ms: *mut magic_set,
     mut checkloaded: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if php_zend_type_core::value_is_nonzero(checkloaded) && (*ms).mlist[0 as ::core::ffi::c_int as usize].is_null() {
         file_error(
             ms,
@@ -1106,11 +1115,13 @@ pub unsafe extern "C" fn file_reset(
     (*ms).event_flags &= !EVENT_HAD_ERR;
     (*ms).error = -(1 as ::core::ffi::c_int);
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_getbuffer(
+pub extern "C" fn file_getbuffer(
     mut ms: *mut magic_set,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     let mut pbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1179,6 +1190,7 @@ pub unsafe extern "C" fn file_getbuffer(
     }
     *np = '\0' as i32 as ::core::ffi::c_char;
     return (*ms).o.pbuf;
+    }
 }
 pub fn file_check_mem(
     mut ms: *mut magic_set,
@@ -1281,15 +1293,18 @@ pub fn file_check_mem(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_printedlen(mut ms: *const magic_set) -> size_t {
+pub extern "C" fn file_printedlen(mut ms: *const magic_set) -> size_t {
+    unsafe {
     return (*ms).o.blen;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_replace(
+pub extern "C" fn file_replace(
     mut ms: *mut magic_set,
     mut pat: *const ::core::ffi::c_char,
     mut rep: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut pattern: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut opts: uint32_t = 0 as uint32_t;
     let mut pce: *mut pcre_cache_entry = ::core::ptr::null_mut::<pcre_cache_entry>();
@@ -1333,11 +1348,13 @@ pub unsafe extern "C" fn file_replace(
         }
     }
     return rep_cnt as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_push_buffer(
+pub extern "C" fn file_push_buffer(
     mut ms: *mut magic_set,
 ) -> *mut file_pushbuf_t {
+    unsafe {
     let mut pb: *mut file_pushbuf_t = ::core::ptr::null_mut::<file_pushbuf_t>();
     if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
         return ::core::ptr::null_mut::<file_pushbuf_t>();
@@ -1428,12 +1445,14 @@ pub unsafe extern "C" fn file_push_buffer(
     (*ms).o.blen = 0 as size_t;
     (*ms).offset = 0 as uint32_t;
     return pb;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_pop_buffer(
+pub extern "C" fn file_pop_buffer(
     mut ms: *mut magic_set,
     mut pb: *mut file_pushbuf_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut rbuf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1448,15 +1467,17 @@ pub unsafe extern "C" fn file_pop_buffer(
     (*ms).offset = (*pb).offset;
     _efree(pb as *mut ::core::ffi::c_void);
     return rbuf;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_printable(
+pub extern "C" fn file_printable(
     mut ms: *mut magic_set,
     mut buf: *mut ::core::ffi::c_char,
     mut bufsiz: size_t,
     mut str: *const ::core::ffi::c_char,
     mut slen: size_t,
 ) -> *mut ::core::ffi::c_char {
+    unsafe {
     let mut ptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -1504,6 +1525,7 @@ pub unsafe extern "C" fn file_printable(
     }
     *ptr = '\0' as i32 as ::core::ffi::c_char;
     return buf;
+    }
 }
 pub fn file_parse_guid(
     mut s: *const ::core::ffi::c_char,

@@ -77,10 +77,11 @@ fn shani_msg4(w: &mut [__m128i; 4], i: usize) {
 
 #[no_mangle]
 #[target_feature(enable = "ssse3,sha")]
-pub unsafe extern "C" fn SHA256_Transform_shani(
+pub extern "C" fn SHA256_Transform_shani(
     mut state: *mut uint32_t,
     mut block: *const uint8_t,
 ) {
+    unsafe {
     let mut s3210: __m128i = _mm_loadu_si128(state.offset(0) as *const __m128i);
     let mut s7654: __m128i = _mm_loadu_si128(state.offset(4) as *const __m128i);
     let s0123: __m128i = _mm_shuffle_epi32(s3210, 0x1B);
@@ -129,4 +130,5 @@ pub unsafe extern "C" fn SHA256_Transform_shani(
     s7654 = _mm_shuffle_epi32(s4567b, 0x1B);
     _mm_storeu_si128(state.offset(0) as *mut __m128i, s3210);
     _mm_storeu_si128(state.offset(4) as *mut __m128i, s7654);
+    }
 }

@@ -56,16 +56,19 @@ pub const SECS_PER_HOUR: ::core::ffi::c_int = 3600 as ::core::ffi::c_int;
 
 
 #[no_mangle]
-pub unsafe extern "C" fn timelib_time_ctor() -> *mut timelib_time {
+pub extern "C" fn timelib_time_ctor() -> *mut timelib_time {
+    unsafe {
     let mut t: *mut timelib_time = ::core::ptr::null_mut::<timelib_time>();
     t = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<timelib_time>() as size_t,
     ) as *mut timelib_time;
     return t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_time_dtor(mut t: *mut timelib_time) {
+pub extern "C" fn timelib_time_dtor(mut t: *mut timelib_time) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
         _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
         (*t).tz_abbr = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -74,12 +77,14 @@ pub unsafe extern "C" fn timelib_time_dtor(mut t: *mut timelib_time) {
         _efree(t as *mut ::core::ffi::c_void);
         t = ::core::ptr::null_mut::<timelib_time>();
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_time_compare(
+pub extern "C" fn timelib_time_compare(
     mut t1: *mut timelib_time,
     mut t2: *mut timelib_time,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if (*t1).sse == (*t2).sse {
         if (*t1).us == (*t2).us {
             return 0 as ::core::ffi::c_int;
@@ -95,9 +100,11 @@ pub unsafe extern "C" fn timelib_time_compare(
     } else {
         1 as ::core::ffi::c_int
     };
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_time_clone(mut orig: *mut timelib_time) -> *mut timelib_time {
+pub extern "C" fn timelib_time_clone(mut orig: *mut timelib_time) -> *mut timelib_time {
+    unsafe {
     let mut tmp: *mut timelib_time = timelib_time_ctor();
     memcpy(
         tmp as *mut ::core::ffi::c_void,
@@ -111,27 +118,33 @@ pub unsafe extern "C" fn timelib_time_clone(mut orig: *mut timelib_time) -> *mut
         (*tmp).tz_info = (*orig).tz_info;
     }
     return tmp;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_rel_time_ctor() -> *mut timelib_rel_time {
+pub extern "C" fn timelib_rel_time_ctor() -> *mut timelib_rel_time {
+    unsafe {
     let mut t: *mut timelib_rel_time = ::core::ptr::null_mut::<timelib_rel_time>();
     t = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<timelib_rel_time>() as size_t,
     ) as *mut timelib_rel_time;
     return t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_rel_time_dtor(mut t: *mut timelib_rel_time) {
+pub extern "C" fn timelib_rel_time_dtor(mut t: *mut timelib_rel_time) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(t.is_null()) {
         _efree(t as *mut ::core::ffi::c_void);
         t = ::core::ptr::null_mut::<timelib_rel_time>();
     }
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_rel_time_clone(
+pub extern "C" fn timelib_rel_time_clone(
     mut rel: *mut timelib_rel_time,
 ) -> *mut timelib_rel_time {
+    unsafe {
     let mut tmp: *mut timelib_rel_time = timelib_rel_time_ctor();
     memcpy(
         tmp as *mut ::core::ffi::c_void,
@@ -139,6 +152,7 @@ pub unsafe extern "C" fn timelib_rel_time_clone(
         ::core::mem::size_of::<timelib_rel_time>() as size_t,
     );
     return tmp;
+    }
 }
 pub fn timelib_time_tz_abbr_update(
     mut tm: *mut timelib_time,
@@ -184,16 +198,19 @@ pub fn timelib_time_tz_abbr_update(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_time_offset_ctor() -> *mut timelib_time_offset {
+pub extern "C" fn timelib_time_offset_ctor() -> *mut timelib_time_offset {
+    unsafe {
     let mut t: *mut timelib_time_offset = ::core::ptr::null_mut::<timelib_time_offset>();
     t = _ecalloc(
         1 as size_t,
         ::core::mem::size_of::<timelib_time_offset>() as size_t,
     ) as *mut timelib_time_offset;
     return t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_time_offset_dtor(mut t: *mut timelib_time_offset) {
+pub extern "C" fn timelib_time_offset_dtor(mut t: *mut timelib_time_offset) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*t).abbr.is_null()) {
         _efree((*t).abbr as *mut ::core::ffi::c_void);
         (*t).abbr = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -202,10 +219,12 @@ pub unsafe extern "C" fn timelib_time_offset_dtor(mut t: *mut timelib_time_offse
         _efree(t as *mut ::core::ffi::c_void);
         t = ::core::ptr::null_mut::<timelib_time_offset>();
     }
+    }
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn timelib_error_container_dtor(mut errors: *mut timelib_error_container) {
+pub extern "C" fn timelib_error_container_dtor(mut errors: *mut timelib_error_container) {
+    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*errors).warning_count {
@@ -222,12 +241,14 @@ pub unsafe extern "C" fn timelib_error_container_dtor(mut errors: *mut timelib_e
     }
     _efree((*errors).error_messages as *mut ::core::ffi::c_void);
     _efree(errors as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_date_to_int(
+pub extern "C" fn timelib_date_to_int(
     mut d: *mut timelib_time,
     mut error: *mut ::core::ffi::c_int,
 ) -> timelib_long {
+    unsafe {
     let mut ts: timelib_sll = 0;
     ts = (*d).sse;
     if ts < TIMELIB_LONG_MIN as timelib_sll || ts > TIMELIB_LONG_MAX as timelib_sll {
@@ -240,6 +261,7 @@ pub unsafe extern "C" fn timelib_date_to_int(
         *error = 0 as ::core::ffi::c_int;
     }
     return (*d).sse as timelib_long;
+    }
 }
 
 

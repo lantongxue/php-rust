@@ -12875,11 +12875,12 @@ pub fn zend_ffi_parse_decl(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ffi_parse_type(
+pub extern "C" fn zend_ffi_parse_type(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut dcl: *mut zend_ffi_dcl,
 ) -> zend_result {
+    unsafe {
     let mut sym: ::core::ffi::c_int = 0;
     if __sigsetjmp(
         &raw mut (*ffi_globals.as_ptr()).bailout as *mut __jmp_buf_tag,
@@ -12911,6 +12912,7 @@ pub unsafe extern "C" fn zend_ffi_parse_type(
         (*ffi_globals.as_ptr()).parse_failed = false;
         return FAILURE;
     };
+    }
 }
 fn yy_error(mut msg: *const ::core::ffi::c_char) {
     unsafe {

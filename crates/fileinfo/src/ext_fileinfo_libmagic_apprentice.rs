@@ -1360,7 +1360,8 @@ fn apprentice_1(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_ms_free(mut ms: *mut magic_set) {
+pub extern "C" fn file_ms_free(mut ms: *mut magic_set) {
+    unsafe {
     let mut i: size_t = 0;
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return;
@@ -1374,9 +1375,11 @@ pub unsafe extern "C" fn file_ms_free(mut ms: *mut magic_set) {
     _efree((*ms).o.buf as *mut ::core::ffi::c_void);
     _efree((*ms).c.li as *mut ::core::ffi::c_void);
     _efree(ms as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_ms_alloc(mut flags: ::core::ffi::c_int) -> *mut magic_set {
+pub extern "C" fn file_ms_alloc(mut flags: ::core::ffi::c_int) -> *mut magic_set {
+    unsafe {
     let mut ms: *mut magic_set = ::core::ptr::null_mut::<magic_set>();
     let mut i: size_t = 0;
     let mut len: size_t = 0;
@@ -1497,6 +1500,7 @@ pub unsafe extern "C" fn file_ms_alloc(mut flags: ::core::ffi::c_int) -> *mut ma
     }
     _efree(ms as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<magic_set>();
+    }
 }
 fn apprentice_unmap(mut map: *mut magic_map) {
     unsafe {
@@ -1570,11 +1574,12 @@ fn mlist_free(mut mlist: *mut mlist) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_apprentice(
+pub extern "C" fn file_apprentice(
     mut ms: *mut magic_set,
     mut fn_0: *const ::core::ffi::c_char,
     mut action: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut fileerr: ::core::ffi::c_int = 0;
     let mut errs: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
@@ -1639,6 +1644,7 @@ pub unsafe extern "C" fn file_apprentice(
             return -(1 as ::core::ffi::c_int);
         }
     };
+    }
 }
 fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
     unsafe {
@@ -2963,11 +2969,12 @@ fn apprentice_load(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_signextend(
+pub extern "C" fn file_signextend(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut v: uint64_t,
 ) -> uint64_t {
+    unsafe {
     if php_zend_type_core::flags_are_clear((*m).flag as ::core::ffi::c_int, UNSIGNED) {
         match (*m).type_0 as ::core::ffi::c_int {
             FILE_BYTE => {
@@ -3047,6 +3054,7 @@ pub unsafe extern "C" fn file_signextend(
         }
     }
     return v;
+    }
 }
 fn string_modifier_check(
     mut ms: *mut magic_set,

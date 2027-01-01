@@ -2573,12 +2573,14 @@ fn seek_to_tz_position(
 pub fn timelib_builtin_db() -> *const timelib_tzdb {
     return &raw const timezonedb_builtin as *const _;
 }
-pub unsafe fn timelib_timezone_identifiers_list(
+pub fn timelib_timezone_identifiers_list(
     mut tzdb: *const timelib_tzdb,
     mut count: *mut ::core::ffi::c_int,
 ) -> *const timelib_tzdb_index_entry {
+    unsafe {
     *count = (*tzdb).index_size;
     return (*tzdb).index;
+    }
 }
 pub fn timelib_timezone_id_is_valid(
     mut timezone: *const ::core::ffi::c_char,
@@ -2663,11 +2665,12 @@ fn timelib_tzinfo_ctor(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_parse_tzfile(
+pub extern "C" fn timelib_parse_tzfile(
     mut timezone: *const ::core::ffi::c_char,
     mut tzdb: *const timelib_tzdb,
     mut error_code: *mut ::core::ffi::c_int,
 ) -> *mut timelib_tzinfo {
+    unsafe {
     let mut tzf: *const ::core::ffi::c_uchar = ::core::ptr::null::<::core::ffi::c_uchar>();
     let mut tmp: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
     let mut version: ::core::ffi::c_int = 0;
@@ -2726,9 +2729,11 @@ pub unsafe extern "C" fn timelib_parse_tzfile(
         tmp = ::core::ptr::null_mut::<timelib_tzinfo>();
     }
     return tmp;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_tzinfo_dtor(mut tz: *mut timelib_tzinfo) {
+pub extern "C" fn timelib_tzinfo_dtor(mut tz: *mut timelib_tzinfo) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*tz).name.is_null()) {
         _efree((*tz).name as *mut ::core::ffi::c_void);
         (*tz).name = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2769,6 +2774,7 @@ pub unsafe extern "C" fn timelib_tzinfo_dtor(mut tz: *mut timelib_tzinfo) {
         tz = ::core::ptr::null_mut::<timelib_tzinfo>();
     }
     tz = ::core::ptr::null_mut::<timelib_tzinfo>();
+    }
 }
 pub fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *mut timelib_tzinfo {
     unsafe {
@@ -3908,10 +3914,11 @@ fn fetch_leaptime_offset(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn timelib_get_time_zone_info(
+pub extern "C" fn timelib_get_time_zone_info(
     mut ts: timelib_sll,
     mut tz: *mut timelib_tzinfo,
 ) -> *mut timelib_time_offset {
+    unsafe {
     let mut to: *mut ttinfo = ::core::ptr::null_mut::<ttinfo>();
     let mut tl: *mut tlinfo = ::core::ptr::null_mut::<tlinfo>();
     let mut offset: int32_t = 0 as int32_t;
@@ -3943,6 +3950,7 @@ pub unsafe extern "C" fn timelib_get_time_zone_info(
         _estrdup(b"GMT\0" as *const u8 as *const ::core::ffi::c_char)
     };
     return tmp;
+    }
 }
 pub fn timelib_get_time_zone_offset_info(
     mut ts: timelib_sll,
@@ -3974,7 +3982,8 @@ pub fn timelib_get_time_zone_offset_info(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_get_current_offset(mut t: *mut timelib_time) -> timelib_sll {
+pub extern "C" fn timelib_get_current_offset(mut t: *mut timelib_time) -> timelib_sll {
+    unsafe {
     match (*t).zone_type {
         2 | 1 => return ((*t).z + (*t).dst * 3600 as ::core::ffi::c_int) as timelib_sll,
         3 => {
@@ -3990,6 +3999,7 @@ pub unsafe extern "C" fn timelib_get_current_offset(mut t: *mut timelib_time) ->
         }
         _ => return 0 as timelib_sll,
     };
+    }
 }
 pub fn timelib_same_timezone(
     mut one: *mut timelib_time,

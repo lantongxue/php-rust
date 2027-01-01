@@ -43,11 +43,12 @@ fn apc_mmap_hugepage_flags(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_mmap(
+pub extern "C" fn apc_mmap(
     mut file_mask: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut hugepage_size: zend_long,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut shmaddr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
         ::core::ffi::c_void,
     >();
@@ -123,6 +124,7 @@ pub unsafe extern "C" fn apc_mmap(
         close(fd);
     }
     return shmaddr;
+    }
 }
 pub fn apc_unmap(
     mut shmaddr: *mut ::core::ffi::c_void,

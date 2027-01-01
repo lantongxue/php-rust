@@ -130,7 +130,8 @@ pub fn timelib_unixtime2date(
     timelib_date_from_epoch_days(epoch_days, y, m, d);
     }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_unixtime2gmt(mut tm: *mut timelib_time, mut ts: timelib_sll) {
+pub extern "C" fn timelib_unixtime2gmt(mut tm: *mut timelib_time, mut ts: timelib_sll) {
+    unsafe {
     let mut remainder: timelib_sll = 0;
     let mut hours: timelib_sll = 0;
     let mut minutes: timelib_sll = 0;
@@ -151,9 +152,11 @@ pub unsafe extern "C" fn timelib_unixtime2gmt(mut tm: *mut timelib_time, mut ts:
     (*tm).sse_uptodate = 1 as ::core::ffi::c_uint;
     (*tm).tim_uptodate = 1 as ::core::ffi::c_uint;
     (*tm).is_localtime = 0 as ::core::ffi::c_uint;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_update_from_sse(mut tm: *mut timelib_time) {
+pub extern "C" fn timelib_update_from_sse(mut tm: *mut timelib_time) {
+    unsafe {
     let mut sse: timelib_sll = 0;
     let mut z: ::core::ffi::c_int = (*tm).z;
     let mut dst: ::core::ffi::c_int = (*tm).dst;
@@ -187,9 +190,11 @@ pub unsafe extern "C" fn timelib_update_from_sse(mut tm: *mut timelib_time) {
     (*tm).have_zone = 1 as ::core::ffi::c_uint;
     (*tm).z = z;
     (*tm).dst = dst;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_unixtime2local(mut tm: *mut timelib_time, mut ts: timelib_sll) {
+pub extern "C" fn timelib_unixtime2local(mut tm: *mut timelib_time, mut ts: timelib_sll) {
+    unsafe {
     let mut gmt_offset: *mut timelib_time_offset = ::core::ptr::null_mut::<timelib_time_offset>();
     let mut tz: *mut timelib_tzinfo = (*tm).tz_info;
     match (*tm).zone_type {
@@ -223,12 +228,14 @@ pub unsafe extern "C" fn timelib_unixtime2local(mut tm: *mut timelib_time, mut t
     }
     (*tm).is_localtime = 1 as ::core::ffi::c_uint;
     (*tm).have_zone = 1 as ::core::ffi::c_uint;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_set_timezone_from_offset(
+pub extern "C" fn timelib_set_timezone_from_offset(
     mut t: *mut timelib_time,
     mut utc_offset: timelib_sll,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
         _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
     }
@@ -238,12 +245,14 @@ pub unsafe extern "C" fn timelib_set_timezone_from_offset(
     (*t).zone_type = TIMELIB_ZONETYPE_OFFSET as ::core::ffi::c_uint;
     (*t).dst = 0 as ::core::ffi::c_int;
     (*t).tz_info = ::core::ptr::null_mut::<timelib_tzinfo>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_set_timezone_from_abbr(
+pub extern "C" fn timelib_set_timezone_from_abbr(
     mut t: *mut timelib_time,
     mut abbr_info: timelib_abbr_info,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present((*t).tz_abbr.is_null()) {
         _efree((*t).tz_abbr as *mut ::core::ffi::c_void);
     }
@@ -253,12 +262,14 @@ pub unsafe extern "C" fn timelib_set_timezone_from_abbr(
     (*t).zone_type = TIMELIB_ZONETYPE_ABBR as ::core::ffi::c_uint;
     (*t).dst = abbr_info.dst;
     (*t).tz_info = ::core::ptr::null_mut::<timelib_tzinfo>();
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_set_timezone(
+pub extern "C" fn timelib_set_timezone(
     mut t: *mut timelib_time,
     mut tz: *mut timelib_tzinfo,
 ) {
+    unsafe {
     let mut gmt_offset: *mut timelib_time_offset = ::core::ptr::null_mut::<timelib_time_offset>();
     gmt_offset = timelib_get_time_zone_info((*t).sse, tz);
     (*t).z = (*gmt_offset).offset as ::core::ffi::c_int;
@@ -271,6 +282,7 @@ pub unsafe extern "C" fn timelib_set_timezone(
     timelib_time_offset_dtor(gmt_offset);
     (*t).have_zone = 1 as ::core::ffi::c_uint;
     (*t).zone_type = TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint;
+    }
 }
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

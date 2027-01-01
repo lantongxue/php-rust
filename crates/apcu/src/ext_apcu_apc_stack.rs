@@ -45,7 +45,8 @@ pub struct apc_stack_t {
     pub size: size_t,
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_stack_create(mut size_hint: size_t) -> *mut apc_stack_t {
+pub extern "C" fn apc_stack_create(mut size_hint: size_t) -> *mut apc_stack_t {
+    unsafe {
     let mut stack: *mut apc_stack_t = (if false {
         if ::core::mem::size_of::<apc_stack_t>() as usize <= 8 as usize {
             _emalloc_8()
@@ -260,15 +261,19 @@ pub unsafe extern "C" fn apc_stack_create(mut size_hint: size_t) -> *mut apc_sta
         )
     }) as *mut *mut ::core::ffi::c_void;
     return stack;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_stack_destroy(mut stack: *mut apc_stack_t) {
+pub extern "C" fn apc_stack_destroy(mut stack: *mut apc_stack_t) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(stack.is_null()) {
         _efree((*stack).data as *mut ::core::ffi::c_void);
         _efree(stack as *mut ::core::ffi::c_void);
     }
+    }
 }
-pub unsafe fn apc_stack_clear(mut stack: *mut apc_stack_t) {
+pub fn apc_stack_clear(mut stack: *mut apc_stack_t) {
+    unsafe {
     '_c2rust_label: {
         if php_zend_type_core::ptr_is_present(stack.is_null()) {} else {
             __assert_fail(
@@ -282,12 +287,14 @@ pub unsafe fn apc_stack_clear(mut stack: *mut apc_stack_t) {
         }
     };
     (*stack).size = 0 as size_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_stack_push(
+pub extern "C" fn apc_stack_push(
     mut stack: *mut apc_stack_t,
     mut item: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     '_c2rust_label: {
         if php_zend_type_core::ptr_is_present(stack.is_null()) {} else {
             __assert_fail(
@@ -312,11 +319,13 @@ pub unsafe extern "C" fn apc_stack_push(
     (*stack).size = (*stack).size.wrapping_add(1);
     let ref mut fresh1 = *(*stack).data.offset(fresh0 as isize);
     *fresh1 = item;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_stack_pop(
+pub extern "C" fn apc_stack_pop(
     mut stack: *mut apc_stack_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     '_c2rust_label: {
         if php_zend_type_core::ptr_is_present(stack.is_null()) && php_zend_type_core::value_is_positive((*stack).size) {} else {
             __assert_fail(
@@ -332,6 +341,7 @@ pub unsafe extern "C" fn apc_stack_pop(
     };
     (*stack).size = (*stack).size.wrapping_sub(1);
     return *(*stack).data.offset((*stack).size as isize);
+    }
 }
 pub fn apc_stack_top(
     mut stack: *mut apc_stack_t,
@@ -354,10 +364,11 @@ pub fn apc_stack_top(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_stack_get(
+pub extern "C" fn apc_stack_get(
     mut stack: *mut apc_stack_t,
     mut n: size_t,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     '_c2rust_label: {
         if php_zend_type_core::ptr_is_present(stack.is_null()) && (*stack).size > n {} else {
             __assert_fail(
@@ -372,11 +383,13 @@ pub unsafe extern "C" fn apc_stack_get(
         }
     };
     return *(*stack).data.offset(n as isize);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_stack_size(
+pub extern "C" fn apc_stack_size(
     mut stack: *mut apc_stack_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     '_c2rust_label: {
         if php_zend_type_core::ptr_is_present(stack.is_null()) {} else {
             __assert_fail(
@@ -390,6 +403,7 @@ pub unsafe extern "C" fn apc_stack_size(
         }
     };
     return (*stack).size as ::core::ffi::c_int;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

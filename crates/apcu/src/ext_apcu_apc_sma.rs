@@ -458,11 +458,12 @@ pub fn apc_sma_detach(mut sma: *mut apc_sma_t) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_sma_malloc(
+pub extern "C" fn apc_sma_malloc(
     mut sma: *mut apc_sma_t,
     mut n: size_t,
     mut init_callback: apc_sma_malloc_init_f,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut off: size_t = 0;
     let mut nuked: zend_bool = false;
     loop {
@@ -502,12 +503,14 @@ pub unsafe extern "C" fn apc_sma_malloc(
         nuked = (*sma).expunge.expect("non-null function pointer")(*(*sma).data, n);
     }
     return NULL;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_sma_free(
+pub extern "C" fn apc_sma_free(
     mut sma: *mut apc_sma_t,
     mut p: *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     let mut offset: size_t = 0;
     if php_zend_type_core::ptr_is_absent(p.is_null()) {
         return;
@@ -544,12 +547,14 @@ pub unsafe extern "C" fn apc_sma_free(
     }
     sma_deallocate((*sma).shmaddr as *mut sma_header_t, offset);
     apc_mutex_unlock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_sma_info(
+pub extern "C" fn apc_sma_info(
     mut sma: *mut apc_sma_t,
     mut limited: zend_bool,
 ) -> *mut apc_sma_info_t {
+    unsafe {
     if !(*sma).initialized {
         return ::core::ptr::null_mut::<apc_sma_info_t>();
     }
@@ -750,12 +755,14 @@ pub unsafe extern "C" fn apc_sma_info(
     }
     apc_mutex_unlock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock);
     return info;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_sma_free_info(
+pub extern "C" fn apc_sma_free_info(
     mut sma: *mut apc_sma_t,
     mut info: *mut apc_sma_info_t,
 ) {
+    unsafe {
     let mut p: *mut apc_sma_link_t = (*info).list;
     while php_zend_type_core::ptr_is_present(p.is_null()) {
         let mut q: *mut apc_sma_link_t = p;
@@ -763,15 +770,19 @@ pub unsafe extern "C" fn apc_sma_free_info(
         _efree(q as *mut ::core::ffi::c_void);
     }
     _efree(info as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_sma_get_avail_mem(mut sma: *mut apc_sma_t) -> size_t {
+pub extern "C" fn apc_sma_get_avail_mem(mut sma: *mut apc_sma_t) -> size_t {
+    unsafe {
     return (*((*sma).shmaddr as *mut sma_header_t)).avail;
+    }
 }
-pub unsafe fn apc_sma_check_avail(
+pub fn apc_sma_check_avail(
     mut sma: *mut apc_sma_t,
     mut size: size_t,
 ) -> zend_bool {
+    unsafe {
     return (*((*sma).shmaddr as *mut sma_header_t)).avail
         >= size
             .wrapping_add(
@@ -782,6 +793,7 @@ pub unsafe fn apc_sma_check_avail(
             )
             .wrapping_add(ZEND_MM_ALIGNMENT)
             .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK;
+    }
 }
 pub fn apc_sma_check_avail_contiguous(
     mut sma: *mut apc_sma_t,

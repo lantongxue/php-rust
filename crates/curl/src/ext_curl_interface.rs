@@ -1853,10 +1853,11 @@ fn php_curl_option_url(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_curl_verify_handlers(
+pub extern "C" fn _php_curl_verify_handlers(
     mut ch: *mut php_curl,
     mut reporterror: bool,
 ) {
+    unsafe {
     let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     if !(zval_get_type(&raw mut (*ch).handlers.std_err) as ::core::ffi::c_int
         == IS_UNDEF)
@@ -1966,6 +1967,7 @@ pub unsafe extern "C" fn _php_curl_verify_handlers(
                 ch as *mut ::core::ffi::c_void,
             );
         }
+    }
     }
 }
 pub static curl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new(unsafe {
@@ -3692,14 +3694,16 @@ pub fn zif_curl_version(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn init_curl_handle_into_zval(
+pub extern "C" fn init_curl_handle_into_zval(
     mut curl: *mut zval,
 ) -> *mut php_curl {
+    unsafe {
     let mut ch: *mut php_curl = ::core::ptr::null_mut::<php_curl>();
     object_init_ex(curl, curl_ce.get());
     ch = curl_from_obj((*curl).value.obj as *mut zend_object);
     init_curl_handle(ch);
     return ch;
+    }
 }
 pub fn init_curl_handle(mut ch: *mut php_curl) {
     unsafe {
@@ -4095,10 +4099,11 @@ fn php_curl_copy_fcc_with_option(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_setup_easy_copy_handlers(
+pub extern "C" fn _php_setup_easy_copy_handlers(
     mut ch: *mut php_curl,
     mut source: *mut php_curl,
 ) {
+    unsafe {
     if !(zval_get_type(&raw mut (*(*source).handlers.write).stream) as ::core::ffi::c_int
         == IS_UNDEF)
     {
@@ -4206,6 +4211,7 @@ pub unsafe extern "C" fn _php_setup_easy_copy_handlers(
     _efree((*ch).clone as *mut ::core::ffi::c_void);
     (*ch).clone = (*source).clone;
     *(*source).clone = (*(*source).clone).wrapping_add(1);
+    }
 }
 pub fn php_curl_get_long(mut zv: *mut zval) -> zend_long {
     unsafe {
@@ -6308,7 +6314,8 @@ pub fn zif_curl_setopt_array(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_curl_cleanup_handle(mut ch: *mut php_curl) {
+pub extern "C" fn _php_curl_cleanup_handle(mut ch: *mut php_curl) {
+    unsafe {
     smart_str_free(&raw mut (*(*ch).handlers.write).buf);
     if php_zend_type_core::ptr_is_present((*ch).header.str_0.is_null()) {
         zend_string_release_ex(
@@ -6323,6 +6330,7 @@ pub unsafe extern "C" fn _php_curl_cleanup_handle(mut ch: *mut php_curl) {
         (CURL_ERROR_SIZE + 1 as ::core::ffi::c_int) as size_t,
     );
     (*ch).err.no = 0 as ::core::ffi::c_int;
+    }
 }
 pub fn zif_curl_exec(
     mut execute_data: *mut zend_execute_data,

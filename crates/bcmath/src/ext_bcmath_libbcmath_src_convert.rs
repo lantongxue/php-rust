@@ -67,9 +67,10 @@ pub fn bc_copy_and_toggle_bcd(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn bc_parse_chunk_chars(
+pub extern "C" fn bc_parse_chunk_chars(
     mut str: *const ::core::ffi::c_char,
 ) -> BC_VECTOR {
+    unsafe {
     let mut bytes: [u8; 8] = [0; 8];
     memcpy(
         bytes.as_mut_ptr() as *mut ::core::ffi::c_void,
@@ -77,6 +78,7 @@ pub unsafe extern "C" fn bc_parse_chunk_chars(
         8 as size_t,
     );
     return crate::bcmath_core::parse_chunk_chars(bytes);
+    }
 }
 static LUT: [::core::ffi::c_uchar; 100] = [
     (0 as ::core::ffi::c_int | (0 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
@@ -289,14 +291,16 @@ fn bc_expand_lut(
             << 4 as ::core::ffi::c_int) as ::core::ffi::c_ushort;
 }
 #[no_mangle]
-pub unsafe extern "C" fn bc_write_bcd_representation(
+pub extern "C" fn bc_write_bcd_representation(
     mut value: uint32_t,
     mut str: *mut ::core::ffi::c_char,
 ) {
+    unsafe {
     let bytes = crate::bcmath_core::write_bcd_representation(value);
     memcpy(
         str as *mut ::core::ffi::c_void,
         bytes.as_ptr() as *const ::core::ffi::c_void,
         4 as size_t,
     );
+    }
 }

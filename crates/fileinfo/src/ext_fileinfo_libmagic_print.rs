@@ -179,7 +179,8 @@ pub const FILE_T_WINDOWS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[used]
 static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: print.c,v 1.106 2024/09/01 13:50:01 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
+pub extern "C" fn file_mdump(mut m: *mut magic) {
+    unsafe {
     static optyp: [::core::ffi::c_char; 9] = FILE_OPS;
     let mut tbuf: [::core::ffi::c_char; 256] = [0; 256];
     fprintf(
@@ -522,6 +523,7 @@ pub unsafe extern "C" fn file_mdump(mut m: *mut magic) {
         b",\"%s\"]\n\0" as *const u8 as *const ::core::ffi::c_char,
         &raw mut (*m).desc as *mut ::core::ffi::c_char,
     );
+    }
 }
 fn file_vmagwarn(
     mut f: *const ::core::ffi::c_char,
@@ -565,12 +567,13 @@ pub unsafe extern "C" fn file_magwarn(
     va = args.clone();
     file_vmagwarn(f, va.clone());
 }
-pub unsafe fn file_fmtvarint(
+pub fn file_fmtvarint(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,
     mut us: *const ::core::ffi::c_uchar,
     mut t: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     ap_php_snprintf(
         buf,
         blen,
@@ -578,6 +581,7 @@ pub unsafe fn file_fmtvarint(
         file_varint2uintmax_t(us, t, ::core::ptr::null_mut::<size_t>()) as intmax_t,
     );
     return buf;
+    }
 }
 pub fn file_fmtdatetime(
     mut buf: *mut ::core::ffi::c_char,

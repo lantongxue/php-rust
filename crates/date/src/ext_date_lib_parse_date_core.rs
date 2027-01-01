@@ -8870,13 +8870,14 @@ fn timelib_parse_tz_minutes(
 }
 pub const YYMAXFILL: ::core::ffi::c_int = 36 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn timelib_strtotime(
+pub extern "C" fn timelib_strtotime(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
     mut errors: *mut *mut timelib_error_container,
     mut tzdb: *const timelib_tzdb,
     mut tz_get_wrapper: timelib_tz_get_wrapper,
 ) -> *mut timelib_time {
+    unsafe {
     let mut in_0: Scanner = _Scanner {
         fd: 0,
         lim: ::core::ptr::null_mut::<uchar>(),
@@ -9339,6 +9340,7 @@ pub unsafe extern "C" fn timelib_strtotime(
         }
     }
     return in_0.time;
+    }
 }
 fn timelib_time_reset_fields(mut time: *mut timelib_time) {
     unsafe {
@@ -9660,7 +9662,7 @@ fn timelib_lookup_format(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_parse_from_format(
+pub extern "C" fn timelib_parse_from_format(
     mut format: *const ::core::ffi::c_char,
     mut string: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -9668,6 +9670,7 @@ pub unsafe extern "C" fn timelib_parse_from_format(
     mut tzdb: *const timelib_tzdb,
     mut tz_get_wrapper: timelib_tz_get_wrapper,
 ) -> *mut timelib_time {
+    unsafe {
     return timelib_parse_from_format_with_map(
         format,
         string,
@@ -9677,6 +9680,7 @@ pub unsafe extern "C" fn timelib_parse_from_format(
         tz_get_wrapper,
         &raw const default_format_config as *const _,
     );
+    }
 }
 pub fn timelib_parse_from_format_with_map(
     mut format: *const ::core::ffi::c_char,
@@ -11581,11 +11585,12 @@ pub fn timelib_parse_from_format_with_map(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_fill_holes(
+pub extern "C" fn timelib_fill_holes(
     mut parsed: *mut timelib_time,
     mut now: *mut timelib_time,
     mut options: ::core::ffi::c_int,
 ) {
+    unsafe {
     let mut current_block_4: u64;
     if php_zend_type_core::flags_are_clear(options, TIMELIB_OVERRIDE_TIME) && php_zend_type_core::value_is_nonzero((*parsed).have_date)
         && php_zend_type_core::value_is_zero((*parsed).have_time)
@@ -11828,6 +11833,7 @@ pub unsafe extern "C" fn timelib_fill_holes(
         }
         _ => {}
     };
+    }
 }
 pub fn timelib_timezone_id_from_abbr(
     mut abbr: *const ::core::ffi::c_char,

@@ -149,10 +149,11 @@ pub fn grapheme_close_global_iterator() {
 /// grapheme_get_break_iterator: clone of the global character
 /// break iterator (ICU >= 69 path: ubrk_clone).
 #[no_mangle]
-pub unsafe extern "C" fn grapheme_get_break_iterator(
+pub extern "C" fn grapheme_get_break_iterator(
     _stack_buffer: *mut ::core::ffi::c_void,
     status: *mut UErrorCode,
 ) -> *mut UBreakIterator {
+    unsafe {
     let slot = grapheme_iterator_slot();
     if php_zend_type_core::ptr_is_absent((*slot).is_null()) {
         *slot = ubrk_open(
@@ -164,6 +165,7 @@ pub unsafe extern "C" fn grapheme_get_break_iterator(
         );
     }
     ubrk_clone(*slot, status)
+    }
 }
 
 /// grapheme_substr_ascii f='from', l='length'
@@ -204,7 +206,8 @@ pub fn grapheme_substr_ascii(
 
 /// grapheme_ascii_check
 #[no_mangle]
-pub unsafe extern "C" fn grapheme_ascii_check(day: *const u8, mut len: usize) -> i64 {
+pub extern "C" fn grapheme_ascii_check(day: *const u8, mut len: usize) -> i64 {
+    unsafe {
     let ret_len = len as i64;
     // Upstream reads *(day) after incrementing in the CRLF test;
     // the byte past the end is the string's NUL terminator in
@@ -220,6 +223,7 @@ pub unsafe extern "C" fn grapheme_ascii_check(day: *const u8, mut len: usize) ->
         }
     }
     ret_len
+    }
 }
 
 /// grapheme_split_string

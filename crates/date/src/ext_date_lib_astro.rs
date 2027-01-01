@@ -76,7 +76,7 @@ fn astro_sun_RA_dec(
     *r = r_v;
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_astro_rise_set_altitude(
+pub extern "C" fn timelib_astro_rise_set_altitude(
     mut t_loc: *mut timelib_time,
     mut lon: ::core::ffi::c_double,
     mut lat: ::core::ffi::c_double,
@@ -88,6 +88,7 @@ pub unsafe extern "C" fn timelib_astro_rise_set_altitude(
     mut ts_set: *mut timelib_sll,
     mut ts_transit: *mut timelib_sll,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut d: ::core::ffi::c_double = 0.;
     let mut sr: ::core::ffi::c_double = 0.;
     let mut sRA: ::core::ffi::c_double = 0.;
@@ -155,6 +156,7 @@ pub unsafe extern "C" fn timelib_astro_rise_set_altitude(
     timelib_time_dtor(t_utc);
     (*t_loc).sse = old_sse;
     return rc;
+    }
 }
 pub fn timelib_ts_to_julianday(mut ts: timelib_sll) -> ::core::ffi::c_double {
     let mut tmp: ::core::ffi::c_double = 0.;

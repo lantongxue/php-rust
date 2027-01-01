@@ -62,13 +62,14 @@ pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[used]
 static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: buffer.c,v 1.13 2023/07/02 12:48:39 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub unsafe extern "C" fn buffer_init(
+pub extern "C" fn buffer_init(
     mut b: *mut buffer,
     mut fd: ::core::ffi::c_int,
     mut st: *const zend_stat_t,
     mut data: *const ::core::ffi::c_void,
     mut len: size_t,
 ) {
+    unsafe {
     (*b).fd = fd;
     if php_zend_type_core::ptr_is_present(st.is_null()) {
         memcpy(
@@ -90,14 +91,18 @@ pub unsafe extern "C" fn buffer_init(
     (*b).eoff = 0 as zend_off_t;
     (*b).ebuf = NULL;
     (*b).elen = 0 as size_t;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn buffer_fini(mut b: *mut buffer) {
+pub extern "C" fn buffer_fini(mut b: *mut buffer) {
+    unsafe {
     _efree((*b).ebuf);
     (*b).ebuf = NULL;
     (*b).elen = 0 as size_t;
+    }
 }
-pub unsafe fn buffer_fill(mut bb: *const buffer) -> ::core::ffi::c_int {
+pub fn buffer_fill(mut bb: *const buffer) -> ::core::ffi::c_int {
+    unsafe {
     let mut b: *mut buffer = bb as uintptr_t as *mut buffer;
     if php_zend_type_core::value_is_nonzero((*b).elen) {
         return if (*b).elen == FILE_BADSIZE {
@@ -202,6 +207,7 @@ pub unsafe fn buffer_fill(mut bb: *const buffer) -> ::core::ffi::c_int {
     }
     (*b).elen = FILE_BADSIZE;
     return -(1 as ::core::ffi::c_int);
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

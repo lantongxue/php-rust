@@ -510,7 +510,7 @@ pub const FILE_T_WINDOWS: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[used]
 static rcsid: [::core::ffi::c_char; 66] = { const __S: &[u8; 66] = b"@(#)$File: softmagic.c,v 1.349 2024/11/10 18:33:17 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 66]; let mut __i = 0usize; while __i < 66 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub unsafe extern "C" fn file_softmagic(
+pub extern "C" fn file_softmagic(
     mut ms: *mut magic_set,
     mut b: *const buffer,
     mut indir_count: *mut uint16_t,
@@ -518,6 +518,7 @@ pub unsafe extern "C" fn file_softmagic(
     mut mode: ::core::ffi::c_int,
     mut text: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ml: *mut mlist = ::core::ptr::null_mut::<mlist>();
     let mut rv: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut printed_something: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -565,6 +566,7 @@ pub unsafe extern "C" fn file_softmagic(
         ml = (*ml).next;
     }
     return rv;
+    }
 }
 fn match_0(
     mut ms: *mut magic_set,

@@ -67,7 +67,8 @@ pub fn hash_si_init(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn hash_si_deinit(mut h: *mut hash_si) {
+pub extern "C" fn hash_si_deinit(mut h: *mut hash_si) {
+    unsafe {
     let data: *mut hash_si_pair = (*h).data;
     if (*h).used > 0 as size_t {
         let mut i: size_t = 0;
@@ -83,6 +84,7 @@ pub unsafe extern "C" fn hash_si_deinit(mut h: *mut hash_si) {
         }
     }
     _efree(data as *mut ::core::ffi::c_void);
+    }
 }
 #[inline(always)]
 fn get_key_hash(mut key_zstr: *mut zend_string) -> uint32_t {
@@ -130,11 +132,12 @@ fn hash_si_rehash(mut h: *mut hash_si) {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn hash_si_find_or_insert(
+pub extern "C" fn hash_si_find_or_insert(
     mut h: *mut hash_si,
     mut key_zstr: *mut zend_string,
     mut value: uint32_t,
 ) -> hash_si_result {
+    unsafe {
     let mut result: hash_si_result = hash_si_result {
         code: hash_si_code_inserted,
         value: 0,
@@ -172,6 +175,7 @@ pub unsafe extern "C" fn hash_si_find_or_insert(
         }
         hv = (hv.wrapping_add(1 as uint32_t) as size_t & mask) as uint32_t;
     };
+    }
 }
 use php_zend_helpers::zend_string_hash_val;
 

@@ -1257,10 +1257,11 @@ fn dom_html5_serialize_node(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn dom_html5_serialize(
+pub extern "C" fn dom_html5_serialize(
     mut ctx: *mut dom_html5_serialize_context,
     mut node: *const xmlNode,
 ) -> zend_result {
+    unsafe {
     if (*node).type_0 as ::core::ffi::c_uint
         != XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         && (*node).type_0 as ::core::ffi::c_uint
@@ -1286,6 +1287,7 @@ pub unsafe extern "C" fn dom_html5_serialize(
         children = (*node).children as xmlNodePtr;
     }
     return dom_html5_serialize_node(ctx, children as *const xmlNode, node);
+    }
 }
 pub fn dom_html5_serialize_outer(
     mut ctx: *mut dom_html5_serialize_context,

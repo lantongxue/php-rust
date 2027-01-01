@@ -115,12 +115,15 @@ pub fn apc_mutex_cleanup() {
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_mutex_create(mut lock: *mut apc_mutex_t) -> zend_bool {
+pub extern "C" fn apc_mutex_create(mut lock: *mut apc_mutex_t) -> zend_bool {
+    unsafe {
     pthread_mutex_init(lock as *mut pthread_mutex_t, apc_mutex_attr.as_ptr());
     return true;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_mutex_lock(mut lock: *mut apc_mutex_t) -> zend_bool {
+pub extern "C" fn apc_mutex_lock(mut lock: *mut apc_mutex_t) -> zend_bool {
+    unsafe {
     (*zend_signal_globals.as_ptr()).depth += 1;
     if pthread_mutex_lock(lock as *mut pthread_mutex_t) == 0 as ::core::ffi::c_int {
         return true;
@@ -136,9 +139,11 @@ pub unsafe extern "C" fn apc_mutex_lock(mut lock: *mut apc_mutex_t) -> zend_bool
         b"Failed to acquire lock\0" as *const u8 as *const ::core::ffi::c_char,
     );
     return false;
+    }
 }
 #[no_mangle]
-pub unsafe extern "C" fn apc_mutex_unlock(mut lock: *mut apc_mutex_t) -> zend_bool {
+pub extern "C" fn apc_mutex_unlock(mut lock: *mut apc_mutex_t) -> zend_bool {
+    unsafe {
     pthread_mutex_unlock(lock as *mut pthread_mutex_t);
     let fresh1 = (*zend_signal_globals.as_ptr()).depth;
     (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
@@ -146,6 +151,7 @@ pub unsafe extern "C" fn apc_mutex_unlock(mut lock: *mut apc_mutex_t) -> zend_bo
         zend_signal_handler_unblock();
     }
     return true;
+    }
 }
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

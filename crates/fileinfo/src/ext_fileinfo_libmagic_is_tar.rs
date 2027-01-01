@@ -93,10 +93,11 @@ static tartype: [[::core::ffi::c_char; 32]; 3] = unsafe {
     ]
 };
 #[no_mangle]
-pub unsafe extern "C" fn file_is_tar(
+pub extern "C" fn file_is_tar(
     mut ms: *mut magic_set,
     mut b: *const buffer,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: *const ::core::ffi::c_uchar = (*b).fbuf as *const ::core::ffi::c_uchar;
     let mut nbytes: size_t = (*b).flen;
     let mut tar: ::core::ffi::c_int = 0;
@@ -126,6 +127,7 @@ pub unsafe extern "C" fn file_is_tar(
         return -(1 as ::core::ffi::c_int);
     }
     return 1 as ::core::ffi::c_int;
+    }
 }
 fn is_tar(
     mut buf: *const ::core::ffi::c_uchar,

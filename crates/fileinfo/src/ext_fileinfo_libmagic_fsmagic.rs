@@ -92,11 +92,12 @@ fn handle_mime(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_fsmagic(
+pub extern "C" fn file_fsmagic(
     mut ms: *mut magic_set,
     mut fn_0: *const ::core::ffi::c_char,
     mut sb: *mut zend_stat_t,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ret: ::core::ffi::c_int = 0;
     let mut did: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut mime: ::core::ffi::c_int = (*ms).flags & MAGIC_MIME;
@@ -335,6 +336,7 @@ pub unsafe extern "C" fn file_fsmagic(
         return 0 as ::core::ffi::c_int;
     }
     return ret;
+    }
 }
 pub const MAGIC_DEVICES: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 pub const MAGIC_MIME_TYPE: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;

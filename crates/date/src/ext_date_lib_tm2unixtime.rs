@@ -546,10 +546,11 @@ pub fn timelib_epoch_days_from_time(mut time: *mut timelib_time) -> timelib_sll 
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_update_ts(
+pub extern "C" fn timelib_update_ts(
     mut time: *mut timelib_time,
     mut tzi: *mut timelib_tzinfo,
 ) {
+    unsafe {
     do_adjust_special_early(time);
     do_adjust_relative(time);
     do_adjust_special(time);
@@ -565,5 +566,6 @@ pub unsafe extern "C" fn timelib_update_ts(
         (*time).relative.first_last_day_of as ::core::ffi::c_uint;
     (*time).relative.have_weekday_relative = (*time).relative.have_special_relative;
     (*time).have_relative = (*time).relative.have_weekday_relative;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

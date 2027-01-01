@@ -8501,7 +8501,7 @@ fn timelib_parse_tz_cor(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_parse_zone(
+pub extern "C" fn timelib_parse_zone(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut dst: *mut ::core::ffi::c_int,
     mut t: *mut timelib_time,
@@ -8509,6 +8509,7 @@ pub unsafe extern "C" fn timelib_parse_zone(
     mut tzdb: *const timelib_tzdb,
     mut tz_wrapper: timelib_tz_get_wrapper,
 ) -> timelib_long {
+    unsafe {
     let mut res: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
     let mut retval: timelib_long = 0 as timelib_long;
     let mut paren_count: size_t = 0 as size_t;
@@ -8652,6 +8653,7 @@ pub unsafe extern "C" fn timelib_parse_zone(
         paren_count = paren_count.wrapping_sub(1);
     }
     return retval;
+    }
 }
 fn timelib_scan_a(
     mut s: *mut Scanner,

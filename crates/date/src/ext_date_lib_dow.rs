@@ -16,19 +16,23 @@ fn timelib_day_of_week_ex(
     return crate::date_core::day_of_week_ex(y, m, d, iso != 0);
 }
 #[no_mangle]
-pub unsafe extern "C" fn timelib_day_of_week(
+pub extern "C" fn timelib_day_of_week(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,
 ) -> timelib_sll {
+    unsafe {
     return timelib_day_of_week_ex(y, m, d, 0 as ::core::ffi::c_int);
+    }
 }
-pub unsafe fn timelib_iso_day_of_week(
+pub fn timelib_iso_day_of_week(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,
 ) -> timelib_sll {
+    unsafe {
     return timelib_day_of_week_ex(y, m, d, 1 as ::core::ffi::c_int);
+    }
 }
 static d_table_common: [::core::ffi::c_int; 13] = [
     0 as ::core::ffi::c_int,
@@ -91,11 +95,12 @@ static ml_table_leap: php_zend_helpers::SyncCell<[::core::ffi::c_int; 13]> = php
     31 as ::core::ffi::c_int,
 ]);
 #[no_mangle]
-pub unsafe extern "C" fn timelib_day_of_year(
+pub extern "C" fn timelib_day_of_year(
     mut y: timelib_sll,
     mut m: timelib_sll,
     mut d: timelib_sll,
 ) -> timelib_sll {
+    unsafe {
     return (if y % 4 as timelib_sll == 0 as timelib_sll
         && (y % 100 as timelib_sll != 0 as timelib_sll
             || y % 400 as timelib_sll == 0 as timelib_sll)
@@ -106,6 +111,7 @@ pub unsafe extern "C" fn timelib_day_of_year(
     }) as timelib_sll
         + d
         - 1 as timelib_sll;
+    }
 }
 pub fn timelib_days_in_month(
     mut y: timelib_sll,
@@ -182,11 +188,12 @@ pub fn timelib_isoweek_from_date(
 }
 
 #[no_mangle]
-pub unsafe extern "C" fn timelib_daynr_from_weeknr(
+pub extern "C" fn timelib_daynr_from_weeknr(
     mut iy: timelib_sll,
     mut iw: timelib_sll,
     mut id: timelib_sll,
 ) -> timelib_sll {
+    unsafe {
     let mut dow: timelib_sll = 0;
     let mut day: timelib_sll = 0;
     dow = timelib_day_of_week(iy, 1 as timelib_sll, 1 as timelib_sll);
@@ -197,6 +204,7 @@ pub unsafe extern "C" fn timelib_daynr_from_weeknr(
             dow
         });
     return day + (iw - 1 as timelib_sll) * 7 as timelib_sll + id;
+    }
 }
 pub fn timelib_date_from_isodate(
     mut iy: timelib_sll,

@@ -127,11 +127,12 @@ fn trim_nuls(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn file_ascmagic(
+pub extern "C" fn file_ascmagic(
     mut ms: *mut magic_set,
     mut b: *const buffer,
     mut text: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut ubuf: *mut file_unichar_t = ::core::ptr::null_mut::<file_unichar_t>();
     let mut ulen: size_t = 0 as size_t;
     let mut rv: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
@@ -198,6 +199,7 @@ pub unsafe extern "C" fn file_ascmagic(
     }
     _efree(ubuf as *mut ::core::ffi::c_void);
     return rv;
+    }
 }
 pub fn file_ascmagic_with_encoding(
     mut ms: *mut magic_set,
