@@ -7713,3 +7713,44 @@ gdFont 等系统库声明为隔离面，锚点文件保留声明+no_mangle）。
 回调型 Rust 化、globals SyncCell 续；standard offset
 960 起。可并行分片：dl 登记表、handler 按扩展、
 globals 按名；应用验证推送单线。php-test 不刷新。
+
+### 第 203 轮（2027-01-01，globals SyncCell 续 + cast 桥新杠杆）
+b1 fpm_worker_all_pools 声明改 use SyncCell 9 文件
+21175a441 offset1000 双边同 22 过/18 跳；首验 phpdbg_globals
+同法锚点变体型不符整文件恢复、fpm 指针变体不符以
+.get() as *mut _ cast 桥修复留存。
+b2 lexbor_hash search/insert 五名声明改 use SyncStatic
+解引用+cast 桥 4 文件 cb0cd0fbb offset1040 双边同
+29 过/11 跳。
+b3 zend_ce 异常/接口 9 名（throwable/exception/type_error/
+value_error/arithmetic_error/division_by_zero_error/
+arrayaccess/countable/stringable）定义 SyncCell 化+
+声明改 use，54 文件 a3e355d62 offset1080 双边同
+35 过/5 跳；首验多行参数裸使用漏转（ftp/phar/fileinfo/
+reflection）逐波手工补 .get()、phar arrayaccess extern
+声明保留裸指针、服务重启丢锁一次树完好重获 HELD 只续
+b3，首验失败均留存。
+b4 spl_ce_UnexpectedValueException+IntlException_ce_ptr
+SyncCell 化+声明改 use+cast 桥 15 文件 7bb2d1860
+offset1120 双边同 35 过/5 跳；stage5 pub 声明手工改
+pub use、stage5_calendar .get() cast 补齐留存。
+b5 random_ce_Random_BrokenRandomEngineError+
+zend_standard_class_def SyncCell 化 19 文件 dcfd258b4
+offset1160 双边同 27 过/13 跳；standard 声明因
+random→standard 依赖环保留 extern（SyncCell 透明布局）。
+各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+zend-type-core 测试 239。
+度量拆分：unsafe 本身 26,165 持平（SyncCell/decl 改 use
+不消 unsafe 定义、收敛 helpers 隔离层，不冒充消除）；
+static mut 455→407（-48）；extern "C" 2,961、no_mangle
+2,606、transmute 1,908、transmute_const 975、export_name
+83、*mut 241,542；forbid 15+64、crate 98；VPS 剩
+10G/target 2.1G。尚未真正纯 Rust。
+登记：dl 217 不变（静态 199/不做 6/评估 12），get_module
+仅 dl_test/skeleton；handler OptRustFn 2,475/
+NominalZifHandler 525；cast 桥（.get() as *mut _）解锁
+指针锚点变体声明改 use，globals SyncCell 法可续。
+下一轮 dl 集成、handler 引用化、剩余 extern 值使用
+回调型 Rust 化、globals SyncCell 续；standard offset
+1200 起。可并行分片：dl 登记表、handler 按扩展、
+globals 按名；应用验证推送单线。php-test 不刷新。
