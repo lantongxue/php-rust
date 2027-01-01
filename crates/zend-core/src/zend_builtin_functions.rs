@@ -2321,7 +2321,7 @@ pub unsafe fn zif_error_reporting(
         if crate::zend_type_core::ptr_is_absent(p.is_null()) {
             let mut zv: *mut zval = zend_hash_find_known_hash(
                 (*executor_globals.as_ptr()).ini_directives,
-                *zend_known_strings.offset(ZEND_STR_ERROR_REPORTING as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ERROR_REPORTING as ::core::ffi::c_int as isize),
             ) as *mut zval;
             if crate::zend_type_core::ptr_is_absent(zv.is_null()) {
                 let mut __z_0: *mut zval = return_value;
@@ -2413,7 +2413,7 @@ pub unsafe fn zif_error_reporting(
             }
             if !zend_hash_add_ptr(
                 (*executor_globals.as_ptr()).modified_ini_directives,
-                *zend_known_strings.offset(ZEND_STR_ERROR_REPORTING as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ERROR_REPORTING as ::core::ffi::c_int as isize),
                 p as *mut ::core::ffi::c_void,
             )
             .is_null()
@@ -5456,7 +5456,7 @@ pub unsafe fn zif_get_defined_functions(
     );
     zend_hash_add_new(
         (*return_value).value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_USER as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USER as ::core::ffi::c_int as isize),
         &raw mut user,
     );
 }
@@ -6873,7 +6873,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
             }
             _zend_hash_append_ex(
                 stack_frame,
-                *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
                 &raw mut tmp,
                 true,
             );
@@ -6882,12 +6882,12 @@ pub unsafe fn zend_fetch_debug_backtrace(
             (*__z_1).u1.type_info = IS_LONG as uint32_t;
             _zend_hash_append_ex(
                 stack_frame,
-                *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
                 &raw mut tmp,
                 true,
             );
             let mut __z_2: *mut zval = &raw mut tmp;
-            let mut __s_0: *mut zend_string = *zend_known_strings
+            let mut __s_0: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_CONST_EXPR_PLACEHOLDER as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             (*__z_2).value.str_0 = __s_0 as *mut zend_string;
@@ -6899,7 +6899,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
             }
             _zend_hash_append_ex(
                 stack_frame,
-                *zend_known_strings.offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
                 &raw mut tmp,
                 true,
             );
@@ -7032,7 +7032,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                                             }
                                             _zend_hash_append_ex(
                                                 stack_frame,
-                                                *zend_known_strings.offset(
+                                                *(*zend_known_strings.as_ptr()).offset(
                                                     ZEND_STR_FUNCTION as ::core::ffi::c_int
                                                         as isize,
                                                 ),
@@ -7078,7 +7078,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                                                 }
                                                 _zend_hash_append_ex(
                                                     stack_frame,
-                                                    *zend_known_strings.offset(
+                                                    *(*zend_known_strings.as_ptr()).offset(
                                                         ZEND_STR_FILE as ::core::ffi::c_int
                                                             as isize,
                                                     ),
@@ -7090,7 +7090,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                                                 (*__z_6).u1.type_info = IS_LONG as uint32_t;
                                                 _zend_hash_append_ex(
                                                     stack_frame,
-                                                    *zend_known_strings.offset(
+                                                    *(*zend_known_strings.as_ptr()).offset(
                                                         ZEND_STR_LINE as ::core::ffi::c_int
                                                             as isize,
                                                     ),
@@ -7100,14 +7100,14 @@ pub unsafe fn zend_fetch_debug_backtrace(
                                                 if crate::zend_type_core::ptr_is_present(prev_stack_frame.is_null()) {
                                                     zend_hash_del(
                                                         prev_stack_frame,
-                                                        *zend_known_strings.offset(
+                                                        *(*zend_known_strings.as_ptr()).offset(
                                                             ZEND_STR_FILE as ::core::ffi::c_int
                                                                 as isize,
                                                         ),
                                                     );
                                                     zend_hash_del(
                                                         prev_stack_frame,
-                                                        *zend_known_strings.offset(
+                                                        *(*zend_known_strings.as_ptr()).offset(
                                                             ZEND_STR_LINE as ::core::ffi::c_int
                                                                 as isize,
                                                         ),
@@ -7195,7 +7195,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                                                 (*__z_7).u1.type_info = IS_ARRAY_EX as uint32_t;
                                                 _zend_hash_append_ex(
                                                     stack_frame,
-                                                    *zend_known_strings.offset(
+                                                    *(*zend_known_strings.as_ptr()).offset(
                                                         ZEND_STR_ARGS as ::core::ffi::c_int
                                                             as isize,
                                                     ),
@@ -7257,7 +7257,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
             }
             _zend_hash_append_ex(
                 stack_frame,
-                *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
                 &raw mut tmp,
                 true,
             );
@@ -7266,7 +7266,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
             (*__z_10).u1.type_info = IS_LONG as uint32_t;
             _zend_hash_append_ex(
                 stack_frame,
-                *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
                 &raw mut tmp,
                 true,
             );
@@ -7300,7 +7300,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                     }
                     _zend_hash_append_ex(
                         stack_frame,
-                        *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
                         &raw mut tmp,
                         true,
                     );
@@ -7309,7 +7309,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                     (*__z_12).u1.type_info = IS_LONG as uint32_t;
                     _zend_hash_append_ex(
                         stack_frame,
-                        *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
                         &raw mut tmp,
                         true,
                     );
@@ -7336,7 +7336,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
             }
             _zend_hash_append_ex(
                 stack_frame,
-                *zend_known_strings.offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
                 &raw mut tmp,
                 true,
             );
@@ -7398,7 +7398,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                 }
                 _zend_hash_append_ex(
                     stack_frame,
-                    *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
                     &raw mut tmp,
                     true,
                 );
@@ -7410,20 +7410,20 @@ pub unsafe fn zend_fetch_debug_backtrace(
                     (*__z_17).u1.type_info = IS_OBJECT_EX as uint32_t;
                     _zend_hash_append_ex(
                         stack_frame,
-                        *zend_known_strings.offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize),
                         &raw mut tmp,
                         true,
                     );
                 }
                 let mut __z_18: *mut zval = &raw mut tmp;
-                let mut __s_9: *mut zend_string = *zend_known_strings
+                let mut __s_9: *mut zend_string = *zend_known_strings.get()
                     .offset(ZEND_STR_OBJECT_OPERATOR as ::core::ffi::c_int as isize)
                     as *mut zend_string;
                 (*__z_18).value.str_0 = __s_9 as *mut zend_string;
                 (*__z_18).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 _zend_hash_append_ex(
                     stack_frame,
-                    *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
                     &raw mut tmp,
                     true,
                 );
@@ -7443,19 +7443,19 @@ pub unsafe fn zend_fetch_debug_backtrace(
                 }
                 _zend_hash_append_ex(
                     stack_frame,
-                    *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
                     &raw mut tmp,
                     true,
                 );
                 let mut __z_20: *mut zval = &raw mut tmp;
-                let mut __s_11: *mut zend_string = *zend_known_strings
+                let mut __s_11: *mut zend_string = *zend_known_strings.get()
                     .offset(ZEND_STR_PAAMAYIM_NEKUDOTAYIM as ::core::ffi::c_int as isize)
                     as *mut zend_string;
                 (*__z_20).value.str_0 = __s_11 as *mut zend_string;
                 (*__z_20).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 _zend_hash_append_ex(
                     stack_frame,
-                    *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
                     &raw mut tmp,
                     true,
                 );
@@ -7473,7 +7473,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                 }
                 _zend_hash_append_ex(
                     stack_frame,
-                    *zend_known_strings.offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
                     &raw mut tmp,
                     true,
                 );
@@ -7492,32 +7492,32 @@ pub unsafe fn zend_fetch_debug_backtrace(
             }
             match crate::zend_type_core::backtrace_include_kind(include_kind) {
                 crate::zend_type_core::BacktraceIncludeKind::Eval => {
-                    pseudo_function_name = *zend_known_strings
+                    pseudo_function_name = *zend_known_strings.get()
                         .offset(ZEND_STR_EVAL as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     build_filename_arg = false;
                     current_block = 3645292745952825570;
                 }
                 crate::zend_type_core::BacktraceIncludeKind::Include => {
-                    pseudo_function_name = *zend_known_strings
+                    pseudo_function_name = *zend_known_strings.get()
                         .offset(ZEND_STR_INCLUDE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     current_block = 3645292745952825570;
                 }
                 crate::zend_type_core::BacktraceIncludeKind::Require => {
-                    pseudo_function_name = *zend_known_strings
+                    pseudo_function_name = *zend_known_strings.get()
                         .offset(ZEND_STR_REQUIRE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     current_block = 3645292745952825570;
                 }
                 crate::zend_type_core::BacktraceIncludeKind::IncludeOnce => {
-                    pseudo_function_name = *zend_known_strings
+                    pseudo_function_name = *zend_known_strings.get()
                         .offset(ZEND_STR_INCLUDE_ONCE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     current_block = 3645292745952825570;
                 }
                 crate::zend_type_core::BacktraceIncludeKind::RequireOnce => {
-                    pseudo_function_name = *zend_known_strings
+                    pseudo_function_name = *zend_known_strings.get()
                         .offset(ZEND_STR_REQUIRE_ONCE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     current_block = 3645292745952825570;
@@ -7527,7 +7527,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                         zend_array_destroy(stack_frame);
                         current_block = 17425457511060293285;
                     } else {
-                        pseudo_function_name = *zend_known_strings
+                        pseudo_function_name = *zend_known_strings.get()
                             .offset(ZEND_STR_UNKNOWN as ::core::ffi::c_int as isize)
                             as *mut zend_string;
                         build_filename_arg = false;
@@ -7573,7 +7573,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                         );
                         _zend_hash_append_ex(
                             stack_frame,
-                            *zend_known_strings
+                            *zend_known_strings.get()
                                 .offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
                             &raw mut arg_array,
                             true,
@@ -7585,7 +7585,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                     (*__z_23).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                     _zend_hash_append_ex(
                         stack_frame,
-                        *zend_known_strings
+                        *zend_known_strings.get()
                             .offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
                         &raw mut tmp,
                         true,
@@ -13446,7 +13446,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // Hand-written (round 5): `zif_method_exists` failed to translate in
 // c2rust ("name not declared: 'zend_ce_closure'"). Faithful manual
 // translation of ZEND_FUNCTION(method_exists),
-// Zend/zend_builtin_functions.c:972-1042. `zend_ce_closure` is extern
+// Zend/zend_builtin_functions.c:972-1042. `zend_ce_closure.get()` is extern
 // here; gen-shim stubs it NULL until zend_closures.c lands.
 
 
@@ -13540,7 +13540,7 @@ pub unsafe fn zif_method_exists(
                         b"__invoke\0" as *const u8 as *const ::core::ffi::c_char,
                         8 as size_t,
                     ) == 0;
-                (*return_value).u1.type_info = if crate::zend_type_core::method_exists_closure_invoke((*func).common.scope == zend_ce_closure, is_invoke)
+                (*return_value).u1.type_info = if crate::zend_type_core::method_exists_closure_invoke((*func).common.scope == zend_ce_closure.get(), is_invoke)
                 {
                     IS_TRUE as uint32_t
                 } else {
@@ -13571,7 +13571,7 @@ pub unsafe fn zif_method_exists(
                 b"__invoke\0" as *const u8 as *const ::core::ffi::c_char,
                 8 as size_t,
             ) == 0;
-        if crate::zend_type_core::method_exists_closure_invoke(ce == zend_ce_closure, is_invoke) {
+        if crate::zend_type_core::method_exists_closure_invoke(ce == zend_ce_closure.get(), is_invoke) {
             (*return_value).u1.type_info = IS_TRUE as uint32_t;
             return;
         }

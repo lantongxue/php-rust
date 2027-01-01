@@ -2017,7 +2017,7 @@ unsafe fn php_trim_int(
     if trimmed.len() == bytes.len() {
         zend_string_copy(str)
     } else if trimmed.is_empty() {
-        zend_empty_string
+        zend_empty_string.get()
     } else {
         zend_string_init(trimmed.as_ptr().cast(), trimmed.len(), false)
     }
@@ -2509,7 +2509,7 @@ pub unsafe fn zif_wordwrap(
     }
     if php_zend_type_core::value_is_zero((*text).len) {
         let mut __z_3: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_3).value.str_0 = __s as *mut zend_string;
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -2863,7 +2863,7 @@ pub unsafe fn zif_explode(
     if php_zend_type_core::value_is_zero((*str).len) {
         if php_zend_type_core::value_is_nonnegative(limit) {
             let mut __z_3: *mut zval = &raw mut tmp;
-            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_3).value.str_0 = __s as *mut zend_string;
             (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             zend_hash_index_add_new(
@@ -2912,7 +2912,7 @@ pub unsafe fn php_implode(
     numelems = zend_hash_num_elements(&*(pieces));
     if php_zend_type_core::value_is_zero(numelems) {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -3374,7 +3374,7 @@ pub unsafe fn zif_implode(
             );
             return;
         }
-        arg1_str = zend_empty_string as *mut zend_string;
+        arg1_str = zend_empty_string.get() as *mut zend_string;
         pieces = arg1_array as *mut zend_array;
     } else if php_zend_type_core::ptr_is_absent(arg1_str.is_null()) {
         zend_argument_type_error(
@@ -3394,7 +3394,7 @@ pub unsafe fn zflf_implode_1(mut return_value: *mut zval, mut arg1: *mut zval) {
             get_active_function_name(),
         );
     } else {
-        let mut str: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut str: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         php_implode(str, (*pieces).value.arr as *mut HashTable, return_value);
     };
 }
@@ -3993,7 +3993,7 @@ pub unsafe fn php_basename(
         &mut mb,
         &mut mb_reset,
     ) {
-        None => zend_empty_string as *mut zend_string,
+        None => zend_empty_string.get() as *mut zend_string,
         Some((start, end)) => zend_string_init(
             s.offset(start as isize),
             (end - start) as size_t,
@@ -4605,7 +4605,7 @@ pub unsafe fn zif_pathinfo(
             (*_z1_0).u1.type_info = _t_0;
         } else {
             let mut __z_2: *mut zval = return_value;
-            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_2).value.str_0 = __s as *mut zend_string;
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }
@@ -7101,7 +7101,7 @@ pub unsafe fn zif_chunk_split(
     }
     if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_3: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_3).value.str_0 = __s_0 as *mut zend_string;
         (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -7150,7 +7150,7 @@ unsafe fn _zend_substr(
         }
     } else if f as size_t > (*str).len {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -7721,7 +7721,7 @@ pub unsafe fn zif_substr_replace(
             if repl_idx < (*repl_ht).nNumUsed {
                 repl_str = zval_get_tmp_string(tmp_repl as *mut zval, &raw mut tmp_repl_str);
             } else {
-                repl_str = zend_empty_string as *mut zend_string;
+                repl_str = zend_empty_string.get() as *mut zend_string;
             }
         }
         result = zend_string_safe_alloc(
@@ -8061,7 +8061,7 @@ pub unsafe fn zif_quotemeta(
     old_end = (&raw mut (*old).val as *mut ::core::ffi::c_char).offset((*old).len as isize);
     if php_zend_type_core::value_is_zero((*old).len) {
         let mut __z_0: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -8261,7 +8261,7 @@ pub unsafe fn zif_chr(
     c &= 0xff as zend_long;
     let mut _c: ::core::ffi::c_char = c as ::core::ffi::c_char;
     let mut __z_0: *mut zval = return_value;
-    let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+    let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
@@ -8347,7 +8347,7 @@ pub unsafe fn zif_ucfirst(
     }
     if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_0: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -8447,7 +8447,7 @@ pub unsafe fn zif_lcfirst(
     }
     if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_0: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -8569,7 +8569,7 @@ pub unsafe fn zif_ucwords(
     }
     if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_1: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -9857,7 +9857,7 @@ pub unsafe fn zif_strtr(
     }
     if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_4: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_4).value.str_0 = __s as *mut zend_string;
         (*__z_4).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -9926,7 +9926,7 @@ pub unsafe fn zflf_strtr_2(
                 zend_wrong_parameter_type_error(2 as uint32_t, Z_EXPECTED_ARRAY, arg2);
             } else if php_zend_type_core::value_is_zero((*str).len) {
                 let mut __z: *mut zval = return_value;
-                let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
@@ -10050,7 +10050,7 @@ pub unsafe fn zflf_strtr_3(
                             if php_zend_type_core::value_is_zero((*str).len) {
                                 let mut __z: *mut zval = return_value;
                                 let mut __s: *mut zend_string =
-                                    zend_empty_string as *mut zend_string;
+                                    zend_empty_string.get() as *mut zend_string;
                                 (*__z).value.str_0 = __s as *mut zend_string;
                                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                             } else {
@@ -10475,7 +10475,7 @@ pub unsafe fn zif_addcslashes(
     }
     if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_1: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -10571,7 +10571,7 @@ pub unsafe fn zif_addslashes(
     }
     if php_zend_type_core::value_is_zero((*str).len) {
         let mut __z_0: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -10829,7 +10829,7 @@ pub unsafe fn php_addslashes_default(mut str: *mut zend_string) -> *mut zend_str
 }
 unsafe fn php_addslashes_impl(str: *mut zend_string) -> *mut zend_string {
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     let input = ::core::slice::from_raw_parts(
         &raw const (*str).val as *const u8,
@@ -10895,7 +10895,7 @@ unsafe fn php_str_replace_in_subject(
     let mut replace_idx: uint32_t = 0;
     if php_zend_type_core::value_is_zero((*subject_str).len) {
         let mut __z: *mut zval = result;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return 0 as zend_long;
@@ -11040,7 +11040,7 @@ unsafe fn php_str_replace_in_subject(
                                 false,
                             );
                             let mut __z_0: *mut zval = result;
-                            let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                            let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                             if php_zend_type_core::ptr_is_present(lc_subject_str.is_null()) {
@@ -11066,7 +11066,7 @@ unsafe fn php_str_replace_in_subject(
                                 );
                                 let mut __z_1: *mut zval = result;
                                 let mut __s_1: *mut zend_string =
-                                    zend_empty_string as *mut zend_string;
+                                    zend_empty_string.get() as *mut zend_string;
                                 (*__z_1).value.str_0 = __s_1 as *mut zend_string;
                                 (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                                 if php_zend_type_core::ptr_is_present(lc_subject_str.is_null()) {
@@ -11111,7 +11111,7 @@ unsafe fn php_str_replace_in_subject(
         );
         if php_zend_type_core::ptr_is_absent(tmp_result.is_null()) {
             let mut __z_3: *mut zval = result;
-            let mut __s_3: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_3: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_3).value.str_0 = __s_3 as *mut zend_string;
             (*__z_3).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             return replace_count;
@@ -11152,7 +11152,7 @@ unsafe fn php_str_replace_in_subject(
         }
         if php_zend_type_core::ptr_is_absent(tmp_result.is_null()) {
             let mut __z_5: *mut zval = result;
-            let mut __s_5: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_5: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_5).value.str_0 = __s_5 as *mut zend_string;
             (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             return replace_count;
@@ -11846,7 +11846,7 @@ pub unsafe fn zif_hebrev(
     }
     if php_zend_type_core::value_is_zero(str_len) {
         let mut __z_1: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -12221,7 +12221,7 @@ unsafe fn try_setlocale_str(
             }
             if php_zend_type_core::value_is_one(len) && *retval as ::core::ffi::c_int == 'C' as i32 {
                 basic_globals.ctype_string = ::core::ptr::null_mut::<zend_string>();
-                return zend_one_char_string['C' as i32 as usize];
+                return (*zend_one_char_string.as_ptr())['C' as i32 as usize];
             } else if zend_string_equals_cstr(loc, retval, len) {
                 basic_globals.ctype_string =
                     zend_string_copy(loc as *mut zend_string) as *mut zend_string;
@@ -12613,7 +12613,7 @@ pub unsafe fn zif_setlocale(
                     if zval_get_type(args.offset(i_0 as isize) as *mut zval) as ::core::ffi::c_int
                         == IS_NULL
                     {
-                        result = try_setlocale_str(cat, zend_empty_string as *mut zend_string);
+                        result = try_setlocale_str(cat, zend_empty_string.get() as *mut zend_string);
                     } else {
                         result = try_setlocale_str(cat, *strings.offset(i_0 as isize));
                     }
@@ -13113,7 +13113,7 @@ pub unsafe fn zif_str_repeat(
     }
     if php_zend_type_core::value_is_zero((*input_str).len) || php_zend_type_core::value_is_zero(mult) {
         let mut __z_1: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -14220,7 +14220,7 @@ pub unsafe fn zif_sscanf(
 }
 unsafe fn php_str_rot13(str: *mut zend_string) -> *mut zend_string {
     if php_zend_type_core::value_is_zero((*str).len) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     let ret = zend_string_alloc((*str).len, false) as *mut zend_string;
     let input = ::core::slice::from_raw_parts(

@@ -1249,13 +1249,13 @@ unsafe fn resolve_class_name(
     mut name: *mut zend_string,
 ) -> *mut zend_string {
     if (*name).len
-        == (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
+        == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
         && zend_binary_strcasecmp(
             &raw mut (*name).val as *mut ::core::ffi::c_char,
             (*name).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
+            &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
+            (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
         ) == 0
         && crate::zend_type_core::ptr_is_present((*scope).c2rust_unnamed.parent.is_null())
     {
@@ -1265,13 +1265,13 @@ unsafe fn resolve_class_name(
             return (*scope).c2rust_unnamed.parent_name;
         }
     } else if (*name).len
-        == (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
+        == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
         && zend_binary_strcasecmp(
             &raw mut (*name).val as *mut ::core::ffi::c_char,
             (*name).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
+            &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
                 as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
+            (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
         ) == 0
     {
         return (*scope).name;
@@ -1528,23 +1528,23 @@ unsafe fn track_class_dependency(
     {
         return;
     } else if (*class_name).len
-        == (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
+        == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len
         && zend_binary_strcasecmp(
             &raw mut (*class_name).val as *mut ::core::ffi::c_char,
             (*class_name).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
+            &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
                 as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
+            (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
         ) == 0
         || (*class_name).len
-            == (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
+            == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len
             && zend_binary_strcasecmp(
                 &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                 (*class_name).len,
-                &raw mut (**zend_known_strings
+                &raw mut (**zend_known_strings.get()
                     .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-                (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
+                (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
             ) == 0
     {
         return;
@@ -11769,7 +11769,7 @@ pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 // Hand-written (round 5): `zend_is_class_subtype_of_type` failed to
 // translate in c2rust ("name not declared: 'zend_ce_closure'").
 // Faithful manual translation of Zend/zend_inheritance.c:474-595.
-// `zend_ce_closure` is extern here; gen-shim stubs it NULL until
+// `zend_ce_closure.get()` is extern here; gen-shim stubs it NULL until
 // zend_closures.c lands (then it resolves to the real class entry).
 
 
@@ -11802,7 +11802,7 @@ unsafe fn zend_is_class_subtype_of_type(
         }
         if crate::zend_type_core::ptr_is_absent(fe_ce.is_null()) {
             have_unresolved = true;
-        } else if fe_ce == zend_ce_closure {
+        } else if fe_ce == zend_ce_closure.get() {
             track_class_dependency(fe_ce, fe_class_name);
             return INHERITANCE_SUCCESS;
         }

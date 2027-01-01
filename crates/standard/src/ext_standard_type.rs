@@ -869,7 +869,7 @@ pub unsafe fn zif_get_debug_type(
     match current_block_139 {
         730695342669786740 => {
             let mut __z_10: *mut zval = return_value;
-            let mut __s_9: *mut zend_string = *zend_known_strings
+            let mut __s_9: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_UNKNOWN as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             (*__z_10).value.str_0 = __s_9 as *mut zend_string;
@@ -878,7 +878,7 @@ pub unsafe fn zif_get_debug_type(
         }
         10145224805622778301 => {
             let mut __z_0: *mut zval = return_value;
-            let mut __s: *mut zend_string = *zend_known_strings
+            let mut __s: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_NULL_LOWERCASE as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             (*__z_0).value.str_0 = __s as *mut zend_string;
@@ -887,7 +887,7 @@ pub unsafe fn zif_get_debug_type(
         }
         2271630899287063616 => {
             let mut __z_1: *mut zval = return_value;
-            let mut __s_0: *mut zend_string = *zend_known_strings
+            let mut __s_0: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_BOOL as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             (*__z_1).value.str_0 = __s_0 as *mut zend_string;
@@ -896,7 +896,7 @@ pub unsafe fn zif_get_debug_type(
         }
         5797802864119861872 => {
             let mut __z_2: *mut zval = return_value;
-            let mut __s_1: *mut zend_string = *zend_known_strings
+            let mut __s_1: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_INT as ::core::ffi::c_int as isize) as *mut zend_string;
             (*__z_2).value.str_0 = __s_1 as *mut zend_string;
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -904,7 +904,7 @@ pub unsafe fn zif_get_debug_type(
         }
         4397402611402296748 => {
             let mut __z_3: *mut zval = return_value;
-            let mut __s_2: *mut zend_string = *zend_known_strings
+            let mut __s_2: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_FLOAT as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             (*__z_3).value.str_0 = __s_2 as *mut zend_string;
@@ -913,7 +913,7 @@ pub unsafe fn zif_get_debug_type(
         }
         698770982361775276 => {
             let mut __z_4: *mut zval = return_value;
-            let mut __s_3: *mut zend_string = *zend_known_strings
+            let mut __s_3: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             (*__z_4).value.str_0 = __s_3 as *mut zend_string;
@@ -922,7 +922,7 @@ pub unsafe fn zif_get_debug_type(
         }
         4704174108053076319 => {
             let mut __z_5: *mut zval = return_value;
-            let mut __s_4: *mut zend_string = *zend_known_strings
+            let mut __s_4: *mut zend_string = *zend_known_strings.get()
                 .offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize)
                 as *mut zend_string;
             (*__z_5).value.str_0 = __s_4 as *mut zend_string;
@@ -986,7 +986,7 @@ pub unsafe fn zif_get_debug_type(
             match current_block_131 {
                 7639320476250304355 => {
                     let mut __z_9: *mut zval = return_value;
-                    let mut __s_8: *mut zend_string = *zend_known_strings
+                    let mut __s_8: *mut zend_string = *zend_known_strings.get()
                         .offset(ZEND_STR_CLOSED_RESOURCE as ::core::ffi::c_int as isize)
                         as *mut zend_string;
                     (*__z_9).value.str_0 = __s_8 as *mut zend_string;
@@ -1210,15 +1210,15 @@ pub unsafe fn zif_settype(
     }
     let mut current_block_139: u64;
     if (*type_0).len
-        == (**zend_known_strings.offset(ZEND_STR_INTEGER as ::core::ffi::c_int as isize))
+        == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_INTEGER as ::core::ffi::c_int as isize))
             .len
         && zend_binary_strcasecmp(
             &raw mut (*type_0).val as *mut ::core::ffi::c_char,
             (*type_0).len,
-            &raw mut (**zend_known_strings
+            &raw mut (**zend_known_strings.get()
                 .offset(ZEND_STR_INTEGER as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-            (**zend_known_strings
+            (**zend_known_strings.get()
                 .offset(ZEND_STR_INTEGER as ::core::ffi::c_int as isize))
                 .len,
         ) == 0
@@ -1231,16 +1231,16 @@ pub unsafe fn zif_settype(
         11071260907632769126 => {
             let mut current_block_138: u64;
             if (*type_0).len
-                == (**zend_known_strings
+                == (**zend_known_strings.get()
                     .offset(ZEND_STR_INT as ::core::ffi::c_int as isize))
                     .len
                 && zend_binary_strcasecmp(
                     &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                     (*type_0).len,
-                    &raw mut (**zend_known_strings
+                    &raw mut (**zend_known_strings.get()
                         .offset(ZEND_STR_INT as ::core::ffi::c_int as isize))
                         .val as *mut ::core::ffi::c_char,
-                    (**zend_known_strings
+                    (**zend_known_strings.get()
                         .offset(ZEND_STR_INT as ::core::ffi::c_int as isize))
                         .len,
                 ) == 0
@@ -1253,16 +1253,16 @@ pub unsafe fn zif_settype(
                 6540614962658479183 => {
                     let mut current_block_137: u64;
                     if (*type_0).len
-                        == (**zend_known_strings
+                        == (**zend_known_strings.get()
                             .offset(ZEND_STR_FLOAT as ::core::ffi::c_int as isize))
                             .len
                         && zend_binary_strcasecmp(
                             &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                             (*type_0).len,
-                            &raw mut (**zend_known_strings
+                            &raw mut (**zend_known_strings.get()
                                 .offset(ZEND_STR_FLOAT as ::core::ffi::c_int as isize))
                                 .val as *mut ::core::ffi::c_char,
-                            (**zend_known_strings
+                            (**zend_known_strings.get()
                                 .offset(ZEND_STR_FLOAT as ::core::ffi::c_int as isize))
                                 .len,
                         ) == 0
@@ -1275,16 +1275,16 @@ pub unsafe fn zif_settype(
                         2362946907345824597 => {
                             let mut current_block_136: u64;
                             if (*type_0).len
-                                == (**zend_known_strings
+                                == (**zend_known_strings.get()
                                     .offset(ZEND_STR_DOUBLE as ::core::ffi::c_int as isize))
                                     .len
                                 && zend_binary_strcasecmp(
                                     &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                                     (*type_0).len,
-                                    &raw mut (**zend_known_strings
+                                    &raw mut (**zend_known_strings.get()
                                         .offset(ZEND_STR_DOUBLE as ::core::ffi::c_int as isize))
                                         .val as *mut ::core::ffi::c_char,
-                                    (**zend_known_strings
+                                    (**zend_known_strings.get()
                                         .offset(ZEND_STR_DOUBLE as ::core::ffi::c_int as isize))
                                         .len,
                                 ) == 0
@@ -1297,16 +1297,16 @@ pub unsafe fn zif_settype(
                                 13824533195664196414 => {
                                     let mut current_block_135: u64;
                                     if (*type_0).len
-                                        == (**zend_known_strings
+                                        == (**zend_known_strings.get()
                                             .offset(ZEND_STR_STRING as ::core::ffi::c_int as isize))
                                             .len
                                         && zend_binary_strcasecmp(
                                             &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                                             (*type_0).len,
-                                            &raw mut (**zend_known_strings
+                                            &raw mut (**zend_known_strings.get()
                                                 .offset(ZEND_STR_STRING as ::core::ffi::c_int as isize))
                                                 .val as *mut ::core::ffi::c_char,
-                                            (**zend_known_strings
+                                            (**zend_known_strings.get()
                                                 .offset(ZEND_STR_STRING as ::core::ffi::c_int as isize))
                                                 .len,
                                         ) == 0
@@ -1319,16 +1319,16 @@ pub unsafe fn zif_settype(
                                         10301740260014665685 => {
                                             let mut current_block_134: u64;
                                             if (*type_0).len
-                                                == (**zend_known_strings
+                                                == (**zend_known_strings.get()
                                                     .offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize))
                                                     .len
                                                 && zend_binary_strcasecmp(
                                                     &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                                                     (*type_0).len,
-                                                    &raw mut (**zend_known_strings
+                                                    &raw mut (**zend_known_strings.get()
                                                         .offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize))
                                                         .val as *mut ::core::ffi::c_char,
-                                                    (**zend_known_strings
+                                                    (**zend_known_strings.get()
                                                         .offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize))
                                                         .len,
                                                 ) == 0
@@ -1341,16 +1341,16 @@ pub unsafe fn zif_settype(
                                                 2904036176499606090 => {
                                                     let mut current_block_133: u64;
                                                     if (*type_0).len
-                                                        == (**zend_known_strings
+                                                        == (**zend_known_strings.get()
                                                             .offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize))
                                                             .len
                                                         && zend_binary_strcasecmp(
                                                             &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                                                             (*type_0).len,
-                                                            &raw mut (**zend_known_strings
+                                                            &raw mut (**zend_known_strings.get()
                                                                 .offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize))
                                                                 .val as *mut ::core::ffi::c_char,
-                                                            (**zend_known_strings
+                                                            (**zend_known_strings.get()
                                                                 .offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize))
                                                                 .len,
                                                         ) == 0
@@ -1363,16 +1363,16 @@ pub unsafe fn zif_settype(
                                                         11064061988481400464 => {
                                                             let mut current_block_132: u64;
                                                             if (*type_0).len
-                                                                == (**zend_known_strings
+                                                                == (**zend_known_strings.get()
                                                                     .offset(ZEND_STR_BOOL as ::core::ffi::c_int as isize))
                                                                     .len
                                                                 && zend_binary_strcasecmp(
                                                                     &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                                                                     (*type_0).len,
-                                                                    &raw mut (**zend_known_strings
+                                                                    &raw mut (**zend_known_strings.get()
                                                                         .offset(ZEND_STR_BOOL as ::core::ffi::c_int as isize))
                                                                         .val as *mut ::core::ffi::c_char,
-                                                                    (**zend_known_strings
+                                                                    (**zend_known_strings.get()
                                                                         .offset(ZEND_STR_BOOL as ::core::ffi::c_int as isize))
                                                                         .len,
                                                                 ) == 0
@@ -1385,16 +1385,16 @@ pub unsafe fn zif_settype(
                                                                 12065775993741208975 => {
                                                                     let mut current_block_131: u64;
                                                                     if (*type_0).len
-                                                                        == (**zend_known_strings
+                                                                        == (**zend_known_strings.get()
                                                                             .offset(ZEND_STR_BOOLEAN as ::core::ffi::c_int as isize))
                                                                             .len
                                                                         && zend_binary_strcasecmp(
                                                                             &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                                                                             (*type_0).len,
-                                                                            &raw mut (**zend_known_strings
+                                                                            &raw mut (**zend_known_strings.get()
                                                                                 .offset(ZEND_STR_BOOLEAN as ::core::ffi::c_int as isize))
                                                                                 .val as *mut ::core::ffi::c_char,
-                                                                            (**zend_known_strings
+                                                                            (**zend_known_strings.get()
                                                                                 .offset(ZEND_STR_BOOLEAN as ::core::ffi::c_int as isize))
                                                                                 .len,
                                                                         ) == 0
@@ -1407,7 +1407,7 @@ pub unsafe fn zif_settype(
                                                                         6528931666172833996 => {
                                                                             let mut current_block_130: u64;
                                                                             if (*type_0).len
-                                                                                == (**zend_known_strings
+                                                                                == (**zend_known_strings.get()
                                                                                     .offset(
                                                                                         ZEND_STR_NULL_LOWERCASE as ::core::ffi::c_int as isize,
                                                                                     ))
@@ -1415,12 +1415,12 @@ pub unsafe fn zif_settype(
                                                                                 && zend_binary_strcasecmp(
                                                                                     &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                                                                                     (*type_0).len,
-                                                                                    &raw mut (**zend_known_strings
+                                                                                    &raw mut (**zend_known_strings.get()
                                                                                         .offset(
                                                                                             ZEND_STR_NULL_LOWERCASE as ::core::ffi::c_int as isize,
                                                                                         ))
                                                                                         .val as *mut ::core::ffi::c_char,
-                                                                                    (**zend_known_strings
+                                                                                    (**zend_known_strings.get()
                                                                                         .offset(
                                                                                             ZEND_STR_NULL_LOWERCASE as ::core::ffi::c_int as isize,
                                                                                         ))
@@ -1447,16 +1447,16 @@ pub unsafe fn zif_settype(
                                                                                     }
                                                                                     let mut current_block_123: u64;
                                                                                     if (*type_0).len
-                                                                                        == (**zend_known_strings
+                                                                                        == (**zend_known_strings.get()
                                                                                             .offset(ZEND_STR_RESOURCE as ::core::ffi::c_int as isize))
                                                                                             .len
                                                                                         && zend_binary_strcasecmp(
                                                                                             &raw mut (*type_0).val as *mut ::core::ffi::c_char,
                                                                                             (*type_0).len,
-                                                                                            &raw mut (**zend_known_strings
+                                                                                            &raw mut (**zend_known_strings.get()
                                                                                                 .offset(ZEND_STR_RESOURCE as ::core::ffi::c_int as isize))
                                                                                                 .val as *mut ::core::ffi::c_char,
-                                                                                            (**zend_known_strings
+                                                                                            (**zend_known_strings.get()
                                                                                                 .offset(ZEND_STR_RESOURCE as ::core::ffi::c_int as isize))
                                                                                                 .len,
                                                                                         ) == 0

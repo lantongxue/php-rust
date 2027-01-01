@@ -1202,7 +1202,7 @@ pub unsafe fn zend_ini_str(
     if !exists {
         return ::core::ptr::null_mut::<zend_string>();
     } else if crate::zend_type_core::ptr_is_absent(return_value.is_null()) {
-        return_value = zend_empty_string as *mut zend_string;
+        return_value = zend_empty_string.get() as *mut zend_string;
     }
     return return_value;
 }
@@ -1214,7 +1214,7 @@ pub unsafe fn zend_ini_get_value(mut name: *mut zend_string) -> *mut zend_string
         return if crate::zend_type_core::ptr_is_present((*ini_entry).value.is_null()) {
             (*ini_entry).value
         } else {
-            zend_empty_string as *mut zend_string
+            zend_empty_string.get() as *mut zend_string
         };
     } else {
         return ::core::ptr::null_mut::<zend_string>();

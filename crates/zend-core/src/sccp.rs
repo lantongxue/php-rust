@@ -1251,7 +1251,7 @@ unsafe fn ct_eval_del_array_elem(
 ) -> zend_result {
     match zval_get_type(key) as ::core::ffi::c_int {
         IS_NULL => {
-            zend_hash_del((*result).value.arr as *mut HashTable, zend_empty_string);
+            zend_hash_del((*result).value.arr as *mut HashTable, zend_empty_string.get());
         }
         IS_FALSE => {
             zend_hash_index_del((*result).value.arr as *mut HashTable, 0 as zend_ulong);
@@ -1329,7 +1329,7 @@ unsafe fn ct_eval_add_array_elem(
             }
             value = zend_hash_update(
                 (*result).value.arr as *mut HashTable,
-                zend_empty_string,
+                zend_empty_string.get(),
                 value as *mut zval,
             ) as *mut zval;
         }
@@ -1768,7 +1768,7 @@ unsafe fn ct_eval_in_array(
             res = false;
         }
     } else if zval_get_type(op1) as ::core::ffi::c_int <= IS_FALSE {
-        res = zend_hash_exists(ht, zend_empty_string);
+        res = zend_hash_exists(ht, zend_empty_string.get());
     } else {
         let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut key_tmp: zval = _zval_struct {

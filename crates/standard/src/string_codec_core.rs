@@ -451,7 +451,7 @@ pub fn hebrev(input: &[u8], max_chars: i64, heb: &mut [u8], out: &mut [u8]) {
 
 /// basename core (php_basename): returns the byte range of the
 /// basename inside `path`, or None when the ascii-compatible
-/// scan finds only slashes (adapter returns zend_empty_string).
+/// scan finds only slashes (adapter returns zend_empty_string.get()).
 /// The non-ascii locale branch walks multibyte characters via
 /// the `mblen` callback (rest-of-string slice -> char length,
 /// <=0 on error/end) and `mblen_reset` for the mblen(NULL, 0)

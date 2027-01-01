@@ -486,8 +486,7 @@ pub static mut zend_ce_exception: *mut zend_class_entry =
 pub static mut zend_ce_error_exception: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
-pub static mut zend_ce_error: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static mut zend_ce_compile_error: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static zend_ce_parse_error: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
@@ -860,7 +859,7 @@ unsafe fn i_get_exception_base(mut object: *const zend_object) -> *mut zend_clas
     return if crate::zend_type_core::value_is_nonzero(instanceof_function((*object).ce, zend_ce_exception) as ::core::ffi::c_int) {
         zend_ce_exception
     } else {
-        zend_ce_error
+        zend_ce_error.get()
     };
 }
 pub unsafe fn zend_get_exception_base(
@@ -918,7 +917,7 @@ pub unsafe fn zend_exception_set_previous(
         ancestor = zend_read_property_ex(
             i_get_exception_base(add_previous),
             add_previous,
-            *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             true,
             &raw mut rv,
@@ -936,7 +935,7 @@ pub unsafe fn zend_exception_set_previous(
             ancestor = zend_read_property_ex(
                 i_get_exception_base((*ancestor).value.obj),
                 (*ancestor).value.obj as *mut zend_object,
-                *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
                     as *mut zend_string,
                 true,
                 &raw mut rv,
@@ -949,7 +948,7 @@ pub unsafe fn zend_exception_set_previous(
         previous = zend_read_property_ex(
             base_ce,
             (*ex).value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             true,
             &raw mut rv,
@@ -963,7 +962,7 @@ pub unsafe fn zend_exception_set_previous(
             zend_update_property_ex(
                 base_ce,
                 (*ex).value.obj as *mut zend_object,
-                *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
                     as *mut zend_string,
                 &raw mut pv,
             );
@@ -1169,7 +1168,7 @@ unsafe fn zend_default_exception_new(
         i_get_exception_base(object),
         object,
         ZEND_EXCEPTION_TRACE_OFF as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut trace,
     );
@@ -1192,7 +1191,7 @@ unsafe fn zend_default_exception_new(
             ::core::ptr::null_mut::<zend_class_entry>(),
             object,
             ZEND_EXCEPTION_FILE_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -1203,7 +1202,7 @@ unsafe fn zend_default_exception_new(
             ::core::ptr::null_mut::<zend_class_entry>(),
             object,
             ZEND_EXCEPTION_LINE_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -1221,7 +1220,7 @@ unsafe fn zend_default_exception_new(
             ::core::ptr::null_mut::<zend_class_entry>(),
             object,
             ZEND_EXCEPTION_FILE_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -1232,7 +1231,7 @@ unsafe fn zend_default_exception_new(
             ::core::ptr::null_mut::<zend_class_entry>(),
             object,
             ZEND_EXCEPTION_LINE_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -1276,7 +1275,7 @@ pub unsafe fn zend_update_exception_properties(
             ::core::ptr::null_mut::<zend_class_entry>(),
             (*object).value.obj as *mut zend_object,
             ZEND_EXCEPTION_MESSAGE_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -1292,7 +1291,7 @@ pub unsafe fn zend_update_exception_properties(
             ::core::ptr::null_mut::<zend_class_entry>(),
             (*object).value.obj as *mut zend_object,
             ZEND_EXCEPTION_CODE_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -1306,7 +1305,7 @@ pub unsafe fn zend_update_exception_properties(
             zend_ce_exception,
             (*object).value.obj as *mut zend_object,
             ZEND_EXCEPTION_PREVIOUS_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             previous,
         );
@@ -1358,7 +1357,7 @@ pub unsafe fn zim_Exception___wakeup(
     pvalue = zend_read_property_ex(
         i_get_exception_base((*object).value.obj),
         (*object).value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         true,
         &raw mut value,
@@ -1373,15 +1372,15 @@ pub unsafe fn zim_Exception___wakeup(
         zend_unset_property(
             i_get_exception_base((*object).value.obj),
             (*object).value.obj as *mut zend_object,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize))
+            &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)).len,
+            (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)).len,
         );
     }
     pvalue = zend_read_property_ex(
         i_get_exception_base((*object).value.obj),
         (*object).value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         true,
         &raw mut value,
@@ -1396,9 +1395,9 @@ pub unsafe fn zim_Exception___wakeup(
         zend_unset_property(
             i_get_exception_base((*object).value.obj),
             (*object).value.obj as *mut zend_object,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)).val
+            &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)).val
                 as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)).len,
+            (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)).len,
         );
     }
 }
@@ -1446,7 +1445,7 @@ pub unsafe fn zim_ErrorException___construct(
     zend_update_property_ex(
         zend_ce_exception,
         (*object).value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_SEVERITY as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SEVERITY as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut tmp,
     );
@@ -1467,7 +1466,7 @@ pub unsafe fn zim_ErrorException___construct(
             ::core::ptr::null_mut::<zend_class_entry>(),
             (*object).value.obj as *mut zend_object,
             ZEND_EXCEPTION_FILE_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -1483,7 +1482,7 @@ pub unsafe fn zim_ErrorException___construct(
             ::core::ptr::null_mut::<zend_class_entry>(),
             (*object).value.obj as *mut zend_object,
             ZEND_EXCEPTION_LINE_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -1498,7 +1497,7 @@ pub unsafe fn zim_ErrorException___construct(
             ::core::ptr::null_mut::<zend_class_entry>(),
             (*object).value.obj as *mut zend_object,
             ZEND_EXCEPTION_LINE_OFF as uint32_t,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -1524,7 +1523,7 @@ pub unsafe fn zim_Exception_getFile(
     prop = zend_read_property_ex(
         i_get_exception_base((*execute_data).This.value.obj),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         false,
         &raw mut rv,
@@ -1556,7 +1555,7 @@ pub unsafe fn zim_Exception_getLine(
     prop = zend_read_property_ex(
         i_get_exception_base((*execute_data).This.value.obj),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         false,
         &raw mut rv,
@@ -1582,7 +1581,7 @@ pub unsafe fn zim_Exception_getMessage(
     prop = zend_read_property_ex(
         i_get_exception_base((*execute_data).This.value.obj),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         false,
         &raw mut rv,
@@ -1614,7 +1613,7 @@ pub unsafe fn zim_Exception_getCode(
     prop = zend_read_property_ex(
         i_get_exception_base((*execute_data).This.value.obj),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         false,
         &raw mut rv,
@@ -1652,7 +1651,7 @@ pub unsafe fn zim_Exception_getTrace(
     prop = zend_read_property_ex(
         i_get_exception_base((*execute_data).This.value.obj),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         false,
         &raw mut rv,
@@ -1690,7 +1689,7 @@ pub unsafe fn zim_ErrorException_getSeverity(
     prop = zend_read_property_ex(
         i_get_exception_base((*execute_data).This.value.obj),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_SEVERITY as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SEVERITY as ::core::ffi::c_int as isize)
             as *mut zend_string,
         false,
         &raw mut rv,
@@ -1768,7 +1767,7 @@ unsafe fn _build_trace_string(
     smart_str_appendc(str, ' ' as i32 as ::core::ffi::c_char);
     file = zend_hash_find_known_hash(
         ht,
-        *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if crate::zend_type_core::ptr_is_present(file.is_null()) {
         if !crate::zend_type_core::trace_field_is_string(
@@ -1786,7 +1785,7 @@ unsafe fn _build_trace_string(
             let mut line: zend_long = 0 as zend_long;
             tmp = zend_hash_find_known_hash(
                 ht,
-                *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
             ) as *mut zval;
             if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
                 if crate::zend_type_core::trace_line_is_int(
@@ -1813,7 +1812,7 @@ unsafe fn _build_trace_string(
     }
     tmp = zend_hash_find(
         ht,
-        *zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
         if !crate::zend_type_core::trace_field_is_string(
@@ -1822,7 +1821,7 @@ unsafe fn _build_trace_string(
             zend_error(
                 E_WARNING,
                 crate::zend_type_core::trace_value_not_string_format().as_ptr() as *const ::core::ffi::c_char,
-                &raw mut (**zend_known_strings
+                &raw mut (**zend_known_strings.get()
                     .offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
             );
@@ -1839,7 +1838,7 @@ unsafe fn _build_trace_string(
     }
     tmp = zend_hash_find(
         ht,
-        *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
         if !crate::zend_type_core::trace_field_is_string(
@@ -1848,7 +1847,7 @@ unsafe fn _build_trace_string(
             zend_error(
                 E_WARNING,
                 crate::zend_type_core::trace_value_not_string_format().as_ptr() as *const ::core::ffi::c_char,
-                &raw mut (**zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize))
+                &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize))
                     .val as *mut ::core::ffi::c_char,
             );
             smart_str_appends(
@@ -1864,7 +1863,7 @@ unsafe fn _build_trace_string(
     }
     tmp = zend_hash_find(
         ht,
-        *zend_known_strings.offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
         if !crate::zend_type_core::trace_field_is_string(
@@ -1873,7 +1872,7 @@ unsafe fn _build_trace_string(
             zend_error(
                 E_WARNING,
                 crate::zend_type_core::trace_value_not_string_format().as_ptr() as *const ::core::ffi::c_char,
-                &raw mut (**zend_known_strings
+                &raw mut (**zend_known_strings.get()
                     .offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
             );
@@ -1891,7 +1890,7 @@ unsafe fn _build_trace_string(
     smart_str_appendc(str, '(' as i32 as ::core::ffi::c_char);
     tmp = zend_hash_find_known_hash(
         ht,
-        *zend_known_strings.offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARGS as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if crate::zend_type_core::ptr_is_present(tmp.is_null()) {
         if crate::zend_type_core::trace_args_is_array(
@@ -2031,7 +2030,7 @@ pub unsafe fn zend_trace_to_string(
     return if crate::zend_type_core::ptr_is_present(str.s.is_null()) {
         str.s
     } else {
-        zend_empty_string as *mut zend_string
+        zend_empty_string.get() as *mut zend_string
     };
 }
 pub unsafe fn zim_Exception_getTraceAsString(
@@ -2052,7 +2051,7 @@ pub unsafe fn zim_Exception_getTraceAsString(
     let mut trace: *const zval = zend_read_property_ex(
         base_ce,
         (*object).value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         true,
         &raw mut rv,
@@ -2088,7 +2087,7 @@ pub unsafe fn zim_Exception_getPrevious(
     let mut _z3: *mut zval = zend_read_property_ex(
         i_get_exception_base((*execute_data).This.value.obj),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
             as *mut zend_string,
         true,
         &raw mut rv,
@@ -2147,7 +2146,7 @@ pub unsafe fn zim_Exception___toString(
         zend_wrong_parameters_none_error();
         return;
     }
-    str = zend_empty_string as *mut zend_string;
+    str = zend_empty_string.get() as *mut zend_string;
     exception = &raw mut (*execute_data).This as *mut zval;
     base_ce = i_get_exception_base((*exception).value.obj);
     let mut getTraceAsString: *mut zend_function = zend_hash_str_find_ptr(
@@ -2195,7 +2194,7 @@ pub unsafe fn zim_Exception___toString(
         let mut message: *mut zend_string = zval_get_string(zend_read_property_ex(
             i_get_exception_base((*exception).value.obj),
             (*exception).value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             false,
             &raw mut rv,
@@ -2203,7 +2202,7 @@ pub unsafe fn zim_Exception___toString(
         let mut file: *mut zend_string = zval_get_string(zend_read_property_ex(
             i_get_exception_base((*exception).value.obj),
             (*exception).value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             false,
             &raw mut rv,
@@ -2211,7 +2210,7 @@ pub unsafe fn zim_Exception___toString(
         let mut line: zend_long = zval_get_long(zend_read_property_ex(
             i_get_exception_base((*exception).value.obj),
             (*exception).value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             false,
             &raw mut rv,
@@ -2310,7 +2309,7 @@ pub unsafe fn zim_Exception___toString(
         exception = zend_read_property_ex(
             i_get_exception_base((*exception).value.obj),
             (*exception).value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             false,
             &raw mut rv,
@@ -2343,7 +2342,7 @@ pub unsafe fn zim_Exception___toString(
         exception = zend_read_property_ex(
             i_get_exception_base((*exception).value.obj),
             (*exception).value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             false,
             &raw mut rv,
@@ -2365,7 +2364,7 @@ pub unsafe fn zim_Exception___toString(
     zend_update_property_ex(
         base_ce,
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut tmp,
     );
@@ -2406,23 +2405,23 @@ pub unsafe fn zend_register_default_exception() {
     zend_init_exception_class_entry(zend_ce_exception);
     zend_ce_error_exception = register_class_ErrorException(zend_ce_exception);
     zend_init_exception_class_entry(zend_ce_error_exception);
-    zend_ce_error = register_class_Error(zend_ce_throwable);
-    zend_init_exception_class_entry(zend_ce_error);
-    zend_ce_compile_error = register_class_CompileError(zend_ce_error);
+    zend_ce_error.set(register_class_Error(zend_ce_throwable));
+    zend_init_exception_class_entry(zend_ce_error.get());
+    zend_ce_compile_error = register_class_CompileError(zend_ce_error.get());
     zend_init_exception_class_entry(zend_ce_compile_error);
     zend_ce_parse_error.set(register_class_ParseError(zend_ce_compile_error));
     zend_init_exception_class_entry(zend_ce_parse_error.get());
-    zend_ce_type_error = register_class_TypeError(zend_ce_error);
+    zend_ce_type_error = register_class_TypeError(zend_ce_error.get());
     zend_init_exception_class_entry(zend_ce_type_error);
     zend_ce_argument_count_error = register_class_ArgumentCountError(zend_ce_type_error);
     zend_init_exception_class_entry(zend_ce_argument_count_error);
-    zend_ce_value_error = register_class_ValueError(zend_ce_error);
+    zend_ce_value_error = register_class_ValueError(zend_ce_error.get());
     zend_init_exception_class_entry(zend_ce_value_error);
-    zend_ce_arithmetic_error = register_class_ArithmeticError(zend_ce_error);
+    zend_ce_arithmetic_error = register_class_ArithmeticError(zend_ce_error.get());
     zend_init_exception_class_entry(zend_ce_arithmetic_error);
     zend_ce_division_by_zero_error = register_class_DivisionByZeroError(zend_ce_arithmetic_error);
     zend_init_exception_class_entry(zend_ce_division_by_zero_error);
-    zend_ce_unhandled_match_error = register_class_UnhandledMatchError(zend_ce_error);
+    zend_ce_unhandled_match_error = register_class_UnhandledMatchError(zend_ce_error.get());
     zend_init_exception_class_entry(zend_ce_unhandled_match_error);
     zend_ce_request_parse_body_exception.set(register_class_RequestParseBodyException(zend_ce_exception));
     zend_init_exception_class_entry(zend_ce_request_parse_body_exception.get());
@@ -2485,7 +2484,7 @@ unsafe fn zend_throw_exception_zstr(
         zend_update_property_ex(
             exception_ce,
             ex.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -2497,7 +2496,7 @@ unsafe fn zend_throw_exception_zstr(
         zend_update_property_ex(
             exception_ce,
             ex.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -2567,7 +2566,7 @@ pub unsafe extern "C" fn zend_throw_error_exception(
         zend_update_property_ex(
             zend_ce_error_exception,
             obj,
-            *zend_known_strings.offset(ZEND_STR_SEVERITY as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SEVERITY as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut tmp,
         );
@@ -2627,7 +2626,7 @@ pub unsafe fn zend_exception_error(
         let mut message: *mut zend_string = zval_get_string(zend_read_property_ex(
             i_get_exception_base(exception.value.obj),
             exception.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             false,
             &raw mut rv,
@@ -2635,7 +2634,7 @@ pub unsafe fn zend_exception_error(
         let mut file: *mut zend_string = zval_get_string(zend_read_property_ex(
             i_get_exception_base(exception.value.obj),
             exception.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             true,
             &raw mut rv,
@@ -2643,7 +2642,7 @@ pub unsafe fn zend_exception_error(
         let mut line: zend_long = zval_get_long(zend_read_property_ex(
             i_get_exception_base(exception.value.obj),
             exception.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             true,
             &raw mut rv,
@@ -2697,7 +2696,7 @@ pub unsafe fn zend_exception_error(
                 zend_update_property_ex(
                     i_get_exception_base(ex),
                     ex,
-                    *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
                         as *mut zend_string,
                     &raw mut tmp,
                 );
@@ -2715,12 +2714,12 @@ pub unsafe fn zend_exception_error(
             (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
             if crate::zend_type_core::exception_nested_reads_file(
                 instanceof_function(ce_exception, zend_ce_exception),
-                instanceof_function(ce_exception, zend_ce_error),
+                instanceof_function(ce_exception, zend_ce_error.get()),
             ) {
                 file_0 = zval_get_string(zend_read_property_ex(
                     i_get_exception_base(zv.value.obj),
                     zv.value.obj as *mut zend_object,
-                    *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                         as *mut zend_string,
                     true,
                     &raw mut rv,
@@ -2728,7 +2727,7 @@ pub unsafe fn zend_exception_error(
                 line_0 = zval_get_long(zend_read_property_ex(
                     i_get_exception_base(zv.value.obj),
                     zv.value.obj as *mut zend_object,
-                    *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+                    *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                         as *mut zend_string,
                     true,
                     &raw mut rv,
@@ -2757,7 +2756,7 @@ pub unsafe fn zend_exception_error(
         str = zval_get_string(zend_read_property_ex(
             i_get_exception_base(exception.value.obj),
             exception.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             true,
             &raw mut rv,
@@ -2765,7 +2764,7 @@ pub unsafe fn zend_exception_error(
         file_0 = zval_get_string(zend_read_property_ex(
             i_get_exception_base(exception.value.obj),
             exception.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             true,
             &raw mut rv,
@@ -2773,7 +2772,7 @@ pub unsafe fn zend_exception_error(
         line_0 = zval_get_long(zend_read_property_ex(
             i_get_exception_base(exception.value.obj),
             exception.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             true,
             &raw mut rv,
@@ -4435,12 +4434,12 @@ unsafe fn register_class_Exception(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut property_message_default_value;
-    let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_message_default_value,
         ZEND_ACC_PROTECTED,
@@ -4456,12 +4455,12 @@ unsafe fn register_class_Exception(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z_0: *mut zval = &raw mut property_string_default_value;
-    let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_string_default_value,
         ZEND_ACC_PRIVATE,
@@ -4481,7 +4480,7 @@ unsafe fn register_class_Exception(
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_code_default_value,
         ZEND_ACC_PROTECTED,
@@ -4497,12 +4496,12 @@ unsafe fn register_class_Exception(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z_2: *mut zval = &raw mut property_file_default_value;
-    let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_2).value.str_0 = __s_1 as *mut zend_string;
     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_file_default_value,
         ZEND_ACC_PROTECTED,
@@ -4522,7 +4521,7 @@ unsafe fn register_class_Exception(
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_line_default_value,
         ZEND_ACC_PROTECTED,
@@ -4542,7 +4541,7 @@ unsafe fn register_class_Exception(
     (*__z_4).u1.type_info = IS_ARRAY as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_trace_default_value,
         ZEND_ACC_PRIVATE,
@@ -4565,7 +4564,7 @@ unsafe fn register_class_Exception(
     ) as *mut zend_string;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_previous_default_value,
         ZEND_ACC_PRIVATE,
@@ -4752,7 +4751,7 @@ unsafe fn register_class_ErrorException(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_SEVERITY as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SEVERITY as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_severity_default_value,
         ZEND_ACC_PROTECTED,
@@ -4932,12 +4931,12 @@ unsafe fn register_class_Error(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut property_message_default_value;
-    let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_message_default_value,
         ZEND_ACC_PROTECTED,
@@ -4953,12 +4952,12 @@ unsafe fn register_class_Error(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z_0: *mut zval = &raw mut property_string_default_value;
-    let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STRING as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_string_default_value,
         ZEND_ACC_PRIVATE,
@@ -4978,7 +4977,7 @@ unsafe fn register_class_Error(
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_CODE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_code_default_value,
         ZEND_ACC_PROTECTED,
@@ -4994,12 +4993,12 @@ unsafe fn register_class_Error(
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z_2: *mut zval = &raw mut property_file_default_value;
-    let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_2).value.str_0 = __s_1 as *mut zend_string;
     (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_file_default_value,
         ZEND_ACC_PROTECTED,
@@ -5017,7 +5016,7 @@ unsafe fn register_class_Error(
     property_line_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_line_default_value,
         ZEND_ACC_PROTECTED,
@@ -5037,7 +5036,7 @@ unsafe fn register_class_Error(
     (*__z_3).u1.type_info = IS_ARRAY as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TRACE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_trace_default_value,
         ZEND_ACC_PRIVATE,
@@ -5060,7 +5059,7 @@ unsafe fn register_class_Error(
     ) as *mut zend_string;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PREVIOUS as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_previous_default_value,
         ZEND_ACC_PRIVATE,

@@ -751,7 +751,7 @@ unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut Hash
     {
         zend_hash_update(
             result,
-            *zend_known_strings.offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
     }
@@ -766,7 +766,7 @@ unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut Hash
     {
         zend_hash_update(
             result,
-            *zend_known_strings.offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
     }
@@ -781,7 +781,7 @@ unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut Hash
     {
         zend_hash_update(
             result,
-            *zend_known_strings.offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
     }
@@ -796,7 +796,7 @@ unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut Hash
     {
         zend_hash_update(
             result,
-            *zend_known_strings.offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
     }
@@ -811,7 +811,7 @@ unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut Hash
     {
         zend_hash_update(
             result,
-            *zend_known_strings.offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
     }
@@ -826,7 +826,7 @@ unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut Hash
     {
         zend_hash_update(
             result,
-            *zend_known_strings.offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
     }
@@ -841,7 +841,7 @@ unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut Hash
     {
         zend_hash_update(
             result,
-            *zend_known_strings.offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
     }
@@ -856,7 +856,7 @@ unsafe fn uri_get_debug_properties(mut object: *mut php_uri_object) -> *mut Hash
     {
         zend_hash_update(
             result,
-            *zend_known_strings.offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
             &raw mut tmp,
         );
     }
@@ -1864,7 +1864,7 @@ pub unsafe fn zim_Uri_WhatWg_UrlValidationError___construct(
     zend_update_property_ex(
         php_uri_ce_whatwg_url_validation_error.get(),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         type_0,
     );
@@ -3623,7 +3623,7 @@ pub unsafe fn zm_startup_uri(
     );
     php_uri_ce_comparison_mode.set(register_class_Uri_UriComparisonMode());
     php_uri_ce_exception.set(register_class_Uri_UriException(zend_ce_exception));
-    php_uri_ce_error.set(register_class_Uri_UriError(zend_ce_error));
+    php_uri_ce_error.set(register_class_Uri_UriError(zend_ce_error.get()));
     php_uri_ce_invalid_uri_exception.set(register_class_Uri_InvalidUriException(php_uri_ce_exception.get()));
     php_uri_ce_whatwg_invalid_url_exception.set(register_class_Uri_WhatWg_InvalidUrlException(php_uri_ce_invalid_uri_exception.get()));
     php_uri_ce_whatwg_url_validation_error.set(register_class_Uri_WhatWg_UrlValidationError());
@@ -7731,7 +7731,7 @@ unsafe fn register_class_Uri_Rfc3986_Uri() -> *mut zend_class_entry {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );
@@ -8263,7 +8263,7 @@ unsafe fn register_class_Uri_WhatWg_UrlValidationError() -> *mut zend_class_entr
         ) as *mut zend_string;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_type_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,
@@ -8468,7 +8468,7 @@ unsafe fn register_class_Uri_WhatWg_Url() -> *mut zend_class_entry {
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings.offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
     );

@@ -1,3 +1,5 @@
+use php_zend_core::zend_exceptions::zend_ce_error;
+use php_zend_core::zend_closures::zend_ce_closure;
 use php_zend_core::zend_compile::executor_globals;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use crate::ext_xdebug_xdebug::xdebug_globals;
@@ -127,7 +129,6 @@ extern "C" {
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     static zend_pass_function: zend_internal_function;
-    static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
 }
 pub type size_t = usize;
@@ -1649,7 +1650,7 @@ unsafe fn xdebug_execute_user_code_begin(
             != -(1 as ::core::ffi::c_int) as zend_long
     {
         zend_throw_exception_ex(
-            zend_ce_error,
+            zend_ce_error.get(),
             0 as zend_long,
             b"Xdebug has detected a possible infinite loop, and aborted your script with a stack depth of '%ld' frames\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -1921,7 +1922,7 @@ unsafe fn xdebug_execute_internal_begin(
             != -(1 as ::core::ffi::c_int) as zend_long
     {
         zend_throw_exception_ex(
-            zend_ce_error,
+            zend_ce_error.get(),
             0 as zend_long,
             b"Xdebug has detected a possible infinite loop, and aborted your script with a stack depth of '%ld' frames\0"
                 as *const u8 as *const ::core::ffi::c_char,
@@ -2344,7 +2345,6 @@ pub unsafe fn xdebug_base_post_startup() {
 }
 
 extern "C" {
-    static mut zend_ce_closure: *mut zend_class_entry;
 }
 // Hand-restored: c2rust dropped this function with
 // "name not declared: 'zend_ce_closure'" (base.c:1326); faithful
@@ -2390,7 +2390,7 @@ pub unsafe fn xdebug_base_rinit() {
         ::core::ptr::null_mut::<::core::ffi::c_char>();
     xdebug_globals.globals.base.start_nanotime = xdebug_get_nanotime();
     xdebug_globals.globals.base.in_var_serialisation = false;
-    (*zend_ce_closure).serialize = Some(
+    (*zend_ce_closure.get()).serialize = Some(
         xdebug_closure_serialize_deny_wrapper
            ,
     );

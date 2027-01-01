@@ -467,35 +467,35 @@ unsafe fn get_known_string_by_property_name(
 ) -> *mut zend_string {
     match property_name as ::core::ffi::c_uint {
         0 => {
-            return *zend_known_strings.offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize)
+            return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }
         1 => {
-            return *zend_known_strings.offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize)
+            return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }
         2 => {
-            return *zend_known_strings.offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize)
+            return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }
         3 => {
-            return *zend_known_strings.offset(ZEND_STR_HOST as ::core::ffi::c_int as isize)
+            return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_HOST as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }
         4 => {
-            return *zend_known_strings.offset(ZEND_STR_PORT as ::core::ffi::c_int as isize)
+            return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PORT as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }
         5 => {
-            return *zend_known_strings.offset(ZEND_STR_PATH as ::core::ffi::c_int as isize)
+            return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PATH as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }
         6 => {
-            return *zend_known_strings.offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize)
+            return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }
         7 => {
-            return *zend_known_strings.offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize)
+            return *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize)
                 as *mut zend_string;
         }
         _ => {

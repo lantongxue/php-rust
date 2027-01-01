@@ -88,7 +88,7 @@ pub fn replace_controlchars(buf: &mut [u8], is_cntrl: impl Fn(u8) -> bool) {
 }
 
 /// One php_url component as a byte range into the parsed input.
-/// `Empty` is the C zend_empty_string case (trailing '?' or '#'
+/// `Empty` is the C zend_empty_string.get() case (trailing '?' or '#'
 /// with nothing after it), distinct from an absent component.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum UrlPart {

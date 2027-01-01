@@ -1970,7 +1970,7 @@ unsafe fn php_tidy_file_to_mem(
         false,
     );
     if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        data = zend_empty_string as *mut zend_string;
+        data = zend_empty_string.get() as *mut zend_string;
     }
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return data;
@@ -2246,7 +2246,7 @@ unsafe fn tidy_doc_cast_handler(
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
             } else {
                 let mut __z_2: *mut zval = out;
-                let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_2).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }
@@ -2305,7 +2305,7 @@ unsafe fn tidy_node_cast_handler(
                 (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
             } else {
                 let mut __z_2: *mut zval = out;
-                let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_2).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }
@@ -2489,7 +2489,7 @@ unsafe fn tidy_add_node_default_properties(mut obj: *mut PHPTidyObj) {
                     add_assoc_str(
                         &raw mut attribute,
                         attr_name,
-                        zend_empty_string as *mut zend_string,
+                        zend_empty_string.get() as *mut zend_string,
                     );
                 }
             }
@@ -2563,7 +2563,7 @@ unsafe fn php_tidy_get_opt_val(
             return zend_string_init(val, strlen(val), false)
                 as *mut ::core::ffi::c_void
         } else {
-            return zend_empty_string as *mut ::core::ffi::c_void
+            return zend_empty_string.get() as *mut ::core::ffi::c_void
         }
     } else if *type_0 as ::core::ffi::c_uint
         == TidyInteger as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -10322,7 +10322,7 @@ unsafe fn register_class_tidy() -> *mut zend_class_entry {
     property_value_default_value.u1.type_info = IS_NULL as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_value_default_value,
         ZEND_ACC_PUBLIC,
@@ -10501,7 +10501,7 @@ unsafe fn register_class_tidyNode() -> *mut zend_class_entry {
     property_value_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_value_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,
@@ -10519,7 +10519,7 @@ unsafe fn register_class_tidyNode() -> *mut zend_class_entry {
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,
@@ -10537,7 +10537,7 @@ unsafe fn register_class_tidyNode() -> *mut zend_class_entry {
     property_type_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_type_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,
@@ -10555,7 +10555,7 @@ unsafe fn register_class_tidyNode() -> *mut zend_class_entry {
     property_line_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_line_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,

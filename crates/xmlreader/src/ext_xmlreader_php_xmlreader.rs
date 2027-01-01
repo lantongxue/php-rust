@@ -1049,7 +1049,7 @@ unsafe fn xmlreader_property_reader(
                 ZVAL_FSTRING(rv, retchar as *mut ::core::ffi::c_char);
             } else {
                 let mut __z: *mut zval = rv;
-                let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }
@@ -1613,7 +1613,7 @@ unsafe fn php_xmlreader_no_arg_string(
         return;
     } else {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     };
@@ -7337,7 +7337,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     property_name_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_name_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_VIRTUAL,
@@ -7427,7 +7427,7 @@ unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     property_value_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_value_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_VIRTUAL,

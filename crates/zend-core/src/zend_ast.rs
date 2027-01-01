@@ -1103,13 +1103,13 @@ pub unsafe fn zend_ast_create_class_const_or_name(
 ) -> *mut zend_ast {
     let mut name_str: *mut zend_string = zend_ast_get_str(name) as *mut zend_string;
     if (*name_str).len
-        == (**zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)).len
+        == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)).len
         && zend_binary_strcasecmp(
             &raw mut (*name_str).val as *mut ::core::ffi::c_char,
             (*name_str).len,
-            &raw mut (**zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize))
+            &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-            (**zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)).len,
+            (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)).len,
         ) == 0
     {
         zend_string_release(name_str as *mut zend_string);
@@ -1779,7 +1779,7 @@ pub unsafe fn zend_ast_evaluate_inner(
                 }
             } else {
                 let mut __z_0: *mut zval = result;
-                let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }
@@ -3613,14 +3613,14 @@ unsafe fn zend_ast_export_class_const_name(
             && zend_ast_valid_var_name(&raw const (*(*zv).value.str_0).val as *mut ::core::ffi::c_char, (*(*zv).value.str_0).len) as ::core::ffi::c_int
                 != 0
             && !((*(*zv).value.str_0).len
-                == (**zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)).len
+                == (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)).len
                 && zend_binary_strcasecmp(
                     &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char,
                     (*(*zv).value.str_0).len,
-                    &raw mut (**zend_known_strings
+                    &raw mut (**zend_known_strings.get()
                         .offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize))
                     .val as *mut ::core::ffi::c_char,
-                    (**zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize))
+                    (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize))
                         .len,
                 ) == 0)
         {
@@ -5111,14 +5111,14 @@ unsafe fn zend_ast_export_ex(
                         ZEND_FETCH_CLASS_SELF => {
                             smart_str_append(
                                 str,
-                                *zend_known_strings
+                                *zend_known_strings.get()
                                     .offset(ZEND_STR_SELF as ::core::ffi::c_int as isize),
                             );
                         }
                         ZEND_FETCH_CLASS_PARENT => {
                             smart_str_append(
                                 str,
-                                *zend_known_strings
+                                *zend_known_strings.get()
                                     .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize),
                             );
                         }
@@ -7083,7 +7083,7 @@ unsafe fn zend_cast_zval_to_object(
         (*(*result).value.obj).properties = ht;
         expr = zend_hash_add_new(
             ht,
-            *zend_known_strings.offset(ZEND_STR_SCALAR as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCALAR as ::core::ffi::c_int as isize),
             expr as *mut zval,
         ) as *mut zval;
         if op1_type as ::core::ffi::c_int == IS_CONST {
@@ -7107,7 +7107,7 @@ unsafe fn zend_cast_zval_to_array(
     
     if op1_type as ::core::ffi::c_int == IS_CONST
         || zval_get_type(expr) as ::core::ffi::c_int != IS_OBJECT
-        || (*(*expr).value.obj).ce == zend_ce_closure
+        || (*(*expr).value.obj).ce == zend_ce_closure.get()
     {
         if zval_get_type(expr) as ::core::ffi::c_int != IS_NULL {
             if (zval_get_type(expr) as ::core::ffi::c_int == 5 as ::core::ffi::c_int

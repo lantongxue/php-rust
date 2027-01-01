@@ -953,27 +953,27 @@ pub unsafe fn zend_get_class_constant_ex(
                 zend_binary_strcasecmp(
                     &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                     (*class_name).len,
-                    &raw mut (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
+                    &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).val
                         as *mut ::core::ffi::c_char,
-                    (**zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
+                    (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)).len,
                 )
             },
             || {
                 zend_binary_strcasecmp(
                     &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                     (*class_name).len,
-                    &raw mut (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
+                    &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                         .val as *mut ::core::ffi::c_char,
-                    (**zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
+                    (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)).len,
                 )
             },
             || {
                 zend_binary_strcasecmp(
                     &raw mut (*class_name).val as *mut ::core::ffi::c_char,
                     (*class_name).len,
-                    &raw mut (**zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize))
+                    &raw mut (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize))
                         .val as *mut ::core::ffi::c_char,
-                    (**zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)).len,
+                    (**(*zend_known_strings.as_ptr()).offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)).len,
                 )
             },
         );
@@ -1799,7 +1799,7 @@ unsafe fn register_zend_constants_symbols(mut module_number: ::core::ffi::c_int)
     let mut attribute_Deprecated_const_E_STRICT_0: *mut zend_attribute =
         zend_add_global_constant_attribute(
             const_E_STRICT,
-            *zend_known_strings
+            *zend_known_strings.get()
                 .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             2 as uint32_t,
@@ -1808,7 +1808,7 @@ unsafe fn register_zend_constants_symbols(mut module_number: ::core::ffi::c_int)
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
@@ -1822,7 +1822,7 @@ unsafe fn register_zend_constants_symbols(mut module_number: ::core::ffi::c_int)
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
     .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_E_STRICT_0_arg1_str: *mut zend_string = zend_string_init(
         b"the error level was removed\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1846,7 +1846,7 @@ unsafe fn register_zend_constants_symbols(mut module_number: ::core::ffi::c_int)
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
     .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

@@ -5024,7 +5024,7 @@ unsafe fn zif_zend_test_uri_parser(
     );
     zend_hash_add(
         normalized.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_username(
@@ -5034,7 +5034,7 @@ unsafe fn zif_zend_test_uri_parser(
     );
     zend_hash_add(
         normalized.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_password(
@@ -5044,31 +5044,31 @@ unsafe fn zif_zend_test_uri_parser(
     );
     zend_hash_add(
         normalized.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_host(uri, PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII, &raw mut value);
     zend_hash_add(
         normalized.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_port(uri, PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII, &raw mut value);
     zend_hash_add(
         normalized.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_path(uri, PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII, &raw mut value);
     zend_hash_add(
         normalized.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_query(uri, PHP_URI_COMPONENT_READ_MODE_NORMALIZED_ASCII, &raw mut value);
     zend_hash_add(
         normalized.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_fragment(
@@ -5078,7 +5078,7 @@ unsafe fn zif_zend_test_uri_parser(
     );
     zend_hash_add(
         normalized.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     zend_hash_str_add(
@@ -5107,49 +5107,49 @@ unsafe fn zif_zend_test_uri_parser(
     php_uri_get_scheme(uri, PHP_URI_COMPONENT_READ_MODE_RAW, &raw mut value);
     zend_hash_add(
         raw.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_username(uri, PHP_URI_COMPONENT_READ_MODE_RAW, &raw mut value);
     zend_hash_add(
         raw.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_password(uri, PHP_URI_COMPONENT_READ_MODE_RAW, &raw mut value);
     zend_hash_add(
         raw.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_host(uri, PHP_URI_COMPONENT_READ_MODE_RAW, &raw mut value);
     zend_hash_add(
         raw.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_port(uri, PHP_URI_COMPONENT_READ_MODE_RAW, &raw mut value);
     zend_hash_add(
         raw.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_path(uri, PHP_URI_COMPONENT_READ_MODE_RAW, &raw mut value);
     zend_hash_add(
         raw.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_query(uri, PHP_URI_COMPONENT_READ_MODE_RAW, &raw mut value);
     zend_hash_add(
         raw.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     php_uri_get_fragment(uri, PHP_URI_COMPONENT_READ_MODE_RAW, &raw mut value);
     zend_hash_add(
         raw.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     zend_hash_str_add(
@@ -5195,7 +5195,7 @@ unsafe fn zif_zend_test_uri_parser(
     }
     zend_hash_add(
         from_struct.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
         &raw mut dummy,
     );
     if php_zend_type_core::ptr_is_present((*uri_struct).user.is_null()) {
@@ -5213,7 +5213,7 @@ unsafe fn zif_zend_test_uri_parser(
     }
     zend_hash_add(
         from_struct.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USERNAME as ::core::ffi::c_int as isize),
         &raw mut dummy,
     );
     if php_zend_type_core::ptr_is_present((*uri_struct).password.is_null()) {
@@ -5231,7 +5231,7 @@ unsafe fn zif_zend_test_uri_parser(
     }
     zend_hash_add(
         from_struct.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PASSWORD as ::core::ffi::c_int as isize),
         &raw mut dummy,
     );
     if php_zend_type_core::ptr_is_present((*uri_struct).host.is_null()) {
@@ -5249,7 +5249,7 @@ unsafe fn zif_zend_test_uri_parser(
     }
     zend_hash_add(
         from_struct.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
         &raw mut dummy,
     );
     let mut __z_9: *mut zval = &raw mut dummy;
@@ -5257,7 +5257,7 @@ unsafe fn zif_zend_test_uri_parser(
     (*__z_9).u1.type_info = IS_LONG as uint32_t;
     zend_hash_add(
         from_struct.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
         &raw mut dummy,
     );
     if php_zend_type_core::ptr_is_present((*uri_struct).path.is_null()) {
@@ -5275,7 +5275,7 @@ unsafe fn zif_zend_test_uri_parser(
     }
     zend_hash_add(
         from_struct.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
         &raw mut dummy,
     );
     if php_zend_type_core::ptr_is_present((*uri_struct).query.is_null()) {
@@ -5293,7 +5293,7 @@ unsafe fn zif_zend_test_uri_parser(
     }
     zend_hash_add(
         from_struct.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
         &raw mut dummy,
     );
     if php_zend_type_core::ptr_is_present((*uri_struct).fragment.is_null()) {
@@ -5311,7 +5311,7 @@ unsafe fn zif_zend_test_uri_parser(
     }
     zend_hash_add(
         from_struct.value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
         &raw mut dummy,
     );
     zend_hash_str_add(
@@ -6778,7 +6778,7 @@ unsafe fn zim__ZendTestClass___toString(
         return;
     }
     let mut __z: *mut zval = return_value;
-    let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
 }
@@ -7982,7 +7982,7 @@ unsafe fn create_test_dnf_type() -> zend_type {
         true_0 != 0,
     ) as *mut zend_string;
     zend_alloc_ce_cache(class_Iterator as *mut zend_string);
-    let mut class_Traversable: *mut zend_string = *zend_known_strings
+    let mut class_Traversable: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_TRAVERSABLE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut class_Countable: *mut zend_string = zend_string_init_interned
         .expect(
@@ -8848,7 +8848,7 @@ unsafe fn zif_zend_test_compile_to_ast(
     let mut ast: *mut zend_ast = zend_compile_string_to_ast(
         str,
         &raw mut ast_arena,
-        zend_empty_string as *mut zend_string,
+        zend_empty_string.get() as *mut zend_string,
     );
     if php_zend_type_core::ptr_is_absent(ast.is_null()) {
         return;
@@ -15879,7 +15879,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_zend_test_nodiscard_0: *mut zend_string = zend_string_init_interned
         .expect(
@@ -15919,7 +15919,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_Deprecated_func_zend_test_deprecated_nodiscard_0: *mut zend_string = zend_string_init_interned
         .expect(
@@ -15961,7 +15961,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_NoDiscard_func_zend_test_deprecated_nodiscard_1: *mut zend_string = zend_string_init_interned
         .expect(
@@ -16008,7 +16008,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_name_ZendTestParameterAttribute_func_zend_test_parameter_with_attribute_arg0_0: *mut zend_string = zend_string_init_interned
         .expect(
@@ -16114,7 +16114,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
     ) as *mut zend_constant;
     let mut attribute_Deprecated_const_ZEND_TEST_ATTRIBUTED_CONSTANT_0: *mut zend_attribute = zend_add_global_constant_attribute(
         const_ZEND_TEST_ATTRIBUTED_CONSTANT,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -16140,7 +16140,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh5 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh5 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_const_ZEND_TEST_ATTRIBUTED_CONSTANT_0_arg1_str: *mut zend_string = zend_string_init(
         b"version 1.5\0" as *const u8 as *const ::core::ffi::c_char,
@@ -16163,7 +16163,7 @@ unsafe fn register_test_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh6 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh6 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class__ZendTestInterface() -> *mut zend_class_entry {
@@ -17010,7 +17010,7 @@ unsafe fn register_class__ZendTestClass(
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh7 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh7 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     return class_entry;
 }

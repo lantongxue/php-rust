@@ -763,7 +763,7 @@ pub unsafe fn xdebug_addslashes(
     let mut offset: size_t = 0;
     let mut new_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     source = &raw mut (*str).val as *mut ::core::ffi::c_char;
     end = source.offset((*str).len as isize);

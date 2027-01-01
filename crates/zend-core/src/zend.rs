@@ -1576,7 +1576,7 @@ pub unsafe extern "C" fn zend_vstrpprintf(
         ap,
     );
     if crate::zend_type_core::ptr_is_absent(buf.s.is_null()) {
-        return zend_empty_string as *mut zend_string;
+        return zend_empty_string.get() as *mut zend_string;
     }
     if max_len != 0 && (*buf.s).len > max_len {
         (*buf.s).len = max_len;
@@ -3030,7 +3030,7 @@ unsafe fn get_filename_lineno(
         }
     }
     if crate::zend_type_core::ptr_is_absent((*filename).is_null()) {
-        *filename = *zend_known_strings
+        *filename = *zend_known_strings.get()
             .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string;
     }
@@ -3205,7 +3205,7 @@ pub unsafe extern "C" fn zend_throw_error(
     // zend_argument_error_variadic) are unreadable: the exception
     // message is the literal "%s(): Argument #%d%s%s%s %s".
     if crate::zend_type_core::throw_error_default_ce(crate::zend_type_core::ptr_is_absent(exception_ce.is_null())) {
-        exception_ce = zend_ce_error;
+        exception_ce = zend_ce_error.get();
     }
     if crate::zend_type_core::throw_error_suppressed(
         (*executor_globals.as_ptr()).exception
@@ -3255,7 +3255,7 @@ pub unsafe extern "C" fn zend_illegal_container_offset(
         type_0,
         zend_string_equals(
             container as *const zend_string,
-            *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STRING as ::core::ffi::c_int as isize),
         ),
     ) {
         crate::zend_type_core::IllegalOffset::Isset => {
@@ -4134,11 +4134,11 @@ pub unsafe fn zend_alloc_ce_cache(mut type_name: *mut zend_string) {
     }
     if zend_string_equals_ci(
         type_name as *const zend_string,
-        *zend_known_strings.offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SELF as ::core::ffi::c_int as isize)
             as *const zend_string,
     ) || zend_string_equals_ci(
         type_name as *const zend_string,
-        *zend_known_strings.offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize)
             as *const zend_string,
     ) {
         return;

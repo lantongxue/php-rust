@@ -2548,7 +2548,7 @@ unsafe fn register_class_php_user_filter() -> *mut zend_class_entry {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut property_filtername_default_value;
-    let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     let mut property_filtername_name: *mut zend_string = zend_string_init(
@@ -2574,7 +2574,7 @@ unsafe fn register_class_php_user_filter() -> *mut zend_class_entry {
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z_0: *mut zval = &raw mut property_params_default_value;
-    let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     let mut property_params_name: *mut zend_string = zend_string_init(

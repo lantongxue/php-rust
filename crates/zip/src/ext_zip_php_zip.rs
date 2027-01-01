@@ -2326,7 +2326,7 @@ unsafe fn php_zip_property_reader(
                 (*__z).u1.type_info = IS_STRING_EX as uint32_t;
             } else {
                 let mut __z_0: *mut zval = rv;
-                let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             }
@@ -3110,7 +3110,7 @@ pub unsafe fn zif_zip_entry_read(
         } else {
             zend_string_efree(buffer as *mut zend_string);
             let mut __z_0: *mut zval = return_value;
-            let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             return;
@@ -6735,7 +6735,7 @@ unsafe fn php_zip_get_from(
         zip_fclose(zf as *mut zip_file_t);
         zend_string_efree(buffer as *mut zend_string);
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -15788,7 +15788,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -15797,7 +15797,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -15810,7 +15810,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_open_0_arg1_str: *mut zend_string = zend_string_init(
         b"use ZipArchive::open() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15836,7 +15836,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_close_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -15845,7 +15845,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -15854,7 +15854,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -15867,7 +15867,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_close_0_arg1_str: *mut zend_string = zend_string_init(
         b"use ZipArchive::close() instead\0" as *const u8 as *const ::core::ffi::c_char,
@@ -15893,7 +15893,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_read_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -15902,7 +15902,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -15911,7 +15911,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_3: *mut zend_string = *zend_known_strings
+    let mut __s_3: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_3).value.str_0 = __s_3 as *mut zend_string;
     (*__z_3).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_3).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -15924,7 +15924,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh4 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh4 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_read_0_arg1_str: *mut zend_string = zend_string_init(
         b"use ZipArchive::statIndex() instead\0" as *const u8
@@ -15951,7 +15951,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh5 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh5 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_entry_open_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -15960,7 +15960,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         1 as uint32_t,
@@ -15969,7 +15969,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_5: *mut zend_string = *zend_known_strings
+    let mut __s_5: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_5).value.str_0 = __s_5 as *mut zend_string;
     (*__z_5).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_5).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -15982,7 +15982,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh6 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh6 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_entry_close_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -15991,7 +15991,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         1 as uint32_t,
@@ -16000,7 +16000,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_6: *mut zend_string = *zend_known_strings
+    let mut __s_6: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_6).value.str_0 = __s_6 as *mut zend_string;
     (*__z_6).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_6).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -16013,7 +16013,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh7 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh7 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_entry_read_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -16022,7 +16022,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -16031,7 +16031,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_7: *mut zend_string = *zend_known_strings
+    let mut __s_7: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_7).value.str_0 = __s_7 as *mut zend_string;
     (*__z_7).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_7).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -16044,7 +16044,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh8 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh8 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_entry_read_0_arg1_str: *mut zend_string = zend_string_init(
         b"use ZipArchive::getFromIndex() instead\0" as *const u8
@@ -16071,7 +16071,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh9 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh9 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_zip_entry_name_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -16080,7 +16080,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -16089,7 +16089,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_9: *mut zend_string = *zend_known_strings
+    let mut __s_9: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_9).value.str_0 = __s_9 as *mut zend_string;
     (*__z_9).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_9).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -16102,7 +16102,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh10 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh10 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_10: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_func_zip_entry_name_0)
         .args as *mut zend_attribute_arg)
@@ -16120,7 +16120,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh11 = *zend_known_strings
+    *fresh11 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_zip_entry_compressedsize_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -16129,7 +16129,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -16138,7 +16138,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_11: *mut zend_string = *zend_known_strings
+    let mut __s_11: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_11).value.str_0 = __s_11 as *mut zend_string;
     (*__z_11).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_11).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -16151,7 +16151,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh12 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh12 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_12: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_func_zip_entry_compressedsize_0)
         .args as *mut zend_attribute_arg)
@@ -16169,7 +16169,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh13 = *zend_known_strings
+    *fresh13 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_zip_entry_filesize_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -16178,7 +16178,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -16187,7 +16187,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_13: *mut zend_string = *zend_known_strings
+    let mut __s_13: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_13).value.str_0 = __s_13 as *mut zend_string;
     (*__z_13).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_13).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -16200,7 +16200,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh14 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh14 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_14: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_func_zip_entry_filesize_0)
         .args as *mut zend_attribute_arg)
@@ -16218,7 +16218,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh15 = *zend_known_strings
+    *fresh15 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
     let mut attribute_Deprecated_func_zip_entry_compressionmethod_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -16227,7 +16227,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 28]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -16236,7 +16236,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_15: *mut zend_string = *zend_known_strings
+    let mut __s_15: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_0 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_15).value.str_0 = __s_15 as *mut zend_string;
     (*__z_15).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_15).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -16249,7 +16249,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh16 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh16 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut __z_16: *mut zval = &raw mut (*(&raw mut (*attribute_Deprecated_func_zip_entry_compressionmethod_0)
         .args as *mut zend_attribute_arg)
@@ -16267,7 +16267,7 @@ unsafe fn register_php_zip_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh17 = *zend_known_strings
+    *fresh17 = *zend_known_strings.get()
         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize) as *mut zend_string;
 }
 unsafe fn register_class_ZipArchive(
@@ -19548,7 +19548,7 @@ unsafe fn register_class_ZipArchive(
     let mut attribute_Deprecated_const_FL_RECOMPRESS_0: *mut zend_attribute = zend_add_class_constant_attribute(
         class_entry,
         const_FL_RECOMPRESS,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         1 as uint32_t,
@@ -19557,7 +19557,7 @@ unsafe fn register_class_ZipArchive(
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_0: *mut zend_string = *zend_known_strings
+    let mut __s_0: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_3 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_101).value.str_0 = __s_0 as *mut zend_string;
     (*__z_101).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -19570,7 +19570,7 @@ unsafe fn register_class_ZipArchive(
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh18 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh18 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     zend_add_parameter_attribute(
         zend_hash_str_find_ptr(
@@ -19580,7 +19580,7 @@ unsafe fn register_class_ZipArchive(
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         0 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -19593,7 +19593,7 @@ unsafe fn register_class_ZipArchive(
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,
@@ -19606,7 +19606,7 @@ unsafe fn register_class_ZipArchive(
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
         2 as uint32_t,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_SENSITIVEPARAMETER as ::core::ffi::c_int as isize)
             as *mut zend_string,
         0 as uint32_t,

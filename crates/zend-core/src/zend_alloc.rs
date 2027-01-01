@@ -882,7 +882,7 @@ unsafe fn zend_mm_delayed_verror(
         script_lineno = zend_get_compiled_lineno() as uint32_t;
     }
     if crate::zend_type_core::ptr_is_absent(script_filename.is_null()) {
-        script_filename = *zend_known_strings
+        script_filename = *zend_known_strings.get()
             .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string;
         script_lineno = 0 as uint32_t;
@@ -950,7 +950,7 @@ unsafe fn zend_mm_hard_limit_error(
         script_lineno = zend_get_compiled_lineno() as uint32_t;
     }
     if crate::zend_type_core::ptr_is_absent(script_filename.is_null()) {
-        script_filename = *zend_known_strings
+        script_filename = *zend_known_strings.get()
             .offset(ZEND_STR_UNKNOWN_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string;
         script_lineno = 0 as uint32_t;

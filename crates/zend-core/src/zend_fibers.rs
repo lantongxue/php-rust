@@ -1,3 +1,4 @@
+use crate::zend_exceptions::zend_ce_error;
 use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -57,7 +58,6 @@ extern "C" {
         transfer: *mut zend_fiber_transfer,
     ) -> boost_context_data;
     static mut zend_ce_throwable: *mut zend_class_entry;
-    static mut zend_ce_error: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;
@@ -1948,9 +1948,9 @@ pub unsafe fn zend_register_fiber_ce() {
            ,
     );
     (*zend_fiber_handlers.as_ptr()).clone_obj = None;
-    zend_ce_fiber_error.set(register_class_FiberError(zend_ce_error));
+    zend_ce_fiber_error.set(register_class_FiberError(zend_ce_error.get()));
     (*zend_ce_fiber_error.get()).c2rust_unnamed_0.create_object =
-        (*zend_ce_error).c2rust_unnamed_0.create_object;
+        (*zend_ce_error.get()).c2rust_unnamed_0.create_object;
 }
 pub unsafe fn zend_fiber_init() {
     let mut context: *mut zend_fiber_context = _ecalloc(

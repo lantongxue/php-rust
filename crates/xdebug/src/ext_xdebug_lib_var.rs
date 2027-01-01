@@ -673,7 +673,7 @@ unsafe fn object_with_missing_closure_variables(
         return 0 as ::core::ffi::c_int;
     }
     tmp_ce = (*dzval.value.obj).ce as *mut zend_class_entry;
-    if tmp_ce != zend_ce_closure {
+    if tmp_ce != zend_ce_closure.get() {
         return 0 as ::core::ffi::c_int;
     }
     closure = dzval.value.obj as *mut xdebug_zend_closure_copy;

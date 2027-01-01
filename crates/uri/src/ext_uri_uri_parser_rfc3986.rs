@@ -806,7 +806,7 @@ unsafe fn php_uri_parser_rfc3986_username_read(
             (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
         } else {
             let mut __z_1: *mut zval = retval;
-            let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }
@@ -847,7 +847,7 @@ unsafe fn php_uri_parser_rfc3986_password_read(
             (*__z).u1.type_info = IS_STRING_EX as uint32_t;
         } else {
             let mut __z_0: *mut zval = retval;
-            let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }
@@ -1094,12 +1094,12 @@ unsafe fn php_uri_parser_rfc3986_path_read(
     } else if php_zend_type_core::value_is_nonzero((*uriparser_uri).absolutePath) {
         let mut _c: ::core::ffi::c_char = '/' as i32 as ::core::ffi::c_char;
         let mut __z_0: *mut zval = retval;
-        let mut __s_0: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+        let mut __s_0: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else {
         let mut __z_1: *mut zval = retval;
-        let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }

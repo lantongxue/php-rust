@@ -3055,7 +3055,7 @@ unsafe fn php_xmlwriter_flush(
         .output;
     if force_string == 1 as ::core::ffi::c_int && php_zend_type_core::ptr_is_absent(output.is_null()) {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -3090,7 +3090,7 @@ unsafe fn php_xmlwriter_flush(
             return;
         } else {
             let mut __z_2: *mut zval = return_value;
-            let mut __s_2: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_2: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_2).value.str_0 = __s_2 as *mut zend_string;
             (*__z_2).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             return;

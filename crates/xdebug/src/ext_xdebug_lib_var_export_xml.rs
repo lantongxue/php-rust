@@ -1759,7 +1759,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
 { let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if php_zend_type_core::ptr_is_present(orig_value.is_null()) { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"enum\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"enum\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"enum\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
                 }
             }
-            if instanceof_function((*(**struc).value.obj).ce, zend_ce_closure) {
+            if instanceof_function((*(**struc).value.obj).ce, zend_ce_closure.get()) {
 { let orig_value: *mut xdebug_str = xdebug_xml_get_attribute_value(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char); if php_zend_type_core::ptr_is_present(orig_value.is_null()) { xdebug_str_addc(orig_value, ' ' as i32 as ::core::ffi::c_char); xdebug_str_add(orig_value, b"closure\0" as *const u8 as *const ::core::ffi::c_char, 0 as ::core::ffi::c_int); } else { xdebug_xml_add_attribute_exl(node, b"facet\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"facet\0" as *const u8 as *const ::core::ffi::c_char), b"closure\0" as *const u8 as *const ::core::ffi::c_char, strlen(b"closure\0" as *const u8 as *const ::core::ffi::c_char), 0 as ::core::ffi::c_int, 0 as ::core::ffi::c_int); } }
             }
             {

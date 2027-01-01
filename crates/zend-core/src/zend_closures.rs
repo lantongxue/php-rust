@@ -636,8 +636,7 @@ use php_zend_helpers::zend_unwrap_reference;
 use php_zend_helpers::zend_arena_alloc;
 
 #[no_mangle]
-pub static mut zend_ce_closure: *mut zend_class_entry =
-    ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+pub static zend_ce_closure: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 static mut closure_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1260,7 +1259,7 @@ unsafe fn do_closure_bind(
     } else if crate::zend_type_core::ptr_is_present(scope_str.is_null()) {
         if zend_string_equals(
             scope_str,
-            *zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize),
         ) {
             ce = (*closure).func.common.scope;
         } else {
@@ -1300,7 +1299,7 @@ pub unsafe fn zim_Closure_bindTo(
 ) {
     let mut newthis: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut scope_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    let mut scope_str: *mut zend_string = *zend_known_strings
+    let mut scope_str: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -1876,7 +1875,7 @@ unsafe fn zend_closure_get_debug_info(
         }
         zend_hash_update(
             debug_info,
-            *zend_known_strings.offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
             &raw mut val,
         );
     } else {
@@ -1891,7 +1890,7 @@ unsafe fn zend_closure_get_debug_info(
         }
         zend_hash_update(
             debug_info,
-            *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
             &raw mut val,
         );
         let mut __z_2: *mut zval = &raw mut val;
@@ -1905,7 +1904,7 @@ unsafe fn zend_closure_get_debug_info(
         }
         zend_hash_update(
             debug_info,
-            *zend_known_strings.offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FILE as ::core::ffi::c_int as isize),
             &raw mut val,
         );
         let mut __z_3: *mut zval = &raw mut val;
@@ -1913,7 +1912,7 @@ unsafe fn zend_closure_get_debug_info(
         (*__z_3).u1.type_info = IS_LONG as uint32_t;
         zend_hash_update(
             debug_info,
-            *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize),
             &raw mut val,
         );
     }
@@ -1995,7 +1994,7 @@ unsafe fn zend_closure_get_debug_info(
         if zend_hash_num_elements(&*(val.value.arr)) != 0 {
             zend_hash_update(
                 debug_info,
-                *zend_known_strings.offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize),
                 &raw mut val,
             );
         } else {
@@ -2006,7 +2005,7 @@ unsafe fn zend_closure_get_debug_info(
         zval_addref_p(&raw mut (*closure).this_ptr);
         zend_hash_update(
             debug_info,
-            *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
             &raw mut (*closure).this_ptr,
         );
     }
@@ -3021,9 +3020,9 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // this TU's own translated idioms.
 
 pub unsafe fn zend_register_closure_ce() {
-    zend_ce_closure = register_class_Closure();
-    (*zend_ce_closure).c2rust_unnamed_0.create_object = Some(zend_closure_new);
-    (*zend_ce_closure).default_object_handlers = &raw const closure_handlers;
+    zend_ce_closure.set(register_class_Closure());
+    (*zend_ce_closure.get()).c2rust_unnamed_0.create_object = Some(zend_closure_new);
+    (*zend_ce_closure.get()).default_object_handlers = &raw const closure_handlers;
 
     memcpy(
         &raw mut closure_handlers as *mut ::core::ffi::c_void,
@@ -3051,7 +3050,7 @@ unsafe fn zend_create_closure_ex(
     let mut closure: *mut zend_closure;
     let mut ptr: *mut ::core::ffi::c_void;
 
-    object_init_ex(res, zend_ce_closure);
+    object_init_ex(res, zend_ce_closure.get());
 
     closure = (*res).value.obj as *mut zend_closure;
 
@@ -3061,7 +3060,7 @@ unsafe fn zend_create_closure_ex(
     {
         /* use dummy scope if we're binding an object without specifying a scope */
         /* maybe it would be better to create one for this purpose */
-        scope = zend_ce_closure;
+        scope = zend_ce_closure.get();
     }
 
     if (*func).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
@@ -3189,7 +3188,7 @@ unsafe fn zend_create_closure_ex(
             let mut nested: *mut zend_closure = (func as *mut ::core::ffi::c_char)
                 .offset(-(::core::mem::size_of::<zend_object>() as usize as isize))
                 as *mut zend_closure;
-            // ZEND_ASSERT(nested->std.ce == zend_ce_closure) — compiled out (crate::zend_type_core::value_is_zero(ZEND_DEBUG)).
+            // ZEND_ASSERT(nested->std.ce == zend_ce_closure.get()) — compiled out (crate::zend_type_core::value_is_zero(ZEND_DEBUG)).
             (*closure).orig_internal_handler = (*nested).orig_internal_handler;
         } else {
             (*closure).orig_internal_handler = (*closure).func.internal_function.handler;
@@ -3253,9 +3252,9 @@ pub unsafe fn zend_get_closure_invoke_method(
     (*invoke).internal_function.handler = Some(zim_Closure___invoke);
     (*invoke).internal_function.doc_comment = ::core::ptr::null_mut::<zend_string>();
     (*invoke).internal_function.module = ::core::ptr::null_mut::<_zend_module_entry>();
-    (*invoke).internal_function.scope = zend_ce_closure;
+    (*invoke).internal_function.scope = zend_ce_closure.get();
     (*invoke).internal_function.function_name =
-        *zend_known_strings.offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize);
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize);
     return invoke;
 }
 
@@ -3294,10 +3293,10 @@ unsafe fn zend_create_closure_from_callable(
     if crate::zend_type_core::flags_any_set((*mptr).common.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t) {
         /* For Closure::fromCallable([$closure, "__invoke"]) return $closure. */
         if crate::zend_type_core::ptr_is_present(fcc.object.is_null())
-            && (*fcc.object).ce == zend_ce_closure
+            && (*fcc.object).ce == zend_ce_closure.get()
             && zend_string_equals(
                 (*mptr).common.function_name,
-                *zend_known_strings.offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize),
             )
         {
             // RETVAL_OBJ_COPY(fcc.object)
@@ -3431,7 +3430,7 @@ pub unsafe fn zim_Closure_fromCallable(
     }
 
     if zval_get_type(callable) as ::core::ffi::c_int == IS_OBJECT
-        && instanceof_function((*(*callable).value.obj).ce, zend_ce_closure) as ::core::ffi::c_int
+        && instanceof_function((*(*callable).value.obj).ce, zend_ce_closure.get()) as ::core::ffi::c_int
             != 0
     {
         /* It's already a closure */
@@ -3472,7 +3471,7 @@ pub unsafe fn zim_Closure_bind(
     let mut zclosure: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut newthis: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut scope_obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    let mut scope_str: *mut zend_string = *zend_known_strings
+    let mut scope_str: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -3498,20 +3497,20 @@ pub unsafe fn zim_Closure_bind(
         _real_arg = (execute_data as *mut zval).offset(
             (ZEND_CALL_FRAME_SLOT + (0 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)) as isize,
         );
-        // arg 1: Z_PARAM_OBJECT_OF_CLASS(zclosure, zend_ce_closure)
+        // arg 1: Z_PARAM_OBJECT_OF_CLASS(zclosure, zend_ce_closure.get())
         _i = _i.wrapping_add(1);
         _real_arg = _real_arg.offset(1);
         _arg = _real_arg;
         if !zend_parse_arg_object(
             _arg,
             &raw mut zclosure,
-            zend_ce_closure,
+            zend_ce_closure.get(),
             false,
         )
         {
             // Z_PARAM_OBJECT_OF_CLASS_EX: _ce is non-null, so the
             // error is ZPP_ERROR_WRONG_CLASS with the class name.
-            _error = &raw mut (*(*zend_ce_closure).name).val as *mut ::core::ffi::c_char;
+            _error = &raw mut (*(*zend_ce_closure.get()).name).val as *mut ::core::ffi::c_char;
             _error_code = ZPP_ERROR_WRONG_CLASS;
         } else {
             // arg 2: Z_PARAM_OBJECT_OR_NULL(newthis)
@@ -3590,10 +3589,10 @@ pub unsafe fn zend_closure_from_frame(
 
     if crate::zend_type_core::flags_any_set((*mptr).common.fn_flags, ZEND_ACC_CALL_VIA_TRAMPOLINE as uint32_t) {
         if crate::zend_type_core::flags_any_set((*call).This.u1.type_info, ZEND_CALL_HAS_THIS as uint32_t)
-            && (*(*call).This.value.obj).ce == zend_ce_closure
+            && (*(*call).This.value.obj).ce == zend_ce_closure.get()
             && zend_string_equals(
                 (*mptr).common.function_name,
-                *zend_known_strings.offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize),
             )
         {
             // zend_free_trampoline(mptr), inlined from Zend/zend_object_handlers.h:345

@@ -3769,7 +3769,7 @@ pub unsafe fn zend_get_call_trampoline_func(
     (*func).filename = if (*fbc).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
         (*fbc).op_array.filename
     } else {
-        zend_empty_string as *mut zend_string
+        zend_empty_string.get() as *mut zend_string
     };
     (*func).line_start = if (*fbc).type_0 as ::core::ffi::c_int == ZEND_USER_FUNCTION {
         (*fbc).op_array.line_start
@@ -5795,7 +5795,7 @@ pub unsafe fn zend_std_get_closure(
     let mut ce: *mut zend_class_entry = (*obj).ce as *mut zend_class_entry;
     let mut func: *mut zval = zend_hash_find_known_hash(
         &raw mut (*ce).function_table,
-        *zend_known_strings.offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MAGIC_INVOKE as ::core::ffi::c_int as isize),
     ) as *mut zval;
     if crate::zend_type_core::ptr_is_absent(func.is_null()) {
         return FAILURE;

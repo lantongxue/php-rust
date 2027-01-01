@@ -917,7 +917,7 @@ unsafe fn fill_errors(mut errors: *mut zval) -> *const ::core::ffi::c_char {
         zend_update_property_ex(
             php_uri_ce_whatwg_url_validation_error.get(),
             error.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_TYPE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut error_type,
         );
@@ -1214,7 +1214,7 @@ unsafe fn php_uri_parser_whatwg_host_read(
         == LXB_URL_HOST_TYPE_EMPTY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         let mut __z_1: *mut zval = retval;
-        let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     } else if (*lexbor_uri).host.type_0 as ::core::ffi::c_uint
@@ -1355,7 +1355,7 @@ unsafe fn php_uri_parser_whatwg_path_read(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     } else {
         let mut __z_0: *mut zval = retval;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }

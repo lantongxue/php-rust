@@ -1375,12 +1375,12 @@ unsafe fn zend_verify_enum_properties(mut ce: *const zend_class_entry) {
             property_info = (*_z).value.ptr as *const zend_property_info;
             if !zend_string_equals(
                 (*property_info).name,
-                *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize),
             ) {
                 if !((*ce).enum_backing_type != IS_UNDEF as uint32_t
                     && zend_string_equals(
                         (*property_info).name,
-                        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
                     ) as ::core::ffi::c_int
                         != 0)
                 {
@@ -2224,7 +2224,7 @@ unsafe fn zend_enum_register_func(
     mut zif: *mut zend_internal_function,
 ) {
     let mut name: *mut zend_string =
-        *zend_known_strings.offset(name_id as isize) as *mut zend_string;
+        *(*zend_known_strings.as_ptr()).offset(name_id as isize) as *mut zend_string;
     (*zif).type_0 = ZEND_INTERNAL_FUNCTION as uint8_t;
     (*zif).module = (*executor_globals.as_ptr()).current_module;
     (*zif).scope = ce;
@@ -2268,7 +2268,7 @@ pub unsafe fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
     ) as *mut zend_internal_function;
     (*cases_function).handler =
         Some(zend_enum_cases_func);
-    (*cases_function).function_name = *zend_known_strings
+    (*cases_function).function_name = *zend_known_strings.get()
         .offset(ZEND_STR_CASES as ::core::ffi::c_int as isize)
         as *mut zend_string;
     (*cases_function).fn_flags = fn_flags;
@@ -2287,7 +2287,7 @@ pub unsafe fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
         (*from_function).handler = Some(
             zend_enum_from_func,
         );
-        (*from_function).function_name = *zend_known_strings
+        (*from_function).function_name = *zend_known_strings.get()
             .offset(ZEND_STR_FROM as ::core::ffi::c_int as isize)
             as *mut zend_string;
         (*from_function).fn_flags = fn_flags;
@@ -2309,7 +2309,7 @@ pub unsafe fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
             zend_enum_try_from_func
                ,
         );
-        (*try_from_function).function_name = *zend_known_strings
+        (*try_from_function).function_name = *zend_known_strings.get()
             .offset(ZEND_STR_TRYFROM as ::core::ffi::c_int as isize)
             as *mut zend_string;
         (*try_from_function).fn_flags = fn_flags;
@@ -2362,7 +2362,7 @@ pub unsafe fn zend_enum_register_props(mut ce: *mut zend_class_entry) {
     };
     zend_declare_typed_property(
         ce,
-        *zend_known_strings.offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_NAME as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut name_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,
@@ -2408,7 +2408,7 @@ pub unsafe fn zend_enum_register_props(mut ce: *mut zend_class_entry) {
         };
         zend_declare_typed_property(
             ce,
-            *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             &raw mut value_default_value,
             ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,

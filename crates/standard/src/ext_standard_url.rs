@@ -711,7 +711,7 @@ pub unsafe fn php_url_parse_ex2(
     ) -> *mut zend_string {
         match part {
             crate::url_core::UrlPart::Absent => ::core::ptr::null_mut::<zend_string>(),
-            crate::url_core::UrlPart::Empty => zend_empty_string as *mut zend_string,
+            crate::url_core::UrlPart::Empty => zend_empty_string.get() as *mut zend_string,
             crate::url_core::UrlPart::Range(a, b) => init_part(str, Some((a, b))),
         }
     }
@@ -978,7 +978,7 @@ pub unsafe fn zif_parse_url(
             }
             zend_hash_add_new(
                 (*return_value).value.arr as *mut HashTable,
-                *zend_known_strings.offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCHEME as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
         }
@@ -994,7 +994,7 @@ pub unsafe fn zif_parse_url(
             }
             zend_hash_add_new(
                 (*return_value).value.arr as *mut HashTable,
-                *zend_known_strings.offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_HOST as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
         }
@@ -1004,7 +1004,7 @@ pub unsafe fn zif_parse_url(
             (*__z_12).u1.type_info = IS_LONG as uint32_t;
             zend_hash_add_new(
                 (*return_value).value.arr as *mut HashTable,
-                *zend_known_strings.offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PORT as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
         }
@@ -1020,7 +1020,7 @@ pub unsafe fn zif_parse_url(
             }
             zend_hash_add_new(
                 (*return_value).value.arr as *mut HashTable,
-                *zend_known_strings.offset(ZEND_STR_USER as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_USER as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
         }
@@ -1036,7 +1036,7 @@ pub unsafe fn zif_parse_url(
             }
             zend_hash_add_new(
                 (*return_value).value.arr as *mut HashTable,
-                *zend_known_strings.offset(ZEND_STR_PASS as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PASS as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
         }
@@ -1052,7 +1052,7 @@ pub unsafe fn zif_parse_url(
             }
             zend_hash_add_new(
                 (*return_value).value.arr as *mut HashTable,
-                *zend_known_strings.offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_PATH as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
         }
@@ -1068,7 +1068,7 @@ pub unsafe fn zif_parse_url(
             }
             zend_hash_add_new(
                 (*return_value).value.arr as *mut HashTable,
-                *zend_known_strings.offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_QUERY as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
         }
@@ -1084,7 +1084,7 @@ pub unsafe fn zif_parse_url(
             }
             zend_hash_add_new(
                 (*return_value).value.arr as *mut HashTable,
-                *zend_known_strings.offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FRAGMENT as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
         }

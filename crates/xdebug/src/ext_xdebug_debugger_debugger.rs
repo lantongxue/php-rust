@@ -810,7 +810,7 @@ pub unsafe fn xdebug_do_eval(
                 prop = zend_read_property_ex(
                     base_ce,
                     (*executor_globals.as_ptr()).exception,
-                    *zend_known_strings
+                    *zend_known_strings.get()
                         .offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                         as *mut zend_string,
                     1 as ::core::ffi::c_int != 0,

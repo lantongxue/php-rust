@@ -1211,7 +1211,7 @@ unsafe fn zend_weakref_get_debug_info(
     }
     zend_hash_update(
         ht,
-        *zend_known_strings.offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_OBJECT as ::core::ffi::c_int as isize),
         &raw mut value,
     );
     return ht;

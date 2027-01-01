@@ -1203,7 +1203,7 @@ unsafe fn zend_implement_iterator(
     ) as *mut zend_function;
     (*funcs_ptr).zf_key = zend_hash_find_ptr(
         &raw mut (*class_type).function_table,
-        *zend_known_strings.offset(ZEND_STR_KEY as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_KEY as ::core::ffi::c_int as isize),
     ) as *mut zend_function;
     (*funcs_ptr).zf_current = zend_hash_str_find_ptr(
         &raw mut (*class_type).function_table,

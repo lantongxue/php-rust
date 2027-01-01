@@ -1645,7 +1645,7 @@ unsafe fn xml_stripped_tag(
     if offset == 0 as ::core::ffi::c_int {
         return zend_string_copy(tag_name as *mut zend_string) as *mut zend_string
     } else if offset as size_t >= (*tag_name).len {
-        return zend_empty_string as *mut zend_string
+        return zend_empty_string.get() as *mut zend_string
     } else {
         return zend_string_init(
             (&raw mut (*tag_name).val as *mut ::core::ffi::c_char)
@@ -2204,7 +2204,7 @@ pub unsafe fn xml_characterDataHandler(
         let mut myval: *mut zval = ::core::ptr::null_mut::<zval>();
         myval = zend_hash_find(
             (*ctag).value.arr,
-            *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
         ) as *mut zval;
         if php_zend_type_core::ptr_is_present(myval.is_null()) && zval_get_type(myval) as ::core::ffi::c_int == IS_STRING {
             (*myval).value.str_0 = zend_string_safe_realloc(
@@ -2305,7 +2305,7 @@ pub unsafe fn xml_characterDataHandler(
                         }
                         myval_0 = zend_hash_find(
                             (*curtag).value.arr,
-                            *zend_known_strings
+                            *zend_known_strings.get()
                                 .offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize),
                         ) as *mut zval;
                         if php_zend_type_core::ptr_is_present(myval_0.is_null()) {
@@ -6462,7 +6462,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -6471,7 +6471,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s: *mut zend_string = *zend_known_strings
+    let mut __s: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_4 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -6484,7 +6484,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh0 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh0 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_xml_set_object_0_arg1_str: *mut zend_string = zend_string_init(
         b"provide a proper method callable to xml_set_*_handler() functions\0"
@@ -6511,7 +6511,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh1 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh1 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_xml_parser_free_0: *mut zend_attribute = zend_add_function_attribute(
         zend_hash_str_find_ptr(
@@ -6520,7 +6520,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
             (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
                 .wrapping_sub(1 as size_t),
         ) as *mut zend_function,
-        *zend_known_strings
+        *zend_known_strings.get()
             .offset(ZEND_STR_DEPRECATED_CAPITALIZED as ::core::ffi::c_int as isize)
             as *mut zend_string,
         2 as uint32_t,
@@ -6529,7 +6529,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
         .args as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .value;
-    let mut __s_1: *mut zend_string = *zend_known_strings
+    let mut __s_1: *mut zend_string = *zend_known_strings.get()
         .offset(ZEND_STR_8_DOT_5 as ::core::ffi::c_int as isize) as *mut zend_string;
     (*__z_1).value.str_0 = __s_1 as *mut zend_string;
     (*__z_1).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
@@ -6542,7 +6542,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(0 as ::core::ffi::c_int as isize))
         .name;
-    *fresh2 = *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+    *fresh2 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
         as *mut zend_string;
     let mut attribute_Deprecated_func_xml_parser_free_0_arg1_str: *mut zend_string = zend_string_init(
         b"as it has no effect since PHP 8.0\0" as *const u8
@@ -6569,7 +6569,7 @@ unsafe fn register_xml_symbols(mut module_number: ::core::ffi::c_int) {
         as *mut zend_attribute_arg)
         .offset(1 as ::core::ffi::c_int as isize))
         .name;
-    *fresh3 = *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+    *fresh3 = *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
         as *mut zend_string;
 }
 unsafe fn register_class_XMLParser() -> *mut zend_class_entry {

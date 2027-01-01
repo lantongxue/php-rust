@@ -559,7 +559,7 @@ unsafe fn handle_closure(
     let mut closure_function: *const zend_function =
         ::core::ptr::null::<zend_function>();
     if (*obj).u1.v.type_0 as ::core::ffi::c_int != IS_OBJECT
-        || !instanceof_function((*(*obj).value.obj).ce, zend_ce_closure)
+        || !instanceof_function((*(*obj).value.obj).ce, zend_ce_closure.get())
     {
         return;
     }

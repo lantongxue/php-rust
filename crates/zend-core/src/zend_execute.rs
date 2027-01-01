@@ -1,3 +1,8 @@
+use crate::zend_string::zend_one_char_string;
+use crate::zend_exceptions::zend_ce_error;
+use crate::zend_closures::zend_ce_closure;
+use crate::zend_string::zend_known_strings;
+use crate::zend_string::zend_empty_string;
 use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -280,11 +285,7 @@ extern "C" {
         lcname: *mut zend_string,
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut zend_known_strings: *mut *mut zend_string;
     static mut zend_extensions: zend_llist;
-    static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
     fn zend_do_link_class(
@@ -1584,7 +1585,7 @@ unsafe fn zend_cast_zval_to_object(
         (*(*result).value.obj).properties = ht;
         expr = zend_hash_add_new(
             ht,
-            *zend_known_strings.offset(ZEND_STR_SCALAR as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SCALAR as ::core::ffi::c_int as isize),
             expr as *mut zval,
         ) as *mut zval;
         if crate::zend_type_core::cast_addref_const(
@@ -1609,13 +1610,12 @@ unsafe fn zend_cast_zval_to_array(
     mut op1_type: uint8_t,
 ) {
     extern "C" {
-        static mut zend_ce_closure: *mut zend_class_entry;
     }
     if crate::zend_type_core::cast_array_wrap_path(
         op1_type as ::core::ffi::c_int,
         zval_get_type(expr) as ::core::ffi::c_int,
         crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int)
-            && (*(*expr).value.obj).ce == zend_ce_closure,
+            && (*(*expr).value.obj).ce == zend_ce_closure.get(),
     ) {
         if crate::zend_type_core::cast_scalar_path(
             zval_get_type(expr) as ::core::ffi::c_int,
@@ -3126,38 +3126,38 @@ unsafe fn resolve_single_class_type(
 ) -> *const zend_class_entry {
     match crate::zend_type_core::resolve_class_name_kind(
         (*name).len
-            == (**zend_known_strings
+            == (**zend_known_strings.get()
                 .offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
             .len,
         (*name).len
-            == (**zend_known_strings
+            == (**zend_known_strings.get()
                 .offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
             .len
             && zend_binary_strcasecmp(
                 &raw mut (*name).val as *mut ::core::ffi::c_char,
                 (*name).len,
-                &raw mut (**zend_known_strings
+                &raw mut (**zend_known_strings.get()
                     .offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-                (**zend_known_strings
+                (**zend_known_strings.get()
                     .offset(ZEND_STR_SELF as ::core::ffi::c_int as isize))
                 .len,
             ) == 0,
         (*name).len
-            == (**zend_known_strings
+            == (**zend_known_strings.get()
                 .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
             .len,
         (*name).len
-            == (**zend_known_strings
+            == (**zend_known_strings.get()
                 .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
             .len
             && zend_binary_strcasecmp(
                 &raw mut (*name).val as *mut ::core::ffi::c_char,
                 (*name).len,
-                &raw mut (**zend_known_strings
+                &raw mut (**zend_known_strings.get()
                     .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                 .val as *mut ::core::ffi::c_char,
-                (**zend_known_strings
+                (**zend_known_strings.get()
                     .offset(ZEND_STR_PARENT as ::core::ffi::c_int as isize))
                 .len,
             ) == 0,
@@ -3860,7 +3860,7 @@ unsafe fn zend_use_object_as_array(mut object: *const zend_object) {
 #[inline(never)]
 unsafe fn zend_illegal_array_offset_access(mut offset: *const zval) {
     zend_illegal_container_offset(
-        *zend_known_strings.offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize),
         offset as *const zval,
         BP_VAR_RW,
     );
@@ -3868,7 +3868,7 @@ unsafe fn zend_illegal_array_offset_access(mut offset: *const zval) {
 #[inline(never)]
 unsafe fn zend_illegal_array_offset_isset(mut offset: *const zval) {
     zend_illegal_container_offset(
-        *zend_known_strings.offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize),
         offset as *const zval,
         BP_VAR_IS,
     );
@@ -3876,7 +3876,7 @@ unsafe fn zend_illegal_array_offset_isset(mut offset: *const zval) {
 #[inline(never)]
 unsafe fn zend_illegal_array_offset_unset(mut offset: *const zval) {
     zend_illegal_container_offset(
-        *zend_known_strings.offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ARRAY as ::core::ffi::c_int as isize),
         offset as *const zval,
         BP_VAR_UNSET,
     );
@@ -3887,7 +3887,7 @@ unsafe fn zend_illegal_string_offset(
     mut type_0: ::core::ffi::c_int,
 ) {
     zend_illegal_container_offset(
-        *zend_known_strings.offset(ZEND_STR_STRING as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_STRING as ::core::ffi::c_int as isize),
         offset as *const zval,
         type_0,
     );
@@ -4428,7 +4428,7 @@ unsafe fn get_deprecation_suffix_from_attribute(
     mut scope: *mut zend_class_entry,
     mut message_suffix: *mut *mut zend_string,
 ) -> zend_result {
-    *message_suffix = zend_empty_string as *mut zend_string;
+    *message_suffix = zend_empty_string.get() as *mut zend_string;
     if !crate::zend_type_core::attribute_suffix_applies(
         !attributes.is_null(),
         true,
@@ -4453,8 +4453,8 @@ unsafe fn get_deprecation_suffix_from_attribute(
         return SUCCESS;
     }
     let mut result: zend_result = FAILURE;
-    let mut message: *mut zend_string = zend_empty_string as *mut zend_string;
-    let mut since: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut message: *mut zend_string = zend_empty_string.get() as *mut zend_string;
+    let mut since: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut obj: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4474,7 +4474,7 @@ unsafe fn get_deprecation_suffix_from_attribute(
         z = zend_read_property_ex(
             zend_ce_deprecated.get(),
             obj.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             crate::zend_type_core::c_bool_is_true(false_0),
             ::core::ptr::null_mut::<zval>(),
@@ -4485,7 +4485,7 @@ unsafe fn get_deprecation_suffix_from_attribute(
         z = zend_read_property_ex(
             zend_ce_deprecated.get(),
             obj.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             crate::zend_type_core::c_bool_is_true(false_0),
             ::core::ptr::null_mut::<zval>(),
@@ -4516,7 +4516,7 @@ unsafe fn get_deprecation_suffix_from_attribute(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_deprecated_function(mut fbc: *const zend_function) {
-    let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut message_suffix: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     if crate::zend_type_core::suffix_lookup_failed(
         get_deprecation_suffix_from_attribute(
             (*fbc).common.attributes,
@@ -4554,7 +4554,7 @@ unsafe fn get_nodiscard_suffix_from_attribute(
     mut scope: *mut zend_class_entry,
     mut message_suffix: *mut *mut zend_string,
 ) -> zend_result {
-    *message_suffix = zend_empty_string as *mut zend_string;
+    *message_suffix = zend_empty_string.get() as *mut zend_string;
     if !crate::zend_type_core::attribute_suffix_applies(
         !attributes.is_null(),
         true,
@@ -4579,7 +4579,7 @@ unsafe fn get_nodiscard_suffix_from_attribute(
         return SUCCESS;
     }
     let mut result: zend_result = FAILURE;
-    let mut message: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut message: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     let mut obj: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -4599,7 +4599,7 @@ unsafe fn get_nodiscard_suffix_from_attribute(
         z = zend_read_property_ex(
             zend_ce_nodiscard.get(),
             obj.value.obj as *mut zend_object,
-            *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
                 as *mut zend_string,
             crate::zend_type_core::c_bool_is_true(false_0),
             ::core::ptr::null_mut::<zval>(),
@@ -4624,7 +4624,7 @@ unsafe fn get_nodiscard_suffix_from_attribute(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_nodiscard_function(mut fbc: *const zend_function) {
-    let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut message_suffix: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     if crate::zend_type_core::suffix_lookup_failed(
         get_nodiscard_suffix_from_attribute(
             (*fbc).common.attributes,
@@ -4663,7 +4663,7 @@ pub unsafe fn zend_deprecated_class_constant(
     mut c: *const zend_class_constant,
     mut constant_name: *const zend_string,
 ) {
-    let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut message_suffix: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     if crate::zend_type_core::suffix_lookup_failed(
         get_deprecation_suffix_from_attribute(
             (*c).attributes,
@@ -4698,7 +4698,7 @@ pub unsafe extern "C" fn zend_deprecated_constant(
     mut c: *const zend_constant,
     mut constant_name: *const zend_string,
 ) {
-    let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut message_suffix: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     if crate::zend_type_core::suffix_lookup_failed(
         get_deprecation_suffix_from_attribute(
             (*c).attributes,
@@ -4726,7 +4726,7 @@ pub unsafe fn zend_use_of_deprecated_trait(
     mut trait_0: *mut zend_class_entry,
     mut used_by: *const zend_string,
 ) {
-    let mut message_suffix: *mut zend_string = zend_empty_string as *mut zend_string;
+    let mut message_suffix: *mut zend_string = zend_empty_string.get() as *mut zend_string;
     if crate::zend_type_core::suffix_lookup_failed(
         get_deprecation_suffix_from_attribute(
             (*trait_0).attributes,
@@ -4995,7 +4995,7 @@ unsafe fn zend_assign_to_string_offset(
         let mut __z_1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
             as *mut zval;
-        let mut __s_1: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+        let mut __s_1: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
         (*__z_1).value.str_0 = __s_1 as *mut zend_string;
         (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     }
@@ -5801,7 +5801,7 @@ unsafe fn zend_invalid_method_call(mut object: *mut zval, mut function_name: *mu
 #[no_mangle]
 pub unsafe extern "C" fn zend_non_static_method_call(mut fbc: *const zend_function) {
     zend_throw_error(
-        zend_ce_error as *mut zend_class_entry,
+        zend_ce_error.get() as *mut zend_class_entry,
         b"Non-static method %s::%s() cannot be called statically\0" as *const u8
             as *const ::core::ffi::c_char,
         &raw mut (*(*(*fbc).common.scope).name).val as *mut ::core::ffi::c_char,
@@ -6014,7 +6014,7 @@ unsafe fn slow_index_convert(
     if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
         return IS_NULL as uint8_t;
     }
-    (*value).str_0 = zend_empty_string as *mut zend_string;
+    (*value).str_0 = zend_empty_string.get() as *mut zend_string;
     return IS_STRING as uint8_t;
 }
 #[inline(never)]
@@ -6124,7 +6124,7 @@ unsafe fn slow_index_convert_w(
     if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
         return IS_NULL as uint8_t;
     }
-    (*value).str_0 = zend_empty_string as *mut zend_string;
+    (*value).str_0 = zend_empty_string.get() as *mut zend_string;
     return IS_STRING as uint8_t;
 }
 #[inline(always)]
@@ -7145,7 +7145,7 @@ unsafe fn zend_fetch_dimension_address_read(
                     offset,
                 );
                 let mut __z: *mut zval = result;
-                let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
             } else {
@@ -7164,7 +7164,7 @@ unsafe fn zend_fetch_dimension_address_read(
                 as zend_uchar;
             let mut _c: ::core::ffi::c_char = c as ::core::ffi::c_char;
             let mut __z_0: *mut zval = result;
-            let mut __s_0: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+            let mut __s_0: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }
@@ -7432,7 +7432,7 @@ unsafe fn zend_find_array_dim_slow(
                 if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
                     return ::core::ptr::null_mut::<zval>();
                 }
-                return zend_hash_find_known_hash(ht, zend_empty_string) as *mut zval;
+                return zend_hash_find_known_hash(ht, zend_empty_string.get()) as *mut zval;
             }
         }
     }
@@ -7625,7 +7625,7 @@ unsafe fn zend_array_key_exists_fast(
                                 as *const u8 as *const ::core::ffi::c_char,
                         );
                     }
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                 } else {
                     zend_illegal_array_offset_access(key);
                     return crate::zend_type_core::c_bool_is_true(0);
@@ -17990,7 +17990,7 @@ unsafe fn ZEND_BEGIN_SILENCE_SPEC_HANDLER(
         if crate::zend_type_core::ptr_is_absent(executor_globals.error_reporting_ini_entry.is_null()) {
             let mut zv: *mut zval = zend_hash_find_known_hash(
                 executor_globals.ini_directives,
-                *zend_known_strings.offset(ZEND_STR_ERROR_REPORTING as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_ERROR_REPORTING as ::core::ffi::c_int as isize),
             ) as *mut zval;
             if crate::zend_type_core::ptr_is_present(zv.is_null()) {
                 executor_globals.error_reporting_ini_entry = (*zv).value.ptr as *mut zend_ini_entry;
@@ -18093,7 +18093,7 @@ unsafe fn ZEND_BEGIN_SILENCE_SPEC_HANDLER(
                     }
                     if !zend_hash_add_ptr(
                         executor_globals.modified_ini_directives,
-                        *zend_known_strings
+                        *zend_known_strings.get()
                             .offset(ZEND_STR_ERROR_REPORTING as ::core::ffi::c_int as isize),
                         executor_globals.error_reporting_ini_entry as *mut ::core::ffi::c_void,
                     )
@@ -29910,7 +29910,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 13941810949617834506;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -29957,7 +29957,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 13941810949617834506;
             }
             14954430942378083783 => {
@@ -31494,7 +31494,7 @@ unsafe fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
                 return opline;
             }
         }
-        result = zend_hash_find_known_hash(ht, zend_empty_string) as *mut zval;
+        result = zend_hash_find_known_hash(ht, zend_empty_string.get()) as *mut zval;
         if crate::zend_type_core::c_bool_is_true(0)
             && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null())
         {
@@ -36145,7 +36145,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 9534798100033679945;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -36192,7 +36192,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 9534798100033679945;
             }
             14954430942378083783 => {
@@ -37179,7 +37179,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
     if crate::zend_type_core::ptr_is_absent(retval.is_null()) {
         if zend_string_equals(
             name,
-            *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
         )
         {
             current_block_73 = 1473880484048552706;
@@ -37226,7 +37226,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         if crate::zend_type_core::ztype_is_undef(zval_get_type(retval) as ::core::ffi::c_int) {
             if zend_string_equals(
                 name,
-                *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
             )
             {
                 current_block_73 = 1473880484048552706;
@@ -38494,7 +38494,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 10672967238817181789;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -38541,7 +38541,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 10672967238817181789;
             }
             14954430942378083783 => {
@@ -39146,7 +39146,7 @@ unsafe fn ZEND_COUNT_SPEC_CONST_UNUSED_HANDLER(
                     };
                     let mut count_fn: *mut zend_function = zend_hash_find_ptr(
                         &raw mut (*(*zobj).ce).function_table,
-                        *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
                     )
                         as *mut zend_function;
                     zend_gc_addref(&mut (*zobj).gc);
@@ -42079,7 +42079,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
                 } else if IS_CV == IS_CV && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 4735373160940555976;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -42126,7 +42126,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 4735373160940555976;
             }
             14954430942378083783 => {
@@ -56348,7 +56348,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
     if crate::zend_type_core::ptr_is_absent(retval.is_null()) {
         if zend_string_equals(
             name,
-            *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
         )
         {
             current_block_74 = 11108756388078314648;
@@ -56395,7 +56395,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         if crate::zend_type_core::ztype_is_undef(zval_get_type(retval) as ::core::ffi::c_int) {
             if zend_string_equals(
                 name,
-                *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
             )
             {
                 current_block_74 = 11108756388078314648;
@@ -56935,7 +56935,7 @@ unsafe fn ZEND_COUNT_SPEC_TMPVAR_UNUSED_HANDLER(
                     };
                     let mut count_fn: *mut zend_function = zend_hash_find_ptr(
                         &raw mut (*(*zobj).ce).function_table,
-                        *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
                     )
                         as *mut zend_function;
                     zend_gc_addref(&mut (*zobj).gc);
@@ -62641,7 +62641,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 1271900350166190488;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -62688,7 +62688,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 1271900350166190488;
             }
             9354678635443812511 => {
@@ -63392,7 +63392,7 @@ unsafe fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
                 return opline;
             }
         }
-        result = zend_hash_find_known_hash(ht, zend_empty_string) as *mut zval;
+        result = zend_hash_find_known_hash(ht, zend_empty_string.get()) as *mut zval;
         if crate::zend_type_core::c_bool_is_true(0)
             && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null())
         {
@@ -64152,7 +64152,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 14531224000931719432;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -64199,7 +64199,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 14531224000931719432;
             }
             9354678635443812511 => {
@@ -65597,7 +65597,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 5648493149827969307;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -65644,7 +65644,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 5648493149827969307;
             }
             9354678635443812511 => {
@@ -66640,7 +66640,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
                 } else if IS_CV == IS_CV && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 15171821452157116620;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -66687,7 +66687,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 15171821452157116620;
             }
             9354678635443812511 => {
@@ -78844,7 +78844,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 14593082211310688222;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -78891,7 +78891,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 14593082211310688222;
             }
             9354678635443812511 => {
@@ -79120,7 +79120,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
             match current_block {
                 11057878835866523405 => {
                     if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
@@ -79136,7 +79136,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
                         && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else {
                         zend_illegal_array_offset_unset(offset);
@@ -79879,7 +79879,7 @@ unsafe fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
                 return opline;
             }
         }
-        result = zend_hash_find_known_hash(ht, zend_empty_string) as *mut zval;
+        result = zend_hash_find_known_hash(ht, zend_empty_string.get()) as *mut zval;
         if crate::zend_type_core::c_bool_is_true(0)
             && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null())
         {
@@ -86685,7 +86685,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 18168068393495198730;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -86732,7 +86732,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 18168068393495198730;
             }
             9354678635443812511 => {
@@ -86964,7 +86964,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
             match current_block {
                 11057878835866523405 => {
                     if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
@@ -86980,7 +86980,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
                         && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else {
                         zend_illegal_array_offset_unset(offset);
@@ -92691,7 +92691,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 10976747711155876374;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -92738,7 +92738,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 10976747711155876374;
             }
             9354678635443812511 => {
@@ -99927,7 +99927,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
                 } else if IS_CV == IS_CV && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 17661860641467146449;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -99974,7 +99974,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 17661860641467146449;
             }
             9354678635443812511 => {
@@ -100203,7 +100203,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
             match current_block {
                 11057878835866523405 => {
                     if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
@@ -100219,7 +100219,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
                         && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else {
                         zend_illegal_array_offset_unset(offset);
@@ -134177,7 +134177,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 5605399584290010534;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -134224,7 +134224,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 5605399584290010534;
             }
             14954430942378083783 => {
@@ -134454,7 +134454,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
             match current_block {
                 11057878835866523405 => {
                     if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
@@ -134470,7 +134470,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
                         && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else {
                         zend_illegal_array_offset_unset(offset);
@@ -136039,7 +136039,7 @@ unsafe fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
                 return opline;
             }
         }
-        result = zend_hash_find_known_hash(ht, zend_empty_string) as *mut zval;
+        result = zend_hash_find_known_hash(ht, zend_empty_string.get()) as *mut zval;
         if crate::zend_type_core::c_bool_is_true(0)
             && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null())
         {
@@ -145007,7 +145007,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 3910901202470563851;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -145054,7 +145054,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 3910901202470563851;
             }
             14954430942378083783 => {
@@ -145287,7 +145287,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
             match current_block {
                 11057878835866523405 => {
                     if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
@@ -145303,7 +145303,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
                         && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else {
                         zend_illegal_array_offset_unset(offset);
@@ -147236,7 +147236,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
     if crate::zend_type_core::ptr_is_absent(retval.is_null()) {
         if zend_string_equals(
             name,
-            *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
         )
         {
             current_block_73 = 3051133519419035357;
@@ -147283,7 +147283,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         if crate::zend_type_core::ztype_is_undef(zval_get_type(retval) as ::core::ffi::c_int) {
             if zend_string_equals(
                 name,
-                *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
             )
             {
                 current_block_73 = 3051133519419035357;
@@ -150302,7 +150302,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
                     && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 4215628212622938421;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -150349,7 +150349,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 4215628212622938421;
             }
             14954430942378083783 => {
@@ -151676,7 +151676,7 @@ unsafe fn ZEND_COUNT_SPEC_CV_UNUSED_HANDLER(
                     };
                     let mut count_fn: *mut zend_function = zend_hash_find_ptr(
                         &raw mut (*(*zobj).ce).function_table,
-                        *zend_known_strings.offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_COUNT as ::core::ffi::c_int as isize),
                     )
                         as *mut zend_function;
                     zend_gc_addref(&mut (*zobj).gc);
@@ -160399,7 +160399,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
                 } else if IS_CV == IS_CV && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                 {
                     _zval_undefined_op2(execute_data);
-                    str = zend_empty_string as *mut zend_string;
+                    str = zend_empty_string.get() as *mut zend_string;
                     current_block = 8790404448573680477;
                 } else {
                     zend_illegal_array_offset_access(offset);
@@ -160446,7 +160446,7 @@ unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
                     opline = (*execute_data).opline as *const zend_op;
                     return opline;
                 }
-                str = zend_empty_string as *mut zend_string;
+                str = zend_empty_string.get() as *mut zend_string;
                 current_block = 8790404448573680477;
             }
             14954430942378083783 => {
@@ -160676,7 +160676,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
             match current_block {
                 11057878835866523405 => {
                     if crate::zend_type_core::zval_type_is_null(zval_get_type(offset) as ::core::ffi::c_int) {
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else if crate::zend_type_core::zval_type_is_false(zval_get_type(offset) as ::core::ffi::c_int) {
                         hval = 0 as zend_ulong;
@@ -160692,7 +160692,7 @@ unsafe fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
                         && crate::zend_type_core::ztype_is_undef(zval_get_type(offset) as ::core::ffi::c_int)
                     {
                         _zval_undefined_op2(execute_data);
-                        key = zend_empty_string as *mut zend_string;
+                        key = zend_empty_string.get() as *mut zend_string;
                         current_block = 11584701595673473500;
                     } else {
                         zend_illegal_array_offset_unset(offset);

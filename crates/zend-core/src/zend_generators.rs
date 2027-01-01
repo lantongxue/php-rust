@@ -2383,7 +2383,7 @@ pub unsafe fn zim_Generator___debugInfo(
     }
     zend_hash_update(
         (*return_value).value.arr as *mut HashTable,
-        *zend_known_strings.offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_FUNCTION as ::core::ffi::c_int as isize),
         &raw mut val,
     );
 }

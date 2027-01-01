@@ -14364,7 +14364,7 @@ unsafe fn _zend_update_type_info(
             }
             match current_block_5395 {
                 17126110731109109422 => {
-                    let mut __ce_66: *mut zend_class_entry = zend_ce_closure;
+                    let mut __ce_66: *mut zend_class_entry = zend_ce_closure.get();
                     let mut __is_instanceof_66: bool = false;
                     let mut current_block_5386: u64;
                     if crate::zend_type_core::ptr_is_present(__ce_66.is_null())
@@ -16324,7 +16324,7 @@ unsafe fn _zend_update_type_info(
             }
             match current_block_4678 {
                 11154635541655631421 => {
-                    let mut __ce_60: *mut zend_class_entry = zend_ce_closure;
+                    let mut __ce_60: *mut zend_class_entry = zend_ce_closure.get();
                     let mut __is_instanceof_60: bool = false;
                     let mut current_block_4669: u64;
                     if crate::zend_type_core::ptr_is_present(__ce_60.is_null())

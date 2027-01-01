@@ -4631,7 +4631,7 @@ unsafe fn php_zlib_output_encoding() -> ::core::ffi::c_int {
         if (zval_get_type((&raw mut core_globals.http_globals as *mut zval)
                 .offset(3 as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int == IS_ARRAY
             || zend_is_auto_global(
-                *zend_known_strings
+                *zend_known_strings.get()
                     .offset(ZEND_STR_AUTOGLOBAL_SERVER as ::core::ffi::c_int as isize)
                     as *mut zend_string,
             ) as ::core::ffi::c_int != 0)
@@ -5408,7 +5408,7 @@ pub unsafe fn zif_ob_gzhandler(
         }
     } else {
         let mut __z_0: *mut zval = return_value;
-        let mut __s_0: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s_0: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
     };
@@ -14792,7 +14792,7 @@ pub unsafe fn zif_inflate_add(
     }
     if php_zend_type_core::value_is_nonpositive(in_len) && flush_type != Z_FINISH as zend_long {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -15183,7 +15183,7 @@ pub unsafe fn zif_deflate_add(
     }
     if php_zend_type_core::value_is_nonpositive(in_len) && flush_type != Z_FINISH as zend_long {
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;

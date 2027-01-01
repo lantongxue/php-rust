@@ -2138,7 +2138,7 @@ pub unsafe fn _convert_to_string(mut op: *mut zval) {
         ) {
             ConvertDecision::EmptyString => {
                 let mut __z: *mut zval = op;
-                let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z).value.str_0 = __s as *mut zend_string;
                 (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 break;
@@ -2146,7 +2146,7 @@ pub unsafe fn _convert_to_string(mut op: *mut zval) {
             ConvertDecision::OneString => {
                 let mut _c: ::core::ffi::c_char = '1' as i32 as ::core::ffi::c_char;
                 let mut __z_0: *mut zval = op;
-                let mut __s_0: *mut zend_string = zend_one_char_string[_c as zend_uchar
+                let mut __s_0: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar
                     as usize];
                 (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -2199,7 +2199,7 @@ pub unsafe fn _convert_to_string(mut op: *mut zval) {
                 );
                 zval_ptr_dtor(op as *mut zval);
                 let mut __z_4: *mut zval = op;
-                let mut __s_4: *mut zend_string = *zend_known_strings
+                let mut __s_4: *mut zend_string = *zend_known_strings.get()
                     .offset(ZEND_STR_ARRAY_CAPITALIZED as ::core::ffi::c_int as isize)
                     as *mut zend_string;
                 (*__z_4).value.str_0 = __s_4 as *mut zend_string;
@@ -2239,7 +2239,7 @@ pub unsafe fn _convert_to_string(mut op: *mut zval) {
                 }
                 zval_ptr_dtor(op as *mut zval);
                 let mut __z_5: *mut zval = op;
-                let mut __s_5: *mut zend_string = zend_empty_string as *mut zend_string;
+                let mut __s_5: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                 (*__z_5).value.str_0 = __s_5 as *mut zend_string;
                 (*__z_5).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 break;
@@ -2323,7 +2323,7 @@ pub unsafe fn convert_to_array(mut op: *mut zval) {
             }
             ConvertDecision::ObjectToArray => {
                 let obj = (*op).value.obj;
-                if (*obj).ce == zend_ce_closure {
+                if (*obj).ce == zend_ce_closure.get() {
                     convert_scalar_to_array(op as *mut zval);
                 } else if crate::zend_type_core::ptr_is_absent((*obj).properties.is_null())
                     && (*(*obj).handlers).get_properties_for.is_none()
@@ -2462,7 +2462,7 @@ pub unsafe fn convert_to_object(mut op: *mut zval) {
                     .expect(
                         "non-null function pointer",
                     )((*op).value.obj as *mut zend_object),
-                *zend_known_strings
+                *zend_known_strings.get()
                     .offset(ZEND_STR_SCALAR as ::core::ffi::c_int as isize),
                 &raw mut tmp,
             );
@@ -2689,8 +2689,8 @@ unsafe fn __zval_get_string_func(
     use crate::zend_type_core::GetStringDecision::*;
     loop {
         match crate::zend_type_core::get_string_decision(zval_get_type(op) as i32) {
-            Empty => return zend_empty_string as *mut zend_string,
-            One => return zend_one_char_string['1' as i32 as usize],
+            Empty => return zend_empty_string.get() as *mut zend_string,
+            One => return (*zend_one_char_string.as_ptr())['1' as i32 as usize],
             Resource => {
                 return zend_strpprintf(
                     0 as size_t,
@@ -2712,7 +2712,7 @@ unsafe fn __zval_get_string_func(
                 ) {
                     ::core::ptr::null_mut::<zend_string>()
                 } else {
-                    *zend_known_strings
+                    *zend_known_strings.get()
                         .offset(
                             ZEND_STR_ARRAY_CAPITALIZED as ::core::ffi::c_int as isize,
                         ) as *mut zend_string
@@ -2745,7 +2745,7 @@ unsafe fn __zval_get_string_func(
                 return if crate::zend_type_core::get_string_object_is_null(try_0) {
                     ::core::ptr::null_mut::<zend_string>()
                 } else {
-                    zend_empty_string as *mut zend_string
+                    zend_empty_string.get() as *mut zend_string
                 };
             }
             DerefReference => {
@@ -3933,7 +3933,7 @@ pub unsafe fn bitwise_not_function(
                     crate::zend_arith_core::not_bytes(&mut dst, &src);
                     let mut __z_1: *mut zval = result;
                     let mut __s: *mut zend_string =
-                        zend_one_char_string[dst[0] as usize];
+                        (*zend_one_char_string.as_ptr())[dst[0] as usize];
                     (*__z_1).value.str_0 = __s as *mut zend_string;
                     (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                 } else {
@@ -4041,7 +4041,7 @@ pub unsafe fn bitwise_or_function(
                 }
                 let mut _c: ::core::ffi::c_char = __b as ::core::ffi::c_char;
                 let mut __z_0: *mut zval = result;
-                let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar
+                let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar
                     as usize];
                 (*__z_0).value.str_0 = __s as *mut zend_string;
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -4219,7 +4219,7 @@ pub unsafe fn bitwise_and_function(
                 }
                 let mut _c: ::core::ffi::c_char = __b as ::core::ffi::c_char;
                 let mut __z_0: *mut zval = result;
-                let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar
+                let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar
                     as usize];
                 (*__z_0).value.str_0 = __s as *mut zend_string;
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -4397,7 +4397,7 @@ pub unsafe fn bitwise_xor_function(
                 }
                 let mut _c: ::core::ffi::c_char = __b as ::core::ffi::c_char;
                 let mut __z_0: *mut zval = result;
-                let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar
+                let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar
                     as usize];
                 (*__z_0).value.str_0 = __s as *mut zend_string;
                 (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -5795,7 +5795,7 @@ unsafe fn increment_string(mut str: *mut zval) -> bool {
         zval_ptr_dtor(str as *mut zval);
         let mut _c: ::core::ffi::c_char = '1' as i32 as ::core::ffi::c_char;
         let mut __z_0: *mut zval = str;
-        let mut __s_0: *mut zend_string = zend_one_char_string[_c as zend_uchar
+        let mut __s_0: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar
             as usize];
         (*__z_0).value.str_0 = __s_0 as *mut zend_string;
         (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
@@ -6882,7 +6882,7 @@ pub unsafe fn zend_compare_arrays(
 
 pub unsafe fn zend_long_to_str(mut num: zend_long) -> *mut zend_string {
     if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as zend_ulong as u64) {
-        return zend_one_char_string[c as usize]
+        return (*zend_one_char_string.as_ptr())[c as usize]
     } else {
         let mut buf: [::core::ffi::c_char; 21] = [0; 21];
         let mut res: *mut ::core::ffi::c_char = zend_print_long_to_buf(
@@ -6934,7 +6934,7 @@ unsafe fn zend_print_i64_to_buf(
 }
 pub unsafe fn zend_u64_to_str(mut num: uint64_t) -> *mut zend_string {
     if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as u64) {
-        return zend_one_char_string[c as usize]
+        return (*zend_one_char_string.as_ptr())[c as usize]
     } else {
         let mut buf: [::core::ffi::c_char; 21] = [0; 21];
         let mut res: *mut ::core::ffi::c_char = zend_print_u64_to_buf(
@@ -6961,7 +6961,7 @@ pub unsafe fn zend_u64_to_str(mut num: uint64_t) -> *mut zend_string {
 }
 pub unsafe fn zend_i64_to_str(mut num: int64_t) -> *mut zend_string {
     if let Some(c) = crate::zend_numeric_string_core::single_digit_char(num as uint64_t as u64) {
-        return zend_one_char_string[c as usize]
+        return (*zend_one_char_string.as_ptr())[c as usize]
     } else {
         let mut buf: [::core::ffi::c_char; 21] = [0; 21];
         let mut res: *mut ::core::ffi::c_char = zend_print_i64_to_buf(

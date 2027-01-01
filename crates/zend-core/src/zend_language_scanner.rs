@@ -1,3 +1,4 @@
+use crate::zend_string::zend_one_char_string;
 use crate::zend_alloc::_safe_realloc;
 use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -124,7 +125,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
 
-    static mut zend_one_char_string: [*mut zend_string; 256];
 }
 pub type YYCONDTYPE = ::core::ffi::c_uint;
 pub const yycST_NOWDOC: YYCONDTYPE = 10;
@@ -2175,7 +2175,7 @@ unsafe fn zend_scan_escape_string(
     if len <= 1 as size_t {
         if len < 1 as size_t {
             let mut __z: *mut zval = zendlval;
-            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z).value.str_0 = __s as *mut zend_string;
             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         } else {
@@ -2184,7 +2184,7 @@ unsafe fn zend_scan_escape_string(
                 (*compiler_globals.as_ptr()).zend_lineno += 1;
             }
             let mut __z_0: *mut zval = zendlval;
-            let mut __s_0: *mut zend_string = zend_one_char_string[c as usize];
+            let mut __s_0: *mut zend_string = (*zend_one_char_string.as_ptr())[c as usize];
             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }
@@ -94471,7 +94471,7 @@ pub unsafe extern "C" fn lex_scan(
                             < 1 as ::core::ffi::c_uint
                         {
                             let mut __z: *mut zval = zendlval;
-                            let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+                            let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
                             (*__z).value.str_0 = __s as *mut zend_string;
                             (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                         } else {
@@ -94486,7 +94486,7 @@ pub unsafe extern "C" fn lex_scan(
                                 (*compiler_globals.as_ptr()).zend_lineno += 1;
                             }
                             let mut __z_0: *mut zval = zendlval;
-                            let mut __s_0: *mut zend_string = zend_one_char_string[c as usize];
+                            let mut __s_0: *mut zend_string = (*zend_one_char_string.as_ptr())[c as usize];
                             (*__z_0).value.str_0 = __s_0 as *mut zend_string;
                             (*__z_0).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
                         }
@@ -95885,7 +95885,7 @@ pub unsafe extern "C" fn lex_scan(
             } else if language_scanner_globals.yy_leng == 1 as ::core::ffi::c_uint {
                 let mut __z_23: *mut zval = zendlval;
                 let mut __s_8: *mut zend_string =
-                    zend_one_char_string[*(language_scanner_globals.yy_text
+                    (*zend_one_char_string.as_ptr())[*(language_scanner_globals.yy_text
                         as *mut ::core::ffi::c_char)
                         as zend_uchar as usize];
                 (*__z_23).value.str_0 = __s_8 as *mut zend_string;
@@ -96687,7 +96687,7 @@ pub unsafe extern "C" fn lex_scan(
             {
                 let mut __z_27: *mut zval = zendlval;
                 let mut __s_12: *mut zend_string =
-                    zend_one_char_string[*(language_scanner_globals.yy_text
+                    (*zend_one_char_string.as_ptr())[*(language_scanner_globals.yy_text
                         as *mut ::core::ffi::c_char)
                         .offset(offset as isize)
                         as zend_uchar as usize];
@@ -96755,8 +96755,7 @@ pub unsafe extern "C" fn lex_scan(
                     as ::core::ffi::c_uint;
                 if language_scanner_globals.yy_leng == 1 as ::core::ffi::c_uint {
                     let mut __z_20: *mut zval = zendlval;
-                    let mut __s_5: *mut zend_string = zend_one_char_string
-                        [*(language_scanner_globals.yy_text as *mut ::core::ffi::c_char)
+                    let mut __s_5: *mut zend_string = (*zend_one_char_string.as_ptr())[*(language_scanner_globals.yy_text as *mut ::core::ffi::c_char)
                             as zend_uchar as usize];
                     (*__z_20).value.str_0 = __s_5 as *mut zend_string;
                     (*__z_20).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;

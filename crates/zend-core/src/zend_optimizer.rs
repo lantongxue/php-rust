@@ -927,7 +927,7 @@ pub unsafe fn zend_optimizer_eval_special_func_call(
             }
         } else {
             let mut __z_1: *mut zval = result;
-            let mut __s_1: *mut zend_string = zend_empty_string as *mut zend_string;
+            let mut __s_1: *mut zend_string = zend_empty_string.get() as *mut zend_string;
             (*__z_1).value.str_0 = __s_1 as *mut zend_string;
             (*__z_1).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         }

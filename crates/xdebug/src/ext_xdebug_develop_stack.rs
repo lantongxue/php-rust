@@ -3040,7 +3040,7 @@ pub unsafe fn xdebug_develop_throw_exception_hook(
     }
     xdebug_globals.globals.base.last_exception_trace = exception_trace;
     if php_zend_type_core::value_is_nonzero(xdebug_globals.settings.develop.show_ex_trace as ::core::ffi::c_int)
-        || php_zend_type_core::value_is_nonzero(instanceof_function(exception_ce, zend_ce_error) as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(instanceof_function(exception_ce, zend_ce_error.get()) as ::core::ffi::c_int)
             && xdebug_globals.settings.develop.show_error_trace as ::core::ffi::c_int
                 != 0
     {

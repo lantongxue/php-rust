@@ -2551,7 +2551,7 @@ unsafe fn php_add_var_hash(
             && (*(*(*var).value.obj).ce).__serialize.is_null()
             && zend_hash_find_known_hash(
                 &raw mut (*(*(*var).value.obj).ce).function_table,
-                *zend_known_strings.offset(ZEND_STR_SLEEP as ::core::ffi::c_int as isize),
+                *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SLEEP as ::core::ffi::c_int as isize),
             )
             .is_null()
         {
@@ -3622,7 +3622,7 @@ unsafe fn php_var_serialize_intern(
                 if ce != php_ce_incomplete_class.get() {
                     let mut zv: *mut zval = zend_hash_find_known_hash(
                         &raw mut (*ce).function_table,
-                        *zend_known_strings.offset(ZEND_STR_SLEEP as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SLEEP as ::core::ffi::c_int as isize),
                     ) as *mut zval;
                     if php_zend_type_core::ptr_is_present(zv.is_null()) {
                         let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();

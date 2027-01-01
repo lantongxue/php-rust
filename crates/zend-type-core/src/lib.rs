@@ -5,7 +5,7 @@
 //! zend_zval_get_legacy_type. Type constants are the IS_*
 //! values from zend_types.h; the adapter owns zval reads,
 //! reference dereferencing, object class names and the
-//! zend_known_strings table access.
+//! zend_known_strings.get() table access.
 
 /// zend_get_type_by_const: NUL-terminated type name for an
 /// IS_* / pseudo-type constant, None for anything else

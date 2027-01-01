@@ -1412,7 +1412,7 @@ pub unsafe fn zim_PhpToken_getTokenName(
     if (*id_zval).value.lval < 256 as zend_long {
         let mut _c: ::core::ffi::c_char = (*id_zval).value.lval as ::core::ffi::c_char;
         let mut __z: *mut zval = return_value;
-        let mut __s: *mut zend_string = zend_one_char_string[_c as zend_uchar as usize];
+        let mut __s: *mut zend_string = (*zend_one_char_string.as_ptr())[_c as zend_uchar as usize];
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return;
@@ -1484,7 +1484,7 @@ unsafe fn make_str(
     mut interned_strings: *mut HashTable,
 ) -> *mut zend_string {
     if php_zend_type_core::value_is_one(leng) {
-        return zend_one_char_string[*text.offset(0 as ::core::ffi::c_int as isize)
+        return (*zend_one_char_string.as_ptr())[*text.offset(0 as ::core::ffi::c_int as isize)
             as usize]
     } else if php_zend_type_core::ptr_is_present(interned_strings.is_null()) {
         let mut interned_str: *mut zend_string = zend_hash_str_find_ptr(
@@ -1768,7 +1768,7 @@ unsafe fn tokenize(
     zend_save_lexical_state(&raw mut original_lex_state);
     zend_prepare_string_for_scanning(
         &raw mut source_zval,
-        zend_empty_string as *mut zend_string,
+        zend_empty_string.get() as *mut zend_string,
     );
     language_scanner_globals.yy_state = yycINITIAL as ::core::ffi::c_int;
     _zend_hash_init(
@@ -2072,7 +2072,7 @@ unsafe fn tokenize_parse(
     zend_save_lexical_state(&raw mut original_lex_state);
     zend_prepare_string_for_scanning(
         &raw mut source_zval,
-        zend_empty_string as *mut zend_string,
+        zend_empty_string.get() as *mut zend_string,
     );
     let mut __arr: *mut zend_array = if false {
         if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
@@ -4640,7 +4640,7 @@ unsafe fn register_class_PhpToken(
     property_line_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_LINE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_line_default_value,
         ZEND_ACC_PUBLIC,

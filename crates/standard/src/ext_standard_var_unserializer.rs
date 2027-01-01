@@ -640,7 +640,7 @@ unsafe fn ZVAL_FSTRINGL(
         zend_string_finit(s, l, php_zend_type_core::value_is_nonzero(false_0), php_zend_type_core::value_is_nonzero(true_0)) as *mut zend_string;
     if php_zend_type_core::ptr_is_absent(str.is_null()) {
         let mut __z: *mut zval = z;
-        let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
+        let mut __s: *mut zend_string = zend_empty_string.get() as *mut zend_string;
         (*__z).value.str_0 = __s as *mut zend_string;
         (*__z).u1.type_info = IS_INTERNED_STRING_EX as uint32_t;
         return php_zend_type_core::value_is_nonzero(false_0);
@@ -1253,7 +1253,7 @@ pub unsafe fn var_destroy(mut var_hashx: *mut php_unserialize_data_t) {
                     fci.function_name.u1.type_info = IS_UNDEF as uint32_t;
                     fci_cache.function_handler = zend_hash_find_ptr(
                         &raw mut (*(*fci.object).ce).function_table,
-                        *zend_known_strings.offset(ZEND_STR_WAKEUP as ::core::ffi::c_int as isize),
+                        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_WAKEUP as ::core::ffi::c_int as isize),
                     ) as *mut zend_function;
                     fci_cache.object = fci.object;
                     fci_cache.called_scope = (*fci.object).ce as *mut zend_class_entry;
@@ -2415,7 +2415,7 @@ unsafe fn object_common(
     has_wakeup = (*(*rval).value.obj).ce != php_ce_incomplete_class.get()
         && zend_hash_exists(
             &raw mut (*(*(*rval).value.obj).ce).function_table,
-            *zend_known_strings.offset(ZEND_STR_WAKEUP as ::core::ffi::c_int as isize),
+            *(*zend_known_strings.as_ptr()).offset(ZEND_STR_WAKEUP as ::core::ffi::c_int as isize),
         ) as ::core::ffi::c_int
             != 0;
     ht = (*(*(*rval).value.obj).handlers)

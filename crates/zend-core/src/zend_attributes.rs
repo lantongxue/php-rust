@@ -858,7 +858,7 @@ pub unsafe fn zend_sensitive_parameter_value_init(
     zend_update_property_ex(
         zend_ce_sensitive_parameter_value.get(),
         obj,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         value,
     );
@@ -1095,7 +1095,7 @@ pub unsafe fn zim_Deprecated___construct(
     zend_update_property_ex(
         zend_ce_deprecated.get(),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut value,
     );
@@ -1118,7 +1118,7 @@ pub unsafe fn zim_Deprecated___construct(
     zend_update_property_ex(
         zend_ce_deprecated.get(),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut value,
     );
@@ -1231,7 +1231,7 @@ pub unsafe fn zim_NoDiscard___construct(
     zend_update_property_ex(
         zend_ce_nodiscard.get(),
         (*execute_data).This.value.obj as *mut zend_object,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut value,
     );
@@ -4213,7 +4213,7 @@ unsafe fn register_class_SensitiveParameterValue() -> *mut zend_class_entry {
     property_value_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_VALUE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_value_default_value,
         ZEND_ACC_PRIVATE | ZEND_ACC_READONLY,
@@ -4572,7 +4572,7 @@ unsafe fn register_class_Deprecated() -> *mut zend_class_entry {
     property_message_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_message_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,
@@ -4592,7 +4592,7 @@ unsafe fn register_class_Deprecated() -> *mut zend_class_entry {
     property_since_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_SINCE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_since_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,
@@ -4792,7 +4792,7 @@ unsafe fn register_class_NoDiscard() -> *mut zend_class_entry {
     property_message_default_value.u1.type_info = IS_UNDEF as uint32_t;
     zend_declare_typed_property(
         class_entry,
-        *zend_known_strings.offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
+        *(*zend_known_strings.as_ptr()).offset(ZEND_STR_MESSAGE as ::core::ffi::c_int as isize)
             as *mut zend_string,
         &raw mut property_message_default_value,
         ZEND_ACC_PUBLIC | ZEND_ACC_READONLY,

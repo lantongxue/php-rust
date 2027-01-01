@@ -33623,7 +33623,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                         }
                         420 => {
                             let mut name: *mut zend_ast = zend_ast_create_zval_from_str(
-                                *zend_known_strings
+                                *zend_known_strings.get()
                                     .offset(ZEND_STR_CLONE as ::core::ffi::c_int as isize),
                             );
                             (*name).attr = ZEND_NAME_FQ as zend_ast_attr;
@@ -33636,7 +33636,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                         }
                         421 => {
                             let mut name_0: *mut zend_ast = zend_ast_create_zval_from_str(
-                                *zend_known_strings
+                                *zend_known_strings.get()
                                     .offset(ZEND_STR_CLONE as ::core::ffi::c_int as isize),
                             );
                             (*name_0).attr = ZEND_NAME_FQ as zend_ast_attr;
@@ -34146,7 +34146,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                         }
                         486 => {
                             let mut name_1: *mut zend_ast = zend_ast_create_zval_from_str(
-                                *zend_known_strings
+                                *zend_known_strings.get()
                                     .offset(ZEND_STR_EXIT as ::core::ffi::c_int as isize),
                             );
                             (*name_1).attr = ZEND_NAME_FQ as zend_ast_attr;
@@ -34429,7 +34429,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                                 u2: C2RustUnnamed { next: 0 },
                             };
                             let mut __z: *mut zval = &raw mut zv_4;
-                            let mut __s: *mut zend_string = *zend_known_strings
+                            let mut __s: *mut zend_string = *zend_known_strings.get()
                                 .offset(ZEND_STR_STATIC as ::core::ffi::c_int as isize)
                                 as *mut zend_string;
                             (*__z).value.str_0 = __s as *mut zend_string;
@@ -34457,7 +34457,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         527 => {
-                            yyval.ast = zend_ast_create_zval_from_str(zend_empty_string);
+                            yyval.ast = zend_ast_create_zval_from_str(zend_empty_string.get());
                             current_block = 16604056683184469225;
                         }
                         528 => {
@@ -34509,7 +34509,7 @@ pub unsafe fn zendparse() -> ::core::ffi::c_int {
                             current_block = 16604056683184469225;
                         }
                         539 => {
-                            yyval.ast = zend_ast_create_zval_from_str(zend_empty_string);
+                            yyval.ast = zend_ast_create_zval_from_str(zend_empty_string.get());
                             current_block = 16604056683184469225;
                         }
                         540 => {
