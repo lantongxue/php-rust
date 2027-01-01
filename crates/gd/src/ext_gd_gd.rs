@@ -6766,7 +6766,7 @@ unsafe fn _php_image_create_from(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*stream).ops == &raw mut php_stream_stdio_ops as *const php_stream_ops {
+    if (*stream).ops == php_stream_stdio_ops.as_ptr() as *const php_stream_ops {
         if FAILURE as ::core::ffi::c_int
             == _php_stream_cast(
                 stream,

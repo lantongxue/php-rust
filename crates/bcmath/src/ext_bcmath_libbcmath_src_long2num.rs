@@ -22,7 +22,7 @@ pub const BC_LONG_MAX_DIGITS: usize = (::core::mem::size_of::<
 pub unsafe fn bc_long2num(mut lval: zend_long) -> bc_num {
     let mut num: bc_num = ::core::ptr::null_mut::<bc_struct>();
     if (php_zend_type_core::value_is_zero(lval)) {
-        num = bc_copy_num(bcmath_globals._zero_);
+        num = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
         return num;
     }
     let mut negative: bool = php_zend_type_core::value_is_negative(lval);

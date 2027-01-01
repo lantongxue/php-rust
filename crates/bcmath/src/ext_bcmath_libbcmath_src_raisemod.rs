@@ -56,7 +56,7 @@ pub unsafe fn bc_raisemod(
     if bc_is_zero(mod_0) {
         return MOD_IS_ZERO;
     }
-    if _bc_do_compare(mod_0, bcmath_globals._one_, (*mod_0).n_scale, false_0 != 0)
+    if _bc_do_compare(mod_0, (*bcmath_globals.as_ptr())._one_, (*mod_0).n_scale, false_0 != 0)
         as ::core::ffi::c_int == BCMATH_EQUAL as ::core::ffi::c_int
     {
         _bc_free_num_ex(result, false);
@@ -66,12 +66,12 @@ pub unsafe fn bc_raisemod(
     power = bc_copy_num(base);
     exponent = bc_copy_num(expo);
     modulus = bc_copy_num(mod_0);
-    temp = bc_copy_num(bcmath_globals._one_);
+    temp = bc_copy_num((*bcmath_globals.as_ptr())._one_);
     bc_init_num(&raw mut parity);
     while !bc_is_zero(exponent) {
         bc_divmod(
             exponent,
-            bcmath_globals._two_,
+            (*bcmath_globals.as_ptr())._two_,
             &raw mut exponent,
             &raw mut parity,
             0 as size_t,

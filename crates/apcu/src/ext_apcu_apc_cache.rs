@@ -10153,7 +10153,7 @@ pub unsafe fn apc_cache_entry(
     if !apc_cache_wlock(cache) {
         return;
     }
-    apcu_globals.entry_level = apcu_globals.entry_level.wrapping_add(1);
+    (*apcu_globals.as_ptr()).entry_level = (*apcu_globals.as_ptr()).entry_level.wrapping_add(1);
     let mut zb: *mut sigjmp_buf = executor_globals.bailout;
     let mut ab: sigjmp_buf = [__jmp_buf_tag {
         __jmpbuf: [0; 8],
@@ -10210,7 +10210,7 @@ pub unsafe fn apc_cache_entry(
         _bailout = true;
         executor_globals.bailout = zb;
     }
-    apcu_globals.entry_level = apcu_globals.entry_level.wrapping_sub(1);
+    (*apcu_globals.as_ptr()).entry_level = (*apcu_globals.as_ptr()).entry_level.wrapping_sub(1);
     apc_cache_wunlock(cache);
     executor_globals.bailout = zb;
     if _bailout {
@@ -10223,36 +10223,36 @@ pub unsafe fn apc_cache_entry(
 }
 #[inline]
 unsafe fn apc_cache_wlock(mut cache: *mut apc_cache_t) -> zend_bool {
-    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
+    if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         return apc_lock_wlock(&raw mut (*(*cache).header).lock);
     }
     return true;
 }
 #[inline]
 unsafe fn apc_cache_wunlock(mut cache: *mut apc_cache_t) {
-    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
+    if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         apc_lock_wunlock(&raw mut (*(*cache).header).lock);
-        let fresh2 = zend_signal_globals.depth;
-        zend_signal_globals.depth = zend_signal_globals.depth - 1;
-        if fresh2 == zend_signal_globals.blocked {
+        let fresh2 = (*zend_signal_globals.as_ptr()).depth;
+        (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+        if fresh2 == (*zend_signal_globals.as_ptr()).blocked {
             zend_signal_handler_unblock();
         }
     }
 }
 #[inline]
 pub(crate) unsafe fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
-    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
+    if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         return apc_lock_rlock(&raw mut (*(*cache).header).lock);
     }
     return true;
 }
 #[inline]
 unsafe fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
-    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
+    if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         apc_lock_runlock(&raw mut (*(*cache).header).lock);
-        let fresh3 = zend_signal_globals.depth;
-        zend_signal_globals.depth = zend_signal_globals.depth - 1;
-        if fresh3 == zend_signal_globals.blocked {
+        let fresh3 = (*zend_signal_globals.as_ptr()).depth;
+        (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+        if fresh3 == (*zend_signal_globals.as_ptr()).blocked {
             zend_signal_handler_unblock();
         }
     }

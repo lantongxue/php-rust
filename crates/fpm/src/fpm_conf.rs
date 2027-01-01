@@ -465,8 +465,8 @@ pub static mut fpm_global_config: fpm_global_config_s = fpm_global_config_s {
     events_mechanism: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
 };
-static mut current_wp: *mut fpm_worker_pool_s = ::core::ptr::null::<fpm_worker_pool_s>()
-    as *mut fpm_worker_pool_s;
+static current_wp: php_zend_helpers::SyncCell<*mut fpm_worker_pool_s> = php_zend_helpers::SyncCell::new(::core::ptr::null::<fpm_worker_pool_s>()
+    as *mut fpm_worker_pool_s);
 static mut ini_recursion: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut ini_filename: *mut ::core::ffi::c_char = ::core::ptr::null::<
     ::core::ffi::c_char,
@@ -1026,8 +1026,8 @@ unsafe fn fpm_conf_expand_pool_name(
             .offset(
                 strlen(b"$pool\0" as *const u8 as *const ::core::ffi::c_char) as isize,
             );
-        if php_zend_type_core::ptr_is_absent(current_wp.is_null()) || php_zend_type_core::ptr_is_absent((*current_wp).config.is_null())
-            || (*(*current_wp).config).name.is_null()
+        if php_zend_type_core::ptr_is_absent((*current_wp.as_ptr()).is_null()) || php_zend_type_core::ptr_is_absent((*current_wp.get()).config.is_null())
+            || (*(*current_wp.get()).config).name.is_null()
         {
             return -(1 as ::core::ffi::c_int);
         }
@@ -1038,7 +1038,7 @@ unsafe fn fpm_conf_expand_pool_name(
             0 as size_t,
             b"%s%s%s\0" as *const u8 as *const ::core::ffi::c_char,
             *value,
-            (*(*current_wp).config).name,
+            (*(*current_wp.get()).config).name,
             p2,
         );
         free(*value as *mut ::core::ffi::c_void);
@@ -1759,7 +1759,7 @@ unsafe fn fpm_worker_pool_config_alloc() -> *mut ::core::ffi::c_void {
             }
         }
     }
-    current_wp = wp;
+    current_wp.set(wp);
     return (*wp).config as *mut ::core::ffi::c_void;
 }
 #[no_mangle]
@@ -1988,7 +1988,7 @@ unsafe fn fpm_worker_pool_shared_status_alloc(
     );
     (*config).pm = PM_STYLE_ONDEMAND as ::core::ffi::c_int;
     (*config).pm_max_children = 2 as ::core::ffi::c_int;
-    (*current_wp).shared = shared_wp;
+    (*current_wp.get()).shared = shared_wp;
     return 0 as ::core::ffi::c_int;
 }
 unsafe fn fpm_evaluate_full_path(
@@ -3230,7 +3230,7 @@ unsafe fn fpm_conf_ini_parser_section(
                 .wrapping_sub(1 as size_t),
         ) == 0
     {
-        current_wp = ::core::ptr::null_mut::<fpm_worker_pool_s>();
+        current_wp.set(::core::ptr::null_mut::<fpm_worker_pool_s>());
         return;
     }
     wp = fpm_worker_all_pools;
@@ -3242,7 +3242,7 @@ unsafe fn fpm_conf_ini_parser_section(
                     &raw mut (*(*section).value.str_0).val as *mut ::core::ffi::c_char,
                 ) == 0
                 {
-                    current_wp = wp;
+                    current_wp.set(wp);
                     return;
                 }
             }
@@ -3250,7 +3250,7 @@ unsafe fn fpm_conf_ini_parser_section(
         wp = (*wp).next;
     }
     config = fpm_worker_pool_config_alloc() as *mut fpm_worker_pool_config_s;
-    if php_zend_type_core::ptr_is_absent(current_wp.is_null()) || php_zend_type_core::ptr_is_absent(config.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*current_wp.as_ptr()).is_null()) || php_zend_type_core::ptr_is_absent(config.is_null()) {
         zlog_ex(
             b"fpm_conf_ini_parser_section\0" as *const u8 as *const ::core::ffi::c_char,
             1449 as ::core::ffi::c_int,
@@ -3330,12 +3330,12 @@ unsafe fn fpm_conf_ini_parser_entry(
         ));
         return;
     }
-    if php_zend_type_core::ptr_is_absent(current_wp.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*current_wp.as_ptr()).is_null()) {
         parser = &raw const ini_fpm_global_options as *const ini_value_parser_s;
         config = &raw mut fpm_global_config as *mut ::core::ffi::c_void;
     } else {
         parser = &raw const ini_fpm_pool_options as *const ini_value_parser_s;
-        config = (*current_wp).config as *mut ::core::ffi::c_void;
+        config = (*current_wp.get()).config as *mut ::core::ffi::c_void;
     }
     while php_zend_type_core::ptr_is_present((*parser).name.is_null()) {
         if strcasecmp(
@@ -3464,7 +3464,7 @@ unsafe fn fpm_conf_ini_parser_array(
         *error = 1 as ::core::ffi::c_int;
         return;
     }
-    if php_zend_type_core::ptr_is_absent(current_wp.is_null()) || php_zend_type_core::ptr_is_absent((*current_wp).config.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*current_wp.as_ptr()).is_null()) || php_zend_type_core::ptr_is_absent((*current_wp.get()).config.is_null()) {
         zlog_ex(
             b"fpm_conf_ini_parser_array\0" as *const u8 as *const ::core::ffi::c_char,
             1544 as ::core::ffi::c_int,
@@ -3496,7 +3496,7 @@ unsafe fn fpm_conf_ini_parser_array(
             *error = 1 as ::core::ffi::c_int;
             return;
         }
-        config = ((*current_wp).config as *mut ::core::ffi::c_char)
+        config = ((*current_wp.get()).config as *mut ::core::ffi::c_char)
             .offset(248 as ::core::ffi::c_ulong as isize) as *mut ::core::ffi::c_void;
         err = fpm_conf_set_array(key, value, &raw mut config, 0 as ::core::ffi::c_int);
     } else if zend_string_equals_cstr(
@@ -3505,7 +3505,7 @@ unsafe fn fpm_conf_ini_parser_array(
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) {
-        config = ((*current_wp).config as *mut ::core::ffi::c_char)
+        config = ((*current_wp.get()).config as *mut ::core::ffi::c_char)
             .offset(264 as ::core::ffi::c_ulong as isize) as *mut ::core::ffi::c_void;
         err = fpm_conf_set_array(key, value, &raw mut config, 0 as ::core::ffi::c_int);
     } else if zend_string_equals_cstr(
@@ -3514,7 +3514,7 @@ unsafe fn fpm_conf_ini_parser_array(
         (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) {
-        config = ((*current_wp).config as *mut ::core::ffi::c_char)
+        config = ((*current_wp.get()).config as *mut ::core::ffi::c_char)
             .offset(256 as ::core::ffi::c_ulong as isize) as *mut ::core::ffi::c_void;
         err = fpm_conf_set_array(key, value, &raw mut config, 0 as ::core::ffi::c_int);
     } else if zend_string_equals_cstr(
@@ -3523,7 +3523,7 @@ unsafe fn fpm_conf_ini_parser_array(
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) {
-        config = ((*current_wp).config as *mut ::core::ffi::c_char)
+        config = ((*current_wp.get()).config as *mut ::core::ffi::c_char)
             .offset(264 as ::core::ffi::c_ulong as isize) as *mut ::core::ffi::c_void;
         err = fpm_conf_set_array(key, value, &raw mut config, 1 as ::core::ffi::c_int);
     } else if zend_string_equals_cstr(
@@ -3532,7 +3532,7 @@ unsafe fn fpm_conf_ini_parser_array(
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) {
-        config = ((*current_wp).config as *mut ::core::ffi::c_char)
+        config = ((*current_wp.get()).config as *mut ::core::ffi::c_char)
             .offset(256 as ::core::ffi::c_ulong as isize) as *mut ::core::ffi::c_void;
         err = fpm_conf_set_array(key, value, &raw mut config, 1 as ::core::ffi::c_int);
     } else if zend_string_equals_cstr(
@@ -3541,7 +3541,7 @@ unsafe fn fpm_conf_ini_parser_array(
         (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
             .wrapping_sub(1 as size_t),
     ) {
-        config = ((*current_wp).config as *mut ::core::ffi::c_char)
+        config = ((*current_wp.get()).config as *mut ::core::ffi::c_char)
             .offset(168 as ::core::ffi::c_ulong as isize) as *mut ::core::ffi::c_void;
         err = fpm_conf_set_array(
             ::core::ptr::null_mut::<zval>(),

@@ -115,13 +115,13 @@ pub const FPM_EV_READ: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_int;
 pub const FPM_EV_EDGE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
-static mut last_faults: *mut time_t = ::core::ptr::null::<time_t>() as *mut time_t;
+static last_faults: php_zend_helpers::SyncCell<*mut time_t> = php_zend_helpers::SyncCell::new(::core::ptr::null::<time_t>() as *mut time_t);
 static mut fault: ::core::ffi::c_int = 0;
 unsafe fn fpm_children_cleanup(
     mut which: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    free(last_faults as *mut ::core::ffi::c_void);
+    free(last_faults.get() as *mut ::core::ffi::c_void);
 }
 unsafe fn fpm_child_alloc() -> *mut fpm_child_s {
     let mut ret: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
@@ -430,7 +430,7 @@ pub unsafe fn fpm_children_bury() {
             }
             fpm_child_close(child, 1 as ::core::ffi::c_int);
             fpm_pctl_child_exited();
-            if php_zend_type_core::ptr_is_present(last_faults.is_null())
+            if php_zend_type_core::ptr_is_present((*last_faults.as_ptr()).is_null())
                 && (status & 0x7f as ::core::ffi::c_int == SIGSEGV
                     || status & 0x7f as ::core::ffi::c_int == SIGBUS)
             {
@@ -439,13 +439,13 @@ pub unsafe fn fpm_children_bury() {
                 let mut i: ::core::ffi::c_int = 0;
                 let fresh0 = fault;
                 fault = fault + 1;
-                *last_faults.offset(fresh0 as isize) = now;
+                *(*last_faults.as_ptr()).offset(fresh0 as isize) = now;
                 if fault == fpm_global_config.emergency_restart_threshold {
                     fault = 0 as ::core::ffi::c_int;
                 }
                 i = 0 as ::core::ffi::c_int;
                 while i < fpm_global_config.emergency_restart_threshold {
-                    if now - *last_faults.offset(i as isize)
+                    if now - *(*last_faults.as_ptr()).offset(i as isize)
                         > fpm_global_config.emergency_restart_interval as time_t
                     {
                         restart_condition = 0 as ::core::ffi::c_int;
@@ -729,15 +729,15 @@ pub unsafe fn fpm_children_init_main() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_threshold)
         && php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_interval)
     {
-        last_faults = malloc(
+        last_faults.set(malloc(
             (::core::mem::size_of::<time_t>() as size_t)
                 .wrapping_mul(fpm_global_config.emergency_restart_threshold as size_t),
-        ) as *mut time_t;
-        if php_zend_type_core::ptr_is_absent(last_faults.is_null()) {
+        ) as *mut time_t);
+        if php_zend_type_core::ptr_is_absent((*last_faults.as_ptr()).is_null()) {
             return -(1 as ::core::ffi::c_int);
         }
         memset(
-            last_faults as *mut ::core::ffi::c_void,
+            last_faults.get() as *mut ::core::ffi::c_void,
             0 as ::core::ffi::c_int,
             (::core::mem::size_of::<time_t>() as size_t)
                 .wrapping_mul(fpm_global_config.emergency_restart_threshold as size_t),

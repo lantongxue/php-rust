@@ -533,11 +533,11 @@ use php_zend_helpers::zend_string_release;
 use crate::ext_apcu_apc_cache::apc_cache_rlock as apc_cache_rlock;
 #[inline]
 unsafe fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
-    if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
+    if php_zend_type_core::value_is_zero((*apcu_globals.as_ptr()).entry_level) {
         apc_lock_runlock(&raw mut (*(*cache).header).lock);
-        let fresh0 = zend_signal_globals.depth;
-        zend_signal_globals.depth = zend_signal_globals.depth - 1;
-        if fresh0 == zend_signal_globals.blocked {
+        let fresh0 = (*zend_signal_globals.as_ptr()).depth;
+        (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+        if fresh0 == (*zend_signal_globals.as_ptr()).blocked {
             zend_signal_handler_unblock();
         }
     }
@@ -656,7 +656,7 @@ unsafe fn apc_iterator_item_ctor(
     if APC_ITER_VALUE as zend_long & (*iterator).format != 0 {
         zv.u1.type_info = IS_UNDEF as uint32_t;
         apc_cache_entry_fetch_zval(
-            apc_user_cache as *mut apc_cache_t,
+            apc_user_cache.get() as *mut apc_cache_t,
             entry,
             &raw mut zv,
         );
@@ -933,7 +933,7 @@ fn apc_iterator_check_expiry(
 unsafe fn apc_iterator_fetch_active(
     mut iterator: *mut apc_iterator_t,
 ) -> size_t {
-    let mut cache: *mut apc_cache_t = apc_user_cache as *mut apc_cache_t;
+    let mut cache: *mut apc_cache_t = apc_user_cache.get() as *mut apc_cache_t;
     let mut count: size_t = 0 as size_t;
     let mut i: ::core::ffi::c_int = 0;
     let mut t: time_t = apc_time();
@@ -1040,7 +1040,7 @@ unsafe fn apc_iterator_fetch_active(
 unsafe fn apc_iterator_fetch_deleted(
     mut iterator: *mut apc_iterator_t,
 ) -> size_t {
-    let mut cache: *mut apc_cache_t = apc_user_cache as *mut apc_cache_t;
+    let mut cache: *mut apc_cache_t = apc_user_cache.get() as *mut apc_cache_t;
     let mut count: size_t = 0 as size_t;
     let mut i: ::core::ffi::c_int = 0;
     if !apc_cache_rlock(cache) {
@@ -1137,7 +1137,7 @@ unsafe fn apc_iterator_fetch_deleted(
     return count;
 }
 unsafe fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
-    let mut cache: *mut apc_cache_t = apc_user_cache as *mut apc_cache_t;
+    let mut cache: *mut apc_cache_t = apc_user_cache.get() as *mut apc_cache_t;
     let mut t: time_t = apc_time();
     if !apc_cache_rlock(cache) {
         return;
@@ -1195,7 +1195,7 @@ pub unsafe fn apc_iterator_obj_init(
     mut chunk_size: size_t,
     mut list: zend_long,
 ) {
-    if !apcu_globals.enabled {
+    if !(*apcu_globals.as_ptr()).enabled {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
             b"APC must be enabled to use APCUIterator\0" as *const u8
@@ -2172,7 +2172,7 @@ pub unsafe fn apc_iterator_delete(mut zobj: *mut zval) -> ::core::ffi::c_int {
             (*iterator).stack_idx = (*iterator).stack_idx + 1;
             item = apc_stack_get((*iterator).stack, fresh1 as size_t)
                 as *mut apc_iterator_item_t;
-            apc_cache_delete(apc_user_cache as *mut apc_cache_t, (*item).key);
+            apc_cache_delete(apc_user_cache.get() as *mut apc_cache_t, (*item).key);
         }
     }
     return 1 as ::core::ffi::c_int;

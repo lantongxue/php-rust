@@ -2284,7 +2284,7 @@ pub static lxb_html_tag_res_cats: [[lxb_html_tag_category_t; 8]; 198] = [
         LXB_HTML_TAG_CATEGORY__UNDEF as ::core::ffi::c_int,
     ],
 ];
-pub static mut lxb_html_tag_res_fixname_svg: [lxb_html_tag_fixname_t; 198] = [
+pub static lxb_html_tag_res_fixname_svg: php_zend_helpers::SyncCell<[lxb_html_tag_fixname_t; 198]> = php_zend_helpers::SyncCell::new([
     lxb_html_tag_fixname_t {
         name: ::core::ptr::null::<lxb_char_t>(),
         len: 0 as ::core::ffi::c_uint,
@@ -3114,7 +3114,7 @@ pub static mut lxb_html_tag_res_fixname_svg: [lxb_html_tag_fixname_t; 198] = [
         name: ::core::ptr::null::<lxb_char_t>(),
         len: 0 as ::core::ffi::c_uint,
     },
-];
+]);
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tag_is_category(
     mut tag_id: lxb_tag_id_t,
@@ -3136,6 +3136,6 @@ pub unsafe extern "C" fn lxb_html_tag_fixname_svg(
     if tag_id >= LXB_TAG__LAST_ENTRY as ::core::ffi::c_int as lxb_tag_id_t {
         return ::core::ptr::null::<lxb_html_tag_fixname_t>();
     }
-    return (&raw mut lxb_html_tag_res_fixname_svg as *mut lxb_html_tag_fixname_t)
+    return (lxb_html_tag_res_fixname_svg.as_ptr() as *mut lxb_html_tag_fixname_t)
         .offset(tag_id as isize) as *mut lxb_html_tag_fixname_t;
 }

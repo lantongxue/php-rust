@@ -33,17 +33,17 @@ pub unsafe fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> bool {
     }
     if bc_is_zero(local_num) {
         _bc_free_num_ex(num, false);
-        *num = bc_copy_num(bcmath_globals._zero_);
+        *num = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
         return true_0 != 0;
     }
     let mut num_cmp_one: bcmath_compare_result = bc_compare(
         local_num,
-        bcmath_globals._one_,
+        (*bcmath_globals.as_ptr())._one_,
         (*local_num).n_scale,
     );
     if num_cmp_one as ::core::ffi::c_int == BCMATH_EQUAL as ::core::ffi::c_int {
         _bc_free_num_ex(num, false);
-        *num = bc_copy_num(bcmath_globals._one_);
+        *num = bc_copy_num((*bcmath_globals.as_ptr())._one_);
         return true_0 != 0;
     }
     let mut cscale: size_t = 0;
@@ -62,7 +62,7 @@ pub unsafe fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> bool {
     *(*point5).n_value.offset(1 as ::core::ffi::c_int as isize) = 5
         as ::core::ffi::c_char;
     if num_cmp_one as ::core::ffi::c_int == BCMATH_RIGHT_GREATER as ::core::ffi::c_int {
-        guess = bc_copy_num(bcmath_globals._one_);
+        guess = bc_copy_num((*bcmath_globals.as_ptr())._one_);
         cscale = (*local_num).n_scale;
     } else {
         bc_init_num(&raw mut guess);
@@ -105,7 +105,7 @@ pub unsafe fn bc_sqrt(mut num: *mut bc_num, mut scale: size_t) -> bool {
         }
     }
     _bc_free_num_ex(num, false);
-    bc_divide(guess, bcmath_globals._one_, num, rscale);
+    bc_divide(guess, (*bcmath_globals.as_ptr())._one_, num, rscale);
     _bc_free_num_ex(&raw mut guess, false);
     _bc_free_num_ex(&raw mut guess1, false);
     _bc_free_num_ex(&raw mut point5, false);

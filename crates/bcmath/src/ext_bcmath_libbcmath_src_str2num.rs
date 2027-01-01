@@ -182,7 +182,7 @@ pub unsafe fn bc_str2num(
             8814961983132439004 => {}
             _ => {
                 if digits.wrapping_add(str_scale) == 0 as size_t {
-                    *num = bc_copy_num(bcmath_globals._zero_);
+                    *num = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
                     return true_0 != 0;
                 } else {
                     if php_zend_type_core::value_is_zero(digits) {
@@ -226,7 +226,7 @@ pub unsafe fn bc_str2num(
             }
         }
     }
-    *num = bc_copy_num(bcmath_globals._zero_);
+    *num = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
     return false_0 != 0;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

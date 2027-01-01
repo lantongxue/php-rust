@@ -59,7 +59,7 @@ pub const ZLOG_ALERT: C2RustUnnamed = 5;
 pub const ZLOG_WARNING: C2RustUnnamed = 3;
 pub const ZLOG_NOTICE: C2RustUnnamed = 2;
 pub const ZLOG_DEBUG: C2RustUnnamed = 1;
-static mut traced_pid: pid_t = 0;
+static traced_pid: php_zend_helpers::SyncCell<pid_t> = php_zend_helpers::SyncCell::new(0);
 #[no_mangle]
 pub unsafe fn fpm_trace_signal(mut pid: pid_t) -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_long
@@ -78,7 +78,7 @@ pub unsafe fn fpm_trace_signal(mut pid: pid_t) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 pub unsafe fn fpm_trace_ready(mut pid: pid_t) -> ::core::ffi::c_int {
-    traced_pid = pid;
+    traced_pid.set(pid);
     return 0 as ::core::ffi::c_int;
 }
 pub unsafe fn fpm_trace_close(mut pid: pid_t) -> ::core::ffi::c_int {
@@ -100,7 +100,7 @@ pub unsafe fn fpm_trace_close(mut pid: pid_t) -> ::core::ffi::c_int {
         );
         return -(1 as ::core::ffi::c_int);
     }
-    traced_pid = 0 as ::core::ffi::c_int as pid_t;
+    traced_pid.set(0 as ::core::ffi::c_int as pid_t);
     return 0 as ::core::ffi::c_int;
 }
 pub unsafe fn fpm_trace_get_long(
@@ -110,7 +110,7 @@ pub unsafe fn fpm_trace_get_long(
     *__errno_location() = 0 as ::core::ffi::c_int;
     *data = ptrace(
         PTRACE_PEEKDATA,
-        traced_pid,
+        traced_pid.get(),
         addr as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
     );
@@ -121,7 +121,7 @@ pub unsafe fn fpm_trace_get_long(
             ZLOG_ERROR as ::core::ffi::c_int | 0x100 as ::core::ffi::c_int,
             b"failed to ptrace(PEEKDATA) pid %d\0" as *const u8
                 as *const ::core::ffi::c_char,
-            traced_pid,
+            traced_pid.get(),
         );
         return -(1 as ::core::ffi::c_int);
     }

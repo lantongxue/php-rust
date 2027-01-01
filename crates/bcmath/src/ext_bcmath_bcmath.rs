@@ -3870,14 +3870,14 @@ unsafe fn register_class_BcMath_Number(
     zend_string_release(property_scale_name as *mut zend_string);
     return class_entry;
 }
-pub static mut bcmath_globals: zend_bcmath_globals = _zend_bcmath_globals {
+pub static bcmath_globals: php_zend_helpers::SyncCell<zend_bcmath_globals> = php_zend_helpers::SyncCell::new(_zend_bcmath_globals {
     _zero_: ::core::ptr::null::<bc_struct>() as *mut bc_struct,
     _one_: ::core::ptr::null::<bc_struct>() as *mut bc_struct,
     _two_: ::core::ptr::null::<bc_struct>() as *mut bc_struct,
     bc_precision: 0,
     arena: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     arena_offset: 0,
-};
+});
 #[no_mangle]
 pub static mut bcmath_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
@@ -3904,7 +3904,7 @@ pub static mut bcmath_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_BCMATH_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_bcmath_globals>() as size_t,
-        globals_ptr: &raw const bcmath_globals as *mut zend_bcmath_globals
+        globals_ptr: (bcmath_globals.as_ptr() as *const _) as *mut zend_bcmath_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_bcmath_globals, ()>,
@@ -3959,7 +3959,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
                    ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut bcmath_globals as *mut ::core::ffi::c_void,
+            mh_arg2: bcmath_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -4011,7 +4011,7 @@ pub unsafe fn zm_startup_bcmath(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_bcmath(&raw mut bcmath_globals);
+        zm_globals_ctor_bcmath(bcmath_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -4277,7 +4277,7 @@ pub unsafe fn zif_bcadd(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 3 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -4286,7 +4286,7 @@ pub unsafe fn zif_bcadd(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     if php_str2num(&raw mut first, left) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -4311,8 +4311,8 @@ pub unsafe fn zif_bcadd(
     _bc_free_num_ex(&raw mut first, false);
     _bc_free_num_ex(&raw mut second, false);
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcsub(
     mut execute_data: *mut zend_execute_data,
@@ -4464,7 +4464,7 @@ pub unsafe fn zif_bcsub(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 3 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -4473,7 +4473,7 @@ pub unsafe fn zif_bcsub(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     if php_str2num(&raw mut first, left) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -4498,8 +4498,8 @@ pub unsafe fn zif_bcsub(
     _bc_free_num_ex(&raw mut first, false);
     _bc_free_num_ex(&raw mut second, false);
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcmul(
     mut execute_data: *mut zend_execute_data,
@@ -4651,7 +4651,7 @@ pub unsafe fn zif_bcmul(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 3 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -4660,7 +4660,7 @@ pub unsafe fn zif_bcmul(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     if php_str2num(&raw mut first, left) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -4685,8 +4685,8 @@ pub unsafe fn zif_bcmul(
     _bc_free_num_ex(&raw mut first, false);
     _bc_free_num_ex(&raw mut second, false);
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcdiv(
     mut execute_data: *mut zend_execute_data,
@@ -4699,7 +4699,7 @@ pub unsafe fn zif_bcdiv(
     let mut first: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut second: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut result: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    let mut scale: ::core::ffi::c_int = bcmath_globals.bc_precision;
+    let mut scale: ::core::ffi::c_int = (*bcmath_globals.as_ptr()).bc_precision;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
     let mut _max_num_args: uint32_t = 3 as ::core::ffi::c_int as uint32_t;
@@ -4838,7 +4838,7 @@ pub unsafe fn zif_bcdiv(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 3 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -4847,7 +4847,7 @@ pub unsafe fn zif_bcdiv(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     bc_init_num(&raw mut result);
     if php_str2num(&raw mut first, left) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -4878,8 +4878,8 @@ pub unsafe fn zif_bcdiv(
     _bc_free_num_ex(&raw mut first, false);
     _bc_free_num_ex(&raw mut second, false);
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcmod(
     mut execute_data: *mut zend_execute_data,
@@ -4892,7 +4892,7 @@ pub unsafe fn zif_bcmod(
     let mut first: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut second: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut result: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    let mut scale: ::core::ffi::c_int = bcmath_globals.bc_precision;
+    let mut scale: ::core::ffi::c_int = (*bcmath_globals.as_ptr()).bc_precision;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
     let mut _max_num_args: uint32_t = 3 as ::core::ffi::c_int as uint32_t;
@@ -5031,7 +5031,7 @@ pub unsafe fn zif_bcmod(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 3 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -5040,7 +5040,7 @@ pub unsafe fn zif_bcmod(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     bc_init_num(&raw mut result);
     if php_str2num(&raw mut first, left) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -5071,8 +5071,8 @@ pub unsafe fn zif_bcmod(
     _bc_free_num_ex(&raw mut first, false);
     _bc_free_num_ex(&raw mut second, false);
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcdivmod(
     mut execute_data: *mut zend_execute_data,
@@ -5096,7 +5096,7 @@ pub unsafe fn zif_bcdivmod(
     let mut second: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut quot: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut rem: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    let mut scale: ::core::ffi::c_int = bcmath_globals.bc_precision;
+    let mut scale: ::core::ffi::c_int = (*bcmath_globals.as_ptr()).bc_precision;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
     let mut _max_num_args: uint32_t = 3 as ::core::ffi::c_int as uint32_t;
@@ -5235,7 +5235,7 @@ pub unsafe fn zif_bcdivmod(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 3 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -5244,7 +5244,7 @@ pub unsafe fn zif_bcdivmod(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     if php_str2num(&raw mut first, left) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -5304,8 +5304,8 @@ pub unsafe fn zif_bcdivmod(
     _bc_free_num_ex(&raw mut second, false);
     _bc_free_num_ex(&raw mut quot, false);
     _bc_free_num_ex(&raw mut rem, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcpowmod(
     mut execute_data: *mut zend_execute_data,
@@ -5321,7 +5321,7 @@ pub unsafe fn zif_bcpowmod(
     let mut bc_expo: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut bc_modulus: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut result: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    let mut scale: ::core::ffi::c_int = bcmath_globals.bc_precision;
+    let mut scale: ::core::ffi::c_int = (*bcmath_globals.as_ptr()).bc_precision;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 3 as uint32_t;
     let mut _max_num_args: uint32_t = 4 as ::core::ffi::c_int as uint32_t;
@@ -5494,7 +5494,7 @@ pub unsafe fn zif_bcpowmod(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 4 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -5503,7 +5503,7 @@ pub unsafe fn zif_bcpowmod(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     bc_init_num(&raw mut result);
     if php_str2num(&raw mut bc_base, base_str) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -5585,8 +5585,8 @@ pub unsafe fn zif_bcpowmod(
     _bc_free_num_ex(&raw mut bc_expo, false);
     _bc_free_num_ex(&raw mut bc_modulus, false);
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcpow(
     mut execute_data: *mut zend_execute_data,
@@ -5601,7 +5601,7 @@ pub unsafe fn zif_bcpow(
     let mut first: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut bc_exponent: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut result: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    let mut scale: ::core::ffi::c_int = bcmath_globals.bc_precision;
+    let mut scale: ::core::ffi::c_int = (*bcmath_globals.as_ptr()).bc_precision;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
     let mut _max_num_args: uint32_t = 3 as ::core::ffi::c_int as uint32_t;
@@ -5740,7 +5740,7 @@ pub unsafe fn zif_bcpow(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 3 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -5749,7 +5749,7 @@ pub unsafe fn zif_bcpow(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     bc_init_num(&raw mut result);
     if php_str2num(&raw mut first, base_str) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -5798,8 +5798,8 @@ pub unsafe fn zif_bcpow(
     _bc_free_num_ex(&raw mut first, false);
     _bc_free_num_ex(&raw mut bc_exponent, false);
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcsqrt(
     mut execute_data: *mut zend_execute_data,
@@ -5809,7 +5809,7 @@ pub unsafe fn zif_bcsqrt(
     let mut scale_param: zend_long = 0;
     let mut scale_param_is_null: bool = true;
     let mut result: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    let mut scale: ::core::ffi::c_int = bcmath_globals.bc_precision;
+    let mut scale: ::core::ffi::c_int = (*bcmath_globals.as_ptr()).bc_precision;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 1 as uint32_t;
     let mut _max_num_args: uint32_t = 2 as ::core::ffi::c_int as uint32_t;
@@ -5914,7 +5914,7 @@ pub unsafe fn zif_bcsqrt(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 2 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -5923,7 +5923,7 @@ pub unsafe fn zif_bcsqrt(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     if php_str2num(&raw mut result, left) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -5946,8 +5946,8 @@ pub unsafe fn zif_bcsqrt(
         );
     }
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bccomp(
     mut execute_data: *mut zend_execute_data,
@@ -5959,7 +5959,7 @@ pub unsafe fn zif_bccomp(
     let mut scale_param_is_null: bool = true;
     let mut first: bc_num = ::core::ptr::null_mut::<bc_struct>();
     let mut second: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    let mut scale: ::core::ffi::c_int = bcmath_globals.bc_precision;
+    let mut scale: ::core::ffi::c_int = (*bcmath_globals.as_ptr()).bc_precision;
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 2 as uint32_t;
     let mut _max_num_args: uint32_t = 3 as ::core::ffi::c_int as uint32_t;
@@ -6098,7 +6098,7 @@ pub unsafe fn zif_bccomp(
         return;
     }
     if scale_param_is_null {
-        scale = bcmath_globals.bc_precision;
+        scale = (*bcmath_globals.as_ptr()).bc_precision;
     } else if bcmath_check_scale(scale_param, 3 as uint32_t) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -6107,7 +6107,7 @@ pub unsafe fn zif_bccomp(
         scale = scale_param as ::core::ffi::c_int;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     if !bc_str2num(
         &raw mut first,
         &raw mut (*left).val as *mut ::core::ffi::c_char,
@@ -6140,8 +6140,8 @@ pub unsafe fn zif_bccomp(
     }
     _bc_free_num_ex(&raw mut first, false);
     _bc_free_num_ex(&raw mut second, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 unsafe fn bcfloor_or_bcceil(
     mut execute_data: *mut zend_execute_data,
@@ -6220,7 +6220,7 @@ unsafe fn bcfloor_or_bcceil(
         return;
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     if php_str2num(&raw mut num, numstr) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
@@ -6237,8 +6237,8 @@ unsafe fn bcfloor_or_bcceil(
     }
     _bc_free_num_ex(&raw mut num, false);
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcfloor(
     mut execute_data: *mut zend_execute_data,
@@ -6430,7 +6430,7 @@ pub unsafe fn zif_bcround(
         }
     }
     let mut bc_arena: [::core::ffi::c_char; 256] = [0; 256];
-    bcmath_globals.arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
+    (*bcmath_globals.as_ptr()).arena = &raw mut bc_arena as *mut ::core::ffi::c_char;
     bc_init_num(&raw mut result);
     if php_str2num(&raw mut num, numstr) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -6448,8 +6448,8 @@ pub unsafe fn zif_bcround(
     }
     _bc_free_num_ex(&raw mut num, false);
     _bc_free_num_ex(&raw mut result, false);
-    bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    bcmath_globals.arena_offset = 0 as size_t;
+    (*bcmath_globals.as_ptr()).arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*bcmath_globals.as_ptr()).arena_offset = 0 as size_t;
 }
 pub unsafe fn zif_bcscale(
     mut execute_data: *mut zend_execute_data,
@@ -6528,7 +6528,7 @@ pub unsafe fn zif_bcscale(
         }
         return;
     }
-    old_scale = bcmath_globals.bc_precision as zend_long;
+    old_scale = (*bcmath_globals.as_ptr()).bc_precision as zend_long;
     if !new_scale_is_null {
         if bcmath_check_scale(new_scale, 1 as uint32_t) as ::core::ffi::c_int
             == FAILURE as ::core::ffi::c_int

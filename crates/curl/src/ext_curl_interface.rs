@@ -1777,7 +1777,7 @@ use php_zend_helpers::smart_str_appendl_ex;
 
 use php_zend_helpers::smart_str_appendl;
 
-pub static mut curl_globals: zend_curl_globals = _zend_curl_globals {
+pub static curl_globals: php_zend_helpers::SyncCell<zend_curl_globals> = php_zend_helpers::SyncCell::new(_zend_curl_globals {
     persistent_curlsh: _zend_array {
         gc: _zend_refcounted_h {
             refcount: 0,
@@ -1802,7 +1802,7 @@ pub static mut curl_globals: zend_curl_globals = _zend_curl_globals {
         nNextFreeElement: 0,
         pDestructor: None,
     },
-};
+});
 unsafe fn php_curl_option_str(
     mut ch: *mut php_curl,
     mut option: zend_long,
@@ -1990,7 +1990,7 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_CURL_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_curl_globals>() as size_t,
-        globals_ptr: &raw const curl_globals as *mut zend_curl_globals
+        globals_ptr: (curl_globals.as_ptr() as *const _) as *mut zend_curl_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_curl_globals, ()>,
@@ -2347,7 +2347,7 @@ pub unsafe fn zm_startup_curl(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_curl(&raw mut curl_globals);
+        zm_globals_ctor_curl(curl_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,

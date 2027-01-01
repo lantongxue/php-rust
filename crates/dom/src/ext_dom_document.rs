@@ -1048,7 +1048,7 @@ pub unsafe fn dom_document_actual_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    if !dom_globals.suppress_warnings {
+    if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
             b"Property DOMDocument::$actualEncoding is deprecated\0" as *const u8
@@ -1441,7 +1441,7 @@ pub unsafe fn dom_document_config_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    if !dom_globals.suppress_warnings {
+    if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
             b"Property DOMDocument::$config is deprecated\0" as *const u8

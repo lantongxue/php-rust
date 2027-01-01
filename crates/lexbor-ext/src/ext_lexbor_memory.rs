@@ -31,44 +31,44 @@ pub const LXB_STATUS_ERROR: C2RustUnnamed = 1;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-static mut lexbor_memory_malloc: lexbor_memory_malloc_f = {
+static lexbor_memory_malloc: php_zend_helpers::SyncCell<lexbor_memory_malloc_f> = php_zend_helpers::SyncCell::new({
     Some(php_zend_helpers::transmute_const(malloc as *const ()))
-};
-static mut lexbor_memory_realloc: lexbor_memory_realloc_f = {
+});
+static lexbor_memory_realloc: php_zend_helpers::SyncCell<lexbor_memory_realloc_f> = php_zend_helpers::SyncCell::new({
     Some(
         php_zend_helpers::transmute_const(realloc as *const ())
            ,
     )
-};
-static mut lexbor_memory_calloc: lexbor_memory_calloc_f = {
+});
+static lexbor_memory_calloc: php_zend_helpers::SyncCell<lexbor_memory_calloc_f> = php_zend_helpers::SyncCell::new({
     Some(php_zend_helpers::transmute_const(calloc as *const ()))
-};
-static mut lexbor_memory_free: lexbor_memory_free_f = {
+});
+static lexbor_memory_free: php_zend_helpers::SyncCell<lexbor_memory_free_f> = php_zend_helpers::SyncCell::new({
     Some(php_zend_helpers::transmute_const(free as *const ()))
-};
+});
 #[no_mangle]
 pub unsafe fn lexbor_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
-    return lexbor_memory_malloc.expect("non-null function pointer")(size);
+    return (*lexbor_memory_malloc.as_ptr()).expect("non-null function pointer")(size);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_realloc(
     mut dst: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return lexbor_memory_realloc.expect("non-null function pointer")(dst, size);
+    return (*lexbor_memory_realloc.as_ptr()).expect("non-null function pointer")(dst, size);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_calloc(
     mut num: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    return lexbor_memory_calloc.expect("non-null function pointer")(num, size);
+    return (*lexbor_memory_calloc.as_ptr()).expect("non-null function pointer")(num, size);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_free(
     mut dst: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    lexbor_memory_free.expect("non-null function pointer")(dst);
+    (*lexbor_memory_free.as_ptr()).expect("non-null function pointer")(dst);
     return NULL;
 }
 pub unsafe fn lexbor_memory_setup(
@@ -82,9 +82,9 @@ pub unsafe fn lexbor_memory_setup(
     {
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
-    lexbor_memory_malloc = new_malloc;
-    lexbor_memory_realloc = new_realloc;
-    lexbor_memory_calloc = new_calloc;
-    lexbor_memory_free = new_free;
+    lexbor_memory_malloc.set(new_malloc);
+    lexbor_memory_realloc.set(new_realloc);
+    lexbor_memory_calloc.set(new_calloc);
+    lexbor_memory_free.set(new_free);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }

@@ -33,7 +33,7 @@ pub const __NFDBITS: ::core::ffi::c_int = 8 as ::core::ffi::c_int
 pub const FD_SETSIZE: ::core::ffi::c_int = __FD_SETSIZE;
 pub const __FD_SETSIZE: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 pub const EINTR: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-static mut select_module: fpm_event_module_s = {
+static select_module: php_zend_helpers::SyncCell<fpm_event_module_s> = php_zend_helpers::SyncCell::new({
     fpm_event_module_s {
         name: b"select\0" as *const u8 as *const ::core::ffi::c_char,
         support_edge_trigger: 0 as ::core::ffi::c_int,
@@ -55,10 +55,10 @@ static mut select_module: fpm_event_module_s = {
                ,
         ),
     }
-};
+});
 static mut fds: fd_set = fd_set { fds_bits: [0; 16] };
 pub fn fpm_event_select_module() -> *mut fpm_event_module_s {
-    return &raw mut select_module;
+    return select_module.as_ptr();
 }
 unsafe fn fpm_event_select_init(
     mut max: ::core::ffi::c_int,

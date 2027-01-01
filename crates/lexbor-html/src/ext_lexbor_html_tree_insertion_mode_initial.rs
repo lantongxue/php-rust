@@ -476,7 +476,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut lxb_html_tree_insertion_mode_initial_doctype_public_is: [lxb_html_tree_insertion_mode_initial_str_t; 3] = [
+static lxb_html_tree_insertion_mode_initial_doctype_public_is: php_zend_helpers::SyncCell<[lxb_html_tree_insertion_mode_initial_str_t; 3]> = php_zend_helpers::SyncCell::new([
     lxb_html_tree_insertion_mode_initial_str_t {
         data: b"-//W3O//DTD W3 HTML Strict 3.0//EN//\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -491,15 +491,15 @@ static mut lxb_html_tree_insertion_mode_initial_doctype_public_is: [lxb_html_tre
         data: b"HTML\0" as *const u8 as *const ::core::ffi::c_char,
         len: 4 as size_t,
     },
-];
-static mut lxb_html_tree_insertion_mode_initial_doctype_system_is: [lxb_html_tree_insertion_mode_initial_str_t; 1] = [
+]);
+static lxb_html_tree_insertion_mode_initial_doctype_system_is: php_zend_helpers::SyncCell<[lxb_html_tree_insertion_mode_initial_str_t; 1]> = php_zend_helpers::SyncCell::new([
     lxb_html_tree_insertion_mode_initial_str_t {
         data: b"http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd\0"
             as *const u8 as *const ::core::ffi::c_char,
         len: 58 as size_t,
     },
-];
-static mut lxb_html_tree_insertion_mode_initial_doctype_public_start: [lxb_html_tree_insertion_mode_initial_str_t; 55] = [
+]);
+static lxb_html_tree_insertion_mode_initial_doctype_public_start: php_zend_helpers::SyncCell<[lxb_html_tree_insertion_mode_initial_str_t; 55]> = php_zend_helpers::SyncCell::new([
     lxb_html_tree_insertion_mode_initial_str_t {
         data: b"+//Silmaril//dtd html Pro v0r11 19970101//\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -765,8 +765,8 @@ static mut lxb_html_tree_insertion_mode_initial_doctype_public_start: [lxb_html_
             as *const ::core::ffi::c_char,
         len: 31 as size_t,
     },
-];
-static mut lxb_html_tree_insertion_mode_initial_doctype_sys_pub_start: [lxb_html_tree_insertion_mode_initial_str_t; 2] = [
+]);
+static lxb_html_tree_insertion_mode_initial_doctype_sys_pub_start: php_zend_helpers::SyncCell<[lxb_html_tree_insertion_mode_initial_str_t; 2]> = php_zend_helpers::SyncCell::new([
     lxb_html_tree_insertion_mode_initial_str_t {
         data: b"-//W3C//DTD HTML 4.01 Frameset//\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -777,8 +777,8 @@ static mut lxb_html_tree_insertion_mode_initial_doctype_sys_pub_start: [lxb_html
             as *const ::core::ffi::c_char,
         len: 36 as size_t,
     },
-];
-static mut lxb_html_tree_insertion_mode_initial_doctype_lim_pub_start: [lxb_html_tree_insertion_mode_initial_str_t; 2] = [
+]);
+static lxb_html_tree_insertion_mode_initial_doctype_lim_pub_start: php_zend_helpers::SyncCell<[lxb_html_tree_insertion_mode_initial_str_t; 2]> = php_zend_helpers::SyncCell::new([
     lxb_html_tree_insertion_mode_initial_str_t {
         data: b"-//W3C//DTD XHTML 1.0 Frameset//\0" as *const u8
             as *const ::core::ffi::c_char,
@@ -789,7 +789,7 @@ static mut lxb_html_tree_insertion_mode_initial_doctype_lim_pub_start: [lxb_html
             as *const ::core::ffi::c_char,
         len: 36 as size_t,
     },
-];
+]);
 pub unsafe fn lxb_html_tree_insertion_mode_initial(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
@@ -975,7 +975,7 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
         ) as size_t;
     i = 0 as size_t;
     while i < size {
-        str = (&raw mut lxb_html_tree_insertion_mode_initial_doctype_public_is
+        str = (lxb_html_tree_insertion_mode_initial_doctype_public_is.as_ptr()
             as *mut lxb_html_tree_insertion_mode_initial_str_t)
             .offset(i as isize) as *mut lxb_html_tree_insertion_mode_initial_str_t;
         if (*str).len == (*doc_type).public_id.length
@@ -995,7 +995,7 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_public(
         ) as size_t;
     i = 0 as size_t;
     while i < size {
-        str = (&raw mut lxb_html_tree_insertion_mode_initial_doctype_public_start
+        str = (lxb_html_tree_insertion_mode_initial_doctype_public_start.as_ptr()
             as *mut lxb_html_tree_insertion_mode_initial_str_t)
             .offset(i as isize) as *mut lxb_html_tree_insertion_mode_initial_str_t;
         if (*str).len <= (*doc_type).public_id.length
@@ -1025,7 +1025,7 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_system(
         ) as size_t;
     let mut i: size_t = 0 as size_t;
     while i < size {
-        str = (&raw mut lxb_html_tree_insertion_mode_initial_doctype_system_is
+        str = (lxb_html_tree_insertion_mode_initial_doctype_system_is.as_ptr()
             as *mut lxb_html_tree_insertion_mode_initial_str_t)
             .offset(i as isize) as *mut lxb_html_tree_insertion_mode_initial_str_t;
         if (*str).len == (*doc_type).system_id.length
@@ -1054,7 +1054,7 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_ckeck_pubsys(
         ) as size_t;
     let mut i: size_t = 0 as size_t;
     while i < size {
-        str = (&raw mut lxb_html_tree_insertion_mode_initial_doctype_sys_pub_start
+        str = (lxb_html_tree_insertion_mode_initial_doctype_sys_pub_start.as_ptr()
             as *mut lxb_html_tree_insertion_mode_initial_str_t)
             .offset(i as isize) as *mut lxb_html_tree_insertion_mode_initial_str_t;
         if (*str).len <= (*doc_type).public_id.length
@@ -1091,7 +1091,7 @@ unsafe fn lxb_html_tree_insertion_mode_initial_doctype_check_limq(
         ) as size_t;
     let mut i: size_t = 0 as size_t;
     while i < size {
-        str = (&raw mut lxb_html_tree_insertion_mode_initial_doctype_lim_pub_start
+        str = (lxb_html_tree_insertion_mode_initial_doctype_lim_pub_start.as_ptr()
             as *mut lxb_html_tree_insertion_mode_initial_str_t)
             .offset(i as isize) as *mut lxb_html_tree_insertion_mode_initial_str_t;
         if (*str).len <= (*doc_type).public_id.length

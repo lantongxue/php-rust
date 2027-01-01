@@ -1174,7 +1174,7 @@ unsafe fn user_config_cache_entry_dtor(mut el: *mut zval) {
     free((*entry).user_config as *mut ::core::ffi::c_void);
     free(entry as *mut ::core::ffi::c_void);
 }
-static mut php_cgi_globals: php_cgi_globals_struct = _php_cgi_globals_struct {
+static php_cgi_globals: php_zend_helpers::SyncCell<php_cgi_globals_struct> = php_zend_helpers::SyncCell::new(_php_cgi_globals_struct {
     rfc2616_headers: false,
     nph: false,
     fix_pathinfo: false,
@@ -1208,7 +1208,7 @@ static mut php_cgi_globals: php_cgi_globals_struct = _php_cgi_globals_struct {
     },
     error_header: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     fpm_config: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
-};
+});
 unsafe fn module_name_cmp(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
@@ -1402,12 +1402,12 @@ unsafe fn sapi_cgi_send_headers(
     {
         return SAPI_HEADER_SENT_SUCCESSFULLY;
     }
-    if php_zend_type_core::value_is_nonzero(php_cgi_globals.nph as ::core::ffi::c_int)
+    if php_zend_type_core::value_is_nonzero((*php_cgi_globals.as_ptr()).nph as ::core::ffi::c_int)
         || sapi_globals.sapi_headers.http_response_code != 200 as ::core::ffi::c_int
     {
         let mut len: ::core::ffi::c_int = 0;
         let mut has_status: bool = false;
-        if php_zend_type_core::value_is_nonzero(php_cgi_globals.rfc2616_headers as ::core::ffi::c_int)
+        if php_zend_type_core::value_is_nonzero((*php_cgi_globals.as_ptr()).rfc2616_headers as ::core::ffi::c_int)
             && php_zend_type_core::ptr_is_present(sapi_globals.sapi_headers.http_status_line.is_null())
         {
             let mut s: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1816,7 +1816,7 @@ unsafe fn sapi_cgi_register_variables(mut track_vars_array: *mut zval) {
     >();
     php_import_environment_variables.get()
         .expect("non-null function pointer")(track_vars_array);
-    if php_cgi_globals.fix_pathinfo {
+    if (*php_cgi_globals.as_ptr()).fix_pathinfo {
         let mut script_name: *mut ::core::ffi::c_char = sapi_globals
             .request_info
             .request_uri;
@@ -1974,10 +1974,10 @@ unsafe fn sapi_cgi_log_fastcgi(
 ) {
     let mut request: *mut fcgi_request = sapi_globals.server_context
         as *mut fcgi_request;
-    if php_zend_type_core::value_is_nonzero(php_cgi_globals.fcgi_logging as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(request.is_null())
+    if php_zend_type_core::value_is_nonzero((*php_cgi_globals.as_ptr()).fcgi_logging as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(request.is_null())
         && php_zend_type_core::ptr_is_present(message.is_null()) && php_zend_type_core::value_is_positive(len)
     {
-        if php_cgi_globals.fcgi_logging_request_started {
+        if (*php_cgi_globals.as_ptr()).fcgi_logging_request_started {
             fcgi_write(
                 request,
                 FCGI_STDERR,
@@ -1985,7 +1985,7 @@ unsafe fn sapi_cgi_log_fastcgi(
                 2 as ::core::ffi::c_int,
             );
         } else {
-            php_cgi_globals.fcgi_logging_request_started = true_0 != 0;
+            (*php_cgi_globals.as_ptr()).fcgi_logging_request_started = true_0 != 0;
         }
         if fcgi_write(request, FCGI_STDERR, message, len as ::core::ffi::c_int)
             < 0 as ::core::ffi::c_int
@@ -2017,7 +2017,7 @@ unsafe fn php_cgi_ini_activate_user_config(
     >();
     let mut request_time: time_t = sapi_get_request_time() as time_t;
     let mut entry: *mut user_config_cache_entry = zend_hash_str_find_ptr(
-        &raw mut php_cgi_globals.user_config_cache,
+        &raw mut (*php_cgi_globals.as_ptr()).user_config_cache,
         path,
         path_len as size_t,
     ) as *mut user_config_cache_entry;
@@ -2238,7 +2238,7 @@ unsafe fn php_cgi_ini_activate_user_config(
             true,
         );
         zend_hash_str_update_ptr(
-            &raw mut php_cgi_globals.user_config_cache,
+            &raw mut (*php_cgi_globals.as_ptr()).user_config_cache,
             path,
             path_len as size_t,
             entry as *mut ::core::ffi::c_void,
@@ -3128,10 +3128,10 @@ unsafe fn init_request_info() {
                 *p_0 = 0 as ::core::ffi::c_char;
             }
         }
-        if php_zend_type_core::value_is_nonzero(apache_was_here) && !php_cgi_globals.fcgi_script_path_encoded {
+        if php_zend_type_core::value_is_nonzero(apache_was_here) && !(*php_cgi_globals.as_ptr()).fcgi_script_path_encoded {
             php_raw_url_decode(env_script_filename, strlen(env_script_filename));
         }
-        if php_cgi_globals.fix_pathinfo {
+        if (*php_cgi_globals.as_ptr()).fix_pathinfo {
             let mut st: stat = stat {
                 st_dev: 0,
                 st_ino: 0,
@@ -3484,7 +3484,7 @@ unsafe fn init_request_info() {
                             } else if php_zend_type_core::value_is_nonzero(apache_was_here) && php_zend_type_core::ptr_is_present(env_script_name.is_null())
                             {
                                 let mut decoded_path_info_len: size_t = 0 as size_t;
-                                if php_cgi_globals.fcgi_script_path_encoded
+                                if (*php_cgi_globals.as_ptr()).fcgi_script_path_encoded
                                     as ::core::ffi::c_int != 0
                                     && !strchr(path_info, '%' as i32).is_null()
                                 {
@@ -4775,7 +4775,7 @@ unsafe fn init_request_info() {
             } else {
                 sapi_globals.request_info.request_uri = env_script_name;
             }
-            if !php_cgi_globals.discard_path && php_zend_type_core::ptr_is_present(env_path_translated.is_null()) {
+            if !(*php_cgi_globals.as_ptr()).discard_path && php_zend_type_core::ptr_is_present(env_path_translated.is_null()) {
                 script_path_translated = env_path_translated;
             }
         }
@@ -5073,7 +5073,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
+            mh_arg2: php_cgi_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -5095,7 +5095,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_
                    ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
+            mh_arg2: php_cgi_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -5117,7 +5117,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_
                    ,
             ),
             mh_arg1: 2 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
+            mh_arg2: php_cgi_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -5137,7 +5137,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_
                    ,
             ),
             mh_arg1: 3 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
+            mh_arg2: php_cgi_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -5158,7 +5158,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_
                    ,
             ),
             mh_arg1: 4 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
+            mh_arg2: php_cgi_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -5178,7 +5178,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_
                    ,
             ),
             mh_arg1: 5 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
+            mh_arg2: php_cgi_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -5198,7 +5198,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
+            mh_arg2: php_cgi_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -5215,7 +5215,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 9]> = php_
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut php_cgi_globals as *mut ::core::ffi::c_void,
+            mh_arg2: php_cgi_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: ::core::ptr::null::<::core::ffi::c_char>(),
             displayer: None,
@@ -5261,7 +5261,7 @@ unsafe fn zm_startup_cgi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    php_cgi_globals_ctor(&raw mut php_cgi_globals);
+    php_cgi_globals_ctor(php_cgi_globals.as_ptr());
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
         module_number,
@@ -5273,7 +5273,7 @@ unsafe fn zm_shutdown_cgi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    zend_hash_destroy(&raw mut php_cgi_globals.user_config_cache);
+    zend_hash_destroy(&raw mut (*php_cgi_globals.as_ptr()).user_config_cache);
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
@@ -5671,7 +5671,7 @@ unsafe fn main_0(
                     if php_zend_type_core::ptr_is_present(fpm_config.is_null()) {
                         fpm_config
                     } else {
-                        php_cgi_globals.fpm_config
+                        (*php_cgi_globals.as_ptr()).fpm_config
                     },
                     fpm_prefix,
                     fpm_pid,
@@ -5781,7 +5781,7 @@ unsafe fn main_0(
                             request_body_fd.set(-(1 as ::core::ffi::c_int));
                             sapi_globals.server_context = request
                                 as *mut ::core::ffi::c_void;
-                            php_cgi_globals.fcgi_logging_request_started = false_0 != 0;
+                            (*php_cgi_globals.as_ptr()).fcgi_logging_request_started = false_0 != 0;
                             init_request_info();
                             fpm_request_info();
                             if (php_request_startup() as ::core::ffi::c_int
@@ -5909,8 +5909,8 @@ unsafe fn main_0(
                                 == 255 as ::core::ffi::c_int) as ::core::ffi::c_int
                                 as ::core::ffi::c_long != 0
                             {
-                                if php_zend_type_core::ptr_is_present(php_cgi_globals.error_header.is_null())
-                                    && php_zend_type_core::value_is_nonzero(*php_cgi_globals.error_header as ::core::ffi::c_int)
+                                if php_zend_type_core::ptr_is_present((*php_cgi_globals.as_ptr()).error_header.is_null())
+                                    && php_zend_type_core::value_is_nonzero(*(*php_cgi_globals.as_ptr()).error_header as ::core::ffi::c_int)
                                     && php_zend_type_core::value_is_zero(sapi_globals.headers_sent)
                                 {
                                     let mut ctr: sapi_header_line = sapi_header_line {
@@ -5920,8 +5920,8 @@ unsafe fn main_0(
                                             response_code: 0,
                                         },
                                     };
-                                    ctr.line = php_cgi_globals.error_header;
-                                    ctr.line_len = strlen(php_cgi_globals.error_header);
+                                    ctr.line = (*php_cgi_globals.as_ptr()).error_header;
+                                    ctr.line_len = strlen((*php_cgi_globals.as_ptr()).error_header);
                                     sapi_header_op(
                                         SAPI_HEADER_REPLACE,
                                         &raw mut ctr as *mut ::core::ffi::c_void,

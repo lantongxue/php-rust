@@ -2284,9 +2284,9 @@ static default_doc_props: php_zend_helpers::SyncStatic<libxml_doc_props> = php_z
     stricterror: true_0 != 0,
     recover: false_0 != 0,
 });
-pub static mut dom_globals: zend_dom_globals = _zend_dom_globals {
+pub static dom_globals: php_zend_helpers::SyncCell<zend_dom_globals> = php_zend_helpers::SyncCell::new(_zend_dom_globals {
     suppress_warnings: false,
-};
+});
 pub unsafe fn zm_globals_ctor_dom(mut dom_globals_0: *mut zend_dom_globals) {
     (*dom_globals_0).suppress_warnings = false_0 != 0;
 }
@@ -2916,7 +2916,7 @@ unsafe fn dom_get_debug_info_helper(
     if php_zend_type_core::ptr_is_absent(prop_handlers.is_null()) {
         return debug_info;
     }
-    dom_globals.suppress_warnings = true_0 != 0;
+    (*dom_globals.as_ptr()).suppress_warnings = true_0 != 0;
     object_str = zend_string_init(
         b"(object value omitted)\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"(object value omitted)\0" as *const u8 as *const ::core::ffi::c_char),
@@ -2970,7 +2970,7 @@ unsafe fn dom_get_debug_info_helper(
         _p = _p.offset(1);
     }
     zend_string_release_ex(object_str as *mut zend_string, false_0 != 0);
-    dom_globals.suppress_warnings = false_0 != 0;
+    (*dom_globals.as_ptr()).suppress_warnings = false_0 != 0;
     return debug_info;
 }
 unsafe fn dom_get_debug_info(
@@ -3295,7 +3295,7 @@ pub static mut dom_module_entry: zend_module_entry = unsafe {
         ),
         version: DOM_API_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_dom_globals>() as size_t,
-        globals_ptr: &raw const dom_globals as *mut zend_dom_globals
+        globals_ptr: (dom_globals.as_ptr() as *const _) as *mut zend_dom_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_dom_globals, ()>,

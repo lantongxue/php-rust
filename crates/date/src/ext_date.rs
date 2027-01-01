@@ -1055,14 +1055,13 @@ pub const PHP_DATE_TIMEZONE_GROUP_ALL_W_BC: ::core::ffi::c_int = 0xfff as ::core
 pub const PHP_DATE_TIMEZONE_PER_COUNTRY: ::core::ffi::c_int = 0x1000 as ::core::ffi::c_int;
 
 
-pub static mut date_globals: zend_date_globals = _zend_date_globals {
+pub static date_globals: php_zend_helpers::SyncCell<zend_date_globals> = php_zend_helpers::SyncCell::new(_zend_date_globals {
     default_timezone: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     timezone: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     tzcache: ::core::ptr::null::<HashTable>() as *mut HashTable,
     last_errors: ::core::ptr::null::<timelib_error_container>() as *mut timelib_error_container,
-};
-pub static mut php_date_global_timezone_db: *mut timelib_tzdb =
-    ::core::ptr::null::<timelib_tzdb>() as *mut timelib_tzdb;
+});
+pub static php_date_global_timezone_db: php_zend_helpers::SyncCell<*mut timelib_tzdb> = php_zend_helpers::SyncCell::new(::core::ptr::null::<timelib_tzdb>() as *mut timelib_tzdb);
 pub static php_date_global_timezone_db_enabled: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(0);
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
@@ -1072,7 +1071,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 6]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut date_globals as *mut ::core::ffi::c_void,
+            mh_arg2: date_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"UTC\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1401,7 +1400,7 @@ pub static mut date_module_entry: zend_module_entry = unsafe {
         info_func: Some(zm_info_date),
         version: PHP_DATE_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_date_globals>() as size_t,
-        globals_ptr: &raw const date_globals as *mut zend_date_globals as *mut ::core::ffi::c_void,
+        globals_ptr: (date_globals.as_ptr() as *const _) as *mut zend_date_globals as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_date_globals, ()>,
             php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
@@ -1433,107 +1432,107 @@ pub unsafe fn zm_activate_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(date_globals.timezone.is_null()) {
-        _efree(date_globals.timezone as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).timezone.is_null()) {
+        _efree((*date_globals.as_ptr()).timezone as *mut ::core::ffi::c_void);
     }
-    date_globals.timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
-    date_globals.tzcache = ::core::ptr::null_mut::<HashTable>();
-    date_globals.last_errors = ::core::ptr::null_mut::<timelib_error_container>();
+    (*date_globals.as_ptr()).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*date_globals.as_ptr()).tzcache = ::core::ptr::null_mut::<HashTable>();
+    (*date_globals.as_ptr()).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
     return SUCCESS;
 }
 pub unsafe fn zm_deactivate_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if php_zend_type_core::ptr_is_present(date_globals.timezone.is_null()) {
-        _efree(date_globals.timezone as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).timezone.is_null()) {
+        _efree((*date_globals.as_ptr()).timezone as *mut ::core::ffi::c_void);
     }
-    date_globals.timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*date_globals.as_ptr()).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     return SUCCESS;
 }
 pub unsafe fn zm_post_zend_deactivate_date() -> zend_result {
-    if php_zend_type_core::ptr_is_present(date_globals.tzcache.is_null()) {
-        zend_hash_destroy(date_globals.tzcache);
+    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).tzcache.is_null()) {
+        zend_hash_destroy((*date_globals.as_ptr()).tzcache);
         if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
-                _efree_8(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_8((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
-                _efree_16(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_16((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 24 as usize {
-                _efree_24(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_24((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 32 as usize {
-                _efree_32(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_32((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 40 as usize {
-                _efree_40(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_40((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 48 as usize {
-                _efree_48(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_48((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 56 as usize {
-                _efree_56(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_56((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 64 as usize {
-                _efree_64(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_64((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 80 as usize {
-                _efree_80(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_80((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 96 as usize {
-                _efree_96(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_96((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 112 as usize {
-                _efree_112(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_112((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 128 as usize {
-                _efree_128(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_128((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 160 as usize {
-                _efree_160(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_160((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 192 as usize {
-                _efree_192(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_192((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 224 as usize {
-                _efree_224(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_224((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 256 as usize {
-                _efree_256(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_256((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 320 as usize {
-                _efree_320(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_320((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 384 as usize {
-                _efree_384(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_384((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 448 as usize {
-                _efree_448(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_448((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 512 as usize {
-                _efree_512(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_512((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 640 as usize {
-                _efree_640(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_640((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 768 as usize {
-                _efree_768(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_768((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 896 as usize {
-                _efree_896(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_896((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1024 as usize {
-                _efree_1024(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_1024((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1280 as usize {
-                _efree_1280(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_1280((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1536 as usize {
-                _efree_1536(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_1536((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 1792 as usize {
-                _efree_1792(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_1792((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 2048 as usize {
-                _efree_2048(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_2048((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 2560 as usize {
-                _efree_2560(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_2560((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= 3072 as usize {
-                _efree_3072(date_globals.tzcache as *mut ::core::ffi::c_void);
+                _efree_3072((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
             } else if ::core::mem::size_of::<HashTable>() as usize <= ZEND_MM_MAX_LARGE_SIZE {
                 _efree_large(
-                    date_globals.tzcache as *mut ::core::ffi::c_void,
+                    (*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void,
                     ::core::mem::size_of::<HashTable>() as size_t,
                 );
             } else {
                 _efree_huge(
-                    date_globals.tzcache as *mut ::core::ffi::c_void,
+                    (*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void,
                     ::core::mem::size_of::<HashTable>() as size_t,
                 );
             }
         } else {
-            _efree(date_globals.tzcache as *mut ::core::ffi::c_void);
+            _efree((*date_globals.as_ptr()).tzcache as *mut ::core::ffi::c_void);
         }
-        date_globals.tzcache = ::core::ptr::null_mut::<HashTable>();
+        (*date_globals.as_ptr()).tzcache = ::core::ptr::null_mut::<HashTable>();
     }
-    if php_zend_type_core::ptr_is_present(date_globals.last_errors.is_null()) {
-        timelib_error_container_dtor(date_globals.last_errors);
-        date_globals.last_errors = ::core::ptr::null_mut::<timelib_error_container>();
+    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).last_errors.is_null()) {
+        timelib_error_container_dtor((*date_globals.as_ptr()).last_errors);
+        (*date_globals.as_ptr()).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
     }
     return SUCCESS;
 }
@@ -1541,7 +1540,7 @@ pub unsafe fn zm_startup_date(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    php_date_global_timezone_db = ::core::ptr::null_mut::<timelib_tzdb>();
+    php_date_global_timezone_db.set(::core::ptr::null_mut::<timelib_tzdb>());
     php_date_global_timezone_db_enabled.set(0 as ::core::ffi::c_int);
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
@@ -1550,7 +1549,7 @@ pub unsafe fn zm_startup_date(
     );
     date_register_classes();
     register_php_date_symbols(module_number);
-    date_globals.last_errors = ::core::ptr::null_mut::<timelib_error_container>();
+    (*date_globals.as_ptr()).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
     return SUCCESS;
 }
 pub unsafe fn zm_shutdown_date(
@@ -1558,15 +1557,15 @@ pub unsafe fn zm_shutdown_date(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
-    if php_zend_type_core::ptr_is_present(date_globals.last_errors.is_null()) {
-        timelib_error_container_dtor(date_globals.last_errors);
+    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).last_errors.is_null()) {
+        timelib_error_container_dtor((*date_globals.as_ptr()).last_errors);
     }
-    date_globals.default_timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    (*date_globals.as_ptr()).default_timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     return SUCCESS;
 }
 pub unsafe fn zm_info_date(mut zend_module: *mut zend_module_entry) {
-    let mut tzdb: *const timelib_tzdb = if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-        php_date_global_timezone_db as *const timelib_tzdb
+    let mut tzdb: *const timelib_tzdb = if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+        php_date_global_timezone_db.get() as *const timelib_tzdb
     } else {
         timelib_builtin_db()
     };
@@ -1609,8 +1608,8 @@ unsafe fn php_date_parse_tzfile(
 ) -> *mut timelib_tzinfo {
     let mut tzi: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
     let mut dummy_error_code: ::core::ffi::c_int = 0;
-    if php_zend_type_core::ptr_is_absent(date_globals.tzcache.is_null()) {
-        date_globals.tzcache = (if false {
+    if php_zend_type_core::ptr_is_absent((*date_globals.as_ptr()).tzcache.is_null()) {
+        (*date_globals.as_ptr()).tzcache = (if false {
             if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
                 _emalloc_8()
             } else if ::core::mem::size_of::<HashTable>() as usize <= 16 as usize {
@@ -1680,13 +1679,13 @@ unsafe fn php_date_parse_tzfile(
             _emalloc(::core::mem::size_of::<HashTable>() as size_t)
         }) as *mut HashTable;
         _zend_hash_init(
-            date_globals.tzcache,
+            (*date_globals.as_ptr()).tzcache,
             4 as uint32_t,
             Some(_php_date_tzinfo_dtor),
             false,
         );
     }
-    tzi = zend_hash_str_find_ptr(date_globals.tzcache, formal_tzname, strlen(formal_tzname))
+    tzi = zend_hash_str_find_ptr((*date_globals.as_ptr()).tzcache, formal_tzname, strlen(formal_tzname))
         as *mut timelib_tzinfo;
     if php_zend_type_core::ptr_is_present(tzi.is_null()) {
         return tzi;
@@ -1694,7 +1693,7 @@ unsafe fn php_date_parse_tzfile(
     tzi = timelib_parse_tzfile(formal_tzname, tzdb, &raw mut dummy_error_code);
     if php_zend_type_core::ptr_is_present(tzi.is_null()) {
         zend_hash_str_add_ptr(
-            date_globals.tzcache,
+            (*date_globals.as_ptr()).tzcache,
             formal_tzname,
             strlen(formal_tzname),
             tzi as *mut ::core::ffi::c_void,
@@ -1720,8 +1719,8 @@ unsafe fn OnUpdate_date_timezone(
     if php_zend_type_core::ptr_is_present(new_value.is_null())
         && timelib_timezone_id_is_valid(
             &raw mut (*new_value).val as *mut ::core::ffi::c_char,
-            (if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-                php_date_global_timezone_db as *const timelib_tzdb
+            (if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+                php_date_global_timezone_db.get() as *const timelib_tzdb
             } else {
                 timelib_builtin_db()
             }),
@@ -1733,8 +1732,8 @@ unsafe fn OnUpdate_date_timezone(
             b"Invalid date.timezone value '%s', using '%s' instead\0" as *const u8
                 as *const ::core::ffi::c_char,
             &raw mut (*new_value).val as *mut ::core::ffi::c_char,
-            if php_zend_type_core::ptr_is_present(date_globals.default_timezone.is_null()) {
-                date_globals.default_timezone as *const ::core::ffi::c_char
+            if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).default_timezone.is_null()) {
+                (*date_globals.as_ptr()).default_timezone as *const ::core::ffi::c_char
             } else {
                 b"UTC\0" as *const u8 as *const ::core::ffi::c_char
             },
@@ -1749,10 +1748,10 @@ unsafe fn OnUpdate_date_timezone(
     return SUCCESS as ::core::ffi::c_int;
 }
 unsafe fn guess_timezone(mut tzdb: *const timelib_tzdb) -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present(date_globals.timezone.is_null()) && strlen(date_globals.timezone) > 0 as size_t {
-        return date_globals.timezone;
+    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).timezone.is_null()) && strlen((*date_globals.as_ptr()).timezone) > 0 as size_t {
+        return (*date_globals.as_ptr()).timezone;
     }
-    if php_zend_type_core::ptr_is_absent(date_globals.default_timezone.is_null()) {
+    if php_zend_type_core::ptr_is_absent((*date_globals.as_ptr()).default_timezone.is_null()) {
         let mut ztz: *mut zval = ::core::ptr::null_mut::<zval>();
         ztz = cfg_get_entry(
             b"date.timezone\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1768,8 +1767,8 @@ unsafe fn guess_timezone(mut tzdb: *const timelib_tzdb) -> *const ::core::ffi::c
         {
             return &raw mut (*(*ztz).value.str_0).val as *mut ::core::ffi::c_char;
         }
-    } else if *date_globals.default_timezone != 0 {
-        return date_globals.default_timezone;
+    } else if *(*date_globals.as_ptr()).default_timezone != 0 {
+        return (*date_globals.as_ptr()).default_timezone;
     }
     return b"UTC\0" as *const u8 as *const ::core::ffi::c_char;
 }
@@ -1777,15 +1776,15 @@ unsafe fn guess_timezone(mut tzdb: *const timelib_tzdb) -> *const ::core::ffi::c
 pub unsafe extern "C" fn get_timezone_info() -> *mut timelib_tzinfo {
     let mut tzi: *mut timelib_tzinfo = ::core::ptr::null_mut::<timelib_tzinfo>();
     let mut tz: *const ::core::ffi::c_char =
-        guess_timezone(if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        guess_timezone(if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         });
     tzi = php_date_parse_tzfile(
         tz,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         },
@@ -3311,8 +3310,8 @@ pub unsafe fn zif_strtotime(
         &raw mut (*times).val as *mut ::core::ffi::c_char,
         (*times).len,
         &raw mut error,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         },
@@ -5711,15 +5710,15 @@ pub unsafe fn php_date_instantiate(
     return object;
 }
 unsafe fn update_errors_warnings(mut last_errors: *mut *mut timelib_error_container) {
-    if php_zend_type_core::ptr_is_present(date_globals.last_errors.is_null()) {
-        timelib_error_container_dtor(date_globals.last_errors);
-        date_globals.last_errors = ::core::ptr::null_mut::<timelib_error_container>();
+    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).last_errors.is_null()) {
+        timelib_error_container_dtor((*date_globals.as_ptr()).last_errors);
+        (*date_globals.as_ptr()).last_errors = ::core::ptr::null_mut::<timelib_error_container>();
     }
     if php_zend_type_core::ptr_is_absent(last_errors.is_null()) || php_zend_type_core::ptr_is_absent((*last_errors).is_null()) {
         return;
     }
     if (**last_errors).warning_count != 0 || (**last_errors).error_count != 0 {
-        date_globals.last_errors = *last_errors;
+        (*date_globals.as_ptr()).last_errors = *last_errors;
         return;
     }
     timelib_error_container_dtor(*last_errors);
@@ -5773,8 +5772,8 @@ pub unsafe fn php_date_initialize(
             time_str,
             time_str_len,
             &raw mut err,
-            if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-                php_date_global_timezone_db as *const timelib_tzdb
+            if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+                php_date_global_timezone_db.get() as *const timelib_tzdb
             } else {
                 timelib_builtin_db()
             },
@@ -5793,8 +5792,8 @@ pub unsafe fn php_date_initialize(
             time_str,
             time_str_len,
             &raw mut err,
-            if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-                php_date_global_timezone_db as *const timelib_tzdb
+            if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+                php_date_global_timezone_db.get() as *const timelib_tzdb
             } else {
                 timelib_builtin_db()
             },
@@ -7542,8 +7541,8 @@ unsafe fn php_date_initialize_from_hash(
             let mut tzobj: *mut php_timezone_obj = ::core::ptr::null_mut::<php_timezone_obj>();
             tzi = php_date_parse_tzfile(
                 &raw mut (*(*z_timezone).value.str_0).val as *mut ::core::ffi::c_char,
-                if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-                    php_date_global_timezone_db as *const timelib_tzdb
+                if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+                    php_date_global_timezone_db.get() as *const timelib_tzdb
                 } else {
                     timelib_builtin_db()
                 },
@@ -8179,7 +8178,7 @@ pub unsafe fn zif_date_get_last_errors(
         zend_wrong_parameters_none_error();
         return;
     }
-    if php_zend_type_core::ptr_is_present(date_globals.last_errors.is_null()) {
+    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).last_errors.is_null()) {
         let mut __arr: *mut zend_array = if false {
             if 0 as ::core::ffi::c_int as uint32_t <= 8 as uint32_t {
                 _zend_new_array_0() as *mut zend_array
@@ -8192,7 +8191,7 @@ pub unsafe fn zif_date_get_last_errors(
         let mut __z: *mut zval = return_value;
         (*__z).value.arr = __arr as *mut zend_array;
         (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
-        zval_from_error_container(return_value, date_globals.last_errors);
+        zval_from_error_container(return_value, (*date_globals.as_ptr()).last_errors);
     } else {
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -8551,8 +8550,8 @@ pub unsafe fn zif_date_parse(
         &raw mut (*date).val as *mut ::core::ffi::c_char,
         (*date).len,
         &raw mut error,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         },
@@ -8674,8 +8673,8 @@ pub unsafe fn zif_date_parse_from_format(
         &raw mut (*date).val as *mut ::core::ffi::c_char,
         (*date).len,
         &raw mut error,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         },
@@ -8748,8 +8747,8 @@ unsafe fn php_date_modify(
         modify,
         modify_len,
         &raw mut err,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         },
@@ -10857,8 +10856,8 @@ unsafe fn timezone_initialize(
         &raw mut dst,
         &raw mut dummy_t,
         &raw mut not_found,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         },
@@ -12738,8 +12737,8 @@ unsafe fn php_date_interval_initialize_from_hash(
             &raw mut (*(*date_str).value.str_0).val as *mut ::core::ffi::c_char,
             (*(*date_str).value.str_0).len,
             &raw mut err,
-            if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-                php_date_global_timezone_db as *const timelib_tzdb
+            if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+                php_date_global_timezone_db.get() as *const timelib_tzdb
             } else {
                 timelib_builtin_db()
             },
@@ -13410,8 +13409,8 @@ pub unsafe fn zif_date_interval_create_from_date_string(
         &raw mut (*time_str).val as *mut ::core::ffi::c_char,
         (*time_str).len,
         &raw mut err,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         },
@@ -13538,8 +13537,8 @@ pub unsafe fn zim_DateInterval_createFromDateString(
         &raw mut (*time_str).val as *mut ::core::ffi::c_char,
         (*time_str).len,
         &raw mut err,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         },
@@ -14637,8 +14636,8 @@ pub unsafe fn zif_timezone_identifiers_list(
         );
         return;
     }
-    tzdb = if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-        php_date_global_timezone_db as *const timelib_tzdb
+    tzdb = if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+        php_date_global_timezone_db.get() as *const timelib_tzdb
     } else {
         timelib_builtin_db()
     };
@@ -14700,8 +14699,8 @@ pub unsafe fn zif_timezone_version_get(
         zend_wrong_parameters_none_error();
         return;
     }
-    tzdb = if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-        php_date_global_timezone_db as *const timelib_tzdb
+    tzdb = if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+        php_date_global_timezone_db.get() as *const timelib_tzdb
     } else {
         timelib_builtin_db()
     };
@@ -14898,8 +14897,8 @@ pub unsafe fn zif_date_default_timezone_set(
     }
     if timelib_timezone_id_is_valid(
         zone,
-        if php_zend_type_core::ptr_is_present(php_date_global_timezone_db.is_null()) {
-            php_date_global_timezone_db as *const timelib_tzdb
+        if php_zend_type_core::ptr_is_present((*php_date_global_timezone_db.as_ptr()).is_null()) {
+            php_date_global_timezone_db.get() as *const timelib_tzdb
         } else {
             timelib_builtin_db()
         },
@@ -14914,11 +14913,11 @@ pub unsafe fn zif_date_default_timezone_set(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::ptr_is_present(date_globals.timezone.is_null()) {
-        _efree(date_globals.timezone as *mut ::core::ffi::c_void);
-        date_globals.timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
+    if php_zend_type_core::ptr_is_present((*date_globals.as_ptr()).timezone.is_null()) {
+        _efree((*date_globals.as_ptr()).timezone as *mut ::core::ffi::c_void);
+        (*date_globals.as_ptr()).timezone = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
-    date_globals.timezone = _estrndup(zone, zone_len);
+    (*date_globals.as_ptr()).timezone = _estrndup(zone, zone_len);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 pub unsafe fn zif_date_default_timezone_get(

@@ -62,19 +62,19 @@ pub const PTHREAD_PROCESS_SHARED: C2RustUnnamed_10 = 1;
 
 pub type apc_lock_t = pthread_rwlock_t;
 static apc_lock_ready: php_zend_helpers::SyncCell<zend_bool> = php_zend_helpers::SyncCell::new(false);
-static mut apc_lock_attr: pthread_rwlockattr_t = pthread_rwlockattr_t {
+static apc_lock_attr: php_zend_helpers::SyncCell<pthread_rwlockattr_t> = php_zend_helpers::SyncCell::new(pthread_rwlockattr_t {
     __size: [0; 8],
-};
+});
 pub unsafe fn apc_lock_init() -> zend_bool {
     if apc_lock_ready.get() {
         return true;
     }
     apc_lock_ready.set(true);
-    if pthread_rwlockattr_init(&raw mut apc_lock_attr) != SUCCESS as ::core::ffi::c_int {
+    if pthread_rwlockattr_init(apc_lock_attr.as_ptr()) != SUCCESS as ::core::ffi::c_int {
         return false;
     }
     if pthread_rwlockattr_setpshared(
-        &raw mut apc_lock_attr,
+        apc_lock_attr.as_ptr(),
         PTHREAD_PROCESS_SHARED as ::core::ffi::c_int,
     ) != SUCCESS as ::core::ffi::c_int
     {
@@ -87,10 +87,10 @@ pub unsafe fn apc_lock_cleanup() {
         return;
     }
     apc_lock_ready.set(false);
-    pthread_rwlockattr_destroy(&raw mut apc_lock_attr);
+    pthread_rwlockattr_destroy(apc_lock_attr.as_ptr());
 }
 pub unsafe fn apc_lock_create(mut lock: *mut apc_lock_t) -> zend_bool {
-    return pthread_rwlock_init(lock as *mut pthread_rwlock_t, &raw mut apc_lock_attr)
+    return pthread_rwlock_init(lock as *mut pthread_rwlock_t, apc_lock_attr.as_ptr())
         == SUCCESS as ::core::ffi::c_int;
 }
 #[inline]
@@ -113,13 +113,13 @@ pub unsafe fn apc_lock_runlock(mut lock: *mut apc_lock_t) -> zend_bool {
 }
 
 pub unsafe fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
-    zend_signal_globals.depth += 1;
+    (*zend_signal_globals.as_ptr()).depth += 1;
     if apc_lock_wlock_impl(lock) {
         return true;
     }
-    let fresh1 = zend_signal_globals.depth;
-    zend_signal_globals.depth = zend_signal_globals.depth - 1;
-    if fresh1 == zend_signal_globals.blocked {
+    let fresh1 = (*zend_signal_globals.as_ptr()).depth;
+    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+    if fresh1 == (*zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
     php_error_docref(
@@ -130,13 +130,13 @@ pub unsafe fn apc_lock_wlock(mut lock: *mut apc_lock_t) -> zend_bool {
     return false;
 }
 pub unsafe fn apc_lock_rlock(mut lock: *mut apc_lock_t) -> zend_bool {
-    zend_signal_globals.depth += 1;
+    (*zend_signal_globals.as_ptr()).depth += 1;
     if apc_lock_rlock_impl(lock) {
         return true;
     }
-    let fresh0 = zend_signal_globals.depth;
-    zend_signal_globals.depth = zend_signal_globals.depth - 1;
-    if fresh0 == zend_signal_globals.blocked {
+    let fresh0 = (*zend_signal_globals.as_ptr()).depth;
+    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+    if fresh0 == (*zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
     php_error_docref(

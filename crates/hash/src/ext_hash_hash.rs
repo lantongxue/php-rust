@@ -1269,7 +1269,7 @@ unsafe fn php_hash_do_hash(
             b"rb\0" as *const u8 as *const ::core::ffi::c_char,
             0x8 as ::core::ffi::c_int,
             ::core::ptr::null_mut::<*mut zend_string>(),
-            file_globals.default_context,
+            (*file_globals.as_ptr()).default_context,
         );
         if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -1853,7 +1853,7 @@ unsafe fn php_hash_do_hash_hmac(
             b"rb\0" as *const u8 as *const ::core::ffi::c_char,
             0x8 as ::core::ffi::c_int,
             ::core::ptr::null_mut::<*mut zend_string>(),
-            file_globals.default_context,
+            (*file_globals.as_ptr()).default_context,
         );
         if php_zend_type_core::ptr_is_absent(stream.is_null()) {
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -2532,11 +2532,11 @@ pub unsafe fn zif_hash_update_file(
     } else {
         (if false {
             ::core::ptr::null_mut::<php_stream_context>()
-        } else if php_zend_type_core::ptr_is_present(file_globals.default_context.is_null()) {
-            file_globals.default_context
+        } else if php_zend_type_core::ptr_is_present((*file_globals.as_ptr()).default_context.is_null()) {
+            (*file_globals.as_ptr()).default_context
         } else {
-            file_globals.default_context = php_stream_context_alloc();
-            file_globals.default_context
+            (*file_globals.as_ptr()).default_context = php_stream_context_alloc();
+            (*file_globals.as_ptr()).default_context
         }) as *mut ::core::ffi::c_void
     }) as *mut php_stream_context;
     stream = _php_stream_open_wrapper_ex(

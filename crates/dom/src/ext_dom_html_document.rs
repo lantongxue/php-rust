@@ -2774,7 +2774,7 @@ pub unsafe fn zim_Dom_HTMLDocument_createFromFile(
                                             as *const xmlChar,
                                     );
                                 }
-                                if (*stream).wrapper == &raw mut php_plain_files_wrapper
+                                if (*stream).wrapper == php_plain_files_wrapper.as_ptr()
                                     && php_zend_type_core::ptr_is_present(opened_path.is_null())
                                 {
                                     let mut converted: *mut xmlChar = xmlPathToURI(

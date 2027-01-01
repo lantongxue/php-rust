@@ -215,7 +215,7 @@ unsafe fn lxb_html_tree_active_formatting_remove(
 ) {
     lexbor_array_delete((*tree).active_formatting, idx, 1 as size_t);
 }
-static mut lxb_html_tree_active_formatting_marker_static: lxb_html_element_t = lxb_html_element {
+static lxb_html_tree_active_formatting_marker_static: php_zend_helpers::SyncCell<lxb_html_element_t> = php_zend_helpers::SyncCell::new(lxb_html_element {
     element: lxb_dom_element {
         node: lxb_dom_node {
             event_target: lxb_dom_event_target {
@@ -247,14 +247,14 @@ static mut lxb_html_tree_active_formatting_marker_static: lxb_html_element_t = l
         list: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
         custom_state: LXB_DOM_ELEMENT_CUSTOM_STATE_UNDEFINED,
     },
-};
+});
 static lxb_html_tree_active_formatting_marker_node_static: php_zend_helpers::SyncStatic<*mut lxb_dom_node_t> = php_zend_helpers::SyncStatic({
-    &raw const lxb_html_tree_active_formatting_marker_static as *mut lxb_html_element_t
+    (lxb_html_tree_active_formatting_marker_static.as_ptr() as *const _) as *mut lxb_html_element_t
         as *mut lxb_dom_node_t
 });
 #[no_mangle]
 pub extern "C" fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_element_t {
-    return &raw mut lxb_html_tree_active_formatting_marker_static;
+    return lxb_html_tree_active_formatting_marker_static.as_ptr();
 }
 #[no_mangle]
 pub unsafe fn lxb_html_tree_active_formatting_up_to_last_marker(
@@ -266,7 +266,7 @@ pub unsafe fn lxb_html_tree_active_formatting_up_to_last_marker(
             .length
             .wrapping_sub(1);
         if *list.offset((*(*tree).active_formatting).length as isize)
-            == &raw mut lxb_html_tree_active_formatting_marker_static
+            == lxb_html_tree_active_formatting_marker_static.as_ptr()
                 as *mut ::core::ffi::c_void
         {
             break;
@@ -337,7 +337,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_reconstruct_elements(
     let mut list: *mut *mut ::core::ffi::c_void = (*af).list;
     let mut af_idx: size_t = (*af).length.wrapping_sub(1 as size_t);
     if *list.offset(af_idx as isize)
-        == &raw mut lxb_html_tree_active_formatting_marker_static
+        == lxb_html_tree_active_formatting_marker_static.as_ptr()
             as *mut ::core::ffi::c_void
         || lxb_html_tree_open_elements_find_by_node_reverse(
             tree,
@@ -350,7 +350,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_reconstruct_elements(
     while php_zend_type_core::value_is_nonzero(af_idx) {
         af_idx = af_idx.wrapping_sub(1);
         if !(*list.offset(af_idx as isize)
-            == &raw mut lxb_html_tree_active_formatting_marker_static
+            == lxb_html_tree_active_formatting_marker_static.as_ptr()
                 as *mut ::core::ffi::c_void
             || lxb_html_tree_open_elements_find_by_node_reverse(
                 tree,

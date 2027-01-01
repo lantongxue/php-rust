@@ -1212,11 +1212,11 @@ pub const LDAP_MOD_BVALUES: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const LDAP_SASL_QUIET: ::core::ffi::c_uint = 2 as ::core::ffi::c_uint;
 
 
-pub static mut ldap_globals: zend_ldap_globals = _zend_ldap_globals {
+pub static ldap_globals: php_zend_helpers::SyncCell<zend_ldap_globals> = php_zend_helpers::SyncCell::new(_zend_ldap_globals {
     num_links: 0,
     max_links: 0,
     tls_newctx: false,
-};
+});
 static ldap_result_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -1343,7 +1343,7 @@ unsafe fn ldap_link_free(mut ld: *mut ldap_linkdata) {
     if php_zend_type_core::ptr_is_present((*ld).rebind_proc_fcc.function_handler.is_null()) {
         zend_fcc_dtor(&raw mut (*ld).rebind_proc_fcc);
     }
-    ldap_globals.num_links -= 1;
+    (*ldap_globals.as_ptr()).num_links -= 1;
 }
 unsafe fn ldap_link_free_obj(mut obj: *mut zend_object) {
     let mut ld: *mut ldap_linkdata = ldap_link_from_obj(obj);
@@ -2920,7 +2920,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut ldap_globals as *mut ::core::ffi::c_void,
+            mh_arg2: ldap_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -2953,7 +2953,7 @@ pub unsafe fn zm_activate_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    ldap_globals.tls_newctx = true_0 != 0;
+    (*ldap_globals.as_ptr()).tls_newctx = true_0 != 0;
     return SUCCESS;
 }
 pub unsafe fn zm_startup_ldap(
@@ -2966,7 +2966,7 @@ pub unsafe fn zm_startup_ldap(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_ldap(&raw mut ldap_globals);
+        zm_globals_ctor_ldap(ldap_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -3068,20 +3068,20 @@ pub unsafe fn zm_info_ldap(mut zend_module: *mut zend_module_entry) {
         b"LDAP Support\0" as *const u8 as *const ::core::ffi::c_char,
         b"enabled\0" as *const u8 as *const ::core::ffi::c_char,
     );
-    if ldap_globals.max_links == -(1 as ::core::ffi::c_int) as zend_long {
+    if (*ldap_globals.as_ptr()).max_links == -(1 as ::core::ffi::c_int) as zend_long {
         ap_php_snprintf(
             &raw mut tmp as *mut ::core::ffi::c_char,
             31 as size_t,
             b"%ld/unlimited\0" as *const u8 as *const ::core::ffi::c_char,
-            ldap_globals.num_links,
+            (*ldap_globals.as_ptr()).num_links,
         );
     } else {
         ap_php_snprintf(
             &raw mut tmp as *mut ::core::ffi::c_char,
             31 as size_t,
             b"%ld/%ld\0" as *const u8 as *const ::core::ffi::c_char,
-            ldap_globals.num_links,
-            ldap_globals.max_links,
+            (*ldap_globals.as_ptr()).num_links,
+            (*ldap_globals.as_ptr()).max_links,
         );
     }
     php_info_print_table_row(
@@ -3158,14 +3158,14 @@ pub unsafe fn zif_ldap_connect(
     {
         return;
     }
-    if ldap_globals.max_links != -(1 as ::core::ffi::c_int) as zend_long
-        && ldap_globals.num_links >= ldap_globals.max_links
+    if (*ldap_globals.as_ptr()).max_links != -(1 as ::core::ffi::c_int) as zend_long
+        && (*ldap_globals.as_ptr()).num_links >= (*ldap_globals.as_ptr()).max_links
     {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_WARNING,
             b"Too many open links (%ld)\0" as *const u8 as *const ::core::ffi::c_char,
-            ldap_globals.num_links,
+            (*ldap_globals.as_ptr()).num_links,
         );
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
@@ -3260,7 +3260,7 @@ pub unsafe fn zif_ldap_connect(
             port,
         );
     }
-    if php_zend_type_core::value_is_nonzero(ldap_globals.tls_newctx as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(url.is_null())
+    if php_zend_type_core::value_is_nonzero((*ldap_globals.as_ptr()).tls_newctx as ::core::ffi::c_int) && php_zend_type_core::ptr_is_present(url.is_null())
         && strncmp(
             url,
             b"ldaps:\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3286,7 +3286,7 @@ pub unsafe fn zif_ldap_connect(
             (*return_value).u1.type_info = IS_FALSE as uint32_t;
             return;
         }
-        ldap_globals.tls_newctx = false_0 != 0;
+        (*ldap_globals.as_ptr()).tls_newctx = false_0 != 0;
     }
     object_init_ex(return_value, ldap_link_ce.get());
     ld = ldap_link_from_obj((*return_value).value.obj as *mut zend_object);
@@ -3311,7 +3311,7 @@ pub unsafe fn zif_ldap_connect(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     } else {
-        ldap_globals.num_links += 1;
+        (*ldap_globals.as_ptr()).num_links += 1;
         (*ld).link = ldap;
     };
 }
@@ -7771,7 +7771,7 @@ pub unsafe fn zif_ldap_set_option(
     let mut current_block_150: u64;
     match option {
         24582 | 24587 | 24583 | 24603 => {
-            ldap_globals.tls_newctx = true_0 != 0;
+            (*ldap_globals.as_ptr()).tls_newctx = true_0 != 0;
             current_block_150 = 15432635317807870058;
         }
         2 | 3 | 4 | 17 | 49 | 20481 | 25344 | 25345 | 25346 => {
@@ -7830,7 +7830,7 @@ pub unsafe fn zif_ldap_set_option(
             current_block_150 = 9437385368411212698;
         }
         24579 | 24578 | 24580 | 24584 | 24581 | 24585 | 24592 | 24590 => {
-            ldap_globals.tls_newctx = true_0 != 0;
+            (*ldap_globals.as_ptr()).tls_newctx = true_0 != 0;
             current_block_150 = 705155378155443635;
         }
         50 | 48 | 24832 | 24833 | 24834 | 24835 | 51 => {
@@ -8945,7 +8945,7 @@ pub unsafe fn zif_ldap_start_tls(
         &raw mut protocol as *const ::core::ffi::c_void,
     );
     if rc != LDAP_SUCCESS
-        || php_zend_type_core::value_is_nonzero(ldap_globals.tls_newctx as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero((*ldap_globals.as_ptr()).tls_newctx as ::core::ffi::c_int)
             && {
                 rc = _php_ldap_tls_newctx((*ld).link);
                 rc != LDAP_OPT_SUCCESS
@@ -8968,7 +8968,7 @@ pub unsafe fn zif_ldap_start_tls(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    ldap_globals.tls_newctx = false_0 != 0;
+    (*ldap_globals.as_ptr()).tls_newctx = false_0 != 0;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 unsafe extern "C" fn _ldap_rebind_proc(
@@ -10145,7 +10145,7 @@ pub static mut ldap_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_LDAP_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_ldap_globals>() as size_t,
-        globals_ptr: &raw const ldap_globals as *mut zend_ldap_globals
+        globals_ptr: (ldap_globals.as_ptr() as *const _) as *mut zend_ldap_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_ldap_globals, ()>,

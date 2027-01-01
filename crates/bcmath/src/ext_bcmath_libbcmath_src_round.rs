@@ -42,14 +42,14 @@ pub unsafe fn bc_round(
     {
         match mode {
             1 | 2 | 3 | 4 | 7 => {
-                *result = bc_copy_num(bcmath_globals._zero_);
+                *result = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
                 return 0 as size_t;
             }
             5 => {
                 if (*num).n_sign as ::core::ffi::c_uint
                     == MINUS as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
-                    *result = bc_copy_num(bcmath_globals._zero_);
+                    *result = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
                     return 0 as size_t;
                 }
             }
@@ -57,7 +57,7 @@ pub unsafe fn bc_round(
                 if (*num).n_sign as ::core::ffi::c_uint
                     == PLUS as ::core::ffi::c_int as ::core::ffi::c_uint
                 {
-                    *result = bc_copy_num(bcmath_globals._zero_);
+                    *result = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
                     return 0 as size_t;
                 }
             }
@@ -67,7 +67,7 @@ pub unsafe fn bc_round(
             }
         }
         if bc_is_zero(num) {
-            *result = bc_copy_num(bcmath_globals._zero_);
+            *result = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
             return 0 as size_t;
         }
         let mut magnitude: zend_ulong = (precision as zend_ulong).wrapping_neg();

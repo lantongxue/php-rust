@@ -17,7 +17,7 @@ pub unsafe fn bc_is_zero_for_scale(
     let mut nptr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if num == bcmath_globals._zero_ {
+    if num == (*bcmath_globals.as_ptr())._zero_ {
         return true_0 != 0;
     }
     if scale > (*num).n_scale {

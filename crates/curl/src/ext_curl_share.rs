@@ -1046,7 +1046,7 @@ pub unsafe fn zif_curl_share_init_persistent(
                 );
                 sh = curl_share_from_obj((*return_value).value.obj as *mut zend_object);
                 persisted = zend_hash_index_find(
-                    &raw mut curl_globals.persistent_curlsh,
+                    &raw mut (*curl_globals.as_ptr()).persistent_curlsh,
                     persistent_id,
                 ) as *mut zval;
                 if php_zend_type_core::ptr_is_present(persisted.is_null()) {
@@ -1100,7 +1100,7 @@ pub unsafe fn zif_curl_share_init_persistent(
                         2389386706309205262 => {}
                         _ => {
                             zend_hash_index_add_new_ptr(
-                                &raw mut curl_globals.persistent_curlsh,
+                                &raw mut (*curl_globals.as_ptr()).persistent_curlsh,
                                 persistent_id,
                                 (*sh).share as *mut ::core::ffi::c_void,
                             );

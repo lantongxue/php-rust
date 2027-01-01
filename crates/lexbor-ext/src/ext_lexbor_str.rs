@@ -2292,7 +2292,7 @@ pub static lexbor_str_res_char_to_two_hex_value: php_zend_helpers::SyncStatic<[*
     b"FF\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ]);
-pub static mut lexbor_str_res_char_to_two_hex_value_lowercase: [*const ::core::ffi::c_char; 257] = [
+pub static lexbor_str_res_char_to_two_hex_value_lowercase: php_zend_helpers::SyncCell<[*const ::core::ffi::c_char; 257]> = php_zend_helpers::SyncCell::new([
     b"00\0" as *const u8 as *const ::core::ffi::c_char,
     b"01\0" as *const u8 as *const ::core::ffi::c_char,
     b"02\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2550,7 +2550,7 @@ pub static mut lexbor_str_res_char_to_two_hex_value_lowercase: [*const ::core::f
     b"fe\0" as *const u8 as *const ::core::ffi::c_char,
     b"ff\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
-];
+]);
 
 #[no_mangle]
 pub unsafe extern "C" fn lexbor_str_init(

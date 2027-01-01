@@ -83,19 +83,19 @@ pub const PTHREAD_PROCESS_SHARED: C2RustUnnamed_10 = 1;
 
 pub type apc_mutex_t = pthread_mutex_t;
 static apc_mutex_ready: php_zend_helpers::SyncCell<zend_bool> = php_zend_helpers::SyncCell::new(false);
-static mut apc_mutex_attr: pthread_mutexattr_t = pthread_mutexattr_t {
+static apc_mutex_attr: php_zend_helpers::SyncCell<pthread_mutexattr_t> = php_zend_helpers::SyncCell::new(pthread_mutexattr_t {
     __size: [0; 4],
-};
+});
 pub unsafe fn apc_mutex_init() -> zend_bool {
     if apc_mutex_ready.get() {
         return true;
     }
     apc_mutex_ready.set(true);
-    if pthread_mutexattr_init(&raw mut apc_mutex_attr) != SUCCESS as ::core::ffi::c_int {
+    if pthread_mutexattr_init(apc_mutex_attr.as_ptr()) != SUCCESS as ::core::ffi::c_int {
         return false;
     }
     if pthread_mutexattr_setpshared(
-        &raw mut apc_mutex_attr,
+        apc_mutex_attr.as_ptr(),
         PTHREAD_PROCESS_SHARED as ::core::ffi::c_int,
     ) != SUCCESS as ::core::ffi::c_int
     {
@@ -108,22 +108,22 @@ pub unsafe fn apc_mutex_cleanup() {
         return;
     }
     apc_mutex_ready.set(false);
-    pthread_mutexattr_destroy(&raw mut apc_mutex_attr);
+    pthread_mutexattr_destroy(apc_mutex_attr.as_ptr());
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_create(mut lock: *mut apc_mutex_t) -> zend_bool {
-    pthread_mutex_init(lock as *mut pthread_mutex_t, &raw mut apc_mutex_attr);
+    pthread_mutex_init(lock as *mut pthread_mutex_t, apc_mutex_attr.as_ptr());
     return true;
 }
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_lock(mut lock: *mut apc_mutex_t) -> zend_bool {
-    zend_signal_globals.depth += 1;
+    (*zend_signal_globals.as_ptr()).depth += 1;
     if pthread_mutex_lock(lock as *mut pthread_mutex_t) == 0 as ::core::ffi::c_int {
         return true;
     }
-    let fresh0 = zend_signal_globals.depth;
-    zend_signal_globals.depth = zend_signal_globals.depth - 1;
-    if fresh0 == zend_signal_globals.blocked {
+    let fresh0 = (*zend_signal_globals.as_ptr()).depth;
+    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+    if fresh0 == (*zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
     php_error_docref(
@@ -136,9 +136,9 @@ pub unsafe extern "C" fn apc_mutex_lock(mut lock: *mut apc_mutex_t) -> zend_bool
 #[no_mangle]
 pub unsafe extern "C" fn apc_mutex_unlock(mut lock: *mut apc_mutex_t) -> zend_bool {
     pthread_mutex_unlock(lock as *mut pthread_mutex_t);
-    let fresh1 = zend_signal_globals.depth;
-    zend_signal_globals.depth = zend_signal_globals.depth - 1;
-    if fresh1 == zend_signal_globals.blocked {
+    let fresh1 = (*zend_signal_globals.as_ptr()).depth;
+    (*zend_signal_globals.as_ptr()).depth = (*zend_signal_globals.as_ptr()).depth - 1;
+    if fresh1 == (*zend_signal_globals.as_ptr()).blocked {
         zend_signal_handler_unblock();
     }
     return true;

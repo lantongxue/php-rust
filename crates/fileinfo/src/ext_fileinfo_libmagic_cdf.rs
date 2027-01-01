@@ -191,7 +191,7 @@ pub const SEEK_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static rcsid: [::core::ffi::c_char; 60] = { const __S: &[u8; 60] = b"@(#)$File: cdf.c,v 1.124 2024/11/25 21:24:59 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 60]; let mut __i = 0usize; while __i < 60 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const EFTYPE: ::core::ffi::c_int = EINVAL;
 pub const SIZE_T_MAX: size_t = !(0 as ::core::ffi::c_ulonglong) as size_t;
-static mut cdf_bo: C2RustUnnamed_1 = C2RustUnnamed_1 { s: [0; 4] };
+static cdf_bo: php_zend_helpers::SyncCell<C2RustUnnamed_1> = php_zend_helpers::SyncCell::new(C2RustUnnamed_1 { s: [0; 4] });
 unsafe fn cdf_malloc(
     mut file: *const ::core::ffi::c_char,
     mut line: size_t,
@@ -360,14 +360,14 @@ unsafe fn cdf_getuint32(mut p: *const uint8_t, mut offs: size_t) -> uint32_t {
             ) as *const ::core::ffi::c_void,
         ::core::mem::size_of::<uint32_t>() as size_t,
     );
-    return if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    return if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4(rv)
     } else {
         rv
     };
 }
 pub unsafe fn cdf_tole2(mut sv: uint16_t) -> uint16_t {
-    return (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    return (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2(sv) as ::core::ffi::c_int
     } else {
         sv as ::core::ffi::c_int
@@ -377,95 +377,95 @@ pub unsafe fn cdf_tole2(mut sv: uint16_t) -> uint16_t {
 
 pub unsafe fn cdf_swap_header(mut h: *mut cdf_header_t) {
     let mut i: size_t = 0;
-    (*h).h_magic = if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*h).h_magic = if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole8((*h).h_magic)
     } else {
         (*h).h_magic
     };
-    (*h).h_uuid[0 as ::core::ffi::c_int as usize] = if cdf_bo.u
+    (*h).h_uuid[0 as ::core::ffi::c_int as usize] = if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole8((*h).h_uuid[0 as ::core::ffi::c_int as usize])
     } else {
         (*h).h_uuid[0 as ::core::ffi::c_int as usize]
     };
-    (*h).h_uuid[1 as ::core::ffi::c_int as usize] = if cdf_bo.u
+    (*h).h_uuid[1 as ::core::ffi::c_int as usize] = if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole8((*h).h_uuid[1 as ::core::ffi::c_int as usize])
     } else {
         (*h).h_uuid[1 as ::core::ffi::c_int as usize]
     };
-    (*h).h_revision = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*h).h_revision = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*h).h_revision) as ::core::ffi::c_int
     } else {
         (*h).h_revision as ::core::ffi::c_int
     }) as uint16_t;
-    (*h).h_version = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*h).h_version = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*h).h_version) as ::core::ffi::c_int
     } else {
         (*h).h_version as ::core::ffi::c_int
     }) as uint16_t;
-    (*h).h_byte_order = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*h).h_byte_order = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*h).h_byte_order) as ::core::ffi::c_int
     } else {
         (*h).h_byte_order as ::core::ffi::c_int
     }) as uint16_t;
-    (*h).h_sec_size_p2 = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*h).h_sec_size_p2 = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*h).h_sec_size_p2) as ::core::ffi::c_int
     } else {
         (*h).h_sec_size_p2 as ::core::ffi::c_int
     }) as uint16_t;
-    (*h).h_short_sec_size_p2 = (if cdf_bo.u
+    (*h).h_short_sec_size_p2 = (if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole2((*h).h_short_sec_size_p2) as ::core::ffi::c_int
     } else {
         (*h).h_short_sec_size_p2 as ::core::ffi::c_int
     }) as uint16_t;
-    (*h).h_num_sectors_in_sat = if cdf_bo.u
+    (*h).h_num_sectors_in_sat = if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole4((*h).h_num_sectors_in_sat)
     } else {
         (*h).h_num_sectors_in_sat
     };
-    (*h).h_secid_first_directory = if cdf_bo.u
+    (*h).h_secid_first_directory = if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole4((*h).h_secid_first_directory)
     } else {
         (*h).h_secid_first_directory
     };
-    (*h).h_min_size_standard_stream = if cdf_bo.u
+    (*h).h_min_size_standard_stream = if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole4((*h).h_min_size_standard_stream)
     } else {
         (*h).h_min_size_standard_stream
     };
-    (*h).h_secid_first_sector_in_short_sat = (if cdf_bo.u
+    (*h).h_secid_first_sector_in_short_sat = (if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole4((*h).h_secid_first_sector_in_short_sat as uint32_t)
     } else {
         (*h).h_secid_first_sector_in_short_sat as uint32_t
     }) as cdf_secid_t;
-    (*h).h_num_sectors_in_short_sat = if cdf_bo.u
+    (*h).h_num_sectors_in_short_sat = if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole4((*h).h_num_sectors_in_short_sat)
     } else {
         (*h).h_num_sectors_in_short_sat
     };
-    (*h).h_secid_first_sector_in_master_sat = (if cdf_bo.u
+    (*h).h_secid_first_sector_in_master_sat = (if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole4((*h).h_secid_first_sector_in_master_sat as uint32_t)
     } else {
         (*h).h_secid_first_sector_in_master_sat as uint32_t
     }) as cdf_secid_t;
-    (*h).h_num_sectors_in_master_sat = if cdf_bo.u
+    (*h).h_num_sectors_in_master_sat = if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole4((*h).h_num_sectors_in_master_sat)
@@ -477,7 +477,7 @@ pub unsafe fn cdf_swap_header(mut h: *mut cdf_header_t) {
         < (::core::mem::size_of::<[cdf_secid_t; 109]>() as usize)
             .wrapping_div(::core::mem::size_of::<cdf_secid_t>() as usize)
     {
-        (*h).h_master_sat[i as usize] = (if cdf_bo.u
+        (*h).h_master_sat[i as usize] = (if (*cdf_bo.as_ptr()).u
             == 0x1020304 as ::core::ffi::c_int as uint32_t
         {
             _cdf_tole4((*h).h_master_sat[i as usize] as uint32_t)
@@ -673,82 +673,82 @@ pub unsafe fn cdf_unpack_header(
     }
 }
 pub unsafe fn cdf_swap_dir(mut d: *mut cdf_directory_t) {
-    (*d).d_namelen = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*d).d_namelen = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*d).d_namelen) as ::core::ffi::c_int
     } else {
         (*d).d_namelen as ::core::ffi::c_int
     }) as uint16_t;
-    (*d).d_left_child = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*d).d_left_child = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4((*d).d_left_child as uint32_t)
     } else {
         (*d).d_left_child as uint32_t
     }) as cdf_dirid_t;
-    (*d).d_right_child = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*d).d_right_child = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4((*d).d_right_child as uint32_t)
     } else {
         (*d).d_right_child as uint32_t
     }) as cdf_dirid_t;
-    (*d).d_storage = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*d).d_storage = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4((*d).d_storage as uint32_t)
     } else {
         (*d).d_storage as uint32_t
     }) as cdf_dirid_t;
-    (*d).d_storage_uuid[0 as ::core::ffi::c_int as usize] = if cdf_bo.u
+    (*d).d_storage_uuid[0 as ::core::ffi::c_int as usize] = if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole8((*d).d_storage_uuid[0 as ::core::ffi::c_int as usize])
     } else {
         (*d).d_storage_uuid[0 as ::core::ffi::c_int as usize]
     };
-    (*d).d_storage_uuid[1 as ::core::ffi::c_int as usize] = if cdf_bo.u
+    (*d).d_storage_uuid[1 as ::core::ffi::c_int as usize] = if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole8((*d).d_storage_uuid[1 as ::core::ffi::c_int as usize])
     } else {
         (*d).d_storage_uuid[1 as ::core::ffi::c_int as usize]
     };
-    (*d).d_flags = if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*d).d_flags = if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4((*d).d_flags)
     } else {
         (*d).d_flags
     };
-    (*d).d_created = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*d).d_created = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole8((*d).d_created as uint64_t)
     } else {
         (*d).d_created as uint64_t
     }) as cdf_timestamp_t;
-    (*d).d_modified = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*d).d_modified = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole8((*d).d_modified as uint64_t)
     } else {
         (*d).d_modified as uint64_t
     }) as cdf_timestamp_t;
-    (*d).d_stream_first_sector = (if cdf_bo.u
+    (*d).d_stream_first_sector = (if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole4((*d).d_stream_first_sector as uint32_t)
     } else {
         (*d).d_stream_first_sector as uint32_t
     }) as cdf_secid_t;
-    (*d).d_size = if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*d).d_size = if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4((*d).d_size)
     } else {
         (*d).d_size
     };
 }
 pub unsafe fn cdf_swap_class(mut d: *mut cdf_classid_t) {
-    (*d).cl_dword = if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*d).cl_dword = if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4((*d).cl_dword)
     } else {
         (*d).cl_dword
     };
-    (*d).cl_word[0 as ::core::ffi::c_int as usize] = (if cdf_bo.u
+    (*d).cl_word[0 as ::core::ffi::c_int as usize] = (if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole2((*d).cl_word[0 as ::core::ffi::c_int as usize]) as ::core::ffi::c_int
     } else {
         (*d).cl_word[0 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
     }) as uint16_t;
-    (*d).cl_word[1 as ::core::ffi::c_int as usize] = (if cdf_bo.u
+    (*d).cl_word[1 as ::core::ffi::c_int as usize] = (if (*cdf_bo.as_ptr()).u
         == 0x1020304 as ::core::ffi::c_int as uint32_t
     {
         _cdf_tole2((*d).cl_word[1 as ::core::ffi::c_int as usize]) as ::core::ffi::c_int
@@ -979,7 +979,7 @@ pub unsafe extern "C" fn cdf_read_header(
 ) -> ::core::ffi::c_int {
     let mut buf: [::core::ffi::c_char; 512] = [0; 512];
     memcpy(
-        &raw mut cdf_bo.s as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+        &raw mut (*cdf_bo.as_ptr()).s as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         b"\x01\x02\x03\x04\0" as *const u8 as *const ::core::ffi::c_char
             as *const ::core::ffi::c_void,
         4 as size_t,
@@ -1192,7 +1192,7 @@ pub unsafe extern "C" fn cdf_read_sat(
                     }
                     k = 0 as size_t;
                     while k < nsatpersec {
-                        sec = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t
+                        sec = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t
                         {
                             _cdf_tole4(*msa.offset(k as isize) as uint32_t)
                         } else {
@@ -1221,7 +1221,7 @@ pub unsafe extern "C" fn cdf_read_sat(
                         k = k.wrapping_add(1);
                         i = i.wrapping_add(1);
                     }
-                    mid = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                    mid = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                         _cdf_tole4(*msa.offset(nsatpersec as isize) as uint32_t)
                     } else {
                         *msa.offset(nsatpersec as isize) as uint32_t
@@ -1277,7 +1277,7 @@ pub unsafe fn cdf_count_chain(
             current_block = 3049393911252630476;
             break;
         }
-        sid = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+        sid = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
             _cdf_tole4(*(*sat).sat_tab.offset(sid as isize) as uint32_t)
         } else {
             *(*sat).sat_tab.offset(sid as isize) as uint32_t
@@ -1355,7 +1355,7 @@ pub unsafe fn cdf_read_long_sector_chain(
                 current_block = 17863683502721058276;
                 break;
             } else {
-                sid = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                sid = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                     _cdf_tole4(*(*sat).sat_tab.offset(sid as isize) as uint32_t)
                 } else {
                     *(*sat).sat_tab.offset(sid as isize) as uint32_t
@@ -1425,7 +1425,7 @@ pub unsafe fn cdf_read_short_sector_chain(
                 current_block = 7486123117690541703;
                 break;
             }
-            sid = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+            sid = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                 _cdf_tole4(*(*ssat).sat_tab.offset(sid as isize) as uint32_t)
             } else {
                 *(*ssat).sat_tab.offset(sid as isize) as uint32_t
@@ -1534,7 +1534,7 @@ pub unsafe extern "C" fn cdf_read_dir(
             );
             j = j.wrapping_add(1);
         }
-        sid = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+        sid = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
             _cdf_tole4(*(*sat).sat_tab.offset(sid as isize) as uint32_t)
         } else {
             *(*sat).sat_tab.offset(sid as isize) as uint32_t
@@ -1550,7 +1550,7 @@ pub unsafe extern "C" fn cdf_read_dir(
             return -(1 as ::core::ffi::c_int);
         }
         _ => {
-            if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+            if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                 i = 0 as size_t;
                 while i < (*dir).dir_len {
                     cdf_swap_dir(
@@ -1619,7 +1619,7 @@ pub unsafe extern "C" fn cdf_read_ssat(
                     current_block = 1587765154656886194;
                     break;
                 }
-                sid = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                sid = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                     _cdf_tole4(*(*sat).sat_tab.offset(sid as isize) as uint32_t)
                 } else {
                     *(*sat).sat_tab.offset(sid as isize) as uint32_t
@@ -1694,14 +1694,14 @@ unsafe fn cdf_namecmp(
             break;
         }
         if *d as ::core::ffi::c_int
-            != (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+            != (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                 _cdf_tole2(*s) as ::core::ffi::c_int
             } else {
                 *s as ::core::ffi::c_int
             }) as uint16_t as ::core::ffi::c_int
         {
             return *d as ::core::ffi::c_uchar as ::core::ffi::c_int
-                - (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                - (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                     _cdf_tole2(*s) as ::core::ffi::c_int
                 } else {
                     *s as ::core::ffi::c_int
@@ -1914,7 +1914,7 @@ unsafe fn cdf_copy_info(
     memcpy(&raw mut (*inp).pi_val as *mut ::core::ffi::c_void, p, len);
     match len {
         2 => {
-            (*inp).pi_val._pi_u16 = (if cdf_bo.u
+            (*inp).pi_val._pi_u16 = (if (*cdf_bo.as_ptr()).u
                 == 0x1020304 as ::core::ffi::c_int as uint32_t
             {
                 _cdf_tole2((*inp).pi_val._pi_u16) as ::core::ffi::c_int
@@ -1923,7 +1923,7 @@ unsafe fn cdf_copy_info(
             }) as uint16_t;
         }
         4 => {
-            (*inp).pi_val._pi_u32 = if cdf_bo.u
+            (*inp).pi_val._pi_u32 = if (*cdf_bo.as_ptr()).u
                 == 0x1020304 as ::core::ffi::c_int as uint32_t
             {
                 _cdf_tole4((*inp).pi_val._pi_u32)
@@ -1932,7 +1932,7 @@ unsafe fn cdf_copy_info(
             };
         }
         8 => {
-            (*inp).pi_val._pi_u64 = if cdf_bo.u
+            (*inp).pi_val._pi_u64 = if (*cdf_bo.as_ptr()).u
                 == 0x1020304 as ::core::ffi::c_int as uint32_t
             {
                 _cdf_tole8((*inp).pi_val._pi_u64)
@@ -1989,7 +1989,7 @@ pub unsafe fn cdf_read_property_info(
             1013 as ::core::ffi::c_int,
         ) == -(1 as ::core::ffi::c_int))
         {
-            sh.sh_len = if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+            sh.sh_len = if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                 _cdf_tole4((*shp).sh_len)
             } else {
                 (*shp).sh_len
@@ -2004,7 +2004,7 @@ pub unsafe fn cdf_read_property_info(
                 1021 as ::core::ffi::c_int,
             ) == -(1 as ::core::ffi::c_int))
             {
-                sh.sh_properties = if cdf_bo.u
+                sh.sh_properties = if (*cdf_bo.as_ptr()).u
                     == 0x1020304 as ::core::ffi::c_int as uint32_t
                 {
                     _cdf_tole4((*shp).sh_properties)
@@ -2690,24 +2690,24 @@ pub unsafe extern "C" fn cdf_unpack_summary_info(
     {
         return -(1 as ::core::ffi::c_int);
     }
-    (*ssi).si_byte_order = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*ssi).si_byte_order = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*si).si_byte_order) as ::core::ffi::c_int
     } else {
         (*si).si_byte_order as ::core::ffi::c_int
     }) as uint16_t;
-    (*ssi).si_os_version = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*ssi).si_os_version = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*si).si_os_version) as ::core::ffi::c_int
     } else {
         (*si).si_os_version as ::core::ffi::c_int
     }) as uint16_t;
-    (*ssi).si_os = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*ssi).si_os = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*si).si_os) as ::core::ffi::c_int
     } else {
         (*si).si_os as ::core::ffi::c_int
     }) as uint16_t;
     (*ssi).si_class = (*si).si_class;
     cdf_swap_class(&raw mut (*ssi).si_class);
-    (*ssi).si_count = if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    (*ssi).si_count = if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4((*si).si_count)
     } else {
         (*si).si_count
@@ -2718,7 +2718,7 @@ pub unsafe extern "C" fn cdf_unpack_summary_info(
     if cdf_read_property_info(
         sst,
         h,
-        (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+        (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
             _cdf_tole4((*sd).sd_offset)
         } else {
             (*sd).sd_offset
@@ -2759,7 +2759,7 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
             b as *const ::core::ffi::c_void,
             ::core::mem::size_of::<uint16_t>() as size_t,
         );
-        reclen = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+        reclen = (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
             _cdf_tole2(reclen) as ::core::ffi::c_int
         } else {
             reclen as ::core::ffi::c_int
@@ -2817,18 +2817,18 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
             (*ce.offset(i as isize)).ce_namlen = (if ::core::mem::size_of::<uint16_t>()
                 as usize == 2 as usize
             {
-                (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                     _cdf_tole2((*cep).ce_namlen) as ::core::ffi::c_int
                 } else {
                     (*cep).ce_namlen as ::core::ffi::c_int
                 }) as uint16_t as uint64_t
             } else if ::core::mem::size_of::<uint16_t>() as usize == 4 as usize {
-                (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                     _cdf_tole4((*cep).ce_namlen as uint32_t)
                 } else {
                     (*cep).ce_namlen as uint32_t
                 }) as uint64_t
-            } else if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+            } else if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                 _cdf_tole8((*cep).ce_namlen as uint64_t)
             } else {
                 (*cep).ce_namlen as uint64_t
@@ -2849,18 +2849,18 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
                 (*ce.offset(i as isize)).ce_num = (if ::core::mem::size_of::<uint32_t>()
                     as usize == 2 as usize
                 {
-                    (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                    (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                         _cdf_tole2((*cep).ce_num as uint16_t) as ::core::ffi::c_int
                     } else {
                         (*cep).ce_num as uint16_t as ::core::ffi::c_int
                     }) as uint16_t as uint64_t
                 } else if ::core::mem::size_of::<uint32_t>() as usize == 4 as usize {
-                    (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                    (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                         _cdf_tole4((*cep).ce_num)
                     } else {
                         (*cep).ce_num
                     }) as uint64_t
-                } else if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                } else if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                     _cdf_tole8((*cep).ce_num as uint64_t)
                 } else {
                     (*cep).ce_num as uint64_t
@@ -2882,19 +2882,19 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
                         uint64_t,
                     >() as usize == 2 as usize
                     {
-                        (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                        (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                             _cdf_tole2((*cep).ce_timestamp as uint16_t)
                                 as ::core::ffi::c_int
                         } else {
                             (*cep).ce_timestamp as uint16_t as ::core::ffi::c_int
                         }) as uint16_t as uint64_t
                     } else if ::core::mem::size_of::<uint64_t>() as usize == 4 as usize {
-                        (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                        (if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                             _cdf_tole4((*cep).ce_timestamp as uint32_t)
                         } else {
                             (*cep).ce_timestamp as uint32_t
                         }) as uint64_t
-                    } else if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+                    } else if (*cdf_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
                         _cdf_tole8((*cep).ce_timestamp)
                     } else {
                         (*cep).ce_timestamp

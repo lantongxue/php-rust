@@ -639,7 +639,7 @@ pub const DBA_STREAM_OPEN: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const DBA_PERSISTENT: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const DBA_CAST_AS_FD: ::core::ffi::c_int = 0x50 as ::core::ffi::c_int;
 pub const DBA_NO_APPEND: ::core::ffi::c_int = 0xd0 as ::core::ffi::c_int;
-pub static mut dba_globals: zend_dba_globals = _zend_dba_globals {
+pub static dba_globals: php_zend_helpers::SyncCell<zend_dba_globals> = php_zend_helpers::SyncCell::new(_zend_dba_globals {
     default_handler: ::core::ptr::null::<::core::ffi::c_char>(),
     default_hptr: ::core::ptr::null::<dba_handler>(),
     connections: _zend_array {
@@ -667,7 +667,7 @@ pub static mut dba_globals: zend_dba_globals = _zend_dba_globals {
         pDestructor: None,
     },
     connection_counter: 0,
-};
+});
 #[no_mangle]
 pub static mut dba_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
@@ -694,7 +694,7 @@ pub static mut dba_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_DBA_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_dba_globals>() as size_t,
-        globals_ptr: &raw const dba_globals as *mut zend_dba_globals
+        globals_ptr: (dba_globals.as_ptr() as *const _) as *mut zend_dba_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_dba_globals, ()>,
@@ -1409,7 +1409,7 @@ unsafe fn dba_close_connection(mut connection: *mut dba_connection) {
     (*connection).info = ::core::ptr::null_mut::<dba_info>();
     if php_zend_type_core::ptr_is_present((*connection).hash.is_null()) {
         zend_hash_del(
-            &raw mut dba_globals.connections,
+            &raw mut (*dba_globals.as_ptr()).connections,
             (*connection).hash as *mut zend_string,
         );
         zend_string_release_ex((*connection).hash as *mut zend_string, persistent);
@@ -1474,7 +1474,7 @@ unsafe fn OnUpdateDefaultHandler(
 ) -> ::core::ffi::c_int {
     let mut hptr: *const dba_handler = ::core::ptr::null::<dba_handler>();
     if php_zend_type_core::value_is_zero((*new_value).len) {
-        dba_globals.default_hptr = ::core::ptr::null::<dba_handler>();
+        (*dba_globals.as_ptr()).default_hptr = ::core::ptr::null::<dba_handler>();
         return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
     }
     hptr = &raw const handler as *const dba_handler;
@@ -1495,7 +1495,7 @@ unsafe fn OnUpdateDefaultHandler(
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    dba_globals.default_hptr = hptr;
+    (*dba_globals.as_ptr()).default_hptr = hptr;
     return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
 }
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = php_zend_helpers::SyncStatic([
@@ -1506,7 +1506,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut dba_globals as *mut ::core::ffi::c_void,
+            mh_arg2: dba_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"flatfile\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1554,7 +1554,7 @@ pub unsafe fn zm_startup_dba(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_dba(&raw mut dba_globals);
+        zm_globals_ctor_dba(dba_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -1847,7 +1847,7 @@ unsafe fn php_dba_update(
 }
 unsafe fn php_dba_find(mut path: *const zend_string) -> *mut dba_info {
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut __ht: *const HashTable = &raw mut dba_globals.connections;
+    let mut __ht: *const HashTable = &raw mut (*dba_globals.as_ptr()).connections;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData
@@ -2028,8 +2028,8 @@ unsafe fn php_dba_open(
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
             0 as ::core::ffi::c_uint
         } else {
-            let fresh0 = dba_globals.connection_counter;
-            dba_globals.connection_counter = dba_globals
+            let fresh0 = (*dba_globals.as_ptr()).connection_counter;
+            (*dba_globals.as_ptr()).connection_counter = dba_globals.get()
                 .connection_counter
                 .wrapping_add(1);
             fresh0
@@ -2066,16 +2066,16 @@ unsafe fn php_dba_open(
                 true_0 != 0,
             ) as *mut zend_string;
             if zend_hash_exists(
-                &raw mut dba_globals.connections,
+                &raw mut (*dba_globals.as_ptr()).connections,
                 (*connection).hash as *mut zend_string,
             ) {
                 zend_hash_del(
-                    &raw mut dba_globals.connections,
+                    &raw mut (*dba_globals.as_ptr()).connections,
                     (*connection).hash as *mut zend_string,
                 );
             }
             zend_hash_add_new(
-                &raw mut dba_globals.connections,
+                &raw mut (*dba_globals.as_ptr()).connections,
                 (*connection).hash as *mut zend_string,
                 return_value as *mut zval,
             );
@@ -2084,7 +2084,7 @@ unsafe fn php_dba_open(
         }
     }
     if php_zend_type_core::ptr_is_absent(handler_str.is_null()) {
-        hptr = dba_globals.default_hptr;
+        hptr = (*dba_globals.as_ptr()).default_hptr;
         if php_zend_type_core::ptr_is_absent(hptr.is_null()) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2319,7 +2319,7 @@ unsafe fn php_dba_open(
         dba_connection,
     >();
     connection_zval = zend_hash_find(
-        &raw mut dba_globals.connections,
+        &raw mut (*dba_globals.as_ptr()).connections,
         resource_key as *mut zend_string,
     ) as *mut zval;
     if php_zend_type_core::ptr_is_absent(connection_zval.is_null()) {
@@ -2611,7 +2611,7 @@ unsafe fn php_dba_open(
                             zend_gc_addref(&mut (*le_0).gc);
                         }
                         zend_hash_add_new(
-                            &raw mut dba_globals.connections,
+                            &raw mut (*dba_globals.as_ptr()).connections,
                             (*connection_0).hash as *mut zend_string,
                             return_value as *mut zval,
                         );
@@ -3764,7 +3764,7 @@ pub unsafe fn zif_dba_list(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut __ht: *const HashTable = &raw mut dba_globals.connections;
+    let mut __ht: *const HashTable = &raw mut (*dba_globals.as_ptr()).connections;
     let mut _p: *mut Bucket = (*__ht)
         .c2rust_unnamed
         .arData

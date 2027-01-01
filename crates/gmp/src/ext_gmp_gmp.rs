@@ -659,7 +659,7 @@ pub const GMP_BIG_ENDIAN: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 pub const GMP_NATIVE_ENDIAN: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
-pub static mut gmp_globals: zend_gmp_globals = _zend_gmp_globals {
+pub static gmp_globals: php_zend_helpers::SyncCell<zend_gmp_globals> = php_zend_helpers::SyncCell::new(_zend_gmp_globals {
     rand_initialized: false,
     rand_state: [__gmp_randstate_struct {
         _mp_seed: [__mpz_struct {
@@ -678,7 +678,7 @@ pub static mut gmp_globals: zend_gmp_globals = _zend_gmp_globals {
         _mp_size: 0,
         _mp_d: ::core::ptr::null::<mp_limb_t>() as *mut mp_limb_t,
     }; 1]; 3],
-};
+});
 #[no_mangle]
 pub static mut gmp_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
@@ -705,7 +705,7 @@ pub static mut gmp_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_GMP_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_gmp_globals>() as size_t,
-        globals_ptr: &raw const gmp_globals as *mut zend_gmp_globals
+        globals_ptr: (gmp_globals.as_ptr() as *const _) as *mut zend_gmp_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_gmp_globals, ()>,
@@ -781,7 +781,7 @@ unsafe fn gmp_zend_parse_arg_into_mpz_ex(
         }
         return false_0 != 0;
     }
-    *destination_mpz_ptr = &raw mut *(&raw mut gmp_globals.zpp_arg as *mut mpz_t)
+    *destination_mpz_ptr = &raw mut *(&raw mut (*gmp_globals.as_ptr()).zpp_arg as *mut mpz_t)
         .offset(arg_num.wrapping_sub(1 as uint32_t) as isize) as *mut __mpz_struct
         as mpz_ptr;
     if zval_get_type(arg) as ::core::ffi::c_int == IS_STRING {
@@ -1604,9 +1604,9 @@ pub unsafe fn zm_deactivate_gmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    if gmp_globals.rand_initialized {
-        __gmp_randclear(&raw mut gmp_globals.rand_state as gmp_randstate_ptr);
-        gmp_globals.rand_initialized = false;
+    if (*gmp_globals.as_ptr()).rand_initialized {
+        __gmp_randclear(&raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr);
+        (*gmp_globals.as_ptr()).rand_initialized = false;
     }
     return SUCCESS;
 }
@@ -6328,8 +6328,8 @@ pub unsafe fn zif_gmp_sign(
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
 unsafe fn gmp_init_random() {
-    if !gmp_globals.rand_initialized {
-        __gmp_randinit_mt(&raw mut gmp_globals.rand_state as gmp_randstate_ptr);
+    if !(*gmp_globals.as_ptr()).rand_initialized {
+        __gmp_randinit_mt(&raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr);
         let mut seed: ::core::ffi::c_ulong = 0 as ::core::ffi::c_ulong;
         if php_random_bytes_silent(
             &raw mut seed as *mut ::core::ffi::c_void,
@@ -6338,8 +6338,8 @@ unsafe fn gmp_init_random() {
         {
             seed = php_random_generate_fallback_seed() as ::core::ffi::c_ulong;
         }
-        __gmp_randseed_ui(&raw mut gmp_globals.rand_state as gmp_randstate_ptr, seed);
-        gmp_globals.rand_initialized = true;
+        __gmp_randseed_ui(&raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr, seed);
+        (*gmp_globals.as_ptr()).rand_initialized = true;
     }
 }
 pub unsafe fn zif_gmp_random_seed(
@@ -6415,7 +6415,7 @@ pub unsafe fn zif_gmp_random_seed(
     }
     gmp_init_random();
     __gmp_randseed(
-        &raw mut gmp_globals.rand_state as gmp_randstate_ptr,
+        &raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr,
         gmpnum_seed as mpz_srcptr,
     );
 }
@@ -6446,7 +6446,7 @@ pub unsafe fn zif_gmp_random_bits(
     gmp_init_random();
     __gmpz_urandomb(
         gmpnum_result,
-        &raw mut gmp_globals.rand_state as gmp_randstate_ptr,
+        &raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr,
         bits as mp_bitcnt_t,
     );
 }
@@ -6570,14 +6570,14 @@ pub unsafe fn zif_gmp_random_range(
         return;
     }
     gmp_create(return_value, &raw mut gmpnum_result);
-    let mut gmpnum_range: mpz_ptr = &raw mut *(&raw mut gmp_globals.zpp_arg
+    let mut gmpnum_range: mpz_ptr = &raw mut *(&raw mut (*gmp_globals.as_ptr()).zpp_arg
         as *mut mpz_t)
         .offset(2 as ::core::ffi::c_int as isize) as mpz_ptr;
     __gmpz_sub(gmpnum_range, gmpnum_max as mpz_srcptr, gmpnum_min as mpz_srcptr);
     __gmpz_add_ui(gmpnum_range, gmpnum_range as mpz_srcptr, 1 as ::core::ffi::c_ulong);
     __gmpz_urandomm(
         gmpnum_result,
-        &raw mut gmp_globals.rand_state as gmp_randstate_ptr,
+        &raw mut (*gmp_globals.as_ptr()).rand_state as gmp_randstate_ptr,
         gmpnum_range as mpz_srcptr,
     );
     __gmpz_add(gmpnum_result, gmpnum_result as mpz_srcptr, gmpnum_min as mpz_srcptr);

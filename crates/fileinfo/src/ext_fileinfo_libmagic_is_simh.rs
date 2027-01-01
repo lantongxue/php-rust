@@ -56,7 +56,7 @@ pub union myword {
 #[used]
 static rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: is_simh.c,v 1.10 2023/07/27 19:39:55 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SIMH_TAPEMARKS: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-static mut simh_bo: myword = myword { s: [0; 4] };
+static simh_bo: php_zend_helpers::SyncCell<myword> = php_zend_helpers::SyncCell::new(myword { s: [0; 4] });
 unsafe fn swap4(mut sv: uint32_t) -> uint32_t {
     let mut d: myword = myword { s: [0; 4] };
     let mut s: myword = myword { s: [0; 4] };
@@ -75,7 +75,7 @@ unsafe fn getlen(mut uc: *mut *const ::core::ffi::c_uchar) -> uint32_t {
         ::core::mem::size_of::<uint32_t>() as size_t,
     );
     *uc = (*uc).offset(::core::mem::size_of::<uint32_t>() as usize as isize);
-    if simh_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
+    if (*simh_bo.as_ptr()).u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         n = swap4(n);
     }
     if n == 0xffffffff as uint32_t {
@@ -97,7 +97,7 @@ unsafe fn simh_parse(
     let mut nt: size_t = 0 as size_t;
     let mut nr: size_t = 0 as size_t;
     memcpy(
-        &raw mut simh_bo.s as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+        &raw mut (*simh_bo.as_ptr()).s as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         b"\x01\x02\x03\x04\0" as *const u8 as *const ::core::ffi::c_char
             as *const ::core::ffi::c_void,
         4 as size_t,

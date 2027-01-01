@@ -2025,7 +2025,7 @@ pub unsafe fn php_imagick_set_locale() -> *mut ::core::ffi::c_char {
     let mut current_locale: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    if !imagick_globals.locale_fix {
+    if !(*imagick_globals.as_ptr()).locale_fix {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
     current_locale = setlocale(LC_NUMERIC, ::core::ptr::null::<::core::ffi::c_char>());

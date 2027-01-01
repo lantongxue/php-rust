@@ -882,7 +882,7 @@ static first: [uint8_t; 256] = [
     XX as uint8_t,
     XX as uint8_t,
 ];
-static mut accept_ranges: [accept_range; 16] = [
+static accept_ranges: php_zend_helpers::SyncCell<[accept_range; 16]> = php_zend_helpers::SyncCell::new([
     accept_range {
         lo: LOCB as uint8_t,
         hi: HICB as uint8_t,
@@ -914,7 +914,7 @@ static mut accept_ranges: [accept_range; 16] = [
     accept_range { lo: 0, hi: 0 },
     accept_range { lo: 0, hi: 0 },
     accept_range { lo: 0, hi: 0 },
-];
+]);
 pub unsafe fn file_looks_utf8(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
@@ -950,7 +950,7 @@ pub unsafe fn file_looks_utf8(
         } else {
             let mut following: ::core::ffi::c_int = 0;
             let mut x: uint8_t = first[*buf.offset(i as isize) as usize];
-            let mut ar: *const accept_range = (&raw mut accept_ranges
+            let mut ar: *const accept_range = (accept_ranges.as_ptr()
                 as *mut accept_range)
                 .offset((x as ::core::ffi::c_uint >> 4 as ::core::ffi::c_int) as isize)
                 as *mut accept_range;

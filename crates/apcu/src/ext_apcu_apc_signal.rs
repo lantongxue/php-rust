@@ -268,17 +268,17 @@ pub type apc_cache_t = _apc_cache_t;
 pub const SA_SIGINFO: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const SA_RESETHAND: ::core::ffi::c_uint = 0x80000000 as ::core::ffi::c_uint;
 pub const SA_ONESHOT: ::core::ffi::c_uint = SA_RESETHAND;
-static mut apc_signal_info: apc_signal_info_t = apc_signal_info_t {
+static apc_signal_info: php_zend_helpers::SyncCell<apc_signal_info_t> = php_zend_helpers::SyncCell::new(apc_signal_info_t {
     installed: 0 as ::core::ffi::c_int,
     prev: ::core::ptr::null::<*mut apc_signal_entry_t>() as *mut *mut apc_signal_entry_t,
-};
+});
 unsafe fn apc_core_unmap(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
 ) {
-    if php_zend_type_core::ptr_is_present(apc_user_cache.is_null()) {
-        apc_sma_detach((*apc_user_cache).sma);
+    if php_zend_type_core::ptr_is_present((*apc_user_cache.as_ptr()).is_null()) {
+        apc_sma_detach((*apc_user_cache.get()).sma);
     }
     apc_rehandle_signal(signo, siginfo, context);
     kill(getpid(), signo);
@@ -295,8 +295,8 @@ unsafe fn apc_rehandle_signal(
         handler: ::core::ptr::null_mut::<::core::ffi::c_void>(),
     };
     i = 0 as ::core::ffi::c_int;
-    while i < apc_signal_info.installed && p_sig.signo != signo {
-        p_sig = **apc_signal_info.prev.offset(i as isize);
+    while i < (*apc_signal_info.as_ptr()).installed && p_sig.signo != signo {
+        p_sig = **(*apc_signal_info.as_ptr()).prev.offset(i as isize);
         if p_sig.signo == signo {
             if php_zend_type_core::value_is_nonzero(p_sig.siginfo) {
                 Some(
@@ -371,26 +371,26 @@ unsafe fn apc_register_signal(
                 __sighandler_t,
                 *mut ::core::ffi::c_void,
             >(sa.__sigaction_handler.sa_handler);
-            apc_signal_info.prev = (if true {
+            (*apc_signal_info.as_ptr()).prev = (if true {
                 __zend_realloc(
-                    apc_signal_info.prev as *mut ::core::ffi::c_void,
-                    ((apc_signal_info.installed + 1 as ::core::ffi::c_int) as size_t)
+                    (*apc_signal_info.as_ptr()).prev as *mut ::core::ffi::c_void,
+                    (((*apc_signal_info.as_ptr()).installed + 1 as ::core::ffi::c_int) as size_t)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut apc_signal_entry_t>() as size_t,
                         ),
                 )
             } else {
                 _erealloc(
-                    apc_signal_info.prev as *mut ::core::ffi::c_void,
-                    ((apc_signal_info.installed + 1 as ::core::ffi::c_int) as size_t)
+                    (*apc_signal_info.as_ptr()).prev as *mut ::core::ffi::c_void,
+                    (((*apc_signal_info.as_ptr()).installed + 1 as ::core::ffi::c_int) as size_t)
                         .wrapping_mul(
                             ::core::mem::size_of::<*mut apc_signal_entry_t>() as size_t,
                         ),
                 )
             }) as *mut *mut apc_signal_entry_t;
-            let ref mut fresh0 = *apc_signal_info
+            let ref mut fresh0 = *apc_signal_info.get()
                 .prev
-                .offset(apc_signal_info.installed as isize);
+                .offset((*apc_signal_info.as_ptr()).installed as isize);
             *fresh0 = (if true {
                 __zend_malloc(::core::mem::size_of::<apc_signal_entry_t>() as size_t)
             } else if false {
@@ -524,9 +524,9 @@ unsafe fn apc_register_signal(
             } else {
                 _emalloc(::core::mem::size_of::<apc_signal_entry_t>() as size_t)
             }) as *mut apc_signal_entry_t;
-            let fresh1 = apc_signal_info.installed;
-            apc_signal_info.installed = apc_signal_info.installed + 1;
-            **apc_signal_info.prev.offset(fresh1 as isize) = p_sig;
+            let fresh1 = (*apc_signal_info.as_ptr()).installed;
+            (*apc_signal_info.as_ptr()).installed = (*apc_signal_info.as_ptr()).installed + 1;
+            **(*apc_signal_info.as_ptr()).prev.offset(fresh1 as isize) = p_sig;
         } else {
             sigemptyset(&raw mut sa.sa_mask);
             sa.sa_flags = 0 as ::core::ffi::c_int;
@@ -558,8 +558,8 @@ unsafe fn apc_register_signal(
     return FAILURE as ::core::ffi::c_int;
 }
 pub unsafe fn apc_set_signals() {
-    if apc_signal_info.installed == 0 as ::core::ffi::c_int {
-        if apcu_globals.coredump_unmap {
+    if (*apc_signal_info.as_ptr()).installed == 0 as ::core::ffi::c_int {
+        if (*apcu_globals.as_ptr()).coredump_unmap {
             apc_register_signal(
                 SIGSEGV,
                 Some(
@@ -642,14 +642,14 @@ pub unsafe fn apc_set_signals() {
 }
 pub unsafe fn apc_shutdown_signals() {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if apc_signal_info.installed > 0 as ::core::ffi::c_int {
+    if (*apc_signal_info.as_ptr()).installed > 0 as ::core::ffi::c_int {
         i = 0 as ::core::ffi::c_int;
-        while i < apc_signal_info.installed {
-            free(*apc_signal_info.prev.offset(i as isize) as *mut ::core::ffi::c_void);
+        while i < (*apc_signal_info.as_ptr()).installed {
+            free(*(*apc_signal_info.as_ptr()).prev.offset(i as isize) as *mut ::core::ffi::c_void);
             i += 1;
         }
-        free(apc_signal_info.prev as *mut ::core::ffi::c_void);
-        apc_signal_info.installed = 0 as ::core::ffi::c_int;
+        free((*apc_signal_info.as_ptr()).prev as *mut ::core::ffi::c_void);
+        (*apc_signal_info.as_ptr()).installed = 0 as ::core::ffi::c_int;
     }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

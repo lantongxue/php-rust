@@ -416,11 +416,11 @@ use php_zend_helpers::smart_str_extract;
 
 pub static php_json_serializable_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
 pub static php_json_exception_ce: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry);
-pub static mut json_globals: zend_json_globals = _zend_json_globals {
+pub static json_globals: php_zend_helpers::SyncCell<zend_json_globals> = php_zend_helpers::SyncCell::new(_zend_json_globals {
     encoder_depth: 0,
     encode_max_depth: 0,
     error_code: PHP_JSON_ERROR_NONE,
-};
+});
 unsafe fn php_json_implement_json_serializable(
     mut interface: *mut zend_class_entry,
     mut class_type: *mut zend_class_entry,
@@ -453,7 +453,7 @@ unsafe fn zm_activate_json(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    json_globals.error_code = PHP_JSON_ERROR_NONE;
+    (*json_globals.as_ptr()).error_code = PHP_JSON_ERROR_NONE;
     return SUCCESS;
 }
 #[no_mangle]
@@ -480,7 +480,7 @@ pub static mut json_module_entry: zend_module_entry = unsafe {
         info_func: Some(zm_info_json),
         version: PHP_JSON_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_json_globals>() as size_t,
-        globals_ptr: &raw const json_globals as *mut zend_json_globals as *mut ::core::ffi::c_void,
+        globals_ptr: (json_globals.as_ptr() as *const _) as *mut zend_json_globals as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_json_globals, ()>,
             php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
@@ -543,7 +543,7 @@ pub unsafe fn php_json_encode_ex(
     php_json_encode_init(&raw mut encoder);
     encoder.max_depth = depth as ::core::ffi::c_int;
     return_code = php_json_encode_zval(buf, val, options, &raw mut encoder);
-    json_globals.error_code = encoder.error_code;
+    (*json_globals.as_ptr()).error_code = encoder.error_code;
     return return_code;
 }
 pub unsafe fn php_json_encode(
@@ -555,7 +555,7 @@ pub unsafe fn php_json_encode(
         buf,
         val,
         options,
-        json_globals.encode_max_depth as zend_long,
+        (*json_globals.as_ptr()).encode_max_depth as zend_long,
     );
 }
 fn php_json_get_error_msg(
@@ -617,7 +617,7 @@ pub unsafe fn php_json_decode_ex(
     if php_json_yyparse(&raw mut parser) != 0 {
         let mut error_code: php_json_error_code = php_json_parser_error_code(&raw mut parser);
         if php_zend_type_core::flags_are_clear(options, PHP_JSON_THROW_ON_ERROR as zend_long) {
-            json_globals.error_code = error_code;
+            (*json_globals.as_ptr()).error_code = error_code;
         } else {
             zend_throw_exception(
                 php_json_exception_ce.get(),
@@ -689,7 +689,7 @@ pub unsafe fn php_json_validate_ex(
     );
     if php_json_yyparse(&raw mut parser) != 0 {
         let mut error_code: php_json_error_code = php_json_parser_error_code(&raw mut parser);
-        json_globals.error_code = error_code;
+        (*json_globals.as_ptr()).error_code = error_code;
         return false_0 != 0;
     }
     return true_0 != 0;
@@ -853,7 +853,7 @@ pub unsafe fn zif_json_encode(
     if php_zend_type_core::flags_are_clear(options, PHP_JSON_THROW_ON_ERROR as zend_long)
         || php_zend_type_core::flags_any_set(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR as zend_long)
     {
-        json_globals.error_code = encoder.error_code;
+        (*json_globals.as_ptr()).error_code = encoder.error_code;
         if encoder.error_code as ::core::ffi::c_uint
             != PHP_JSON_ERROR_NONE as ::core::ffi::c_int as ::core::ffi::c_uint
             && php_zend_type_core::flags_are_clear(options, PHP_JSON_PARTIAL_OUTPUT_ON_ERROR as zend_long)
@@ -1075,11 +1075,11 @@ pub unsafe fn zif_json_decode(
         return;
     }
     if php_zend_type_core::flags_are_clear(options, PHP_JSON_THROW_ON_ERROR as zend_long) {
-        json_globals.error_code = PHP_JSON_ERROR_NONE;
+        (*json_globals.as_ptr()).error_code = PHP_JSON_ERROR_NONE;
     }
     if php_zend_type_core::value_is_zero(str_len) {
         if php_zend_type_core::flags_are_clear(options, PHP_JSON_THROW_ON_ERROR as zend_long) {
-            json_globals.error_code = PHP_JSON_ERROR_SYNTAX;
+            (*json_globals.as_ptr()).error_code = PHP_JSON_ERROR_SYNTAX;
         } else {
             zend_throw_exception(
                 php_json_exception_ce.get(),
@@ -1269,11 +1269,11 @@ pub unsafe fn zif_json_validate(
         return;
     }
     if php_zend_type_core::value_is_zero(str_len) {
-        json_globals.error_code = PHP_JSON_ERROR_SYNTAX;
+        (*json_globals.as_ptr()).error_code = PHP_JSON_ERROR_SYNTAX;
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    json_globals.error_code = PHP_JSON_ERROR_NONE;
+    (*json_globals.as_ptr()).error_code = PHP_JSON_ERROR_NONE;
     if php_zend_type_core::value_is_nonpositive(depth) {
         zend_argument_value_error(
             2 as uint32_t,
@@ -1308,7 +1308,7 @@ pub unsafe fn zif_json_last_error(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = json_globals.error_code as zend_long;
+    (*__z).value.lval = (*json_globals.as_ptr()).error_code as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 pub unsafe fn zif_json_last_error_msg(
@@ -1322,7 +1322,7 @@ pub unsafe fn zif_json_last_error_msg(
         zend_wrong_parameters_none_error();
         return;
     }
-    let mut _s: *const ::core::ffi::c_char = php_json_get_error_msg(json_globals.error_code);
+    let mut _s: *const ::core::ffi::c_char = php_json_get_error_msg((*json_globals.as_ptr()).error_code);
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =
         zend_string_init(_s, strlen(_s), false) as *mut zend_string;

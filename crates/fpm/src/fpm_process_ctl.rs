@@ -179,7 +179,7 @@ unsafe fn fpm_pctl_cleanup(
         free(saved_argv.get() as *mut ::core::ffi::c_void);
     }
 }
-static mut pctl_event: fpm_event_s = fpm_event_s {
+static pctl_event: php_zend_helpers::SyncCell<fpm_event_s> = php_zend_helpers::SyncCell::new(fpm_event_s {
     fd: 0,
     timeout: timeval { tv_sec: 0, tv_usec: 0 },
     frequency: timeval { tv_sec: 0, tv_usec: 0 },
@@ -188,7 +188,7 @@ static mut pctl_event: fpm_event_s = fpm_event_s {
     flags: 0,
     index: 0,
     which: 0,
-};
+});
 unsafe fn fpm_pctl_action(
     mut ev: *mut fpm_event_s,
     mut which: ::core::ffi::c_short,
@@ -203,7 +203,7 @@ unsafe fn fpm_pctl_timeout_set(
     mut sec: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     fpm_event_set(
-        &raw mut pctl_event,
+        pctl_event.as_ptr(),
         -(1 as ::core::ffi::c_int),
         0 as ::core::ffi::c_int,
         Some(
@@ -213,7 +213,7 @@ unsafe fn fpm_pctl_timeout_set(
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     );
     fpm_event_add(
-        &raw mut pctl_event,
+        pctl_event.as_ptr(),
         (sec * 1000 as ::core::ffi::c_int) as ::core::ffi::c_ulong,
     );
     return 0 as ::core::ffi::c_int;

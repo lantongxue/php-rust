@@ -338,12 +338,12 @@ unsafe fn fpm_array_free(mut a: *mut fpm_array_s) {
     (*a).used = (*a).allocated;
 }
 pub const FPM_SCOREBOARD_ACTION_SET: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-static mut sockets_list: fpm_array_s = fpm_array_s {
+static sockets_list: php_zend_helpers::SyncCell<fpm_array_s> = php_zend_helpers::SyncCell::new(fpm_array_s {
     data: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     sz: 0,
     used: 0,
     allocated: 0,
-};
+});
 #[inline]
 unsafe fn fpm_sockets_get_env_name(
     mut envname: *mut ::core::ffi::c_char,
@@ -374,9 +374,9 @@ unsafe fn fpm_sockets_cleanup(
         ::core::ffi::c_char,
     >();
     let mut p: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut ls: *mut listening_socket_s = sockets_list.data as *mut listening_socket_s;
+    let mut ls: *mut listening_socket_s = (*sockets_list.as_ptr()).data as *mut listening_socket_s;
     i = 0 as ::core::ffi::c_uint;
-    while (i as size_t) < sockets_list.used {
+    while (i as size_t) < (*sockets_list.as_ptr()).used {
         if which != FPM_CLEANUP_PARENT_EXEC as ::core::ffi::c_int {
             close((*ls).sock);
         } else {
@@ -486,7 +486,7 @@ unsafe fn fpm_sockets_cleanup(
         unsetenv(&raw mut envname as *mut ::core::ffi::c_char);
         free(env_value as *mut ::core::ffi::c_void);
     }
-    fpm_array_free(&raw mut sockets_list);
+    fpm_array_free(sockets_list.as_ptr());
 }
 unsafe fn fpm_get_in_addr(mut sa: *mut sockaddr) -> *mut ::core::ffi::c_void {
     if (*sa).sa_family as ::core::ffi::c_int == AF_INET {
@@ -560,10 +560,10 @@ unsafe fn fpm_sockets_hash_op(
     match op {
         1 => {
             let mut i: ::core::ffi::c_uint = 0;
-            let mut ls: *mut listening_socket_s = sockets_list.data
+            let mut ls: *mut listening_socket_s = (*sockets_list.as_ptr()).data
                 as *mut listening_socket_s;
             i = 0 as ::core::ffi::c_uint;
-            while (i as size_t) < sockets_list.used {
+            while (i as size_t) < (*sockets_list.as_ptr()).used {
                 if strcmp((*ls).key, key) == 0 {
                     (*ls).refcount += 1;
                     return (*ls).sock;
@@ -576,7 +576,7 @@ unsafe fn fpm_sockets_hash_op(
             let mut ls_0: *mut listening_socket_s = ::core::ptr::null_mut::<
                 listening_socket_s,
             >();
-            ls_0 = fpm_array_push(&raw mut sockets_list) as *mut listening_socket_s;
+            ls_0 = fpm_array_push(sockets_list.as_ptr()) as *mut listening_socket_s;
             if php_zend_type_core::ptr_is_present(ls_0.is_null()) {
                 if op == FPM_STORE_SOCKET as ::core::ffi::c_int {
                     (*ls_0).refcount = 0 as ::core::ffi::c_int;
@@ -968,7 +968,7 @@ pub unsafe fn fpm_sockets_init_main() -> ::core::ffi::c_int {
     >();
     let mut ls: *mut listening_socket_s = ::core::ptr::null_mut::<listening_socket_s>();
     if fpm_array_init(
-            &raw mut sockets_list,
+            sockets_list.as_ptr(),
             ::core::mem::size_of::<listening_socket_s>() as ::core::ffi::c_uint,
             10 as ::core::ffi::c_uint,
         )
@@ -1081,16 +1081,16 @@ pub unsafe fn fpm_sockets_init_main() -> ::core::ffi::c_int {
         }
         wp = (*wp).next;
     }
-    ls = sockets_list.data as *mut listening_socket_s;
+    ls = (*sockets_list.as_ptr()).data as *mut listening_socket_s;
     i = 0 as ::core::ffi::c_uint;
-    while (i as size_t) < sockets_list.used {
+    while (i as size_t) < (*sockets_list.as_ptr()).used {
         if (*ls).refcount == 0 as ::core::ffi::c_int {
             close((*ls).sock);
             if (*ls).type_0 == FPM_AF_UNIX as ::core::ffi::c_int {
                 unlink((*ls).key);
             }
             free((*ls).key as *mut ::core::ffi::c_void);
-            fpm_array_item_remove(&raw mut sockets_list, i);
+            fpm_array_item_remove(sockets_list.as_ptr(), i);
         } else {
             i = i.wrapping_add(1);
             ls = ls.offset(1);

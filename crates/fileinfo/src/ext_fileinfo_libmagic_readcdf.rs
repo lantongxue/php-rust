@@ -984,7 +984,7 @@ unsafe fn cdf_check_summary_info(
     }
     return i;
 }
-static mut sectioninfo: [sinfo; 6] = [
+static sectioninfo: php_zend_helpers::SyncCell<[sinfo; 6]> = php_zend_helpers::SyncCell::new([
     sinfo {
         name: b"Encrypted\0" as *const u8 as *const ::core::ffi::c_char,
         mime: b"encrypted\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1093,7 +1093,7 @@ static mut sectioninfo: [sinfo; 6] = [
             0 as ::core::ffi::c_int,
         ],
     },
-];
+]);
 unsafe fn cdf_file_dir_info(
     mut ms: *mut magic_set,
     mut dir: *const cdf_dir_t,
@@ -1105,7 +1105,7 @@ unsafe fn cdf_file_dir_info(
         < (::core::mem::size_of::<[sinfo; 6]>() as usize)
             .wrapping_div(::core::mem::size_of::<sinfo>() as usize)
     {
-        let mut si: *const sinfo = (&raw mut sectioninfo as *mut sinfo)
+        let mut si: *const sinfo = (sectioninfo.as_ptr() as *mut sinfo)
             .offset(sd as isize) as *mut sinfo;
         j = 0 as size_t;
         while !(*si).sections[j as usize].is_null() {

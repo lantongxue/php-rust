@@ -50,7 +50,7 @@ pub unsafe fn bc_floor_or_ceil(
             nptr = nptr.offset(1);
         }
         if !(php_zend_type_core::value_is_zero(count)) {
-            tmp = _bc_do_add(result, bcmath_globals._one_);
+            tmp = _bc_do_add(result, (*bcmath_globals.as_ptr())._one_);
             (*tmp).n_sign = (*result).n_sign;
             _bc_free_num_ex(&raw mut result, false);
             result = tmp;

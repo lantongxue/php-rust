@@ -212,7 +212,7 @@ pub unsafe fn bc_raise(
     let mut is_neg: bool = false;
     if exponent == 0 as ::core::ffi::c_long {
         _bc_free_num_ex(result, false);
-        *result = bc_copy_num(bcmath_globals._one_);
+        *result = bc_copy_num((*bcmath_globals.as_ptr())._one_);
         return BC_RAISE_STATUS_OK;
     }
     if exponent < 0 as ::core::ffi::c_long {
@@ -234,7 +234,7 @@ pub unsafe fn bc_raise(
             return BC_RAISE_STATUS_DIVIDE_BY_ZERO;
         }
         _bc_free_num_ex(result, false);
-        *result = bc_copy_num(bcmath_globals._zero_);
+        *result = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
         return BC_RAISE_STATUS_OK;
     }
     if ((*base).n_len
@@ -297,7 +297,7 @@ pub unsafe fn bc_raise(
         (*power).n_sign = power_sign;
     }
     if is_neg {
-        if bc_divide(bcmath_globals._one_, power, result, rscale) as ::core::ffi::c_int
+        if bc_divide((*bcmath_globals.as_ptr())._one_, power, result, rscale) as ::core::ffi::c_int
             == false_0
         {
             _bc_free_num_ex(&raw mut power, false);

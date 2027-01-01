@@ -786,7 +786,7 @@ pub unsafe fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub static mut exif_globals: zend_exif_globals = _zend_exif_globals {
+pub static exif_globals: php_zend_helpers::SyncCell<zend_exif_globals> = php_zend_helpers::SyncCell::new(_zend_exif_globals {
     encode_unicode: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
     decode_unicode_be: ::core::ptr::null::<::core::ffi::c_char>()
@@ -799,7 +799,7 @@ pub static mut exif_globals: zend_exif_globals = _zend_exif_globals {
     decode_jis_le: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
     tag_table_cache: ::core::ptr::null::<HashTable>() as *mut HashTable,
-};
+});
 pub unsafe fn OnUpdateEncode(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -886,7 +886,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
+            mh_arg2: exif_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"ISO-8859-15\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -906,7 +906,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
+            mh_arg2: exif_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"UCS-2BE\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -926,7 +926,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
+            mh_arg2: exif_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"UCS-2LE\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -945,7 +945,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 24 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
+            mh_arg2: exif_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -965,7 +965,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
+            mh_arg2: exif_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"JIS\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -984,7 +984,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut exif_globals as *mut ::core::ffi::c_void,
+            mh_arg2: exif_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"JIS\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1028,7 +1028,7 @@ pub unsafe fn zm_startup_exif(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_exif(&raw mut exif_globals);
+        zm_globals_ctor_exif(exif_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -1046,9 +1046,9 @@ pub unsafe fn zm_shutdown_exif(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
-    if php_zend_type_core::ptr_is_present(exif_globals.tag_table_cache.is_null()) {
-        zend_hash_destroy(exif_globals.tag_table_cache);
-        free(exif_globals.tag_table_cache as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present((*exif_globals.as_ptr()).tag_table_cache.is_null()) {
+        zend_hash_destroy((*exif_globals.as_ptr()).tag_table_cache);
+        free((*exif_globals.as_ptr()).tag_table_cache as *mut ::core::ffi::c_void);
     }
     return SUCCESS;
 }
@@ -1098,7 +1098,7 @@ pub static mut exif_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_EXIF_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_exif_globals>() as size_t,
-        globals_ptr: &raw const exif_globals as *mut zend_exif_globals
+        globals_ptr: (exif_globals.as_ptr() as *const _) as *mut zend_exif_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_exif_globals, ()>,
@@ -5154,25 +5154,25 @@ unsafe fn exif_get_tag_ht(
     mut tag_table: *const tag_info_type,
 ) -> *mut HashTable {
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if php_zend_type_core::ptr_is_absent(exif_globals.tag_table_cache.is_null()) {
-        exif_globals.tag_table_cache = malloc(
+    if php_zend_type_core::ptr_is_absent((*exif_globals.as_ptr()).tag_table_cache.is_null()) {
+        (*exif_globals.as_ptr()).tag_table_cache = malloc(
             ::core::mem::size_of::<HashTable>() as size_t,
         ) as *mut HashTable;
         _zend_hash_init(
-            exif_globals.tag_table_cache,
+            (*exif_globals.as_ptr()).tag_table_cache,
             0 as uint32_t,
             Some(exif_tag_ht_dtor),
             true,
         );
     }
-    ht = zend_hash_index_find_ptr(exif_globals.tag_table_cache, tag_table as zend_ulong)
+    ht = zend_hash_index_find_ptr((*exif_globals.as_ptr()).tag_table_cache, tag_table as zend_ulong)
         as *mut HashTable;
     if php_zend_type_core::ptr_is_present(ht.is_null()) {
         return ht;
     }
     ht = exif_make_tag_ht(tag_table);
     zend_hash_index_add_new_ptr(
-        exif_globals.tag_table_cache,
+        (*exif_globals.as_ptr()).tag_table_cache,
         tag_table as zend_ulong,
         ht as *mut ::core::ffi::c_void,
     );
@@ -9965,7 +9965,7 @@ unsafe fn exif_read_from_impl(
     (*ImageInfo).infile = stream;
     (*ImageInfo).FileName = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if (*(*ImageInfo).infile).ops
-        == &raw mut php_stream_stdio_ops as *const php_stream_ops
+        == php_stream_stdio_ops.as_ptr() as *const php_stream_ops
     {
         if php_zend_type_core::ptr_is_present((*stream).orig_path.is_null())
             && stat((*stream).orig_path, &raw mut st) >= 0 as ::core::ffi::c_int
@@ -10006,12 +10006,12 @@ unsafe fn exif_read_from_impl(
     (*ImageInfo).read_thumbnail = read_thumbnail;
     (*ImageInfo).read_all = read_all;
     (*ImageInfo).Thumbnail.filetype = IMAGE_FILETYPE_UNKNOWN;
-    (*ImageInfo).encode_unicode = _estrdup(exif_globals.encode_unicode);
-    (*ImageInfo).decode_unicode_be = _estrdup(exif_globals.decode_unicode_be);
-    (*ImageInfo).decode_unicode_le = _estrdup(exif_globals.decode_unicode_le);
-    (*ImageInfo).encode_jis = _estrdup(exif_globals.encode_jis);
-    (*ImageInfo).decode_jis_be = _estrdup(exif_globals.decode_jis_be);
-    (*ImageInfo).decode_jis_le = _estrdup(exif_globals.decode_jis_le);
+    (*ImageInfo).encode_unicode = _estrdup((*exif_globals.as_ptr()).encode_unicode);
+    (*ImageInfo).decode_unicode_be = _estrdup((*exif_globals.as_ptr()).decode_unicode_be);
+    (*ImageInfo).decode_unicode_le = _estrdup((*exif_globals.as_ptr()).decode_unicode_le);
+    (*ImageInfo).encode_jis = _estrdup((*exif_globals.as_ptr()).encode_jis);
+    (*ImageInfo).decode_jis_be = _estrdup((*exif_globals.as_ptr()).decode_jis_be);
+    (*ImageInfo).decode_jis_le = _estrdup((*exif_globals.as_ptr()).decode_jis_le);
     (*ImageInfo).ifd_nesting_level = 0 as ::core::ffi::c_int;
     (*ImageInfo).ifd_count = 0 as ::core::ffi::c_int;
     (*ImageInfo).num_errors = 0 as ::core::ffi::c_int;

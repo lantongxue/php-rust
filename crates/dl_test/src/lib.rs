@@ -327,10 +327,10 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_release;
 
-pub static mut dl_test_globals: zend_dl_test_globals = _zend_dl_test_globals {
+pub static dl_test_globals: php_zend_helpers::SyncCell<zend_dl_test_globals> = php_zend_helpers::SyncCell::new(_zend_dl_test_globals {
     long_value: 0,
     string_value: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
-};
+});
 pub unsafe fn zif_dl_test_test1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -650,7 +650,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = php_
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut dl_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: dl_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -669,7 +669,7 @@ static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = php_
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut dl_test_globals as *mut ::core::ffi::c_void,
+            mh_arg2: dl_test_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"hello\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -948,7 +948,7 @@ pub static dl_test_module_entry: php_zend_helpers::SyncCell<zend_module_entry> =
         ),
         version: PHP_DL_TEST_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_dl_test_globals>() as size_t,
-        globals_ptr: &raw const dl_test_globals as *mut zend_dl_test_globals
+        globals_ptr: (dl_test_globals.as_ptr() as *const _) as *mut zend_dl_test_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_dl_test_globals, ()>,

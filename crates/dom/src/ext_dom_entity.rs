@@ -420,7 +420,7 @@ pub unsafe fn dom_entity_actual_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    if !dom_globals.suppress_warnings {
+    if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
             b"Property DOMEntity::$actualEncoding is deprecated\0" as *const u8
@@ -439,7 +439,7 @@ pub unsafe fn dom_entity_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    if !dom_globals.suppress_warnings {
+    if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
             b"Property DOMEntity::$encoding is deprecated\0" as *const u8
@@ -458,7 +458,7 @@ pub unsafe fn dom_entity_version_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    if !dom_globals.suppress_warnings {
+    if !(*dom_globals.as_ptr()).suppress_warnings {
         zend_error(
             E_DEPRECATED,
             b"Property DOMEntity::$version is deprecated\0" as *const u8

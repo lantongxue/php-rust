@@ -11446,7 +11446,7 @@ pub unsafe fn zim_Imagick_newPseudoImage(
     {
         return;
     }
-    if imagick_globals.allow_zero_dimension_images as ::core::ffi::c_int
+    if (*imagick_globals.as_ptr()).allow_zero_dimension_images as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
     {
         if php_zend_type_core::value_is_zero(columns) {
@@ -23519,7 +23519,7 @@ pub unsafe fn zim_Imagick_setImageProgressMonitor(
         php_imagick_object,
     >();
     let mut rc: php_imagick_rw_result_t = IMAGICK_RW_OK;
-    if !imagick_globals.progress_monitor {
+    if !(*imagick_globals.as_ptr()).progress_monitor {
         php_imagick_throw_exception(
             IMAGICK_CLASS,
             b"Progress monitoring is disabled in ini-settings\0" as *const u8
@@ -23710,7 +23710,7 @@ pub unsafe fn zim_Imagick_setProgressMonitor(
     } else {
         _emalloc(::core::mem::size_of::<php_imagick_callback>() as size_t)
     }) as *mut php_imagick_callback;
-    (*callback).previous_callback = imagick_globals.progress_callback
+    (*callback).previous_callback = (*imagick_globals.as_ptr()).progress_callback
         as *mut _php_imagick_callback;
     let mut _pz: *mut zval = user_callback;
     if php_zend_type_core::TypeFlags::new((*_pz).u1.v.type_flags).is_nonzero() {
@@ -23722,7 +23722,7 @@ pub unsafe fn zim_Imagick_setProgressMonitor(
     let mut _t: uint32_t = (*_z2).u1.type_info;
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
-    imagick_globals.progress_callback = callback;
+    (*imagick_globals.as_ptr()).progress_callback = callback;
     intern = php_imagick_fetch_object(
         (*if zval_get_type(&raw mut (*execute_data).This) as ::core::ffi::c_int
             == 8 as ::core::ffi::c_int

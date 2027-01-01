@@ -609,14 +609,14 @@ pub const PHP_ICONV_MIME_DECODE_STRICT: ::core::ffi::c_int = (1 as ::core::ffi::
     << 0 as ::core::ffi::c_int;
 pub const PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-pub static mut iconv_globals: zend_iconv_globals = _zend_iconv_globals {
+pub static iconv_globals: php_zend_helpers::SyncCell<zend_iconv_globals> = php_zend_helpers::SyncCell::new(_zend_iconv_globals {
     input_encoding: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
     internal_encoding: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
     output_encoding: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
-};
+});
 #[no_mangle]
 pub static mut iconv_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
@@ -643,7 +643,7 @@ pub static mut iconv_module_entry: zend_module_entry = unsafe {
         ),
         version: PHP_ICONV_VERSION.as_ptr(),
         globals_size: ::core::mem::size_of::<zend_iconv_globals>() as size_t,
-        globals_ptr: &raw const iconv_globals as *mut zend_iconv_globals
+        globals_ptr: (iconv_globals.as_ptr() as *const _) as *mut zend_iconv_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_iconv_globals, ()>,
@@ -748,7 +748,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut iconv_globals as *mut ::core::ffi::c_void,
+            mh_arg2: iconv_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -767,7 +767,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut iconv_globals as *mut ::core::ffi::c_void,
+            mh_arg2: iconv_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -787,7 +787,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 4]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut iconv_globals as *mut ::core::ffi::c_void,
+            mh_arg2: iconv_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -822,7 +822,7 @@ pub unsafe fn zm_startup_miconv(
     // without it the ini surface was 174 vs oracle 292.
     
     if PHP_C2RUST_REAL_STARTUP.get() {
-        zm_globals_ctor_iconv(&raw mut iconv_globals);
+        zm_globals_ctor_iconv(iconv_globals.as_ptr());
         zend_register_ini_entries_ex(
             &raw const ini_entries as *const zend_ini_entry_def,
             module_number,
@@ -896,29 +896,29 @@ pub unsafe fn zm_info_miconv(mut zend_module: *mut zend_module_entry) {
     display_ini_entries(zend_module);
 }
 unsafe fn get_internal_encoding() -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present(iconv_globals.internal_encoding.is_null())
-        && *iconv_globals.internal_encoding.offset(0 as ::core::ffi::c_int as isize)
+    if php_zend_type_core::ptr_is_present((*iconv_globals.as_ptr()).internal_encoding.is_null())
+        && *(*iconv_globals.as_ptr()).internal_encoding.offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int != 0
     {
-        return iconv_globals.internal_encoding;
+        return (*iconv_globals.as_ptr()).internal_encoding;
     }
     return php_get_internal_encoding();
 }
 unsafe fn get_input_encoding() -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present(iconv_globals.input_encoding.is_null())
-        && *iconv_globals.input_encoding.offset(0 as ::core::ffi::c_int as isize)
+    if php_zend_type_core::ptr_is_present((*iconv_globals.as_ptr()).input_encoding.is_null())
+        && *(*iconv_globals.as_ptr()).input_encoding.offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int != 0
     {
-        return iconv_globals.input_encoding;
+        return (*iconv_globals.as_ptr()).input_encoding;
     }
     return php_get_input_encoding();
 }
 unsafe fn get_output_encoding() -> *const ::core::ffi::c_char {
-    if php_zend_type_core::ptr_is_present(iconv_globals.output_encoding.is_null())
-        && *iconv_globals.output_encoding.offset(0 as ::core::ffi::c_int as isize)
+    if php_zend_type_core::ptr_is_present((*iconv_globals.as_ptr()).output_encoding.is_null())
+        && *(*iconv_globals.as_ptr()).output_encoding.offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int != 0
     {
-        return iconv_globals.output_encoding;
+        return (*iconv_globals.as_ptr()).output_encoding;
     }
     return php_get_output_encoding();
 }

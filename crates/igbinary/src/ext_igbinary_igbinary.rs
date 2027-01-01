@@ -1151,10 +1151,10 @@ pub static igbinary_module_entry: php_zend_helpers::SyncCell<zend_module_entry> 
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub static mut igbinary_globals: zend_igbinary_globals = _zend_igbinary_globals {
+pub static igbinary_globals: php_zend_helpers::SyncCell<zend_igbinary_globals> = php_zend_helpers::SyncCell::new(_zend_igbinary_globals {
     compact_strings: false,
     unserialize_max_depth: 0,
-};
+});
 pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = php_zend_helpers::SyncStatic([
         _zend_ini_entry_def {
             name: b"igbinary.compact_strings\0" as *const u8
@@ -1164,7 +1164,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut igbinary_globals as *mut ::core::ffi::c_void,
+            mh_arg2: igbinary_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
@@ -1187,7 +1187,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 3]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut igbinary_globals as *mut ::core::ffi::c_void,
+            mh_arg2: igbinary_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"4096\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2819,7 +2819,7 @@ unsafe fn igbinary_serialize_data_init(
         hash_si_init(&raw mut (*igsd).strings, 16 as uint32_t);
         hash_si_ptr_init(&raw mut (*igsd).references, 16 as size_t);
         (*igsd).references_id = 0 as uint32_t;
-        (*igsd).compact_strings = igbinary_globals.compact_strings;
+        (*igsd).compact_strings = (*igbinary_globals.as_ptr()).compact_strings;
         (*igsd).deferred_dtor_tracker.zvals = ::core::ptr::null_mut::<zval>();
         (*igsd).deferred_dtor_tracker.count = 0 as size_t;
         (*igsd).deferred_dtor_tracker.capacity = 0 as size_t;
@@ -4486,7 +4486,7 @@ unsafe fn igbinary_unserialize_data_init(
     >();
     let mut strings: *mut *mut zend_string = ::core::ptr::null_mut::<*mut zend_string>();
     (*igsd).cur_depth = 0 as zend_long;
-    (*igsd).max_depth = igbinary_globals.unserialize_max_depth;
+    (*igsd).max_depth = (*igbinary_globals.as_ptr()).unserialize_max_depth;
     references = (if 0 != 0 {
         if (::core::mem::size_of::<igbinary_value_ref>() as usize)
             .wrapping_mul(4 as usize) <= 8 as usize

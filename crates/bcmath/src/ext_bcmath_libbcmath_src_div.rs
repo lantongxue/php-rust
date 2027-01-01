@@ -408,7 +408,7 @@ pub unsafe fn bc_divide(
     if !bc_is_zero(numerator) {
         if _bc_do_compare(
             divisor,
-            bcmath_globals._one_,
+            (*bcmath_globals.as_ptr())._one_,
             (*divisor).n_scale,
             false_0 != 0,
         ) as ::core::ffi::c_int == BCMATH_EQUAL as ::core::ffi::c_int
@@ -540,7 +540,7 @@ pub unsafe fn bc_divide(
             }
         }
     }
-    *quot = bc_copy_num(bcmath_globals._zero_);
+    *quot = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
     return true_0 != 0;
 }
 pub const BC_VECTOR_SIZE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

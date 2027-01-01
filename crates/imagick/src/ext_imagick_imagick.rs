@@ -928,7 +928,7 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_object_properties_size;
 
-pub static mut imagick_globals: zend_imagick_globals = _zend_imagick_globals {
+pub static imagick_globals: php_zend_helpers::SyncCell<zend_imagick_globals> = php_zend_helpers::SyncCell::new(_zend_imagick_globals {
     locale_fix: false,
     progress_monitor: false,
     skip_version_check: false,
@@ -937,7 +937,7 @@ pub static mut imagick_globals: zend_imagick_globals = _zend_imagick_globals {
     shutdown_sleep_count: 0,
     progress_callback: ::core::ptr::null::<php_imagick_callback>()
         as *mut php_imagick_callback,
-};
+});
 pub static php_imagick_sc_entry: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry);
@@ -1365,7 +1365,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg2: imagick_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1385,7 +1385,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 2 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg2: imagick_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1405,7 +1405,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg2: imagick_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1423,7 +1423,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 3 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg2: imagick_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1441,7 +1441,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg2: imagick_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"10\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -1461,7 +1461,7 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 7]> = 
                    ,
             ),
             mh_arg1: 4 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
-            mh_arg2: &raw mut imagick_globals as *mut ::core::ffi::c_void,
+            mh_arg2: imagick_globals.as_ptr() as *mut ::core::ffi::c_void,
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: None,
@@ -2203,7 +2203,7 @@ pub unsafe fn zm_startup_imagick(
     (*php_imagickkernel_sc_entry.get()).default_object_handlers = imagickkernel_object_handlers.as_ptr();
     php_imagick_initialize_constants();
     // NOTE (round 554): REGISTER_INI_ENTRIES stripped; harness Once in INI_INIT.
-    if imagick_first_minit && !imagick_globals.skip_version_check {
+    if imagick_first_minit && !(*imagick_globals.as_ptr()).skip_version_check {
         checkImagickVersion();
     }
     return SUCCESS;
@@ -2335,8 +2335,8 @@ pub unsafe fn zm_activate_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    imagick_globals.progress_callback = ::core::ptr::null_mut::<php_imagick_callback>();
-    if imagick_globals.set_single_thread {
+    (*imagick_globals.as_ptr()).progress_callback = ::core::ptr::null_mut::<php_imagick_callback>();
+    if (*imagick_globals.as_ptr()).set_single_thread {
         MagickSetResourceLimit(ThreadResource, 1 as MagickSizeType);
     }
     return SUCCESS;
@@ -2345,12 +2345,12 @@ pub unsafe fn zm_deactivate_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    let mut progress_callback: *mut php_imagick_callback = imagick_globals
+    let mut progress_callback: *mut php_imagick_callback = imagick_globals.get()
         .progress_callback;
     if php_zend_type_core::ptr_is_present(progress_callback.is_null()) {
         php_imagick_cleanup_progress_callback(progress_callback);
         _efree(progress_callback as *mut ::core::ffi::c_void);
-        imagick_globals.progress_callback = ::core::ptr::null_mut::<
+        (*imagick_globals.as_ptr()).progress_callback = ::core::ptr::null_mut::<
             php_imagick_callback,
         >();
     }

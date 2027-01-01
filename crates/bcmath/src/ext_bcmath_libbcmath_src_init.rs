@@ -67,13 +67,13 @@ unsafe fn _bc_new_num_nonzeroed_ex_internal(
     );
     required_size &= ZEND_MM_ALIGNMENT.wrapping_neg();
     let mut temp: bc_num = ::core::ptr::null_mut::<bc_struct>();
-    if !persistent && php_zend_type_core::ptr_is_present(bcmath_globals.arena.is_null())
+    if !persistent && php_zend_type_core::ptr_is_present((*bcmath_globals.as_ptr()).arena.is_null())
         && required_size
-            <= (BC_ARENA_SIZE as size_t).wrapping_sub(bcmath_globals.arena_offset)
+            <= (BC_ARENA_SIZE as size_t).wrapping_sub((*bcmath_globals.as_ptr()).arena_offset)
     {
-        temp = bcmath_globals.arena.offset(bcmath_globals.arena_offset as isize)
+        temp = (*bcmath_globals.as_ptr()).arena.offset((*bcmath_globals.as_ptr()).arena_offset as isize)
             as bc_num;
-        bcmath_globals.arena_offset = bcmath_globals
+        (*bcmath_globals.as_ptr()).arena_offset = bcmath_globals.get()
             .arena_offset
             .wrapping_add(required_size);
         (*temp).n_refs = 2 as ::core::ffi::c_uint;
@@ -193,24 +193,24 @@ pub unsafe fn _bc_free_num_ex(mut num: *mut bc_num, mut persistent: bool) {
     *num = ::core::ptr::null_mut::<bc_struct>();
 }
 pub unsafe fn bc_init_numbers() {
-    bcmath_globals._zero_ = _bc_new_num_ex(
+    (*bcmath_globals.as_ptr())._zero_ = _bc_new_num_ex(
         1 as size_t,
         0 as size_t,
         true,
     );
-    bcmath_globals._one_ = _bc_new_num_ex(
+    (*bcmath_globals.as_ptr())._one_ = _bc_new_num_ex(
         1 as size_t,
         0 as size_t,
         true,
     );
-    *(*bcmath_globals._one_).n_value.offset(0 as ::core::ffi::c_int as isize) = 1
+    *(*(*bcmath_globals.as_ptr())._one_).n_value.offset(0 as ::core::ffi::c_int as isize) = 1
         as ::core::ffi::c_char;
-    bcmath_globals._two_ = _bc_new_num_ex(
+    (*bcmath_globals.as_ptr())._two_ = _bc_new_num_ex(
         1 as size_t,
         0 as size_t,
         true,
     );
-    *(*bcmath_globals._two_).n_value.offset(0 as ::core::ffi::c_int as isize) = 2
+    *(*(*bcmath_globals.as_ptr())._two_).n_value.offset(0 as ::core::ffi::c_int as isize) = 2
         as ::core::ffi::c_char;
 }
 pub unsafe fn bc_force_free_number(mut num: *mut bc_num) {
@@ -222,7 +222,7 @@ pub unsafe fn bc_force_free_number(mut num: *mut bc_num) {
     *num = ::core::ptr::null_mut::<bc_struct>();
 }
 pub unsafe fn bc_init_num(mut num: *mut bc_num) {
-    *num = bc_copy_num(bcmath_globals._zero_);
+    *num = bc_copy_num((*bcmath_globals.as_ptr())._zero_);
 }
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
