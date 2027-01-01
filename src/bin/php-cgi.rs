@@ -596,7 +596,7 @@ fn run_once(
     unsafe {
         php_c2rust::cgi::init_request_info(std::ptr::null_mut());
         // SG(server_context) = (void*)1 for plain CGI.
-        sapi_globals.server_context = 1 as *mut std::ffi::c_void;
+        (*sapi_globals.as_ptr()).server_context = 1 as *mut std::ffi::c_void;
     }
     let mut no_headers = false;
     let mut no_chdir = false;
@@ -668,7 +668,7 @@ fn run_once(
 
     // Script resolution (cgi_main.c do_repeat).
     let env_path_translated: Option<String> = unsafe {
-        let pt = sapi_globals.request_info.path_translated;
+        let pt = (*sapi_globals.as_ptr()).request_info.path_translated;
         if pt.is_null() {
             None
         } else {
@@ -693,7 +693,7 @@ fn run_once(
         };
     if let Some(p) = &script_path {
         unsafe {
-            sapi_globals.request_info.path_translated =
+            (*sapi_globals.as_ptr()).request_info.path_translated =
                 CString::new(p.as_str())
                     .unwrap_or_else(|_| CString::new("").unwrap())
                     .into_raw();
@@ -703,7 +703,7 @@ fn run_once(
     // QUERY_STRING from leftover args (cgi_main.c do_repeat):
     // join argv[optind..] with arg_separator.input's first char.
     unsafe {
-        if sapi_globals.request_info.query_string.is_null()
+        if (*sapi_globals.as_ptr()).request_info.query_string.is_null()
             && optind < argv.len()
             && !cgi_env
         {
@@ -714,7 +714,7 @@ fn run_once(
                 .and_then(|(_, v)| v.chars().next())
                 .unwrap_or('&');
             let joined = argv[optind..].join(&sep.to_string());
-            sapi_globals.request_info.query_string =
+            (*sapi_globals.as_ptr()).request_info.query_string =
                 CString::new(joined)
                     .unwrap_or_else(|_| CString::new("").unwrap())
                     .into_raw();
@@ -916,7 +916,7 @@ fn open_failure(
         (404, "No input file specified.\n")
     };
     unsafe {
-        sapi_globals.sapi_headers.http_response_code = code;
+        (*sapi_globals.as_ptr()).sapi_headers.http_response_code = code;
     }
     let snippet = format!("<?php echo {};", php_single_quote(msg));
     let _ = run_snippet(&snippet, ini, req_argv, "");
@@ -1180,7 +1180,7 @@ fn fcgi_accept_loop(
     let mut exit_status: i32 = 0;
     while unsafe { fcgi::fcgi_accept_request(request) } >= 0 {
         unsafe {
-            sapi_globals.server_context =
+            (*sapi_globals.as_ptr()).server_context =
                 request as *mut std::ffi::c_void;
             php_c2rust::cgi::set_fcgi_request(request);
             php_c2rust::cgi::init_request_info(request);
@@ -1226,7 +1226,7 @@ fn fcgi_accept_loop(
 /// switch. Returns EG(exit_status) for the loop.
 fn run_fcgi_once(behavior: u8, ini: &[(String, String)]) -> i32 {
     let script_path: Option<String> = unsafe {
-        let pt = sapi_globals.request_info.path_translated;
+        let pt = (*sapi_globals.as_ptr()).request_info.path_translated;
         if pt.is_null() {
             None
         } else {
@@ -1315,7 +1315,7 @@ fn fcgi_open_failure(
         _ => (404, "No input file specified.\n"),
     };
     unsafe {
-        sapi_globals.sapi_headers.http_response_code = code;
+        (*sapi_globals.as_ptr()).sapi_headers.http_response_code = code;
     }
     let snippet = format!("<?php echo {};", php_single_quote(msg));
     let _ = run_snippet(&snippet, ini, &[], "");

@@ -1174,7 +1174,7 @@ pub unsafe fn zif_gc_collect_cycles(
         return;
     }
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = gc_collect_cycles.expect("non-null function pointer")() as zend_long;
+    (*__z).value.lval = (*gc_collect_cycles.as_ptr()).expect("non-null function pointer")() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
 pub unsafe fn zif_gc_enabled(
@@ -7003,7 +7003,7 @@ pub unsafe fn zend_fetch_debug_backtrace(
                                 match current_block {
                                     4394284396544049782 => {}
                                     _ => {
-                                        let mut func_0: *mut zend_function = *zend_flf_functions
+                                        let mut func_0: *mut zend_function = *zend_flf_functions.get()
                                             .offset((*opline).extended_value as isize);
                                         if !(crate::zend_type_core::ptr_is_present(last_call.is_null()) && (*last_call).func == func_0) {
                                             stack_frame = if false {

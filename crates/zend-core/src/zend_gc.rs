@@ -378,7 +378,7 @@ pub const Z_FROM_WEAKMAP_KEY: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const Z_FROM_WEAKMAP: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 #[no_mangle]
-pub static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int> = None;
+pub static gc_collect_cycles: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn0<::core::ffi::c_int>> = php_zend_helpers::SyncCell::new(None);
 static gc_globals: php_zend_helpers::SyncCell<zend_gc_globals> = php_zend_helpers::SyncCell::new(_zend_gc_globals {
     buf: ::core::ptr::null::<gc_root_buffer>() as *mut gc_root_buffer,
     gc_enabled: false,
@@ -916,7 +916,7 @@ unsafe fn gc_possible_root_when_full(mut ref_0: *mut zend_refcounted) {
     let mut newRoot: *mut gc_root_buffer = ::core::ptr::null_mut::<gc_root_buffer>();
     if crate::zend_type_core::value_is_nonzero((*gc_globals.as_ptr()).gc_enabled as ::core::ffi::c_int) && !(*gc_globals.as_ptr()).gc_active {
         zend_gc_addref(&mut (*ref_0).gc);
-        gc_adjust_threshold(gc_collect_cycles.expect("non-null function pointer")());
+        gc_adjust_threshold((*gc_collect_cycles.as_ptr()).expect("non-null function pointer")());
         if (zend_gc_delref(&mut (*ref_0).gc) == 0 as uint32_t) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0

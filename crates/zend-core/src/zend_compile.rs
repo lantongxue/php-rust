@@ -9029,7 +9029,7 @@ unsafe fn find_frameless_function_offset(
     mut arity: uint32_t,
     mut handler: *mut ::core::ffi::c_void,
 ) -> uint32_t {
-    let mut handlers: *mut *mut ::core::ffi::c_void = zend_flf_handlers;
+    let mut handlers: *mut *mut ::core::ffi::c_void = zend_flf_handlers.get();
     let mut current: *mut *mut ::core::ffi::c_void = handlers;
     while crate::zend_type_core::ptr_is_present(current.is_null()) {
         if *current == handler {

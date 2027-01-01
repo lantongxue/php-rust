@@ -1458,7 +1458,7 @@ fn main_inner() -> ExitCode {
     // the banner, and a startup fatal (removed directive) prints
     // instead of the banner with rc 1. The Version arm below runs
     // after the ini setup (php_init_config reads
-    // sapi_module.ini_entries), via an empty snippet — run_script_named
+    // (*sapi_module.as_ptr()).ini_entries), via an empty snippet — run_script_named
     // runs request_startup + the -d loop + the directive checks under
     // the bailout catch, like -i/-m — and the banner prints only when
     // it succeeds. -i/-v/-m never touch the file.

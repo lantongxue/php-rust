@@ -298,7 +298,7 @@ unsafe fn zend_op_array_collect(
         .offset((*call_graph).op_arrays_count as isize);
     let mut pinfo: *mut *mut zend_func_info =
         (&raw mut (*op_array).reserved as *mut *mut ::core::ffi::c_void)
-            .offset(zend_func_info_rid as isize) as *mut *mut ::core::ffi::c_void
+            .offset(zend_func_info_rid.get() as isize) as *mut *mut ::core::ffi::c_void
             as *mut *mut zend_func_info;
     *pinfo = func_info;
     let ref mut fresh7 = *(*call_graph)
@@ -549,7 +549,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
                         (*call_info).next_caller = ::core::ptr::null_mut::<zend_call_info>();
                     } else {
                         let mut callee_func_info: *mut zend_func_info = (*func).op_array.reserved
-                            [zend_func_info_rid as usize]
+                            [zend_func_info_rid.get() as usize]
                             as *mut zend_func_info;
                         if crate::zend_type_core::ptr_is_present(callee_func_info.is_null()) {
                             (*call_info).next_caller = (*callee_func_info).caller_info;
@@ -577,7 +577,7 @@ pub unsafe extern "C" fn zend_analyze_calls(
             | ZEND_FRAMELESS_ICALL_1
             | ZEND_FRAMELESS_ICALL_2
             | ZEND_FRAMELESS_ICALL_3 => {
-                func = *zend_flf_functions.offset((*opline).extended_value as isize);
+                func = *(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize);
                 let mut call_info_0: *mut zend_call_info = zend_arena_calloc(
                     arena,
                     1 as size_t,
@@ -656,7 +656,7 @@ unsafe fn zend_is_indirectly_recursive(
     if op_array == root {
         return true;
     }
-    func_info = (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+    func_info = (*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
     if zend_bitset_in(visited, (*func_info).num as uint32_t) {
         return false;
     }

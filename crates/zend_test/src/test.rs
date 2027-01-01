@@ -6177,30 +6177,30 @@ unsafe fn zif_zend_test_handle_post_data(
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
-    if php_zend_type_core::ptr_is_present(sapi_globals.rfc1867_uploaded_files.is_null()) {
+    if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).rfc1867_uploaded_files.is_null()) {
         destroy_uploaded_files_hash();
     }
     let mut old_stream: *mut php_stream = zend_test_post_stream.get();
-    let mut old_read_post: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_char, size_t, size_t> = sapi_module.read_post;
-    let mut old_request_info: sapi_request_info = sapi_globals.request_info;
-    let mut old_read_post_bytes: int64_t = sapi_globals.read_post_bytes;
-    let mut old_post_read: ::core::ffi::c_uchar = sapi_globals.post_read;
+    let mut old_read_post: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_char, size_t, size_t> = (*sapi_module.as_ptr()).read_post;
+    let mut old_request_info: sapi_request_info = (*sapi_globals.as_ptr()).request_info;
+    let mut old_read_post_bytes: int64_t = (*sapi_globals.as_ptr()).read_post_bytes;
+    let mut old_post_read: ::core::ffi::c_uchar = (*sapi_globals.as_ptr()).post_read;
     zend_test_post_stream.set(stream);
-    sapi_module.read_post = Some(
+    (*sapi_module.as_ptr()).read_post = Some(
         zend_test_read_post
            ,
     );
-    sapi_globals.request_info.request_method = b"POST\0" as *const u8
+    (*sapi_globals.as_ptr()).request_info.request_method = b"POST\0" as *const u8
         as *const ::core::ffi::c_char;
-    sapi_globals.request_info.content_type = content_type;
-    sapi_globals.request_info.content_length = content_length;
-    sapi_globals.request_info.content_type_dup = ::core::ptr::null_mut::<
+    (*sapi_globals.as_ptr()).request_info.content_type = content_type;
+    (*sapi_globals.as_ptr()).request_info.content_length = content_length;
+    (*sapi_globals.as_ptr()).request_info.content_type_dup = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    sapi_globals.request_info.post_entry = ::core::ptr::null_mut::<sapi_post_entry>();
-    sapi_globals.request_info.request_body = ::core::ptr::null_mut::<_php_stream>();
-    sapi_globals.read_post_bytes = 0 as int64_t;
-    sapi_globals.post_read = 0 as ::core::ffi::c_uchar;
+    (*sapi_globals.as_ptr()).request_info.post_entry = ::core::ptr::null_mut::<sapi_post_entry>();
+    (*sapi_globals.as_ptr()).request_info.request_body = ::core::ptr::null_mut::<_php_stream>();
+    (*sapi_globals.as_ptr()).read_post_bytes = 0 as int64_t;
+    (*sapi_globals.as_ptr()).post_read = 0 as ::core::ffi::c_uchar;
     let mut bailed_out: bool = false_0 != 0;
     let mut __orig_bailout: *mut sigjmp_buf = (*executor_globals.as_ptr()).bailout;
     let mut __bailout: sigjmp_buf = [__jmp_buf_tag {
@@ -6235,20 +6235,20 @@ unsafe fn zif_zend_test_handle_post_data(
         (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
-    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.request_body.is_null()) {
+    if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.request_body.is_null()) {
         _php_stream_free(
-            sapi_globals.request_info.request_body as *mut php_stream,
+            (*sapi_globals.as_ptr()).request_info.request_body as *mut php_stream,
             PHP_STREAM_FREE_CLOSE,
         );
     }
-    if php_zend_type_core::ptr_is_present(sapi_globals.request_info.content_type_dup.is_null()) {
-        _efree(sapi_globals.request_info.content_type_dup as *mut ::core::ffi::c_void);
+    if php_zend_type_core::ptr_is_present((*sapi_globals.as_ptr()).request_info.content_type_dup.is_null()) {
+        _efree((*sapi_globals.as_ptr()).request_info.content_type_dup as *mut ::core::ffi::c_void);
     }
     zend_test_post_stream.set(old_stream);
-    sapi_module.read_post = old_read_post;
-    sapi_globals.request_info = old_request_info;
-    sapi_globals.read_post_bytes = old_read_post_bytes;
-    sapi_globals.post_read = old_post_read;
+    (*sapi_module.as_ptr()).read_post = old_read_post;
+    (*sapi_globals.as_ptr()).request_info = old_request_info;
+    (*sapi_globals.as_ptr()).read_post_bytes = old_read_post_bytes;
+    (*sapi_globals.as_ptr()).post_read = old_post_read;
     if bailed_out {
         _zend_bailout(
             b"/home/hatch/workspace/php-src/ext/zend_test/test.c\0" as *const u8

@@ -1,3 +1,4 @@
+use crate::zend::zend_ticks_function;
 use crate::zend::zend_standard_class_def;
 use crate::zend_interfaces::zend_ce_countable;
 use crate::zend_exceptions::zend_ce_division_by_zero_error;
@@ -204,7 +205,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
-    static mut zend_ticks_function: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
     fn zend_detach_symbol_table(execute_data: *mut zend_execute_data);
     fn zend_attach_symbol_table(execute_data: *mut zend_execute_data);
     static std_object_handlers: zend_object_handlers;
@@ -3977,7 +3977,7 @@ pub unsafe extern "C" fn zend_frameless_observed_call(mut execute_data: *mut zen
         crate::zend_type_core::frameless_icall_num_args(
             (*opline).opcode as ::core::ffi::c_int,
         );
-    let mut fbc: *mut zend_function = *zend_flf_functions.offset((*opline).extended_value as isize);
+    let mut fbc: *mut zend_function = *(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize);
     let mut result: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize)
         as *mut zval;
@@ -18270,10 +18270,10 @@ unsafe fn ZEND_TICKS_SPEC_HANDLER(
         (*opline).extended_value,
     ) {
         executor_globals.ticks_count = 0 as ::core::ffi::c_int;
-        if zend_ticks_function.is_some() {
+        if (*zend_ticks_function.as_ptr()).is_some() {
             (*execute_data).opline = opline as *const zend_op;
             zend_fiber_switch_block();
-            zend_ticks_function.expect("non-null function pointer")(
+            (*zend_ticks_function.as_ptr()).expect("non-null function pointer")(
                 (*opline).extended_value as ::core::ffi::c_int,
             );
             zend_fiber_switch_unblock();
@@ -19225,7 +19225,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_2_SPEC_HANDLER(
     }
     let mut function: zend_frameless_function_2 =
         ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_frameless_function_2>(
-            *zend_flf_handlers.offset((*opline).extended_value as isize),
+            *(*zend_flf_handlers.as_ptr()).offset((*opline).extended_value as isize),
         );
     function.expect("non-null function pointer")(result, arg1, arg2);
     if crate::zend_type_core::operand_is_tmp_or_var((*opline).op1_type as ::core::ffi::c_int) {
@@ -19300,24 +19300,24 @@ unsafe fn ZEND_FRAMELESS_ICALL_2_SPEC_OBSERVER_HANDLER(
     }
     if crate::zend_type_core::c_bool_is_true(1)
         && (zend_observer_handler_is_unobserved(
-            ((if (**zend_flf_functions.offset((*opline).extended_value as isize))
+            ((if (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                 .common
                 .run_time_cache__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
                 *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
-                    (**zend_flf_functions.offset((*opline).extended_value as isize))
+                    (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                         .common
                         .run_time_cache__ptr as intptr_t as isize,
                 ) as *mut *mut ::core::ffi::c_void)
             } else {
-                (**zend_flf_functions.offset((*opline).extended_value as isize))
+                (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                     .common
                     .run_time_cache__ptr as *mut ::core::ffi::c_void
             }) as *mut *mut ::core::ffi::c_void)
                 .offset(
-                    (if (**zend_flf_functions.offset((*opline).extended_value as isize)).type_0
+                    (if (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize)).type_0
                         as ::core::ffi::c_int
                         != 1 as ::core::ffi::c_int
                     {
@@ -19334,7 +19334,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_2_SPEC_OBSERVER_HANDLER(
     } else {
         let mut function: zend_frameless_function_2 =
             ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_frameless_function_2>(
-                *zend_flf_handlers.offset((*opline).extended_value as isize),
+                *(*zend_flf_handlers.as_ptr()).offset((*opline).extended_value as isize),
             );
         function.expect("non-null function pointer")(result, arg1, arg2);
     }
@@ -19425,7 +19425,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_3_SPEC_HANDLER(
     }
     let mut function: zend_frameless_function_3 =
         ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_frameless_function_3>(
-            *zend_flf_handlers.offset((*opline).extended_value as isize),
+            *(*zend_flf_handlers.as_ptr()).offset((*opline).extended_value as isize),
         );
     function.expect("non-null function pointer")(result, arg1, arg2, arg3);
     if crate::zend_type_core::operand_is_tmp_or_var((*opline).op1_type as ::core::ffi::c_int) {
@@ -19530,24 +19530,24 @@ unsafe fn ZEND_FRAMELESS_ICALL_3_SPEC_OBSERVER_HANDLER(
     }
     if crate::zend_type_core::c_bool_is_true(1)
         && (zend_observer_handler_is_unobserved(
-            ((if (**zend_flf_functions.offset((*opline).extended_value as isize))
+            ((if (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                 .common
                 .run_time_cache__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
                 *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
-                    (**zend_flf_functions.offset((*opline).extended_value as isize))
+                    (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                         .common
                         .run_time_cache__ptr as intptr_t as isize,
                 ) as *mut *mut ::core::ffi::c_void)
             } else {
-                (**zend_flf_functions.offset((*opline).extended_value as isize))
+                (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                     .common
                     .run_time_cache__ptr as *mut ::core::ffi::c_void
             }) as *mut *mut ::core::ffi::c_void)
                 .offset(
-                    (if (**zend_flf_functions.offset((*opline).extended_value as isize)).type_0
+                    (if (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize)).type_0
                         as ::core::ffi::c_int
                         != 1 as ::core::ffi::c_int
                     {
@@ -19564,7 +19564,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_3_SPEC_OBSERVER_HANDLER(
     } else {
         let mut function: zend_frameless_function_3 =
             ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_frameless_function_3>(
-                *zend_flf_handlers.offset((*opline).extended_value as isize),
+                *(*zend_flf_handlers.as_ptr()).offset((*opline).extended_value as isize),
             );
         function.expect("non-null function pointer")(result, arg1, arg2, arg3);
     }
@@ -20451,7 +20451,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_1_SPEC_UNUSED_HANDLER(
     }
     let mut function: zend_frameless_function_1 =
         ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_frameless_function_1>(
-            *zend_flf_handlers.offset((*opline).extended_value as isize),
+            *(*zend_flf_handlers.as_ptr()).offset((*opline).extended_value as isize),
         );
     function.expect("non-null function pointer")(result, arg1);
     if crate::zend_type_core::operand_is_tmp_or_var((*opline).op1_type as ::core::ffi::c_int) {
@@ -20500,24 +20500,24 @@ unsafe fn ZEND_FRAMELESS_ICALL_1_SPEC_OBSERVER_HANDLER(
     }
     if crate::zend_type_core::c_bool_is_true(1)
         && (zend_observer_handler_is_unobserved(
-            ((if (**zend_flf_functions.offset((*opline).extended_value as isize))
+            ((if (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                 .common
                 .run_time_cache__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
                 *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
-                    (**zend_flf_functions.offset((*opline).extended_value as isize))
+                    (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                         .common
                         .run_time_cache__ptr as intptr_t as isize,
                 ) as *mut *mut ::core::ffi::c_void)
             } else {
-                (**zend_flf_functions.offset((*opline).extended_value as isize))
+                (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                     .common
                     .run_time_cache__ptr as *mut ::core::ffi::c_void
             }) as *mut *mut ::core::ffi::c_void)
                 .offset(
-                    (if (**zend_flf_functions.offset((*opline).extended_value as isize)).type_0
+                    (if (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize)).type_0
                         as ::core::ffi::c_int
                         != 1 as ::core::ffi::c_int
                     {
@@ -20534,7 +20534,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_1_SPEC_OBSERVER_HANDLER(
     } else {
         let mut function: zend_frameless_function_1 =
             ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_frameless_function_1>(
-                *zend_flf_handlers.offset((*opline).extended_value as isize),
+                *(*zend_flf_handlers.as_ptr()).offset((*opline).extended_value as isize),
             );
         function.expect("non-null function pointer")(result, arg1);
     }
@@ -114724,7 +114724,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_0_SPEC_UNUSED_UNUSED_HANDLER(
     (*result).u1.type_info = IS_NULL as uint32_t;
     let mut function: zend_frameless_function_0 =
         ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_frameless_function_0>(
-            *zend_flf_handlers.offset((*opline).extended_value as isize),
+            *(*zend_flf_handlers.as_ptr()).offset((*opline).extended_value as isize),
         );
     function.expect("non-null function pointer")(
         (execute_data as *mut ::core::ffi::c_char)
@@ -114752,24 +114752,24 @@ unsafe fn ZEND_FRAMELESS_ICALL_0_SPEC_OBSERVER_HANDLER(
     (*result).u1.type_info = IS_NULL as uint32_t;
     if crate::zend_type_core::c_bool_is_true(1)
         && (zend_observer_handler_is_unobserved(
-            ((if (**zend_flf_functions.offset((*opline).extended_value as isize))
+            ((if (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                 .common
                 .run_time_cache__ptr as uintptr_t
                 & 1 as ::core::ffi::c_long as uintptr_t
                 != 0
             {
                 *(((*compiler_globals.as_ptr()).map_ptr_base as *mut ::core::ffi::c_char).offset(
-                    (**zend_flf_functions.offset((*opline).extended_value as isize))
+                    (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                         .common
                         .run_time_cache__ptr as intptr_t as isize,
                 ) as *mut *mut ::core::ffi::c_void)
             } else {
-                (**zend_flf_functions.offset((*opline).extended_value as isize))
+                (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize))
                     .common
                     .run_time_cache__ptr as *mut ::core::ffi::c_void
             }) as *mut *mut ::core::ffi::c_void)
                 .offset(
-                    (if (**zend_flf_functions.offset((*opline).extended_value as isize)).type_0
+                    (if (**(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize)).type_0
                         as ::core::ffi::c_int
                         != 1 as ::core::ffi::c_int
                     {
@@ -114786,7 +114786,7 @@ unsafe fn ZEND_FRAMELESS_ICALL_0_SPEC_OBSERVER_HANDLER(
     } else {
         let mut function: zend_frameless_function_0 =
             ::core::mem::transmute::<*mut ::core::ffi::c_void, zend_frameless_function_0>(
-                *zend_flf_handlers.offset((*opline).extended_value as isize),
+                *(*zend_flf_handlers.as_ptr()).offset((*opline).extended_value as isize),
             );
         function.expect("non-null function pointer")(
             (execute_data as *mut ::core::ffi::c_char)

@@ -967,7 +967,7 @@ pub static zend_execute_ex: php_zend_helpers::SyncCell<php_zend_layout::OptRustF
 #[no_mangle]
 pub static zend_execute_internal: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>> = php_zend_helpers::SyncCell::new(None);
 #[no_mangle]
-pub static mut zend_autoload: php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry> = None;
+pub static zend_autoload: php_zend_helpers::SyncCell<php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry>> = php_zend_helpers::SyncCell::new(None);
 unsafe fn zend_extension_activator(mut extension: *mut zend_extension) {
     if (*extension).activate.is_some() {
         (*extension).activate.expect("non-null function pointer")();
@@ -2074,7 +2074,7 @@ pub unsafe fn zend_active_function_ex(
         if crate::zend_type_core::frameless_icall_opcode(
             (*op).opcode as ::core::ffi::c_int,
         ) {
-            func = *zend_flf_functions.offset((*op).extended_value as isize);
+            func = *(*zend_flf_functions.as_ptr()).offset((*op).extended_value as isize);
         }
     }
     return func;
@@ -3481,7 +3481,7 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
         }
         return ::core::ptr::null_mut::<zend_class_entry>();
     }
-    if zend_autoload.is_none() {
+    if (*zend_autoload.as_ptr()).is_none() {
         if crate::zend_type_core::ptr_is_absent(key.is_null()) {
             zend_string_release_ex(lc_name as *mut zend_string, false);
         }
@@ -3598,7 +3598,7 @@ pub unsafe extern "C" fn zend_lookup_class_ex(
     (*executor_globals.as_ptr()).filename_override = ::core::ptr::null_mut::<zend_string>();
     (*executor_globals.as_ptr()).lineno_override = -(1 as ::core::ffi::c_int) as zend_long;
     zend_exception_save();
-    ce = zend_autoload.expect("non-null function pointer")(autoload_name, lc_name);
+    ce = (*zend_autoload.as_ptr()).expect("non-null function pointer")(autoload_name, lc_name);
     zend_exception_restore();
     (*executor_globals.as_ptr()).filename_override = previous_filename;
     (*executor_globals.as_ptr()).lineno_override = previous_lineno;

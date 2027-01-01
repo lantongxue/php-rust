@@ -419,7 +419,7 @@ static mut func_info: HashTable = _zend_array {
     pDestructor: None,
 };
 #[no_mangle]
-pub static mut zend_func_info_rid: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
+pub static zend_func_info_rid: php_zend_helpers::SyncCell<::core::ffi::c_int> = php_zend_helpers::SyncCell::new(-(1 as ::core::ffi::c_int));
 pub unsafe fn zend_get_internal_func_info(
     mut callee_func: *const zend_function,
     mut call_info: *const zend_call_info,
@@ -477,7 +477,7 @@ pub unsafe extern "C" fn zend_get_func_info(
     } else {
         if !(*call_info).is_prototype {
             let mut info: *mut zend_func_info = (*(callee_func as *mut zend_op_array)).reserved
-                [zend_func_info_rid as usize]
+                [zend_func_info_rid.get() as usize]
                 as *mut zend_func_info;
             if crate::zend_type_core::ptr_is_present(info.is_null()) {
                 ret = (*info).return_info.type_0;
@@ -532,11 +532,11 @@ unsafe fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t
     }
 }
 pub unsafe fn zend_func_info_startup() -> zend_result {
-    if zend_func_info_rid == -(1 as ::core::ffi::c_int) {
-        zend_func_info_rid = zend_get_resource_handle(
+    if zend_func_info_rid.get() == -(1 as ::core::ffi::c_int) {
+        zend_func_info_rid.set(zend_get_resource_handle(
             b"Zend Optimizer\0" as *const u8 as *const ::core::ffi::c_char,
-        );
-        if zend_func_info_rid < 0 as ::core::ffi::c_int {
+        ));
+        if zend_func_info_rid.get() < 0 as ::core::ffi::c_int {
             return FAILURE;
         }
         _zend_hash_init(
@@ -564,9 +564,9 @@ pub unsafe fn zend_func_info_startup() -> zend_result {
     return SUCCESS;
 }
 pub unsafe fn zend_func_info_shutdown() -> zend_result {
-    if zend_func_info_rid != -(1 as ::core::ffi::c_int) {
+    if zend_func_info_rid.get() != -(1 as ::core::ffi::c_int) {
         zend_hash_destroy(&raw mut func_info);
-        zend_func_info_rid = -(1 as ::core::ffi::c_int);
+        zend_func_info_rid.set(-(1 as ::core::ffi::c_int));
     }
     return SUCCESS;
 }

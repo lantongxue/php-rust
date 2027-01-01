@@ -4912,7 +4912,7 @@ unsafe fn php_zlib_output_handler(
             ) as ::core::ffi::c_int
         {
             if php_zend_type_core::flags_are_clear(flags, PHP_OUTPUT_HANDLER_STARTED) {
-                if php_zend_type_core::value_is_nonzero(sapi_globals.headers_sent as ::core::ffi::c_int)
+                if php_zend_type_core::value_is_nonzero((*sapi_globals.as_ptr()).headers_sent as ::core::ffi::c_int)
                     || php_zend_type_core::value_is_zero((*zlib_globals.as_ptr()).output_compression)
                 {
                     deflateEnd(&raw mut (*ctx).Z);

@@ -2578,7 +2578,7 @@ unsafe extern "C" fn zend_error_va(
     let mut message: *mut zend_string =
         zend_vstrpprintf(0 as size_t, format, va.as_va_list());
     zend_observer_error_notify(type_0, file, lineno, message);
-    zend_error_cb.expect("non-null function pointer")(type_0, file, lineno, message);
+    (*zend_error_cb.as_ptr()).expect("non-null function pointer")(type_0, file, lineno, message);
     zend_string_release(message as *mut zend_string);
 }
 pub unsafe fn zend_exception_error(
@@ -2640,7 +2640,7 @@ pub unsafe fn zend_exception_error(
             ce_exception == zend_ce_parse_error.get(),
         );
         zend_observer_error_notify(type_0, file, line as uint32_t, message);
-        zend_error_cb.expect("non-null function pointer")(type_0, file, line as uint32_t, message);
+        (*zend_error_cb.as_ptr()).expect("non-null function pointer")(type_0, file, line as uint32_t, message);
         zend_string_release_ex(file as *mut zend_string, false);
         zend_string_release_ex(message as *mut zend_string, false);
     } else if crate::zend_type_core::exception_error_kind(

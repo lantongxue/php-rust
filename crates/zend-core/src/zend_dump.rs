@@ -1357,7 +1357,7 @@ pub unsafe extern "C" fn zend_dump_op(
         && (*opline).opcode as ::core::ffi::c_int <= ZEND_FRAMELESS_ICALL_3
     {
         let mut func: *mut zend_function =
-            *zend_flf_functions.offset((*opline).extended_value as isize);
+            *(*zend_flf_functions.as_ptr()).offset((*opline).extended_value as isize);
         fprintf(
             stderr,
             b"(%s)\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2371,7 +2371,7 @@ pub unsafe extern "C" fn zend_dump_op_array(
     if crate::zend_type_core::flags_any_set(dump_flags, ZEND_DUMP_SSA as uint32_t) {
         ssa = data as *const zend_ssa;
     }
-    func_info = (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+    func_info = (*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
     if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
         func_flags = (*func_info).flags;
     }

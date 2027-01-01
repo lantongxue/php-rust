@@ -5773,7 +5773,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                 7549100979104075880 => {}
                 _ => {
                     let mut func_info: *const zend_func_info = (*op_array)
-                        .reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+                        .reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
                     let mut call_info: *const zend_call_info = ::core::ptr::null::<
                         zend_call_info,
                     >();
@@ -5813,7 +5813,7 @@ pub unsafe extern "C" fn zend_inference_propagate_range(
                                         10485226111480991281 => {
                                             func_info = (*(*call_info).callee_func)
                                                 .op_array
-                                                .reserved[zend_func_info_rid as usize]
+                                                .reserved[zend_func_info_rid.get() as usize]
                                                 as *mut zend_func_info;
                                             let mut current_block_215: u64;
                                             if crate::zend_type_core::ptr_is_present(func_info.is_null())
@@ -38795,7 +38795,7 @@ unsafe fn _zend_update_type_info(
                 16267082119429399204 => {}
                 _ => {
                     let mut func_info: *mut zend_func_info = (*op_array)
-                        .reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+                        .reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
                     let mut call_info: *mut zend_call_info = ::core::ptr::null_mut::<
                         zend_call_info,
                     >();
@@ -41164,7 +41164,7 @@ unsafe fn is_recursive_tail_call(
     mut op_array: *const zend_op_array,
     mut opline: *mut zend_op,
 ) -> bool {
-    let mut info: *mut zend_func_info = (*op_array).reserved[zend_func_info_rid as usize]
+    let mut info: *mut zend_func_info = (*op_array).reserved[zend_func_info_rid.get() as usize]
         as *mut zend_func_info;
     let mut current_block_5: u64;
     if crate::zend_type_core::ptr_is_present((*info).ssa.ops.is_null()) && crate::zend_type_core::ptr_is_present((*info).ssa.vars.is_null())
@@ -41336,7 +41336,7 @@ unsafe fn zend_func_return_info(
     mut widening: ::core::ffi::c_int,
     mut ret: *mut zend_ssa_var_info,
 ) {
-    let mut info: *mut zend_func_info = (*op_array).reserved[zend_func_info_rid as usize]
+    let mut info: *mut zend_func_info = (*op_array).reserved[zend_func_info_rid.get() as usize]
         as *mut zend_func_info;
     let mut ssa: *mut zend_ssa = &raw mut (*info).ssa;
     let mut blocks_count: ::core::ffi::c_int = (*info).ssa.cfg.blocks_count;
@@ -42099,7 +42099,7 @@ unsafe fn zend_infer_types(
         _ => {}
     }
     let mut current_block_18: u64;
-    if !((*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info)
+    if !((*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info)
         .is_null()
     {
         current_block_18 = 7976072742316086414;
@@ -42115,7 +42115,7 @@ unsafe fn zend_infer_types(
                 0 as ::core::ffi::c_int,
                 &raw mut (*(*(&raw const (*op_array).reserved
                     as *const *mut ::core::ffi::c_void)
-                    .offset(zend_func_info_rid as isize) as *mut zend_func_info))
+                    .offset(zend_func_info_rid.get() as isize) as *mut zend_func_info))
                     .return_info,
             );
         }

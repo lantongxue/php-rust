@@ -3135,7 +3135,7 @@ unsafe fn zend_adjust_fcall_stack_size(
 }
 unsafe fn zend_adjust_fcall_stack_size_graph(mut op_array: *mut zend_op_array) {
     let mut func_info: *mut zend_func_info =
-        (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+        (*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
     if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
         let mut call_info: *mut zend_call_info = (*func_info).callee_info;
         while crate::zend_type_core::ptr_is_present(call_info.is_null()) {
@@ -3156,7 +3156,7 @@ unsafe fn needs_live_range(
     mut def_opline: *mut zend_op,
 ) -> bool {
     let mut func_info: *mut zend_func_info =
-        (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+        (*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
     let mut ssa_op: *mut zend_ssa_op = (*func_info)
         .ssa
         .ops
@@ -3399,7 +3399,7 @@ pub unsafe fn zend_optimize_script(
         i = 0 as ::core::ffi::c_int;
         while i < call_graph.op_arrays_count {
             func_info = (**call_graph.op_arrays.offset(i as isize)).reserved
-                [zend_func_info_rid as usize] as *mut zend_func_info;
+                [zend_func_info_rid.get() as usize] as *mut zend_func_info;
             if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
                 (*func_info).call_map = zend_build_call_map(
                     &raw mut ctx.arena,
@@ -3420,7 +3420,7 @@ pub unsafe fn zend_optimize_script(
         i = 0 as ::core::ffi::c_int;
         while i < call_graph.op_arrays_count {
             func_info = (**call_graph.op_arrays.offset(i as isize)).reserved
-                [zend_func_info_rid as usize] as *mut zend_func_info;
+                [zend_func_info_rid.get() as usize] as *mut zend_func_info;
             if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
                 if zend_dfa_analyze_op_array(
                     *call_graph.op_arrays.offset(i as isize),
@@ -3434,7 +3434,7 @@ pub unsafe fn zend_optimize_script(
                     let mut pinfo: *mut *mut zend_func_info =
                         (&raw mut (**call_graph.op_arrays.offset(i as isize)).reserved
                             as *mut *mut ::core::ffi::c_void)
-                            .offset(zend_func_info_rid as isize)
+                            .offset(zend_func_info_rid.get() as isize)
                             as *mut *mut ::core::ffi::c_void
                             as *mut *mut zend_func_info;
                     *pinfo = ::core::ptr::null_mut::<zend_func_info>();
@@ -3445,7 +3445,7 @@ pub unsafe fn zend_optimize_script(
         i = 0 as ::core::ffi::c_int;
         while i < call_graph.op_arrays_count {
             func_info = (**call_graph.op_arrays.offset(i as isize)).reserved
-                [zend_func_info_rid as usize] as *mut zend_func_info;
+                [zend_func_info_rid.get() as usize] as *mut zend_func_info;
             if crate::zend_type_core::ptr_is_present(func_info.is_null()) {
                 zend_dfa_optimize_op_array(
                     *call_graph.op_arrays.offset(i as isize),
@@ -3529,7 +3529,7 @@ pub unsafe fn zend_optimize_script(
         i = 0 as ::core::ffi::c_int;
         while i < call_graph.op_arrays_count {
             op_array = *call_graph.op_arrays.offset(i as isize);
-            func_info = (*op_array).reserved[zend_func_info_rid as usize] as *mut zend_func_info;
+            func_info = (*op_array).reserved[zend_func_info_rid.get() as usize] as *mut zend_func_info;
             if crate::zend_type_core::ptr_is_present(func_info.is_null()) && crate::zend_type_core::ptr_is_present((*func_info).ssa.var_info.is_null()) {
                 zend_redo_pass_two_ex(op_array, &raw mut (*func_info).ssa);
                 if crate::zend_type_core::ptr_is_present((*op_array).live_range.is_null()) {
@@ -3554,7 +3554,7 @@ pub unsafe fn zend_optimize_script(
             let mut pinfo_0: *mut *mut zend_func_info =
                 (&raw mut (**call_graph.op_arrays.offset(i as isize)).reserved
                     as *mut *mut ::core::ffi::c_void)
-                    .offset(zend_func_info_rid as isize)
+                    .offset(zend_func_info_rid.get() as isize)
                     as *mut *mut ::core::ffi::c_void as *mut *mut zend_func_info;
             *pinfo_0 = ::core::ptr::null_mut::<zend_func_info>();
             i += 1;
