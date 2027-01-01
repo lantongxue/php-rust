@@ -779,7 +779,7 @@ pub unsafe fn zend_test_iterators_init() {
     )
        ;
 }
-unsafe fn run_static_initializers() {
+fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
