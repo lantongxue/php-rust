@@ -70,6 +70,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_execute_API::zend_execute_ex;
 use php_zend_core::zend_exceptions::zend_ce_division_by_zero_error;
 use php_zend_core::zend_exceptions::zend_ce_arithmetic_error;
 use php_zend_core::zend::zend_dtrace_enabled;
@@ -68748,7 +68749,7 @@ pub unsafe fn zend_jit_debug_config(
 // New extern "C" (all real symbols in the full
 // build; no deferred abort stub and no fake
 // implementation among them):
-//   zend_execute_ex (zend_execute.h:34, the
+//   zend_execute_ex.get() (zend_execute.h:34, the
 //     function pointer execute_ex is compared
 //     against; definition in zend_execute_API.rs),
 //     zend_dtrace_enabled (zend.h:413, bool),
@@ -68778,7 +68779,7 @@ pub unsafe fn zend_jit_debug_config(
 //     unreferenced until a ZTS build).
 // execute_ex itself is already declared in the
 // module (zend_jit_set_sp_adj_vm) and reused for
-// the zend_execute_ex comparison.
+// the zend_execute_ex.get() comparison.
 //
 // Sibling-part dependencies (this round, parts
 // A/B; integrator: these names must exist in the
@@ -68914,8 +68915,6 @@ extern "C" {
     // zend_execute_API.rs). execute_ex, the
     // comparison target, is already declared in
     // the module.
-    static mut zend_execute_ex:
-        php_zend_layout::OptRustFn1<*mut c_void, ()>;
     // SAPI.h; sizeof(sapi_module_struct) == 288,
     // name@0 (probed), only name is read.
     static mut sapi_module: [u8; 288];
@@ -68974,9 +68973,9 @@ pub unsafe fn zend_jit_init() {
 pub unsafe fn zend_jit_check_support() -> c_int {
     let mut i: c_int;
 
-    // zend_execute_ex != execute_ex (function
+    // zend_execute_ex.get() != execute_ex (function
     // pointer comparison; None is NULL).
-    if zend_execute_ex.map(|f| f as usize).unwrap_or(0)
+    if (*zend_execute_ex.as_ptr()).map(|f| f as usize).unwrap_or(0)
         != execute_ex as usize
     {
         if zend_dtrace_enabled {

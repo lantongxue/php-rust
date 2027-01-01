@@ -58,6 +58,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_efree_32;
@@ -185,8 +186,6 @@ pub struct zend_reference {
 }
 
 extern "C" {
-    static mut compiler_globals: [u8;
-    616];
     fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
@@ -417,7 +416,7 @@ unsafe fn helpa_zend_arena_alloc(arena_ptr: *mut *mut c_void, mut size: usize) -
 
 /// &CG(arena): compiler_globals + CG_ARENA_OFFSET.
 unsafe fn helpa_cg_arena_ptr() -> *mut *mut c_void {
-    (&raw mut compiler_globals as *mut u8).add(CG_ARENA_OFFSET) as *mut *mut c_void
+    (compiler_globals.as_ptr() as *mut u8).add(CG_ARENA_OFFSET) as *mut *mut c_void
 }
 
 /// ZEND_MAP_PTR_GET(op_array->run_time_cache)
@@ -430,7 +429,7 @@ unsafe fn helpa_run_time_cache(op_array: *const zend_op_array) -> *mut *mut c_vo
     let stored =
         *((op_array as *const u8).add(OP_ARRAY_RUN_TIME_CACHE_OFFSET) as *const usize);
     if stored & 1 != 0 {
-        let base = *((&raw const compiler_globals as *const u8).add(CG_MAP_PTR_BASE_OFFSET)
+        let base = *(((compiler_globals.as_ptr() as *const _) as *const u8).add(CG_MAP_PTR_BASE_OFFSET)
             as *const usize);
         *((base.wrapping_add(stored)) as *const *mut *mut c_void)
     } else {
@@ -449,7 +448,7 @@ unsafe fn helpa_map_ptr_set_run_time_cache(
     let slot = (op_array as *mut u8).add(OP_ARRAY_RUN_TIME_CACHE_OFFSET) as *mut usize;
     let stored = *slot;
     if stored & 1 != 0 {
-        let base = *((&raw const compiler_globals as *const u8).add(CG_MAP_PTR_BASE_OFFSET)
+        let base = *(((compiler_globals.as_ptr() as *const _) as *const u8).add(CG_MAP_PTR_BASE_OFFSET)
             as *const usize);
         *((base.wrapping_add(stored)) as *mut *mut *mut c_void) = val;
     } else {
