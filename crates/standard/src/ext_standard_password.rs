@@ -864,7 +864,7 @@ fn php_password_argon2_get_info(
     mut return_value: *mut zval,
     mut hash: *const zend_string,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut v: zend_long = 0 as zend_long;
     let mut memory_cost: zend_long = PHP_PASSWORD_ARGON2_MEMORY_COST as zend_long;
     let mut time_cost: zend_long = PHP_PASSWORD_ARGON2_TIME_COST as zend_long;

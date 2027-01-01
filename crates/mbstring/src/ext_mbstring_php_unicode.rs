@@ -513,7 +513,7 @@ fn php_unicode_tolower_raw(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
-    unsafe {
+    {
     if code < 0xc0 as ::core::ffi::c_uint {
         if code >= 0x41 as ::core::ffi::c_uint && code <= 0x5a as ::core::ffi::c_uint {
             if (enc == &raw const mbfl_encoding_8859_9
@@ -553,7 +553,7 @@ fn php_unicode_tofold_raw(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
-    unsafe {
+    {
     if code < 0x80 as ::core::ffi::c_uint {
         if code >= 0x41 as ::core::ffi::c_uint && code <= 0x5a as ::core::ffi::c_uint {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x49 as ::core::ffi::c_uint)

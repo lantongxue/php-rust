@@ -7895,7 +7895,7 @@ fn php_session_start_set_ini(
     mut varname: *mut zend_string,
     mut new_value: *mut zend_string,
 ) -> zend_result {
-    unsafe {
+    {
     let mut ret: zend_result = SUCCESS;
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),

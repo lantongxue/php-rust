@@ -2309,7 +2309,7 @@ pub fn jit_set_z_type_info_ex(
     addr: zend_jit_addr,
     type_info: ir_ref,
 ) {
-    unsafe {
+    {
     if z_mode(addr) == IS_MEM_ZVAL {
         let reg: ir_ref;
         debug_assert!(z_mode(addr) == IS_MEM_ZVAL);
@@ -13663,7 +13663,7 @@ pub fn zend_jit_stack_check(
     opline: *const zend_op,
     used_stack: u32,
 ) -> c_int {
-    unsafe {
+    {
     let exit_point = zend_jit_trace_get_exit_point(opline, ZEND_JIT_EXIT_TO_VM);
     let exit_addr = zend_jit_trace_get_exit_addr(exit_point);
 
@@ -27708,7 +27708,7 @@ pub fn zend_jit_class_guard(
     obj_ref: ir_ref,
     ce: *mut zend_class_entry,
 ) -> c_int {
-    unsafe {
+    {
     let exit_point = zend_jit_trace_get_exit_point(opline, 0);
     let exit_addr = zend_jit_trace_get_exit_addr(exit_point);
 

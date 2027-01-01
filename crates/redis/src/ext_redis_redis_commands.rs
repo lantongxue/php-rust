@@ -3690,7 +3690,7 @@ fn redis_get_zcmd_flags(
     mut kw: *const ::core::ffi::c_char,
     mut kw_len: size_t,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     if redis_str_ieq(
         kw,
         kw_len,

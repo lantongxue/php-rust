@@ -7348,7 +7348,7 @@ pub fn redis_read_acl_log_reply(
     mut zret: *mut zval,
     mut count: ::core::ffi::c_long,
 ) -> ::core::ffi::c_int {
-    unsafe {
+    {
     let mut zsub: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

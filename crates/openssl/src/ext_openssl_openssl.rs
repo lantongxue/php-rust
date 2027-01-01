@@ -2501,7 +2501,7 @@ pub fn zm_shutdown_openssl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
+    {
     php_openssl_backend_shutdown();
     php_unregister_url_stream_wrapper(
         b"https\0" as *const u8 as *const ::core::ffi::c_char,

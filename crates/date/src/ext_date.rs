@@ -16509,7 +16509,7 @@ pub fn zim_DatePeriod___serialize(
     }
 }
 fn date_period_is_internal_property(mut name: *const zend_string) -> bool {
-    unsafe {
+    {
     if zend_string_equals_cstr(
         name as *const zend_string,
         b"start\0" as *const u8 as *const ::core::ffi::c_char,
