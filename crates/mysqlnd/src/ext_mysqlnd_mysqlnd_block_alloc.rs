@@ -34,11 +34,9 @@ fn mysqlnd_mempool_get_chunk(
     mut pool: *mut MYSQLND_MEMORY_POOL,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     DBG_ENTER(b"mysqlnd_mempool_get_chunk\0" as *const u8 as *const ::core::ffi::c_char);
-    return zend_arena_alloc(&raw mut (*pool).arena, size);
+    return zend_arena_alloc(&raw mut php_zend_helpers::ptr_mut(pool).arena, size);
     }
-}
 #[no_mangle]
 pub extern "C" fn mysqlnd_mempool_create(
     mut arena_size: size_t,
@@ -77,11 +75,9 @@ pub extern "C" fn mysqlnd_mempool_create(
     }
 }
 pub fn mysqlnd_mempool_destroy(mut pool: *mut MYSQLND_MEMORY_POOL) {
-    unsafe {
     DBG_ENTER(b"mysqlnd_mempool_destroy\0" as *const u8 as *const ::core::ffi::c_char);
-    zend_arena_destroy((*pool).arena);
+    zend_arena_destroy(php_zend_helpers::ptr_mut(pool).arena);
     }
-}
 pub fn mysqlnd_mempool_save_state(mut pool: *mut MYSQLND_MEMORY_POOL) {
     unsafe {
     DBG_ENTER(b"mysqlnd_mempool_save_state\0" as *const u8 as *const ::core::ffi::c_char);
@@ -89,14 +85,12 @@ pub fn mysqlnd_mempool_save_state(mut pool: *mut MYSQLND_MEMORY_POOL) {
     }
 }
 pub fn mysqlnd_mempool_restore_state(mut pool: *mut MYSQLND_MEMORY_POOL) {
-    unsafe {
     DBG_ENTER(b"mysqlnd_mempool_restore_state\0" as *const u8 as *const ::core::ffi::c_char);
-    if php_zend_type_core::ptr_is_present((*pool).checkpoint.is_null()) {
-        zend_arena_release(&raw mut (*pool).arena, (*pool).checkpoint);
-        (*pool).checkpoint = NULL_0;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(pool).checkpoint.is_null()) {
+        zend_arena_release(&raw mut php_zend_helpers::ptr_mut(pool).arena, php_zend_helpers::ptr_mut(pool).checkpoint);
+        php_zend_helpers::ptr_mut(pool).checkpoint = NULL_0;
     }
     }
-}
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

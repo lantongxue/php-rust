@@ -931,12 +931,10 @@ fn dom_ordered_set_serializer(
 fn dom_token_list_get_element(
     mut intern: *mut dom_token_list_object,
 ) -> *mut xmlNode {
-    unsafe {
-    let mut element_ptr: *mut php_libxml_node_ptr = (*intern).dom.ptr
+    let mut element_ptr: *mut php_libxml_node_ptr = php_zend_helpers::ptr_mut(intern).dom.ptr
         as *mut php_libxml_node_ptr;
-    return (*element_ptr).node as *mut xmlNode;
+    return php_zend_helpers::ptr_mut(element_ptr).node as *mut xmlNode;
     }
-}
 #[inline(always)]
 fn dom_token_list_get_attr(
     mut intern: *mut dom_token_list_object,

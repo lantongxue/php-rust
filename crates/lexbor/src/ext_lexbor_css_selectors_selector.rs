@@ -1239,15 +1239,13 @@ pub extern "C" fn lxb_css_selector_list_create(
 pub fn lxb_css_selector_list_remove(
     mut list: *mut lxb_css_selector_list_t,
 ) {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*list).next.is_null()) {
-        (*(*list).next).prev = (*list).prev;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(list).next.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(list).next).prev = php_zend_helpers::ptr_mut(list).prev;
     }
-    if php_zend_type_core::ptr_is_present((*list).prev.is_null()) {
-        (*(*list).prev).next = (*list).next;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(list).prev.is_null()) {
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(list).prev).next = php_zend_helpers::ptr_mut(list).next;
     }
     }
-}
 pub fn lxb_css_selector_list_selectors_remove(
     mut selectors: *mut lxb_css_selectors_t,
     mut list: *mut lxb_css_selector_list_t,

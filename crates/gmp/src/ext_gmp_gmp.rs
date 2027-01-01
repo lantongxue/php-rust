@@ -875,12 +875,10 @@ fn gmp_create_object(
 }
 #[inline]
 fn gmp_create(mut target: *mut zval, mut gmpnum_target: *mut mpz_ptr) {
-    unsafe {
     let mut __z: *mut zval = target;
-    (*__z).value.obj = gmp_create_object_ex(gmp_ce.get(), gmpnum_target) as *mut zend_object;
-    (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.obj = gmp_create_object_ex(gmp_ce.get(), gmpnum_target) as *mut zend_object;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     }
-}
 fn gmp_cast_object(
     mut readobj: *mut zend_object,
     mut writeobj: *mut zval,
@@ -7664,11 +7662,9 @@ pub const PHP_GMP_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 fn php_gmp_object_from_zend_object(
     mut zobj: *mut zend_object,
 ) -> *mut gmp_object {
-    unsafe {
     return (zobj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut gmp_object;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut gmp_object;
     }
-}
 use php_zend_helpers::php_random_bytes_silent;
 
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

@@ -774,16 +774,13 @@ pub extern "C" fn apc_sma_free_info(
 }
 #[no_mangle]
 pub extern "C" fn apc_sma_get_avail_mem(mut sma: *mut apc_sma_t) -> size_t {
-    unsafe {
-    return (*((*sma).shmaddr as *mut sma_header_t)).avail;
+    return php_zend_helpers::ptr_mut((php_zend_helpers::ptr_mut(sma).shmaddr as *mut sma_header_t)).avail;
     }
-}
 pub fn apc_sma_check_avail(
     mut sma: *mut apc_sma_t,
     mut size: size_t,
 ) -> zend_bool {
-    unsafe {
-    return (*((*sma).shmaddr as *mut sma_header_t)).avail
+    return php_zend_helpers::ptr_mut((php_zend_helpers::ptr_mut(sma).shmaddr as *mut sma_header_t)).avail
         >= size
             .wrapping_add(
                 (::core::mem::size_of::<block_t>() as size_t)
@@ -794,7 +791,6 @@ pub fn apc_sma_check_avail(
             .wrapping_add(ZEND_MM_ALIGNMENT)
             .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK;
     }
-}
 pub fn apc_sma_check_avail_contiguous(
     mut sma: *mut apc_sma_t,
     mut size: size_t,

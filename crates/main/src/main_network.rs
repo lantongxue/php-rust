@@ -1692,15 +1692,13 @@ pub fn php_any_addr(
     }
 }
 pub fn php_sockaddr_size(mut addr: *mut php_sockaddr_storage) -> socklen_t {
-    unsafe {
-    match (*(addr as *mut sockaddr)).sa_family as ::core::ffi::c_int {
+    match php_zend_helpers::ptr_mut((addr as *mut sockaddr)).sa_family as ::core::ffi::c_int {
         AF_INET => return ::core::mem::size_of::<sockaddr_in>() as socklen_t,
         AF_INET6 => return ::core::mem::size_of::<sockaddr_in6>() as socklen_t,
         AF_UNIX => return ::core::mem::size_of::<sockaddr_un>() as socklen_t,
         _ => return 0 as socklen_t,
     };
     }
-}
 pub fn php_socket_strerror(
     mut err: ::core::ffi::c_long,
     mut buf: *mut ::core::ffi::c_char,

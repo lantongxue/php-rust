@@ -794,19 +794,17 @@ use php_zend_helpers::DBG_ERR_FMT;
 use php_zend_helpers::DBG_ENTER;
 
 fn php_mysqlnd_free_field_metadata(mut meta: *mut MYSQLND_FIELD) {
-    unsafe {
     if php_zend_type_core::ptr_is_present(meta.is_null()) {
-        (*meta).root = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        (*meta).def = ::core::ptr::null_mut::<::core::ffi::c_char>();
-        if php_zend_type_core::ptr_is_present((*meta).sname.is_null()) {
+        php_zend_helpers::ptr_mut(meta).root = ::core::ptr::null_mut::<::core::ffi::c_char>();
+        php_zend_helpers::ptr_mut(meta).def = ::core::ptr::null_mut::<::core::ffi::c_char>();
+        if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(meta).sname.is_null()) {
             zend_string_release_ex(
-                (*meta).sname as *mut zend_string,
+                php_zend_helpers::ptr_mut(meta).sname as *mut zend_string,
                 false,
             );
         }
     }
     }
-}
 fn mysqlnd_mysqlnd_res_meta_read_metadata_pub(
     meta: *mut MYSQLND_RES_METADATA,
     mut conn: *mut MYSQLND_CONN_DATA,
@@ -1212,11 +1210,9 @@ fn mysqlnd_mysqlnd_res_meta_fetch_field_direct_pub(
 fn mysqlnd_mysqlnd_res_meta_fetch_fields_pub(
     meta: *mut MYSQLND_RES_METADATA,
 ) -> *const MYSQLND_FIELD {
-    unsafe {
     DBG_ENTER(b"mysqlnd_res_meta::fetch_fields\0" as *const u8 as *const ::core::ffi::c_char);
-    return (*meta).fields;
+    return php_zend_helpers::ptr_mut(meta).fields;
     }
-}
 fn mysqlnd_mysqlnd_res_meta_field_tell_pub(
     meta: *const MYSQLND_RES_METADATA,
 ) -> MYSQLND_FIELD_OFFSET {

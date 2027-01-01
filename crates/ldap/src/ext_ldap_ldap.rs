@@ -1522,12 +1522,10 @@ fn php_ldap_try_get_ldap_value_from_zval(
 fn php_ldap_zend_string_release_from_char_pointer(
     mut ptr: *mut ::core::ffi::c_char,
 ) {
-    unsafe {
     zend_string_release(
-        ptr.offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string,
+        ptr.wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string,
     );
     }
-}
 fn _php_ldap_control_to_array(
     mut ld: *mut LDAP,
     mut ctrl: *mut LDAPControl,

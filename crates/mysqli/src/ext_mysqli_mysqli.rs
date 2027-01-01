@@ -1542,11 +1542,9 @@ fn free_prop_handler(mut el: *mut zval) {
     }
 }
 pub fn php_mysqli_dtor_p_elements(mut data: *mut ::core::ffi::c_void) {
-    unsafe {
     let mut mysql: *mut MYSQLND = data as *mut MYSQLND;
-    (*(*mysql).m).close.expect("non-null function pointer")(mysql, MYSQLND_CLOSE_IMPLICIT);
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(mysql).m).close.expect("non-null function pointer")(mysql, MYSQLND_CLOSE_IMPLICIT);
     }
-}
 pub fn php_mysqli_dtor(mut res: *mut zend_resource) {
     unsafe {
     if php_zend_type_core::ptr_is_present((*res).ptr.is_null()) {

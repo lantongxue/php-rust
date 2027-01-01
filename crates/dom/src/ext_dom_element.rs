@@ -930,11 +930,9 @@ pub fn dom_get_prop_checked_offset(
     mut offset: uint32_t,
     mut name: *const ::core::ffi::c_char,
 ) -> *mut zval {
-    unsafe {
-    return (&raw mut (*obj).std.properties_table as *mut zval).offset(offset as isize)
+    return (&raw mut php_zend_helpers::ptr_mut(obj).std.properties_table as *mut zval).wrapping_offset(offset as isize)
         as *mut zval;
     }
-}
 pub fn dom_element_class_list_zval(
     mut obj: *mut dom_object,
 ) -> *mut zval {

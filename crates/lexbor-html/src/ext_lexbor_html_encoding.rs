@@ -73,11 +73,9 @@ fn lxb_html_encoding_meta_entry(
     mut em: *mut lxb_html_encoding_t,
     mut idx: size_t,
 ) -> *mut lxb_html_encoding_entry_t {
-    unsafe {
-    return lexbor_array_obj_get(&raw mut (*em).result, idx)
+    return lexbor_array_obj_get(&raw mut php_zend_helpers::ptr_mut(em).result, idx)
         as *mut lxb_html_encoding_entry_t;
     }
-}
 
 #[inline]
 fn lxb_html_encoding_meta_result(

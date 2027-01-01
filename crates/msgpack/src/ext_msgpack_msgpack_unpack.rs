@@ -558,15 +558,13 @@ fn msgpack_var_push(
 }
 #[inline]
 fn msgpack_var_replace(mut old: *mut zval, mut new: *mut zval) {
-    unsafe {
     if !((zval_get_type(old) as ::core::ffi::c_int) < IS_ARRAY)
         && zval_get_type(old) as ::core::ffi::c_int != IS_REFERENCE
     {
-        (*old).value.zv = new as *mut zval;
-        (*old).u1.type_info = IS_INDIRECT as uint32_t;
+        php_zend_helpers::ptr_mut(old).value.zv = new as *mut zval;
+        php_zend_helpers::ptr_mut(old).u1.type_info = IS_INDIRECT as uint32_t;
     }
     }
-}
 fn msgpack_var_access(
     mut var_hashx: *mut msgpack_var_hash,
     mut id: zend_long,

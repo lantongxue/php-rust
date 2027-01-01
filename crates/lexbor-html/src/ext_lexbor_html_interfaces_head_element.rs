@@ -116,15 +116,13 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 fn lxb_html_document_original_ref(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_document_t {
-    unsafe {
-    if (*(document as *mut lxb_dom_node_t)).owner_document
-        != &raw mut (*document).dom_document
+    if php_zend_helpers::ptr_mut((document as *mut lxb_dom_node_t)).owner_document
+        != &raw mut php_zend_helpers::ptr_mut(document).dom_document
     {
-        return (*(document as *mut lxb_dom_node_t)).owner_document;
+        return php_zend_helpers::ptr_mut((document as *mut lxb_dom_node_t)).owner_document;
     }
     return document as *mut lxb_dom_document_t;
     }
-}
 #[no_mangle]
 
 pub fn lxb_html_head_element_interface_create(

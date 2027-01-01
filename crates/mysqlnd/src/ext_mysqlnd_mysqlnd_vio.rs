@@ -2275,13 +2275,11 @@ pub fn mysqlnd_vio_free(
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) {
-    unsafe {
     DBG_ENTER(b"mysqlnd_vio_free\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(vio.is_null()) {
-        (*(*vio).data).m.dtor.expect("non-null function pointer")(vio, stats, error_info);
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(vio).data).m.dtor.expect("non-null function pointer")(vio, stats, error_info);
     }
     }
-}
 pub const TCP_NODELAY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

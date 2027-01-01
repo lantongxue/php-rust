@@ -742,16 +742,14 @@ pub fn dom_xpath_get_gc(
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    unsafe {
     let mut intern: *mut dom_xpath_object = php_xpath_obj_from_obj(object);
     return php_dom_xpath_callbacks_get_gc_for_whole_object(
-        &raw mut (*intern).xpath_callbacks,
+        &raw mut php_zend_helpers::ptr_mut(intern).xpath_callbacks,
         object,
         table,
         n,
     );
     }
-}
 fn dom_xpath_proxy_factory(
     mut node: xmlNodePtr,
     mut child: *mut zval,
@@ -994,8 +992,7 @@ pub fn dom_xpath_register_node_ns_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
-    unsafe {
-    (*retval).u1.type_info = (if (*php_xpath_obj_from_dom_obj(obj)).register_node_ns
+    php_zend_helpers::ptr_mut(retval).u1.type_info = (if php_zend_helpers::ptr_mut(php_xpath_obj_from_dom_obj(obj)).register_node_ns
         as ::core::ffi::c_int != 0
     {
         IS_TRUE
@@ -1004,7 +1001,6 @@ pub fn dom_xpath_register_node_ns_read(
     }) as uint32_t;
     return SUCCESS;
     }
-}
 pub fn dom_xpath_register_node_ns_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,

@@ -976,12 +976,10 @@ fn mysqlnd_mysqlnd_pfc_reset_pub(
     conn_stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
 ) {
-    unsafe {
     DBG_ENTER(b"mysqlnd_pfc::reset\0" as *const u8 as *const ::core::ffi::c_char);
-    (*(*pfc).data).compressed_envelope_packet_no = 0 as zend_uchar;
-    (*(*pfc).data).packet_no = (*(*pfc).data).compressed_envelope_packet_no;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(pfc).data).compressed_envelope_packet_no = 0 as zend_uchar;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(pfc).data).packet_no = php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(pfc).data).compressed_envelope_packet_no;
     }
-}
 fn write_compressed_packet(
     mut pfc: *const MYSQLND_PFC,
     mut vio: *mut MYSQLND_VIO,
@@ -1877,13 +1875,11 @@ pub fn mysqlnd_pfc_free(
     mut stats: *mut MYSQLND_STATS,
     mut error_info: *mut MYSQLND_ERROR_INFO,
 ) {
-    unsafe {
     DBG_ENTER(b"mysqlnd_pfc_free\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present(pfc.is_null()) {
-        (*(*pfc).data).m.dtor.expect("non-null function pointer")(pfc, stats, error_info);
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(pfc).data).m.dtor.expect("non-null function pointer")(pfc, stats, error_info);
     }
     }
-}
 pub const Z_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const Z_MEM_ERROR: ::core::ffi::c_int = -(4 as ::core::ffi::c_int);
 pub const Z_BUF_ERROR: ::core::ffi::c_int = -(5 as ::core::ffi::c_int);

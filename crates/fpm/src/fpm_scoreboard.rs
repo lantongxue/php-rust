@@ -653,7 +653,6 @@ fn fpm_scoreboard_proc_get_ex(
     mut child_index: ::core::ffi::c_int,
     mut nprocs: ::core::ffi::c_uint,
 ) -> *mut fpm_scoreboard_proc_s {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return ::core::ptr::null_mut::<fpm_scoreboard_proc_s>();
     }
@@ -662,10 +661,9 @@ fn fpm_scoreboard_proc_get_ex(
     {
         return ::core::ptr::null_mut::<fpm_scoreboard_proc_s>();
     }
-    return (&raw mut (*scoreboard).procs as *mut fpm_scoreboard_proc_s)
-        .offset(child_index as isize) as *mut fpm_scoreboard_proc_s;
+    return (&raw mut php_zend_helpers::ptr_mut(scoreboard).procs as *mut fpm_scoreboard_proc_s)
+        .wrapping_offset(child_index as isize) as *mut fpm_scoreboard_proc_s;
     }
-}
 pub fn fpm_scoreboard_proc_get(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut child_index: ::core::ffi::c_int,

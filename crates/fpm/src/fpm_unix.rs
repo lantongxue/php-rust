@@ -317,29 +317,27 @@ fn fpm_unix_check_group(
 }
 #[no_mangle]
 pub extern "C" fn fpm_unix_test_config(mut wp: *mut fpm_worker_pool_s) -> bool {
-    unsafe {
-    let mut config: *mut fpm_worker_pool_config_s = (*wp).config;
-    return fpm_unix_check_passwd(wp, (*config).user, ZLOG_ERROR as ::core::ffi::c_int)
+    let mut config: *mut fpm_worker_pool_config_s = php_zend_helpers::ptr_mut(wp).config;
+    return fpm_unix_check_passwd(wp, php_zend_helpers::ptr_mut(config).user, ZLOG_ERROR as ::core::ffi::c_int)
         as ::core::ffi::c_int != 0
-        && fpm_unix_check_group(wp, (*config).group, ZLOG_ERROR as ::core::ffi::c_int)
+        && fpm_unix_check_group(wp, php_zend_helpers::ptr_mut(config).group, ZLOG_ERROR as ::core::ffi::c_int)
             as ::core::ffi::c_int != 0
         && fpm_unix_check_listen_address(
             wp,
-            (*config).listen_address,
+            php_zend_helpers::ptr_mut(config).listen_address,
             ZLOG_ERROR as ::core::ffi::c_int | ZLOG_HAVE_ERRNO,
         ) as ::core::ffi::c_int != 0
         && fpm_unix_check_passwd(
             wp,
-            (*config).listen_owner,
+            php_zend_helpers::ptr_mut(config).listen_owner,
             ZLOG_ERROR as ::core::ffi::c_int | ZLOG_HAVE_ERRNO,
         ) as ::core::ffi::c_int != 0
         && fpm_unix_check_group(
             wp,
-            (*config).listen_group,
+            php_zend_helpers::ptr_mut(config).listen_group,
             ZLOG_ERROR as ::core::ffi::c_int | ZLOG_HAVE_ERRNO,
         ) as ::core::ffi::c_int != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn fpm_unix_resolve_socket_permissions(
     mut wp: *mut fpm_worker_pool_s,

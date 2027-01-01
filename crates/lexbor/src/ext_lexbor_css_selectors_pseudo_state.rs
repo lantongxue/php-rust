@@ -261,10 +261,8 @@ fn lxb_css_parser_state_set(
     mut parser: *mut lxb_css_parser_t,
     mut state: lxb_css_parser_state_f,
 ) {
-    unsafe {
-    (*(*parser).rules).state = state;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules).state = state;
     }
-}
 static lxb_css_selectors_comp: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {

@@ -751,10 +751,8 @@ fn lxb_css_parser_state_set(
     mut parser: *mut lxb_css_parser_t,
     mut state: lxb_css_parser_state_f,
 ) {
-    unsafe {
-    (*(*parser).rules).state = state;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules).state = state;
     }
-}
 #[inline]
 fn lxb_css_parser_current_rule(parser: &lxb_css_parser_t) -> *mut lxb_css_syntax_rule_t {
     return parser.rules;

@@ -2115,9 +2115,8 @@ pub fn php_openssl_x509_from_param(
     mut cert_str: *mut zend_string,
     mut arg_num: uint32_t,
 ) -> *mut X509 {
-    unsafe {
     if php_zend_type_core::ptr_is_present(cert_obj.is_null()) {
-        return (*php_openssl_certificate_from_obj(cert_obj)).x509;
+        return php_zend_helpers::ptr_mut(php_openssl_certificate_from_obj(cert_obj)).x509;
     }
     return php_openssl_x509_from_str(
         cert_str,
@@ -2126,7 +2125,6 @@ pub fn php_openssl_x509_from_param(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
     }
-}
 pub fn php_openssl_x509_from_zval(
     mut val: *mut zval,
     mut free_cert: *mut bool,
@@ -3277,13 +3275,11 @@ pub fn php_openssl_csr_from_param(
     mut csr_str: *mut zend_string,
     mut arg_num: uint32_t,
 ) -> *mut X509_REQ {
-    unsafe {
     if php_zend_type_core::ptr_is_present(csr_obj.is_null()) {
-        return (*php_openssl_request_from_obj(csr_obj)).csr;
+        return php_zend_helpers::ptr_mut(php_openssl_request_from_obj(csr_obj)).csr;
     }
     return php_openssl_csr_from_str(csr_str, arg_num);
     }
-}
 pub fn php_openssl_extract_public_key(
     mut priv_key: *mut EVP_PKEY,
 ) -> *mut EVP_PKEY {

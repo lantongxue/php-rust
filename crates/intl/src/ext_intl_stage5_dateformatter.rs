@@ -41,11 +41,9 @@ static DATEFORMATTER_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> 
 // ---- object plumbing ----
 
 fn dfo_fetch_no_reset(object: *mut zval) -> *mut dateformatter_object_layout {
-    unsafe {
-    (obj_of_zval(object) as *mut u8).sub(DATEFORMATTER_ZO_OFFSET)
+    (obj_of_zval(object) as *mut u8).wrapping_sub(DATEFORMATTER_ZO_OFFSET)
         as *mut dateformatter_object_layout
     }
-}
 /// DATE_FORMAT_METHOD_FETCH_OBJECT_NO_CHECK
 fn dfo_fetch(object: *mut zval) -> *mut dateformatter_object_layout {
     unsafe {

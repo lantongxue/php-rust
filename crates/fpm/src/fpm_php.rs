@@ -516,15 +516,13 @@ fn fpm_php_apply_defines(
 fn fpm_php_set_allowed_clients(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    if (*wp).listen_address_domain as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(wp).listen_address_domain as ::core::ffi::c_uint
         == FPM_AF_INET as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        fcgi_set_allowed_clients((*(*wp).config).listen_allowed_clients);
+        fcgi_set_allowed_clients(php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(wp).config).listen_allowed_clients);
     }
     return 0 as ::core::ffi::c_int;
     }
-}
 #[no_mangle]
 pub extern "C" fn fpm_php_script_filename() -> *mut ::core::ffi::c_char {
     return php_zend_helpers::ptr_ref(sapi_globals.as_ptr()).request_info.path_translated;

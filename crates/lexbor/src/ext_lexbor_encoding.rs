@@ -421,16 +421,14 @@ pub extern "C" fn lxb_encoding_data_by_name(
 pub extern "C" fn lxb_encoding_data(
     mut encoding: lxb_encoding_t,
 ) -> *const lxb_encoding_data_t {
-    unsafe {
     if encoding as ::core::ffi::c_uint
         >= LXB_ENCODING_LAST_ENTRY as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return ::core::ptr::null::<lxb_encoding_data_t>();
     }
     return (&raw const lxb_encoding_res_map as *const lxb_encoding_data_t)
-        .offset(encoding as isize) as *const lxb_encoding_data_t;
+        .wrapping_offset(encoding as isize) as *const lxb_encoding_data_t;
     }
-}
 
 
 

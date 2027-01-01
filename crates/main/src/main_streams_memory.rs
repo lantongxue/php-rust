@@ -839,11 +839,9 @@ pub fn _php_stream_memory_open(
 pub fn _php_stream_memory_get_buffer(
     mut stream: *mut php_stream,
 ) -> *mut zend_string {
-    unsafe {
-    let mut ms: *mut php_stream_memory_data = (*stream).abstract_0 as *mut php_stream_memory_data;
-    return (*ms).data;
+    let mut ms: *mut php_stream_memory_data = php_zend_helpers::ptr_mut(stream).abstract_0 as *mut php_stream_memory_data;
+    return php_zend_helpers::ptr_mut(ms).data;
     }
-}
 fn php_stream_temp_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
@@ -935,15 +933,13 @@ fn php_stream_temp_close(
     }
 }
 fn php_stream_temp_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
-    unsafe {
-    let mut ts: *mut php_stream_temp_data = (*stream).abstract_0 as *mut php_stream_temp_data;
-    return if php_zend_type_core::ptr_is_present((*ts).innerstream.is_null()) {
-        _php_stream_flush((*ts).innerstream, 0 as ::core::ffi::c_int)
+    let mut ts: *mut php_stream_temp_data = php_zend_helpers::ptr_mut(stream).abstract_0 as *mut php_stream_temp_data;
+    return if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(ts).innerstream.is_null()) {
+        _php_stream_flush(php_zend_helpers::ptr_mut(ts).innerstream, 0 as ::core::ffi::c_int)
     } else {
         -(1 as ::core::ffi::c_int)
     };
     }
-}
 fn php_stream_temp_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
@@ -1017,14 +1013,12 @@ fn php_stream_temp_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut ts: *mut php_stream_temp_data = (*stream).abstract_0 as *mut php_stream_temp_data;
-    if php_zend_type_core::ptr_is_absent(ts.is_null()) || php_zend_type_core::ptr_is_absent((*ts).innerstream.is_null()) {
+    let mut ts: *mut php_stream_temp_data = php_zend_helpers::ptr_mut(stream).abstract_0 as *mut php_stream_temp_data;
+    if php_zend_type_core::ptr_is_absent(ts.is_null()) || php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(ts).innerstream.is_null()) {
         return -(1 as ::core::ffi::c_int);
     }
-    return _php_stream_stat((*ts).innerstream, ssb);
+    return _php_stream_stat(php_zend_helpers::ptr_mut(ts).innerstream, ssb);
     }
-}
 fn php_stream_temp_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,

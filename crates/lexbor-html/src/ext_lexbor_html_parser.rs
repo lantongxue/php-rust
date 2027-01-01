@@ -491,11 +491,9 @@ fn lxb_html_tokenizer_keep_duplicate_set(
 fn lxb_html_document_is_original(
     mut document: *mut lxb_html_document_t,
 ) -> bool {
-    unsafe {
-    return (*(document as *mut lxb_dom_node_t)).owner_document
-        == &raw mut (*document).dom_document;
+    return php_zend_helpers::ptr_mut((document as *mut lxb_dom_node_t)).owner_document
+        == &raw mut php_zend_helpers::ptr_mut(document).dom_document;
     }
-}
 #[inline]
 fn lxb_html_tree_begin(
     mut tree: *mut lxb_html_tree_t,

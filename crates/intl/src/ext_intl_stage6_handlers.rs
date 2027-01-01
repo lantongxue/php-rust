@@ -732,15 +732,13 @@ fn rb_iterator_dtor(iter: *mut zend_object_iterator_layout) {
     }
 }
 fn rb_iterator_has_more(iter: *mut zend_object_iterator_layout) -> i32 {
-    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
-    if (*iterator).i < (*iterator).length {
+    if php_zend_helpers::ptr_mut(iterator).i < php_zend_helpers::ptr_mut(iterator).length {
         SUCCESS
     } else {
         FAILURE
     }
     }
-}
 fn rb_iterator_current(
     iter: *mut zend_object_iterator_layout,
 ) -> *mut zval {
@@ -770,19 +768,15 @@ fn rb_iterator_key(iter: *mut zend_object_iterator_layout, key: *mut zval) {
     }
 }
 fn rb_iterator_step(iter: *mut zend_object_iterator_layout) {
-    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
-    (*iterator).i += 1;
+    php_zend_helpers::ptr_mut(iterator).i += 1;
     rb_iterator_invalidate(iter);
     }
-}
 fn rb_iterator_reset(iter: *mut zend_object_iterator_layout) {
-    unsafe {
     let iterator = iter as *mut rb_iterator_layout;
-    (*iterator).i = 0;
+    php_zend_helpers::ptr_mut(iterator).i = 0;
     rb_iterator_invalidate(iter);
     }
-}
 
 static RB_ITERATOR_FUNCS: zend_object_iterator_funcs_layout =
     zend_object_iterator_funcs_layout {

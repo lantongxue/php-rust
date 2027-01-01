@@ -334,19 +334,17 @@ fn call_function(
     mut fci: *mut zend_fcall_info,
     mut e: *mut php_event_t,
 ) {
-    unsafe {
-    let mut base: *mut event_base = php_event_get_event_base((*e).event);
+    let mut base: *mut event_base = php_event_get_event_base(php_zend_helpers::ptr_mut(e).event);
     php_event_call_or_break(
         base,
         fci,
-        &raw mut (*e).cb.fci_cache,
+        &raw mut php_zend_helpers::ptr_mut(e).cb.fci_cache,
         Some(
             event_break_cleanup,
         ),
         e as *mut ::core::ffi::c_void,
     );
     }
-}
 fn timer_cb(
     mut fd: ::core::ffi::c_int,
     mut what: ::core::ffi::c_short,

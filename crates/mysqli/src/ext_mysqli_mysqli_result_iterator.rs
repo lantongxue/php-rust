@@ -825,23 +825,19 @@ fn php_mysqli_result_iterator_dtor(mut iter: *mut zend_object_iterator) {
 fn php_mysqli_result_iterator_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
-    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;
-    return (if zval_get_type(&raw mut (*iterator).current_row) as ::core::ffi::c_int == IS_ARRAY {
+    return (if zval_get_type(&raw mut php_zend_helpers::ptr_mut(iterator).current_row) as ::core::ffi::c_int == IS_ARRAY {
         SUCCESS as ::core::ffi::c_int
     } else {
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
     }
-}
 fn php_mysqli_result_iterator_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
-    unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;
-    return &raw mut (*iterator).current_row;
+    return &raw mut php_zend_helpers::ptr_mut(iterator).current_row;
     }
-}
 fn php_mysqli_result_iterator_move_forward(mut iter: *mut zend_object_iterator) {
     unsafe {
     let mut iterator: *mut php_mysqli_result_iterator = iter as *mut php_mysqli_result_iterator;

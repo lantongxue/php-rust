@@ -543,13 +543,11 @@ fn lxb_html_tree_current_node(
 fn lxb_html_tree_adjusted_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) && (*(*tree).open_elements).length == 1 as size_t {
-        return (*tree).fragment;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(tree).fragment.is_null()) && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tree).open_elements).length == 1 as size_t {
+        return php_zend_helpers::ptr_mut(tree).fragment;
     }
     return lxb_html_tree_current_node(tree);
     }
-}
 #[inline]
 fn lxb_html_tree_mathml_text_integration_point(
     node: &mut lxb_dom_node_t,

@@ -425,10 +425,8 @@ use php_lexbor_helpers::lexbor_array_get;
 pub(crate) fn lxb_html_tree_open_elements_first(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lexbor_array_get((*tree).open_elements, 0 as size_t) as *mut lxb_dom_node_t;
+    return lexbor_array_get(php_zend_helpers::ptr_mut(tree).open_elements, 0 as size_t) as *mut lxb_dom_node_t;
     }
-}
 #[no_mangle]
 pub fn lxb_html_tree_insertion_mode_after_body(
     mut tree: *mut lxb_html_tree_t,

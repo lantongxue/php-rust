@@ -33,10 +33,8 @@ static CALENDAR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php
 });
 
 pub fn cal_fetch_no_reset(object: *mut zval) -> *mut intl_object_layout {
-    unsafe {
-    (obj_of_zval(object) as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout
+    (obj_of_zval(object) as *mut u8).wrapping_sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout
     }
-}
 fn cal_fetch(object: *mut zval) -> *mut intl_object_layout {
     unsafe {
     let co = cal_fetch_no_reset(object);
@@ -59,10 +57,8 @@ fn cal_fetch_constructed(object: *mut zval) -> *mut intl_object_layout {
     }
 }
 pub fn cal_handle(co: *mut intl_object_layout) -> *mut UCalendar {
-    unsafe {
-    (*co).handle as *mut UCalendar
+    php_zend_helpers::ptr_mut(co).handle as *mut UCalendar
     }
-}
 pub fn cal_zone_id(cal: *mut UCalendar) -> String {
     unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;

@@ -1238,22 +1238,18 @@ pub fn lxb_css_syntax_state_lparenthesis(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_L_PARENTHESIS;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_L_PARENTHESIS;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 pub fn lxb_css_syntax_state_rparenthesis(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_R_PARENTHESIS;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_R_PARENTHESIS;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 pub fn lxb_css_syntax_state_plus(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
@@ -1310,11 +1306,9 @@ pub fn lxb_css_syntax_state_comma(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_COMMA;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_COMMA;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 pub fn lxb_css_syntax_state_minus(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
@@ -1359,36 +1353,30 @@ pub fn lxb_css_syntax_state_full_stop(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
     if lxb_css_syntax_state_start_number(data, end) {
-        (*(token as *mut lxb_css_syntax_token_number_t)).have_sign = false_0 != 0;
+        php_zend_helpers::ptr_mut((token as *mut lxb_css_syntax_token_number_t)).have_sign = false_0 != 0;
         return lxb_css_syntax_state_consume_numeric(tkz, token, data, end);
     }
     return lxb_css_syntax_state_delim_set(token, data, '.' as i32 as lxb_char_t);
     }
-}
 pub fn lxb_css_syntax_state_colon(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_COLON;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_COLON;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 pub fn lxb_css_syntax_state_semicolon(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_SEMICOLON;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_SEMICOLON;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 pub fn lxb_css_syntax_state_less_sign(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
@@ -1436,11 +1424,9 @@ pub fn lxb_css_syntax_state_ls_bracket(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_LS_BRACKET;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_LS_BRACKET;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 pub fn lxb_css_syntax_state_rsolidus(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
@@ -1458,33 +1444,27 @@ pub fn lxb_css_syntax_state_rs_bracket(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_RS_BRACKET;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_RS_BRACKET;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 pub fn lxb_css_syntax_state_lc_bracket(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_LC_BRACKET;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_LC_BRACKET;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 pub fn lxb_css_syntax_state_rc_bracket(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_RC_BRACKET;
-    return data.offset(1 as ::core::ffi::c_int as isize);
+    php_zend_helpers::ptr_mut(token).type_0 = LXB_CSS_SYNTAX_TOKEN_RC_BRACKET;
+    return data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
-}
 #[inline]
 fn lxb_css_syntax_consume_numeric_set(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
@@ -1519,11 +1499,9 @@ pub fn lxb_css_syntax_state_consume_before_numeric(
     mut data: *const lxb_char_t,
     mut end: *const lxb_char_t,
 ) -> *const lxb_char_t {
-    unsafe {
-    (*(token as *mut lxb_css_syntax_token_number_t)).have_sign = false_0 != 0;
+    php_zend_helpers::ptr_mut((token as *mut lxb_css_syntax_token_number_t)).have_sign = false_0 != 0;
     return lxb_css_syntax_state_consume_numeric(tkz, token, data, end);
     }
-}
 fn lxb_css_syntax_state_consume_numeric(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,

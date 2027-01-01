@@ -1634,15 +1634,13 @@ fn ir_chain_head_path_compress(chains: *mut ir_chain, mut src: u32, mut head: u3
 }
 
 fn ir_chain_head(chains: *mut ir_chain, src: u32) -> u32 {
-    unsafe {
-    let head = (*chains.add(src as usize)).head;
-    if (*chains.add(head as usize)).head == head {
+    let head = php_zend_helpers::ptr_mut(chains.wrapping_add(src as usize)).head;
+    if php_zend_helpers::ptr_mut(chains.wrapping_add(head as usize)).head == head {
         head
     } else {
         ir_chain_head_path_compress(chains, src, head)
     }
     }
-}
 
 fn ir_join_chains(chains: *mut ir_chain, src: u32, dst: u32) {
     unsafe {

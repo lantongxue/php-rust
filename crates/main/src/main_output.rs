@@ -1446,14 +1446,12 @@ pub fn php_output_set_implicit_flush(mut flush: ::core::ffi::c_int) {
     };
     }
 pub fn php_output_get_start_filename() -> *const ::core::ffi::c_char {
-    unsafe {
-    return if php_zend_type_core::ptr_is_present((*output_globals.as_ptr()).output_start_filename.is_null()) {
-        &raw mut (*(*output_globals.as_ptr()).output_start_filename).val as *mut ::core::ffi::c_char
+    return if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(output_globals.as_ptr()).output_start_filename.is_null()) {
+        &raw mut php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(output_globals.as_ptr()).output_start_filename).val as *mut ::core::ffi::c_char
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
     }
-}
 pub fn php_output_get_start_lineno() -> ::core::ffi::c_int {
     return php_zend_helpers::ptr_ref(output_globals.as_ptr()).output_start_lineno;
 }

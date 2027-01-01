@@ -618,13 +618,11 @@ fn dblib_handle_closer(mut dbh: *mut pdo_dbh_t) {
     }
 }
 fn dblib_handle_request_shutdown(mut dbh: *mut pdo_dbh_t) {
-    unsafe {
-    let mut H: *mut pdo_dblib_db_handle = (*dbh).driver_data as *mut pdo_dblib_db_handle;
-    if php_zend_type_core::ptr_is_present(H.is_null()) && (*dbh).refcount <= 2 as uint32_t {
-        pdo_dblib_err_dtor(&raw mut (*H).err);
+    let mut H: *mut pdo_dblib_db_handle = php_zend_helpers::ptr_mut(dbh).driver_data as *mut pdo_dblib_db_handle;
+    if php_zend_type_core::ptr_is_present(H.is_null()) && php_zend_helpers::ptr_mut(dbh).refcount <= 2 as uint32_t {
+        pdo_dblib_err_dtor(&raw mut php_zend_helpers::ptr_mut(H).err);
     }
     }
-}
 fn dblib_handle_preparer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *mut zend_string,

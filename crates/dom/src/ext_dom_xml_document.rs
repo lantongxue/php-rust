@@ -549,10 +549,9 @@ pub fn dom_mark_namespaces_as_attributes_too(
     mut ns_mapper: *mut php_dom_libxml_ns_mapper,
     mut doc: xmlDocPtr,
 ) {
-    unsafe {
-    let mut node: xmlNodePtr = (*doc).children as xmlNodePtr;
+    let mut node: xmlNodePtr = php_zend_helpers::ptr_mut(doc).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
-        if (*node).type_0 as ::core::ffi::c_uint
+        if php_zend_helpers::ptr_mut(node).type_0 as ::core::ffi::c_uint
             == XML_ELEMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
         {
             php_dom_ns_compat_mark_attribute_list(
@@ -566,7 +565,6 @@ pub fn dom_mark_namespaces_as_attributes_too(
         );
     }
     }
-}
 pub fn zim_Dom_XMLDocument_createEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -992,11 +990,9 @@ static php_new_dom_default_document_handlers: php_zend_helpers::SyncStatic<php_l
     }
 });
 pub fn dom_set_xml_class(mut document: *mut php_libxml_ref_obj) {
-    unsafe {
-    (*document).set_class_type(PHP_LIBXML_CLASS_MODERN as php_libxml_class_type);
-    (*document).handlers = &raw const php_new_dom_default_document_handlers as *const _;
+    php_zend_helpers::ptr_mut(document).set_class_type(PHP_LIBXML_CLASS_MODERN as php_libxml_class_type);
+    php_zend_helpers::ptr_mut(document).handlers = &raw const php_new_dom_default_document_handlers as *const _;
     }
-}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

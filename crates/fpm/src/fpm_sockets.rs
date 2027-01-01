@@ -278,15 +278,13 @@ fn fpm_array_item(
     mut a: *mut fpm_array_s,
     mut n: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    ret = ((*a).data as *mut ::core::ffi::c_char)
-        .offset((*a).sz.wrapping_mul(n as size_t) as isize);
+    ret = (php_zend_helpers::ptr_mut(a).data as *mut ::core::ffi::c_char)
+        .wrapping_offset(php_zend_helpers::ptr_mut(a).sz.wrapping_mul(n as size_t) as isize);
     return ret as *mut ::core::ffi::c_void;
     }
-}
 #[inline]
 fn fpm_array_item_remove(
     mut a: *mut fpm_array_s,
@@ -503,23 +501,19 @@ fn fpm_sockets_cleanup(
     }
 }
 fn fpm_get_in_addr(mut sa: *mut sockaddr) -> *mut ::core::ffi::c_void {
-    unsafe {
-    if (*sa).sa_family as ::core::ffi::c_int == AF_INET {
-        return &raw mut (*(sa as *mut sockaddr_in)).sin_addr as *mut ::core::ffi::c_void;
+    if php_zend_helpers::ptr_mut(sa).sa_family as ::core::ffi::c_int == AF_INET {
+        return &raw mut php_zend_helpers::ptr_mut((sa as *mut sockaddr_in)).sin_addr as *mut ::core::ffi::c_void;
     }
-    return &raw mut (*(sa as *mut sockaddr_in6)).sin6_addr as *mut ::core::ffi::c_void;
+    return &raw mut php_zend_helpers::ptr_mut((sa as *mut sockaddr_in6)).sin6_addr as *mut ::core::ffi::c_void;
     }
-}
 fn fpm_get_in_port(mut sa: *mut sockaddr) -> ::core::ffi::c_int {
-    unsafe {
-    if (*sa).sa_family as ::core::ffi::c_int == AF_INET {
-        return __bswap_16((*(sa as *mut sockaddr_in)).sin_port as __uint16_t)
+    if php_zend_helpers::ptr_mut(sa).sa_family as ::core::ffi::c_int == AF_INET {
+        return __bswap_16(php_zend_helpers::ptr_mut((sa as *mut sockaddr_in)).sin_port as __uint16_t)
             as ::core::ffi::c_int;
     }
-    return __bswap_16((*(sa as *mut sockaddr_in6)).sin6_port as __uint16_t)
+    return __bswap_16(php_zend_helpers::ptr_mut((sa as *mut sockaddr_in6)).sin6_port as __uint16_t)
         as ::core::ffi::c_int;
     }
-}
 fn fpm_sockets_hash_op(
     mut sock: ::core::ffi::c_int,
     mut sa: *mut sockaddr,

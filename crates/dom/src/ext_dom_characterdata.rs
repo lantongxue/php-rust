@@ -487,11 +487,9 @@ pub fn zim_DOMCharacterData_appendData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     dom_character_data_append_data(execute_data, return_value);
-    (*return_value).u1.type_info = IS_TRUE as uint32_t;
+    php_zend_helpers::ptr_mut(return_value).u1.type_info = IS_TRUE as uint32_t;
     }
-}
 pub fn zim_Dom_CharacterData_appendData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

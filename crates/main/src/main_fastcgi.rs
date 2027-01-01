@@ -2489,17 +2489,15 @@ pub extern "C" fn fcgi_quick_getenv(
     mut var_len: ::core::ffi::c_int,
     mut hash_value: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_char {
-    unsafe {
     let mut val_len: ::core::ffi::c_uint = 0;
     return fcgi_hash_get(
-        &raw mut (*req).env,
+        &raw mut php_zend_helpers::ptr_mut(req).env,
         hash_value,
         var as *mut ::core::ffi::c_char,
         var_len as ::core::ffi::c_uint,
         &raw mut val_len,
     );
     }
-}
 pub fn fcgi_putenv(
     mut req: *mut fcgi_request,
     mut var: *mut ::core::ffi::c_char,
@@ -2597,10 +2595,8 @@ pub fn fcgi_loadenv(
     mut func: fcgi_apply_func,
     mut array: *mut zval,
 ) {
-    unsafe {
-    fcgi_hash_apply(&raw mut (*req).env, func, array as *mut ::core::ffi::c_void);
+    fcgi_hash_apply(&raw mut php_zend_helpers::ptr_mut(req).env, func, array as *mut ::core::ffi::c_void);
     }
-}
 pub fn fcgi_set_mgmt_var(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,

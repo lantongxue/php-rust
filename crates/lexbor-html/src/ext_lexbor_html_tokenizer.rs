@@ -559,13 +559,11 @@ fn lxb_html_tree_current_node(
 fn lxb_html_tree_adjusted_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) && (*(*tree).open_elements).length == 1 as size_t {
-        return (*tree).fragment;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(tree).fragment.is_null()) && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tree).open_elements).length == 1 as size_t {
+        return php_zend_helpers::ptr_mut(tree).fragment;
     }
     return lxb_html_tree_current_node(tree);
     }
-}
 pub const LXB_HTML_TKZ_TEMP_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int
     * 4 as ::core::ffi::c_int;
 pub static lxb_html_tokenizer_eof: php_zend_helpers::SyncStatic<*const lxb_char_t> = php_zend_helpers::SyncStatic(b"\0\0" as *const u8

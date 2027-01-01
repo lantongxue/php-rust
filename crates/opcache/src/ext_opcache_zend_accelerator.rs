@@ -9787,36 +9787,30 @@ fn strtab_str_size(mut s: *mut zend_string) -> size_t {
 
 #[inline(always)]
 fn strtab_hash_to_slot(mut h: zend_ulong) -> *mut zend_string_table_pos_t {
-    unsafe {
     // STRTAB_HASH_TO_SLOT(&ZCSG(interned_strings), h)
-    (&raw mut (*accel_shared_globals.get()).interned_strings as *mut ::core::ffi::c_char)
-        .offset(::core::mem::size_of::<zend_string_table>() as usize as isize)
-        .offset((h & (*accel_shared_globals.get()).interned_strings.nTableMask as zend_ulong) as isize)
+    (&raw mut php_zend_helpers::ptr_mut(accel_shared_globals.get()).interned_strings as *mut ::core::ffi::c_char)
+        .wrapping_offset(::core::mem::size_of::<zend_string_table>() as usize as isize)
+        .wrapping_offset((h & php_zend_helpers::ptr_mut(accel_shared_globals.get()).interned_strings.nTableMask as zend_ulong) as isize)
         as *mut zend_string_table_pos_t
     }
-}
 
 #[inline(always)]
 fn strtab_pos_to_str(mut pos: zend_string_table_pos_t) -> *mut zend_string {
-    unsafe {
     // STRTAB_POS_TO_STR(&ZCSG(interned_strings), pos)
-    (&raw mut (*accel_shared_globals.get()).interned_strings as *mut ::core::ffi::c_char)
-        .offset(
+    (&raw mut php_zend_helpers::ptr_mut(accel_shared_globals.get()).interned_strings as *mut ::core::ffi::c_char)
+        .wrapping_offset(
             (pos as uintptr_t).wrapping_mul(ZEND_STRING_TABLE_POS_ALIGNMENT as uintptr_t)
                 as isize,
         ) as *mut zend_string
     }
-}
 
 #[inline(always)]
 fn strtab_collision(mut s: *mut zend_string) -> *mut zend_string_table_pos_t {
-    unsafe {
     // STRTAB_COLLISION(s) (lvalue)
     (s as *mut ::core::ffi::c_char)
-        .offset(-(::core::mem::size_of::<zend_string_table_pos_t>() as usize as isize))
+        .wrapping_offset(-(::core::mem::size_of::<zend_string_table_pos_t>() as usize as isize))
         as *mut zend_string_table_pos_t
     }
-}
 
 #[inline(always)]
 fn strtab_str_to_pos(mut s: *mut zend_string) -> zend_string_table_pos_t {

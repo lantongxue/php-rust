@@ -213,17 +213,15 @@ pub fn php_add_tick_function(
     mut func: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut tmp: st_tick_function = st_tick_function {
         func: func,
         arg: arg,
     };
     zend_llist_add_element(
-        &raw mut (*core_globals.as_ptr()).tick_functions,
+        &raw mut php_zend_helpers::ptr_mut(core_globals.as_ptr()).tick_functions,
         &raw mut tmp as *mut ::core::ffi::c_void,
     );
     }
-}
 
 fn php_tick_iterator(
     mut d: *mut ::core::ffi::c_void,

@@ -712,17 +712,15 @@ pub fn php_dom_retrieve_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,
 ) -> xmlNodePtr {
-    unsafe {
-    if php_zend_type_core::ptr_is_absent((*private_data).template_fragments.is_null()) {
+    if php_zend_type_core::ptr_is_absent(php_zend_helpers::ptr_mut(private_data).template_fragments.is_null()) {
         return ::core::ptr::null_mut::<xmlNode>();
     }
     return zend_hash_index_find_ptr(
-        (*private_data).template_fragments,
+        php_zend_helpers::ptr_mut(private_data).template_fragments,
         dom_mangle_pointer_for_key(template_node as *const ::core::ffi::c_void)
             as zend_ulong,
     ) as xmlNodePtr;
     }
-}
 pub fn php_dom_ensure_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: xmlNodePtr,

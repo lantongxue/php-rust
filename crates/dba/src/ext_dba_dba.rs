@@ -1396,12 +1396,10 @@ fn remove_pconnection_from_list(
     }
 }
 fn close_pconnection(mut rsrc: *mut zend_resource) {
-    unsafe {
-    let mut info: *mut dba_info = (*rsrc).ptr as *mut dba_info;
+    let mut info: *mut dba_info = php_zend_helpers::ptr_mut(rsrc).ptr as *mut dba_info;
     dba_close_info(info);
-    (*rsrc).ptr = NULL_0;
+    php_zend_helpers::ptr_mut(rsrc).ptr = NULL_0;
     }
-}
 fn dba_close_connection(mut connection: *mut dba_connection) {
     unsafe {
     let mut persistent: bool = php_zend_type_core::flags_any_set((*(*connection).info).flags, DBA_PERSISTENT);

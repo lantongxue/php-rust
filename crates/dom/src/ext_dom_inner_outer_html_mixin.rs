@@ -1673,8 +1673,7 @@ fn dom_parse_fragment_ex(
     mut input: *const zend_string,
     mut is_template: bool,
 ) -> xmlNodePtr {
-    unsafe {
-    if (*(*context_node).doc).type_0 as ::core::ffi::c_uint
+    if php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(context_node).doc).type_0 as ::core::ffi::c_uint
         == XML_DOCUMENT_NODE as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         return dom_xml_fragment_parsing_algorithm(
@@ -1687,12 +1686,11 @@ fn dom_parse_fragment_ex(
             obj,
             context_node,
             input,
-            (*(*obj).document).quirks_mode(),
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(obj).document).quirks_mode(),
             is_template,
         )
     };
     }
-}
 pub fn dom_parse_fragment(
     mut obj: *mut dom_object,
     mut context_node: xmlNodePtr,

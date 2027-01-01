@@ -473,11 +473,9 @@ pub fn _apc_register_serializer(
     }
 }
 pub fn apc_get_serializers() -> *mut apc_serializer_t {
-    unsafe {
     return (apc_serializers.as_ptr() as *mut apc_serializer_t)
-        .offset(0 as ::core::ffi::c_int as isize) as *mut apc_serializer_t;
+        .wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut apc_serializer_t;
     }
-}
 pub fn apc_find_serializer(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut apc_serializer_t {

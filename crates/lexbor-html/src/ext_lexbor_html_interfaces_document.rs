@@ -480,33 +480,27 @@ fn lxb_html_document_body_element(document: &lxb_html_document_t) -> *mut lxb_ht
 fn lxb_html_document_original_ref(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lxb_dom_document_t {
-    unsafe {
-    if (*(document as *mut lxb_dom_node_t)).owner_document
-        != &raw mut (*document).dom_document
+    if php_zend_helpers::ptr_mut((document as *mut lxb_dom_node_t)).owner_document
+        != &raw mut php_zend_helpers::ptr_mut(document).dom_document
     {
-        return (*(document as *mut lxb_dom_node_t)).owner_document;
+        return php_zend_helpers::ptr_mut((document as *mut lxb_dom_node_t)).owner_document;
     }
     return document as *mut lxb_dom_document_t;
     }
-}
 
 #[inline]
 fn lxb_html_document_is_original(
     mut document: *mut lxb_html_document_t,
 ) -> bool {
-    unsafe {
-    return (*(document as *mut lxb_dom_node_t)).owner_document
-        == &raw mut (*document).dom_document;
+    return php_zend_helpers::ptr_mut((document as *mut lxb_dom_node_t)).owner_document
+        == &raw mut php_zend_helpers::ptr_mut(document).dom_document;
     }
-}
 #[inline]
 fn lxb_html_document_mraw(
     mut document: *mut lxb_html_document_t,
 ) -> *mut lexbor_mraw_t {
-    unsafe {
-    return (*(document as *mut lxb_dom_document_t)).mraw;
+    return php_zend_helpers::ptr_mut((document as *mut lxb_dom_document_t)).mraw;
     }
-}
 
 #[inline]
 fn lxb_html_document_opt_set(document: &mut lxb_html_document_t, mut opt: lxb_html_document_opt_t) {

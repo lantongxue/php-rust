@@ -757,19 +757,15 @@ fn lxb_html_tree_is_fragment_element(
 fn lxb_html_tree_open_elements_first(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lexbor_array_get((*tree).open_elements, 0 as size_t) as *mut lxb_dom_node_t;
+    return lexbor_array_get(php_zend_helpers::ptr_mut(tree).open_elements, 0 as size_t) as *mut lxb_dom_node_t;
     }
-}
 #[inline]
 fn lxb_html_tree_open_elements_get(
     mut tree: *mut lxb_html_tree_t,
     mut idx: size_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lexbor_array_get((*tree).open_elements, idx) as *mut lxb_dom_node_t;
+    return lexbor_array_get(php_zend_helpers::ptr_mut(tree).open_elements, idx) as *mut lxb_dom_node_t;
     }
-}
 #[inline]
 fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,

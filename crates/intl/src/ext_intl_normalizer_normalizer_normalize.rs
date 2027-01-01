@@ -108,15 +108,13 @@ extern "C" {
 // num_args in This.u2 at +12. getThis() is &This when it holds an
 // object, else NULL.
 fn this_ptr(execute_data: *mut zend_execute_data) -> *mut zval {
-    unsafe {
-    let this_zval = (execute_data as *mut u8).add(32) as *mut zval;
-    if (*this_zval).u1 & 0xff == IS_OBJECT {
+    let this_zval = (execute_data as *mut u8).wrapping_add(32) as *mut zval;
+    if php_zend_helpers::ptr_mut(this_zval).u1 & 0xff == IS_OBJECT {
         this_zval
     } else {
         ::core::ptr::null_mut()
     }
     }
-}
 fn num_args(execute_data: *mut zend_execute_data) -> u32 {
     unsafe {
     *((execute_data as *mut u8).add(32 + 12) as *const u32)

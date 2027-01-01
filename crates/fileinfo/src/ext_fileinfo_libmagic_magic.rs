@@ -901,18 +901,16 @@ pub extern "C" fn magic_buffer(
 pub extern "C" fn magic_error(
     mut ms: *mut magic_set,
 ) -> *const ::core::ffi::c_char {
-    unsafe {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {
         return b"Magic database is not open\0" as *const u8
             as *const ::core::ffi::c_char;
     }
-    return if php_zend_type_core::flags_any_set((*ms).event_flags, EVENT_HAD_ERR) {
-        (*ms).o.buf
+    return if php_zend_type_core::flags_any_set(php_zend_helpers::ptr_mut(ms).event_flags, EVENT_HAD_ERR) {
+        php_zend_helpers::ptr_mut(ms).o.buf
     } else {
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
     }
-}
 #[no_mangle]
 pub extern "C" fn magic_errno(mut ms: *mut magic_set) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(ms.is_null()) {

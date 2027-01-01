@@ -70,15 +70,13 @@ pub(crate) fn fpm_array_item(
     mut a: *mut fpm_array_s,
     mut n: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_void {
-    unsafe {
     let mut ret: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
-    ret = ((*a).data as *mut ::core::ffi::c_char)
-        .offset((*a).sz.wrapping_mul(n as size_t) as isize);
+    ret = (php_zend_helpers::ptr_mut(a).data as *mut ::core::ffi::c_char)
+        .wrapping_offset(php_zend_helpers::ptr_mut(a).sz.wrapping_mul(n as size_t) as isize);
     return ret as *mut ::core::ffi::c_void;
     }
-}
 #[inline]
 fn fpm_array_item_last(
     mut a: *mut fpm_array_s,

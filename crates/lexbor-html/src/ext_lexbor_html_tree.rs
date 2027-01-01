@@ -742,13 +742,11 @@ fn lxb_html_tree_current_node(
 fn lxb_html_tree_adjusted_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) && (*(*tree).open_elements).length == 1 as size_t {
-        return (*tree).fragment;
+    if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(tree).fragment.is_null()) && php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(tree).open_elements).length == 1 as size_t {
+        return php_zend_helpers::ptr_mut(tree).fragment;
     }
     return lxb_html_tree_current_node(tree);
     }
-}
 #[inline]
 fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
@@ -1178,19 +1176,15 @@ static lxb_html_tree_res_attr_adjust_foreign_map: php_zend_helpers::SyncStatic<[
 fn lxb_html_tree_open_elements_first(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lexbor_array_get((*tree).open_elements, 0 as size_t) as *mut lxb_dom_node_t;
+    return lexbor_array_get(php_zend_helpers::ptr_mut(tree).open_elements, 0 as size_t) as *mut lxb_dom_node_t;
     }
-}
 #[inline]
 fn lxb_html_tree_open_elements_get(
     mut tree: *mut lxb_html_tree_t,
     mut idx: size_t,
 ) -> *mut lxb_dom_node_t {
-    unsafe {
-    return lexbor_array_get((*tree).open_elements, idx) as *mut lxb_dom_node_t;
+    return lexbor_array_get(php_zend_helpers::ptr_mut(tree).open_elements, idx) as *mut lxb_dom_node_t;
     }
-}
 #[inline]
 fn lxb_html_tree_open_elements_push(
     mut tree: *mut lxb_html_tree_t,
@@ -1214,28 +1208,24 @@ fn lxb_html_tree_open_elements_insert_after(
     mut node: *mut lxb_dom_node_t,
     mut idx: size_t,
 ) -> lxb_status_t {
-    unsafe {
     return lexbor_array_insert(
-        (*tree).open_elements,
+        php_zend_helpers::ptr_mut(tree).open_elements,
         idx.wrapping_add(1 as size_t),
         node as *mut ::core::ffi::c_void,
     );
     }
-}
 #[inline]
 fn lxb_html_tree_active_formatting_insert(
     mut tree: *mut lxb_html_tree_t,
     mut node: *mut lxb_dom_node_t,
     mut idx: size_t,
 ) -> lxb_status_t {
-    unsafe {
     return lexbor_array_insert(
-        (*tree).active_formatting,
+        php_zend_helpers::ptr_mut(tree).active_formatting,
         idx,
         node as *mut ::core::ffi::c_void,
     );
     }
-}
 #[inline]
 fn lxb_html_tree_active_formatting_remove(
     mut tree: *mut lxb_html_tree_t,

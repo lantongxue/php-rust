@@ -945,13 +945,11 @@ fn user_wrapper_close(
     mut wrapper: *mut php_stream_wrapper,
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
-    unsafe {
     let mut uwrap: *mut php_user_stream_wrapper =
-        (*wrapper).abstract_0 as *mut php_user_stream_wrapper;
-    zend_list_delete((*uwrap).resource);
+        php_zend_helpers::ptr_mut(wrapper).abstract_0 as *mut php_user_stream_wrapper;
+    zend_list_delete(php_zend_helpers::ptr_mut(uwrap).resource);
     return 0 as ::core::ffi::c_int;
     }
-}
 fn user_wrapper_opendir(
     mut wrapper: *mut php_stream_wrapper,
     mut filename: *const ::core::ffi::c_char,

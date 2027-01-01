@@ -283,23 +283,19 @@ fn lxb_css_parser_failed_set(
     mut parser: *mut lxb_css_parser_t,
     mut is: bool,
 ) {
-    unsafe {
-    (*(*parser).rules).failed = is;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules).failed = is;
     }
-}
 #[inline]
 fn lxb_css_parser_failed_set_by_id(
     mut parser: *mut lxb_css_parser_t,
     mut idx: ::core::ffi::c_int,
     mut is: bool,
 ) {
-    unsafe {
-    let mut rules: *mut lxb_css_syntax_rule_t = (*parser).rules.wrapping_offset(idx as isize);
-    if rules > (*parser).rules_begin && rules < (*parser).rules_end {
-        (*rules).failed = is;
+    let mut rules: *mut lxb_css_syntax_rule_t = php_zend_helpers::ptr_mut(parser).rules.wrapping_offset(idx as isize);
+    if rules > php_zend_helpers::ptr_mut(parser).rules_begin && rules < php_zend_helpers::ptr_mut(parser).rules_end {
+        php_zend_helpers::ptr_mut(rules).failed = is;
     }
     }
-}
 #[inline]
 fn lxb_css_parser_is_failed(
     mut parser: *mut lxb_css_parser_t,
@@ -308,11 +304,9 @@ fn lxb_css_parser_is_failed(
 }
 #[inline]
 fn lxb_css_parser_set_ok(mut parser: *mut lxb_css_parser_t) {
-    unsafe {
-    (*(*parser).rules).failed = false_0 != 0;
-    (*parser).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules).failed = false_0 != 0;
+    php_zend_helpers::ptr_mut(parser).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     }
-}
 
 #[inline]
 fn lxb_css_parser_buffer_set(
@@ -335,10 +329,8 @@ fn lxb_css_parser_state_set(
     mut parser: *mut lxb_css_parser_t,
     mut state: lxb_css_parser_state_f,
 ) {
-    unsafe {
-    (*(*parser).rules).state = state;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules).state = state;
     }
-}
 #[inline]
 fn lxb_css_parser_current_rule(parser: &lxb_css_parser_t) -> *mut lxb_css_syntax_rule_t {
     return parser.rules;
@@ -700,14 +692,12 @@ pub extern "C" fn lxb_css_parser_unexpected(
 pub extern "C" fn lxb_css_parser_success(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
-    unsafe {
-    (*(*parser).rules).state = Some(
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules).state = Some(
         lxb_css_state_success
            ,
     );
     return true_0 != 0;
     }
-}
 #[no_mangle]
 pub extern "C" fn lxb_css_parser_failed(
     mut parser: *mut lxb_css_parser_t,
@@ -723,13 +713,11 @@ pub extern "C" fn lxb_css_parser_failed(
 pub extern "C" fn lxb_css_parser_unexpected_status(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
-    unsafe {
-    (*parser).status = LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
+    php_zend_helpers::ptr_mut(parser).status = LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
         as lxb_status_t;
-    (*(*parser).rules).failed = true_0 != 0;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(parser).rules).failed = true_0 != 0;
     return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
     }
-}
 pub fn lxb_css_parser_unexpected_data(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
