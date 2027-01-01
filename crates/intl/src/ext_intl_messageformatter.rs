@@ -2397,7 +2397,8 @@ static CLASS_MESSAGEFORMATTER_METHODS: php_zend_helpers::SyncStatic<[zend_functi
 ]);
 
 /// msgformat_register_class()
-pub unsafe fn msgformat_register_class() {
+pub fn msgformat_register_class() {
+    unsafe {
     let ce = register_internal_class(
         b"MessageFormatter\0",
         &raw const CLASS_MESSAGEFORMATTER_METHODS as *const zend_function_entry,
@@ -2415,6 +2416,7 @@ pub unsafe fn msgformat_register_class() {
     (*MESSAGEFORMATTER_HANDLERS.as_ptr()).offset = MSG_OBJECT_ZO_OFFSET as i32;
     (*MESSAGEFORMATTER_HANDLERS.as_ptr()).clone_obj = Some(messageformatter_object_clone);
     (*MESSAGEFORMATTER_HANDLERS.as_ptr()).free_obj = Some(messageformatter_object_free);
+    }
 }
 pub static ARGINFO_CLASS_MESSAGEFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),

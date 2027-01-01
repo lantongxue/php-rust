@@ -317,10 +317,11 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 #[no_mangle]
 
-pub unsafe fn dba_open_gdbm(
+pub fn dba_open_gdbm(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut dbf: GDBM_FILE = ::core::ptr::null_mut::<gdbm_file_info>();
     let mut gmode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut filemode: ::core::ffi::c_int = (*info).file_permission;
@@ -438,8 +439,10 @@ pub unsafe fn dba_open_gdbm(
     }
     *error = gdbm_strerror(*gdbm_errno_location()) as *mut ::core::ffi::c_char;
     return FAILURE;
+    }
 }
-pub unsafe fn dba_close_gdbm(mut info: *mut dba_info) {
+pub fn dba_close_gdbm(mut info: *mut dba_info) {
+    unsafe {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         free((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
@@ -450,6 +453,7 @@ pub unsafe fn dba_close_gdbm(mut info: *mut dba_info) {
     } else {
         _efree(dba as *mut ::core::ffi::c_void);
     };
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_fetch_gdbm(

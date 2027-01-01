@@ -412,7 +412,8 @@ extern "C" {
 
 // ---- UTF-16 helpers ----
 
-pub unsafe fn utf8_to_utf16(s: &[u8]) -> Option<Vec<u16>> {
+pub fn utf8_to_utf16(s: &[u8]) -> Option<Vec<u16>> {
+    unsafe {
     let mut ustr: *mut u16 = ::core::ptr::null_mut();
     let mut ulen: i32 = 0;
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -432,10 +433,12 @@ pub unsafe fn utf8_to_utf16(s: &[u8]) -> Option<Vec<u16>> {
     let v = ::core::slice::from_raw_parts(ustr, ulen as usize).to_vec();
     _efree(ustr as *mut ::core::ffi::c_void);
     Some(v)
+    }
 }
 
 /// intl_stringFromChar equivalent status: FAILURE on invalid UTF-8.
-pub unsafe fn utf8_to_utf16_status(s: &[u8], status: *mut UErrorCode) -> Option<Vec<u16>> {
+pub fn utf8_to_utf16_status(s: &[u8], status: *mut UErrorCode) -> Option<Vec<u16>> {
+    unsafe {
     let mut ustr: *mut u16 = ::core::ptr::null_mut();
     let mut ulen: i32 = 0;
     intl_convert_utf8_to_utf16(
@@ -454,6 +457,7 @@ pub unsafe fn utf8_to_utf16_status(s: &[u8], status: *mut UErrorCode) -> Option<
     let v = ::core::slice::from_raw_parts(ustr, ulen as usize).to_vec();
     _efree(ustr as *mut ::core::ffi::c_void);
     Some(v)
+    }
 }
 
 pub fn utf16_to_string(u: &[u16]) -> String {
@@ -483,7 +487,8 @@ pub unsafe fn icu_utf16_call<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
     }
 }
 
-pub unsafe fn retval_utf16(rv: *mut zval, u: &[u16], err: *mut intl_error_layout) -> bool {
+pub fn retval_utf16(rv: *mut zval, u: &[u16], err: *mut intl_error_layout) -> bool {
+    unsafe {
     // INTL_METHOD_RETVAL_UTF8 equivalent; err is object error at
     // offset 0 of the object layout.
     let u8str = intl_convert_utf16_to_utf8(u.as_ptr(), u.len() as i32, &raw mut (*err).code);
@@ -493,13 +498,15 @@ pub unsafe fn retval_utf16(rv: *mut zval, u: &[u16], err: *mut intl_error_layout
     }
     retval_str(rv, u8str);
     true
+    }
 }
 
 // ---- time zone ID handling (ICU TimeZone semantics via ucal) ----
 
 /// TimeZone::createTimeZone(id)->getID(): normalized ID, or
 /// "Etc/Unknown" when ICU does not understand the ID.
-pub unsafe fn tz_create_id(id: &str) -> String {
+pub fn tz_create_id(id: &str) -> String {
+    unsafe {
     let Some(u) = utf8_to_utf16(id.as_bytes()) else {
         return "Etc/Unknown".to_string();
     };
@@ -521,9 +528,11 @@ pub unsafe fn tz_create_id(id: &str) -> String {
     );
     ucal_close(cal);
     utf16_to_string(&out)
+    }
 }
 
-pub unsafe fn tz_canonical_id(id: &str) -> (Option<String>, bool, UErrorCode) {
+pub fn tz_canonical_id(id: &str) -> (Option<String>, bool, UErrorCode) {
+    unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let Some(u) = utf8_to_utf16_status(id.as_bytes(), &raw mut status) else {
         return (None, false, status);
@@ -539,19 +548,23 @@ pub unsafe fn tz_canonical_id(id: &str) -> (Option<String>, bool, UErrorCode) {
         return (None, php_zend_type_core::value_is_nonzero(is_system), status);
     }
     (Some(utf16_to_string(&out)), php_zend_type_core::value_is_nonzero(is_system), status)
+    }
 }
 
 /// Open a calendar for a zone ID (already normalized or raw).
-pub unsafe fn open_cal_for_zone(id: &str, locale: *const ::core::ffi::c_char) -> *mut UCalendar {
+pub fn open_cal_for_zone(id: &str, locale: *const ::core::ffi::c_char) -> *mut UCalendar {
+    unsafe {
     let u = utf8_to_utf16(id.as_bytes()).unwrap_or_default();
     let mut status: UErrorCode = U_ZERO_ERROR;
     ucal_open(u.as_ptr(), u.len() as i32, locale, 0, &raw mut status)
+    }
 }
 
 /// Raw offset (ms) of a zone at the current time: the
 /// UCAL_ZONE_OFFSET field. Matches TimeZone::getRawOffset for
 /// system and custom zones.
-pub unsafe fn tz_raw_offset(id: &str) -> i32 {
+pub fn tz_raw_offset(id: &str) -> i32 {
+    unsafe {
     let cal = open_cal_for_zone(id, b"en_US\0".as_ptr() as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         return 0;
@@ -560,28 +573,34 @@ pub unsafe fn tz_raw_offset(id: &str) -> i32 {
     let v = ucal_get(cal, 15, &raw mut status); // UCAL_ZONE_OFFSET
     ucal_close(cal);
     v
+    }
 }
 
-pub unsafe fn tz_dst_savings(id: &str) -> i32 {
+pub fn tz_dst_savings(id: &str) -> i32 {
+    unsafe {
     let u = utf8_to_utf16(id.as_bytes()).unwrap_or_default();
     let mut status: UErrorCode = U_ZERO_ERROR;
     // ucal_getDSTSavings takes a NUL-terminated zone ID.
     let mut z = u.clone();
     z.push(0);
     ucal_getDSTSavings(z.as_ptr(), &raw mut status)
+    }
 }
 
 /// TimeZone::useDaylightTime: measured equivalent to
 /// getDSTSavings() != 0 on ICU 74 zones (Tokyo/Fiji historical
 /// DST gives savings 0 and useDaylightTime false).
-pub unsafe fn tz_use_daylight(id: &str) -> bool {
+pub fn tz_use_daylight(id: &str) -> bool {
+    unsafe {
     tz_dst_savings(id) != 0
+    }
 }
 
 /// (raw, dst) offsets at a UTC instant (local=false) or at a
 /// local wall time (local=true; ICU resolves nonexistent and
 /// duplicated wall times to the later offset, measured).
-pub unsafe fn tz_get_offset(id: &str, millis: f64, local: bool) -> (i32, i32, UErrorCode) {
+pub fn tz_get_offset(id: &str, millis: f64, local: bool) -> (i32, i32, UErrorCode) {
+    unsafe {
     let cal = open_cal_for_zone(id, b"en_US\0".as_ptr() as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_absent(cal.is_null()) {
         return (0, 0, U_ILLEGAL_ARGUMENT_ERROR);
@@ -613,9 +632,11 @@ pub unsafe fn tz_get_offset(id: &str, millis: f64, local: bool) -> (i32, i32, UE
         ucal_close(cal);
         (raw, dst, status)
     }
+    }
 }
 
-pub unsafe fn enum_to_vec(en: *mut UEnumeration) -> Vec<String> {
+pub fn enum_to_vec(en: *mut UEnumeration) -> Vec<String> {
+    unsafe {
     let mut out = Vec::new();
     if php_zend_type_core::ptr_is_absent(en.is_null()) {
         return out;
@@ -632,12 +653,14 @@ pub unsafe fn enum_to_vec(en: *mut UEnumeration) -> Vec<String> {
     }
     uenum_close(en);
     out
+    }
 }
 
 /// Equivalent IDs: system IDs sharing the same canonical ID, in
 /// ucal_openTimeZones enumeration order (measured identical to
 /// TimeZone::countEquivalentIDs/getEquivalentID).
-pub unsafe fn tz_equivalent_ids(id: &str) -> Vec<String> {
+pub fn tz_equivalent_ids(id: &str) -> Vec<String> {
+    unsafe {
     let (canon, _, status) = tz_canonical_id(id);
     let Some(canon) = canon else {
         return Vec::new();
@@ -655,11 +678,13 @@ pub unsafe fn tz_equivalent_ids(id: &str) -> Vec<String> {
         }
     }
     out
+    }
 }
 
 /// TimeZone::getRegion: country from country zone enumerations;
 /// "001" for system IDs with no country; None for non-system.
-pub unsafe fn tz_region(id: &str) -> Option<String> {
+pub fn tz_region(id: &str) -> Option<String> {
+    unsafe {
     let (canon, is_system, status) = tz_canonical_id(id);
     if canon.is_none() || php_zend_type_core::value_is_positive(status) || !is_system {
         return None;
@@ -685,6 +710,7 @@ pub unsafe fn tz_region(id: &str) -> Option<String> {
         m
     });
     Some(map.get(id).cloned().unwrap_or_else(|| "001".to_string()))
+    }
 }
 
 // ---- object layouts ----
@@ -714,7 +740,8 @@ pub struct dateformatter_object_layout {
 pub const DATEFORMATTER_ZO_OFFSET: usize = 48;
 pub const DATEFORMATTER_OBJECT_SIZE: usize = 104;
 
-pub unsafe fn alloc_object(size: usize, zo_offset: usize, ce: *mut zend_class_entry) -> *mut u8 {
+pub fn alloc_object(size: usize, zo_offset: usize, ce: *mut zend_class_entry) -> *mut u8 {
+    unsafe {
     let ce_flags = *((ce as *const u8).add(28) as *const u32);
     let default_properties_count = *((ce as *const u8).add(32) as *const i32);
     let props = 16usize
@@ -726,21 +753,25 @@ pub unsafe fn alloc_object(size: usize, zo_offset: usize, ce: *mut zend_class_en
     zend_object_std_init(zo as *mut ::core::ffi::c_void, ce);
     object_properties_init(zo as *mut ::core::ffi::c_void, ce);
     obj
+    }
 }
 
-pub unsafe fn set_handlers(zo: *mut u8, handlers: *const zend_object_handlers) {
+pub fn set_handlers(zo: *mut u8, handlers: *const zend_object_handlers) {
+    unsafe {
     *((zo.add(24)) as *mut *const zend_object_handlers) = handlers;
+    }
 }
 
 /// Copy std handlers then patch offset/free/dtor/clone/debug/
 /// compare/get_gc (rest indices per zend_object_handlers).
-pub unsafe fn init_handlers(
+pub fn init_handlers(
     handlers: *mut zend_object_handlers,
     offset: i32,
     free_obj: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     dtor_obj: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     clone_obj: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
 ) {
+    unsafe {
     ::core::ptr::copy_nonoverlapping(&raw const std_object_handlers as *const _, handlers, 1);
     (*handlers).offset = offset;
     (*handlers).free_obj = free_obj;
@@ -748,6 +779,7 @@ pub unsafe fn init_handlers(
         (*handlers).dtor_obj = dtor_obj;
     }
     (*handlers).clone_obj = clone_obj;
+    }
 }
 
 pub fn handler_set_debug(
@@ -775,21 +807,26 @@ pub fn handler_set_get_gc(
 
 // ---- ext/date interop (common_date.cpp) ----
 
-pub unsafe fn ce_of_object(mut obj: *mut ::core::ffi::c_void) -> *mut zend_class_entry {
+pub fn ce_of_object(mut obj: *mut ::core::ffi::c_void) -> *mut zend_class_entry {
+    unsafe {
     *((obj as *const u8).wrapping_add(16) as *const *mut zend_class_entry)
+    }
 }
-pub unsafe fn obj_of_zval(mut zv: *mut zval) -> *mut ::core::ffi::c_void {
+pub fn obj_of_zval(mut zv: *mut zval) -> *mut ::core::ffi::c_void {
+    unsafe {
     (*zv).value.ptr
+    }
 }
 
 /// timezone_convert_datetimezone: DateTimeZone/DateTime internal
 /// zone -> ICU zone ID. Returns None with err set on failure.
-pub unsafe fn convert_datetimezone_id(
+pub fn convert_datetimezone_id(
     type_: i32,
     object: *mut u8,
     is_datetime: bool,
     err: *mut intl_error_layout,
 ) -> Option<String> {
+    unsafe {
     // object: php_date_obj* (is_datetime) or php_timezone_obj*
     let (id, id_len): (*const ::core::ffi::c_char, usize) = match type_ {
         3 => {
@@ -859,10 +896,12 @@ pub unsafe fn convert_datetimezone_id(
         return None;
     }
     Some(created)
+    }
 }
 
 /// timezone_throw_exception_with_call_location
-pub unsafe fn tz_throw_with_location(msg: &[u8], add_info: Option<&[u8]>) {
+pub fn tz_throw_with_location(msg: &[u8], add_info: Option<&[u8]>) {
+    unsafe {
     let fn_name = get_active_function_or_method_name();
     let fn_str = String::from_utf8_lossy(::core::slice::from_raw_parts(
         zstr_val(fn_name) as *const u8,
@@ -889,16 +928,18 @@ pub unsafe fn tz_throw_with_location(msg: &[u8], add_info: Option<&[u8]>) {
         b"%s\0".as_ptr() as *const ::core::ffi::c_char,
         c.as_ptr(),
     );
+    }
 }
 
 /// timezone_process_timezone_argument: returns normalized zone
 /// ID, or None (exception thrown / err set as upstream).
 /// timezone_object/timezone_string both null -> PHP default zone.
-pub unsafe fn process_timezone_argument(
+pub fn process_timezone_argument(
     timezone_object: *mut ::core::ffi::c_void,
     timezone_string: *mut zend_string,
     err: *mut intl_error_layout,
 ) -> Option<String> {
+    unsafe {
     let mut owned_string: Option<String> = None;
     if php_zend_type_core::ptr_is_absent(timezone_object.is_null()) && php_zend_type_core::ptr_is_absent(timezone_string.is_null()) {
         let tzinfo = get_timezone_info() as *const u8;
@@ -993,15 +1034,17 @@ pub unsafe fn process_timezone_argument(
         return None;
     }
     Some(created)
+    }
 }
 
 /// timezone_convert_to_datetimezone: build a DateTimeZone zval.
 /// Returns false with err set on failure.
-pub unsafe fn convert_to_datetimezone(
+pub fn convert_to_datetimezone(
     id: &str,
     err: *mut intl_error_layout,
     ret: *mut zval,
 ) -> bool {
+    unsafe {
     if id.starts_with("GMT") {
         object_init_ex(ret, php_date_get_timezone_ce());
         let obj = obj_of_zval(ret) as *mut u8;
@@ -1042,15 +1085,17 @@ pub unsafe fn convert_to_datetimezone(
         let _ = err;
         true
     }
+    }
 }
 
 /// intl_datetime_decompose: millis + zone ID (None zone = GMT
 /// clone upstream when not localtime; here Some("GMT")).
-pub unsafe fn datetime_decompose(
+pub fn datetime_decompose(
     obj: *mut ::core::ffi::c_void,
     err: *mut intl_error_layout,
     want_tz: bool,
 ) -> Option<(f64, String)> {
+    unsafe {
     let ce = ce_of_object(obj);
     // php_date_obj: time@-8 relative to std
     let time_ptr = *((obj as *const u8).sub(8) as *const *mut u8);
@@ -1133,10 +1178,12 @@ pub unsafe fn datetime_decompose(
         }
     };
     Some((millis, zone_id))
+    }
 }
 
 /// intl_zval_to_millis (common_date.cpp). NaN + err set on error.
-pub unsafe fn zval_to_millis(z: *mut zval, err: *mut intl_error_layout) -> f64 {
+pub fn zval_to_millis(z: *mut zval, err: *mut intl_error_layout) -> f64 {
+    unsafe {
     if php_zend_type_core::ptr_is_present(err.is_null()) && php_zend_type_core::value_is_positive((*err).code) {
         return f64::NAN;
     }
@@ -1230,11 +1277,13 @@ pub unsafe fn zval_to_millis(z: *mut zval, err: *mut intl_error_layout) -> f64 {
             f64::NAN
         }
     }
+    }
 }
 
 /// INTL_CHECK_STATUS(err,msg) for plain status: true = failed
 /// (RETURN_FALSE set).
-pub unsafe fn check_status_plain(status: UErrorCode, msg: &[u8], rv: *mut zval) -> bool {
+pub fn check_status_plain(status: UErrorCode, msg: &[u8], rv: *mut zval) -> bool {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), status);
     if php_zend_type_core::value_is_positive(status) {
         intl_error_set_custom_msg(
@@ -1245,9 +1294,11 @@ pub unsafe fn check_status_plain(status: UErrorCode, msg: &[u8], rv: *mut zval) 
         return true;
     }
     false
+    }
 }
 
-pub unsafe fn try_assign_ref_bool(zv: *mut zval, value: bool) {
+pub fn try_assign_ref_bool(zv: *mut zval, value: bool) {
+    unsafe {
     if (*zv).u1 & 0xff == IS_REFERENCE {
         let ref_ = (*zv).value.ref_0;
         let sources = *((ref_ as *const u8).add(24) as *const *mut ::core::ffi::c_void);
@@ -1262,29 +1313,35 @@ pub unsafe fn try_assign_ref_bool(zv: *mut zval, value: bool) {
         zval_ptr_safe_dtor(zv);
         retval_bool(&mut *(zv), value);
     }
+    }
 }
 
 /// hasThis(): execute_data This is object.
-pub unsafe fn has_this(execute_data: *mut zend_execute_data) -> bool {
+pub fn has_this(execute_data: *mut zend_execute_data) -> bool {
+    unsafe {
     !this_ptr(execute_data).is_null()
+    }
 }
 
 /// Argument position helper: method arg n (1-based in method)
 /// is n, in function form n+1 (object first). Upstream macros
 /// take zpp position (function form) and subtract when hasThis.
-pub unsafe fn arg_pos(execute_data: *mut zend_execute_data, zpp_pos: u32) -> u32 {
+pub fn arg_pos(execute_data: *mut zend_execute_data, zpp_pos: u32) -> u32 {
+    unsafe {
     if has_this(execute_data) {
         zpp_pos - 1
     } else {
         zpp_pos
     }
+    }
 }
 
-pub unsafe fn value_error_out_of_bound(
+pub fn value_error_out_of_bound(
     execute_data: *mut zend_execute_data,
     value: i64,
     zpp_pos: u32,
 ) -> bool {
+    unsafe {
     if !crate::intl_core::int32_arg_valid(value) {
         zend_argument_value_error(
             arg_pos(execute_data, zpp_pos),
@@ -1295,17 +1352,19 @@ pub unsafe fn value_error_out_of_bound(
         return true;
     }
     false
+    }
 }
 
 /// zend_call_known_instance_method_with_1_params is a static
 /// inline upstream (not exported); equivalent via
 /// zend_call_known_function.
-pub unsafe fn zend_call_known_instance_method_with_1_params(
+pub fn zend_call_known_instance_method_with_1_params(
     fn_: *mut ::core::ffi::c_void,
     obj: *mut ::core::ffi::c_void,
     retval: *mut zval,
     param1: *mut zval,
 ) {
+    unsafe {
     let mut tmp = zval {
         value: zend_value { lval: 0 },
         u1: IS_UNDEF,
@@ -1328,18 +1387,23 @@ pub unsafe fn zend_call_known_instance_method_with_1_params(
     if php_zend_type_core::ptr_is_absent(retval.is_null()) && tmp.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut tmp);
     }
+    }
 }
 
 /// zend_object_store_ctor_failed is a static inline upstream:
 /// gc.type_info |= IS_OBJ_DESTRUCTOR_CALLED (1<<8).
-pub unsafe fn zend_object_store_ctor_failed(obj: *mut ::core::ffi::c_void) {
+pub fn zend_object_store_ctor_failed(obj: *mut ::core::ffi::c_void) {
+    unsafe {
     *((obj as *mut u8).add(4) as *mut u32) |= 1 << 8;
+    }
 }
 
 /// try_convert_to_string is a static inline upstream wrapping
 /// _try_convert_to_string.
-pub unsafe fn try_convert_to_string(zv: *mut zval) -> bool {
+pub fn try_convert_to_string(zv: *mut zval) -> bool {
+    unsafe {
     _try_convert_to_string(zv)
+    }
 }
 
 /// zend_call_method_with_{0,1}_params are static inlines
@@ -1370,16 +1434,18 @@ unsafe fn call_method_impl(
     );
     retval
 }
-pub unsafe fn zend_call_method_with_0_params(
+pub fn zend_call_method_with_0_params(
     obj: *mut ::core::ffi::c_void,
     ce: *mut zend_class_entry,
     _fn_proxy: *mut *mut ::core::ffi::c_void,
     method_name: *const ::core::ffi::c_char,
     retval: *mut zval,
 ) -> *mut zval {
+    unsafe {
     call_method_impl(obj, ce, method_name, retval, ::core::ptr::null_mut(), 0)
+    }
 }
-pub unsafe fn zend_call_method_with_1_params(
+pub fn zend_call_method_with_1_params(
     obj: *mut ::core::ffi::c_void,
     ce: *mut zend_class_entry,
     _fn_proxy: *mut *mut ::core::ffi::c_void,
@@ -1387,16 +1453,19 @@ pub unsafe fn zend_call_method_with_1_params(
     retval: *mut zval,
     param1: *mut zval,
 ) -> *mut zval {
+    unsafe {
     call_method_impl(obj, ce, method_name, retval, param1, 1)
+    }
 }
 
-pub unsafe fn zend_call_known_instance_method_with_2_params(
+pub fn zend_call_known_instance_method_with_2_params(
     fn_: *mut ::core::ffi::c_void,
     obj: *mut ::core::ffi::c_void,
     retval: *mut zval,
     param1: *mut zval,
     param2: *mut zval,
 ) {
+    unsafe {
     let mut params = [*param1, *param2];
     let mut tmp = zval {
         value: zend_value { lval: 0 },
@@ -1416,14 +1485,16 @@ pub unsafe fn zend_call_known_instance_method_with_2_params(
     if php_zend_type_core::ptr_is_absent(retval.is_null()) && tmp.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut tmp);
     }
+    }
 }
 
 /// Z_PARAM_OBJ_OR_STR_OR_NULL equivalent over a zval:
 /// (object, string), both null for null/missing.
-pub unsafe fn timezone_arg_zval(
+pub fn timezone_arg_zval(
     z: *mut zval,
     pos: u32,
 ) -> Option<(*mut ::core::ffi::c_void, *mut zend_string)> {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(z.is_null()) {
         return Some((::core::ptr::null_mut(), ::core::ptr::null_mut()));
     }
@@ -1442,12 +1513,15 @@ pub unsafe fn timezone_arg_zval(
             None
         }
     }
+    }
 }
 
 /// instanceof_function: identity or instanceof_function_slow.
-pub unsafe fn instanceof_ce(
+pub fn instanceof_ce(
     instance_ce: *mut zend_class_entry,
     ce: *mut zend_class_entry,
 ) -> bool {
+    unsafe {
     instance_ce == ce || instanceof_function_slow(instance_ce, ce)
+    }
 }

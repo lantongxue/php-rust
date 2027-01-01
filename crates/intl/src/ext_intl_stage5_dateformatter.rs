@@ -134,7 +134,8 @@ unsafe fn dateformatter_clone_obj(
     new_obj
 }
 
-pub unsafe fn dateformat_register_IntlDateFormatter_class() {
+pub fn dateformat_register_IntlDateFormatter_class() {
+    unsafe {
     let ce = register_internal_class(
         b"IntlDateFormatter\0",
         &raw const CLASS_INTLDATEFORMATTER_METHODS as *const zend_function_entry,
@@ -169,6 +170,7 @@ pub unsafe fn dateformat_register_IntlDateFormatter_class() {
         None,
         Some(dateformatter_clone_obj),
     );
+    }
 }
 
 // ---- argument helpers ----

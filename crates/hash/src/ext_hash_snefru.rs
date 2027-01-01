@@ -197,29 +197,35 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // validation below are unchanged.
 pub type PHP_SNEFRU_CTX = php_hash_algorithms::snefru::SnefruContext;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe fn PHP_SNEFRUInit(context: *mut PHP_SNEFRU_CTX, _args: *mut HashTable) {
+pub fn PHP_SNEFRUInit(context: *mut PHP_SNEFRU_CTX, _args: *mut HashTable) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_SNEFRU_CTX::new()) };
+    }
 }
-pub unsafe fn PHP_SNEFRUUpdate(
+pub fn PHP_SNEFRUUpdate(
     context: *mut PHP_SNEFRU_CTX,
     input: *const ::core::ffi::c_uchar,
     len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, len) };
     { (&mut *context).update(bytes) };
+    }
 }
-pub unsafe fn PHP_SNEFRUFinal(
+pub fn PHP_SNEFRUFinal(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_SNEFRU_CTX,
 ) {
+    unsafe {
     let output = { (&mut *context).finalize_and_clear() };
     // Zend reserves 32 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
 unsafe fn php_snefru_unserialize(
     mut hash: *mut php_hashcontext_object,

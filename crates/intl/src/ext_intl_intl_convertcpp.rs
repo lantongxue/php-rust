@@ -57,12 +57,13 @@ extern "C" {
 /// intl_stringFromChar(UnicodeString &ret, char *str, size_t
 /// str_len, UErrorCode *status) -> int
 #[allow(non_snake_case)]
-pub unsafe fn intl_stringFromChar(
+pub fn intl_stringFromChar(
     ret: &mut Option<Vec<u16>>,
     str_: *const ::core::ffi::c_char,
     str_len: usize,
     status: *mut UErrorCode,
 ) -> ::core::ffi::c_int {
+    unsafe {
     if str_len > i32::MAX as usize {
         *status = U_BUFFER_OVERFLOW_ERROR;
         *ret = None; // ret.setToBogus()
@@ -90,15 +91,17 @@ pub unsafe fn intl_stringFromChar(
     buf.truncate(utf16_len as usize);
     *ret = Some(buf);
     SUCCESS
+    }
 }
 
 /// intl_charFromString(const UnicodeString &from, UErrorCode
 /// *status) -> zend_string*
 #[allow(non_snake_case)]
-pub unsafe fn intl_charFromString(
+pub fn intl_charFromString(
     from: &Option<Vec<u16>>,
     status: *mut UErrorCode,
 ) -> *mut zend_string {
+    unsafe {
     let from = match from {
         Some(v) => v,
         None => return ::core::ptr::null_mut(), // isBogus()
@@ -131,4 +134,5 @@ pub unsafe fn intl_charFromString(
         return ::core::ptr::null_mut();
     }
     zend_string_truncate(u8res, actual_len as usize, false)
+    }
 }

@@ -197,33 +197,41 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // unchanged.
 pub type PHP_GOST_CTX = php_hash_algorithms::gost::GostContext;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe fn PHP_GOSTInit(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
+pub fn PHP_GOSTInit(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_GOST_CTX::new(false)) };
+    }
 }
-pub unsafe fn PHP_GOSTInitCrypto(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
+pub fn PHP_GOSTInitCrypto(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
+    unsafe {
     { context.write(PHP_GOST_CTX::new(true)) };
+    }
 }
-pub unsafe fn PHP_GOSTUpdate(
+pub fn PHP_GOSTUpdate(
     context: *mut PHP_GOST_CTX,
     input: *const ::core::ffi::c_uchar,
     len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, len) };
     { (&mut *context).update(bytes) };
+    }
 }
-pub unsafe fn PHP_GOSTFinal(
+pub fn PHP_GOSTFinal(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_GOST_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 32];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 32 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
 unsafe fn php_gost_unserialize(
     mut hash: *mut php_hashcontext_object,

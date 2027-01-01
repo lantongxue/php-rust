@@ -35,11 +35,12 @@ extern "C" {
 }
 
 /// INTL_METHOD_CHECK_STATUS: true = failed (RETURN_FALSE set).
-pub unsafe fn check_status(
+pub fn check_status(
     intern: *mut intl_object_layout,
     msg: &[u8],
     return_value: *mut zval,
 ) -> bool {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), err_code(intern));
     if err_code(intern) > 0 {
         intl_errors_set_custom_msg(err_ptr(&mut *(intern)), msg.as_ptr() as *const ::core::ffi::c_char);
@@ -47,26 +48,30 @@ pub unsafe fn check_status(
         return true;
     }
     false
+    }
 }
 
 /// INTL_CTOR_CHECK_STATUS: true = failed.
-pub unsafe fn ctor_check_status(intern: *mut intl_object_layout, msg: &[u8]) -> bool {
+pub fn ctor_check_status(intern: *mut intl_object_layout, msg: &[u8]) -> bool {
+    unsafe {
     intl_error_set_code(::core::ptr::null_mut(), err_code(intern));
     if err_code(intern) > 0 {
         intl_errors_set_custom_msg(err_ptr(&mut *(intern)), msg.as_ptr() as *const ::core::ffi::c_char);
         return true;
     }
     false
+    }
 }
 
 /// INTL_METHOD_RETVAL_UTF8(obj, ustring, ulen, free_it)
-pub unsafe fn retval_utf8(
+pub fn retval_utf8(
     intern: *mut intl_object_layout,
     ustring: *mut u16,
     ulen: i32,
     free_it: bool,
     return_value: *mut zval,
 ) {
+    unsafe {
     let u8str = intl_convert_utf16_to_utf8(ustring, ulen, err_code_ptr(&mut *(intern)));
     if free_it {
         _efree(ustring as *mut ::core::ffi::c_void);
@@ -75,15 +80,17 @@ pub unsafe fn retval_utf8(
         return;
     }
     retval_str(return_value, u8str);
+    }
 }
 
 /// Fetch object + reset errors, throw if handle is NULL
 /// (FORMATTER/MSG_FORMAT_METHOD_FETCH_OBJECT). Returns null
 /// when the Error was thrown.
-pub unsafe fn fetch_constructed(
+pub fn fetch_constructed(
     object: *mut zval,
     unconstructed_msg: &[u8],
 ) -> *mut intl_object_layout {
+    unsafe {
     let intern = fetch_and_reset(object);
     if php_zend_type_core::ptr_is_absent((*intern).handle.is_null()) {
         zend_throw_error(
@@ -93,30 +100,36 @@ pub unsafe fn fetch_constructed(
         return ::core::ptr::null_mut();
     }
     intern
+    }
 }
 
 /// zval_get_long() inline equivalent: delegate to the engine
 /// so float overflow warnings / implicit-conversion
 /// deprecations match upstream exactly.
-pub unsafe fn zval_get_long(op: *mut zval) -> i64 {
+pub fn zval_get_long(op: *mut zval) -> i64 {
+    unsafe {
     let op = zval_deref(op);
     if (*op).u1 & 0xff == IS_LONG {
         (*op).value.lval
     } else {
         zval_get_long_func(op, false)
     }
+    }
 }
 /// zval_get_double() inline equivalent.
-pub unsafe fn zval_get_double(op: *mut zval) -> f64 {
+pub fn zval_get_double(op: *mut zval) -> f64 {
+    unsafe {
     let op = zval_deref(op);
     match (*op).u1 & 0xff {
         5 => f64::from_bits((*op).value.lval as u64),
         IS_LONG => (*op).value.lval as f64,
         _ => zval_get_double_func(op),
     }
+    }
 }
 /// zval_get_tmp_string(): returns (str, tmp_to_release).
-pub unsafe fn zval_get_tmp_string(op: *mut zval) -> (*mut zend_string, *mut zend_string) {
+pub fn zval_get_tmp_string(op: *mut zval) -> (*mut zend_string, *mut zend_string) {
+    unsafe {
     let op = zval_deref(op);
     if (*op).u1 & 0xff == IS_STRING {
         ((*op).value.str_0, ::core::ptr::null_mut())
@@ -124,15 +137,19 @@ pub unsafe fn zval_get_tmp_string(op: *mut zval) -> (*mut zend_string, *mut zend
         let s = zval_get_string_func(op);
         (s, s)
     }
+    }
 }
-pub unsafe fn zend_tmp_string_release(tmp: *mut zend_string) {
+pub fn zend_tmp_string_release(tmp: *mut zend_string) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(tmp.is_null()) {
         zend_string_release_ex(tmp, false);
+    }
     }
 }
 
 /// ZEND_TRY_ASSIGN_REF_NEW_STR(zv, str)
-pub unsafe fn try_assign_ref_new_str(zv: *mut zval, str_: *mut zend_string) {
+pub fn try_assign_ref_new_str(zv: *mut zval, str_: *mut zend_string) {
+    unsafe {
     if (*zv).u1 & 0xff == IS_REFERENCE {
         let ref_ = (*zv).value.ref_0;
         let sources = *((ref_ as *const u8).add(24) as *const *mut ::core::ffi::c_void);
@@ -147,16 +164,18 @@ pub unsafe fn try_assign_ref_new_str(zv: *mut zval, str_: *mut zend_string) {
         zval_ptr_safe_dtor(zv);
         retval_str(zv, str_);
     }
+    }
 }
 
 /// Declare a typed long class constant with extra flags,
 /// returning the zend_class_constant pointer (attributes@24).
-pub unsafe fn declare_long_const_flags(
+pub fn declare_long_const_flags(
     ce: *mut zend_class_entry,
     name: &[u8],
     value: i64,
     flags: u32,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let mut const_value = zval {
         value: zend_value { lval: value },
         u1: IS_LONG,
@@ -186,12 +205,14 @@ pub unsafe fn declare_long_const_flags(
             _pad: 0,
         },
     )
+    }
 }
 
 /// Add #[Deprecated(since: '8.3')] to a class constant,
 /// mirroring the generated arginfo (zend_add_class_constant_
 /// attribute inlined: attributes field at offset 24).
-pub unsafe fn add_deprecated_since_83(class_const: *mut ::core::ffi::c_void) {
+pub fn add_deprecated_since_83(class_const: *mut ::core::ffi::c_void) {
+    unsafe {
     #[repr(C)]
     struct zend_attribute_arg {
         name: *mut zend_string,
@@ -230,38 +251,47 @@ pub unsafe fn add_deprecated_since_83(class_const: *mut ::core::ffi::c_void) {
     (*attr).args[0].value.value.str_0 = (*(*zend_known_strings.as_ptr()).offset(85) as *mut _); // ZEND_STR_8_DOT_3
     (*attr).args[0].value.u1 = IS_STRING;
     (*attr).args[0].name = (*(*zend_known_strings.as_ptr()).offset(79) as *mut _); // ZEND_STR_SINCE
+    }
 }
 
 /// intl_error_reset(NULL) + INTL_METHOD_INIT_VARS prologue is
 /// done by callers; this resets the global error.
-pub unsafe fn reset_global_error() {
+pub fn reset_global_error() {
+    unsafe {
     intl_error_reset(::core::ptr::null_mut());
+    }
 }
 
 /// eumalloc(n): safe_emalloc(n, sizeof(UChar), 0)
-pub unsafe fn eumalloc(n: i32) -> *mut u16 {
+pub fn eumalloc(n: i32) -> *mut u16 {
+    unsafe {
     _safe_emalloc(n as usize, 2, 0) as *mut u16
+    }
 }
 
 /// add_next_index_zval() inline equivalent.
-pub unsafe fn add_next_index_zval(arg: *mut zval, value: *mut zval) -> i32 {
+pub fn add_next_index_zval(arg: *mut zval, value: *mut zval) -> i32 {
+    unsafe {
     if zend_hash_next_index_insert((*arg).value.arr, value).is_null() {
         FAILURE
     } else {
         SUCCESS
     }
+    }
 }
 
 /// zend_hash_str_find_ptr() inline equivalent.
-pub unsafe fn zend_hash_str_find_ptr(
+pub fn zend_hash_str_find_ptr(
     ht: *const zend_array,
     key: *const ::core::ffi::c_char,
     len: usize,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let zv = zend_hash_str_find(ht, key, len);
     if php_zend_type_core::ptr_is_absent(zv.is_null()) {
         ::core::ptr::null_mut()
     } else {
         (*zv).value.ptr
+    }
     }
 }

@@ -359,7 +359,8 @@ static CLASS_INTLLISTFORMATTER_METHODS: php_zend_helpers::SyncStatic<[zend_funct
 ]);
 
 /// listformatter_register_class()
-pub unsafe fn listformatter_register_class() {
+pub fn listformatter_register_class() {
+    unsafe {
     let ce = register_internal_class(
         b"IntlListFormatter\0",
         &raw const CLASS_INTLLISTFORMATTER_METHODS as *const zend_function_entry,
@@ -385,4 +386,5 @@ pub unsafe fn listformatter_register_class() {
     (*LISTFORMATTER_HANDLERS.as_ptr()).offset = INTL_OBJECT_ZO_OFFSET as i32;
     (*LISTFORMATTER_HANDLERS.as_ptr()).free_obj = Some(listformatter_free_obj);
     (*LISTFORMATTER_HANDLERS.as_ptr()).clone_obj = None;
+    }
 }

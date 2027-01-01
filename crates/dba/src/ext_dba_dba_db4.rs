@@ -1829,7 +1829,8 @@ pub unsafe fn dba_open_db4(
     }
     return FAILURE;
 }
-pub unsafe fn dba_close_db4(mut info: *mut dba_info) {
+pub fn dba_close_db4(mut info: *mut dba_info) {
+    unsafe {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
     if php_zend_type_core::ptr_is_present((*dba).cursor.is_null()) {
         (*(*dba).cursor).c_close.expect("non-null function pointer")((*dba).cursor);
@@ -1840,6 +1841,7 @@ pub unsafe fn dba_close_db4(mut info: *mut dba_info) {
     } else {
         _efree(dba as *mut ::core::ffi::c_void);
     };
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_fetch_db4(

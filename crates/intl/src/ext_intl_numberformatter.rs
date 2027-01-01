@@ -1093,7 +1093,8 @@ static CLASS_NUMBERFORMATTER_METHODS: php_zend_helpers::SyncStatic<[zend_functio
 ]);
 
 /// formatter_register_class()
-pub unsafe fn formatter_register_class() {
+pub fn formatter_register_class() {
+    unsafe {
     let ce = register_internal_class(
         b"NumberFormatter\0",
         &raw const CLASS_NUMBERFORMATTER_METHODS as *const zend_function_entry,
@@ -1165,6 +1166,7 @@ pub unsafe fn formatter_register_class() {
     (*NUMBERFORMATTER_HANDLERS.as_ptr()).offset = INTL_OBJECT_ZO_OFFSET as i32;
     (*NUMBERFORMATTER_HANDLERS.as_ptr()).clone_obj = Some(numberformatter_object_clone);
     (*NUMBERFORMATTER_HANDLERS.as_ptr()).free_obj = Some(numberformatter_object_free);
+    }
 }
 pub static ARGINFO_CLASS_NUMBERFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),

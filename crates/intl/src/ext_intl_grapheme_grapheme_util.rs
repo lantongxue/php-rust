@@ -134,11 +134,13 @@ unsafe fn grapheme_iterator_slot() -> *mut *mut UBreakIterator {
 }
 
 /// grapheme_close_global_iterator - clean up
-pub unsafe fn grapheme_close_global_iterator() {
+pub fn grapheme_close_global_iterator() {
+    unsafe {
     let slot = grapheme_iterator_slot();
     if php_zend_type_core::ptr_is_present((*slot).is_null()) {
         ubrk_close(*slot);
         *slot = ::core::ptr::null_mut();
+    }
     }
 }
 
@@ -163,7 +165,7 @@ pub unsafe extern "C" fn grapheme_get_break_iterator(
 }
 
 /// grapheme_substr_ascii f='from', l='length'
-pub unsafe fn grapheme_substr_ascii(
+pub fn grapheme_substr_ascii(
     str_: *mut ::core::ffi::c_char,
     str_len: usize,
     mut f: i32,
@@ -171,6 +173,7 @@ pub unsafe fn grapheme_substr_ascii(
     sub_str: *mut *mut ::core::ffi::c_char,
     sub_str_len: *mut i32,
 ) {
+    unsafe {
     let str_len2 = str_len as i32;
     *sub_str = ::core::ptr::null_mut();
     if str_len > i32::MAX as usize {
@@ -194,6 +197,7 @@ pub unsafe fn grapheme_substr_ascii(
     }
     *sub_str = str_.add(f as usize);
     *sub_str_len = l;
+    }
 }
 
 /// grapheme_ascii_check
@@ -217,12 +221,13 @@ pub unsafe extern "C" fn grapheme_ascii_check(day: *const u8, mut len: usize) ->
 }
 
 /// grapheme_split_string
-pub unsafe fn grapheme_split_string(
+pub fn grapheme_split_string(
     text: *const u16,
     text_length: i32,
     boundary_array: *mut i32,
     boundary_array_len: i32,
 ) -> i32 {
+    unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let bi = grapheme_get_break_iterator(::core::ptr::null_mut(), &raw mut status);
     if status > U_ZERO_ERROR {
@@ -242,14 +247,16 @@ pub unsafe fn grapheme_split_string(
     }
     ubrk_close(bi);
     ret_len
+    }
 }
 
 /// grapheme_count_graphemes
-pub unsafe fn grapheme_count_graphemes(
+pub fn grapheme_count_graphemes(
     bi: *mut UBreakIterator,
     string: *mut u16,
     string_len: i32,
 ) -> i32 {
+    unsafe {
     let mut ret_len = 0;
     let mut pos = 0;
     let mut status: UErrorCode = U_ZERO_ERROR;
@@ -264,13 +271,15 @@ pub unsafe fn grapheme_count_graphemes(
         }
     }
     ret_len
+    }
 }
 
 /// grapheme_get_haystack_offset
-pub unsafe fn grapheme_get_haystack_offset(
+pub fn grapheme_get_haystack_offset(
     bi: *mut UBreakIterator,
     mut offset: i32,
 ) -> i32 {
+    unsafe {
     if php_zend_type_core::value_is_zero(offset) {
         return 0;
     }
@@ -297,16 +306,18 @@ pub unsafe fn grapheme_get_haystack_offset(
         return -1;
     }
     pos
+    }
 }
 
 /// grapheme_strrpos_ascii: borrowed from ext/standard/string.c
-pub unsafe fn grapheme_strrpos_ascii(
+pub fn grapheme_strrpos_ascii(
     haystack: *mut ::core::ffi::c_char,
     haystack_len: usize,
     needle: *mut ::core::ffi::c_char,
     needle_len: usize,
     offset: i32,
 ) -> i64 {
+    unsafe {
     let (p, mut e): (isize, isize);
     if php_zend_type_core::value_is_nonnegative(offset) {
         p = offset as isize;
@@ -337,6 +348,7 @@ pub unsafe fn grapheme_strrpos_ascii(
         e -= 1;
     }
     -1
+    }
 }
 
 // Find the next match that starts at or after "from" (upstream
@@ -361,7 +373,7 @@ unsafe fn grapheme_usearch_next_from(
 }
 
 /// grapheme_strpos_utf16
-pub unsafe fn grapheme_strpos_utf16(
+pub fn grapheme_strpos_utf16(
     haystack: *mut ::core::ffi::c_char,
     haystack_len: usize,
     needle: *mut ::core::ffi::c_char,
@@ -372,6 +384,7 @@ pub unsafe fn grapheme_strpos_utf16(
     last: i32,
     locale: *const ::core::ffi::c_char,
 ) -> i32 {
+    unsafe {
     let mut uhaystack: *mut u16 = ::core::ptr::null_mut();
     let mut uneedle: *mut u16 = ::core::ptr::null_mut();
     let mut uhaystack_len: i32 = 0;
@@ -559,4 +572,5 @@ pub unsafe fn grapheme_strpos_utf16(
         ret_pos = -1;
     }
     finish(ret_pos, uhaystack, uneedle, bi, src, coll)
+    }
 }

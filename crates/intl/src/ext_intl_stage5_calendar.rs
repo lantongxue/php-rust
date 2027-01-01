@@ -19,8 +19,10 @@ use crate::ext_intl_stage5_handlers::{
 pub static Calendar_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 pub static GregorianCalendar_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
-pub unsafe fn calendar_ce() -> *mut zend_class_entry {
+pub fn calendar_ce() -> *mut zend_class_entry {
+    unsafe {
     Calendar_ce_ptr.get()
+    }
 }
 
 static CALENDAR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
@@ -32,8 +34,10 @@ static CALENDAR_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php
     rest: [::core::ptr::null_mut(); 22],
 });
 
-pub unsafe fn cal_fetch_no_reset(object: *mut zval) -> *mut intl_object_layout {
+pub fn cal_fetch_no_reset(object: *mut zval) -> *mut intl_object_layout {
+    unsafe {
     (obj_of_zval(object) as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout
+    }
 }
 unsafe fn cal_fetch(object: *mut zval) -> *mut intl_object_layout {
     let co = cal_fetch_no_reset(object);
@@ -52,18 +56,23 @@ unsafe fn cal_fetch_constructed(object: *mut zval) -> *mut intl_object_layout {
     }
     co
 }
-pub unsafe fn cal_handle(co: *mut intl_object_layout) -> *mut UCalendar {
+pub fn cal_handle(co: *mut intl_object_layout) -> *mut UCalendar {
+    unsafe {
     (*co).handle as *mut UCalendar
+    }
 }
-pub unsafe fn cal_zone_id(cal: *mut UCalendar) -> String {
+pub fn cal_zone_id(cal: *mut UCalendar) -> String {
+    unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let out = icu_utf16_call(
         |buf, cap, st| ucal_getTimeZoneID(cal, buf, cap, st),
         &raw mut status,
     );
     utf16_to_string(&out)
+    }
 }
-pub unsafe fn cal_type(cal: *mut UCalendar) -> String {
+pub fn cal_type(cal: *mut UCalendar) -> String {
+    unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let t = ucal_getType(cal, &raw mut status);
     if php_zend_type_core::ptr_is_absent(t.is_null()) {
@@ -75,11 +84,13 @@ pub unsafe fn cal_type(cal: *mut UCalendar) -> String {
         ))
         .into_owned()
     }
+    }
 }
 
 /// calendar_object_create: GregorianCalendar subclass when the
 /// calendar type is gregorian (upstream classId check).
-pub unsafe fn calendar_object_create(object: *mut zval, cal: *mut UCalendar) {
+pub fn calendar_object_create(object: *mut zval, cal: *mut UCalendar) {
+    unsafe {
     let ce = if cal_type(cal) == "gregorian" {
         GregorianCalendar_ce_ptr.get()
     } else {
@@ -88,6 +99,7 @@ pub unsafe fn calendar_object_create(object: *mut zval, cal: *mut UCalendar) {
     object_init_ex(object, ce);
     let co = cal_fetch_no_reset(object);
     (*co).handle = cal as *mut ::core::ffi::c_void;
+    }
 }
 
 unsafe fn calendar_free_obj(object: *mut ::core::ffi::c_void) {
@@ -300,7 +312,8 @@ unsafe extern "C" fn calendar_get_debug_info(
 }
 
 /// calendar_register_IntlCalendar_class()
-pub unsafe fn calendar_register_IntlCalendar_class() {
+pub fn calendar_register_IntlCalendar_class() {
+    unsafe {
     let ce = register_internal_class(
         b"IntlCalendar\0",
         &raw const CLASS_INTLCALENDAR_METHODS as *const zend_function_entry,
@@ -377,6 +390,7 @@ pub unsafe fn calendar_register_IntlCalendar_class() {
     (*greg).create_object = Some(calendar_create_object);
     (*greg).default_object_handlers =
         (CALENDAR_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
+    }
 }
 
 // ---- helpers ----
@@ -408,14 +422,16 @@ unsafe fn invalid_dow(execute_data: *mut zend_execute_data, dow: i64, zpp_pos: u
 
 /// Open calendar for locale + zone ID; type UCAL_DEFAULT (0) or
 /// UCAL_GREGORIAN (1).
-pub unsafe fn open_calendar(
+pub fn open_calendar(
     zone_id: &str,
     locale: *const ::core::ffi::c_char,
     type_: i32,
     status: *mut UErrorCode,
 ) -> *mut UCalendar {
+    unsafe {
     let u = utf8_to_utf16(zone_id.as_bytes()).unwrap_or_default();
     ucal_open(u.as_ptr(), u.len() as i32, locale, type_, status)
+    }
 }
 
 pub fn zim_IntlCalendar___construct(

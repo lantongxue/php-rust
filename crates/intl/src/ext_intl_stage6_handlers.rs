@@ -798,7 +798,8 @@ unsafe extern "C" fn rb_get_iterator(
 }
 
 /// resourcebundle_register_class
-pub unsafe fn resourcebundle_register_class() {
+pub fn resourcebundle_register_class() {
+    unsafe {
     let ce = register_internal_class(
         b"ResourceBundle\0",
         &raw const CLASS_RESOURCEBUNDLE_METHODS as *const zend_function_entry,
@@ -818,6 +819,7 @@ pub unsafe fn resourcebundle_register_class() {
     );
     handler_set_read_dimension(&mut *RB_HANDLERS.as_ptr(), rb_read_dimension);
     handler_set_count_elements(&mut *RB_HANDLERS.as_ptr(), rb_count_elements);
+    }
 }
 
 // ================= IntlDatePatternGenerator =================
@@ -1043,7 +1045,8 @@ pub fn zim_IntlDatePatternGenerator_getBestPattern(
 }
 
 /// dateformat_register_IntlDatePatternGenerator_class
-pub unsafe fn dateformat_register_IntlDatePatternGenerator_class() {
+pub fn dateformat_register_IntlDatePatternGenerator_class() {
+    unsafe {
     let ce = register_internal_class(
         b"IntlDatePatternGenerator\0",
         &raw const CLASS_INTLDATEPATTERNGENERATOR_METHODS as *const zend_function_entry,
@@ -1059,6 +1062,7 @@ pub unsafe fn dateformat_register_IntlDatePatternGenerator_class() {
         None,
         Some(dtpg_clone_obj),
     );
+    }
 }
 
 // ================= Spoofchecker =================
@@ -1154,7 +1158,8 @@ unsafe fn spoof_clone_obj(
 }
 
 /// spoofchecker_register_Spoofchecker_class
-pub unsafe fn spoofchecker_register_Spoofchecker_class() {
+pub fn spoofchecker_register_Spoofchecker_class() {
+    unsafe {
     let ce = register_internal_class(
         b"Spoofchecker\0",
         &raw const CLASS_SPOOFCHECKER_METHODS as *const zend_function_entry,
@@ -1173,6 +1178,7 @@ pub unsafe fn spoofchecker_register_Spoofchecker_class() {
         None,
         Some(spoof_clone_obj),
     );
+    }
 }
 
 pub fn zim_Spoofchecker___construct(

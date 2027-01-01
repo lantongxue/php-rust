@@ -913,10 +913,11 @@ pub unsafe extern "C" fn php_hash_fetch_ops(mut algo: *mut zend_string) -> *cons
     zend_string_release(lower as *mut zend_string);
     return ops;
 }
-pub unsafe fn php_hash_register_algo(
+pub fn php_hash_register_algo(
     mut algo: *const ::core::ffi::c_char,
     mut ops: *const php_hash_ops,
 ) {
+    unsafe {
     let mut algo_len: size_t = strlen(algo);
     let mut lower: *mut ::core::ffi::c_char = zend_str_tolower_dup(algo, algo_len);
     zend_hash_add_ptr(
@@ -929,6 +930,7 @@ pub unsafe fn php_hash_register_algo(
         ops as *mut ::core::ffi::c_void,
     );
     _efree(lower as *mut ::core::ffi::c_void);
+    }
 }
 #[no_mangle]
 pub unsafe fn php_hash_copy(
@@ -1045,11 +1047,12 @@ unsafe fn one_to_buffer(
         *buf = val as ::core::ffi::c_uchar;
     };
 }
-pub unsafe fn php_hash_serialize_spec(
+pub fn php_hash_serialize_spec(
     mut hash: *const php_hashcontext_object,
     mut zv: *mut zval,
     mut spec: *const ::core::ffi::c_char,
 ) -> hash_spec_result {
+    unsafe {
     let mut pos: size_t = 0 as size_t;
     let mut max_alignment: size_t = 1 as size_t;
     let mut buf: *mut ::core::ffi::c_uchar = (*hash).context as *mut ::core::ffi::c_uchar;
@@ -1127,12 +1130,14 @@ pub unsafe fn php_hash_serialize_spec(
         return HASH_SPEC_FAILURE;
     }
     return HASH_SPEC_SUCCESS;
+    }
 }
-pub unsafe fn php_hash_unserialize_spec(
+pub fn php_hash_unserialize_spec(
     mut hash: *mut php_hashcontext_object,
     mut zv: *const zval,
     mut spec: *const ::core::ffi::c_char,
 ) -> hash_spec_result {
+    unsafe {
     let mut pos: size_t = 0 as size_t;
     let mut max_alignment: size_t = 1 as size_t;
     let mut j: size_t = 0 as size_t;
@@ -1209,6 +1214,7 @@ pub unsafe fn php_hash_unserialize_spec(
         return WRONG_CONTEXT_SIZE;
     }
     return HASH_SPEC_SUCCESS;
+    }
 }
 #[no_mangle]
 pub unsafe fn php_hash_serialize(
@@ -4091,10 +4097,11 @@ pub fn zim_HashContext___debugInfo(
     );
     }
 }
-pub unsafe fn zm_startup_hash(
+pub fn zm_startup_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     _zend_hash_init(
         php_hash_hashtable.as_ptr(),
         35 as uint32_t,
@@ -4347,6 +4354,7 @@ pub unsafe fn zm_startup_hash(
     // rebuilt per request, but zm_startup_hash runs Once).
     hash_register_classes();
     return SUCCESS;
+    }
 }
 
 /// Per-request HashContext class registration (round 14):
@@ -4354,7 +4362,8 @@ pub unsafe fn zm_startup_hash(
 /// class table every request, so the class must be re-registered
 /// each time, while the hashtable + algo registration in
 /// zm_startup_hash runs Once.
-pub unsafe fn hash_register_classes() {
+pub fn hash_register_classes() {
+    unsafe {
     php_hashcontext_ce.set(register_class_HashContext());
     (*php_hashcontext_ce.get()).c2rust_unnamed_0.create_object = Some(
         php_hashcontext_create,
@@ -4370,16 +4379,20 @@ pub unsafe fn hash_register_classes() {
         Some(php_hashcontext_free);
     (*php_hashcontext_handlers.as_ptr()).clone_obj =
         Some(php_hashcontext_clone);
+    }
 }
 
-pub unsafe fn zm_shutdown_hash(
+pub fn zm_shutdown_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_hash_destroy(php_hash_hashtable.as_ptr());
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_hash(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_hash(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut buffer: [::core::ffi::c_char; 2048] = [0; 2048];
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut s: *mut ::core::ffi::c_char = &raw mut buffer as *mut ::core::ffi::c_char;
@@ -4424,6 +4437,7 @@ pub unsafe fn zm_info_hash(mut zend_module: *mut zend_module_entry) {
         &raw mut buffer as *mut ::core::ffi::c_char,
     );
     php_info_print_table_end();
+    }
 }
 pub static hash_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = php_zend_helpers::SyncCell::new({
     _zend_module_entry {
@@ -7354,7 +7368,8 @@ static class_HashContext_methods: php_zend_helpers::SyncStatic<[zend_function_en
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
+pub fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
+    unsafe {
     zend_register_long_constant(
         b"HASH_HMAC\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t).wrapping_sub(1 as size_t),
@@ -7446,6 +7461,7 @@ pub unsafe fn register_hash_symbols(mut module_number: ::core::ffi::c_int) {
             as *mut zend_string,
         0 as uint32_t,
     );
+    }
 }
 unsafe fn register_class_HashContext() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {

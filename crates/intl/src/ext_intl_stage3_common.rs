@@ -285,29 +285,34 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
 }
 
-pub unsafe fn interned(name: &[u8]) -> *mut zend_string {
+pub fn interned(name: &[u8]) -> *mut zend_string {
+    unsafe {
     zend_string_init_interned.expect("non-null function pointer")(
         name.as_ptr() as *const ::core::ffi::c_char,
         name.len() - 1,
         true,
     )
+    }
 }
 
 /// INIT_CLASS_ENTRY + zend_register_internal_class_with_flags
 /// (register_class_* in the generated arginfo headers).
-pub unsafe fn register_internal_class(
+pub fn register_internal_class(
     name: &[u8],
     methods: *const zend_function_entry,
     ce_flags: u32,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = ::core::mem::zeroed();
     ce.name = interned(name);
     ce.default_object_handlers = &raw const std_object_handlers as *const ::core::ffi::c_void;
     ce.builtin_functions = methods;
     zend_register_internal_class_with_flags(&raw mut ce, ::core::ptr::null_mut(), ce_flags)
+    }
 }
 
-pub unsafe fn declare_long_const(ce: *mut zend_class_entry, name: &[u8], value: i64) {
+pub fn declare_long_const(ce: *mut zend_class_entry, name: &[u8], value: i64) {
+    unsafe {
     let mut const_value = zval {
         value: zend_value { lval: value },
         u1: IS_LONG,
@@ -325,13 +330,15 @@ pub unsafe fn declare_long_const(ce: *mut zend_class_entry, name: &[u8], value: 
             _pad: 0,
         },
     );
+    }
 }
 
 /// zend_object_alloc(obj_size, ce) inline equivalent.
-pub unsafe fn zend_object_alloc(
+pub fn zend_object_alloc(
     obj_size: usize,
     ce: *mut zend_class_entry,
 ) -> *mut intl_object_layout {
+    unsafe {
     let ce_flags = *((ce as *const u8).add(28) as *const u32);
     let default_properties_count = *((ce as *const u8).add(32) as *const i32);
     let props = 16usize
@@ -340,11 +347,14 @@ pub unsafe fn zend_object_alloc(
     let obj = _emalloc(obj_size + props) as *mut u8;
     ::core::ptr::write_bytes(obj, 0, obj_size - 56);
     obj as *mut intl_object_layout
+    }
 }
 
 /// Z_INTL_*_P(zv): fetch internals from an object zval.
-pub unsafe fn fetch_intl_object(zv: *mut zval) -> *mut intl_object_layout {
+pub fn fetch_intl_object(zv: *mut zval) -> *mut intl_object_layout {
+    unsafe {
     ((*zv).value.ptr as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout
+    }
 }
 pub fn zo_ptr(intern: *mut intl_object_layout) -> *mut ::core::ffi::c_void {
     (intern as *mut u8).wrapping_add(INTL_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void
@@ -352,18 +362,22 @@ pub fn zo_ptr(intern: *mut intl_object_layout) -> *mut ::core::ffi::c_void {
 pub fn err_ptr(intern: &mut intl_object_layout) -> *mut intl_error_layout {
     &raw mut (*intern).err
 }
-pub unsafe fn err_code(intern: *mut intl_object_layout) -> UErrorCode {
+pub fn err_code(intern: *mut intl_object_layout) -> UErrorCode {
+    unsafe {
     (*intern).err.code
+    }
 }
 pub fn err_code_ptr(intern: &mut intl_object_layout) -> *mut UErrorCode {
     &raw mut (*intern).err.code
 }
 
 /// INTL_METHOD_FETCH_OBJECT: fetch + reset object error.
-pub unsafe fn fetch_and_reset(zv: *mut zval) -> *mut intl_object_layout {
+pub fn fetch_and_reset(zv: *mut zval) -> *mut intl_object_layout {
+    unsafe {
     let intern = fetch_intl_object(zv);
     intl_error_reset(err_ptr(&mut *(intern)) as *mut intl_error);
     intern
+    }
 }
 
 pub fn retval_double(rv: &mut zval, v: f64) {
@@ -387,7 +401,8 @@ pub fn zval_long(v: i64) -> zval {
     }
 }
 /// Z_TRY_ADDREF_P
-pub unsafe fn z_try_addref(zv: *mut zval) {
+pub fn z_try_addref(zv: *mut zval) {
+    unsafe {
     let t = (*zv).u1;
     if t & (1 << 8) != 0 {
         // refcounted: GC_ADDREF unless immutable
@@ -397,38 +412,47 @@ pub unsafe fn z_try_addref(zv: *mut zval) {
             *gc = (*gc).wrapping_add(1);
         }
     }
+    }
 }
 /// ZVAL_OBJ_COPY(dst, obj)
-pub unsafe fn zval_obj_copy(dst: *mut zval, obj: *mut ::core::ffi::c_void) {
+pub fn zval_obj_copy(dst: *mut zval, obj: *mut ::core::ffi::c_void) {
+    unsafe {
     (*dst).value.ptr = obj;
     (*dst).u1 = IS_OBJECT_EX;
     (*dst).u2 = 0;
     let gc = obj as *mut u32;
     *gc = (*gc).wrapping_add(1);
+    }
 }
 /// zend_string_copy (stage2_common exports it as a symbol;
 /// declare locally to avoid name clash with the definition).
-pub unsafe fn zstr_copy(mut s: *mut zend_string) -> *mut zend_string {
+pub fn zstr_copy(mut s: *mut zend_string) -> *mut zend_string {
+    unsafe {
     let type_info = *((s as *const u8).wrapping_add(4) as *const u32);
     if type_info & (1 << 6) == 0 {
         let rc = s as *mut u32;
         *rc = (*rc).wrapping_add(1);
     }
     s
+    }
 }
 /// zval_get_string inline equivalent.
-pub unsafe fn zval_get_string(op: *mut zval) -> *mut zend_string {
+pub fn zval_get_string(op: *mut zval) -> *mut zend_string {
+    unsafe {
     if (*op).u1 & 0xff == IS_STRING {
         zstr_copy((*op).value.str_0)
     } else {
         zval_get_string_func(op)
     }
+    }
 }
 /// array_init_size(zv, size)
-pub unsafe fn array_init_size(rv: *mut zval, size: u32) {
+pub fn array_init_size(rv: *mut zval, size: u32) {
+    unsafe {
     (*rv).value.arr = _zend_new_array(size);
     (*rv).u1 = IS_ARRAY_EX;
     (*rv).u2 = 0;
+    }
 }
 /// Hash bucket iteration with key (ZEND_HASH_FOREACH_KEY_VAL):
 /// f(hash_index, hash_key_or_null, value_zval). Stops early

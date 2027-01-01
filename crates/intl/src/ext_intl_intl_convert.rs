@@ -205,13 +205,14 @@ use php_zend_helpers::zend_string_safe_alloc;
 use php_zend_helpers::zend_string_efree;
 #[no_mangle]
 
-pub unsafe fn intl_convert_utf8_to_utf16(
+pub fn intl_convert_utf8_to_utf16(
     mut target: *mut *mut UChar,
     mut target_len: *mut int32_t,
     mut src: *const ::core::ffi::c_char,
     mut src_len: size_t,
     mut status: *mut UErrorCode,
 ) {
+    unsafe {
     let mut dst_buf: *mut UChar = ::core::ptr::null_mut::<UChar>();
     let mut dst_len: int32_t = 0 as int32_t;
     *status = U_ZERO_ERROR;
@@ -262,6 +263,7 @@ pub unsafe fn intl_convert_utf8_to_utf16(
     }
     *target = dst_buf;
     *target_len = dst_len;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn intl_convert_utf8_to_utf16_zstr(
@@ -357,12 +359,13 @@ pub unsafe extern "C" fn intl_convert_utf16_to_utf8(
         as ::core::ffi::c_char;
     return dst;
 }
-pub unsafe fn intl_convert_utf8_offset_to_utf16(
+pub fn intl_convert_utf8_offset_to_utf16(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut position: *mut int32_t,
     mut status: *mut UErrorCode,
 ) -> bool {
+    unsafe {
     let mut utf16_position: int32_t = 0;
     if crate::intl_core::utf8_offset_out_of_range(*position, str_len) {
         return true_0 != 0;
@@ -386,12 +389,14 @@ pub unsafe fn intl_convert_utf8_offset_to_utf16(
     *status = U_ZERO_ERROR;
     *position = utf16_position;
     return true_0 != 0;
+    }
 }
-pub unsafe fn intl_convert_utf16_offset_to_utf8(
+pub fn intl_convert_utf16_offset_to_utf8(
     mut str: *const UChar,
     mut str_len: int32_t,
     mut position: int32_t,
 ) -> int32_t {
+    unsafe {
     let mut utf8_position: int32_t = 0;
     let mut status: UErrorCode = U_ZERO_ERROR;
     if crate::intl_core::utf16_offset_out_of_range(position, str_len) {
@@ -421,6 +426,7 @@ pub unsafe fn intl_convert_utf16_offset_to_utf8(
         return position;
     }
     return utf8_position;
+    }
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

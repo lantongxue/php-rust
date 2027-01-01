@@ -1313,10 +1313,11 @@ unsafe fn conv_clone_obj(
 }
 
 /// php_converter_minit
-pub unsafe fn php_converter_minit(
+pub fn php_converter_minit(
     _type: ::core::ffi::c_int,
     _module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let ce = register_internal_class(
         b"UConverter\0",
         &raw const CLASS_UCONVERTER_METHODS as *const zend_function_entry,
@@ -1336,4 +1337,5 @@ pub unsafe fn php_converter_minit(
         Some(conv_clone_obj),
     );
     SUCCESS
+    }
 }

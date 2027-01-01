@@ -385,17 +385,20 @@ pub static php_hash_fnv1a64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_FNV132Init(
+pub fn PHP_FNV132Init(
     mut context: *mut PHP_FNV132_CTX,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     (*context).state = PHP_FNV1_32_INIT;
+    }
 }
-pub unsafe fn PHP_FNV132Update(
+pub fn PHP_FNV132Update(
     mut context: *mut PHP_FNV132_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
+    unsafe {
     // The Zend hash callback provides a readable input buffer of this length.
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
@@ -403,12 +406,14 @@ pub unsafe fn PHP_FNV132Update(
         ::core::slice::from_raw_parts(input, inputLen)
     };
     (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
+    }
 }
-pub unsafe fn PHP_FNV1a32Update(
+pub fn PHP_FNV1a32Update(
     mut context: *mut PHP_FNV132_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
+    unsafe {
     // The Zend hash callback provides a readable input buffer of this length.
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
@@ -416,27 +421,33 @@ pub unsafe fn PHP_FNV1a32Update(
         ::core::slice::from_raw_parts(input, inputLen)
     };
     (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
+    }
 }
-pub unsafe fn PHP_FNV132Final(
+pub fn PHP_FNV132Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_FNV132_CTX,
 ) {
+    unsafe {
     // Preserve the legacy callback's reversed native-byte representation.
     let mut bytes = (*context).state.to_ne_bytes();
     bytes.reverse();
     ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+    }
 }
-pub unsafe fn PHP_FNV164Init(
+pub fn PHP_FNV164Init(
     mut context: *mut PHP_FNV164_CTX,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     (*context).state = PHP_FNV1_64_INIT;
+    }
 }
-pub unsafe fn PHP_FNV164Update(
+pub fn PHP_FNV164Update(
     mut context: *mut PHP_FNV164_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
+    unsafe {
     // The Zend hash callback provides a readable input buffer of this length.
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
@@ -444,12 +455,14 @@ pub unsafe fn PHP_FNV164Update(
         ::core::slice::from_raw_parts(input, inputLen)
     };
     (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
+    }
 }
-pub unsafe fn PHP_FNV1a64Update(
+pub fn PHP_FNV1a64Update(
     mut context: *mut PHP_FNV164_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
+    unsafe {
     // The Zend hash callback provides a readable input buffer of this length.
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
@@ -457,15 +470,18 @@ pub unsafe fn PHP_FNV1a64Update(
         ::core::slice::from_raw_parts(input, inputLen)
     };
     (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
+    }
 }
-pub unsafe fn PHP_FNV164Final(
+pub fn PHP_FNV164Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_FNV164_CTX,
 ) {
+    unsafe {
     // Preserve the legacy callback's reversed native-byte representation.
     let mut bytes = (*context).state.to_ne_bytes();
     bytes.reverse();
     ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
+    }
 }
 pub const PHP_FNV1_32_INIT: uint32_t = 0x811c9dc5 as ::core::ffi::c_uint as uint32_t;
 

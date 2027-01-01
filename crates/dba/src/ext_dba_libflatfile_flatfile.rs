@@ -523,10 +523,11 @@ pub unsafe extern "C" fn flatfile_delete(
     _efree(buf as *mut ::core::ffi::c_void);
     return FAILURE as ::core::ffi::c_int;
 }
-pub unsafe fn flatfile_findkey(
+pub fn flatfile_findkey(
     mut dba: *mut flatfile,
     mut key_datum: datum,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf_size: size_t = FLATFILE_BLOCK_SIZE as size_t;
     let mut buf: *mut ::core::ffi::c_char = (if false {
         if buf_size <= 8 as size_t {
@@ -658,6 +659,7 @@ pub unsafe fn flatfile_findkey(
     }
     _efree(buf as *mut ::core::ffi::c_void);
     return ret;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn flatfile_firstkey(mut dba: *mut flatfile) -> datum {

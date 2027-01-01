@@ -317,10 +317,11 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 #[no_mangle]
 
-pub unsafe fn dba_open_db1(
+pub fn dba_open_db1(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut dba: *mut dba_db1_data = ::core::ptr::null_mut::<dba_db1_data>();
     let mut db: *mut DB = ::core::ptr::null_mut::<DB>();
     let mut gmode: ::core::ffi::c_int = 0;
@@ -427,8 +428,10 @@ pub unsafe fn dba_open_db1(
     (*dba).dbp = db;
     (*info).dbf = dba as *mut ::core::ffi::c_void;
     return SUCCESS;
+    }
 }
-pub unsafe fn dba_close_db1(mut info: *mut dba_info) {
+pub fn dba_close_db1(mut info: *mut dba_info) {
+    unsafe {
     let mut dba: *mut dba_db1_data = (*info).dbf as *mut dba_db1_data;
     (*(*dba).dbp).close.expect("non-null function pointer")((*dba).dbp as *mut __db);
     if (*info).flags & 0x20 as ::core::ffi::c_int != 0 {
@@ -436,6 +439,7 @@ pub unsafe fn dba_close_db1(mut info: *mut dba_info) {
     } else {
         _efree((*info).dbf);
     };
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_fetch_db1(

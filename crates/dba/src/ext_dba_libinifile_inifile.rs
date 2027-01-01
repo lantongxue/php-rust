@@ -332,16 +332,19 @@ pub unsafe extern "C" fn inifile_val_free(mut val: *mut val_type) {
         ::core::mem::size_of::<val_type>() as size_t,
     );
 }
-pub unsafe fn inifile_line_free(mut ln: *mut line_type) {
+pub fn inifile_line_free(mut ln: *mut line_type) {
+    unsafe {
     inifile_key_free(&raw mut (*ln).key);
     inifile_val_free(&raw mut (*ln).val);
     (*ln).pos = 0 as size_t;
+    }
 }
-pub unsafe fn inifile_alloc(
+pub fn inifile_alloc(
     mut fp: *mut php_stream,
     mut readonly: ::core::ffi::c_int,
     mut persistent: ::core::ffi::c_int,
 ) -> *mut inifile {
+    unsafe {
     let mut dba: *mut inifile = ::core::ptr::null_mut::<inifile>();
     if php_zend_type_core::value_is_zero(readonly) {
         if if _php_stream_set_option(
@@ -444,6 +447,7 @@ pub unsafe fn inifile_alloc(
     (*dba).fp = fp;
     (*dba).readonly = readonly;
     return dba;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn inifile_free(

@@ -189,17 +189,20 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 pub struct PHP_ADLER32_CTX {
     pub state: uint32_t,
 }
-pub unsafe fn PHP_ADLER32Init(
+pub fn PHP_ADLER32Init(
     mut context: *mut PHP_ADLER32_CTX,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     (*context).state = php_hash_algorithms::ADLER32_INIT;
+    }
 }
-pub unsafe fn PHP_ADLER32Update(
+pub fn PHP_ADLER32Update(
     mut context: *mut PHP_ADLER32_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
+    unsafe {
     // The Zend hash callback provides a readable input buffer of this length.
     let input = if php_zend_type_core::value_is_zero(len) {
         &[]
@@ -207,22 +210,27 @@ pub unsafe fn PHP_ADLER32Update(
         ::core::slice::from_raw_parts(input, len)
     };
     (*context).state = php_hash_algorithms::adler32_update((*context).state, input);
+    }
 }
-pub unsafe fn PHP_ADLER32Final(
+pub fn PHP_ADLER32Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_ADLER32_CTX,
 ) {
+    unsafe {
     let bytes = (*context).state.to_be_bytes();
     ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
     (*context).state = 0;
+    }
 }
-pub unsafe fn PHP_ADLER32Copy(
+pub fn PHP_ADLER32Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_ADLER32_CTX,
     mut copy_context: *mut PHP_ADLER32_CTX,
 ) -> zend_result {
+    unsafe {
     (*copy_context).state = (*orig_context).state;
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub static php_hash_adler32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({

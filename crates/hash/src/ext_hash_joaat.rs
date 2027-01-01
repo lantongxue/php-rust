@@ -239,14 +239,17 @@ pub static php_hash_joaat_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_JOAATInit(mut context: *mut PHP_JOAAT_CTX, mut args: *mut HashTable) {
+pub fn PHP_JOAATInit(mut context: *mut PHP_JOAAT_CTX, mut args: *mut HashTable) {
+    unsafe {
     (*context).state = 0 as uint32_t;
+    }
 }
-pub unsafe fn PHP_JOAATUpdate(
+pub fn PHP_JOAATUpdate(
     mut context: *mut PHP_JOAAT_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
 ) {
+    unsafe {
     // The Zend hash callback provides a readable input buffer of this length.
     let input = if php_zend_type_core::value_is_zero(inputLen) {
         &[]
@@ -254,15 +257,18 @@ pub unsafe fn PHP_JOAATUpdate(
         ::core::slice::from_raw_parts(input, inputLen)
     };
     (*context).state = php_hash_algorithms::joaat_update((*context).state, input);
+    }
 }
-pub unsafe fn PHP_JOAATFinal(
+pub fn PHP_JOAATFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_JOAAT_CTX,
 ) {
+    unsafe {
     let mut bytes = php_hash_algorithms::joaat_finalize((*context).state).to_ne_bytes();
     bytes.reverse();
     ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
     (*context).state = 0;
+    }
 }
 pub const PHP_JOAAT_SPEC: [::core::ffi::c_char; 3] =
     [b'l' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];

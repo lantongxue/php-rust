@@ -593,10 +593,11 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 #[no_mangle]
 
-pub unsafe fn dba_open_tcadb(
+pub fn dba_open_tcadb(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut path_string: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -749,8 +750,10 @@ pub unsafe fn dba_open_tcadb(
         return SUCCESS;
     }
     return FAILURE;
+    }
 }
-pub unsafe fn dba_close_tcadb(mut info: *mut dba_info) {
+pub fn dba_close_tcadb(mut info: *mut dba_info) {
+    unsafe {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     tcadbclose((*dba).tcadb);
     tcadbdel((*dba).tcadb);
@@ -759,6 +762,7 @@ pub unsafe fn dba_close_tcadb(mut info: *mut dba_info) {
     } else {
         _efree(dba as *mut ::core::ffi::c_void);
     };
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_fetch_tcadb(

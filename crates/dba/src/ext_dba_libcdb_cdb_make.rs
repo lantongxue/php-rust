@@ -333,12 +333,13 @@ pub unsafe extern "C" fn cdb_make_start(
     }
     return _php_stream_tell((*c).fp) as ::core::ffi::c_int;
 }
-pub unsafe fn cdb_make_addend(
+pub fn cdb_make_addend(
     mut c: *mut cdb_make,
     mut keylen: ::core::ffi::c_uint,
     mut datalen: ::core::ffi::c_uint,
     mut h: uint32,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut head: *mut cdb_hplist = ::core::ptr::null_mut::<cdb_hplist>();
     head = (*c).head;
     if php_zend_type_core::ptr_is_absent(head.is_null()) || (*head).num >= CDB_HPLIST {
@@ -434,12 +435,14 @@ pub unsafe fn cdb_make_addend(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
-pub unsafe fn cdb_make_addbegin(
+pub fn cdb_make_addbegin(
     mut c: *mut cdb_make,
     mut keylen: ::core::ffi::c_uint,
     mut datalen: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
+    unsafe {
     let mut buf: [::core::ffi::c_char; 8] = [0; 8];
     if keylen > 0xffffffff as ::core::ffi::c_uint {
         *__errno_location() = ENOMEM;
@@ -461,6 +464,7 @@ pub unsafe fn cdb_make_addbegin(
         return -(1 as ::core::ffi::c_int);
     }
     return 0 as ::core::ffi::c_int;
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn cdb_make_add(

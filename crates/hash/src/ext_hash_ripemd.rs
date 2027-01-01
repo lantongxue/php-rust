@@ -244,33 +244,39 @@ pub static php_hash_ripemd128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_RIPEMD128Init(
+pub fn PHP_RIPEMD128Init(
     context: *mut PHP_RIPEMD128_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_RIPEMD128_CTX::new()) };
+    }
 }
-pub unsafe fn PHP_RIPEMD128Update(
+pub fn PHP_RIPEMD128Update(
     context: *mut PHP_RIPEMD128_CTX,
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(input_len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
+    }
 }
-pub unsafe fn PHP_RIPEMD128Final(
+pub fn PHP_RIPEMD128Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_RIPEMD128_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 16];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 16 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
 #[no_mangle]
 
@@ -321,33 +327,39 @@ pub static php_hash_ripemd160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_RIPEMD160Init(
+pub fn PHP_RIPEMD160Init(
     context: *mut PHP_RIPEMD160_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_RIPEMD160_CTX::new()) };
+    }
 }
-pub unsafe fn PHP_RIPEMD160Update(
+pub fn PHP_RIPEMD160Update(
     context: *mut PHP_RIPEMD160_CTX,
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(input_len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
+    }
 }
-pub unsafe fn PHP_RIPEMD160Final(
+pub fn PHP_RIPEMD160Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_RIPEMD160_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 20];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 20 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
 #[no_mangle]
 
@@ -398,33 +410,39 @@ pub static php_hash_ripemd256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_RIPEMD256Init(
+pub fn PHP_RIPEMD256Init(
     context: *mut PHP_RIPEMD256_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_RIPEMD256_CTX::new()) };
+    }
 }
-pub unsafe fn PHP_RIPEMD256Update(
+pub fn PHP_RIPEMD256Update(
     context: *mut PHP_RIPEMD256_CTX,
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(input_len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
+    }
 }
-pub unsafe fn PHP_RIPEMD256Final(
+pub fn PHP_RIPEMD256Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_RIPEMD256_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 32];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 32 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
 #[no_mangle]
 
@@ -475,33 +493,39 @@ pub static php_hash_ripemd320_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_RIPEMD320Init(
+pub fn PHP_RIPEMD320Init(
     context: *mut PHP_RIPEMD320_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_RIPEMD320_CTX::new()) };
+    }
 }
-pub unsafe fn PHP_RIPEMD320Update(
+pub fn PHP_RIPEMD320Update(
     context: *mut PHP_RIPEMD320_CTX,
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(input_len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
+    }
 }
-pub unsafe fn PHP_RIPEMD320Final(
+pub fn PHP_RIPEMD320Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_RIPEMD320_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 40];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 40 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
 pub const PHP_RIPEMD128_SPEC: [::core::ffi::c_char; 9] =
     { const __S: &[u8; 9] = b"l4l2b64.\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

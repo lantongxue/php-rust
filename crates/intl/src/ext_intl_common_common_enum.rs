@@ -74,7 +74,8 @@ unsafe fn register_long(
     )
 }
 
-pub unsafe fn intl_register_common_symbols(module_number: ::core::ffi::c_int) {
+pub fn intl_register_common_symbols(module_number: ::core::ffi::c_int) {
+    unsafe {
     // ABSENT stage 1: IntlIterator class registration.
     register_long(b"U_USING_FALLBACK_WARNING\0", -128, CONST_PERSISTENT, module_number);
     register_long(b"U_ERROR_WARNING_START\0", -128, CONST_PERSISTENT, module_number);
@@ -239,4 +240,5 @@ pub unsafe fn intl_register_common_symbols(module_number: ::core::ffi::c_int) {
         zend_string_init(msg.as_ptr() as *const ::core::ffi::c_char, msg.len() - 1, true);
     (*(&raw mut (*attr).args as *mut zend_attribute_arg).add(1)).value.u1 = IS_INTERNED_STRING_EX;
     (*(&raw mut (*attr).args as *mut zend_attribute_arg).add(1)).name = (*(*zend_known_strings.as_ptr()).offset(27) as *mut _); // ZEND_STR_MESSAGE
+    }
 }

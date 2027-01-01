@@ -194,14 +194,17 @@ pub type X86_CRC32_TYPE = ::core::ffi::c_uint;
 
 
 
-pub unsafe fn PHP_CRC32Init(mut context: *mut PHP_CRC32_CTX, mut args: *mut HashTable) {
+pub fn PHP_CRC32Init(mut context: *mut PHP_CRC32_CTX, mut args: *mut HashTable) {
+    unsafe {
     (*context).state = php_hash_algorithms::crc::INIT;
+    }
 }
-pub unsafe fn PHP_CRC32Update(
+pub fn PHP_CRC32Update(
     mut context: *mut PHP_CRC32_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
+    unsafe {
     let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
@@ -215,12 +218,14 @@ pub unsafe fn PHP_CRC32Update(
             php_hash_algorithms::crc::Variant::Crc32,
         );
     }
+    }
 }
-pub unsafe fn PHP_CRC32BUpdate(
+pub fn PHP_CRC32BUpdate(
     mut context: *mut PHP_CRC32_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
+    unsafe {
     let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
@@ -234,12 +239,14 @@ pub unsafe fn PHP_CRC32BUpdate(
             php_hash_algorithms::crc::Variant::Crc32B,
         );
     }
+    }
 }
-pub unsafe fn PHP_CRC32CUpdate(
+pub fn PHP_CRC32CUpdate(
     mut context: *mut PHP_CRC32_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
+    unsafe {
     let input = if php_zend_type_core::value_is_zero(len) {
         &[]
     } else {
@@ -253,11 +260,13 @@ pub unsafe fn PHP_CRC32CUpdate(
             php_hash_algorithms::crc::Variant::Crc32C,
         );
     }
+    }
 }
-pub unsafe fn PHP_CRC32LEFinal(
+pub fn PHP_CRC32LEFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_CRC32_CTX,
 ) {
+    unsafe {
     {
         let bytes = php_hash_algorithms::crc::digest(
             (*context).state,
@@ -266,11 +275,13 @@ pub unsafe fn PHP_CRC32LEFinal(
         ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
         (*context).state = 0;
     }
+    }
 }
-pub unsafe fn PHP_CRC32BEFinal(
+pub fn PHP_CRC32BEFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_CRC32_CTX,
 ) {
+    unsafe {
     {
         let bytes = php_hash_algorithms::crc::digest(
             (*context).state,
@@ -279,14 +290,17 @@ pub unsafe fn PHP_CRC32BEFinal(
         ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
         (*context).state = 0;
     }
+    }
 }
-pub unsafe fn PHP_CRC32Copy(
+pub fn PHP_CRC32Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_CRC32_CTX,
     mut copy_context: *mut PHP_CRC32_CTX,
 ) -> zend_result {
+    unsafe {
     (*copy_context).state = (*orig_context).state;
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub static php_hash_crc32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({

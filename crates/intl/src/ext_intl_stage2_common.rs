@@ -145,40 +145,53 @@ extern "C" {
     static mut executor_globals: [u8; 4096];
 }
 
-pub unsafe fn num_args(execute_data: *mut zend_execute_data) -> u32 {
+pub fn num_args(execute_data: *mut zend_execute_data) -> u32 {
+    unsafe {
     *((execute_data as *mut u8).add(32 + 12) as *const u32)
+    }
 }
-pub unsafe fn this_ptr(execute_data: *mut zend_execute_data) -> *mut zval {
+pub fn this_ptr(execute_data: *mut zend_execute_data) -> *mut zval {
+    unsafe {
     let this_zval = (execute_data as *mut u8).add(32) as *mut zval;
     if (*this_zval).u1 & 0xff == IS_OBJECT {
         this_zval
     } else {
         ::core::ptr::null_mut()
     }
+    }
 }
-pub unsafe fn eg_exception() -> *mut ::core::ffi::c_void {
+pub fn eg_exception() -> *mut ::core::ffi::c_void {
+    unsafe {
     *((&raw mut executor_globals as *mut u8).add(960) as *const *mut ::core::ffi::c_void)
+    }
 }
 /// ZEND_HAS_OOM(): EG(delayed_oom).state != ZEND_OOM_STATE_NONE.
 /// delayed_oom offset 1984 measured against php-src headers
 /// (exception@960 above matches the same layout); state is the
 /// first field of zend_oom_info.
-pub unsafe fn eg_has_oom() -> bool {
+pub fn eg_has_oom() -> bool {
+    unsafe {
     *((&raw mut executor_globals as *mut u8).add(1984) as *const u32) != 0
+    }
 }
 
-pub unsafe fn zstr_len(mut s: *const zend_string) -> usize {
+pub fn zstr_len(mut s: *const zend_string) -> usize {
+    unsafe {
     *((s as *const u8).wrapping_add(16) as *const usize)
+    }
 }
 pub fn zstr_val(s: *mut zend_string) -> *mut ::core::ffi::c_char {
     (s as *mut u8).wrapping_add(24) as *mut ::core::ffi::c_char
 }
-pub unsafe fn zstr_set_len(mut s: *mut zend_string, len: usize) {
+pub fn zstr_set_len(mut s: *mut zend_string, len: usize) {
+    unsafe {
     *((s as *mut u8).wrapping_add(16) as *mut usize) = len;
+    }
 }
 
 /// zend_string_alloc(len, persistent=false)
-pub unsafe fn zend_string_alloc(len: usize, _persistent: bool) -> *mut zend_string {
+pub fn zend_string_alloc(len: usize, _persistent: bool) -> *mut zend_string {
+    unsafe {
     let size = (24 + len + 1 + 7) & !7usize;
     let ret = _emalloc(size) as *mut zend_string;
     // gc: refcount=1, type_info=GC_STRING (IS_STRING|GC_NOT_COLLECTABLE)
@@ -187,9 +200,11 @@ pub unsafe fn zend_string_alloc(len: usize, _persistent: bool) -> *mut zend_stri
     *((ret as *mut u8).add(8) as *mut u64) = 0; // h
     zstr_set_len(ret, len);
     ret
+    }
 }
 /// zend_string_release_ex(s, false)
-pub unsafe fn zend_string_release_ex(s: *mut zend_string, _persistent: bool) {
+pub fn zend_string_release_ex(s: *mut zend_string, _persistent: bool) {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(s.is_null()) {
         return;
     }
@@ -202,22 +217,28 @@ pub unsafe fn zend_string_release_ex(s: *mut zend_string, _persistent: bool) {
             _efree(s as *mut ::core::ffi::c_void);
         }
     }
+    }
 }
 /// zend_string_efree
-pub unsafe fn zend_string_efree(s: *mut zend_string) {
+pub fn zend_string_efree(s: *mut zend_string) {
+    unsafe {
     _efree(s as *mut ::core::ffi::c_void);
+    }
 }
 /// zend_string_copy
-pub unsafe fn zend_string_copy(s: *mut zend_string) -> *mut zend_string {
+pub fn zend_string_copy(s: *mut zend_string) -> *mut zend_string {
+    unsafe {
     let type_info = *((s as *const u8).add(4) as *const u32);
     if type_info & (1 << 6) == 0 {
         let rc = s as *mut u32;
         *rc = (*rc).wrapping_add(1);
     }
     s
+    }
 }
 /// zend_string_extend(s, len, false): realloc to len, keep content
-pub unsafe fn zend_string_extend(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
+pub fn zend_string_extend(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
+    unsafe {
     if zstr_len(s) >= len {
         return s;
     }
@@ -225,13 +246,16 @@ pub unsafe fn zend_string_extend(s: *mut zend_string, len: usize, _persistent: b
     let ret = _erealloc(s as *mut ::core::ffi::c_void, size) as *mut zend_string;
     zstr_set_len(ret, len);
     ret
+    }
 }
 /// zend_string_realloc(s, len, false)
-pub unsafe fn zend_string_realloc(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
+pub fn zend_string_realloc(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
+    unsafe {
     let size = (24 + len + 1 + 7) & !7usize;
     let ret = _erealloc(s as *mut ::core::ffi::c_void, size) as *mut zend_string;
     zstr_set_len(ret, len);
     ret
+    }
 }
 /// zend_string_truncate(s, len, false)
 #[no_mangle]
@@ -251,7 +275,8 @@ pub fn retval_bool(rv: &mut zval, b: bool) {
 pub fn retval_null(rv: &mut zval) {
     (*rv).u1 = IS_NULL;
 }
-pub unsafe fn retval_str(rv: *mut zval, s: *mut zend_string) {
+pub fn retval_str(rv: *mut zval, s: *mut zend_string) {
+    unsafe {
     (*rv).value.str_0 = s;
     // ZVAL_STR_COPY interned support: IS_INTERNED_STRING_EX = IS_STRING
     let type_info = *((s as *const u8).add(4) as *const u32);
@@ -260,51 +285,67 @@ pub unsafe fn retval_str(rv: *mut zval, s: *mut zend_string) {
     } else {
         IS_STRING_EX
     };
+    }
 }
-pub unsafe fn retval_stringl(rv: *mut zval, s: *const ::core::ffi::c_char, len: usize) {
+pub fn retval_stringl(rv: *mut zval, s: *const ::core::ffi::c_char, len: usize) {
+    unsafe {
     retval_str(rv, zend_string_init(s, len, false));
+    }
 }
-pub unsafe fn retval_empty_string(rv: *mut zval) {
+pub fn retval_empty_string(rv: *mut zval) {
+    unsafe {
     retval_stringl(rv, b"\0".as_ptr() as *const ::core::ffi::c_char, 0);
+    }
 }
-pub unsafe fn array_init(rv: *mut zval) {
+pub fn array_init(rv: *mut zval) {
+    unsafe {
     (*rv).value.arr = _zend_new_array(0);
     (*rv).u1 = IS_ARRAY_EX;
+    }
 }
-pub unsafe fn retval_empty_array(rv: *mut zval) {
+pub fn retval_empty_array(rv: *mut zval) {
+    unsafe {
     array_init(rv);
+    }
 }
 
 /// add_assoc_string(arg, key, str)
-pub unsafe fn add_assoc_string(
+pub fn add_assoc_string(
     arg: *mut zval,
     key: *const ::core::ffi::c_char,
     str_: *const ::core::ffi::c_char,
 ) {
+    unsafe {
     let klen = libc_strlen(key);
     let slen = libc_strlen(str_);
     add_assoc_str_ex(arg, key, klen, zend_string_init(str_, slen, false));
+    }
 }
 /// add_assoc_str(arg, key, zend_string*)
-pub unsafe fn add_assoc_str(
+pub fn add_assoc_str(
     arg: *mut zval,
     key: *const ::core::ffi::c_char,
     value: *mut zend_string,
 ) {
+    unsafe {
     add_assoc_str_ex(arg, key, libc_strlen(key), value);
+    }
 }
 
-pub unsafe fn libc_strlen(mut s: *const ::core::ffi::c_char) -> usize {
+pub fn libc_strlen(mut s: *const ::core::ffi::c_char) -> usize {
+    unsafe {
     let mut n = 0;
     while *s.wrapping_add(n) != 0 {
         n += 1;
     }
     n
+    }
 }
-pub unsafe fn libc_strcmp(
+pub fn libc_strcmp(
     a: *const ::core::ffi::c_char,
     b: *const ::core::ffi::c_char,
 ) -> i32 {
+    unsafe {
     let mut i = 0;
     loop {
         let (x, y) = (*a.add(i) as u8, *b.add(i) as u8);
@@ -316,11 +357,13 @@ pub unsafe fn libc_strcmp(
         }
         i += 1;
     }
+    }
 }
-pub unsafe fn libc_strcasecmp(
+pub fn libc_strcasecmp(
     a: *const ::core::ffi::c_char,
     b: *const ::core::ffi::c_char,
 ) -> i32 {
+    unsafe {
     let mut i = 0;
     loop {
         let x = (*a.add(i) as u8).to_ascii_lowercase();
@@ -333,12 +376,14 @@ pub unsafe fn libc_strcasecmp(
         }
         i += 1;
     }
+    }
 }
-pub unsafe fn libc_strncmp(
+pub fn libc_strncmp(
     a: *const ::core::ffi::c_char,
     b: *const ::core::ffi::c_char,
     n: usize,
 ) -> i32 {
+    unsafe {
     for i in 0..n {
         let (x, y) = (*a.add(i) as u8, *b.add(i) as u8);
         if x != y {
@@ -349,14 +394,16 @@ pub unsafe fn libc_strncmp(
         }
     }
     0
+    }
 }
 /// php_memnstr
-pub unsafe fn php_memnstr(
+pub fn php_memnstr(
     haystack: *const ::core::ffi::c_char,
     needle: *const ::core::ffi::c_char,
     needle_len: usize,
     end: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
+    unsafe {
     if php_zend_type_core::value_is_zero(needle_len) {
         return haystack;
     }
@@ -372,36 +419,44 @@ pub unsafe fn php_memnstr(
         }
     }
     ::core::ptr::null()
+    }
 }
 
 /// ZVAL_DEREF in place (returns pointer to dereferenced zval)
-pub unsafe fn zval_deref(zv: *mut zval) -> *mut zval {
+pub fn zval_deref(zv: *mut zval) -> *mut zval {
+    unsafe {
     if (*zv).u1 & 0xff == IS_REFERENCE {
         ((*zv).value.ref_0 as *mut u8).add(8) as *mut zval
     } else {
         zv
     }
+    }
 }
 /// zend_hash_num_elements
-pub unsafe fn zend_hash_num_elements(ht: *const zend_array) -> u32 {
+pub fn zend_hash_num_elements(ht: *const zend_array) -> u32 {
+    unsafe {
     *((ht as *const u8).add(28) as *const u32)
+    }
 }
 /// zend_hash_str_find_deref
-pub unsafe fn zend_hash_str_find_deref(
+pub fn zend_hash_str_find_deref(
     ht: *const zend_array,
     key: *const ::core::ffi::c_char,
     len: usize,
 ) -> *mut zval {
+    unsafe {
     let zv = zend_hash_str_find(ht, key, len);
     if php_zend_type_core::ptr_is_absent(zv.is_null()) {
         return zv;
     }
     zval_deref(zv)
+    }
 }
 
 /// Iterate hash values (ZEND_HASH_FOREACH_VAL): calls f for each
 /// non-UNDEF bucket value; packed arrays store zvals directly.
-pub unsafe fn hash_foreach_val<F: FnMut(*mut zval)>(ht: *const zend_array, mut f: F) {
+pub fn hash_foreach_val<F: FnMut(*mut zval)>(ht: *const zend_array, mut f: F) {
+    unsafe {
     let flags = *((ht as *const u8).add(8) as *const u32);
     let ar_data = *((ht as *const u8).add(16) as *const *mut u8);
     let n_used = *((ht as *const u8).add(24) as *const u32);
@@ -421,10 +476,12 @@ pub unsafe fn hash_foreach_val<F: FnMut(*mut zval)>(ht: *const zend_array, mut f
             }
         }
     }
+    }
 }
 
 /// ZEND_TRY_ASSIGN_REF_LONG(zv, lval)
-pub unsafe fn try_assign_ref_long(zv: *mut zval, lval: i64) {
+pub fn try_assign_ref_long(zv: *mut zval, lval: i64) {
+    unsafe {
     if (*zv).u1 & 0xff == IS_REFERENCE {
         let ref_ = (*zv).value.ref_0;
         let sources = *((ref_ as *const u8).add(24) as *const *mut ::core::ffi::c_void);
@@ -439,10 +496,12 @@ pub unsafe fn try_assign_ref_long(zv: *mut zval, lval: i64) {
         zval_ptr_safe_dtor(zv);
         retval_long(&mut *(zv), lval);
     }
+    }
 }
 
 /// zend_try_array_init(zv)
-pub unsafe fn zend_try_array_init(zv: *mut zval) -> *mut zval {
+pub fn zend_try_array_init(zv: *mut zval) -> *mut zval {
+    unsafe {
     let arr = _zend_new_array(0);
     if (*zv).u1 & 0xff == IS_REFERENCE {
         let ref_ = (*zv).value.ref_0;
@@ -463,11 +522,13 @@ pub unsafe fn zend_try_array_init(zv: *mut zval) -> *mut zval {
     (*zv).value.arr = arr;
     (*zv).u1 = IS_ARRAY_EX;
     zv
+    }
 }
 
 /// INTL_CHECK_LOCALE_LEN: returns true if too long (error set,
 /// caller RETURN_NULLs). INTL_MAX_LOCALE_LEN = 156.
-pub unsafe fn intl_check_locale_len(locale_len: usize) -> bool {
+pub fn intl_check_locale_len(locale_len: usize) -> bool {
+    unsafe {
     if locale_len > 156 {
         intl_error_set(
             ::core::ptr::null_mut(),
@@ -478,12 +539,14 @@ pub unsafe fn intl_check_locale_len(locale_len: usize) -> bool {
         return true;
     }
     false
+    }
 }
 
 /// zend_string_free (Zend/zend_string.h inline; needed as a real
 /// symbol once --export-dynamic stops dead-stripping the
 /// intl_convertcpp translation that references it, R519 H6).
-pub unsafe fn zend_string_free(s: *mut zend_string) {
+pub fn zend_string_free(s: *mut zend_string) {
+    unsafe {
     let type_info = *((s as *const u8).add(4) as *const u32);
     if type_info & (1 << 6) == 0 {
         // not interned; pefree(s, GC_FLAGS & IS_STR_PERSISTENT)
@@ -493,5 +556,6 @@ pub unsafe fn zend_string_free(s: *mut zend_string) {
         } else {
             _efree(s as *mut ::core::ffi::c_void);
         }
+    }
     }
 }

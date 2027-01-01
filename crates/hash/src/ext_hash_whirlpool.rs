@@ -197,32 +197,38 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // unserialize validation below are unchanged.
 pub type PHP_WHIRLPOOL_CTX = php_hash_algorithms::whirlpool::WhirlpoolContext;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe fn PHP_WHIRLPOOLInit(
+pub fn PHP_WHIRLPOOLInit(
     context: *mut PHP_WHIRLPOOL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_WHIRLPOOL_CTX::new()) };
+    }
 }
-pub unsafe fn PHP_WHIRLPOOLUpdate(
+pub fn PHP_WHIRLPOOLUpdate(
     context: *mut PHP_WHIRLPOOL_CTX,
     input: *const ::core::ffi::c_uchar,
     len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, len) };
     { (&mut *context).update(bytes) };
+    }
 }
-pub unsafe fn PHP_WHIRLPOOLFinal(
+pub fn PHP_WHIRLPOOLFinal(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_WHIRLPOOL_CTX,
 ) {
+    unsafe {
     let output = { (&mut *context).finalize_and_clear() };
     // Zend reserves 64 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
 unsafe fn php_whirlpool_unserialize(
     mut hash: *mut php_hashcontext_object,

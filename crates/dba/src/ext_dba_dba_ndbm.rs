@@ -275,10 +275,11 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 #[no_mangle]
 
-pub unsafe fn dba_open_ndbm(
+pub fn dba_open_ndbm(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut dbf: *mut DBM = ::core::ptr::null_mut::<DBM>();
     let mut gmode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut filemode: ::core::ffi::c_int = (*info).file_permission;
@@ -308,9 +309,12 @@ pub unsafe fn dba_open_ndbm(
     }
     (*pinfo).dbf = dbf as *mut ::core::ffi::c_void;
     return SUCCESS;
+    }
 }
-pub unsafe fn dba_close_ndbm(mut info: *mut dba_info) {
+pub fn dba_close_ndbm(mut info: *mut dba_info) {
+    unsafe {
     dbm_close((*info).dbf as *mut DBM);
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_fetch_ndbm(

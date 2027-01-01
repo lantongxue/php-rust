@@ -284,24 +284,27 @@ extern "C" {
 
 
 /// safe_femalloc(nmemb, size, offset, fallible) inline
-pub unsafe fn safe_femalloc(
+pub fn safe_femalloc(
     nmemb: usize,
     size: usize,
     offset: usize,
     fallible: bool,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     if fallible {
         _safe_femalloc(nmemb, size, offset)
     } else {
         _safe_emalloc(nmemb, size, offset)
     }
+    }
 }
 /// zend_string_falloc(len, persistent=false, fallible) inline
-pub unsafe fn zend_string_falloc(
+pub fn zend_string_falloc(
     len: usize,
     _persistent: bool,
     fallible: bool,
 ) -> *mut zend_string {
+    unsafe {
     let size = (24 + len + 1 + 7) & !7usize;
     let ret = if fallible {
         _femalloc(size) as *mut zend_string
@@ -316,6 +319,7 @@ pub unsafe fn zend_string_falloc(
     *((ret as *mut u8).add(8) as *mut u64) = 0;
     zstr_set_len(ret, len);
     ret
+    }
 }
 
 /// UConverterToUnicodeArgs (unicode/ucnv.h)
@@ -420,7 +424,7 @@ pub fn handler_set_count_elements(
     (*handlers).rest[15] = f as *mut ::core::ffi::c_void;
 }
 /// ce->get_iterator @392
-pub unsafe fn ce_set_get_iterator(
+pub fn ce_set_get_iterator(
     ce: *mut zend_class_entry,
     f: unsafe extern "C" fn(
         *mut zend_class_entry,
@@ -428,25 +432,30 @@ pub unsafe fn ce_set_get_iterator(
         i32,
     ) -> *mut ::core::ffi::c_void,
 ) {
+    unsafe {
     *((ce as *mut u8).add(392)
         as *mut php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zval, i32, *mut ::core::ffi::c_void>) = Some(php_zend_helpers::transmute_const(f as *const ()));
+    }
 }
 
 /// register_internal_class + parent + interfaces.
-pub unsafe fn register_subclass(
+pub fn register_subclass(
     name: &[u8],
     methods: *const zend_function_entry,
     parent: *mut zend_class_entry,
     ce_flags: u32,
 ) -> *mut zend_class_entry {
+    unsafe {
     let mut ce: zend_class_entry = ::core::mem::zeroed();
     ce.name = interned(name);
     ce.default_object_handlers = &raw const std_object_handlers as *const ::core::ffi::c_void;
     ce.builtin_functions = methods;
     zend_register_internal_class_with_flags(&raw mut ce, parent, ce_flags)
+    }
 }
 
-pub unsafe fn declare_string_const(ce: *mut zend_class_entry, name: &[u8], value: &[u8]) {
+pub fn declare_string_const(ce: *mut zend_class_entry, name: &[u8], value: &[u8]) {
+    unsafe {
     let s = interned(value);
     let mut const_value = zval {
         value: zend_value { str_0: s },
@@ -465,8 +474,10 @@ pub unsafe fn declare_string_const(ce: *mut zend_class_entry, name: &[u8], value
             _pad: 0,
         },
     );
+    }
 }
-pub unsafe fn declare_double_const(ce: *mut zend_class_entry, name: &[u8], value: f64) {
+pub fn declare_double_const(ce: *mut zend_class_entry, name: &[u8], value: f64) {
+    unsafe {
     let mut const_value = zval {
         value: zend_value { lval: value.to_bits() as i64 },
         u1: IS_DOUBLE,
@@ -484,31 +495,37 @@ pub unsafe fn declare_double_const(ce: *mut zend_class_entry, name: &[u8], value
             _pad: 0,
         },
     );
+    }
 }
 
 /// INTL_G(use_exceptions)=true, error_level=0 guard for ctors;
 /// returns (old_use_exceptions, old_error_level).
-pub unsafe fn ctor_exceptions_on() -> (bool, i64) {
+pub fn ctor_exceptions_on() -> (bool, i64) {
+    unsafe {
     let globals = intl_globals.as_ptr() as *mut u8;
     let old_use = *(globals.add(56) as *const bool);
     let old_level = *(globals.add(48) as *const i64);
     *(globals.add(56) as *mut bool) = true;
     *(globals.add(48) as *mut i64) = 0;
     (old_use, old_level)
+    }
 }
-pub unsafe fn ctor_exceptions_restore(old: (bool, i64)) {
+pub fn ctor_exceptions_restore(old: (bool, i64)) {
+    unsafe {
     let globals = intl_globals.as_ptr() as *mut u8;
     *(globals.add(56) as *mut bool) = old.0;
     *(globals.add(48) as *mut i64) = old.1;
+    }
 }
 
 /// Z_PARAM_STR_OR_LONG over a parsed zval (spec "z"): returns
 /// Some((str, long)) with str null for the long form; None
 /// after throwing the ZPP type error.
-pub unsafe fn parse_str_or_long(
+pub fn parse_str_or_long(
     arg: *mut zval,
     arg_num: u32,
 ) -> Option<(*mut zend_string, i64)> {
+    unsafe {
     let arg = zval_deref(arg);
     match (*arg).u1 & 0xff {
         IS_STRING => Some(((*arg).value.str_0, 0)),
@@ -536,11 +553,13 @@ pub unsafe fn parse_str_or_long(
             }
         }
     }
+    }
 }
 
 /// intl_check_locale_len failure path (INTL_CHECK_LOCALE_LEN):
 /// sets global error; caller returns null/failure.
-pub unsafe fn check_locale_len(locale_len: usize) -> bool {
+pub fn check_locale_len(locale_len: usize) -> bool {
+    unsafe {
     // intl_check_locale_len in stage2_common only reports.
     if locale_len > 156 {
         let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
@@ -556,6 +575,7 @@ pub unsafe fn check_locale_len(locale_len: usize) -> bool {
         return false;
     }
     true
+    }
 }
 
 /// Locale::createFromName(...).isBogus() measured on oracle:
@@ -570,14 +590,18 @@ pub fn locale_is_bogus(locale: &[u8]) -> bool {
     lang_end >= 12
 }
 
-pub unsafe fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
+pub fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
+    unsafe {
     if php_zend_type_core::ptr_is_absent(s.is_null()) {
         return Vec::new();
     }
     ::core::slice::from_raw_parts(s as *const u8, len).to_vec()
+    }
 }
-pub unsafe fn zstr_bytes(s: *mut zend_string) -> Vec<u8> {
+pub fn zstr_bytes(s: *mut zend_string) -> Vec<u8> {
+    unsafe {
     bytes_of(zstr_val(s), zstr_len(s))
+    }
 }
 /// NUL-terminated copy for ICU C-string APIs.
 pub fn cstring(bytes: &[u8]) -> Vec<u8> {

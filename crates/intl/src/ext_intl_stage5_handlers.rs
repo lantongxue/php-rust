@@ -27,8 +27,10 @@ extern "C" {
 pub static TimeZone_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 pub static IntlIterator_ce_ptr: php_zend_helpers::SyncCell<*mut zend_class_entry> = php_zend_helpers::SyncCell::new(::core::ptr::null_mut());
 
-pub unsafe fn timezone_ce() -> *mut zend_class_entry {
+pub fn timezone_ce() -> *mut zend_class_entry {
+    unsafe {
     TimeZone_ce_ptr.get()
+    }
 }
 
 static TIMEZONE_HANDLERS: php_zend_helpers::SyncCell<zend_object_handlers> = php_zend_helpers::SyncCell::new(zend_object_handlers {
@@ -77,11 +79,13 @@ unsafe fn tz_fetch_constructed(object: *mut zval) -> *mut timezone_object_layout
 }
 
 /// timezone_object_construct(zone, object, owned)
-pub unsafe fn timezone_object_construct(id: String, object: *mut zval) {
+pub fn timezone_object_construct(id: String, object: *mut zval) {
+    unsafe {
     object_init_ex(object, TimeZone_ce_ptr.get());
     let to = tz_fetch_no_reset(object);
     (*to).handle = Box::into_raw(Box::new(id)) as *mut ::core::ffi::c_void;
     (*to).should_delete = true;
+    }
 }
 
 unsafe fn timezone_free_obj(object: *mut ::core::ffi::c_void) {
@@ -221,7 +225,8 @@ unsafe extern "C" fn timezone_get_debug_info(
 }
 
 /// timezone_register_IntlTimeZone_class()
-pub unsafe fn timezone_register_IntlTimeZone_class() {
+pub fn timezone_register_IntlTimeZone_class() {
+    unsafe {
     let ce = register_internal_class(
         b"IntlTimeZone\0",
         &raw const CLASS_INTLTIMEZONE_METHODS as *const zend_function_entry,
@@ -257,6 +262,7 @@ pub unsafe fn timezone_register_IntlTimeZone_class() {
     // clone/compare/get_debug_info/free.
     handler_set_debug(&mut *TIMEZONE_HANDLERS.as_ptr(), timezone_get_debug_info);
     handler_set_compare(&mut *TIMEZONE_HANDLERS.as_ptr(), timezone_compare_objects);
+    }
 }
 
 // ---- IntlTimeZone methods/functions ----
@@ -1005,12 +1011,13 @@ pub fn zif_intltz_get_display_name(
 /// TimeZone::getDisplayName via ICU C API: specific names from
 /// ucal_getTimeZoneDisplayName (zone strings), generic/location
 /// from udat patterns v/vvvv/VVVV, GMT styles from offset.
-pub unsafe fn tz_display_name(
+pub fn tz_display_name(
     id: &str,
     daylight: bool,
     style: i64,
     locale: *const ::core::ffi::c_char,
 ) -> String {
+    unsafe {
     match style {
         1 | 2 | 7 => {
             // SHORT / LONG / SHORT_COMMONLY_USED
@@ -1099,6 +1106,7 @@ pub unsafe fn tz_display_name(
             }
         }
         _ => String::new(),
+    }
     }
 }
 
@@ -1366,7 +1374,8 @@ pub struct zend_object_iterator_funcs_layout {
     pub get_gc: php_zend_layout::OptRustFn3<*mut zend_object_iterator_layout, *mut *mut zval, *mut i32, *mut zend_array>,
 }
 
-pub unsafe fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layout) {
+pub fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layout) {
+    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
     if (*zoi).current.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*zoi).current);
@@ -1379,39 +1388,48 @@ pub unsafe fn zoi_with_current_dtor(iter: *mut zend_object_iterator_layout) {
     // engine calls funcs->dtor then efree(iter) via
     // zend_object_iterator_dtor... upstream zoi_with_current_dtor
     // does not efree; the std object free does.
+    }
 }
-pub unsafe fn zoi_with_current_valid(iter: *mut zend_object_iterator_layout) -> i32 {
+pub fn zoi_with_current_valid(iter: *mut zend_object_iterator_layout) -> i32 {
+    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
     if (*zoi).current.u1 & 0xff == IS_UNDEF {
         FAILURE
     } else {
         SUCCESS
     }
+    }
 }
-pub unsafe fn zoi_with_current_get_current_data(
+pub fn zoi_with_current_get_current_data(
     iter: *mut zend_object_iterator_layout,
 ) -> *mut zval {
+    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
     &raw mut (*zoi).current
+    }
 }
-pub unsafe fn zoi_with_current_invalidate_current(
+pub fn zoi_with_current_invalidate_current(
     iter: *mut zend_object_iterator_layout,
 ) {
+    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
     if (*zoi).current.u1 & 0xff != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*zoi).current);
         (*zoi).current.u1 = IS_UNDEF;
     }
+    }
 }
-pub unsafe fn zoi_with_current_get_gc(
+pub fn zoi_with_current_get_gc(
     iter: *mut zend_object_iterator_layout,
     table: *mut *mut zval,
     n: *mut i32,
 ) -> *mut zend_array {
+    unsafe {
     let zoi = iter as *mut zoi_with_current_layout;
     *table = &raw mut (*zoi).wrapping_obj;
     *n = 1;
     ::core::ptr::null_mut()
+    }
 }
 
 pub use crate::ext_intl_stage5_calendar::cal_fetch_no_reset as iterator_fetch_no_check;
@@ -1459,7 +1477,8 @@ static STRING_ENUM_FUNCS: zend_object_iterator_funcs_layout =
     };
 
 /// IntlIterator_from_StringEnumeration
-pub unsafe fn intl_iterator_from_strings(items: Vec<String>, object: *mut zval) {
+pub fn intl_iterator_from_strings(items: Vec<String>, object: *mut zval) {
+    unsafe {
     object_init_ex(object, IntlIterator_ce_ptr.get());
     let ii = iterator_fetch_no_check(object);
     let iter = _emalloc(::core::mem::size_of::<zoi_with_current_layout>())
@@ -1475,6 +1494,7 @@ pub unsafe fn intl_iterator_from_strings(items: Vec<String>, object: *mut zval) 
     zval_obj_copy(&raw mut (*iter).wrapping_obj, obj_of_zval(object));
     (*iter).current.u1 = IS_UNDEF;
     (*ii).handle = iter as *mut ::core::ffi::c_void;
+    }
 }
 
 unsafe fn intliterator_dtor_obj(object: *mut ::core::ffi::c_void) {
@@ -1520,9 +1540,10 @@ unsafe extern "C" fn intliterator_get_gc(
         n,
     )
 }
-pub unsafe fn intliterator_create_object(
+pub fn intliterator_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
+    unsafe {
     let obj = alloc_object(INTL_OBJECT_SIZE, INTL_OBJECT_ZO_OFFSET, ce);
     let ii = obj as *mut intl_object_layout;
     intl_error_init(&raw mut (*ii).err);
@@ -1530,6 +1551,7 @@ pub unsafe fn intliterator_create_object(
     let zo = obj.add(INTL_OBJECT_ZO_OFFSET);
     set_handlers(zo, (INTLITERATOR_HANDLERS.as_ptr() as *const _));
     zo as *mut ::core::ffi::c_void
+    }
 }
 unsafe fn intliterator_get_iterator(
     _ce: *mut zend_class_entry,
@@ -1562,7 +1584,8 @@ unsafe fn intliterator_get_iterator(
 
 /// intl_register_common_symbols (IntlIterator part; constants
 /// already registered in stage 1).
-pub unsafe fn intl_register_intliterator_class() {
+pub fn intl_register_intliterator_class() {
+    unsafe {
     // register_class_IntlIterator(zend_ce_iterator.get())
     let mut ce: zend_class_entry = ::core::mem::zeroed();
     ce.name = interned(b"IntlIterator\0");
@@ -1590,6 +1613,7 @@ pub unsafe fn intl_register_intliterator_class() {
         None,
     );
     handler_set_get_gc(&mut *INTLITERATOR_HANDLERS.as_ptr(), intliterator_get_gc);
+    }
 }
 
 unsafe fn iterator_fetch_constructed(

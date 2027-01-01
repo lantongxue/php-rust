@@ -306,10 +306,11 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 #[no_mangle]
 
-pub unsafe fn dba_open_flatfile(
+pub fn dba_open_flatfile(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     (*info).dbf = if (*info).flags & 0x20 as ::core::ffi::c_int != 0 {
         __zend_malloc(::core::mem::size_of::<flatfile>() as size_t)
     } else if false {
@@ -389,8 +390,10 @@ pub unsafe fn dba_open_flatfile(
     let ref mut fresh0 = (*((*info).dbf as *mut flatfile)).fp;
     *fresh0 = (*info).fp;
     return SUCCESS;
+    }
 }
-pub unsafe fn dba_close_flatfile(mut info: *mut dba_info) {
+pub fn dba_close_flatfile(mut info: *mut dba_info) {
+    unsafe {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
     if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         _efree((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
@@ -400,6 +403,7 @@ pub unsafe fn dba_close_flatfile(mut info: *mut dba_info) {
     } else {
         _efree(dba as *mut ::core::ffi::c_void);
     };
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_fetch_flatfile(

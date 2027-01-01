@@ -240,12 +240,14 @@ pub static php_hash_3haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_3HAVAL128Init(
+pub fn PHP_3HAVAL128Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(3, 128)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_3haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -294,12 +296,14 @@ pub static php_hash_3haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_3HAVAL160Init(
+pub fn PHP_3HAVAL160Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(3, 160)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_3haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -348,12 +352,14 @@ pub static php_hash_3haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_3HAVAL192Init(
+pub fn PHP_3HAVAL192Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(3, 192)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_3haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -402,12 +408,14 @@ pub static php_hash_3haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_3HAVAL224Init(
+pub fn PHP_3HAVAL224Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(3, 224)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_3haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -456,12 +464,14 @@ pub static php_hash_3haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_3HAVAL256Init(
+pub fn PHP_3HAVAL256Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(3, 256)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_4haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -510,12 +520,14 @@ pub static php_hash_4haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_4HAVAL128Init(
+pub fn PHP_4HAVAL128Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(4, 128)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_4haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -564,12 +576,14 @@ pub static php_hash_4haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_4HAVAL160Init(
+pub fn PHP_4HAVAL160Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(4, 160)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_4haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -618,12 +632,14 @@ pub static php_hash_4haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_4HAVAL192Init(
+pub fn PHP_4HAVAL192Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(4, 192)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_4haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -672,12 +688,14 @@ pub static php_hash_4haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_4HAVAL224Init(
+pub fn PHP_4HAVAL224Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(4, 224)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_4haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -726,12 +744,14 @@ pub static php_hash_4haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_4HAVAL256Init(
+pub fn PHP_4HAVAL256Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(4, 256)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_5haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -780,12 +800,14 @@ pub static php_hash_5haval128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_5HAVAL128Init(
+pub fn PHP_5HAVAL128Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(5, 128)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_5haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -834,12 +856,14 @@ pub static php_hash_5haval160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_5HAVAL160Init(
+pub fn PHP_5HAVAL160Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(5, 160)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_5haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -888,12 +912,14 @@ pub static php_hash_5haval192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_5HAVAL192Init(
+pub fn PHP_5HAVAL192Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(5, 192)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_5haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -942,12 +968,14 @@ pub static php_hash_5haval224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_5HAVAL224Init(
+pub fn PHP_5HAVAL224Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(5, 224)) };
+    }
 }
 #[no_mangle]
 pub static php_hash_5haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -996,69 +1024,83 @@ pub static php_hash_5haval256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_5HAVAL256Init(
+pub fn PHP_5HAVAL256Init(
     context: *mut PHP_HAVAL_CTX,
     _args: *mut HashTable,
 ) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(5, 256)) };
+    }
 }
-pub unsafe fn PHP_HAVALUpdate(
+pub fn PHP_HAVALUpdate(
     context: *mut PHP_HAVAL_CTX,
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(input_len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
+    }
 }
-pub unsafe fn PHP_HAVAL128Final(
+pub fn PHP_HAVAL128Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 16];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 16 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
-pub unsafe fn PHP_HAVAL160Final(
+pub fn PHP_HAVAL160Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 20];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 20 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
-pub unsafe fn PHP_HAVAL192Final(
+pub fn PHP_HAVAL192Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 24];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 24 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
-pub unsafe fn PHP_HAVAL224Final(
+pub fn PHP_HAVAL224Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 28];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 28 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
-pub unsafe fn PHP_HAVAL256Final(
+pub fn PHP_HAVAL256Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,
 ) {
+    unsafe {
     let mut output = [0 as ::core::ffi::c_uchar; 32];
     { (&mut *context).finalize_and_clear(&mut output) };
     // Zend reserves 32 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
 pub const PHP_HAVAL_SPEC: [::core::ffi::c_char; 9] =
     { const __S: &[u8; 9] = b"l8l2b128\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

@@ -233,7 +233,8 @@ unsafe fn register_class_collator() -> *mut zend_class_entry {
 }
 
 /// collator_register_Collator_symbols()
-pub unsafe fn collator_register_Collator_symbols(module_number: ::core::ffi::c_int) {
+pub fn collator_register_Collator_symbols(module_number: ::core::ffi::c_int) {
+    unsafe {
     // register_collator_symbols(module_number)
     
     const CONST_PERSISTENT: ::core::ffi::c_int = 1 << 0;
@@ -264,4 +265,5 @@ pub unsafe fn collator_register_Collator_symbols(module_number: ::core::ffi::c_i
     (*COLLATOR_HANDLERS.as_ptr()).offset = INTL_OBJECT_ZO_OFFSET as i32;
     (*COLLATOR_HANDLERS.as_ptr()).clone_obj = None;
     (*COLLATOR_HANDLERS.as_ptr()).free_obj = Some(collator_objects_free);
+    }
 }

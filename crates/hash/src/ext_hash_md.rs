@@ -341,57 +341,69 @@ pub static php_hash_md2_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_ze
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_MD4InitArgs(context: *mut PHP_MD4_CTX, _args: *mut HashTable) {
+pub fn PHP_MD4InitArgs(context: *mut PHP_MD4_CTX, _args: *mut HashTable) {
+    unsafe {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_MD4_CTX::new()) };
+    }
 }
 
-pub unsafe fn PHP_MD4Update(
+pub fn PHP_MD4Update(
     context: *mut PHP_MD4_CTX,
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(input_len) {
         return;
     }
     // Zend supplies a valid input range disjoint from the live context.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
+    }
 }
 
-pub unsafe fn PHP_MD4Final(
+pub fn PHP_MD4Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_MD4_CTX,
 ) {
+    unsafe {
     let output = { (&mut *context).finalize_and_clear() };
     // Zend reserves 16 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
+    }
 }
-pub unsafe fn PHP_MD2InitArgs(context: *mut PHP_MD2_CTX, _args: *mut HashTable) {
+pub fn PHP_MD2InitArgs(context: *mut PHP_MD2_CTX, _args: *mut HashTable) {
+    unsafe {
     // Zend provides writable storage for the C-layout context.
     { context.write(PHP_MD2_CTX::new()) };
+    }
 }
 
-pub unsafe fn PHP_MD2Update(
+pub fn PHP_MD2Update(
     context: *mut PHP_MD2_CTX,
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
 ) {
+    unsafe {
     if php_zend_type_core::value_is_zero(input_len) {
         return;
     }
     // Zend supplies a live context and a disjoint readable input range.
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
+    }
 }
 
-pub unsafe fn PHP_MD2Final(
+pub fn PHP_MD2Final(
     output: *mut ::core::ffi::c_uchar,
     context: *mut PHP_MD2_CTX,
 ) {
+    unsafe {
     let digest = { (&mut *context).finalize() };
     // Zend reserves 16 bytes for the digest.
     { ::core::ptr::copy_nonoverlapping(digest.as_ptr(), output, digest.len()) };
+    }
 }
 unsafe fn php_md2_unserialize(
     mut hash: *mut php_hashcontext_object,

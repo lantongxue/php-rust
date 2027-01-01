@@ -271,10 +271,11 @@ pub static php_hash_murmur3a_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_MURMUR3AInit(
+pub fn PHP_MURMUR3AInit(
     mut ctx: *mut PHP_MURMUR3A_CTX,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut seed: *mut zval = zend_hash_str_find_deref(
             args,
@@ -302,12 +303,14 @@ pub unsafe fn PHP_MURMUR3AInit(
     }
     (*ctx).carry = 0 as uint32_t;
     (*ctx).len = 0 as uint32_t;
+    }
 }
-pub unsafe fn PHP_MURMUR3AUpdate(
+pub fn PHP_MURMUR3AUpdate(
     mut ctx: *mut PHP_MURMUR3A_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
+    unsafe {
     (*ctx).len = ((*ctx).len as size_t).wrapping_add(len) as uint32_t as uint32_t;
     let input = if php_zend_type_core::value_is_zero(len) {
         &[]
@@ -317,11 +320,13 @@ pub unsafe fn PHP_MURMUR3AUpdate(
     };
     ((*ctx).h, (*ctx).carry) =
         php_hash_algorithms::murmur3a::update((*ctx).h, (*ctx).carry, input);
+    }
 }
-pub unsafe fn PHP_MURMUR3AFinal(
+pub fn PHP_MURMUR3AFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_MURMUR3A_CTX,
 ) {
+    unsafe {
     (*ctx).h = php_hash_algorithms::murmur3a::finish((*ctx).h, (*ctx).carry, (*ctx).len);
     *digest.offset(0 as ::core::ffi::c_int as isize) =
         ((*ctx).h >> 24 as ::core::ffi::c_int & 0xff as uint32_t) as ::core::ffi::c_uchar;
@@ -331,16 +336,19 @@ pub unsafe fn PHP_MURMUR3AFinal(
         ((*ctx).h >> 8 as ::core::ffi::c_int & 0xff as uint32_t) as ::core::ffi::c_uchar;
     *digest.offset(3 as ::core::ffi::c_int as isize) =
         ((*ctx).h & 0xff as uint32_t) as ::core::ffi::c_uchar;
+    }
 }
-pub unsafe fn PHP_MURMUR3ACopy(
+pub fn PHP_MURMUR3ACopy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_MURMUR3A_CTX,
     mut copy_context: *mut PHP_MURMUR3A_CTX,
 ) -> zend_result {
+    unsafe {
     (*copy_context).h = (*orig_context).h;
     (*copy_context).carry = (*orig_context).carry;
     (*copy_context).len = (*orig_context).len;
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub static php_hash_murmur3c_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -393,10 +401,11 @@ pub static php_hash_murmur3c_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_MURMUR3CInit(
+pub fn PHP_MURMUR3CInit(
     mut ctx: *mut PHP_MURMUR3C_CTX,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut seed: *mut zval = zend_hash_str_find_deref(
             args,
@@ -444,12 +453,14 @@ pub unsafe fn PHP_MURMUR3CInit(
         ::core::mem::size_of::<[uint32_t; 4]>() as size_t,
     );
     (*ctx).len = 0 as uint32_t;
+    }
 }
-pub unsafe fn PHP_MURMUR3CUpdate(
+pub fn PHP_MURMUR3CUpdate(
     mut ctx: *mut PHP_MURMUR3C_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
+    unsafe {
     (*ctx).len = ((*ctx).len as size_t).wrapping_add(len) as uint32_t as uint32_t;
     PMurHash128x86_Process(
         &raw mut (*ctx).h as *mut uint32_t,
@@ -457,11 +468,13 @@ pub unsafe fn PHP_MURMUR3CUpdate(
         in_0 as *const ::core::ffi::c_void,
         len as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn PHP_MURMUR3CFinal(
+pub fn PHP_MURMUR3CFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_MURMUR3C_CTX,
 ) {
+    unsafe {
     let mut h: [uint32_t; 4] = [
         0 as ::core::ffi::c_int as uint32_t,
         0 as ::core::ffi::c_int as uint32_t,
@@ -518,12 +531,14 @@ pub unsafe fn PHP_MURMUR3CFinal(
             as ::core::ffi::c_uchar;
     *digest.offset(15 as ::core::ffi::c_int as isize) =
         (h[3 as ::core::ffi::c_int as usize] & 0xff as uint32_t) as ::core::ffi::c_uchar;
+    }
 }
-pub unsafe fn PHP_MURMUR3CCopy(
+pub fn PHP_MURMUR3CCopy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_MURMUR3C_CTX,
     mut copy_context: *mut PHP_MURMUR3C_CTX,
 ) -> zend_result {
+    unsafe {
     memcpy(
         &raw mut (*copy_context).h as *mut ::core::ffi::c_void,
         &raw const (*orig_context).h as *const ::core::ffi::c_void,
@@ -536,6 +551,7 @@ pub unsafe fn PHP_MURMUR3CCopy(
     );
     (*copy_context).len = (*orig_context).len;
     return SUCCESS;
+    }
 }
 #[no_mangle]
 pub static php_hash_murmur3f_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_zend_helpers::SyncStatic({
@@ -588,10 +604,11 @@ pub static php_hash_murmur3f_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe fn PHP_MURMUR3FInit(
+pub fn PHP_MURMUR3FInit(
     mut ctx: *mut PHP_MURMUR3F_CTX,
     mut args: *mut HashTable,
 ) {
+    unsafe {
     if php_zend_type_core::ptr_is_present(args.is_null()) {
         let mut seed: *mut zval = zend_hash_str_find_deref(
             args,
@@ -637,12 +654,14 @@ pub unsafe fn PHP_MURMUR3FInit(
         ::core::mem::size_of::<[uint64_t; 2]>() as size_t,
     );
     (*ctx).len = 0 as uint32_t;
+    }
 }
-pub unsafe fn PHP_MURMUR3FUpdate(
+pub fn PHP_MURMUR3FUpdate(
     mut ctx: *mut PHP_MURMUR3F_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
+    unsafe {
     (*ctx).len = ((*ctx).len as size_t).wrapping_add(len) as uint32_t as uint32_t;
     PMurHash128x64_Process(
         &raw mut (*ctx).h as *mut uint64_t,
@@ -650,11 +669,13 @@ pub unsafe fn PHP_MURMUR3FUpdate(
         in_0 as *const ::core::ffi::c_void,
         len as ::core::ffi::c_int,
     );
+    }
 }
-pub unsafe fn PHP_MURMUR3FFinal(
+pub fn PHP_MURMUR3FFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_MURMUR3F_CTX,
 ) {
+    unsafe {
     let mut h: [uint64_t; 2] = [
         0 as ::core::ffi::c_int as uint64_t,
         0 as ::core::ffi::c_int as uint64_t,
@@ -711,12 +732,14 @@ pub unsafe fn PHP_MURMUR3FFinal(
             as ::core::ffi::c_uchar;
     *digest.offset(15 as ::core::ffi::c_int as isize) =
         (h[1 as ::core::ffi::c_int as usize] & 0xff as uint64_t) as ::core::ffi::c_uchar;
+    }
 }
-pub unsafe fn PHP_MURMUR3FCopy(
+pub fn PHP_MURMUR3FCopy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_MURMUR3F_CTX,
     mut copy_context: *mut PHP_MURMUR3F_CTX,
 ) -> zend_result {
+    unsafe {
     memcpy(
         &raw mut (*copy_context).h as *mut ::core::ffi::c_void,
         &raw const (*orig_context).h as *const ::core::ffi::c_void,
@@ -729,6 +752,7 @@ pub unsafe fn PHP_MURMUR3FCopy(
     );
     (*copy_context).len = (*orig_context).len;
     return SUCCESS;
+    }
 }
 pub const PHP_MURMUR3A_SPEC: [::core::ffi::c_char; 4] =
     { const __S: &[u8; 4] = b"lll\0"; let mut __a = [0 as ::core::ffi::c_char; 4]; let mut __i = 0usize; while __i < 4 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };

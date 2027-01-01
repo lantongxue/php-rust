@@ -494,7 +494,8 @@ unsafe fn bi_is_boundary(bio: *mut breakiter_layout, offset: i32) -> bool {
 // ---- registration ----
 
 /// breakiterator_register_BreakIterator_class
-pub unsafe fn breakiterator_register_BreakIterator_class() {
+pub fn breakiterator_register_BreakIterator_class() {
+    unsafe {
     let ce = register_internal_class(
         b"IntlBreakIterator\0",
         &raw const CLASS_INTLBREAKITERATOR_METHODS as *const zend_function_entry,
@@ -539,10 +540,12 @@ pub unsafe fn breakiterator_register_BreakIterator_class() {
     (*cpbi).create_object = Some(bi_create_object);
     (*cpbi).default_object_handlers = (BI_HANDLERS.as_ptr() as *const _) as *const ::core::ffi::c_void;
     ce_set_get_iterator(cpbi, bi_get_iterator);
+    }
 }
 
 /// breakiterator_register_IntlPartsIterator_class
-pub unsafe fn breakiterator_register_IntlPartsIterator_class() {
+pub fn breakiterator_register_IntlPartsIterator_class() {
+    unsafe {
     let ce = register_subclass(
         b"IntlPartsIterator\0",
         &raw const CLASS_INTLPARTSITERATOR_METHODS as *const zend_function_entry,
@@ -556,6 +559,7 @@ pub unsafe fn breakiterator_register_IntlPartsIterator_class() {
     (*ce).create_object = Some(intliterator_create_object);
     (*ce).default_object_handlers =
         intliterator_handlers_ptr() as *const ::core::ffi::c_void;
+    }
 }
 
 // ---- IntlBreakIterator methods ----

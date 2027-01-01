@@ -565,7 +565,8 @@ pub unsafe fn dba_open_lmdb(
     mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
     return SUCCESS;
 }
-pub unsafe fn dba_close_lmdb(mut info: *mut dba_info) {
+pub fn dba_close_lmdb(mut info: *mut dba_info) {
+    unsafe {
     mdb_dbi_close(
         (*((*info).dbf as *mut php_lmdb_info)).env,
         (*((*info).dbf as *mut php_lmdb_info)).dbi,
@@ -576,6 +577,7 @@ pub unsafe fn dba_close_lmdb(mut info: *mut dba_info) {
     } else {
         _efree((*info).dbf);
     };
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_fetch_lmdb(

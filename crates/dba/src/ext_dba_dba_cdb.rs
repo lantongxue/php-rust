@@ -370,10 +370,11 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_release_ex;
 #[no_mangle]
 
-pub unsafe fn dba_open_cdb(
+pub fn dba_open_cdb(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut file: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
     let mut make: ::core::ffi::c_int = 0;
     let mut cdb: *mut dba_cdb = ::core::ptr::null_mut::<dba_cdb>();
@@ -483,8 +484,10 @@ pub unsafe fn dba_open_cdb(
     (*cdb).file = file;
     (*pinfo).dbf = cdb as *mut ::core::ffi::c_void;
     return SUCCESS;
+    }
 }
-pub unsafe fn dba_close_cdb(mut info: *mut dba_info) {
+pub fn dba_close_cdb(mut info: *mut dba_info) {
+    unsafe {
     let mut cdb: *mut dba_cdb = (*info).dbf as *mut dba_cdb;
     if php_zend_type_core::value_is_nonzero((*cdb).make) {
         cdb_make_finish(&raw mut (*cdb).m);
@@ -496,6 +499,7 @@ pub unsafe fn dba_close_cdb(mut info: *mut dba_info) {
     } else {
         _efree(cdb as *mut ::core::ffi::c_void);
     };
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_fetch_cdb(

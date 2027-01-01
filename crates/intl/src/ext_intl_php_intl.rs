@@ -967,17 +967,20 @@ pub static intl_module_entry: php_zend_helpers::SyncCell<zend_module_entry> = ph
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-pub unsafe fn zm_globals_ctor_intl(mut intl_globals_0: *mut zend_intl_globals) {
+pub fn zm_globals_ctor_intl(mut intl_globals_0: *mut zend_intl_globals) {
+    unsafe {
     memset(
         intl_globals_0 as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
         ::core::mem::size_of::<zend_intl_globals>() as size_t,
     );
+    }
 }
-pub unsafe fn zm_startup_intl(
+pub fn zm_startup_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -1019,12 +1022,14 @@ pub unsafe fn zm_startup_intl(
     php_converter_minit(type_0, module_number); // Round 523 stage 6
     php_uchar_minit(type_0, module_number); // Round 523 stage 6
     return SUCCESS;
+    }
 }
 pub const EXPLICIT_CLEANUP_ENV_VAR: [::core::ffi::c_char; 22] = { const __S: &[u8; 22] = b"INTL_EXPLICIT_CLEANUP\0"; let mut __a = [0 as ::core::ffi::c_char; 22]; let mut __i = 0usize; while __i < 22 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe fn zm_shutdown_intl(
+pub fn zm_shutdown_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     let mut cleanup: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1039,6 +1044,7 @@ pub unsafe fn zm_shutdown_intl(
         u_cleanup_74();
     }
     return SUCCESS;
+    }
 }
 pub fn zm_activate_intl(
     mut type_0: ::core::ffi::c_int,
@@ -1046,10 +1052,11 @@ pub fn zm_activate_intl(
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe fn zm_deactivate_intl(
+pub fn zm_deactivate_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     (*intl_globals.as_ptr()).current_collator = ::core::ptr::null_mut::<UCollator>();
     if php_zend_type_core::ptr_is_present((*intl_globals.as_ptr()).grapheme_iterator.is_null()) {
         grapheme_close_global_iterator();
@@ -1057,8 +1064,10 @@ pub unsafe fn zm_deactivate_intl(
     }
     intl_error_reset(::core::ptr::null_mut::<intl_error>());
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_intl(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_intl(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut status: UErrorCode = U_ZERO_ERROR;
     let mut tzdata_ver: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
@@ -1094,6 +1103,7 @@ pub unsafe fn zm_info_intl(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 pub const PHP_INTL_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)

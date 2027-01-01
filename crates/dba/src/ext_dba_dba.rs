@@ -1530,7 +1530,8 @@ pub static ini_entries: php_zend_helpers::SyncStatic<[zend_ini_entry_def; 2]> = 
             modifiable: 0 as uint8_t,
         },
     ]);
-pub unsafe fn zm_globals_ctor_dba(mut dba_globals_0: *mut zend_dba_globals) {
+pub fn zm_globals_ctor_dba(mut dba_globals_0: *mut zend_dba_globals) {
+    unsafe {
     (*dba_globals_0).default_handler = b"\0" as *const u8 as *const ::core::ffi::c_char;
     (*dba_globals_0).default_hptr = ::core::ptr::null::<dba_handler>();
     _zend_hash_init(
@@ -1539,14 +1540,16 @@ pub unsafe fn zm_globals_ctor_dba(mut dba_globals_0: *mut zend_dba_globals) {
         None,
         true,
     );
+    }
 }
 unsafe fn zm_globals_dtor_dba(mut dba_globals_0: *mut zend_dba_globals) {
     zend_hash_destroy(&raw mut (*dba_globals_0).connections);
 }
-pub unsafe fn zm_startup_dba(
+pub fn zm_startup_dba(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     // Round 551: real startup (php-fpm/phpdbg) restores the
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
@@ -1601,15 +1604,19 @@ pub unsafe fn zm_startup_dba(
            ,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_shutdown_dba(
+pub fn zm_shutdown_dba(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
+    unsafe {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
+    }
 }
-pub unsafe fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
+pub fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
+    unsafe {
     let mut handlers: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -1643,6 +1650,7 @@ pub unsafe fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
     }
     php_info_print_table_end();
     display_ini_entries(zend_module);
+    }
 }
 unsafe fn php_dba_update(
     mut execute_data: *mut zend_execute_data,

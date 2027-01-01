@@ -296,10 +296,11 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 #[no_mangle]
 
-pub unsafe fn dba_open_dbm(
+pub fn dba_open_dbm(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
+    unsafe {
     let mut fd: ::core::ffi::c_int = 0;
     let mut filemode: ::core::ffi::c_int = (*info).file_permission;
     if (*info).mode as ::core::ffi::c_uint
@@ -468,14 +469,17 @@ pub unsafe fn dba_open_dbm(
         ::core::mem::size_of::<dba_dbm_data>() as size_t,
     );
     return SUCCESS;
+    }
 }
-pub unsafe fn dba_close_dbm(mut info: *mut dba_info) {
+pub fn dba_close_dbm(mut info: *mut dba_info) {
+    unsafe {
     if (*info).flags & 0x20 as ::core::ffi::c_int != 0 {
         free((*info).dbf);
     } else {
         _efree((*info).dbf);
     };
     dbmclose();
+    }
 }
 #[no_mangle]
 pub unsafe fn dba_fetch_dbm(

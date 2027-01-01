@@ -202,12 +202,13 @@ unsafe fn MSG4(
     X4 = _mm_add_epi32(X4, s1_128_high(X4));
     return X4;
 }
-pub unsafe fn SHA256_Transform_sse2(
+pub fn SHA256_Transform_sse2(
     mut state: *mut uint32_t,
     mut block: *const uint8_t,
     mut W: *mut uint32_t,
     mut S: *mut uint32_t,
 ) {
+    unsafe {
     let mut Y: [__m128i; 4] = [_mm_setzero_si128(); 4];
     let mut i: ::core::ffi::c_int = 0;
     Y[0 as ::core::ffi::c_int as usize] = mm_bswap_epi32(_mm_loadu_si128(
@@ -1947,5 +1948,6 @@ pub unsafe fn SHA256_Transform_sse2(
         let ref mut fresh48 = *state.offset(i as isize);
         *fresh48 = (*fresh48).wrapping_add(*S.offset(i as isize));
         i += 1;
+    }
     }
 }

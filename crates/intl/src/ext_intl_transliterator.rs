@@ -1134,7 +1134,8 @@ unsafe fn register_class_transliterator() -> *mut zend_class_entry {
 }
 
 /// transliterator_register_Transliterator_class()
-pub unsafe fn transliterator_register_Transliterator_class() {
+pub fn transliterator_register_Transliterator_class() {
+    unsafe {
     Transliterator_ce_ptr.set(register_class_transliterator());
     (*Transliterator_ce_ptr.get()).create_object = Some(transliterator_object_create);
     (*Transliterator_ce_ptr.get()).default_object_handlers =
@@ -1147,4 +1148,5 @@ pub unsafe fn transliterator_register_Transliterator_class() {
     (*Transliterator_handlers.as_ptr()).offset = INTL_OBJECT_ZO_OFFSET as i32;
     (*Transliterator_handlers.as_ptr()).free_obj = Some(transliterator_objects_free);
     (*Transliterator_handlers.as_ptr()).clone_obj = Some(transliterator_clone_obj);
+    }
 }

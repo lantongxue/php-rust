@@ -266,14 +266,16 @@ unsafe fn cdb_match(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn cdb_hash(
+pub fn cdb_hash(
     mut buf: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
 ) -> uint32 {
+    unsafe {
     crate::dba_core::cdb_hash(::core::slice::from_raw_parts(
         buf as *const u8,
         len as usize,
     ))
+    }
 }
 #[no_mangle]
 pub extern "C" fn cdb_free(mut c: *mut cdb) {}
