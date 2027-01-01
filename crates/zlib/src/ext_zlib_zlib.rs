@@ -15678,15 +15678,13 @@ pub fn zm_activate_zlib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
-    unsafe {
-    (*zlib_globals.as_ptr()).compression_coding = 0 as ::core::ffi::c_int;
-    if !(*zlib_globals.as_ptr()).handler_registered {
-        (*zlib_globals.as_ptr()).output_compression = (*zlib_globals.as_ptr()).output_compression_default;
+    php_zend_helpers::ptr_mut(zlib_globals.as_ptr()).compression_coding = 0 as ::core::ffi::c_int;
+    if !php_zend_helpers::ptr_mut(zlib_globals.as_ptr()).handler_registered {
+        php_zend_helpers::ptr_mut(zlib_globals.as_ptr()).output_compression = php_zend_helpers::ptr_mut(zlib_globals.as_ptr()).output_compression_default;
         php_zlib_output_compression_start();
     }
     return SUCCESS;
     }
-}
 pub fn zm_deactivate_zlib(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

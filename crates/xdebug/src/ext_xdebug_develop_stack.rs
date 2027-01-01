@@ -2698,17 +2698,15 @@ fn xdebug_handle_stack_trace(
     }
 }
 fn clear_last_error() {
-    unsafe {
-    if !(*core_globals.as_ptr()).last_error_message.is_null() {
-        zend_string_release((*core_globals.as_ptr()).last_error_message as *mut zend_string);
-        (*core_globals.as_ptr()).last_error_message = ::core::ptr::null_mut::<zend_string>();
+    if !php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_message.is_null() {
+        zend_string_release(php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_message as *mut zend_string);
+        php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_message = ::core::ptr::null_mut::<zend_string>();
     }
-    if !(*core_globals.as_ptr()).last_error_file.is_null() {
-        zend_string_release((*core_globals.as_ptr()).last_error_file as *mut zend_string);
-        (*core_globals.as_ptr()).last_error_file = ::core::ptr::null_mut::<zend_string>();
+    if !php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_file.is_null() {
+        zend_string_release(php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_file as *mut zend_string);
+        php_zend_helpers::ptr_mut(core_globals.as_ptr()).last_error_file = ::core::ptr::null_mut::<zend_string>();
     }
     }
-}
 pub fn xdebug_develop_error_cb(
     mut orig_type: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,

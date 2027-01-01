@@ -5219,15 +5219,13 @@ pub fn zend_mm_trim_cached_chunks() {
 /// which case zend_set_memory_limit would refuse and leave
 /// the script unlimited.
 pub fn zend_mm_force_memory_limit(memory_limit: usize) {
-    unsafe {
-    let heap = (*alloc_globals.as_ptr()).mm_heap;
+    let heap = php_zend_helpers::ptr_mut(alloc_globals.as_ptr()).mm_heap;
     if crate::zend_type_core::ptr_is_absent(heap.is_null()) {
         return;
     }
-    (*heap).limit = memory_limit.min(ZEND_MM_LIMIT_MAX);
+    php_zend_helpers::ptr_mut(heap).limit = memory_limit.min(ZEND_MM_LIMIT_MAX);
     zend_mm_update_hard_limit(heap);
     }
-}
 pub fn refresh_memory_manager() {
     zend_mm_refresh_key_child(php_zend_helpers::ptr_ref(alloc_globals.as_ptr()).mm_heap);
     }

@@ -2561,18 +2561,16 @@ fn numeric_castable_no_operation_object_create_ex(
 fn numeric_castable_no_operation_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
-    unsafe {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
     let mut __z: *mut zval = &raw mut tmp;
-    (*__z).value.lval = 0 as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = 0 as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     return numeric_castable_no_operation_object_create_ex(ce, &raw mut tmp);
     }
-}
 fn numeric_castable_no_operation_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
@@ -2848,17 +2846,15 @@ fn dimension_handlers_no_ArrayAccess_read_dimension(
     mut type_0: ::core::ffi::c_int,
     mut rv: *mut zval,
 ) -> *mut zval {
-    unsafe {
     dimension_common_helper(object, offset, 0 as ::core::ffi::c_int);
-    let mut __z: *mut zval = (&raw mut (*object).properties_table as *mut zval)
-        .offset(4 as ::core::ffi::c_int as isize) as *mut zval;
-    (*__z).value.lval = type_0 as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
-    (*rv).u1.type_info = (if true { IS_TRUE } else { IS_FALSE })
+    let mut __z: *mut zval = (&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
+        .wrapping_offset(4 as ::core::ffi::c_int as isize) as *mut zval;
+    php_zend_helpers::ptr_mut(__z).value.lval = type_0 as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(rv).u1.type_info = (if true { IS_TRUE } else { IS_FALSE })
         as uint32_t;
     return rv;
     }
-}
 fn dimension_handlers_no_ArrayAccess_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
@@ -2871,15 +2867,13 @@ fn dimension_handlers_no_ArrayAccess_has_dimension(
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    unsafe {
-    let mut __z: *mut zval = (&raw mut (*object).properties_table as *mut zval)
-        .offset(6 as ::core::ffi::c_int as isize) as *mut zval;
-    (*__z).value.lval = check_empty as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    let mut __z: *mut zval = (&raw mut php_zend_helpers::ptr_mut(object).properties_table as *mut zval)
+        .wrapping_offset(6 as ::core::ffi::c_int as isize) as *mut zval;
+    php_zend_helpers::ptr_mut(__z).value.lval = check_empty as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     dimension_common_helper(object, offset, 2 as ::core::ffi::c_int);
     return 1 as ::core::ffi::c_int;
     }
-}
 fn dimension_handlers_no_ArrayAccess_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,

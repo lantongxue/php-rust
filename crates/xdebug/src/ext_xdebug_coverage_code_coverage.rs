@@ -1860,20 +1860,18 @@ fn add_line(
     mut ret: *mut ::core::ffi::c_void,
     mut e: *mut xdebug_hash_element,
 ) {
-    unsafe {
-    let mut line: *mut xdebug_coverage_line = (*e).ptr as *mut xdebug_coverage_line;
+    let mut line: *mut xdebug_coverage_line = php_zend_helpers::ptr_mut(e).ptr as *mut xdebug_coverage_line;
     let mut retval: *mut zval = ret as *mut zval;
-    if (*line).executable != 0 && (*line).count == 0 as ::core::ffi::c_int {
+    if php_zend_helpers::ptr_mut(line).executable != 0 && php_zend_helpers::ptr_mut(line).count == 0 as ::core::ffi::c_int {
         add_index_long(
             retval,
-            (*line).lineno as zend_ulong,
-            -(*line).executable as zend_long,
+            php_zend_helpers::ptr_mut(line).lineno as zend_ulong,
+            -php_zend_helpers::ptr_mut(line).executable as zend_long,
         );
     } else {
-        add_index_long(retval, (*line).lineno as zend_ulong, 1 as zend_long);
+        add_index_long(retval, php_zend_helpers::ptr_mut(line).lineno as zend_ulong, 1 as zend_long);
     };
     }
-}
 fn add_branches(
     mut retval: *mut zval,
     mut branch_info: *mut xdebug_branch_info,

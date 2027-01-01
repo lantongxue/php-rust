@@ -113,13 +113,11 @@ pub fn xdebug_hash_alloc_with_sort(
     mut dtor: xdebug_hash_dtor_t,
     mut sorter: xdebug_hash_apply_sorter_t,
 ) -> *mut xdebug_hash {
-    unsafe {
     let mut h: *mut xdebug_hash = ::core::ptr::null_mut::<xdebug_hash>();
     h = xdebug_hash_alloc(slots, dtor);
-    (*h).sorter = sorter;
+    php_zend_helpers::ptr_mut(h).sorter = sorter;
     return h;
     }
-}
 fn xdebug_hash_key_compare(
     mut key1: *mut xdebug_hash_key,
     mut key2: *mut xdebug_hash_key,

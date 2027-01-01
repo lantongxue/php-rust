@@ -26,15 +26,13 @@ pub fn zend_llist_init(
     mut dtor: llist_dtor_func_t,
     mut persistent: ::core::ffi::c_uchar,
 ) {
-    unsafe {
-    (*l).head = ::core::ptr::null_mut::<zend_llist_element>();
-    (*l).tail = ::core::ptr::null_mut::<zend_llist_element>();
-    (*l).count = 0 as size_t;
-    (*l).size = size;
-    (*l).dtor = dtor;
-    (*l).persistent = persistent;
+    php_zend_helpers::ptr_mut(l).head = ::core::ptr::null_mut::<zend_llist_element>();
+    php_zend_helpers::ptr_mut(l).tail = ::core::ptr::null_mut::<zend_llist_element>();
+    php_zend_helpers::ptr_mut(l).count = 0 as size_t;
+    php_zend_helpers::ptr_mut(l).size = size;
+    php_zend_helpers::ptr_mut(l).dtor = dtor;
+    php_zend_helpers::ptr_mut(l).persistent = persistent;
     }
-}
 pub fn zend_llist_add_element(
     mut l: *mut zend_llist,
     mut element: *const ::core::ffi::c_void,
@@ -593,19 +591,17 @@ pub fn zend_llist_remove_tail(mut l: *mut zend_llist) {
     }
 }
 pub fn zend_llist_copy(mut dst: *mut zend_llist, mut src: *mut zend_llist) {
-    unsafe {
     let mut ptr: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
-    zend_llist_init(dst, (*src).size, (*src).dtor, (*src).persistent);
-    ptr = (*src).head;
+    zend_llist_init(dst, php_zend_helpers::ptr_mut(src).size, php_zend_helpers::ptr_mut(src).dtor, php_zend_helpers::ptr_mut(src).persistent);
+    ptr = php_zend_helpers::ptr_mut(src).head;
     while crate::zend_type_core::ptr_is_present(ptr.is_null()) {
         zend_llist_add_element(
             dst,
-            &raw mut (*ptr).data as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
+            &raw mut php_zend_helpers::ptr_mut(ptr).data as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
         );
-        ptr = (*ptr).next as *mut zend_llist_element;
+        ptr = php_zend_helpers::ptr_mut(ptr).next as *mut zend_llist_element;
     }
     }
-}
 pub fn zend_llist_apply_with_del(
     mut l: *mut zend_llist,
     mut func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
@@ -648,17 +644,15 @@ pub fn zend_llist_apply_with_del(
     }
 }
 pub fn zend_llist_apply(mut l: *mut zend_llist, mut func: llist_apply_func_t) {
-    unsafe {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
-    element = (*l).head;
+    element = php_zend_helpers::ptr_mut(l).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
         func.expect("non-null function pointer")(
-            &raw mut (*element).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+            &raw mut php_zend_helpers::ptr_mut(element).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
         );
-        element = (*element).next as *mut zend_llist_element;
+        element = php_zend_helpers::ptr_mut(element).next as *mut zend_llist_element;
     }
     }
-}
 fn zend_llist_swap(
     mut p: *mut *mut zend_llist_element,
     mut q: *mut *mut zend_llist_element,
@@ -929,18 +923,16 @@ pub fn zend_llist_apply_with_argument(
     mut func: llist_apply_with_arg_func_t,
     mut arg: *mut ::core::ffi::c_void,
 ) {
-    unsafe {
     let mut element: *mut zend_llist_element = ::core::ptr::null_mut::<zend_llist_element>();
-    element = (*l).head;
+    element = php_zend_helpers::ptr_mut(l).head;
     while crate::zend_type_core::ptr_is_present(element.is_null()) {
         func.expect("non-null function pointer")(
-            &raw mut (*element).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
+            &raw mut php_zend_helpers::ptr_mut(element).data as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
             arg,
         );
-        element = (*element).next as *mut zend_llist_element;
+        element = php_zend_helpers::ptr_mut(element).next as *mut zend_llist_element;
     }
     }
-}
 pub unsafe extern "C" fn zend_llist_apply_with_arguments(
     mut l: *mut zend_llist,
     mut func: llist_apply_with_args_func_t,

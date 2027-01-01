@@ -526,21 +526,19 @@ fn xdebug_multi_opcode_handler_dtor(
     }
 }
 pub fn xdebug_library_mshutdown() {
-    unsafe {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < 256 as ::core::ffi::c_int {
-        if !(*xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[i as usize].is_null() {
+        if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[i as usize].is_null() {
             xdebug_multi_opcode_handler_dtor(
-                (*xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[i as usize],
+                php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.opcode_multi_handlers[i as usize],
             );
         }
         xdebug_unset_opcode_handler(i);
         i += 1;
     }
-    xdebug_set_free((*xdebug_globals.as_ptr()).globals.library.opcode_handlers_set);
+    xdebug_set_free(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.library.opcode_handlers_set);
     }
-}
 pub fn xdebug_library_rinit() {
     unsafe {
     (*xdebug_globals.as_ptr()).globals.library.diagnosis_buffer = xdebug_str_new();

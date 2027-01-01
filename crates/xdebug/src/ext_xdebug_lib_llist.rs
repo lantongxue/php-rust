@@ -25,13 +25,11 @@ pub fn xdebug_llist_init(
     mut l: *mut xdebug_llist,
     mut dtor: xdebug_llist_dtor,
 ) {
-    unsafe {
-    (*l).size = 0 as size_t;
-    (*l).dtor = dtor;
-    (*l).head = ::core::ptr::null_mut::<xdebug_llist_element>();
-    (*l).tail = ::core::ptr::null_mut::<xdebug_llist_element>();
+    php_zend_helpers::ptr_mut(l).size = 0 as size_t;
+    php_zend_helpers::ptr_mut(l).dtor = dtor;
+    php_zend_helpers::ptr_mut(l).head = ::core::ptr::null_mut::<xdebug_llist_element>();
+    php_zend_helpers::ptr_mut(l).tail = ::core::ptr::null_mut::<xdebug_llist_element>();
     }
-}
 pub fn xdebug_llist_insert_next(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,

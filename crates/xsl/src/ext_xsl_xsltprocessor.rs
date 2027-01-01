@@ -1275,9 +1275,8 @@ fn xsl_add_ns_def(mut node: xmlNodePtr) {
     }
 }
 fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
-    unsafe {
     let mut base: xmlNodePtr = doc as xmlNodePtr;
-    let mut node: xmlNodePtr = (*base).children as xmlNodePtr;
+    let mut node: xmlNodePtr = php_zend_helpers::ptr_mut(base).children as xmlNodePtr;
     while php_zend_type_core::ptr_is_present(node.is_null()) {
         xsl_add_ns_def(node);
         node = php_dom_next_in_tree_order(
@@ -1286,7 +1285,6 @@ fn xsl_add_ns_defs(mut doc: xmlDocPtr) {
         );
     }
     }
-}
 pub fn zim_XSLTProcessor_importStylesheet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

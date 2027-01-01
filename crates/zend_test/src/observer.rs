@@ -728,16 +728,15 @@ fn observer_show_init_backtrace(
 fn observer_fcall_init(
     mut execute_data: *mut zend_execute_data,
 ) -> zend_observer_fcall_handlers {
-    unsafe {
-    let mut fbc: *mut zend_function = (*execute_data).func;
-    if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_show_output) {
+    let mut fbc: *mut zend_function = php_zend_helpers::ptr_mut(execute_data).func;
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(zend_test_globals.as_ptr()).observer_show_output) {
         observer_show_init(fbc);
-        if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_show_init_backtrace) {
+        if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(zend_test_globals.as_ptr()).observer_show_init_backtrace) {
             observer_show_init_backtrace(execute_data);
         }
         observer_show_opcode(execute_data);
     }
-    if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_observe_all) {
+    if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(zend_test_globals.as_ptr()).observer_observe_all) {
         return _zend_observer_fcall_handlers {
             begin: Some(
                 observer_begin,
@@ -747,8 +746,8 @@ fn observer_fcall_init(
                    ,
             ),
         }
-    } else if php_zend_type_core::ptr_is_present((*fbc).common.function_name.is_null()) {
-        if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_observe_functions) {
+    } else if php_zend_type_core::ptr_is_present(php_zend_helpers::ptr_mut(fbc).common.function_name.is_null()) {
+        if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(zend_test_globals.as_ptr()).observer_observe_functions) {
             return _zend_observer_fcall_handlers {
                 begin: Some(
                     observer_begin,
@@ -759,8 +758,8 @@ fn observer_fcall_init(
                 ),
             }
         } else if zend_hash_exists(
-            (*zend_test_globals.as_ptr()).observer_observe_function_names,
-            (*fbc).common.function_name as *mut zend_string,
+            php_zend_helpers::ptr_mut(zend_test_globals.as_ptr()).observer_observe_function_names,
+            php_zend_helpers::ptr_mut(fbc).common.function_name as *mut zend_string,
         ) {
             return _zend_observer_fcall_handlers {
                 begin: Some(
@@ -772,7 +771,7 @@ fn observer_fcall_init(
                 ),
             }
         }
-    } else if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_observe_includes) {
+    } else if php_zend_type_core::value_is_nonzero(php_zend_helpers::ptr_mut(zend_test_globals.as_ptr()).observer_observe_includes) {
         return _zend_observer_fcall_handlers {
             begin: Some(
                 observer_begin,
@@ -788,7 +787,6 @@ fn observer_fcall_init(
         end: None,
     };
     }
-}
 fn fiber_init_observer(mut initializing: *mut zend_fiber_context) {
     unsafe {
     if php_zend_type_core::value_is_nonzero((*zend_test_globals.as_ptr()).observer_fiber_init) {

@@ -942,14 +942,12 @@ pub fn xdebug_profiler_add_function_details_internal(
 pub fn xdebug_profiler_function_begin(
     mut fse: *mut function_stack_entry,
 ) {
-    unsafe {
-    (*fse).profile.nanotime = 0 as uint64_t;
-    (*fse).profile.nanotime_mark = xdebug_get_nanotime();
-    (*fse).profile.memory = 0 as ::core::ffi::c_long;
-    (*fse).profile.mem_mark = zend_memory_usage(false)
+    php_zend_helpers::ptr_mut(fse).profile.nanotime = 0 as uint64_t;
+    php_zend_helpers::ptr_mut(fse).profile.nanotime_mark = xdebug_get_nanotime();
+    php_zend_helpers::ptr_mut(fse).profile.memory = 0 as ::core::ffi::c_long;
+    php_zend_helpers::ptr_mut(fse).profile.mem_mark = zend_memory_usage(false)
         as ::core::ffi::c_long;
     }
-}
 pub const TMP_KEY_BUFFER_LEN: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
 pub const TMP_KEY_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"php::\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const TMP_KEY_PREFIX_LEN: usize = (::core::mem::size_of::<[::core::ffi::c_char; 6]>()
@@ -1242,17 +1240,15 @@ pub fn xdebug_profiler_function_end(
 pub fn xdebug_profiler_free_function_details(
     mut fse: *mut function_stack_entry,
 ) {
-    unsafe {
-    if !(*fse).profiler.function.is_null() {
-        zend_string_release((*fse).profiler.function as *mut zend_string);
-        (*fse).profiler.function = ::core::ptr::null_mut::<zend_string>();
+    if !php_zend_helpers::ptr_mut(fse).profiler.function.is_null() {
+        zend_string_release(php_zend_helpers::ptr_mut(fse).profiler.function as *mut zend_string);
+        php_zend_helpers::ptr_mut(fse).profiler.function = ::core::ptr::null_mut::<zend_string>();
     }
-    if !(*fse).profiler.filename.is_null() {
-        zend_string_release((*fse).profiler.filename as *mut zend_string);
-        (*fse).profiler.filename = ::core::ptr::null_mut::<zend_string>();
+    if !php_zend_helpers::ptr_mut(fse).profiler.filename.is_null() {
+        zend_string_release(php_zend_helpers::ptr_mut(fse).profiler.filename as *mut zend_string);
+        php_zend_helpers::ptr_mut(fse).profiler.filename = ::core::ptr::null_mut::<zend_string>();
     }
     }
-}
 pub fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char {
     if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.profiler.active {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();

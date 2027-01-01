@@ -419,21 +419,19 @@ pub extern "C" fn xdebug_branch_info_update(
     mut outidx: ::core::ffi::c_uint,
     mut jump_pos: ::core::ffi::c_uint,
 ) {
-    unsafe {
-    xdebug_set_add((*branch_info).ends, pos);
+    xdebug_set_add(php_zend_helpers::ptr_mut(branch_info).ends, pos);
     if outidx < XDEBUG_BRANCH_MAX_OUTS as ::core::ffi::c_uint {
-        (*(*branch_info).branches.offset(pos as isize)).outs[outidx as usize] = jump_pos
+        php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(branch_info).branches.wrapping_offset(pos as isize)).outs[outidx as usize] = jump_pos
             as ::core::ffi::c_int;
         if outidx.wrapping_add(1 as ::core::ffi::c_uint)
-            > (*(*branch_info).branches.offset(pos as isize)).outs_count
+            > php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(branch_info).branches.wrapping_offset(pos as isize)).outs_count
         {
-            (*(*branch_info).branches.offset(pos as isize)).outs_count = outidx
+            php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(branch_info).branches.wrapping_offset(pos as isize)).outs_count = outidx
                 .wrapping_add(1 as ::core::ffi::c_uint);
         }
     }
-    (*(*branch_info).branches.offset(pos as isize)).start_lineno = lineno;
+    php_zend_helpers::ptr_mut(php_zend_helpers::ptr_mut(branch_info).branches.wrapping_offset(pos as isize)).start_lineno = lineno;
     }
-}
 fn only_leave_first_catch(
     mut opa: *mut zend_op_array,
     mut branch_info: *mut xdebug_branch_info,

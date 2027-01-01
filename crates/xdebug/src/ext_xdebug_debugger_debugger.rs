@@ -2493,17 +2493,15 @@ pub extern "C" fn xdebug_debugger_register_eval(
     }
 }
 pub fn xdebug_debugger_restart_if_pid_changed() {
-    unsafe {
     let mut pid: zend_ulong = 0;
-    if !(*xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_enabled {
         return;
     }
     pid = xdebug_get_pid();
-    if (*xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid != pid {
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.debugger.remote_connection_pid != pid {
         xdebug_restart_debugger();
     }
     }
-}
 pub fn zif_xdebug_break(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

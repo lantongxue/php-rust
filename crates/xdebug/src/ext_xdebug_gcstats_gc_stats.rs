@@ -755,7 +755,6 @@ pub fn zif_xdebug_get_gc_run_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut status: zend_gc_status = _zend_gc_status {
         active: false,
         gc_protected: false,
@@ -772,15 +771,13 @@ pub fn zif_xdebug_get_gc_run_count(
     };
     zend_gc_get_status(&raw mut status);
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = status.runs as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = status.runs as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
-}
 pub fn zif_xdebug_get_gc_total_collected_roots(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
-    unsafe {
     let mut status: zend_gc_status = _zend_gc_status {
         active: false,
         gc_protected: false,
@@ -797,14 +794,12 @@ pub fn zif_xdebug_get_gc_total_collected_roots(
     };
     zend_gc_get_status(&raw mut status);
     let mut __z: *mut zval = return_value;
-    (*__z).value.lval = status.collected as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
+    php_zend_helpers::ptr_mut(__z).value.lval = status.collected as zend_long;
+    php_zend_helpers::ptr_mut(__z).u1.type_info = IS_LONG as uint32_t;
     }
-}
 pub fn xdebug_gcstats_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
-    unsafe {
     if if xdebug_global_mode.get() & (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -817,18 +812,17 @@ pub fn xdebug_gcstats_init_if_requested(
     if xdebug_lib_start_with_request(XDEBUG_MODE_GCSTATS) == 0 {
         return;
     }
-    if (*xdebug_globals.as_ptr()).globals.gc_stats.active {
+    if php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.gc_stats.active {
         return;
     }
     if xdebug_gc_stats_init(
         ::core::ptr::null_mut::<::core::ffi::c_char>(),
-        (*op_array).filename,
+        php_zend_helpers::ptr_mut(op_array).filename,
     ) == SUCCESS as ::core::ffi::c_int
     {
-        (*xdebug_globals.as_ptr()).globals.gc_stats.active = true;
+        php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.gc_stats.active = true;
     }
     }
-}
 pub fn xdebug_init_gc_stats_globals(
     mut xg: *mut xdebug_gc_stats_globals_t,
 ) {

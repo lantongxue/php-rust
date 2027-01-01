@@ -513,26 +513,24 @@ pub fn xdebug_develop_rshutdown() {
     }
 }
 pub fn xdebug_develop_post_deactivate() {
-    unsafe {
-    xdebug_llist_destroy((*xdebug_globals.as_ptr()).globals.develop.collected_errors, NULL_0);
-    (*xdebug_globals.as_ptr()).globals.develop.collected_errors = ::core::ptr::null_mut::<
+    xdebug_llist_destroy(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.collected_errors, NULL_0);
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.collected_errors = ::core::ptr::null_mut::<
         xdebug_llist,
     >();
     xdebug_llist_destroy(
-        (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found,
+        php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.monitored_functions_found,
         NULL_0,
     );
-    (*xdebug_globals.as_ptr()).globals.develop.monitored_functions_found = ::core::ptr::null_mut::<
+    php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.monitored_functions_found = ::core::ptr::null_mut::<
         xdebug_llist,
     >();
-    if !(*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor.is_null() {
-        xdebug_hash_destroy((*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor);
-        (*xdebug_globals.as_ptr()).globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
+    if !php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.functions_to_monitor.is_null() {
+        xdebug_hash_destroy(php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.functions_to_monitor);
+        php_zend_helpers::ptr_mut(xdebug_globals.as_ptr()).globals.develop.functions_to_monitor = ::core::ptr::null_mut::<
             xdebug_hash,
         >();
     }
     }
-}
 fn xdebug_silence_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
